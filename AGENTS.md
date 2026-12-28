@@ -1,0 +1,9 @@
+# Agent instructions
+
+- Read docs/CONCEPT.md, TODO.md and RELEASE_NOTES.md before changes.
+- Current scope: Card Studio only. Preserve future roadmap; do not implement later phases without approval.
+- Never modify the original ChessClueCards repository or publish plaintext quiz data, secrets or unlicensed assets. Use synthetic fixtures. Encrypt private payloads with authenticated encryption and local passphrase handling.
+- Keep data adapters, canonical model, SVG geometry, layouts, review state and PDF export separate. Preview and export must share geometry.
+- Test orientation, square centers, arrows (including knight moves), highlights, text overflow, front/back pairing and print dimensions. Do not claim print readiness without manufacturer-specific preflight and proof.
+- Update TODO.md after work; update RELEASE_NOTES.md for user-visible changes. Record blockers and assumptions. Never mark unverified work complete.
+- Keep changes small, reviewable and documented; do not publish or deploy confidential content.

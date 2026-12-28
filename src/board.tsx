@@ -93,7 +93,7 @@ export function Diagram({
             {margins > 0 && v === 7.5 && (
               <text
                 x=".5"
-                y="1.47"
+                y="1.59"
                 fontSize=".5"
                 fill="#222438"
                 textAnchor="middle"
@@ -105,6 +105,14 @@ export function Diagram({
               <text x=".03" y=".19" fontSize=".18" fill="#192b30">
                 {s}
               </text>
+            )}
+            {icon && !select && (
+              <path
+                d={String(icon[4])}
+                transform={`translate(${0.5 - icon[0] * 0.00074 + 0.033} .195) scale(.00148)`}
+                fill="#201932"
+                fillOpacity=".22"
+              />
             )}
             {icon && (
               <path

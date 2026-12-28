@@ -1,3 +1,4 @@
+import { Surface, Rewards, Wordmark, boardSpace } from "./modern";
 import { faChessKnight, faBolt } from "@fortawesome/free-solid-svg-icons";
 import type { ReactNode } from "react";
 import { Diagram } from "./board";
@@ -127,118 +128,148 @@ export function face(
       : de
         ? "FRAGE"
         : "QUESTION";
-  add(<rect width={W} height={H} fill={paper} />);
-  if (club) {
+  const modern = theme === "Modern";
+  if (modern) {
+    add(<Surface W={W} H={H} top={left + 9.4} accent={accent} back={back} />);
+    // Keep brand scale identical on every card, including a five-bulb edition.
+    const scoreWidth = 9 + 5 * 5;
+    const wordWidth = (mascot ? 10 : 1) + (logo ? 18 : 23);
+    const ratio = Math.min(1, span / (wordWidth + scoreWidth + 1));
     add(
-      <rect
-        x={b + 1}
-        y={b + 1}
-        width={w - 2}
-        height={h - 2}
-        fill="none"
-        stroke={accent}
-        strokeWidth=".45"
-      />,
+      <g transform={`translate(${left} ${left + 4.25}) scale(${ratio})`}>
+        <Wordmark x={mascot ? 0.8 : 0} y={0} mascot={mascot} logo={logo} />
+        <Rewards
+          right={span / ratio - 0.65}
+          y={0}
+          points={edition?.points}
+          action={!!c.action}
+        />
+      </g>,
     );
-    add(
-      <path
-        d={`M${left} ${left + 6}h${span}m0 .8h-${span}`}
-        stroke={detail}
-        strokeWidth=".22"
-      />,
-    );
+    y = left + 11.5;
   } else {
-    add(<rect width={W} height={left + 6} fill={accent} />);
-    if (fantasy) {
+    add(<rect width={W} height={H} fill={paper} />);
+    if (club) {
       add(
-        <path
-          d={`M0 ${left + 5}H${W}v1L${W / 2} ${left + 8}L0 ${left + 6}Z`}
-          fill={detail}
+        <rect
+          x={b + 1}
+          y={b + 1}
+          width={w - 2}
+          height={h - 2}
+          fill="none"
+          stroke={accent}
+          strokeWidth=".45"
         />,
       );
-      for (const x of [b + 1.6, W - b - 1.6])
+      add(
+        <path
+          d={`M${left} ${left + 6}h${span}m0 .8h-${span}`}
+          stroke={detail}
+          strokeWidth=".22"
+        />,
+      );
+    } else {
+      add(<rect width={W} height={left + 6} fill={accent} />);
+      if (fantasy) {
         add(
           <path
-            d={`M${x} ${left + 10}v${H - left * 2 - 15}m-1 0l1 2 1 -2 -1 -2 -1 2`}
-            stroke={detail}
-            strokeWidth=".28"
+            d={`M0 ${left + 5}H${W}v1L${W / 2} ${left + 8}L0 ${left + 6}Z`}
             fill={detail}
           />,
         );
-    } else {
-      for (let i = 0; i < 18; i++)
-        if (((i % 6) + Math.floor(i / 6)) % 2)
+        for (const x of [b + 1.6, W - b - 1.6])
           add(
-            <rect
-              x={W - 24 + (i % 6) * 4}
-              y={left - 6 + Math.floor(i / 6) * 4}
-              width="4"
-              height="4"
-              fill="#ffffff"
-              fillOpacity=".1"
+            <path
+              d={`M${x} ${left + 10}v${H - left * 2 - 15}m-1 0l1 2 1 -2 -1 -2 -1 2`}
+              stroke={detail}
+              strokeWidth=".28"
+              fill={detail}
             />,
           );
-      add(
-        <path
-          d={`M0 ${left + 5}Q${W * 0.55} ${left + 10} ${W} ${left + 5}v1Q${W * 0.55} ${left + 11} 0 ${left + 6}Z`}
-          fill={accent}
-        />,
-      );
+      }
     }
+    add(
+      <rect
+        x={left}
+        y={left}
+        width="1.25"
+        height="3.9"
+        rx=".55"
+        fill={d?.color || ink}
+        stroke={club ? accent : paper}
+        strokeWidth=".25"
+      />,
+    );
+    text(
+      d?.name || "No deck",
+      2.85,
+      club ? accent : "#ffffff",
+      left + 2.6,
+      span - 17,
+      true,
+    );
+    if (y > left + 6) overflow = true;
+    add(
+      <rect
+        x={right - 13}
+        y={left}
+        width="13"
+        height="4.9"
+        rx={club ? 0.4 : 2.45}
+        fill={club ? accent : paper}
+      />,
+    );
+    add(
+      <text
+        x={right - 6.5}
+        y={left + 3.45}
+        fontFamily="StudioTitle"
+        fontSize="2.55"
+        textAnchor="middle"
+        fill={club ? paper : accent}
+      >
+        {c.action
+          ? "ACT"
+          : (edition?.points ?? "?") +
+            (de ? " Pkt" : edition?.points === 1 ? " pt" : " pts")}
+      </text>,
+    );
+    y = left + 10;
+    text(side, 2.2, accent, left, span, true);
   }
-  add(
-    <rect
-      x={left}
-      y={left}
-      width="1.25"
-      height="3.9"
-      rx=".55"
-      fill={d?.color || ink}
-      stroke={club ? accent : paper}
-      strokeWidth=".25"
-    />,
-  );
-  text(
-    d?.name || "No deck",
-    2.85,
-    club ? accent : "#ffffff",
-    left + 2.6,
-    span - 17,
-    true,
-  );
-  if (y > left + 6) overflow = true;
-  add(
-    <rect
-      x={right - 13}
-      y={left}
-      width="13"
-      height="4.9"
-      rx={club ? 0.4 : 2.45}
-      fill={club ? accent : paper}
-    />,
-  );
-  add(
-    <text
-      x={right - 6.5}
-      y={left + 3.45}
-      fontFamily="StudioTitle"
-      fontSize="2.55"
-      textAnchor="middle"
-      fill={club ? paper : accent}
-    >
-      {c.action
-        ? "ACT"
-        : (edition?.points ?? "?") +
-          (de ? " Pkt" : edition?.points === 1 ? " pt" : " pts")}
-    </text>,
-  );
-  y = left + 10;
-  text(side, 2.2, accent, left, span, true);
   const feature = !c.front.length && !c.picture && !c.options.length && !back;
   if (feature) {
     const [iw, ih, , , path] = (c.action ? faBolt : faChessKnight).icon;
     const scale = 13 / ih;
-    add(<circle cx={W / 2} cy={y + 11} r="10.5" fill={tint} />);
+    if (modern) {
+      add(
+        <g transform={`translate(${W / 2} ${y + 11})`}>
+          <ellipse
+            cx="0"
+            cy="10.3"
+            rx="9"
+            ry="1.15"
+            fill="#422262"
+            fillOpacity=".11"
+          />
+          <circle cy=".9" r="10.4" fill="#402356" />
+          <circle cy=".42" r="10.4" fill="#b67337" />
+          <circle r="10.4" fill="#ffcb64" stroke="#fff1ba" strokeWidth=".33" />
+          <circle r="9.45" fill="#ad7239" />
+          <circle cy=".22" r="9.13" fill={tint} />
+          <path
+            d="M-8.6 1A8.8 8.8 0 0 1 6.7 -5.3Q-3 -5 -8.6 1Z"
+            fill="#fff"
+            fillOpacity=".72"
+          />
+          <path
+            d={String(path)}
+            transform={`translate(${(-iw * scale) / 2 + 0.24} ${-6 + 0.1}) scale(${scale})`}
+            fill="#301546"
+          />
+        </g>,
+      );
+    } else add(<circle cx={W / 2} cy={y + 11} r="10.5" fill={tint} />);
     add(
       <path
         d={String(path)}
@@ -263,22 +294,26 @@ export function face(
     y += 28;
   }
   const boards = back ? c.back : c.front;
-  const cols = boards.length > 1 ? 2 : 1,
-    sz = Math.min(cols === 1 ? (back ? 32 : 38) : 25, (span - 2) / cols);
-  boards.forEach((board, i) =>
-    add(
-      <Diagram
-        board={board}
-        palette={palette}
-        key={i}
-        size={sz}
-        x={left + (span - cols * sz - cols + 1) / 2 + (i % cols) * (sz + 1)}
-        y={y + Math.floor(i / cols) * (sz + 1)}
-        stage={back ? 4 : c.visible}
-      />,
-    ),
-  );
-  y += Math.ceil(boards.length / cols) * (sz + 1);
+  const boardY = y,
+    tailStart = elements.length;
+  if (!modern) {
+    const cols = boards.length > 1 ? 2 : 1,
+      sz = Math.min(cols === 1 ? (back ? 32 : 38) : 25, (span - 2) / cols);
+    boards.forEach((board, i) =>
+      add(
+        <Diagram
+          board={board}
+          palette={palette}
+          key={i}
+          size={sz}
+          x={left + (span - cols * sz - cols + 1) / 2 + (i % cols) * (sz + 1)}
+          y={y + Math.floor(i / cols) * (sz + 1)}
+          stage={back ? 4 : c.visible}
+        />,
+      ),
+    );
+    y += Math.ceil(boards.length / cols) * (sz + 1);
+  }
   c.options.forEach((o, i) => {
     if (back && !o.correct) return;
     const start = y,
@@ -336,48 +371,144 @@ export function face(
         accent,
       ),
     );
-  if (y > H - left - 5.7) overflow = true;
-  add(
-    <path
-      d={`M${left} ${H - left - 5.7}h${span}`}
-      stroke={d?.color || ink}
-      strokeWidth=".25"
-    />,
-  );
-  if (logo) picture(logo, left, H - left - 5, 11, 5);
-  else
+  if (modern) {
+    const footer = H - left - 5.8;
+    if (boards.length) {
+      const tail = elements.splice(tailStart);
+      const tailHeight = y - boardY;
+      const area = boardSpace(
+        span,
+        footer - y - (tailHeight ? 2 : 1),
+        boards.length,
+      );
+      const { size, columns, gap } = area;
+      const pad = Math.max(
+        0,
+        (footer - y - area.height - (tailHeight ? 2 : 1)) * 0.4,
+      );
+      boards.forEach((board, i) => {
+        const x =
+          left +
+          (span - columns * size - (columns - 1) * gap) / 2 +
+          (i % columns) * (size + gap);
+        const top = boardY + pad + Math.floor(i / columns) * (size + gap);
+        const margin = board.coordinates ? (size * 0.65) / 8.65 : 0;
+        const grid = size - margin;
+        add(
+          <g data-board-mm={size.toFixed(2)}>
+            <rect
+              x={x + margin - 0.45}
+              y={top + 0.48}
+              width={grid + 0.9}
+              height={grid + 0.8}
+              rx=".85"
+              fill="#28134b"
+              fillOpacity=".15"
+            />
+            <rect
+              x={x + margin - 0.42}
+              y={top - 0.42}
+              width={grid + 0.84}
+              height={grid + 0.84}
+              rx=".56"
+              fill="white"
+              stroke="#483968"
+              strokeWidth=".26"
+            />
+            <Diagram
+              board={board}
+              palette={palette}
+              size={size}
+              x={x}
+              y={top}
+              stage={back ? 4 : c.visible}
+            />
+          </g>,
+        );
+      });
+      const offset = area.height + pad + (tailHeight ? 2 : 1);
+      if (tail.length) add(<g transform={`translate(0 ${offset})`}>{tail}</g>);
+      y += offset;
+    }
+    if (y > footer + 0.001) overflow = true;
+    const codeColor = d?.color || accent;
+    add(
+      <path
+        d={`M${left} ${footer + 0.4}h${span}`}
+        stroke={accent}
+        strokeOpacity=".22"
+        strokeWidth=".2"
+      />,
+    );
+    add(
+      <rect
+        x={left}
+        y={footer + 2}
+        width="2.7"
+        height="2.7"
+        rx=".7"
+        fill={codeColor}
+      />,
+    );
+    y = footer + 1.45;
+    text(d?.name || "No deck", 2.4, ink, left + 4, span - 21, true);
+    if (y > H - left + 0.1) overflow = true;
     add(
       <text
-        x={left}
-        y={H - left - 0.5}
-        fontSize="2.5"
+        x={right}
+        y={footer + 4}
         fontFamily="StudioTitle"
+        fontSize="2.25"
+        textAnchor="end"
         fill={accent}
       >
-        ChessClue
+        {side}
       </text>,
     );
-  if (mascot) picture(mascot, left + span - 4, H - left - 5, 4, 5);
-  if (!mascot) {
-    if (fantasy)
-      for (const x of [right - 8, right - 4.5, right - 1])
-        add(
-          <path
-            d={`M${x} ${H - left - 4}l1 1.8 -1 1.8 -1 -1.8Z`}
-            fill={detail}
-          />,
-        );
+  } else {
+    if (y > H - left - 5.7) overflow = true;
+    add(
+      <path
+        d={`M${left} ${H - left - 5.7}h${span}`}
+        stroke={d?.color || ink}
+        strokeWidth=".25"
+      />,
+    );
+    if (logo) picture(logo, left, H - left - 5, 11, 5);
     else
-      for (let i = 0; i < 10; i += 2)
-        add(
-          <rect
-            x={right - 8 + (i % 5) * 1.6}
-            y={H - left - 3.8 + Math.floor(i / 5) * 1.6}
-            width="1.6"
-            height="1.6"
-            fill={accent}
-          />,
-        );
+      add(
+        <text
+          x={left}
+          y={H - left - 0.5}
+          fontSize="2.5"
+          fontFamily="StudioTitle"
+          fill={accent}
+        >
+          ChessClue
+        </text>,
+      );
+    if (mascot) picture(mascot, left + span - 4, H - left - 5, 4, 5);
+    if (!mascot) {
+      if (fantasy)
+        for (const x of [right - 8, right - 4.5, right - 1])
+          add(
+            <path
+              d={`M${x} ${H - left - 4}l1 1.8 -1 1.8 -1 -1.8Z`}
+              fill={detail}
+            />,
+          );
+      else
+        for (let i = 0; i < 10; i += 2)
+          add(
+            <rect
+              x={right - 8 + (i % 5) * 1.6}
+              y={H - left - 3.8 + Math.floor(i / 5) * 1.6}
+              width="1.6"
+              height="1.6"
+              fill={accent}
+            />,
+          );
+    }
   }
   if (guides)
     for (const margin of [b, left])

@@ -3,6 +3,7 @@ import { UserRound, Users, Copy, ArrowRight } from "lucide-react";
 import { empty, originalLook, type Appearance, pieceStyles } from "./model";
 import { lesson, score, invite, challenge, rounds } from "./match";
 import { connect } from "./live";
+import { Online } from "./online/Online";
 import { Diagram } from "./board";
 const palette = empty().layout.palette;
 function share(hash: string) {
@@ -118,6 +119,12 @@ export function Arena() {
       },
     );
   }
+  if (hash.startsWith("#spielen/raum"))
+    return (
+      <section id="spielen" className="arena">
+        <Online key={hash} initial={hash.split("/")[2] || ""} exit={exit} />
+      </section>
+    );
   const t = lesson(seed, index),
     mine = answers[index],
     theirs = other[index],
@@ -180,6 +187,17 @@ export function Arena() {
                 Einzelspieler
               </button>
             )}
+            {!rival && !guest && (
+              <button
+                className="cta"
+                onClick={() => {
+                  location.hash = "spielen/raum";
+                }}
+              >
+                <Users />
+                Online spielen
+              </button>
+            )}
             {!rival && (
               <button
                 className={guest ? "cta" : ""}
@@ -194,7 +212,8 @@ export function Arena() {
             )}
           </div>
           <p className="fine">
-            Solo kannst du anschließend einen Vergleichslink teilen. Im
+            Online spielen öffnet die Lobby für zwei bis acht Personen. Für ein
+            schnelles Spiel zu zweit wählt ihr „Online-Duell erstellen“. Im
             Live-Duell verbindet PeerJS Cloud zwei Browser über WebRTC. Dabei
             können Verbindungsdienste und Mitspieler deine IP-Adresse sehen.
             Teile die Einladung nur mit vertrauten Personen.

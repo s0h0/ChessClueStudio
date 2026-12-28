@@ -205,7 +205,14 @@ function Rules() {
     <article id="regeln">
       <small>Spielanleitung · Testfassung</small>
       <h2>So spielt ihr ChessClue</h2>
-      <h3>Im Browser</h3>
+      <h3>Online spielen</h3>
+      <p>
+        Wählt eure Bilder und Spielnamen. Eine Person erstellt einen Raum und
+        teilt den Code, den Link oder den QR-Code. Alle drücken „Ich bin
+        bereit“. Die Spielleitung startet. Nach jeder Aufgabe geht es gemeinsam
+        weiter. Für eine Revanche bleibt ihr im selben Raum.
+      </p>
+      <h3>Solo und schnelles Duell</h3>
       <p>
         Spiele fünf Aufgaben allein oder zu zweit. Tippe auf ein Feld und
         bestätige deine Wahl. Jede richtige Antwort bringt so viele Punkte wie

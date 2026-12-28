@@ -1,0 +1,175 @@
+.online {
+  --violet: #593297;
+  overflow-wrap: anywhere;
+}
+.online fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.online .setup,
+.online .options,
+.online .results,
+.online .portraits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.online .panel,
+.online .roster > div {
+  background: white;
+  border: 1px solid #d6c9eb;
+  border-radius: 20px;
+  padding: 20px;
+  min-width: 0;
+}
+.online .portraits {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.online .portraits button {
+  font-size: 24px;
+  padding: 4px;
+  width: 100%;
+  justify-content: center;
+  min-height: 48px;
+}
+.online button[aria-pressed="true"],
+.online .roster .self {
+  background: #f8f2ff;
+  border-color: #6137a9;
+  box-shadow: inset 0 0 0 1px #6137a9;
+}
+.online :focus-visible {
+  outline: 3px solid #47227f;
+  outline-offset: 3px;
+}
+.online label {
+  font-size: 14px;
+  font-weight: 700;
+  text-align: left;
+  margin: 0;
+}
+.online input,
+.online select {
+  display: block;
+  width: 100%;
+  font-size: 16px;
+  background: white;
+  color: #242039;
+  min-height: 48px;
+  margin-top: 5px;
+}
+.online input {
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+.online .portraits,
+.online .setup,
+.online .results {
+  margin-bottom: 16px;
+}
+.online .panel button:not(.portraits button, .controls button) {
+  margin-top: 12px;
+  width: 100%;
+  justify-content: center;
+}
+.online .roomline,
+.online .roomline span,
+.online .roster,
+.online .invite {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.online .roomline {
+  justify-content: space-between;
+  font-size: 14px;
+}
+.online .roster {
+  margin: 15px 0;
+}
+.online .roster > div {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 124px;
+  padding: 10px 14px;
+  line-height: 1.45;
+  font-size: 14px;
+}
+.online .invite {
+  justify-content: center;
+  text-align: center;
+}
+.online .invite strong {
+  display: block;
+  font-size: clamp(24px, 6vw, 36px);
+  letter-spacing: 0.12em;
+  color: var(--violet);
+}
+.online .invite .controls {
+  justify-content: center;
+}
+.online .leave {
+  margin-top: 22px;
+}
+.online .match {
+  gap: 12px;
+}
+.online .match .controls {
+  grid-column: 1/-1;
+  justify-content: center;
+}
+.online .demo {
+  max-width: 430px;
+  justify-self: center;
+}
+.online .panel ol {
+  margin-bottom: 0;
+  padding-left: 22px;
+}
+.online button:disabled {
+  cursor: default;
+}
+@media (max-width: 750px) {
+  .online .setup,
+  .online .results {
+    grid-template-columns: 1fr;
+  }
+  .online .panel {
+    padding: 14px;
+  }
+  .online .options {
+    gap: 8px;
+  }
+  .online .options select {
+    padding: 6px;
+    font-size: 16px;
+  }
+  .online h2 {
+    font-size: 26px;
+  }
+  .online .roster {
+    gap: 6px;
+  }
+  .online .roster > div {
+    flex-basis: 110px;
+    font-size: 13px;
+    padding: 8px;
+  }
+  .online .match .controls button {
+    width: 100%;
+    justify-content: center;
+  }
+  .online .match {
+    gap: 2px;
+  }
+  .online .panel p {
+    margin: 6px 0;
+  }
+  .online .invite svg:first-child {
+    max-width: 138px;
+  }
+}

@@ -1,0 +1,71 @@
+import {
+  Game,
+  validProfile,
+  type Profile,
+  type Action,
+  type Snapshot,
+} from "./game.ts";
+export type Hello = {
+  profile: Profile;
+  token: string;
+  code: string;
+  create: boolean;
+};
+export type Message = { error: string } | { state: Snapshot; id: string };
+export type Command = { action: Action; revision: number };
+export type Wire = { send: (m: Message) => void; close: () => void };
+export class Hub {
+  game = new Game();
+  private seats = new Map<string, { token: string; wire?: Wire }>();
+  private previous = "";
+  attach(h: Hello, w: Wire) {
+    if (
+      !h ||
+      !validProfile(h.profile) ||
+      typeof h.token !== "string" ||
+      !/^[-a-f0-9]{36}$/.test(h.token)
+    )
+      return;
+    const existing = [...this.seats].find(([, s]) => s.token === h.token);
+    const id = existing?.[0] ?? crypto.randomUUID();
+    const error = this.game.join(id, h.profile, Date.now());
+    if (error) {
+      w.send({ error });
+      return;
+    }
+    const old = existing?.[1].wire;
+    this.seats.set(id, { wire: w, token: h.token });
+    old?.close();
+    this.flush(true);
+    return {
+      receive: (m: Command) => {
+        if (this.seats.get(id)?.wire !== w || !m) return;
+        this.game.act(id, m.action, Date.now(), m.revision);
+        this.flush();
+      },
+      drop: () => {
+        const seat = this.seats.get(id);
+        if (seat?.wire !== w) return;
+        seat.wire = undefined;
+        this.game.offline(id, Date.now());
+        this.flush();
+      },
+    };
+  }
+  flush(force = false) {
+    const now = Date.now();
+    this.game.tick(now);
+    const state = this.game.view(now),
+      value = JSON.stringify(state);
+    if (!force && this.previous === value) return;
+    this.previous = value;
+    for (const [id, s] of this.seats) {
+      if (!state.players.some((p) => p.id === id)) {
+        this.seats.delete(id);
+        s.wire?.close();
+        continue;
+      }
+      s.wire?.send({ state, id });
+    }
+  }
+}

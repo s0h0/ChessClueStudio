@@ -5,7 +5,10 @@ import {
   type Action,
   type Snapshot,
 } from "./game.ts";
+import { version } from "../pool/engine.ts";
+export const mismatch = "Andere Aufgabenversion. Bitte aktualisiert das Spiel.";
 export type Hello = {
+  version: string;
   profile: Profile;
   token: string;
   code: string;
@@ -26,6 +29,10 @@ export class Hub {
       !/^[-a-f0-9]{36}$/.test(h.token)
     )
       return;
+    if (h.version !== version) {
+      w.send({ error: mismatch });
+      return;
+    }
     const existing = [...this.seats].find(([, s]) => s.token === h.token);
     const id = existing?.[0] ?? crypto.randomUUID();
     const error = this.game.join(id, h.profile, Date.now());

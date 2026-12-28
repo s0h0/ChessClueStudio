@@ -1,3 +1,4 @@
+import { pool } from "../src/pool/catalogue.ts";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 const url = process.env.ROOM_URL || "http://127.0.0.1:4177/spiel/";
@@ -114,14 +115,25 @@ try {
   await btn(host, "Spiel starten").click();
   for (let i = 0; i < 5; i++) {
     for (const p of pages) {
+      const id = await p.locator(".match [data-id]").getAttribute("data-id");
+      const question = pool.find((e) => e.family === id);
+      const wrong =
+        ["g1", "f1", "e1", "d1", "c1", "b1", "a1", "h1"].find(
+          (s) => !question.solutions.some((a) => a.startsWith(s)),
+        ) ?? "a2";
       if (!i && p === host) {
         await p.locator(".match h2").waitFor();
         if (process.env.SIGNAL_DROP) {
           await dropDirectory();
           assert.equal(await p.locator(".online fieldset").isDisabled(), false);
         }
-        await p.locator('.online [data-square="h1"]').focus();
-        await p.keyboard.press("ArrowRight");
+        const first = p.locator('.online [data-square="h1"]');
+        const before = (await first.boundingBox()).x;
+        await first.focus();
+        const right =
+          (await p.locator('.online [data-square="g1"]').boundingBox()).x >
+          before;
+        await p.keyboard.press(right ? "ArrowRight" : "ArrowLeft");
         assert.equal(
           await p
             .locator(".online")
@@ -130,8 +142,11 @@ try {
             ),
           "g1",
         );
+        await p.locator('.online [data-square="' + wrong + '"]').focus();
         await p.keyboard.press("Enter");
-      } else await p.locator('.online [aria-label^="a1 "]').click();
+      } else await p.locator('.online [data-square="' + wrong + '"]').click();
+      if (mode === "Team" && (pages.indexOf(p) + i) % 2 === 1)
+        await p.locator('.online [data-square="' + wrong + '"]').click();
       if (p === host) {
         await host.locator(".match").getByText("Antwort gesendet").waitFor();
         await guest

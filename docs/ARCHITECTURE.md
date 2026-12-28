@@ -19,3 +19,11 @@ The Studio lazily loads the same React play routes as the public entry point. A 
 
 ### Quick-duel waiting room
 A connected host can wait without an application deadline. During recovery the same page reuses the host ID and ephemeral PeerJS token. No token goes into the invitation or persistent storage. Initial setup and guest joins have up to five retries within 45 seconds. After advertising, host recovery allows up to 15 retries within 90 seconds per outage. A started match never restarts automatically. The change is confined to the quick-duel transport, so review focuses on lifecycle and cancellation with simulated clocks and real browser connections. Room protocols, scoring, tasks and learning data are unchanged.
+
+## ADR · Shared public exercise pool
+
+Use a canonical v2 Card for wording, options, source and scenes. A digital exercise adds a family ID, revision and accepted response paths, including all legal branches. The synthetic preview registry is independent of Studio projects. The beta digest and per-record CI hashes require deliberate review. Never derive them from an open project. Production approvals stay separate.
+
+The optional offline authoring script uses python-chess 1.999. The 500 generated rows are checked in with explicit IDs. Regeneration refuses registry drift. Run from the repository root with python3 scripts/pool_positions.py in an environment with that dependency. CI and the app need no Python. Run npm run qa:didactics to check the registry and independently verify solutions using chess.js. Update the version and review the new fingerprints when making material changes. Treat the first registry as immutable for existing feedback IDs.
+
+Discovery, Academy practice and rooms share one selector, validator and interaction component. The room host samples once and distributes an exercise ID with the pool digest. Clients with incompatible versions must update before joining. Like other synthetic fixtures, solutions are shipped in public JavaScript. Hiding player responses until reveal is a UX guarantee, not an anti-cheat guarantee. Classic solo, quick duel and v1 result links retain their five-task sequence. No checkpoint is in the public practice registry. The interactive extensions have no automatic print mapping.

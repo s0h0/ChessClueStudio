@@ -1,3 +1,5 @@
+import { Arena } from "./arena";
+import unicorn from "./assets/unicorn.png";
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { ArrowRight, Lightbulb, BookOpen, RotateCcw } from "lucide-react";
@@ -203,6 +205,21 @@ function Rules() {
     <article id="regeln">
       <small>Spielanleitung · Testfassung</small>
       <h2>So spielt ihr ChessClue</h2>
+      <h3>Im Browser</h3>
+      <p>
+        Spiele fünf Aufgaben allein oder zu zweit. Tippe auf ein Feld und
+        bestätige deine Wahl. Jede richtige Antwort bringt so viele Punkte wie
+        die Rundennummer. Im Live-Duell sehen beide dieselben Aufgaben. Die
+        Lösung erscheint nach beiden Antworten. Wer mehr Punkte sammelt,
+        gewinnt. Bei Gleichstand teilt ihr den Sieg.
+      </p>
+      <p>
+        Für ein Duell zu unterschiedlichen Zeiten spielt eine Person zuerst
+        allein und schickt danach den Vergleichslink. Die zweite Person spielt
+        dieselben Aufgaben und sieht am Ende beide Ergebnisse. Zum Üben gibt es{" "}
+        <a href="#probieren">drei Probekarten mit Tipps</a>.
+      </p>
+      <h3>Mit gedruckten Karten</h3>
       <div className="steps">
         {steps.map(([h, s], i) => (
           <section key={h}>
@@ -263,9 +280,10 @@ function Product() {
     <>
       <header>
         <a className="logo" href="#start">
+          <img src={unicorn} alt="" />
           <span>Chess</span>Clue
         </a>
-        <a href="#probieren">Probespiel</a>
+        <a href="#spielen">Spielen</a>
         <a href="#regeln">
           <BookOpen size={17} /> Regeln
         </a>
@@ -283,8 +301,8 @@ function Product() {
               Wer entdeckt die Gabel? Wer rettet den König? Knackt kleine
               Schachrätsel am Küchentisch, im Verein oder unterwegs.
             </p>
-            <a className="cta" href="#probieren">
-              Drei Karten ausprobieren <ArrowRight />
+            <a className="cta" href="#spielen">
+              Jetzt spielen <ArrowRight />
             </a>
             <p className="info">2–6 Personen · ab 5 Runden · auch solo</p>
           </div>
@@ -296,6 +314,7 @@ function Product() {
             ))}
           </div>
         </section>
+        <Arena />
         <Try />
         <section id="kaufen">
           <small>Die gedruckte Ausgabe</small>

@@ -251,7 +251,7 @@ test("piece and colour comparison previews trim and applies to print", async ({
   await page.evaluate(() => document.fonts.ready);
   const front = page.locator(".modern-pair svg").first();
   await expect(front).toHaveAttribute("viewBox", "3 3 63 88");
-  await expect(page.locator(".sets [data-piece]")).toHaveCount(36);
+  await expect(page.locator(".sets [data-piece]")).toHaveCount(60);
   const title = front.locator("[data-centered]").first();
   await expect(title).toBeVisible();
   const delta = await title.evaluate((el) => {
@@ -333,4 +333,54 @@ test("numbered lessons, hint clearance and illustrated choice explanation", asyn
   await expect(pair.locator("[data-from=d4][data-to=f5]")).toHaveCount(1);
   await page.getByLabel("Content language").selectOption("en");
   await expect(pair).toContainText("jump");
+});
+test("menu, illustrated title bars and five piece sets", async ({ page }) => {
+  await expect(
+    page.getByRole("link", { name: "Spielen", exact: true }),
+  ).toHaveAttribute("href", "./spiel/#spielen");
+  await expect(
+    page.getByRole("link", { name: "Regeln", exact: true }),
+  ).toHaveAttribute("href", "./spiel/#regeln");
+  await page.goto("/#design");
+  await expect(page.locator("[data-set]")).toHaveCount(5);
+  for (const set of ["pals", "royal"])
+    await page.locator('[data-set="' + set + '"]').click();
+  for (const side of ["question", "solution"]) {
+    await expect(page.locator('.turn [data-side="' + side + '"]')).toHaveCount(
+      3,
+    );
+    for (const header of await page.locator(".turn [data-card-header]").all()) {
+      const offsets = await header.evaluate((el) =>
+        ["[data-brand-icon]", "[data-brand-name]", "[data-score-band]"].map(
+          (selector) => {
+            const b = el.querySelector(selector)!.getBoundingClientRect();
+            return b.top + b.height / 2;
+          },
+        ),
+      );
+      expect(Math.max(...offsets) - Math.min(...offsets)).toBeLessThan(3);
+    }
+    await page.locator(".turn").first().click();
+  }
+});
+test("mobile solo and shared asynchronous result", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto("/spiel/#spielen");
+  await page.getByText("Einzelspieler", { exact: true }).click();
+  const arena = page.locator("#spielen");
+  for (let i = 0; i < 5; i++) {
+    await arena.locator('[aria-label^="a1 "]').click();
+    await arena.getByText(/Antwort bestätigen/).click();
+    await arena
+      .getByText(i === 4 ? "Ergebnis" : "Weiter", { exact: true })
+      .click();
+  }
+  const link = await arena.getByLabel("Einladungslink").inputValue();
+  expect(link).toMatch(/#spielen\/v1\/\d+\/00000$/);
+  await page.goto(link);
+  await arena.getByText("Herausforderung annehmen").click();
+  await expect(arena.locator(".score")).toContainText("Runde 1/5");
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(360);
 });

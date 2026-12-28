@@ -261,3 +261,87 @@ details {
     display: none;
   }
 }
+header .logo {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+.logo img {
+  height: 1.75em;
+  margin-right: 0.24em;
+}
+.arena {
+  background: #eee9fc;
+  border-radius: 26px;
+  margin: 40px 0 0;
+  padding: 5%;
+}
+.arena small {
+  color: #52318f;
+}
+.arena .fine {
+  font-size: 13px;
+  color: #514765;
+}
+.arena input,
+.arena select {
+  padding: 10px;
+  border: 1px solid #c8bade;
+  font: inherit;
+  border-radius: 10px;
+  max-width: 100%;
+  min-width: 0;
+}
+.arena input {
+  flex: 1 1 200px;
+}
+.arena label {
+  display: block;
+  text-align: center;
+  margin: 15px auto 0;
+}
+.arena .score {
+  font-weight: bold;
+  font-size: 15px;
+  color: #503084;
+}
+.match {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5%;
+  align-items: center;
+}
+.match h2 {
+  font-size: clamp(25px, 3vw, 38px);
+}
+.match > div {
+  min-width: 0;
+}
+.arena p {
+  max-width: 75ch;
+}
+#regeln p a {
+  text-decoration: underline;
+}
+@media (max-width: 750px) {
+  .match {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .arena {
+    padding: 22px 5%;
+  }
+  .arena button {
+    font-size: 14px;
+    padding: 9px 13px;
+    min-height: 44px;
+  }
+  .arena .controls {
+    gap: 6px;
+    margin: 10px 0;
+  }
+  .match p,
+  .match h2 {
+    margin: 10px 0;
+  }
+}

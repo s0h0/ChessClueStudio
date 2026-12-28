@@ -289,3 +289,29 @@ it("reopens only the layout review of renumbered cards", () => {
   expect(after.cards[1].approved).toBe(false);
   expect(after.cards[1].checks).toEqual(["Chess"]);
 });
+import { challenge, invite, lesson, score } from "../src/match";
+import { Chess } from "chess.js";
+it("scores 32 mirrored matches and verifies the legal check evasion", () => {
+  for (let seed = 0; seed < 32; seed++) {
+    const tasks = Array.from({ length: 5 }, (_, i) => lesson(seed, i));
+    expect(
+      score(
+        seed,
+        tasks.map((t) => t.target),
+      ),
+    ).toBe(15);
+    expect(score(seed, Array(5).fill("a1"))).toBe(0);
+    const game = new Chess(tasks[3].board.fen);
+    expect(game.inCheck()).toBe(true);
+    expect(
+      game
+        .moves({ verbose: true })
+        .filter((m) => m.piece === "b")
+        .map((m) => m.to),
+    ).toEqual([tasks[3].target]);
+  }
+  expect(challenge("#spielen/v1/17/10101")).toEqual({ seed: 17, points: 9 });
+  expect(challenge("#spielen/v1/33/10101")).toBeUndefined();
+  expect(challenge("#spielen/v1/17/101011")).toBeUndefined();
+  expect(invite("#spielen/live/../../")).toBeUndefined();
+});

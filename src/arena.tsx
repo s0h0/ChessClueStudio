@@ -1,0 +1,400 @@
+import { useEffect, useRef, useState } from "react";
+import { UserRound, Users, Copy, ArrowRight } from "lucide-react";
+import { empty, originalLook, type Appearance, pieceStyles } from "./model";
+import { lesson, score, invite, challenge, rounds } from "./match";
+import { connect } from "./live";
+import { Diagram } from "./board";
+const palette = empty().layout.palette;
+function share(hash: string) {
+  return location.href.split("#")[0] + hash;
+}
+function LinkBox({ url }: { url: string }) {
+  const [msg, note] = useState("Link kopieren");
+  return (
+    <div className="controls">
+      <input
+        aria-label="Einladungslink"
+        readOnly
+        value={url}
+        onFocus={(e) => e.target.select()}
+      />
+      <button
+        onClick={async () => {
+          try {
+            await navigator.clipboard.writeText(url);
+            note("Kopiert");
+          } catch {
+            note("Link markieren und kopieren");
+          }
+        }}
+      >
+        <Copy size={17} />
+        {msg}
+      </button>
+    </div>
+  );
+}
+type Mode =
+  "menu" | "solo" | "challenge" | "waiting" | "live" | "finished" | "failed";
+export function Arena() {
+  const [hash, setHash] = useState(location.hash),
+    [mode, change] = useState<Mode>("menu"),
+    [seed, deal] = useState(0),
+    [room, setRoom] = useState(""),
+    [index, next] = useState(0),
+    [answers, setAnswers] = useState<string[]>([]),
+    [other, remote] = useState<string[]>([]),
+    [picked, pick] = useState(""),
+    [hint, show] = useState(false),
+    [lost, disconnect] = useState(false),
+    [pieces, style] = useState<Appearance["pieces"]>("pals");
+  const link = useRef<ReturnType<typeof connect> | null>(null);
+  const rival = challenge(hash),
+    guest = invite(hash);
+  useEffect(() => {
+    function sync() {
+      if (location.hash.startsWith("#spielen/")) {
+        link.current?.close();
+        change("menu");
+        setHash(location.hash);
+        document.getElementById("spielen")?.scrollIntoView();
+      }
+    }
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => {
+      window.removeEventListener("hashchange", sync);
+      link.current?.close();
+    };
+  }, []);
+  function reset() {
+    link.current?.close();
+    link.current = null;
+    setRoom("");
+    next(0);
+    setAnswers([]);
+    remote([]);
+    pick("");
+    show(false);
+    disconnect(false);
+  }
+  function exit() {
+    reset();
+    change("menu");
+    setHash("#spielen");
+    history.replaceState(null, "", "#spielen");
+  }
+  function start(live: boolean, compare = false) {
+    reset();
+    const number =
+      compare && rival
+        ? rival.seed
+        : crypto.getRandomValues(new Uint8Array(1))[0] % 32;
+    deal(number);
+    if (!live) {
+      change(compare ? "challenge" : "solo");
+      return;
+    }
+    change("waiting");
+    const id = guest || crypto.randomUUID().replaceAll("-", "");
+    link.current = connect(
+      id,
+      !guest,
+      number,
+      () => setRoom(id),
+      (message) => {
+        if (message.type === "start") {
+          deal(message.seed);
+          change("live");
+        } else if (message.type === "answer")
+          remote((old) => [...old, message.square]);
+        else disconnect(true);
+      },
+      () => {
+        disconnect(true);
+        change((old) => (old === "waiting" ? "failed" : old));
+      },
+    );
+  }
+  const t = lesson(seed, index),
+    mine = answers[index],
+    theirs = other[index],
+    live = mode === "live",
+    done = !!mine && (!live || !!theirs);
+  const board = {
+    ...t.board,
+    marks: done
+      ? t.marks
+      : picked
+        ? [
+            {
+              from: picked,
+              shape: "square" as const,
+              role: "focus" as const,
+              stage: 0,
+            },
+          ]
+        : [],
+  };
+  const total = score(seed, answers),
+    against =
+      other.length === rounds
+        ? score(seed, other)
+        : mode === "finished" && rival?.seed === seed
+          ? rival.points
+          : undefined;
+  const playing = mode === "solo" || mode === "challenge" || live;
+  const url = share(
+    "#spielen/v1/" +
+      seed +
+      "/" +
+      answers.map((a, i) => Number(a === lesson(seed, i).target)).join(""),
+  );
+  return (
+    <section id="spielen" className="arena">
+      <small>ChessClue · 5 Aufgaben · 15 Punkte</small>
+      {mode === "menu" && (
+        <>
+          <h2>
+            {guest
+              ? "Zum Live-Duell eingeladen"
+              : rival
+                ? "Du wurdest herausgefordert!"
+                : "Wie möchtest du spielen?"}
+          </h2>
+          <p>
+            Wähle das passende Feld. Von Runde zu Runde steigt der Wert um einen
+            Punkt. Es zählt der erste bestätigte Versuch.
+          </p>
+          <div className="controls">
+            {rival && (
+              <button className="cta" onClick={() => start(false, true)}>
+                Herausforderung annehmen
+              </button>
+            )}
+            {!guest && !rival && (
+              <button className="cta" onClick={() => start(false)}>
+                <UserRound />
+                Einzelspieler
+              </button>
+            )}
+            {!rival && (
+              <button
+                className={guest ? "cta" : ""}
+                onClick={() => start(true)}
+              >
+                <Users />
+                {guest ? "Duell beitreten" : "Online-Duell erstellen"}
+              </button>
+            )}
+            {(guest || rival) && (
+              <button onClick={exit}>Andere Spielmodi</button>
+            )}
+          </div>
+          <p className="fine">
+            Solo kannst du anschließend einen Vergleichslink teilen. Im
+            Live-Duell verbindet PeerJS Cloud zwei Browser über WebRTC. Dabei
+            können Verbindungsdienste und Mitspieler deine IP-Adresse sehen.
+            Teile die Einladung nur mit vertrauten Personen.
+          </p>
+        </>
+      )}
+      {mode === "waiting" && (
+        <>
+          <h2>{room ? "Lade jemanden ein" : "Verbindung wird aufgebaut …"}</h2>
+          {room && (
+            <>
+              <p>
+                Öffnet den Link auf dem zweiten Gerät. Lass diesen Tab offen.
+                Sobald die andere Person beitritt, startet ihr gemeinsam.
+              </p>
+              <LinkBox url={share("#spielen/live/" + room)} />
+            </>
+          )}
+          <button onClick={exit}>Abbrechen</button>
+        </>
+      )}
+      {mode === "failed" && (
+        <>
+          <h2>Keine Verbindung</h2>
+          <p>
+            Der Raum ist nicht erreichbar. Prüft den Link und lasst beide Seiten
+            geöffnet. Alternativ könnt ihr eure Ergebnisse per Link vergleichen.
+          </p>
+          <div className="controls">
+            <button onClick={() => start(true)}>Erneut versuchen</button>
+            <button onClick={() => start(false)}>Solo starten</button>
+            <button onClick={exit}>Zurück</button>
+          </div>
+        </>
+      )}
+      {playing && (
+        <div className="match">
+          <div>
+            <p className="score">
+              Runde {index + 1}/5 · {index + 1} {index ? "Punkte" : "Punkt"} ·
+              Du {score(seed, answers.slice(0, index + Number(done)))}{" "}
+              {live &&
+                " · Gegenüber " +
+                  score(seed, other.slice(0, index + Number(done)))}
+            </p>
+            <h2>{t.q}</h2>
+            <p>{board.kind === "teaching" ? "Übungsbild" : "Weiß am Zug"}</p>
+            <div aria-live="polite">
+              {done ? (
+                <>
+                  <p>
+                    <strong>
+                      {mine === t.target
+                        ? "Richtig!"
+                        : "Lösung: " + t.target + "."}
+                    </strong>{" "}
+                    {t.why}
+                  </p>
+                  {live && <p>Gegenüber hat {theirs} gewählt.</p>}
+                </>
+              ) : mine ? (
+                <p>Antwort gesendet. Warte auf die andere Person …</p>
+              ) : (
+                <>
+                  <div className="controls">
+                    <button
+                      className="cta"
+                      disabled={!picked}
+                      onClick={() => {
+                        if (live && !link.current?.send(picked)) {
+                          disconnect(true);
+                          return;
+                        }
+                        setAnswers([...answers, picked]);
+                      }}
+                    >
+                      Antwort bestätigen {picked}
+                    </button>
+                    {!live && (
+                      <button aria-pressed={hint} onClick={() => show(!hint)}>
+                        Hinweis
+                      </button>
+                    )}
+                  </div>
+                  {hint && <p>{t.hint}</p>}
+                </>
+              )}
+              {lost && (other.length < rounds || answers.length < rounds) && (
+                <p role="alert">
+                  Verbindung beendet. Du kannst dieselben Aufgaben allein
+                  beenden.
+                </p>
+              )}
+            </div>
+            <div className="controls">
+              {lost && (other.length < rounds || answers.length < rounds) ? (
+                <button
+                  onClick={() => {
+                    link.current?.close();
+                    disconnect(false);
+                    remote([]);
+                    change("solo");
+                  }}
+                >
+                  Solo fortsetzen
+                </button>
+              ) : (
+                done && (
+                  <button
+                    className="cta"
+                    onClick={() => {
+                      if (index === rounds - 1) {
+                        change("finished");
+                        link.current?.close();
+                      } else {
+                        next(index + 1);
+                        pick("");
+                        show(false);
+                      }
+                    }}
+                  >
+                    {index === rounds - 1 ? "Ergebnis" : "Weiter"}{" "}
+                    <ArrowRight size={17} />
+                  </button>
+                )
+              )}
+              <button onClick={exit}>Beenden</button>
+            </div>
+          </div>
+          <div>
+            <svg
+              className="demo"
+              viewBox="-.72 -.03 8.78 8.78"
+              aria-label="Spielbrett"
+            >
+              <Diagram
+                board={board}
+                style={{ ...originalLook, pieces }}
+                palette={palette}
+                select={(s) => {
+                  if (!mine) pick(s);
+                }}
+                externalCoordinates
+              />
+            </svg>
+            <label>
+              Figuren{" "}
+              <select
+                value={pieces}
+                onChange={(e) => style(e.target.value as Appearance["pieces"])}
+              >
+                {pieceStyles.map((v, i) => (
+                  <option value={v} key={v}>
+                    {
+                      [
+                        "Klassisch",
+                        "Silhouette",
+                        "Facette",
+                        "Brettfreunde",
+                        "Zauberhof",
+                      ][i]
+                    }
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+        </div>
+      )}
+      {mode === "finished" && (
+        <>
+          <h2>
+            {against === undefined
+              ? "Runde geschafft"
+              : total === against
+                ? "Unentschieden"
+                : total > against
+                  ? "Gewonnen!"
+                  : "Duell beendet"}
+          </h2>
+          <p>
+            Du hast <b>{total} von 15 Punkten</b> erreicht.{" "}
+            {against !== undefined && "Gegenüber: " + against + " Punkte."}
+          </p>
+          <ol>
+            {answers.map((a, i) => (
+              <li key={i}>
+                {lesson(seed, i).q} ·{" "}
+                {a === lesson(seed, i).target
+                  ? "✓ " + a
+                  : a + " → " + lesson(seed, i).target}
+              </li>
+            ))}
+          </ol>
+          <p>
+            Fordere jemanden mit denselben Aufgaben heraus. Der Link enthält
+            deine Rundenergebnisse.
+          </p>
+          <LinkBox url={url} />
+          <button onClick={exit}>Neue Partie</button>
+        </>
+      )}
+    </section>
+  );
+}

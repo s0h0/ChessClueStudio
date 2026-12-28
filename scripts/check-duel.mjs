@@ -1,0 +1,60 @@
+import { chromium } from "playwright";
+import assert from "node:assert/strict";
+const b = await chromium.launch();
+const url = "http://127.0.0.1:4176/spiel/";
+const pages = [
+  await b.newPage({ viewport: { width: 360, height: 800 } }),
+  await b.newPage(),
+];
+const [a, c] = pages;
+for (const p of pages) {
+  p.setDefaultTimeout(28000);
+  p.on("pageerror", (e) => console.log(e.message.slice(0, 120)));
+  p.on("console", (e) => {
+    if (e.type() === "error") console.log(e.text().slice(0, 110));
+  });
+}
+try {
+  await a.goto(url + "#spielen");
+  await a.getByText("Online-Duell erstellen").click();
+  const invitation = await a.getByLabel("Einladungslink").inputValue();
+  await c.goto(invitation);
+  await c.getByText("Duell beitreten").click();
+  for (const p of pages) await p.locator(".match").waitFor();
+  console.log("connected");
+  for (let i = 0; i < 5; i++) {
+    assert.equal(
+      await a.locator(".match h2").innerText(),
+      await c.locator(".match h2").innerText(),
+    );
+    for (const p of pages) {
+      await p.locator('.arena [aria-label^="a1 "]').click();
+      await p.getByText("Antwort bestätigen", { exact: false }).click();
+      if (p === a) await p.getByText(/Antwort gesendet/).waitFor();
+    }
+    for (const p of pages) {
+      await p.getByText(/Gegenüber hat/).waitFor();
+      await p
+        .getByRole("button", {
+          name: i === 4 ? "Ergebnis" : "Weiter",
+          exact: true,
+        })
+        .click();
+    }
+    console.log("round", i + 1);
+  }
+  for (const p of pages)
+    await p.getByText("Unentschieden", { exact: true }).waitFor();
+  console.log("completed");
+} finally {
+  for (const p of pages)
+    console.log(
+      (
+        await p
+          .locator("#spielen")
+          .innerText()
+          .catch(() => "")
+      ).slice(0, 112),
+    );
+  await b.close();
+}

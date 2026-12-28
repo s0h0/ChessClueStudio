@@ -1,7 +1,13 @@
 import { z } from "zod";
 import { hash } from "../quality/audit.ts";
 import type { Card } from "../model.ts";
-import { missions, policy, byId, type Mission } from "./catalogue.ts";
+import {
+  checkpointForms,
+  missions,
+  policy,
+  byId,
+  type Mission,
+} from "./catalogue.ts";
 
 const attempt = z.strictObject({
   id: z.string(),
@@ -82,9 +88,8 @@ function valid(a: Attempt, m: Mission) {
   );
 }
 export function form(m: Mission, run: number, size = policy.size) {
-  const pool = tasks(m).filter((c) => c.learning!.activity === "checkpoint");
-  const start = (run % Math.max(1, Math.floor(pool.length / size))) * size;
-  return pool.slice(start, start + size);
+  const forms = checkpointForms(tasks(m), size);
+  return forms[run % forms.length] ?? [];
 }
 export function passed(
   m: Mission,
@@ -213,16 +218,29 @@ export function plan(m: Mission, h: Attempt[]) {
   }
   throw Error("Mission definition is incomplete");
 }
+function skill(m: Mission, c: Card) {
+  return m.skills.length ? c.learning!.cue.toUpperCase() : m.id;
+}
+export function weakness(m: Mission, h: Attempt[]) {
+  const missed = new Map<string, Set<string>>();
+  for (const a of h) {
+    if (a.kind === "example" || a.kind === "hint" || !valid(a, m)) continue;
+    const key = skill(m, byId.get(a.id)!);
+    if (!a.correct || a.hinted) {
+      missed.delete(key);
+      missed.set(key, new Set());
+    } else if (missed.get(key)?.add(a.id).size === 2) missed.delete(key);
+  }
+  return [...missed.keys()].at(-1);
+}
 export function training(m: Mission, h: Attempt[]) {
-  const recent = h.filter(
-    (a) => a.objective === m.id && a.kind !== "example" && a.kind !== "hint",
+  const weak = weakness(m, h);
+  const practice = tasks(m).filter(
+    (c) =>
+      c.learning!.activity === "practice" && (!weak || weak === skill(m, c)),
   );
-  const weak = recent.filter((a) => !a.correct || a.hinted).at(-1);
-  const cue = weak && byId.get(weak.id)?.learning?.cue.toUpperCase();
-  const practice = tasks(m).filter((c) => c.learning!.activity === "practice");
-  const matching = practice.filter(
-    (c) => c.learning!.cue.toUpperCase() === cue && c.id !== weak?.id,
-  );
-  const pool = matching.length ? matching : practice;
-  return pool[recent.filter((a) => a.kind === "training").length % pool.length];
+  const recent = h.filter((a) => a.objective === m.id).map((a) => a.id);
+  return practice.sort(
+    (a, b) => recent.lastIndexOf(a.id) - recent.lastIndexOf(b.id),
+  )[0];
 }

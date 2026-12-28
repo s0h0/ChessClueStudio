@@ -16,6 +16,7 @@ export function Editor({
   c,
   lang,
   change,
+  stale,
   blockers,
   review,
 }: {
@@ -23,6 +24,7 @@ export function Editor({
   c: Card;
   lang: string;
   change: (f: (card: Card) => void, preserve?: boolean) => void;
+  stale?: boolean;
   blockers?: string[];
   review: boolean;
 }) {
@@ -335,10 +337,16 @@ export function Editor({
         )}
         <details open={review}>
           <summary>Independent review · {c.checks.length}/5</summary>
+          {stale && (
+            <button onClick={() => change(() => {}, true)}>
+              Clear stale reviews
+            </button>
+          )}
           {reviews.map((r) => (
             <label key={r}>
               <input
                 type="checkbox"
+                disabled={stale}
                 checked={c.checks.includes(r)}
                 onChange={() =>
                   change((d) => {

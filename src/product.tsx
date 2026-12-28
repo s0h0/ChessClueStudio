@@ -1,4 +1,7 @@
-import { Academy } from "./learning/Academy";
+import { lazy, Suspense } from "react";
+const Academy = lazy(() =>
+  import("./learning/Academy").then((m) => ({ default: m.Academy })),
+);
 import { Arena } from "./arena";
 import unicorn from "./assets/unicorn.png";
 import { useEffect, useState } from "react";
@@ -305,7 +308,9 @@ function Website() {
     return () => window.removeEventListener("hashchange", sync);
   }, []);
   return route === "#learn" || route === "#train" ? (
-    <Academy train={route === "#train"} />
+    <Suspense fallback={<p role="status">ChessClue Academy …</p>}>
+      <Academy train={route === "#train"} />
+    </Suspense>
   ) : (
     <Product />
   );

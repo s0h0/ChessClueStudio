@@ -1,3 +1,4 @@
+import { checkpointForms } from "../learning/catalogue.ts";
 import { sha256 } from "@noble/hashes/sha2.js";
 import { bytesToHex } from "@noble/hashes/utils.js";
 import { issues, parse, reviews, type Project, type Card } from "../model.ts";
@@ -412,13 +413,14 @@ export function audit(
           "Insufficient distinct checkpoints",
           "Supply two varied forms.",
         );
-      for (let i = 0; i < 2; i++)
+      const forms = checkpointForms(
+        m?.items.flatMap((item) => cards.filter((c) => c.id === item)) ?? [],
+      );
+      for (const form of forms)
         if (
+          form.length !== policy.size ||
           m?.skills.some(
-            (s) =>
-              !cp
-                .slice(i * policy.size, (i + 1) * policy.size)
-                .some((c) => c.learning!.cue.toUpperCase() === s),
+            (s) => !form.some((c) => c.learning!.cue.toUpperCase() === s),
           )
         )
           report(
@@ -469,8 +471,8 @@ export function audit(
         x.severity,
       );
     if (
-      c.approved &&
-      (!reviews.every((r) => c.checks.includes(r)) ||
+      (c.approved && !reviews.every((r) => c.checks.includes(r))) ||
+      ((c.approved || c.checks.length > 0) &&
         c.reviewFingerprint !== fingerprints.get(c.id))
     )
       report(

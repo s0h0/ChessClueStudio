@@ -152,7 +152,7 @@ const steps = [
   "e63",
   "c44",
   "h32",
-  "f53",
+  "f51",
   "d34",
   "b51",
   "g42",
@@ -215,18 +215,21 @@ steps.forEach((v, i) => {
     ],
     loc(
       line.de + " Zähle ab dem Nachbarfeld nach " + de + " bis " + n + ".",
-      line.en + " Count " + n + " to the " + en + " from the ring.",
+      line.en +
+        " From the ring, move " +
+        en +
+        " " +
+        n +
+        (n === 1 ? " square." : " squares."),
     ),
   );
-  academy.cards
-    .at(-1)!
-    .back[0].marks.push({
-      from: start,
-      to: target,
-      shape: "arrow",
-      role: "solution",
-      stage: 4,
-    });
+  academy.cards.at(-1)!.back[0].marks.push({
+    from: start,
+    to: target,
+    shape: "arrow",
+    role: "solution",
+    stage: 4,
+  });
 });
 for (const black of [false, true]) {
   const m = mission(
@@ -284,7 +287,9 @@ for (const black of [false, true]) {
           "-Linie und die " +
           r +
           ". Reihe. " +
-          m.intro.de.split(". ").at(-1),
+          (black
+            ? "Zähle die Reihen von oben."
+            : "Zähle die Reihen von unten."),
         "At " +
           t +
           ", the " +
@@ -292,7 +297,9 @@ for (const black of [false, true]) {
           "-file meets rank " +
           r +
           ". " +
-          m.intro.en.split(". ").at(-1),
+          (black
+            ? "Count ranks from the top."
+            : "Count ranks from the bottom."),
       ),
     );
   });
@@ -310,22 +317,34 @@ for (const set of ["KQR", "BNP"]) {
     ),
     [...set],
   );
-  const places =
-    "d4 f6 c3 b5 g4 d7 a3 f2 c6 h4 e3 a7 b2 f5 d1 c5 h8 g2 b7".split(" ");
+  const places = (
+    set === "KQR"
+      ? "d4 f6 c3 b5 g4 d7 a3 f2 c6 h4 e3 a7 b2 f5 d1 c5 h8 g2 b7"
+      : "a4 b6 h5 e2 f3 g5 c2 a6 d4 b3 c7 g4 h2 d6 a5 f7 b4 g3 e4"
+  ).split(" ");
   places.forEach((t, i) => {
-    const symbol = set[i % 3],
+    const symbol =
+        i < 9
+          ? set[i % 3]
+          : (set === "KQR" ? "KQRKQRKQRK" : "PNBBNPNBPB")[i - 9],
       dark = i % 2 === 1,
       code = dark ? symbol.toLowerCase() : symbol;
     const cells: Record<string, string> = { [t]: code };
     if (i >= 3)
-      for (const [j, key] of [...(i >= 9 && set === "BNP" ? "KQRBNP" : set)]
+      for (const [j, key] of [...(i >= 8 && set === "BNP" ? "KQRBNP" : set)]
         .filter((k) => k !== symbol)
         .entries()) {
         const square = places[(i + 2 + j * 3) % places.length];
         cells[square] = dark ? key.toLowerCase() : key;
       }
     const b = diagram(cells);
-    if (i >= 9 && i % 3 === 0) b.orientation = "black";
+    if (
+      (set === "KQR"
+        ? [7, 10, 12, 14, 16, 17]
+        : [8, 9, 11, 13, 16, 17]
+      ).includes(i)
+    )
+      b.orientation = "black";
     const [de, en, feature, shape] = pieces[symbol];
     add(
       m,
@@ -335,7 +354,7 @@ for (const set of ["KQR", "BNP"]) {
       "identify",
       code,
       t,
-      loc("Welche Figur ist das? Suche: " + de + ".", "Find the " + en + "."),
+      loc("Finde die Figur: " + de + ".", "Find the " + en + "."),
       [
         loc(
           "Vergleiche die Formen über dem Sockel.",
@@ -354,3 +373,10 @@ for (const set of ["KQR", "BNP"]) {
   });
 }
 export const byId = new Map(academy.cards.map((c) => [c.id, c]));
+
+export function checkpointForms(cards: Card[], size = policy.size) {
+  const pool = cards.filter((c) => c.learning?.activity === "checkpoint");
+  return Array.from({ length: Math.ceil(pool.length / size) }, (_, i) =>
+    pool.slice(i * size, (i + 1) * size),
+  );
+}

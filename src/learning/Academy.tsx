@@ -13,9 +13,10 @@ import {
 import unicorn from "../assets/unicorn.png";
 import { Diagram } from "../board";
 import { originalLook, type Card } from "../model";
-import { audit } from "../quality/audit";
+import { audit, hash } from "../quality/audit";
 import { correct } from "../quality/rules";
 import {
+  byId,
   academy,
   missions,
   pieces,
@@ -30,6 +31,8 @@ import {
   plan,
   record,
   states,
+  weakness,
+  progressKey,
   training,
   type Attempt,
 } from "./mastery";
@@ -109,16 +112,18 @@ function Lesson({
       stage: 0,
     });
   function squareLabel(s: string, p: string) {
+    const visualIndex =
+      b.orientation === "white" ? position(s) : 63 - position(s);
     const ring = b.marks[0]?.from === s;
     const feature = pieces[p.toUpperCase()];
     return [
-      b.coordinates
+      b.coordinates && !(test && c.learning!.rule === "coordinate")
         ? s
         : t("Zeile ", "Row ") +
-          (1 + Math.floor(position(s) / 8)) +
+          (1 + Math.floor(visualIndex / 8)) +
           ", " +
           t("Platz ", "place ") +
-          ((position(s) % 8) + 1),
+          ((visualIndex % 8) + 1),
       ring ? t("Kreis", "ring") : "",
       feature ? feature[lang === "de" ? 2 : 3] : "",
       s === selected ? t("gewählt", "selected") : "",
@@ -194,6 +199,18 @@ function Lesson({
                     : t("Fast! Schau noch einmal.", "Take another look.")}
               </strong>
               <p>{c.explanation[lang]}</p>
+              {c.learning!.rule === "direction" && (
+                <p>
+                  {squareLabel(b.marks[0].from, ".")} → {t("Ziel", "Goal")}{" "}
+                  {squareLabel(target, ".")}
+                </p>
+              )}
+              {result === false && (
+                <p>
+                  {t("Deine Wahl", "Your choice")} ·{" "}
+                  {squareLabel(selected, ".")}
+                </p>
+              )}
               {c.learning!.rule !== "direction" && (
                 <span>
                   {t("Zielfeld", "Target")} {target}
@@ -292,12 +309,27 @@ export function Academy({ train }: { train: boolean }) {
   useEffect(() => {
     try {
       set(local.read());
+      const sync = (e: StorageEvent) => {
+        if (e.key === progressKey || e.key === null) {
+          try {
+            set(local.read());
+            map();
+          } catch {
+            warn(true);
+          }
+        }
+      };
+      window.addEventListener("storage", sync);
+      return () => window.removeEventListener("storage", sync);
     } catch {
       warn(true);
     }
   }, []);
   useEffect(() => {
-    map();
+    if (train && targetTraining.current >= 0) {
+      begin(targetTraining.current, true);
+      targetTraining.current = -1;
+    } else map();
   }, [train]);
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -310,6 +342,12 @@ export function Academy({ train }: { train: boolean }) {
     set(h);
     if (!error)
       try {
+        const current = local.read();
+        if (hash(current) !== hash(history)) {
+          set(current);
+          map();
+          return;
+        }
         local.save(h);
       } catch {
         warn(true);
@@ -323,14 +361,24 @@ export function Academy({ train }: { train: boolean }) {
     window.scrollTo(0, 0);
   }
   const info = status[active];
+  const resultTitle = useRef<HTMLHeadingElement>(null);
+  const targetTraining = useRef(-1);
+  useEffect(() => {
+    if (active >= 0 && !step) resultTitle.current?.focus();
+  }, [active, step]);
+  const answers = history.filter(
+    (a) =>
+      a.kind === "checkpoint" &&
+      a.objective === missions[active]?.id &&
+      a.run === info?.run - 1,
+  );
+  const unaided = answers.filter((a) => a.correct && !a.hinted);
+  const missing = missions[active]?.skills.filter(
+    (key) =>
+      !unaided.some((a) => byId.get(a.id)?.learning?.cue.toUpperCase() === key),
+  );
   const success = info && passed(missions[active], history, info.run - 1);
-  const weak = (m: Mission) =>
-    history.some(
-      (a) =>
-        a.objective === m.id &&
-        a.kind !== "example" &&
-        (!a.correct || a.hinted),
-    );
+  const weak = (m: Mission) => !!weakness(m, history);
   return (
     <div className="academy">
       <header>
@@ -487,10 +535,11 @@ export function Academy({ train }: { train: boolean }) {
               </section>
             )}
             <p>
-              {t(
-                "Dein Fortschritt bleibt in diesem Browser. Für jedes neue Feldrätsel ohne Hilfe gibt es 5 XP. Sterne gibt es nur für bestandene Prüfungen.",
-                "Progress stays in this browser. Each new task solved without hints earns 5 XP. Pass a checkpoint for a star.",
-              )}
+              {!error &&
+                t(
+                  "Dein Fortschritt bleibt in diesem Browser. Für jedes neue Feldrätsel ohne Hilfe gibt es 5 XP. Sterne gibt es nur für bestandene Prüfungen.",
+                  "Progress stays in this browser. Each new task solved without hints earns 5 XP. Pass a checkpoint for a star.",
+                )}
             </p>
             <button
               onClick={() => {
@@ -541,13 +590,29 @@ export function Academy({ train }: { train: boolean }) {
             ) : (
               <section className="celebrate">
                 <img src={unicorn} alt="" />
-                <h1>
+                <h1 ref={resultTitle} tabIndex={-1}>
                   {train
                     ? t("Gut geübt!", "Nice practice!")
                     : success
                       ? "★ " + badge[active]
                       : t("Noch eine Runde", "Another round")}
                 </h1>
+                {!train && (
+                  <p>
+                    {unaided.length}/{policy.size}{" "}
+                    {t("ohne Hilfe richtig.", "correct without hints.")}{" "}
+                    {answers.some((a) => a.hinted) &&
+                      t(
+                        "Mit Tipp zählt diese Runde als Übung.",
+                        "With hints this round counts as practice.",
+                      )}{" "}
+                    {!!missing?.length &&
+                      t("Übe noch: ", "Practise: ") +
+                        missing
+                          .map((s) => pieces[s][lang === "de" ? 0 : 1])
+                          .join(", ")}
+                  </p>
+                )}
                 <p>
                   {!train && !success
                     ? t(
@@ -570,6 +635,7 @@ export function Academy({ train }: { train: boolean }) {
                     <button
                       className="cta"
                       onClick={() => {
+                        targetTraining.current = active;
                         location.hash = "train";
                       }}
                     >

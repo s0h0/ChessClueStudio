@@ -167,3 +167,68 @@ describe("revision aware progression", () => {
     expect(training(missions[3], h2).learning!.cue.toUpperCase()).toBe("K");
   });
 });
+import { weakness } from "../src/learning/mastery";
+it("requires fresh partial and legacy checks", () => {
+  const p = structuredClone(publicSamples),
+    c = p.cards[0];
+  c.checks = ["Chess"];
+  expect(audit(p).findings.some((f) => f.rule === "stale")).toBe(true);
+  c.reviewFingerprint = audit(p).fingerprints.get(c.id);
+  expect(audit(p).findings.some((f) => f.rule === "stale")).toBe(false);
+  c.question.de += "?";
+  expect(audit(p).findings.some((f) => f.rule === "stale")).toBe(true);
+});
+it("audits the actual item order rather than the project array", () => {
+  const path = structuredClone(missions),
+    m = path[3];
+  const sorted = m.items
+    .slice(9)
+    .sort((a, b) =>
+      byId
+        .get(a)!
+        .learning!.cue.toUpperCase()
+        .localeCompare(byId.get(b)!.learning!.cue.toUpperCase()),
+    );
+  m.items.splice(9, 10, ...sorted);
+  expect(
+    audit(academy, "academy", path).findings.some((f) => f.rule === "skills"),
+  ).toBe(true);
+});
+it("separates piece sets, balances directions and introduces distractors before assessment", () => {
+  for (const r of [0, 1]) {
+    const keys = form(missions[3], r).map((c) => c.answer.de);
+    expect(
+      form(missions[4], r).filter((c, i) => correct(c, [keys[i]])).length,
+    ).toBeLessThan(4);
+    expect(
+      new Set(form(missions[0], r).map((c) => c.learning!.cue.split(" ")[0]))
+        .size,
+    ).toBe(4);
+  }
+  for (const i of [3, 4])
+    for (const side of ["white", "black"]) {
+      const set = tasks(missions[i]).filter(
+        (c) => c.stage === "P5" && c.front[0].orientation === side,
+      );
+      expect(new Set(set.map((c) => c.learning!.cue.toUpperCase())).size).toBe(
+        3,
+      );
+    }
+  expect(
+    tasks(missions[4])[8].front[0].fen.split(" ")[0].match(/[a-z]/gi),
+  ).toHaveLength(6);
+  for (const c of academy.cards) {
+    expect(c.explanation.de).not.toContain("Reihe. Reihe");
+    expect(c.explanation.en).not.toMatch(/to the (up|down)/);
+  }
+});
+it("retires training recommendations only after varied unaided recovery", () => {
+  const m = missions[3],
+    h = [record(form(m, 0)[0], "checkpoint", false, false, 0)];
+  for (let i = 0; i < 2; i++) {
+    expect(weakness(m, h)).toBe("K");
+    h.push(record(training(m, h), "training", true, false, 0));
+  }
+  expect(weakness(m, h)).toBeUndefined();
+  expect(training(m, h).learning!.cue.toUpperCase()).not.toBe("K");
+});

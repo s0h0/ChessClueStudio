@@ -181,6 +181,14 @@ function App() {
       const c = d.cards.find((x) => x.id === id)!;
       const was = c.approved;
       f(c);
+      if (preserve && stale.has(c.id)) {
+        c.approved = false;
+        c.checks = [];
+        delete c.reviewFingerprint;
+        return;
+      }
+      if (preserve && c.checks.length)
+        c.reviewFingerprint = report.fingerprints.get(c.id);
       if (!was && c.approved) {
         const full = audit(p);
         if (
@@ -203,6 +211,7 @@ function App() {
   function load(d: Project) {
     if (dirty && !confirm("Discard unsaved changes and replace this project?"))
       return;
+    resetAudit();
     set(d);
     remember([]);
     pick("");
@@ -247,9 +256,12 @@ function App() {
     step("All stages");
     translated("Any language");
   }
-  const report = useAudit(p);
+  const { report, resetAudit } = useAudit(p);
   const blocking = report.findings.filter(
     (f) => f.severity === "blocker" && f.status !== "resolved",
+  );
+  const stale = new Set(
+    blocking.filter((f) => f.rule === "stale").map((f) => f.entity),
   );
   const invalid = new Map(
     p.cards.map((c) => [
@@ -405,6 +417,7 @@ function App() {
         c={card}
         lang={lang}
         change={edit}
+        stale={stale.has(card.id)}
         blockers={invalid.get(card.id)}
         review={tab === 3}
       />
@@ -1040,6 +1053,7 @@ function App() {
           onClick={() => {
             if (!dirty || confirm("Lock and discard unsaved changes?")) {
               revokeDownloads();
+              resetAudit();
               set(empty());
               remember([]);
               password("");

@@ -8,7 +8,12 @@ export function useAudit(p: Project) {
   useEffect(() => {
     last.current = report;
   }, [report]);
-  return report;
+  return {
+    report,
+    resetAudit: () => {
+      last.current = undefined;
+    },
+  };
 }
 export function Dashboard({
   report,

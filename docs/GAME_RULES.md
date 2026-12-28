@@ -13,3 +13,16 @@ Shuffle card edition illustrates question-side-up piles, answer checking and col
 ChessClue differentiator: deck-relative 1–5 point scale across chess proficiency and topics; equal opportunities, not guaranteed equal success.
 ## Product requirements
 Print short rules insert, points and deck identification on both card sides; no answer leakage. Maintain rules version, mode, rounds, deck assignment, hint policy, scoring and tie policy separately from exercise schema. Phase 1 print rules and cards only; digital rules engine later. Playtest mixed ages, club and solo; measure duration, clarity, score distributions and deck balance before finalizing.
+
+## Action cards (approved concept; provisional rules)
+Optional separate action deck or marked inserts in question decks. Start with one action draw per player per five-round cycle; action draws do not replace scheduled question turns. If an insert is drawn, resolve it and draw a question. No stacking multipliers, no negative points or loss of earned cards. Discard after use.
+- Double points: place the action card sideways in the solved pile as a visible reminder; double the next correctly answered own question, then discard. Expires at game end.
+- Extra draw: one bonus question from own deck; no recursive action draws.
+- Challenge next player: attempt the next player's drawn question after their attempt, without taking away their points; award bonus only if they missed it and the challenger answers correctly. Keep optional for mixed levels.
+- Gift a hint: offer an additional hint to another player under agreed scoring rules.
+- Together: solve one question jointly; award its points once to the shared pool in cooperative mode.
+Action cards have no intrinsic exercise points. Disable score-changing actions in balanced tournament mode by default.
+## Cooperative adventure
+Choose suitable individual decks, a shared target and fixed rounds. Rotate normally; correct answers add printed points to one shared pool. Discuss or offer hints as agreed; explain missed answers. Everyone wins if the target is reached by the final round. Example: four players, five rounds, target 40 points (provisional). Optional unicorn adventure map unlocks areas at shared milestones; no elimination. Test target calibration, action frequency and fairness with mixed ages.
+## Studio scope
+Support authoring and printing action cards as a distinct card kind with stable ID, localized effect text, trigger, duration, target and applicable modes. Keep game rules separate from exercise scoring. Digital rules execution is future scope.

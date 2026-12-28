@@ -1,3 +1,4 @@
+import { FeedbackSession, CardFeedback } from "./feedback";
 import { lazy, Suspense } from "react";
 const Academy = lazy(() =>
   import("./learning/Academy").then((m) => ({ default: m.Academy })),
@@ -101,6 +102,7 @@ function Try() {
             </p>
           )}
         </div>
+        <CardFeedback id={"trial." + index} />
       </div>
       <svg
         className="demo"
@@ -315,4 +317,8 @@ function Website() {
     <Product />
   );
 }
-createRoot(document.getElementById("game")!).render(<Website />);
+createRoot(document.getElementById("game")!).render(
+  <FeedbackSession>
+    <Website />
+  </FeedbackSession>,
+);

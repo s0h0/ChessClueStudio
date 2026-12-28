@@ -1,3 +1,4 @@
+import { CardFeedback } from "./feedback";
 import { studyCards } from "./order";
 import { useState, useEffect } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -168,6 +169,7 @@ export function Design({
           })}
         </div>
       )}
+      <CardFeedback id={card.id} lang={lang} />
       {!solo && (
         <p>
           {de

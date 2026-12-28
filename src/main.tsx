@@ -1,3 +1,4 @@
+import { FeedbackSession, useClearFeedback } from "./feedback";
 import { Dashboard, useAudit } from "./quality/dashboard";
 import { audit } from "./quality/audit";
 import unicorn from "./assets/unicorn.png?inline";
@@ -85,6 +86,7 @@ function historyURL(hash: string) {
   );
 }
 function App() {
+  const clearFeedback = useClearFeedback();
   const [expanded, expand] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   function closeMenu() {
@@ -211,6 +213,7 @@ function App() {
   function load(d: Project) {
     if (dirty && !confirm("Discard unsaved changes and replace this project?"))
       return;
+    clearFeedback();
     resetAudit();
     set(d);
     remember([]);
@@ -1053,6 +1056,7 @@ function App() {
           onClick={() => {
             if (!dirty || confirm("Lock and discard unsaved changes?")) {
               revokeDownloads();
+              clearFeedback();
               resetAudit();
               set(empty());
               remember([]);
@@ -1098,4 +1102,8 @@ function App() {
     </>
   );
 }
-createRoot(document.getElementById("root")!).render(<App />);
+createRoot(document.getElementById("root")!).render(
+  <FeedbackSession>
+    <App />
+  </FeedbackSession>,
+);

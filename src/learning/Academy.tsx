@@ -1,3 +1,4 @@
+import { CardFeedback, useClearFeedback } from "../feedback";
 import { useEffect, useState, useRef } from "react";
 import {
   Lock,
@@ -277,11 +278,13 @@ function Lesson({
             </>
           )}
         </div>
+        {reveal && <CardFeedback id={c.id} lang={lang} />}
       </div>
     </div>
   );
 }
 export function Academy({ train }: { train: boolean }) {
+  const clearFeedback = useClearFeedback();
   const [lang, setLang] = useState<Lang>("de");
   const t = (de: string, en: string) => (lang === "de" ? de : en);
   const [error, warn] = useState(false),
@@ -553,6 +556,7 @@ export function Academy({ train }: { train: boolean }) {
                 )
                   try {
                     local.clear();
+                    clearFeedback();
                     set([]);
                     warn(false);
                   } catch {

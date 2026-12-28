@@ -1,3 +1,4 @@
+import { CardFeedback } from "./feedback";
 import { Field, BoardTools, ImageField } from "./controls";
 import {
   scene,
@@ -406,6 +407,7 @@ export function Editor({
             </div>
           ))}
         </div>
+        <CardFeedback id={c.id} lang={lang} />
         <div
           className={"panel " + (errors.length ? "warn" : "")}
           aria-live="polite"

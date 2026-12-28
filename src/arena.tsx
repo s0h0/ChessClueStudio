@@ -1,3 +1,4 @@
+import { CardFeedback } from "./feedback";
 import { useEffect, useRef, useState } from "react";
 import { UserRound, Users, Copy, ArrowRight } from "lucide-react";
 import { empty, originalLook, type Appearance, pieceStyles } from "./model";
@@ -324,6 +325,11 @@ export function Arena() {
               )}
               <button onClick={exit}>Beenden</button>
             </div>
+            {done && (
+              <CardFeedback
+                id={"quiz." + index + "." + ((seed >> index) & 1)}
+              />
+            )}
           </div>
           <div>
             <svg

@@ -27,7 +27,9 @@ try {
     });
   }
   await a.goto(url + "#spielen");
-  await a.getByText("Online-Duell erstellen").click();
+  await a
+    .getByRole("button", { name: "Online-Duell erstellen", exact: true })
+    .click();
   const invitation = await a.getByLabel("Einladungslink").inputValue();
   await c.goto(invitation);
   await c.getByText("Duell beitreten").click();
@@ -45,7 +47,12 @@ try {
     );
     for (const p of pages) {
       await p.locator('.arena [aria-label^="a1 "]').click();
-      if (p === a) await p.getByText(/Antwort gesendet/).waitFor();
+      if (p === a) {
+        await p.getByText(/Antwort gesendet/).waitFor();
+        await c
+          .locator(".peer-progress progress[value='" + (i + 1) + "']")
+          .waitFor();
+      }
     }
     for (const p of pages) {
       await p.getByText(/Gegenüber hat/).waitFor();

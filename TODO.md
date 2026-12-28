@@ -107,3 +107,8 @@ Card dimensions, manufacturer, artwork rights, authoritative dataset, print colo
 ## Academy beta
 - [x] Restore automatic verified deployment from main and label Learn and Train as beta in both languages.
 - [ ] Keep the beta label until a human chess trainer has reviewed and approved the course.
+
+## Studio play integration
+- [x] Open Lernen, Spielen and Üben inside Studio, preserve the project and support existing public links. Show only the current activity once play starts.
+- [x] Submit on selection, show live counts and protect unrevealed answers. [Independent review and verification](docs/reviews/studio-play.md).
+- [ ] Observe accidental taps, mobile keyboard use and practice feedback on physical devices with families.

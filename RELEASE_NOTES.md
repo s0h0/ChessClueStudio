@@ -84,3 +84,8 @@ Record version, date, user-visible changes, fixes, known limitations and verific
 ## Card feedback · beta
 - Rate a card with thumbs up or down, write a comment, or do both. Repeat a vote to undo it. In Studio, feedback follows the card and language across editor and design views. In Academy and the scored game it appears after reveal. Trial cards also accept feedback.
 - Feedback lives in this tab until reload. Copy explicitly to share the card ID, language, vote and comment. No automatic delivery, analytics, project mutation or effect on progress.
+
+## Studio play integration · unreleased
+- Lernen, Spielen and Üben open in the current Studio view. The public game and invitations still work separately.
+- A compact illustrated mode chooser gives way to the activity. Select a square to answer immediately. The two-target practice card waits for the pair. Use the lightbulb for help and the cross to exit.
+- Quick duels and rooms show live progress before the reveal. Answer details and earned points appear after the round closes.

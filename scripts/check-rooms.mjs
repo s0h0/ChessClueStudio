@@ -93,9 +93,11 @@ try {
         await p.locator('.online [data-square="h1"]').focus();
         await p.keyboard.press("ArrowRight");
         assert.equal(
-          await p.evaluate(() =>
-            document.activeElement.getAttribute("data-square"),
-          ),
+          await p
+            .locator(".online")
+            .evaluate((el) =>
+              el.getRootNode().activeElement?.getAttribute("data-square"),
+            ),
           "g1",
         );
         await p.keyboard.press("Enter");

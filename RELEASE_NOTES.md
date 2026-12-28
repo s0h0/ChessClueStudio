@@ -11,3 +11,4 @@ Record version, date, user-visible changes, fixes, known limitations and verific
 
 ### Studio development
 - Version 2 projects, encrypted vaults and spreadsheet adapters. Legacy imports require mapping review.
+- Added synthetic examples, board authoring, review controls, coverage, deck-specific points and configurable PDF proofs. Physical and brand approvals pending.

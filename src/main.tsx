@@ -1,1 +1,930 @@
-document.getElementById("root")!.textContent = "ChessClue Studio";
+import { useState, useEffect, type ReactNode } from "react";
+import { createRoot } from "react-dom/client";
+import {
+  Layers,
+  LayoutGrid,
+  BookOpen,
+  Printer,
+  FolderLock,
+  ClipboardCheck,
+  Plus,
+  Search,
+  Lock,
+  Undo2,
+  ArrowLeft,
+  Copy,
+  Trash2,
+  SlidersHorizontal,
+} from "lucide-react";
+import {
+  create,
+  empty,
+  parse,
+  uid,
+  kinds,
+  roles,
+  themes,
+  issues,
+  reviews,
+  type Project,
+  type Card,
+} from "./model";
+import { samples } from "./samples";
+import { openVault, seal } from "./vault";
+import { save, serialize, read } from "./exchange";
+import { face } from "./layout";
+import { Field, ImageField } from "./controls";
+import { Editor, levels } from "./editor";
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/600.css";
+import "./style.css";
+const tabs = [
+  "Catalogue",
+  "Decks",
+  "Curriculum",
+  "Review",
+  "Print Studio",
+  "Workspace",
+];
+const icons = [
+  LayoutGrid,
+  Layers,
+  BookOpen,
+  ClipboardCheck,
+  Printer,
+  FolderLock,
+];
+const vault = "chessclue-v1";
+function initial() {
+  try {
+    return localStorage.getItem(vault) ? empty() : samples();
+  } catch {
+    return samples();
+  }
+}
+function approved(c: Card) {
+  return c.approved && reviews.every((r) => c.checks.includes(r));
+}
+function App() {
+  const [p, set] = useState<Project>(initial),
+    [history, remember] = useState<Project[]>([]),
+    [tab, go] = useState(p.cards.length ? 0 : 5),
+    [id, pick] = useState(""),
+    [language, choose] = useState("en"),
+    [text, search] = useState(""),
+    [kind, filter] = useState("All types"),
+    [sort, order] = useState("Studio order"),
+    [deck, select] = useState(""),
+    [status, statusSet] = useState("All states"),
+    [selected, check] = useState<string[]>([]),
+    [pass, password] = useState(""),
+    [note, tell] = useState(""),
+    [busy, wait] = useState(false),
+    [newKind, make] = useState<Card["kind"]>("diagram"),
+    [only, restrict] = useState(true),
+    [mode, output] = useState("Alternating"),
+    [difficulty, rank] = useState("All levels"),
+    [stage, step] = useState("All stages"),
+    [langFilter, translated] = useState("Any language"),
+    [dirty, mark] = useState(false),
+    [, refresh] = useState(false);
+  useEffect(() => {
+    document.fonts.load("14px Studio").then(() => refresh(true));
+  }, []);
+  useEffect(() => {
+    if (!dirty) return;
+    const warn = (e: BeforeUnloadEvent) => e.preventDefault();
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [dirty]);
+  const lang = p.languages.includes(language) ? language : p.languages[0],
+    active = p.decks.find((d) => d.id === deck) || p.decks[0];
+  const card = p.cards.find((c) => c.id === id);
+  function nav(i: number) {
+    go(i);
+    pick("");
+    tell("");
+    window.scrollTo(0, 0);
+  }
+  function update(f: (d: Project) => void, reset = false) {
+    const d = structuredClone(p);
+    f(d);
+    if (reset)
+      d.cards.forEach((c) => {
+        c.approved = false;
+        c.checks = [];
+      });
+    remember([...history.slice(-24), p]);
+    set(d);
+    mark(true);
+    tell("");
+  }
+  function edit(f: (c: Card) => void, preserve = false) {
+    update((d) => {
+      const c = d.cards.find((x) => x.id === id)!;
+      f(c);
+      if (!preserve) {
+        c.approved = false;
+        c.checks = [];
+      }
+    });
+  }
+  function load(d: Project) {
+    if (dirty && !confirm("Discard unsaved changes and replace this project?"))
+      return;
+    set(d);
+    remember([]);
+    pick("");
+    select("");
+    check([]);
+    password("");
+    mark(false);
+    clear();
+    nav(0);
+  }
+  async function run(f: () => Promise<void>) {
+    wait(true);
+    tell("");
+    try {
+      await f();
+      tell("Completed successfully");
+    } catch (e) {
+      tell(
+        e instanceof Error && !(e instanceof SyntaxError)
+          ? e.message
+          : "Could not read the file. Check its format.",
+      );
+    } finally {
+      wait(false);
+    }
+  }
+  function add(duplicate = false) {
+    const c =
+      duplicate && card
+        ? { ...structuredClone(card), id: uid(), checks: [], approved: false }
+        : create(newKind, deck || p.decks[0].id);
+    update((d) => d.cards.unshift(c));
+    nav(0);
+    pick(c.id);
+  }
+  function clear() {
+    filter("All types");
+    search("");
+    select("");
+    statusSet("All states");
+    rank("All levels");
+    step("All stages");
+    translated("Any language");
+  }
+  const invalid = new Map(p.cards.map((c) => [c.id, issues(c, p)]));
+  const state = (c: Card) =>
+    invalid.get(c.id)?.length
+      ? "Needs work"
+      : approved(c)
+        ? "Approved"
+        : c.checks.length
+          ? "In review"
+          : "Draft";
+  const list = p.cards.filter(
+    (c) =>
+      (!deck || c.editions.some((e) => e.deck === deck)) &&
+      (kind === "All types" || c.kind === kind) &&
+      (status === "All states" || state(c) === status) &&
+      (difficulty === "All levels" || "D" + c.difficulty === difficulty) &&
+      (stage === "All stages" || c.stage === stage) &&
+      (langFilter === "Any language" || c.question[langFilter]) &&
+      [
+        c.id,
+        c.module,
+        c.objective,
+        ...Object.values(c.question),
+        ...Object.values(c.answer),
+      ]
+        .join(" ")
+        .toLowerCase()
+        .includes(text.toLowerCase()),
+  );
+  if (sort !== "Studio order")
+    list.sort((a, b) =>
+      sort === "Difficulty"
+        ? a.difficulty - b.difficulty
+        : sort === "Question"
+          ? (a.question[lang] || "").localeCompare(b.question[lang] || "")
+          : a.id.localeCompare(b.id),
+    );
+  const members = p.cards.filter((c) =>
+    c.editions.some((e) => e.deck === active.id),
+  );
+  const batch = members.filter(
+    (c) =>
+      (!selected.length || selected.includes(c.id)) && (!only || approved(c)),
+  );
+  const layout = p.layout;
+  const deckSelect = (all = false) => (
+    <label>
+      Deck
+      <select
+        value={all ? deck : active.id}
+        onChange={(e) => select(e.target.value)}
+      >
+        {all && <option value="">All decks</option>}
+        {p.decks.map((d) => (
+          <option key={d.id} value={d.id}>
+            {d.name}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+  function newDeck() {
+    const name = prompt("Deck name")?.trim();
+    if (name) {
+      const id = uid();
+      update((d) => d.decks.push({ id, name, color: "#56378d", target: "" }));
+      select(id);
+    }
+  }
+  const title = card ? "Card editor" : tabs[tab];
+  const tools = (
+    <div className="actions">
+      {history.length > 0 && (
+        <button
+          title="Undo"
+          aria-label="Undo"
+          onClick={() => {
+            set(history.at(-1)!);
+            remember(history.slice(0, -1));
+            mark(true);
+            pick(history.at(-1)!.cards.some((c) => c.id === id) ? id : "");
+            select("");
+          }}
+        >
+          <Undo2 />
+        </button>
+      )}
+      <select
+        aria-label="Content language"
+        value={lang}
+        onChange={(e) => choose(e.target.value)}
+      >
+        {p.languages.map((l) => (
+          <option key={l}>{l}</option>
+        ))}
+      </select>
+      {card ? (
+        <>
+          <button onClick={() => add(true)}>
+            <Copy />
+            Duplicate
+          </button>
+          <button
+            aria-label="Delete"
+            onClick={() => {
+              if (confirm("Delete this card?")) {
+                update((d) => (d.cards = d.cards.filter((c) => c.id !== id)));
+                check(selected.filter((s) => s !== id));
+                pick("");
+              }
+            }}
+          >
+            <Trash2 />
+          </button>
+        </>
+      ) : (
+        tab === 0 && (
+          <>
+            <select
+              aria-label="New card type"
+              value={newKind}
+              onChange={(e) => make(e.target.value as Card["kind"])}
+            >
+              {kinds.map((k) => (
+                <option key={k}>{k}</option>
+              ))}
+            </select>
+            <button className="primary" onClick={() => add()}>
+              <Plus />
+              New card
+            </button>
+          </>
+        )
+      )}
+    </div>
+  );
+  let body: ReactNode;
+  if (card)
+    body = (
+      <Editor
+        key={id}
+        p={p}
+        c={card}
+        lang={lang}
+        change={edit}
+        review={tab === 3}
+      />
+    );
+  else if (tab === 0 || tab === 3)
+    body = (
+      <>
+        <div className="stats">
+          {[
+            [p.cards.length, "Total cards"],
+            [p.decks.length, "Decks"],
+            [p.cards.filter((c) => state(c) === "Approved").length, "Approved"],
+            [
+              p.cards.filter((c) => state(c) === "Needs work").length,
+              "Needs work",
+            ],
+          ].map(([n, label]) => (
+            <div key={label}>
+              <strong>{n}</strong> {label}
+            </div>
+          ))}
+        </div>
+        <div className="filters">
+          <label className="search">
+            <Search />
+            <input
+              placeholder="Search cards, IDs, objectives…"
+              aria-label="Search cards"
+              value={text}
+              onChange={(e) => search(e.target.value)}
+            />
+          </label>
+          {deckSelect(true)}
+          <Field
+            label="Type"
+            options={["All types", ...kinds]}
+            value={kind}
+            edit={filter}
+          />
+          <Field
+            label="Status"
+            options={[
+              "All states",
+              "Approved",
+              "Draft",
+              "In review",
+              "Needs work",
+            ]}
+            value={status}
+            edit={statusSet}
+          />
+          <Field
+            label="Sort"
+            options={["Studio order", "Question", "Difficulty", "ID"]}
+            value={sort}
+            edit={order}
+          />
+        </div>
+        <div className="bar">
+          <span>
+            {list.length} cards · {selected.length} selected
+          </span>
+          <button
+            onClick={() => check(selected.length ? [] : list.map((c) => c.id))}
+          >
+            {selected.length ? "Clear selection" : "Select all"}
+          </button>
+          <details>
+            <summary>
+              <SlidersHorizontal /> More filters
+            </summary>
+            <div className="row">
+              <Field
+                label="Level"
+                options={["All levels", ...levels.map((l) => "D" + l)]}
+                value={difficulty}
+                edit={rank}
+              />
+              <Field
+                label="Stage"
+                options={["All stages", ...levels.map((l) => "P" + l)]}
+                value={stage}
+                edit={step}
+              />
+              <Field
+                label="Translation"
+                value={langFilter}
+                edit={translated}
+                options={["Any language", ...p.languages]}
+              />
+              <button onClick={clear}>Reset</button>
+            </div>
+          </details>
+        </div>
+        <div className="grid">
+          {list.map((c) => {
+            const edition =
+              c.editions.find((e) => e.deck === deck) || c.editions[0];
+            return (
+              <article key={c.id}>
+                <div className="meta">
+                  <input
+                    aria-label={"Select " + c.id}
+                    type="checkbox"
+                    checked={selected.includes(c.id)}
+                    onChange={() =>
+                      check(
+                        selected.includes(c.id)
+                          ? selected.filter((x) => x !== c.id)
+                          : [...selected, c.id],
+                      )
+                    }
+                  />
+                  {c.id}
+                  <span>{c.kind}</span>
+                </div>
+                <button
+                  className="thumb"
+                  onClick={() => {
+                    pick(c.id);
+                    window.scrollTo(0, 0);
+                  }}
+                >
+                  {face(c, p, lang, edition?.deck || "").svg}
+                  <b>{c.question[lang] || "Untitled card"}</b>
+                </button>
+                <div className="meta">
+                  <em>{state(c)}</em>
+                  <span>
+                    {c.action ? "Action" : "D" + c.difficulty + "  " + c.stage}
+                  </span>
+                </div>
+                {tab === 3 && (
+                  <p>
+                    {invalid.get(c.id)?.join(" · ") ||
+                      c.checks.length + " of 5 reviews"}
+                  </p>
+                )}
+              </article>
+            );
+          })}
+        </div>
+        {!list.length && (
+          <p>
+            No cards here. <button onClick={clear}>Clear filters</button>
+          </p>
+        )}
+      </>
+    );
+  else if (tab === 1)
+    body = (
+      <section className="panel">
+        <div className="row">
+          {deckSelect()}
+          <button onClick={newDeck}>+ Deck</button>
+          <button
+            disabled={members.length > 0 || p.decks.length === 1}
+            onClick={() => {
+              update(
+                (d) => (d.decks = d.decks.filter((x) => x.id !== active.id)),
+              );
+              select("");
+            }}
+          >
+            Delete empty deck
+          </button>
+        </div>
+        <div className="row">
+          {(["name", "target", "color"] as const).map((k) => (
+            <Field
+              key={k}
+              label={k}
+              type={k === "color" ? "color" : "text"}
+              value={active[k]}
+              edit={(v) =>
+                update(
+                  (d) => (d.decks.find((x) => x.id === active.id)![k] = v),
+                  true,
+                )
+              }
+            />
+          ))}
+        </div>
+        <h2>Reward distribution</h2>
+        <div className="stats">
+          {levels.map((l) => (
+            <div key={l}>
+              <strong>
+                {
+                  members.filter(
+                    (c) =>
+                      c.editions.find((e) => e.deck === active.id)?.points ===
+                      l,
+                  ).length
+                }
+              </strong>
+              {l} pt
+            </div>
+          ))}
+        </div>
+        <p>
+          Studio order applies across decks. Edit memberships and point values
+          in each card.
+        </p>
+        {members.map((c, i) => (
+          <div className="bar" key={c.id}>
+            <button
+              disabled={!i}
+              onClick={() =>
+                update((d) => {
+                  const a = p.cards.indexOf(c),
+                    b = p.cards.indexOf(members[i - 1]);
+                  [d.cards[a], d.cards[b]] = [d.cards[b], d.cards[a]];
+                })
+              }
+            >
+              ↑
+            </button>
+            <button onClick={() => pick(c.id)}>
+              {c.question[lang] || c.id}
+            </button>
+            <span>
+              {c.editions.find((e) => e.deck === active.id)?.points || "Action"}
+            </span>
+          </div>
+        ))}
+      </section>
+    );
+  else if (tab === 2) {
+    const data = deck ? members : p.cards;
+    const keys = new Set([
+      ...levels.concat(6, 7, 8).map((n) => "M0" + n),
+      "Knowledge",
+      ...data.filter((c) => !c.action).map((c) => c.module),
+    ]);
+    body = (
+      <section className="panel">
+        {deckSelect(true)}
+        <h2>Coverage by objective</h2>
+        <p>
+          Counts by difficulty. Empty cells indicate areas to review with a
+          trainer.
+        </p>
+        <div className="scroll">
+          <table>
+            <thead>
+              <tr>
+                {[
+                  "Module",
+                  "Objective",
+                  "D1",
+                  "D2",
+                  "D3",
+                  "D4",
+                  "D5",
+                  "Stages",
+                  "Formats",
+                  "Repeated prompts",
+                ].map((t) => (
+                  <th key={t}>{t}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {[...keys].map((m) => {
+                const cards = data.filter((c) => !c.action && c.module === m);
+                return [
+                  ...new Set(
+                    cards.length ? cards.map((c) => c.objective) : [""],
+                  ),
+                ].map((o) => {
+                  const matches = cards.filter((c) => c.objective === o);
+                  return (
+                    <tr key={m + o}>
+                      <td>{m}</td>
+                      <td>{o || "—"}</td>
+                      {levels.map((l) => (
+                        <td key={l}>
+                          {matches.filter((c) => c.difficulty === l).length ||
+                            "·"}
+                        </td>
+                      ))}
+                      <td>
+                        {[...new Set(matches.map((c) => c.stage))].join(" ")}
+                      </td>
+                      <td>
+                        {[...new Set(matches.map((c) => c.kind))].join(", ")}
+                      </td>
+                      <td>
+                        {matches.length -
+                          new Set(matches.map((c) => c.question[lang])).size}
+                      </td>
+                    </tr>
+                  );
+                });
+              })}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    );
+  } else if (tab === 4)
+    body = (
+      <div className="work">
+        <section className="panel">
+          <h2>Proof settings</h2>
+          <div className="row">
+            {deckSelect()}
+            <Field
+              label="Pages"
+              options={["Alternating", "Separate", "A4 duplex"]}
+              value={mode}
+              edit={output}
+            />
+          </div>
+          <label>
+            <input
+              type="checkbox"
+              checked={only}
+              onChange={() => restrict(!only)}
+            />{" "}
+            Approved only
+          </label>
+          <p>
+            {batch.length} matching cards ·{" "}
+            {selected.length ? "Catalogue selection" : "Entire deck"} · {lang}
+          </p>
+          <button
+            className="primary"
+            disabled={!batch.length}
+            onClick={() =>
+              run(async () => {
+                parse(p);
+                await (
+                  await import("./pdf")
+                ).proof(p, batch, lang, active.id, mode);
+              })
+            }
+          >
+            Export PDF proof
+          </button>
+          <p>
+            Local plaintext PDF. A4 uses long-edge duplex at actual size. Verify
+            physical alignment and vendor requirements before production.
+          </p>
+          <h2>Layout · millimetres</h2>
+          <div className="row">
+            {(["width", "height", "safe", "bleed", "font"] as const).map(
+              (k) => (
+                <Field
+                  key={k}
+                  type="number"
+                  label={k}
+                  value={layout[k]}
+                  edit={(v) => update((d) => (d.layout[k] = +v), true)}
+                />
+              ),
+            )}
+          </div>
+          <Field
+            label="Visual direction"
+            options={themes}
+            value={layout.theme}
+            edit={(v) =>
+              update((d) => (d.layout.theme = v as typeof layout.theme), true)
+            }
+          />
+          <details>
+            <summary>Brand & teaching palette</summary>
+            <ImageField
+              label="Original logo"
+              value={layout.logo}
+              edit={(v) => update((d) => (d.layout.logo = v), true)}
+            />
+            <ImageField
+              label="Purple unicorn"
+              value={layout.mascot}
+              edit={(v) => update((d) => (d.layout.mascot = v), true)}
+            />
+            <div className="row">
+              <Field
+                label="Brand"
+                type="color"
+                value={layout.brand}
+                edit={(v) => update((d) => (d.layout.brand = v), true)}
+              />
+              {roles.map((r) => (
+                <Field
+                  key={r}
+                  label={r}
+                  type="color"
+                  value={layout.palette[r]}
+                  edit={(v) => update((d) => (d.layout.palette[r] = v), true)}
+                />
+              ))}
+            </div>
+          </details>
+        </section>
+        <div className="preview">
+          {(batch[0] || members[0]) && (
+            <div className="faces">
+              {[false, true].map((b) => (
+                <div key={String(b)}>
+                  {
+                    face(batch[0] || members[0], p, lang, active.id, b, true)
+                      .svg
+                  }
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  else
+    body = (
+      <div className="columns">
+        <section className="panel">
+          <h2>Encrypted workspace</h2>
+          <p>
+            Changes stay in memory until saved. Use a unique passphrase of 14+
+            characters. Keep an encrypted backup. Lost passphrases cannot be
+            recovered.
+          </p>
+          <Field
+            label="Local passphrase"
+            type="password"
+            value={pass}
+            edit={password}
+          />
+          <div className="actions">
+            <button
+              className="primary"
+              onClick={() =>
+                run(async () => {
+                  if (
+                    localStorage.getItem(vault) &&
+                    !confirm("Replace the saved encrypted project?")
+                  )
+                    return;
+                  localStorage.setItem(vault, await seal(p, pass));
+                  password("");
+                  mark(false);
+                })
+              }
+            >
+              Save encrypted
+            </button>
+            <button
+              onClick={() =>
+                run(async () =>
+                  load(
+                    await openVault(localStorage.getItem(vault) || "", pass),
+                  ),
+                )
+              }
+            >
+              Unlock saved
+            </button>
+            <button
+              onClick={() =>
+                run(async () => {
+                  save(new Blob([await seal(p, pass)]), "Studio.vault");
+                  password("");
+                })
+              }
+            >
+              Download vault
+            </button>
+          </div>
+          <h2>Import project</h2>
+          <p>
+            Enter the passphrase above for .vault files. Import replaces the
+            current project.
+          </p>
+          <input
+            aria-label="Import project"
+            type="file"
+            accept=".json,.csv,.xlsx,.vault"
+            onChange={(e) => {
+              const file = e.target.files?.[0];
+              e.target.value = "";
+              if (file) run(async () => load(await read(file, pass)));
+            }}
+          />
+        </section>
+        <section className="panel">
+          <h2>Project</h2>
+          <div className="actions">
+            <button onClick={() => load(empty())}>New project</button>
+            <button onClick={() => load(samples())}>Load samples</button>
+            <button
+              onClick={() => {
+                const l = prompt("Language code, e.g. fr")?.trim();
+                if (
+                  l &&
+                  /^[a-z]{2,3}(-[A-Za-z]{2,5})?$/.test(l) &&
+                  !p.languages.includes(l)
+                ) {
+                  update((d) => d.languages.push(l), true);
+                  choose(l);
+                }
+              }}
+            >
+              + Language
+            </button>
+          </div>
+          <h2>Plaintext export</h2>
+          <p>
+            Includes all cards, artwork, source fields and review states. Keep
+            private files off public services.
+          </p>
+          <div className="actions">
+            {["json", "csv", "xlsx"].map((ext) => (
+              <button
+                key={ext}
+                onClick={() =>
+                  run(async () => {
+                    if (confirm("Download unencrypted project?"))
+                      save(await serialize(p, ext), "Studio." + ext);
+                  })
+                }
+              >
+                {ext.toUpperCase()}
+              </button>
+            ))}
+          </div>
+          <p>
+            <a href="./project.schema.json">JSON Schema</a> ·{" "}
+            <a href="./journey/">Release Journey</a>
+          </p>
+        </section>
+      </div>
+    );
+  return (
+    <>
+      <aside>
+        <div className="word">
+          {layout.logo ? (
+            <img src={layout.logo} alt="ChessClue" />
+          ) : (
+            "ChessClue"
+          )}
+          <small>STUDIO</small>
+        </div>
+        <nav>
+          {tabs.map((t, i) => {
+            const Icon = icons[i];
+            return (
+              <button
+                key={t}
+                className={tab === i ? "active" : ""}
+                onClick={() => nav(i)}
+              >
+                <Icon />
+                {t}
+              </button>
+            );
+          })}
+        </nav>
+        <button
+          className="lock"
+          onClick={() => {
+            if (!dirty || confirm("Lock and discard unsaved changes?")) {
+              set(empty());
+              remember([]);
+              password("");
+              clear();
+              check([]);
+              mark(false);
+              nav(5);
+              choose("en");
+            }
+          }}
+        >
+          <Lock />
+          Lock
+        </button>
+      </aside>
+      <main inert={busy}>
+        <header>
+          <div>
+            {card && (
+              <button onClick={() => nav(tab)}>
+                <ArrowLeft />
+                {tabs[tab]}
+              </button>
+            )}
+            <h1>{title}</h1>
+          </div>
+          {tools}
+        </header>
+        {dirty && (
+          <button className="unsaved" onClick={() => nav(5)}>
+            Unsaved changes · Save in Workspace
+          </button>
+        )}
+        {note && (
+          <p role="status" className="panel">
+            {note}
+          </p>
+        )}
+        {body}
+      </main>
+      {busy && <div className="busy">Working locally…</div>}
+    </>
+  );
+}
+createRoot(document.getElementById("root")!).render(<App />);

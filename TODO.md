@@ -25,3 +25,8 @@ Card dimensions, manufacturer, artwork rights, authoritative dataset, print colo
 - [ ] Implement and verify Phase 1 printable types only; defer later interactions.
 
 - [x] Verify encrypted MASTER field round trip privately. Resolve duplicate and unknown-type variants before publication.
+
+## Studio integration
+- [x] Connect catalogue, bilingual editor, decks, review, encrypted storage, semantic diagrams, previews and proof export.
+- [ ] Obtain independent bilingual, trainer, visual and production sign-off.
+- [ ] Resolve Pages settings permissions and verify the live project URL.

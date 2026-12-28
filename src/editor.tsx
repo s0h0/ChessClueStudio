@@ -1,0 +1,368 @@
+import { Field, BoardTools, ImageField } from "./controls";
+import {
+  scene,
+  effects,
+  reviews,
+  uid,
+  issues,
+  type Card,
+  type Project,
+} from "./model";
+import { face } from "./layout";
+import { useState } from "react";
+export const levels = [1, 2, 3, 4, 5];
+export function Editor({
+  p,
+  c,
+  lang,
+  change,
+  review,
+}: {
+  p: Project;
+  c: Card;
+  lang: string;
+  change: (f: (card: Card) => void, preserve?: boolean) => void;
+  review: boolean;
+}) {
+  const [zoom, set] = useState(100),
+    [guides, show] = useState(false),
+    [selected, select] = useState("");
+  const deck =
+    c.editions.find((e) => e.deck === selected)?.deck ||
+    c.editions[0]?.deck ||
+    "";
+  const sides = [false, true].map((b) => face(c, p, lang, deck, b, guides));
+  const errors = issues(c, p);
+  if (
+    c.editions.some((e) =>
+      p.languages.some((l) =>
+        [false, true].some((b) => face(c, p, l, e.deck, b).overflow),
+      ),
+    )
+  )
+    errors.push("Text or artwork exceeds safe area in an edition");
+  const complete = reviews.every((r) => c.checks.includes(r));
+  return (
+    <div className="work">
+      <div className="form panel">
+        <h2>
+          {c.kind} · {c.id}
+        </h2>
+        <details open={!review}>
+          <summary>Content · {lang.toUpperCase()}</summary>
+          {(["question", "answer", "explanation"] as const).map((k, i) => (
+            <Field
+              key={k}
+              label={
+                (c.action
+                  ? ["Title", "Effect", "Additional rules"]
+                  : ["Question", "Answer", "Explanation"])[i]
+              }
+              area
+              value={c[k][lang] || ""}
+              edit={(v) => change((d) => (d[k][lang] = v))}
+            />
+          ))}
+          <small>
+            Style spans with [focus|text]. Use the same roles across
+            translations.
+          </small>
+          {c.action &&
+            Object.entries(c.action).map(([k, v]) => (
+              <Field
+                key={k}
+                label={k}
+                value={v}
+                options={k === "effect" ? effects : undefined}
+                edit={(value) =>
+                  change((d) => Object.assign(d.action!, { [k]: value }))
+                }
+              />
+            ))}
+          {!c.action && (
+            <>
+              {c.options.map((o, i) => (
+                <div key={o.id} className="inset">
+                  <Field
+                    label={"Choice " + (i + 1)}
+                    value={o.text[lang] || ""}
+                    edit={(v) => change((d) => (d.options[i].text[lang] = v))}
+                  />
+                  <ImageField
+                    label="Choice image"
+                    value={o.image}
+                    edit={(v) => change((d) => (d.options[i].image = v))}
+                  />
+                  <label>
+                    <input
+                      type="checkbox"
+                      checked={o.correct}
+                      onChange={() =>
+                        change((d) => (d.options[i].correct = !o.correct))
+                      }
+                    />{" "}
+                    Correct
+                  </label>
+                  <button onClick={() => change((d) => d.options.splice(i, 1))}>
+                    Remove choice
+                  </button>
+                </div>
+              ))}
+              <button
+                onClick={() =>
+                  change((d) =>
+                    d.options.push({ id: uid(), text: {}, correct: false }),
+                  )
+                }
+              >
+                + Choice
+              </button>
+              {c.hints.map((h, i) => (
+                <div className="row" key={i}>
+                  <Field
+                    label={"Hint " + (i + 1)}
+                    value={h[lang] || ""}
+                    edit={(v) => change((d) => (d.hints[i][lang] = v))}
+                  />
+                  <button onClick={() => change((d) => d.hints.splice(i, 1))}>
+                    Remove
+                  </button>
+                </div>
+              ))}
+              <div className="row">
+                <button onClick={() => change((d) => d.hints.push({}))}>
+                  + Hint
+                </button>
+                <Field
+                  label="Hints on front"
+                  options={[0, 1, 2, 3]}
+                  value={c.visible}
+                  edit={(v) => change((d) => (d.visible = +v))}
+                />
+              </div>
+              <ImageField
+                label="Front image"
+                value={c.picture}
+                edit={(v) => change((d) => (d.picture = v))}
+              />
+              <ImageField
+                label="Back image"
+                value={c.reverse}
+                edit={(v) => change((d) => (d.reverse = v))}
+              />
+              <Field
+                label="Source / image license"
+                value={c.source}
+                edit={(v) => change((d) => (d.source = v))}
+              />
+              <Field
+                label="Fact checked as of"
+                value={c.asOf}
+                type="date"
+                edit={(v) => change((d) => (d.asOf = v))}
+              />
+            </>
+          )}
+        </details>
+        {!c.action && (
+          <>
+            <details>
+              <summary>Chessboards & annotations</summary>
+              {(["front", "back"] as const).map((side) => (
+                <div key={side}>
+                  <h3>{side}</h3>
+                  {c[side].map((b, i) => (
+                    <div key={i}>
+                      <BoardTools
+                        b={b}
+                        p={p}
+                        edit={(patch) =>
+                          change((d) => Object.assign(d[side][i], patch))
+                        }
+                      />
+                      <button
+                        onClick={() => change((d) => d[side].splice(i, 1))}
+                      >
+                        Remove board
+                      </button>
+                      {side === "front" && (
+                        <button
+                          onClick={() =>
+                            change((d) => d.back.push(structuredClone(b)))
+                          }
+                        >
+                          Copy to back
+                        </button>
+                      )}
+                    </div>
+                  ))}
+                  <button onClick={() => change((d) => d[side].push(scene()))}>
+                    + {side} diagram
+                  </button>
+                </div>
+              ))}
+              <Field
+                label="Accepted first move · SAN"
+                value={c.move}
+                edit={(v) => change((d) => (d.move = v))}
+              />
+            </details>
+            <details>
+              <summary>Curriculum & difficulty</summary>
+              {(["module", "objective", "prerequisites"] as const).map((k) => (
+                <Field
+                  key={k}
+                  label={k}
+                  value={c[k]}
+                  edit={(v) => change((d) => (d[k] = v))}
+                />
+              ))}
+              <div className="row">
+                <Field
+                  label="Difficulty"
+                  value={c.difficulty}
+                  options={levels}
+                  edit={(v) => change((d) => (d.difficulty = +v))}
+                />
+                <Field
+                  label="Stage"
+                  value={c.stage}
+                  options={["", "P1", "P2", "P3", "P4", "P5"]}
+                  edit={(v) => change((d) => (d.stage = v as Card["stage"]))}
+                />
+              </div>
+            </details>
+          </>
+        )}
+        <details>
+          <summary>Decks & rewards</summary>
+          {p.decks.map((d) => {
+            const i = c.editions.findIndex((e) => e.deck === d.id);
+            return (
+              <div key={d.id} className="inset">
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={i >= 0}
+                    onChange={() =>
+                      change((a) =>
+                        i >= 0
+                          ? a.editions.splice(i, 1)
+                          : a.editions.push({
+                              deck: d.id,
+                              level: 1,
+                              ...(c.action ? {} : { points: 1 }),
+                            }),
+                      )
+                    }
+                  />
+                  {d.name}
+                </label>
+                {i >= 0 && !c.action && (
+                  <div className="row">
+                    {(["level", "points"] as const).map((k) => (
+                      <Field
+                        key={k}
+                        label={"Deck " + k}
+                        options={levels}
+                        value={c.editions[i][k]!}
+                        edit={(v) => change((a) => (a.editions[i][k] = +v))}
+                      />
+                    ))}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </details>
+        {c.legacy && (
+          <details>
+            <summary>Legacy mapping</summary>
+            <pre>{JSON.stringify(c.legacy, null, 2)}</pre>
+            <label>
+              <input
+                type="checkbox"
+                checked={c.mapped}
+                onChange={() => change((d) => (d.mapped = !c.mapped))}
+              />{" "}
+              Mapping verified
+            </label>
+          </details>
+        )}
+        <details open={review}>
+          <summary>Independent review · {c.checks.length}/5</summary>
+          {reviews.map((r) => (
+            <label key={r}>
+              <input
+                type="checkbox"
+                checked={c.checks.includes(r)}
+                onChange={() =>
+                  change((d) => {
+                    d.approved = false;
+                    d.checks = d.checks.includes(r)
+                      ? d.checks.filter((x) => x !== r)
+                      : [...d.checks, r];
+                  }, true)
+                }
+              />
+              {r} reviewed
+            </label>
+          ))}
+          <button
+            className="primary"
+            disabled={!c.approved && (!complete || errors.length > 0)}
+            onClick={() => change((d) => (d.approved = !c.approved), true)}
+          >
+            {c.approved ? "Reopen" : "Approve card"}
+          </button>
+        </details>
+      </div>
+      <section className="preview">
+        <div className="row">
+          <label>
+            Edition
+            <select value={deck} onChange={(e) => select(e.target.value)}>
+              {p.decks
+                .filter((d) => c.editions.some((e) => e.deck === d.id))
+                .map((d) => (
+                  <option key={d.id} value={d.id}>
+                    {d.name}
+                  </option>
+                ))}
+            </select>
+          </label>
+          <Field
+            label="Zoom %"
+            value={zoom}
+            options={[75, 100, 125, 150, 200]}
+            edit={(v) => set(+v)}
+          />
+          <label>
+            <input
+              type="checkbox"
+              checked={guides}
+              onChange={() => show(!guides)}
+            />{" "}
+            Guides
+          </label>
+        </div>
+        <div className="faces">
+          {sides.map((side, i) => (
+            <div key={i} style={{ width: zoom * 2.65 }}>
+              {side.svg}
+              <small>{i ? "BACK" : "FRONT"}</small>
+            </div>
+          ))}
+        </div>
+        <div
+          className={"panel " + (errors.length ? "warn" : "")}
+          aria-live="polite"
+        >
+          {errors.length
+            ? errors.map((e) => <div key={e}>• {e}</div>)
+            : "Automated checks passed · verify content and proof manually"}
+        </div>
+      </section>
+    </div>
+  );
+}

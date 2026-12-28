@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "test": "vitest run"
+    "test": "vitest run tests",
+    "preview": "vite preview --host 127.0.0.1",
+    "e2e": "playwright test"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",

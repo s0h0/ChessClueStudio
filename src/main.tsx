@@ -1,1 +1,1 @@
-document.getElementById("root")!.textContent="ChessClue Studio"
+document.getElementById("root")!.textContent = "ChessClue Studio";

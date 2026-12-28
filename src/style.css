@@ -505,3 +505,16 @@ th {
     margin-left: 0;
   }
 }
+.mascot {
+  width: 84px;
+  align-self: center;
+  margin-top: auto;
+}
+.mascot + .lock {
+  margin-top: 12px;
+}
+@media (max-width: 1000px) {
+  .mascot {
+    display: none;
+  }
+}

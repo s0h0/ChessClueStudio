@@ -129,10 +129,19 @@ export async function serialize(p: Project, ext: string) {
     table(p).map((row) => row.map((value) => ({ value, type: String }))),
   ).toBlob();
 }
+const downloads = new Set<string>();
+export function revokeDownloads() {
+  for (const url of downloads) URL.revokeObjectURL(url);
+  downloads.clear();
+}
 export function save(blob: Blob, name: string) {
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = name;
+  downloads.add(a.href);
   a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+  setTimeout(() => {
+    URL.revokeObjectURL(a.href);
+    downloads.delete(a.href);
+  }, 30000);
 }

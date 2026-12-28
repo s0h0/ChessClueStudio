@@ -1,4 +1,4 @@
-import { useState, useEffect, type ReactNode } from "react";
+import { useRef, useState, useEffect, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import {
   Layers,
@@ -31,7 +31,7 @@ import {
 } from "./model";
 import { samples } from "./samples";
 import { openVault, seal } from "./vault";
-import { save, serialize, read } from "./exchange";
+import { revokeDownloads, save, serialize, read } from "./exchange";
 import { face } from "./layout";
 import { Field, ImageField } from "./controls";
 import { Editor, levels } from "./editor";
@@ -97,16 +97,20 @@ function App() {
     window.addEventListener("beforeunload", warn);
     return () => window.removeEventListener("beforeunload", warn);
   }, [dirty]);
+  const current = useRef(p);
+  current.current = p;
   const lang = p.languages.includes(language) ? language : p.languages[0],
     active = p.decks.find((d) => d.id === deck) || p.decks[0];
   const card = p.cards.find((c) => c.id === id);
   function nav(i: number) {
+    password("");
     go(i);
     pick("");
     tell("");
     window.scrollTo(0, 0);
   }
   function update(f: (d: Project) => void, reset = false) {
+    if (current.current !== p) return;
     const d = structuredClone(p);
     f(d);
     if (reset)
@@ -215,6 +219,10 @@ function App() {
   const members = p.cards.filter((c) =>
     c.editions.some((e) => e.deck === active.id),
   );
+  const position = (c: Card) =>
+    c.editions.find((e) => e.deck === active.id)?.order ??
+    Number.MAX_SAFE_INTEGER;
+  members.sort((a, b) => position(a) - position(b));
   const batch = members.filter(
     (c) =>
       (!selected.length || selected.includes(c.id)) && (!only || approved(c)),
@@ -520,8 +528,8 @@ function App() {
           ))}
         </div>
         <p>
-          Studio order applies across decks. Edit memberships and point values
-          in each card.
+          Order is specific to this deck. Edit memberships and point values in
+          each card.
         </p>
         {members.map((c, i) => (
           <div className="bar" key={c.id}>
@@ -529,9 +537,11 @@ function App() {
               disabled={!i}
               onClick={() =>
                 update((d) => {
-                  const a = p.cards.indexOf(c),
-                    b = p.cards.indexOf(members[i - 1]);
-                  [d.cards[a], d.cards[b]] = [d.cards[b], d.cards[a]];
+                  members.forEach((card, j) => {
+                    d.cards[p.cards.indexOf(card)].editions.find(
+                      (e) => e.deck === active.id,
+                    )!.order = j === i ? i - 1 : j === i - 1 ? i : j;
+                  });
                 })
               }
             >
@@ -664,6 +674,11 @@ function App() {
             Local plaintext PDF. A4 uses long-edge duplex at actual size. Verify
             physical alignment and vendor requirements before production.
           </p>
+          <button
+            onClick={() => run(async () => (await import("./pdf")).insert())}
+          >
+            Download rules · EN / DE
+          </button>
           <h2>Layout · millimetres</h2>
           <div className="row">
             {(["width", "height", "safe", "bleed", "font"] as const).map(
@@ -855,7 +870,7 @@ function App() {
     );
   return (
     <>
-      <aside>
+      <aside inert={busy}>
         <div className="word">
           {layout.logo ? (
             <img src={layout.logo} alt="ChessClue" />
@@ -879,10 +894,14 @@ function App() {
             );
           })}
         </nav>
+        {layout.mascot && (
+          <img className="mascot" alt="ChessClue unicorn" src={layout.mascot} />
+        )}
         <button
           className="lock"
           onClick={() => {
             if (!dirty || confirm("Lock and discard unsaved changes?")) {
+              revokeDownloads();
               set(empty());
               remember([]);
               password("");

@@ -99,13 +99,39 @@ export function face(
   );
   add(<rect width={W} height={left + 6} fill={accent} />);
   add(<rect y={left + 6} width={W} height=".9" fill={d?.color || ink} />);
+  if (theme === "Fantasy")
+    for (const x of [left - 2, W - left + 2])
+      add(<path d={`M${x} ${left + 9} l1 1 -1 1 -1 -1Z`} fill="#bc843e" />);
+  if (theme === "Club")
+    add(
+      <rect
+        x={left - 1}
+        y={left + 8}
+        width={span + 2}
+        height={H - 2 * left - 7}
+        fill="none"
+        stroke={accent}
+        strokeWidth=".2"
+      />,
+    );
+  add(
+    <rect
+      x={left + span - 12}
+      y={left - 0.5}
+      width="12"
+      height="4.7"
+      rx="2.35"
+      fill="#ffffff"
+    />,
+  );
   text(d?.name || "No deck", 2.8, "#ffffff", left, span - 13);
   if (y > left + 6) overflow = true;
   add(
-    <text x={left + span - 11} y={left + 2.9} fontSize="2.6" fill="white">
+    <text x={left + span - 11} y={left + 2.9} fontSize="2.6" fill={accent}>
       {c.action
         ? "ACT"
-        : (edition?.points ?? "?") + (lang === "de" ? " Pkt" : " pts")}
+        : (edition?.points ?? "?") +
+          (lang === "de" ? " Pkt" : edition?.points === 1 ? " pt" : " pts")}
     </text>,
   );
   y = left + 9;
@@ -127,12 +153,12 @@ export function face(
   text((back ? c.answer : c.question)[lang] || "…", f * 1.1);
   const pic = back ? c.reverse : c.picture;
   if (pic) {
-    picture(pic, left, y, span, 17);
-    y += 19;
+    picture(pic, left, y, span, 26);
+    y += 28;
   }
   const boards = back ? c.back : c.front;
   const cols = boards.length > 1 ? 2 : 1,
-    sz = Math.min(cols === 1 ? 32 : 25, (span - 2) / cols);
+    sz = Math.min(cols === 1 ? (back ? 32 : 38) : 25, (span - 2) / cols);
   boards.forEach((board, i) =>
     add(
       <Diagram
@@ -176,6 +202,13 @@ export function face(
       ),
     );
   if (y > H - left - 5) overflow = true;
+  add(
+    <path
+      d={`M${left} ${H - left - 5.7}h${span}`}
+      stroke={d?.color || ink}
+      strokeWidth=".25"
+    />,
+  );
   if (logo) picture(logo, left, H - left - 5, 11, 5);
   else
     add(

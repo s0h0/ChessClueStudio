@@ -68,7 +68,12 @@ const card = z.strictObject({
   difficulty: level,
   stage: z.enum(["", "P1", "P2", "P3", "P4", "P5"]),
   editions: z.array(
-    z.strictObject({ deck: id, level, points: level.optional() }),
+    z.strictObject({
+      deck: id,
+      level,
+      order: z.int().nonnegative().optional(),
+      points: level.optional(),
+    }),
   ),
   question: local,
   answer: local,
@@ -377,6 +382,8 @@ export function issues(c: Card, p: Project) {
   }
   for (const b of [...c.front, ...c.back]) {
     if (!squares(b.fen)) fail("Invalid board placement");
+    if (b.kind === "playable" && b.fen.trim().split(/\s+/).length !== 6)
+      fail("Playable FEN needs all six fields");
     if (b.kind === "playable")
       try {
         const game = new Chess(b.fen);
@@ -396,8 +403,14 @@ export function issues(c: Card, p: Project) {
       }
     else if (!b.rule.trim()) fail("Specify teaching rule");
     for (const m of b.marks) {
+      if (["circle", "square"].includes(m.shape) && m.to)
+        fail("Unexpected annotation endpoint");
       if (["arrow", "bent"].includes(m.shape) && (!m.to || m.to === m.from))
         fail("Invalid arrow");
+      if (c.front.includes(b) && m.stage > c.visible)
+        fail(
+          "Move hidden annotations to the solution board or show the corresponding hint",
+        );
       if (
         c.front.includes(b) &&
         m.stage <= c.visible &&

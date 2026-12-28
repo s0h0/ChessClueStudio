@@ -75,3 +75,11 @@ Card dimensions, manufacturer, artwork rights, authoritative dataset, print colo
 
 ## Open product findings — pedagogical quality
 - [ ] **CC-FINDING-001 (P0 for Learning Academy)** — [Web game: pedagogical progression and learning-goal coverage](docs/FINDING_CC_001_WEB_GAME_PEDAGOGY.md). Review and approve scope, remediate objective sequencing and coverage, distinguish learn/train/play, validate mastery and repetition with a chess trainer. The existing quiz preview is not a comprehensive beginner course. Keep implementation deferred until separately approved.
+
+## Learning Academy — change-triggered didactic QA and missions (planned)
+- [x] Define the proposed architecture and require recurring content-change review in AGENTS.md. See [Learning quality gates and mission-based progression](docs/LEARNING_QUALITY_AND_MISSIONS.md).
+- [ ] P0: Canonical objective catalogue, release scope, coverage matrix, dependency graph, versioned review fingerprints, regression findings and shared deterministic QA core.
+- [ ] P0: Trigger QA after meaningful Studio edits/imports/reordering and before private approval/export; integrate local private checks and public CI quality gate. Keep private data local.
+- [ ] P0: Mission MVP for foundational objectives, prerequisite-driven unlocks, distinct worked/guided/checkpoint activity, targeted repeat and local progress persistence. Keep existing quiz modes available.
+- [ ] P1: Extend mission content with independently reviewed foundations and further modules; demonstrate transfer with varied tasks and calibrate mastery policy with trainer/learner tests.
+- [ ] P1: Verify content revision migration, accessibility, mobile use, and coverage/retention. AI-assisted semantic review remains an explicit authorization and architecture decision.

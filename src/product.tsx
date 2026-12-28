@@ -1,3 +1,8 @@
+import { FeedbackSession, CardFeedback } from "./feedback";
+import { lazy, Suspense } from "react";
+const Academy = lazy(() =>
+  import("./learning/Academy").then((m) => ({ default: m.Academy })),
+);
 import { Arena } from "./arena";
 import unicorn from "./assets/unicorn.png";
 import { useEffect, useState } from "react";
@@ -11,32 +16,7 @@ import "@fontsource/inter/400.css";
 import "@fontsource/inter/700.css";
 import "./product.css";
 
-const puzzles = [
-  {
-    name: "Blickwechsel",
-    q: "Finde c6 aus Sicht von Schwarz.",
-    hint: "Die a-Linie ist jetzt rechts. Gehe von dort zwei Linien nach links.",
-    ex: "Die c-Linie trifft die sechste Reihe. Auch beim Drehen behält jedes Feld seinen Namen.",
-    fen: "8/8/8/8/8/8/8/8 b - - 0 1",
-    targets: ["c6"],
-  },
-  {
-    name: "Springerjagd",
-    q: "Welche zwei Figuren greift der Springer an?",
-    hint: "Zähle zwei Felder gerade und eines zur Seite.",
-    ex: "Von e4 erreicht der Springer den Turm auf c5 und den Läufer auf f6. Der Bauer auf g4 steht sicher.",
-    fen: "8/8/5b2/2r5/4N1p1/8/8/8 w - - 0 1",
-    targets: ["c5", "f6"],
-  },
-  {
-    name: "Rettungszug",
-    q: "Wo kann der Läufer das Turmschach abwehren?",
-    hint: "Der Bauer auf d5 versperrt eine Diagonale. Suche ein freies Feld auf der e-Linie.",
-    ex: "Le2 blockiert die e-Linie zwischen Turm und König.",
-    fen: "k3r3/8/8/3p4/2B5/8/8/4K3 w - - 0 1",
-    targets: ["e2"],
-  },
-];
+import { puzzles, trialBoard, trialMarks } from "./trial";
 const palette = empty().layout.palette;
 function Try() {
   const [index, next] = useState(0),
@@ -44,9 +24,9 @@ function Try() {
     [hint, show] = useState(false),
     [result, check] = useState("");
   const t = puzzles[index],
-    board = scene(t.fen),
+    board = trialBoard(index),
     done = result === "ok" || result === "show";
-  if (!index) board.orientation = "black";
+
   const choose = (s: string) => {
     if (!done) {
       check("");
@@ -57,29 +37,7 @@ function Try() {
       );
     }
   };
-  board.marks = (done ? t.targets : picked).map((from) => ({
-    from,
-    role: done ? "solution" : "focus",
-    shape: "square",
-    stage: 0,
-  }));
-  if (done && index === 2)
-    board.marks.push({
-      from: "c4",
-      to: "e2",
-      shape: "arrow",
-      role: "solution",
-      stage: 4,
-    });
-  if (done && index === 1)
-    for (const to of t.targets)
-      board.marks.push({
-        from: "e4",
-        to,
-        shape: "bent",
-        role: "solution",
-        stage: 4,
-      });
+  board.marks = trialMarks(index, done ? undefined : picked);
   return (
     <section id="probieren" className="try">
       <div>
@@ -144,6 +102,7 @@ function Try() {
             </p>
           )}
         </div>
+        <CardFeedback id={"trial." + index} />
       </div>
       <svg
         className="demo"
@@ -283,6 +242,8 @@ function Product() {
           <img src={unicorn} alt="" />
           <span>Chess</span>Clue
         </a>
+        <a href="#learn">Lernen</a>
+        <a href="#train">Üben</a>
         <a href="#spielen">Spielen</a>
         <a href="#regeln">
           <BookOpen size={17} /> Regeln
@@ -339,4 +300,25 @@ function Product() {
     </>
   );
 }
-createRoot(document.getElementById("game")!).render(<Product />);
+function Website() {
+  const [route, set] = useState(location.hash);
+  useEffect(() => {
+    function sync() {
+      set(location.hash);
+    }
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
+  return route === "#learn" || route === "#train" ? (
+    <Suspense fallback={<p role="status">ChessClue Academy …</p>}>
+      <Academy train={route === "#train"} />
+    </Suspense>
+  ) : (
+    <Product />
+  );
+}
+createRoot(document.getElementById("game")!).render(
+  <FeedbackSession>
+    <Website />
+  </FeedbackSession>,
+);

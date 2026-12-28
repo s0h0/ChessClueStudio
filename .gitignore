@@ -6,3 +6,4 @@ playwright-report/
 *.xlsx
 *.vault
 .env*
+reports/

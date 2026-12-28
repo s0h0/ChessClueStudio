@@ -892,3 +892,25 @@ figcaption {
     height: 1.3em;
   }
 }
+.qa {
+  margin: 20px auto;
+  overflow-wrap: anywhere;
+}
+.qa summary {
+  cursor: pointer;
+  padding: 14px;
+  background: #eee9ff;
+  border-radius: 12px;
+  font-weight: bold;
+}
+.qa > div {
+  padding: 12px 0;
+  border-bottom: 1px solid #dedcec;
+}
+.qa table {
+  min-width: 740px;
+}
+.qa th,
+.qa td {
+  padding: 6px;
+}

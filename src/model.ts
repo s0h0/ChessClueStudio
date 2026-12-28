@@ -87,7 +87,28 @@ const illustration = z.discriminatedUnion("type", [
   }),
 ]);
 export type Illustration = z.infer<typeof illustration>;
+const learning = z.strictObject({
+  family: id,
+  variation: id,
+  revision: z.int().positive(),
+  activity: z.enum(["example", "practice", "checkpoint", "quiz"]),
+  accepted: z.array(sq).min(1),
+  response: z.enum(["one", "all"]),
+  rule: z.enum([
+    "coordinate",
+    "direction",
+    "identify",
+    "capture",
+    "fork",
+    "check",
+    "attack",
+  ]),
+  cue: id,
+  provenance: id,
+});
 const card = z.strictObject({
+  learning: learning.optional(),
+  reviewFingerprint: str.optional(),
   id,
   kind: z.enum(kinds),
   module: str,

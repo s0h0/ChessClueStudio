@@ -119,3 +119,6 @@ Definition of Done for this workstream:
 - Minimum number and diversity of authored exercise families per checkpoint.
 - Which public tasks may be released, versus which remain in the private card vault.
 - Whether semantic AI review should later be automated in a separately authorized environment. The initial solution has deterministic automation plus required agent/trainer review, no new external service.
+
+## Implementation record · feature/academy-didactics
+The proposal above is the historical requirement. The initial implementation and scope decisions are recorded in [ADR 001](ARCHITECTURE.md). Use spiel/#learn and spiel/#train or Curriculum → Didactic quality in Studio. Provisional checkpoints have five distinct items with at least four correct, no checkpoint hint, and at least one correct recognition per required piece. A subsequent form varies the tasks. Each initial objective uses all five stages. Trainer calibration, children’s usability and retention tests are pending.

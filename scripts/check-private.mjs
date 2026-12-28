@@ -22,8 +22,19 @@ for (const [i, c] of project.cards.entries()) {
   }
   if (problems.length) {
     errors++;
-    console.error("Card " + (i + 1), problems);
+    console.error("Card " + (i + 1), problems.length, "validation issues");
   }
 }
 console.log(project.cards.length, "cards checked,", errors, "with findings");
 if (errors) process.exitCode = 1;
+const { audit } = await import("../src/quality/audit.ts");
+const report = audit(project);
+console.log(
+  "Local didactic checks",
+  report.coverage.length,
+  "objectives",
+  report.findings.length,
+  "findings",
+  report.ready ? "technical pass" : "blocked",
+);
+if (!report.ready) process.exitCode = 1;

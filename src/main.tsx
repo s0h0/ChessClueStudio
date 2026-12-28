@@ -104,6 +104,7 @@ function playRoute() {
 }
 function App() {
   const [play, openPlay] = useState(playRoute);
+  const [mapRequest, requestMap] = useState(0);
   useEffect(() => {
     function switchArea() {
       const route = playRoute();
@@ -1073,7 +1074,14 @@ function App() {
               key={href}
               href={href}
               aria-current={play.split("/")[0] === href ? "page" : undefined}
-              onClick={() => expand(false)}
+              onClick={() => {
+                if (
+                  location.hash === href &&
+                  (href === "#learn" || href === "#train")
+                )
+                  requestMap((v) => v + 1);
+                expand(false);
+              }}
             >
               <Icon />
               {label}
@@ -1125,7 +1133,7 @@ function App() {
             </div>
           }
         >
-          <StudioPlay />
+          <StudioPlay mapRequest={mapRequest} />
         </Suspense>
       ) : (
         <main inert={busy}>

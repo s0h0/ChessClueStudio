@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { Copy, Share2, Users, Wifi, Lightbulb, X } from "lucide-react";
-import { Diagram } from "../board";
+import { PlayBoard } from "../PlayBoard";
 import { empty, originalLook } from "../model";
 import { connectRoom, service } from "./transport";
 import {
@@ -25,19 +25,6 @@ import {
 } from "./game";
 import type { Hello } from "./hub";
 
-const germanPieces: Record<string, string> = {
-  k: "König",
-  q: "Dame",
-  r: "Turm",
-  b: "Läufer",
-  n: "Springer",
-  p: "Bauer",
-};
-function pieceLabel(piece: string) {
-  if (piece === ".") return "leer";
-  const key = piece.toLowerCase();
-  return germanPieces[key] + (piece === key ? ", schwarz" : ", weiß");
-}
 const palette = empty().layout.palette;
 const title = (p: Profile) => icons[p.icon] + " " + p.name;
 function outcome(r: { square: string; points: number }) {
@@ -609,7 +596,7 @@ function Round({
   useEffect(() => {
     heading.current?.focus({ preventScroll: true });
   }, [review]);
-  const [cell, focus] = useState(t.board.orientation === "black" ? "h1" : "a8");
+
   const board = {
     ...t.board,
     marks: review
@@ -685,15 +672,10 @@ function Round({
         viewBox="-.72 -.03 8.78 8.78"
         aria-label="Spielbrett"
       >
-        <Diagram
+        <PlayBoard
           board={board}
           style={{ ...originalLook, pieces: "pals" }}
           palette={palette}
-          accessible={{
-            active: cell,
-            focus,
-            label: (s, p) => s + " " + pieceLabel(p),
-          }}
           select={
             locked
               ? undefined
@@ -702,7 +684,6 @@ function Round({
                   send({ type: "answer", square });
                 }
           }
-          externalCoordinates
         />
       </svg>
       <div className="controls">

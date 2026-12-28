@@ -13,7 +13,7 @@ import { empty, originalLook, type Appearance, pieceStyles } from "./model";
 import { lesson, score, invite, challenge, rounds } from "./match";
 import { connect } from "./live";
 import { Online } from "./online/Online";
-import { Diagram } from "./board";
+import { PlayBoard } from "./PlayBoard";
 const palette = empty().layout.palette;
 function share(hash: string) {
   return location.href.split("#")[0] + hash;
@@ -355,6 +355,7 @@ export function Arena({ welcome }: { welcome: ReactNode }) {
                 ) : (
                   done && (
                     <button
+                      autoFocus
                       className="cta"
                       onClick={() => {
                         if (index === rounds - 1) {
@@ -385,20 +386,23 @@ export function Arena({ welcome }: { welcome: ReactNode }) {
                 viewBox="-.72 -.03 8.78 8.78"
                 aria-label="Spielbrett"
               >
-                <Diagram
+                <PlayBoard
+                  key={index}
                   board={board}
                   style={{ ...originalLook, pieces }}
                   palette={palette}
-                  select={(s) => {
-                    if (mine || lost) return;
-                    if (live && !link.current?.send(s)) {
-                      disconnect(true);
-                      return;
-                    }
-                    pick(s);
-                    setAnswers([...answers, s]);
-                  }}
-                  externalCoordinates
+                  select={
+                    mine || lost
+                      ? undefined
+                      : (s) => {
+                          if (live && !link.current?.send(s)) {
+                            disconnect(true);
+                            return;
+                          }
+                          pick(s);
+                          setAnswers([...answers, s]);
+                        }
+                  }
                 />
               </svg>
               <label>

@@ -8,7 +8,7 @@ import unicorn from "./assets/unicorn.png";
 import { useEffect, useState } from "react";
 
 import { ArrowRight, Lightbulb, BookOpen, RotateCcw, X } from "lucide-react";
-import { Diagram } from "./board";
+import { PlayBoard } from "./PlayBoard";
 import { empty, scene } from "./model";
 import { samples } from "./samples";
 import { face } from "./layout";
@@ -81,6 +81,7 @@ function Try() {
           )}
           {done && (
             <button
+              autoFocus
               className="cta"
               onClick={() => {
                 set([]);
@@ -117,11 +118,11 @@ function Try() {
         viewBox="-.72 -.03 8.78 8.78"
         aria-label="Übungsbrett"
       >
-        <Diagram
+        <PlayBoard
+          key={index}
           board={board}
           palette={palette}
-          select={choose}
-          externalCoordinates
+          select={done ? undefined : choose}
         />
       </svg>
     </section>
@@ -325,7 +326,13 @@ function Product({ route, embedded }: { route: string; embedded: boolean }) {
     </>
   );
 }
-function Routes({ embedded }: { embedded: boolean }) {
+function Routes({
+  embedded,
+  mapRequest,
+}: {
+  embedded: boolean;
+  mapRequest: number;
+}) {
   const [route, set] = useState(location.hash);
   useEffect(() => {
     function sync() {
@@ -339,17 +346,23 @@ function Routes({ embedded }: { embedded: boolean }) {
   }, [route]);
   return route === "#learn" || route === "#train" ? (
     <Suspense fallback={<p role="status">ChessClue Academy …</p>}>
-      <Academy train={route === "#train"} />
+      <Academy train={route === "#train"} mapRequest={mapRequest} />
     </Suspense>
   ) : (
     <Product route={route} embedded={embedded} />
   );
 }
-export function Website({ embedded = false }: { embedded?: boolean }) {
+export function Website({
+  embedded = false,
+  mapRequest = 0,
+}: {
+  embedded?: boolean;
+  mapRequest?: number;
+}) {
   return (
     <FeedbackSession>
       <div className={embedded ? "game-app embedded" : "game-app"}>
-        <Routes embedded={embedded} />
+        <Routes embedded={embedded} mapRequest={mapRequest} />
       </div>
     </FeedbackSession>
   );

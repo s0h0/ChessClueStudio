@@ -243,6 +243,7 @@ function Lesson({
         <div className="controls">
           {reveal ? (
             <button
+              autoFocus={!worked}
               className="cta"
               onClick={() => {
                 next();
@@ -274,7 +275,13 @@ function Lesson({
     </div>
   );
 }
-export function Academy({ train }: { train: boolean }) {
+export function Academy({
+  train,
+  mapRequest,
+}: {
+  train: boolean;
+  mapRequest: number;
+}) {
   const clearFeedback = useClearFeedback();
   const [lang, setLang] = useState<Lang>("de");
   const t = (de: string, en: string) => (lang === "de" ? de : en);
@@ -324,13 +331,7 @@ export function Academy({ train }: { train: boolean }) {
       begin(targetTraining.current, true);
       targetTraining.current = -1;
     } else map();
-  }, [train]);
-  useEffect(() => {
-    document.documentElement.lang = lang;
-    return () => {
-      document.documentElement.lang = "de";
-    };
-  }, [lang]);
+  }, [train, mapRequest]);
   function save(a: Attempt) {
     const h = [...history, a];
     set(h);
@@ -374,7 +375,7 @@ export function Academy({ train }: { train: boolean }) {
   const success = info && passed(missions[active], history, info.run - 1);
   const weak = (m: Mission) => !!weakness(m, history);
   return (
-    <div className="academy">
+    <div className="academy" lang={lang}>
       <header>
         <a className="logo" href="#start">
           <img src={unicorn} alt="" />

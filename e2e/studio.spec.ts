@@ -289,7 +289,9 @@ test("public trial handles a rotated board, multiple targets and blocking check"
     page.getByRole("button", { name, exact: false });
   await hit("b6");
   await expect(page.getByText(/Versuch es/)).toBeVisible();
-  await hit("c6");
+  await page.locator('[data-square="c6"]').focus();
+  await page.keyboard.press("Enter");
+  await expect(button("Nächste")).toBeFocused();
   await expect(page.getByText("Richtig!")).toBeVisible();
   await button("Nächste").click();
   await hit("c5");
@@ -400,10 +402,23 @@ test("Studio switches between play and Academy with the editor intact", async ({
   await page.getByText("Einzelspieler", { exact: true }).click();
   await expect(page.locator(".hero")).toHaveCount(0);
   await page.getByRole("button", { name: "Hinweis", exact: true }).click();
-  await page.locator('.match [data-square="a1"]').click();
-  await expect(page.getByText("Weiter", { exact: true })).toBeVisible();
+  await expect(page.locator('.match [data-square][tabindex="0"]')).toHaveCount(
+    1,
+  );
+  await page.locator('.match [data-square="h1"]').focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.locator('.match [data-square="g1"]')).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.getByText("Weiter", { exact: true })).toBeFocused();
+  await expect(page.locator(".match [data-square]")).toHaveCount(0);
   await expect(page.getByText(/Antwort bestätigen/)).toHaveCount(0);
   await page.getByRole("button", { name: "Beenden", exact: true }).click();
+  await nav.getByText("Lernen", { exact: true }).click();
+  await expect(page.locator(".sky")).toBeVisible();
+  await page.getByLabel("Sprache / Language").selectOption("en");
+  await expect(page.locator(".academy")).toHaveAttribute("lang", "en");
+  await page.locator("[data-mission]").first().click();
+  await expect(page.locator(".lesson")).toBeVisible();
   await nav.getByText("Lernen", { exact: true }).click();
   await expect(page.locator(".sky")).toBeVisible();
   await nav.getByText("Üben", { exact: true }).click();
@@ -412,4 +427,5 @@ test("Studio switches between play and Academy with the editor intact", async ({
   await page.goBack();
   await page.goBack();
   await expect(question).toHaveValue("Keep my unsaved question");
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
 });

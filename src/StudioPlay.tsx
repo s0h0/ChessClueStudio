@@ -7,7 +7,7 @@ import academy from "./learning/academy.css?inline";
 import feedback from "./feedback.css?inline";
 
 // Keep Studio's global editor styles out of the independently usable game.
-export default function StudioPlay() {
+export default function StudioPlay({ mapRequest }: { mapRequest: number }) {
   const [root, setRoot] = useState<ShadowRoot | null>(null);
   const attach = useCallback((el: HTMLDivElement | null) => {
     if (el) setRoot(el.shadowRoot ?? el.attachShadow({ mode: "open" }));
@@ -18,7 +18,7 @@ export default function StudioPlay() {
         createPortal(
           <>
             <style>{product + online + academy + feedback}</style>
-            <Website embedded />
+            <Website embedded mapRequest={mapRequest} />
           </>,
           root,
         )}

@@ -110,7 +110,7 @@ export async function insert() {
   const pages = [
     [
       "Quick rules",
-      "Pick a deck per player. Shuffle separately. Play five rounds with one question per player. Keep solutions hidden until the answer is final.",
+      "Pick a deck per player. Start Foundations at 001 and follow the numbers. Shuffle for replay. Play five rounds with one question per player. Keep solutions hidden until the answer is final.",
       "Collect printed points for a correct answer. A miss or pass scores zero. Explain missed answers together. Highest total wins. Ties are shared.",
       "Balanced play: draw each point level once per cycle. Leave out scoring actions.",
       "Cooperative play: agree on a shared target before starting. Count correct answers once. Reach the target by the final round to win together.",
@@ -118,7 +118,7 @@ export async function insert() {
     ],
     [
       "Kurzregeln",
-      "Wählt je einen Stapel und mischt getrennt. Spielt fünf Runden mit je einer Frage pro Person. Verdeckt die Lösung bis zur Antwort.",
+      "Wählt je einen Stapel. Spielt das Grunddeck ab 001 in Reihenfolge. Mischt es erst zur Wiederholung. Spielt fünf Runden mit je einer Frage pro Person. Verdeckt die Lösung bis zur Antwort.",
       "Richtige Antworten bringen die aufgedruckten Punkte. Fehler oder Passen ergeben null Punkte. Besprecht die Lösungen. Die höchste Summe gewinnt, bei Gleichstand gemeinsam.",
       "Ausgewogen spielen: Jede Punktstufe kommt einmal vor. Keine Aktionen mit Punkteänderung.",
       "Gemeinsam spielen: Vereinbart vorab ein Punkteziel. Zählt richtige Antworten einmal. Erreicht das Ziel bis zum Ende der letzten Runde.",

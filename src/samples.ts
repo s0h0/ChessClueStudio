@@ -60,6 +60,14 @@ export function samples() {
     ),
     2,
   );
+  b.back = [scene("8/8/8/3P4/3NP3/8/8/8 w - - 0 1")];
+  b.back[0].marks = [
+    { from: "d4", to: "f5", shape: "bent", role: "solution", stage: 4 },
+  ];
+  b.explanation = l(
+    "From d4 to f5 in one jump. The pawns on e4 and d5 cannot block the knight.",
+    "Von d4 nach f5 in einem Sprung. Die Bauern auf e4 und d5 halten den Springer nicht auf.",
+  );
   b.module = "M02";
   b.options = ["Knight", "Bishop", "Queen", "Rook"].map((v, i) => ({
     text: l(v, ["Springer", "Läufer", "Dame", "Turm"][i]),

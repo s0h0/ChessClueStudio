@@ -97,7 +97,6 @@ export function Piece({
           stroke={ink}
           strokeWidth={white ? 22 : 14}
         />
-        {key === "n" && <circle cx=".39" cy=".35" r=".035" fill={ink} />}
         {key === "p" && (
           <path
             d="M.44 .31Q.45 .25 .51 .25"

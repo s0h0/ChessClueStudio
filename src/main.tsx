@@ -1,3 +1,4 @@
+import { deckCards, reopenRenumbered } from "./order";
 import { storeVault, readVault } from "./storage";
 import { useRef, useState, useEffect, type ReactNode } from "react";
 import { Design } from "./design";
@@ -160,6 +161,7 @@ function App() {
     if (current.current !== p) return;
     const d = structuredClone(p);
     f(d);
+    reopenRenumbered(p, d);
     if (reset)
       d.cards.forEach((c) => {
         c.approved = false;
@@ -263,13 +265,7 @@ function App() {
           ? (a.question[lang] || "").localeCompare(b.question[lang] || "")
           : a.id.localeCompare(b.id),
     );
-  const members = p.cards.filter((c) =>
-    c.editions.some((e) => e.deck === active.id),
-  );
-  const position = (c: Card) =>
-    c.editions.find((e) => e.deck === active.id)?.order ??
-    Number.MAX_SAFE_INTEGER;
-  members.sort((a, b) => position(a) - position(b));
+  const members = deckCards(p, active.id);
   const batch = members.filter(
     (c) =>
       (!selected.length || selected.includes(c.id)) && (!only || approved(c)),
@@ -612,6 +608,7 @@ function App() {
               ↑
             </button>
             <button onClick={() => pick(c.id)}>
+              {active.id === "basics" && String(i + 1).padStart(3, "0") + " · "}
               {c.question[lang] || c.id}
             </button>
             <span>

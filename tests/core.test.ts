@@ -241,3 +241,51 @@ it("flags misleading knight arrows and mismatched solution arrows", () => {
     ]),
   );
 });
+import { deckCards, studyCards, reopenRenumbered } from "../src/order";
+it("keeps stable deck numbers with gaps and ties regardless of other decks", () => {
+  const p = empty();
+  const a = create("diagram"),
+    b = create("choice"),
+    c = create("image"),
+    d = create("knowledge", "extra");
+  a.editions[0].order = 100;
+  b.editions[0].order = c.editions[0].order = 20;
+  p.cards = [a, d, b, c];
+  expect(deckCards(p, "basics")).toEqual([b, c, a]);
+  expect(studyCards(p)).toEqual([b, d, c, a]);
+  expect(p.cards).toEqual([a, d, b, c]);
+});
+it("validates and round trips localized charts and letter grids", () => {
+  const p = empty(),
+    c = create("image");
+  p.cards = [c];
+  c.visual = {
+    type: "pieces",
+    items: [{ piece: "R", caption: { de: "Turm", en: "Rook" } }],
+  };
+  c.solutionVisual = {
+    type: "grid",
+    letters: { en: "A".repeat(64), de: "B".repeat(64) },
+    marked: { en: [0], de: [61] },
+  };
+  expect(fromRows(csvRows(Papa.unparse(table(p))))).toEqual(p);
+  expect(issues(c, p)).not.toContain("Attach a front image");
+  c.visual = c.solutionVisual;
+  expect(issues(c, p)).toContain("Answer marks on front grid");
+  c.visual.letters.de = "AB";
+  expect(issues(c, p)).toContain("Expected 64 uppercase letters in de");
+});
+it("reopens only the layout review of renumbered cards", () => {
+  const before = empty();
+  before.cards = [create("choice"), create("diagram"), create("image")];
+  for (const c of before.cards) {
+    c.approved = true;
+    c.checks = ["Chess", "Layout"];
+  }
+  const after = structuredClone(before);
+  after.cards.splice(1, 1);
+  reopenRenumbered(before, after);
+  expect(after.cards[0].approved).toBe(true);
+  expect(after.cards[1].approved).toBe(false);
+  expect(after.cards[1].checks).toEqual(["Chess"]);
+});

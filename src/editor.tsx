@@ -140,6 +140,48 @@ export function Editor({
                   edit={(v) => change((d) => (d.visible = +v))}
                 />
               </div>
+              {(["visual", "solutionVisual"] as const).map((key) => {
+                const visual = c[key];
+                if (!visual) return null;
+                return (
+                  <fieldset key={key}>
+                    <legend>
+                      {key === "visual" ? "Front" : "Back"} · {visual.type}
+                    </legend>
+                    {visual.type === "pieces" &&
+                      visual.items.map((item, i) => (
+                        <Field
+                          key={i}
+                          label={item.piece + " · " + (i + 1)}
+                          value={item.caption[lang] || ""}
+                          edit={(value) =>
+                            change((d) => {
+                              const v = d[key];
+                              if (v?.type === "pieces")
+                                v.items[i].caption[lang] = value;
+                            })
+                          }
+                        />
+                      ))}
+                    {visual.type === "grid" && (
+                      <Field
+                        area
+                        label="Letters · 8 × 8"
+                        value={visual.letters[lang] || ""}
+                        edit={(value) =>
+                          change((d) => {
+                            const v = d[key];
+                            if (v?.type === "grid") v.letters[lang] = value;
+                          })
+                        }
+                      />
+                    )}
+                    <button onClick={() => change((d) => delete d[key])}>
+                      Remove illustration
+                    </button>
+                  </fieldset>
+                );
+              })}
               <ImageField
                 label="Front image"
                 value={c.picture}

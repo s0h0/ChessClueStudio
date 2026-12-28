@@ -60,6 +60,33 @@ export const reviews = [
   "Sources",
   "Layout",
 ] as const;
+const illustration = z.discriminatedUnion("type", [
+  z.strictObject({
+    type: z.literal("pieces"),
+    items: z
+      .array(
+        z.strictObject({
+          piece: z.string().regex(/^[KQRBNPkqrbnp]$/),
+          caption: local,
+        }),
+      )
+      .min(1)
+      .max(6),
+  }),
+  z.strictObject({
+    type: z.literal("grid"),
+    letters: local,
+    marked: z.record(
+      str.regex(/^[a-zA-Z][\w-]{0,20}$/),
+      z.array(z.int().min(0).max(63)).max(64),
+    ),
+  }),
+  z.strictObject({
+    type: z.literal("tracks"),
+    pieces: z.string().regex(/^[KQRBNP]{6}$/),
+  }),
+]);
+export type Illustration = z.infer<typeof illustration>;
 const card = z.strictObject({
   id,
   kind: z.enum(kinds),
@@ -92,6 +119,8 @@ const card = z.strictObject({
   front: z.array(board),
   back: z.array(board),
   picture: image.optional(),
+  visual: illustration.optional(),
+  solutionVisual: illustration.optional(),
   reverse: image.optional(),
   source: str,
   asOf: str,
@@ -348,7 +377,8 @@ export function issues(c: Card, p: Project) {
     fail("Complete action rules");
   if (c.kind === "knowledge" && !/^https?:\/\/[^\s.]+\.\S+/.test(c.source))
     fail("Add a verifiable source URL");
-  if (c.kind === "image" && !c.picture) fail("Attach a front image");
+  if (c.kind === "image" && !c.picture && !c.visual)
+    fail("Attach a front image");
   if (
     (c.kind === "diagram" && !c.front.length) ||
     (c.kind === "multi" && c.front.length < 2)
@@ -361,12 +391,29 @@ export function issues(c: Card, p: Project) {
       c.options.every((o) => o.correct))
   )
     fail("Provide correct and incorrect choices");
+  if ((c.visual && c.picture) || (c.solutionVisual && c.reverse))
+    fail("Choose either vector artwork or an image on each side");
+  if (
+    c.visual?.type === "grid" &&
+    Object.values(c.visual.marked).some((a) => a.length)
+  )
+    fail("Answer marks on front grid");
+  for (const visual of [c.visual, c.solutionVisual]) {
+    if (visual?.type === "grid")
+      for (const lang of p.languages) {
+        if (!/^[A-ZÄÖÜ]{64}$/u.test(visual.letters[lang] ?? ""))
+          fail("Expected 64 uppercase letters in " + lang);
+      }
+  }
   if (c.visible > c.hints.length) fail("Missing visible hints");
   for (const l of p.languages) {
     const fields = [
       c.question,
       c.answer,
       ...(c.action ? [] : [c.explanation]),
+      ...[c.visual, c.solutionVisual].flatMap((v) =>
+        v?.type === "pieces" ? v.items.map((item) => item.caption) : [],
+      ),
       ...c.hints,
       ...c.options.map((o) => o.text),
     ];

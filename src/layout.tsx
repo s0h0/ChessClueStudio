@@ -1,3 +1,5 @@
+import { Artwork, UnicornIcon } from "./illustration";
+import { deckCards } from "./order";
 import { Surface, Rewards, Wordmark, boardSpace } from "./modern";
 import { faChessKnight, faBolt } from "@fortawesome/free-solid-svg-icons";
 import type { ReactNode } from "react";
@@ -164,11 +166,21 @@ export function face(
     add(<Surface W={W} H={H} top={left + 5.55} accent={accent} back={back} />);
     // Keep brand scale identical on every card, including a five-bulb edition.
     const scoreWidth = 3 + 5 * 5;
-    const wordWidth = (mascot ? 8 : 1) + (logo ? 18 : 23);
+    const wordWidth = (mascot || !logo ? 8 : 1) + (logo ? 18 : 23);
     const ratio = Math.min(0.68, span / (wordWidth + scoreWidth + 1));
     add(
       <g transform={`translate(${left} ${left + 2.88}) scale(${ratio})`}>
-        <Wordmark x={mascot ? 0.8 : 0} y={0} mascot={mascot} logo={logo} />
+        {!mascot && !logo && (
+          <g transform="translate(0 -3.55) scale(.285)">
+            <UnicornIcon />
+          </g>
+        )}
+        <Wordmark
+          x={mascot ? 0.8 : logo ? 0 : 8}
+          y={0}
+          mascot={mascot}
+          logo={logo}
+        />
         <Rewards
           right={span / ratio - 0.65}
           y={0}
@@ -268,7 +280,9 @@ export function face(
     y = left + 10;
     text(side, 2.2, accent, left, span, true);
   }
-  const feature = !c.front.length && !c.picture && !c.options.length && !back;
+  const visual = back ? c.solutionVisual : c.visual;
+  const feature =
+    !visual && !c.front.length && !c.picture && !c.options.length && !back;
   if (feature) {
     const [iw, ih, , , path] = (c.action ? faBolt : faChessKnight).icon;
     const scale = 13 / ih;
@@ -324,6 +338,40 @@ export function face(
   if (pic) {
     picture(pic, left, y, span, 26);
     y += 28;
+  }
+  if (visual) {
+    const scale = span / 55;
+    const rows =
+      visual.type === "pieces"
+        ? Math.ceil(visual.items.length / (visual.items.length > 3 ? 2 : 1))
+        : 0;
+    const height = rows ? 13 * rows : 40;
+    if (visual.type === "pieces") {
+      ctx ??= document.createElement("canvas").getContext("2d")!;
+      ctx.font = "100px StudioTitle";
+      if (
+        visual.items.some(
+          (item) =>
+            ctx!.measureText(item.caption[lang] ?? "").width * 0.028 >
+            (visual.items.length > 3 ? 14 : 41),
+        )
+      )
+        overflow = true;
+    }
+    add(
+      <g
+        data-art={visual.type}
+        transform={`translate(${left} ${y}) scale(${scale})`}
+      >
+        <Artwork
+          visual={visual}
+          lang={lang}
+          style={p.layout.boardStyle}
+          back={back}
+        />
+      </g>,
+    );
+    y += scale * height + 1;
   }
   const boards = back ? c.back : c.front;
   const boardY = y,
@@ -388,7 +436,7 @@ export function face(
     y += 1.2;
   });
   if (back && c.explanation[lang]) {
-    if (!boards.length && !pic) {
+    if (!boards.length && !pic && !visual) {
       y += 2;
       add(<rect x={left} y={y} width="7" height=".65" rx=".3" fill={detail} />);
       y += 2;
@@ -398,49 +446,33 @@ export function face(
   c.hints.forEach((hint, i) => {
     if (!back && i >= c.visible) return;
     if (modern && back && i < c.visible) return;
-    if (modern && !back) {
-      const start = y,
-        layer = elements.length;
-      y += 0.35;
-      text(
-        (de ? "Tipp" : "Hint") +
-          (c.visible > 1 ? " " + (i + 1) : "") +
-          " · " +
-          (hint[lang] || ""),
-        f * 0.82,
-        "#503601",
-        left + 2,
-        span - 3,
-      );
-      elements.splice(
-        layer,
-        0,
-        <g key={"hint" + i} data-print-hint="">
-          <rect
-            x={left}
-            y={start}
-            width={span}
-            height={y - start - 0.12}
-            rx="1"
-            fill="#fff1cd"
-          />
-          <rect
-            x={left}
-            y={start}
-            width=".72"
-            height={y - start - 0.12}
-            rx=".36"
-            fill="#dd9220"
-          />
-        </g>,
-      );
-    } else {
-      text(
-        (de ? "Tipp " : "Hint ") + (i + 1) + " · " + (hint[lang] || ""),
-        f * 0.82,
-        accent,
-      );
-    }
+    const start = y,
+      layer = elements.length;
+    y += 0.58;
+    text(hint[lang] || "", f * 0.82, "#452963", left + 6, span - 7);
+    y = Math.max(y, start + 5.5);
+    elements.splice(
+      layer,
+      0,
+      <g
+        key={"hint" + i}
+        data-print-hint=""
+        aria-label={(de ? "Tipp " : "Hint ") + (i + 1)}
+      >
+        <rect
+          x={left}
+          y={start}
+          width={span}
+          height={y - start}
+          rx="1.25"
+          fill="#efe9fc"
+        />
+        <g transform={`translate(${left + 0.8} ${start + 0.55}) scale(.18)`}>
+          <UnicornIcon />
+        </g>
+      </g>,
+    );
+    y += 1.35;
   });
   if (modern) {
     const footer = H - left - 4.25;
@@ -523,7 +555,14 @@ export function face(
       />,
     );
     y = footer + 0.72;
-    text(d?.name || "No deck", 2.25, ink, left + 3.15, span - 9, true);
+    text(
+      d?.name || "No deck",
+      2.25,
+      ink,
+      left + 3.15,
+      span - (deck === "basics" ? 17 : 9),
+      true,
+    );
     if (y > H - left + 0.55) overflow = true;
     add(
       <g
@@ -587,6 +626,23 @@ export function face(
             />,
           );
     }
+  }
+  if (deck === "basics" && edition) {
+    const number = deckCards(p, deck).findIndex((item) => item.id === c.id) + 1;
+    if (number)
+      add(
+        <text
+          data-sequence={number}
+          x={modern ? right - 6 : W / 2}
+          y={H - left - (modern ? 1.12 : 1.55)}
+          fontFamily="StudioTitle"
+          fontSize="2.35"
+          fill={accent}
+          textAnchor={modern ? "end" : "middle"}
+        >
+          {String(number).padStart(3, "0")}
+        </text>,
+      );
   }
   if (guides)
     for (const margin of [b, left])

@@ -20,6 +20,13 @@ for (const [file, count, width, height] of [
       encoding: "utf8",
     }).split("\f");
     for (let i = 0; i < count; i += 2) {
+      if (file === "proof") {
+        const number = String(i / 2 + 1).padStart(3, "0");
+        assert(
+          text[i].includes(number) && text[i + 1].includes(number),
+          "Mismatched lesson number " + number,
+        );
+      }
       assert.match(text[i], /(?:^|\s)\?(?=\s|$)/);
       assert.doesNotMatch(text[i], /✓/);
       assert.match(text[i + 1], /✓/);

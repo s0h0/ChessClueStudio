@@ -1,3 +1,4 @@
+import { studyCards } from "./order";
 import { useState, useEffect } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Piece } from "./piece";
@@ -46,7 +47,7 @@ export function Design({
     return () => window.removeEventListener("hashchange", sync);
   }, []);
   const de = lang === "de",
-    cards = project.cards;
+    cards = studyCards(project);
   if (!cards.length) return <p>Open a project or load samples in Workspace.</p>;
   const card = cards[index] || cards[0];
   const deck = card.editions[0]?.deck || "";

@@ -222,7 +222,12 @@ test("Modern gives diagrams the available area and repeats rewards on both sides
         .getAttribute("data-board-mm"),
     ),
   ).toBeGreaterThan(52);
-  await expect(pair.locator("[data-print-hint]")).toHaveCount(0);
+  await expect(
+    pair.locator(".proof-card").first().locator("[data-print-hint]"),
+  ).toHaveCount(0);
+  await expect(
+    pair.locator(".proof-card").last().locator("[data-print-hint]"),
+  ).toHaveCount(1);
   expect(sizes[1]).toBeGreaterThan(40);
   for (const [index, count] of [1, 2, 3, 1, 4, 5, 0].entries()) {
     await page.getByLabel("Preview card").selectOption({ index });
@@ -304,4 +309,28 @@ test("public trial handles a rotated board, multiple targets and blocking check"
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(360);
+});
+test("numbered lessons, hint clearance and illustrated choice explanation", async ({
+  page,
+}) => {
+  await page.goto("/#modern");
+  const pair = page.locator(".modern-pair");
+  await expect(pair.locator("[data-sequence]")).toHaveText(["001", "001"]);
+  await expect(
+    pair.locator("[data-print-hint] [data-unicorn-icon]"),
+  ).toHaveCount(1);
+  await expect(pair).not.toContainText("Tipp ·");
+  const hint = await pair.locator("[data-print-hint]").boundingBox();
+  const footer = await pair.locator("[data-side=question]").boundingBox();
+  const number = await pair.locator("[data-sequence]").first().boundingBox();
+  expect(number!.y).toBeGreaterThan(footer!.y - 1);
+  expect(number!.y + number!.height).toBeLessThan(
+    footer!.y + footer!.height + 1,
+  );
+  expect(hint!.y + hint!.height).toBeLessThan(footer!.y - 3);
+  await page.getByLabel("Next card").click();
+  await expect(pair.locator("[data-sequence]")).toHaveText(["002", "002"]);
+  await expect(pair.locator("[data-from=d4][data-to=f5]")).toHaveCount(1);
+  await page.getByLabel("Content language").selectOption("en");
+  await expect(pair).toContainText("jump");
 });

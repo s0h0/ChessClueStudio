@@ -37,7 +37,7 @@ Die Spielleitung wählt Modus, fünf oder zehn Aufgaben, Grundlagen, gemischte A
 - Turnier ist ein simultaner Quizwettbewerb für drei bis acht Kinder mit gemeinsamer Rangliste und geteilten Plätzen.
 - Training gibt Tipps, lässt Zeit zum Erklären und zeigt den gemeinsamen Lernfortschritt ohne Siegerdruck.
 
-Die fünf öffentlichen Übungsbilder bleiben die Grundlage. Zehn Runden nutzen auch Spiegelungen, engere Themen wiederholen Muster. Es handelt sich um ein Quiz, nicht um einen Nachweis von Lernzielen. Keine privaten Karten einbinden.
+Aktuell bilden fünf öffentliche Übungsbilder die Grundlage. Zehn Runden nutzen auch Spiegelungen, engere Themen wiederholen Muster. Es handelt sich um ein Quiz, nicht um einen Nachweis von Lernzielen. Keine privaten Karten einbinden.
 
 Ein eigener Spielserver verwaltet kurzlebige Räume, Zeit, bestätigte Antworten und Punkte. Nach einem Verbindungsverlust pausiert die Runde vorübergehend. Der Browser versucht automatisch, den Platz mit einem geheimen Sitzungsschlüssel wieder einzunehmen. Fehlermeldungen unterscheiden falschen Code, vollen Raum, unterbrochene Verbindung und abgelaufene Sitzung. Für statisches Hosting kann der Browser der Spielleitung die Raumlogik über PeerJS übernehmen. Dann muss er geöffnet bleiben und ist Vertrauensinstanz. Ein eigener PeerServer und TURN mit kurzlebigen Zugangsdaten unterstützen WebRTC in eingeschränkten Netzen. Der zentrale Spielbetrieb läuft unabhängig von WebRTC über WebSocket.
 
@@ -49,3 +49,56 @@ A separate Academy preview and automated quality audit now extend phase 1 under 
 ## Spielen im Studio
 
 Lernen, Spielen und Üben teilen sich die Studio-Navigation und bleiben über die öffentliche Spielseite erreichbar. Beim Wechsel bleibt das offene Kartenprojekt im Studio. Nur der Moduswähler zeigt die gestaltete Titelgrafik. Während einer Aufgabe stehen Frage und Brett oben, die Spielaktionen sind mit beschrifteten Symbolen erreichbar. Die erste Auswahl zählt sofort. Bei mehreren Zielfeldern wird die vollständige Auswahl gewertet. Pfeiltasten bewegen nur den Fokus. Enter oder Leertaste geben die Antwort ab. Die Live-Ansicht zeigt den Bearbeitungsstand pro Person, ohne vor der Auflösung Antworten oder neue Punkte zu verraten.
+
+## Gemeinsamer Fragenpool und Aufgabenvielfalt
+
+Nächste Produktpriorität. Academy, Einzelspieler und Mehrspieler sollen dieselben geprüften öffentlichen Aufgaben nutzen können. Die Auswahl richtet sich nach dem Lernziel oder der Partie. Das erste Ziel sind zehn unterschiedliche Aufgabenfamilien in jeder Zehnerrunde, auch bei Grundlagen und Taktik. Die bisherige Beschränkung auf fünf Vorlagen beschreibt den aktuellen Stand. Die folgenden Punkte sind geplant.
+
+### Was Kinder auf dem Brett tun können
+
+| Aufgabenart | Beispiel | Eingabe und Auswertung |
+|---|---|---|
+| Feldsuche | Finde e4 aus Sicht von Schwarz. | Ein Feld wählen. Der Feldname bleibt beim Drehen gleich. |
+| Bewegungsradius | Welche Felder kann der Springer in einem Zug erreichen? | Alle Ziele markieren. Eigene Figuren auf Zielfeldern beachten. |
+| Angriff | Welche gegnerischen Figuren greift der Läufer an? | Alle betroffenen Figuren wählen. Der erste Stein blockiert die Diagonale. |
+| Verteidigung | Welche weiße Figur deckt den Turm? | Verteidiger antippen. Bei mehreren Lösungen ausdrücklich nach einer oder allen fragen. |
+| Hindernisse | Welche Figur versperrt dem Turm den Weg zur Dame? | Den ersten blockierenden Stein finden. |
+| Zug ausführen | Ziehe den weißen Bauern von e2 zwei Felder vor. | Start und Ziel wählen. Ausgangsstellung, freie Felder und Königssicherheit prüfen. |
+| Schach oder Matt | Schwarz ist am Zug. Ist es Schach mit Ausweg, Matt, Patt oder keines davon? | Antwort wählen. Schachgebot und sämtliche legalen Antworten prüfen. |
+| Fehlerdetektiv | Welche beiden Figuren stehen regelwidrig nebeneinander? | Beide Könige markieren. Fehlerbilder als absichtlich ungültig kennzeichnen. |
+| Figur einsetzen | Setze einen weißen Springer so ein, dass er Dame und Turm angreift. | Freies Feld wählen. Jedes passende Feld akzeptieren. |
+| Brettvergleich | Welcher Stein hat zwischen den Bildern das Feld gewechselt? | Erst das Startfeld, dann das Zielfeld im zweiten Bild wählen. |
+| Gedächtnis | Merke dir die Stellung. Welche Figur fehlt jetzt und wo stand sie? | Nach eigenem Startsignal Figur, Farbe und Feld rekonstruieren. |
+| Zählaufgabe | Wie viele Felder erreicht der Turm auf dem sonst leeren Brett? | Zahl wählen. Die Lösung zeigt die erreichbaren Felder ohne Startfeld. |
+| Pfeilaufgabe | Zeige mit einem Pfeil, wie der Läufer die Dame angreift. | Anfang und Ende wählen. Richtung und freie Diagonale prüfen. |
+| Richtig oder falsch | Ein Bauer darf rückwärts schlagen. Stimmt das? | Entscheiden und die Schlagrichtung für beide Farben sehen. |
+| Schachwissen | In welcher Region entstand der frühe Schachvorläufer Chaturanga? | Multiple Choice mit überprüfbarer Quelle, Einordnung und redaktioneller Freigabe. |
+| Kombination | Weiß setzt in zwei Zügen matt. Wie? | Einen ersten Zug finden und nach jeder möglichen Verteidigung mattsetzen. Alle richtigen Varianten berücksichtigen. |
+
+### Fünf Spielideen mit denselben Aufgaben
+
+- **Schachdetektiv** lässt Kinder einen Stellungsfehler entdecken und anschließend reparieren. Ein weiteres Beispiel ist ein unverwandelter Bauer auf der letzten Reihe.
+- **Rette das Einhorn** markiert ein Ziel für den Springer. Jeder kürzeste Weg zählt. Das Einhorn ist eine Zielmarkierung und blockiert kein Feld.
+- **Gefahrenzone** lässt Kinder unsichere Nachbarfelder des Königs markieren. Die Auflösung zeigt die Angreifer nach dem jeweiligen Königszug, auch bei geöffneten Linien.
+- **Schach-Memory** beginnt mit einer fehlenden Figur und steigert sich zum Nachbauen einer Stellung. Die Betrachtungszeit ist frei wählbar.
+- **Gemeinsame Mission** verbindet zwei Rollen. Ein Kind zeigt die Drohung, das andere findet eine passende Abwehr. Nach der gemeinsamen Auflösung wechseln die Rollen. Teampunkte zählen einmal.
+
+### Auswahl und Wiederspielwert
+
+1. **Eine Quelle.** Öffentliche, zur Verteilung freigegebene Aufgaben verwenden das bestehende Kartenmodell mit stabiler ID, Revision, Lernziel, Familie, Variante, DE/EN-Texten, Tipps und Lösung. Private Vault-Inhalte bleiben ausgeschlossen. Eine Familie umfasst dieselbe Grundaufgabe einschließlich Spiegelungen, Perspektivwechseln und rein sprachlichen Varianten. Mehrere unabhängige Aufgaben können dasselbe Lernziel prüfen.
+2. **Lernen und Üben.** Die Academy behält Voraussetzungen und P1–P5 bei. Üben darf Fehler gezielt mit einer anderen Variante aufgreifen. Prüfaufgaben bleiben für unabhängige Lernnachweise reserviert. Spielpunkte und Übungsversuche schalten keine Missionen frei.
+3. **Spielen.** Nach Thema, Sprache, unterstützter Eingabe und Freigabe filtern. Innerhalb einer Partie ohne Zurücklegen nach Familie ziehen und identische Stellungen ausschließen. Bei Revanche ungespielte Familien bevorzugen. Reicht der Vorrat nicht, vor dem Start eine kürzere Runde oder ein anderes Thema anbieten. Die fünf Fragen im Einzelspiel und bestehende Einladungslinks bleiben kompatibel.
+4. **Fairer Mehrspieler.** Die Spielleitung legt Reihenfolge, Aufgabenrevisionen und Werte einmal fest. Alle erhalten dieselbe Runde, auch nach Wiederverbindung. Bei inkompatiblem Katalog vor dem Start auf Aktualisierung hinweisen. Bis zur Auflösung bleibt nur der Abgabestatus sichtbar. Schwierigkeit, Lernstufe und Punkte bleiben unabhängig.
+5. **Verständliche Rückmeldung.** Einzelziele zählen beim Antippen. Bei offenen Mengen lässt sich die Auswahl bis zur Bestätigung ändern. Ziehen hat immer eine Alternative per Tippen und Tastatur. Nach der Abgabe erklären Text und passende Markierungen den Fehler und zeigen eine Lösung. Für Druck und digitale Ausgabe gelten die [Ausgaberegeln](OUTPUT_FORMATS.md).
+
+### Ausbau in Etappen
+
+Zuerst Feldsuche, Figurenerkennung, Angriff, Deckung, Hindernisse und Gabeln mit eindeutigen Feldantworten gemeinsam nutzen. Danach Mehrfachauswahl, Zugausführung, Pfeile, Vergleich und Wahlfragen ergänzen. Zuletzt folgen mehrzügige Varianten, Gedächtnisaufgaben und gemeinsame Rollen. Die [Aufgabentypen](EXERCISE_TYPES.md) beschreiben die Umsetzung und Abnahme.
+
+Langfristiger Planwert sind **550 eigenständige Aufgabenfamilien**. Übersetzungen, Spiegelungen und Varianten erhöhen diesen Wert nicht. Jede Familie zählt einmal nach ihrem Hauptlernziel.
+
+| Bereich | M01 | M02 | M03 | M04 | M05 | M06 | M07 | M08 | Wissen & Spaß |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Planwert | 60 | 90 | 60 | 60 | 100 | 40 | 50 | 40 | 50 |
+
+Die Verteilung ist ein Vorschlag für die Redaktion. Trainerprüfung und Erprobung mit Kindern stehen aus. Die Academy bleibt bis zur menschlichen Trainerfreigabe als Beta gekennzeichnet.

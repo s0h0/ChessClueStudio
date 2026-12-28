@@ -1,5 +1,10 @@
 # Implementation backlog
 
+## Next product priority · [Shared question pool and variety](docs/CONCEPT.md#gemeinsamer-fragenpool-und-aufgabenvielfalt)
+- [ ] Share reviewed DE/EN public tasks across Academy practice, solo and multiplayer. Preserve independent checkpoints, legacy invitations and feedback IDs.
+- [ ] Deliver 10 distinct families per selectable topic, including tactics. Test five and ten rounds, pool exhaustion, rematches and reconnects in all six modes.
+- [ ] Expand response formats in stages using the [acceptance criteria](docs/EXERCISE_TYPES.md#shared-public-pool--planned-acceptance-criteria). Track the proposed 550-family distribution separately from variants.
+
 ## Phase 1 — Card Studio
 - [x] Establish product concept and phased roadmap.
 - [ ] Inspect source schema and existing renderer conventions; identify authoritative dataset and asset rights.

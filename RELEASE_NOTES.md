@@ -92,3 +92,5 @@ Record version, date, user-visible changes, fixes, known limitations and verific
 
 ## Delayed quick-duel joins
 - A waiting host reconnects with the same invitation after a temporary signaling outage. Guests retry automatically before the first round. Closing the page still ends the invitation.
+## Planning · shared question pool · unreleased
+- Prioritized variety across Academy practice, solo and multiplayer. The concept describes 16 task formats and five play ideas. This documentation update leaves playable content and scoring unchanged.

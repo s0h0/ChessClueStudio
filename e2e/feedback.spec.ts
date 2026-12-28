@@ -40,7 +40,11 @@ test("card feedback follows card and language and clears on lock", async ({
   );
   await page.getByLabel("Lock", { exact: true }).click();
   await page.getByText("Load samples", { exact: true }).click();
-  await page.goto("/#modern");
+  await page.getByRole("button", { name: "Menu", exact: true }).click();
+  await page.locator("nav").getByText("Card design").click();
+  await page.getByLabel("Content language").selectOption("de");
+  await box.getByRole("button", { name: "Kommentar" }).click();
+  await expect(box.getByRole("textbox")).toHaveValue("");
   await expect(down).toHaveAttribute("aria-pressed", "false");
 });
 test("Academy only offers feedback on reveal and does not change progress", async ({
@@ -92,4 +96,27 @@ test("quiz and trial have separate feedback and explicit copy", async ({
     "data-clip",
     /^quiz\.0\.[01] · DE\nDaumen hoch$/,
   );
+});
+test("Academy reset erases only Academy notes, not trial feedback", async ({
+  page,
+}) => {
+  await page.goto("/spiel/#probieren");
+  const trial = page.locator("#probieren");
+  const up = trial.getByRole("button", { name: "Daumen hoch" });
+  await up.click();
+  await trial.getByRole("button", { name: "Kommentar" }).click();
+  await trial.getByRole("textbox").fill("Probe");
+  await page.getByRole("link", { name: "Lernen", exact: true }).click();
+  await page.locator("[data-mission]").first().click();
+  const down = page.getByRole("button", { name: "Daumen runter" });
+  await down.click();
+  await page.getByText("Übersicht", { exact: false }).click();
+  page.once("dialog", (d) => d.accept());
+  await page.getByText("Fortschritt zurücksetzen").click();
+  await page.locator("[data-mission]").first().click();
+  await expect(down).toHaveAttribute("aria-pressed", "false");
+  await page.getByRole("link", { name: "Spielen", exact: true }).click();
+  await expect(up).toHaveAttribute("aria-pressed", "true");
+  await trial.getByRole("button", { name: "Kommentar" }).click();
+  await expect(trial.getByRole("textbox")).toHaveValue("Probe");
 });

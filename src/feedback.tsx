@@ -19,7 +19,12 @@ export function FeedbackSession({ children }: { children: ReactNode }) {
 }
 export function useClearFeedback() {
   const notes = useContext(Notes);
-  return () => notes?.clear();
+  return (scope?: { cards: { id: string }[]; languages: string[] }) => {
+    if (!scope) return notes?.clear();
+    for (const { id } of scope.cards)
+      for (const lang of scope.languages)
+        notes?.delete(JSON.stringify([id, lang]));
+  };
 }
 
 export function CardFeedback({

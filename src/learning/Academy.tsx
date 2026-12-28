@@ -549,14 +549,14 @@ export function Academy({ train }: { train: boolean }) {
                 if (
                   confirm(
                     t(
-                      "Nur den Academy-Fortschritt löschen?",
-                      "Clear Academy progress only?",
+                      "Academy-Fortschritt und die Rückmeldungen zu Academy-Aufgaben in diesem Tab löschen?",
+                      "Clear Academy progress and feedback on Academy tasks in this tab?",
                     ),
                   )
                 )
                   try {
                     local.clear();
-                    clearFeedback();
+                    clearFeedback(academy);
                     set([]);
                     warn(false);
                   } catch {

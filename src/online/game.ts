@@ -1,4 +1,11 @@
-import { isSquare, lesson } from "../match";
+import { pool } from "../pool/catalogue.ts";
+import {
+  accepts,
+  example,
+  validResponse,
+  draw,
+  version,
+} from "../pool/engine.ts";
 
 const animals = [
   "Fuchs",
@@ -26,9 +33,11 @@ export const rules = {
   Training: "Holt euch Tipps und besprecht jede Lösung ohne Zeitdruck.",
 };
 export const levels = {
-  Gemischt: [0, 1, 2, 3, 4],
-  Grundlagen: [0, 1, 2],
-  Taktik: [3, 4],
+  Gemischt: true,
+  Grundlagen: true,
+  Taktik: true,
+  Entdecken: true,
+  Wissen: true,
 };
 export type Settings = {
   mode: keyof typeof rules;
@@ -91,8 +100,12 @@ type Player = Profile & {
   history: Result[];
   pending?: Result;
 };
-type Task = { index: number; seed: number };
-export const task = (t: Task) => lesson(t.seed, t.index);
+type Task = { index: number; id: string; version: string };
+export const catalogue = new Map(pool.map((e) => [e.card.id, e]));
+export const task = (t: Task) => {
+  const e = catalogue.get(t.id)!;
+  return { e, target: example(e) };
+};
 export type Phase =
   "lobby" | "countdown" | "play" | "review" | "result" | "closed";
 export type Snapshot = {
@@ -127,13 +140,21 @@ export function leaderboard(s: Snapshot) {
     correct: player.history.filter((r) => r.points > 0).length,
   }));
 }
-export function deck(s: Settings) {
-  const pool = levels[s.level],
-    bits = crypto.getRandomValues(new Uint8Array(1))[0];
-  return Array.from({ length: s.count }, (_, i) => {
-    const index = pool[i % pool.length];
-    return { index, seed: bits ^ ((Math.floor(i / pool.length) % 2) << index) };
-  });
+export function deck(s: Settings, previous: Task[] = []): Task[] {
+  const theme =
+    s.mode === "Team" && s.level === "Gemischt" ? "Partner" : s.level;
+  const selected = draw(
+    theme,
+    s.count,
+    previous.map((t) => task(t).e),
+  );
+  return selected.map((e, i) => ({ index: i % 5, id: e.card.id, version }));
+}
+export function teamRole(s: Snapshot, id: string) {
+  if (s.settings.mode !== "Team" || task(s.current).e.format !== "team") return;
+  return (s.players.findIndex((p) => p.id === id) + s.round) % 2 === 0
+    ? "attack"
+    : "defence";
 }
 export class Game {
   players: Player[] = [];
@@ -152,7 +173,9 @@ export class Game {
   get goal() {
     return Math.ceil(
       this.tasks.reduce((n, t) => n + t.index + 1, 0) *
-        this.players.length *
+        (this.settings.mode === "Team" && this.settings.level === "Gemischt"
+          ? 1
+          : this.players.length) *
         0.6,
     );
   }
@@ -241,7 +264,7 @@ export class Game {
   private start(now: number) {
     this.reset();
     this.notice = "";
-    this.tasks = deck(this.settings);
+    this.tasks = deck(this.settings, this.tasks);
     this.phase = "countdown";
     this.deadline = now + 3000;
   }
@@ -257,7 +280,22 @@ export class Game {
     this.phase = "review";
     this.revision++;
     this.deadline = 0;
+    const exercise = task(this.tasks[this.round]).e;
+    const joint = this.settings.mode === "Team" && exercise.format === "team";
+    const solved =
+      joint &&
+      this.players.every(
+        (p, i) =>
+          p.pending &&
+          exercise.solutions.some(
+            (a) =>
+              ((i + this.round) % 2 === 0 ? a.slice(0, 2) : a.slice(3)) ===
+              p.pending!.square,
+          ),
+      );
     for (const p of this.players) {
+      if (joint && p.pending)
+        p.pending.points = solved ? this.tasks[this.round].index + 1 : 0;
       const r = p.pending ?? { square: "", points: 0 };
       p.history.push(r);
       p.score += r.points;
@@ -329,7 +367,7 @@ export class Game {
       this.phase === "play" &&
       a.type === "answer" &&
       !p.pending &&
-      isSquare(a.square)
+      validResponse(task(this.tasks[this.round]).e, a.square)
     ) {
       const t = this.tasks[this.round],
         fast =
@@ -337,7 +375,7 @@ export class Game {
           this.deadline - now >= this.settings.seconds * 500;
       p.pending = {
         square: a.square,
-        points: a.square === task(t).target ? t.index + 1 + Number(fast) : 0,
+        points: accepts(task(t).e, a.square) ? t.index + 1 + Number(fast) : 0,
       };
       if (this.players.every((x) => x.pending)) this.review();
     } else if (this.phase === "review" && a.type === "next") {

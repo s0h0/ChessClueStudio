@@ -90,8 +90,13 @@ try {
     for (const p of pages) {
       if (!i && p === host) {
         await p.locator(".match h2").waitFor();
-        await p.locator('.online [data-square="h1"]').focus();
-        await p.keyboard.press("ArrowRight");
+        const first = p.locator('.online [data-square="h1"]');
+        const before = (await first.boundingBox()).x;
+        await first.focus();
+        const right =
+          (await p.locator('.online [data-square="g1"]').boundingBox()).x >
+          before;
+        await p.keyboard.press(right ? "ArrowRight" : "ArrowLeft");
         assert.equal(
           await p
             .locator(".online")

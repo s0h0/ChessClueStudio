@@ -275,6 +275,7 @@ function Lesson({
     </div>
   );
 }
+import { Practice } from "../pool/Player";
 export function Academy({
   train,
   mapRequest,
@@ -283,6 +284,8 @@ export function Academy({
   mapRequest: number;
 }) {
   const clearFeedback = useClearFeedback();
+  const [poolOpen, openPool] = useState(false);
+  useEffect(() => openPool(false), [train, mapRequest]);
   const [lang, setLang] = useState<Lang>("de");
   const t = (de: string, en: string) => (lang === "de" ? de : en);
   const [error, warn] = useState(false),
@@ -426,6 +429,8 @@ export function Academy({
           <p role="alert">
             {t("Inhalte werden geprüft.", "Lessons under review.")}
           </p>
+        ) : train && poolOpen ? (
+          <Practice training lang={lang} close={() => openPool(false)} />
         ) : active < 0 ? (
           <>
             <section className="sky">
@@ -460,6 +465,11 @@ export function Academy({
               </div>
               <img src={unicorn} alt="" />
             </section>
+            {train && (
+              <button className="cta" onClick={() => openPool(true)}>
+                {t("Freies Üben · Alle Themen", "Free practice · All topics")}
+              </button>
+            )}
             <div className="islands">
               {groups.map(([module, de, en], i) => {
                 const entries = missions

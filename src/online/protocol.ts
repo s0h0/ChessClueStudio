@@ -1,5 +1,13 @@
 import { z } from "zod";
-import { levels, rules, validName, icons, type Snapshot } from "./game";
+import { wire, version } from "../pool/engine";
+import {
+  catalogue,
+  levels,
+  rules,
+  validName,
+  icons,
+  type Snapshot,
+} from "./game";
 const index = (n: number) => z.int().min(0).max(n);
 const player = z.object({
   id: z.uuid(),
@@ -13,7 +21,7 @@ const player = z.object({
   history: z
     .array(
       z.object({
-        square: z.string().regex(/^(?:[a-h][1-8])?$/),
+        square: z.union([z.literal(""), z.string().max(128).regex(wire)]),
         points: index(6),
       }),
     )
@@ -28,7 +36,11 @@ const state: z.ZodType<Snapshot> = z.object({
     seconds: index(60),
   }),
   phase: z.enum(["lobby", "countdown", "play", "review", "result", "closed"]),
-  current: z.object({ index: index(4), seed: index(255) }),
+  current: z.object({
+    index: index(4),
+    id: z.string().refine((id) => catalogue.has(id)),
+    version: z.literal(version),
+  }),
   round: index(9),
   remaining: index(60),
   paused: z.boolean(),

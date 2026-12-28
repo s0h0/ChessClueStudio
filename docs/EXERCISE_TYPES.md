@@ -6,3 +6,13 @@ Phase 1: inventory all legacy types, implement existing printable types first, s
 
 ## Product trial
 The public German product page offers three isolated synthetic exercises. They use square identification from Black's perspective, multiple selection of attacked pieces, and blocking check. Try, retry, reveal a hint or inspect a solution. No customer data, hidden production deck, account, persistent score or multiplayer game is involved. Keep the synthetic trial separate from the private Studio catalogue.
+
+## Shared public pool · planned acceptance criteria
+
+See the [interaction catalogue and priorities](CONCEPT.md#gemeinsamer-fragenpool-und-aufgabenvielfalt). Keep the existing objective IDs and v2 projects readable. Reuse the canonical card and response contracts. Map exercise families separately from objective IDs even where today's quiz adapter uses the same value for both. Preserve existing feedback and progress IDs.
+
+- Test one eligible public exercise across Academy practice, solo and rooms with identical accepted answers and explanation. Keep checkpoint evidence isolated. A game must never write mastery.
+- For each eligible topic and supported length, exercise all six room modes, deterministic replay, reconnect, rematch and a deliberately undersized pool. Assert unique families and positions, consistent scoring and no silent repeats. Keep old challenge links bound to their original questions.
+- Distinguish any one accepted answer, an exact unordered set and an ordered path. Test missing, extra and duplicate selections, both orientations and all accepted alternatives. Treat controlled squares, reachable destinations and legal moves as distinct questions.
+- Verify complete positions with legal moves. Declare simplified diagrams and intentional error examples explicitly. Require a reproducible defect for each error example. Validate every defensive branch for forced mates. Check hints for leakage and show solution arrows only at reveal.
+- Use the existing didactic gate, then independent language and chess review. Track family counts separately from variants and report coverage by objective, stage and difficulty. Keep new formats unavailable in unsupported clients and exports.

@@ -89,3 +89,6 @@ Record version, date, user-visible changes, fixes, known limitations and verific
 - Lernen, Spielen and Üben open in the current Studio view. The public game and invitations still work separately.
 - A compact illustrated mode chooser gives way to the activity. Select a square to answer immediately. The two-target practice card waits for the pair. Use the lightbulb for help and the cross to exit.
 - Quick duels and rooms show live progress before the reveal. Answer details and earned points appear after the round closes.
+
+## Planning · shared question pool · unreleased
+- Prioritized variety across Academy practice, solo and multiplayer. The concept describes 16 task formats and five play ideas. This documentation update leaves playable content and scoring unchanged.

@@ -127,3 +127,69 @@ test("German knowledge, action and rules proofs", async ({ page }) => {
   await page.getByText("Download rules", { exact: false }).click();
   expect((await rules).suggestedFilename()).toContain("rules");
 });
+test("phone menu keeps full labels and objective counts readable", async ({
+  page,
+}, info) => {
+  for (const width of [320, 360, 412, 768]) {
+    await page.setViewportSize({ width, height: 820 });
+    await page.evaluate(
+      () => (document.documentElement.style.fontSize = "18px"),
+    );
+    const menu = page.getByRole("button", { name: "Menu", exact: true });
+    await menu.click();
+    const nav = page.locator("nav");
+    await expect(nav.getByRole("button")).toHaveCount(7);
+    const fits = await nav.locator("button").evaluateAll((nodes) =>
+      nodes.every((node) => {
+        const r = node.getBoundingClientRect();
+        return (
+          node.scrollWidth <= node.clientWidth &&
+          r.height >= 44 &&
+          r.left >= 0 &&
+          r.right <= innerWidth
+        );
+      }),
+    );
+    expect(fits).toBe(true);
+    if (width === 360)
+      await page.screenshot({ path: info.outputPath("menu.png") });
+    await nav.getByText("Curriculum").click();
+    await expect(nav).toBeHidden();
+    expect(
+      await page
+        .locator(".coverage")
+        .evaluate((t) => t.scrollWidth <= t.parentElement!.clientWidth),
+    ).toBe(true);
+    if (width === 360)
+      await page.screenshot({ path: info.outputPath("curriculum.png") });
+    await menu.click();
+    await page.keyboard.press("Escape");
+    await expect(menu).toBeFocused();
+  }
+});
+test("design comparison uses the same translated exercise across all themes", async ({
+  page,
+}, info) => {
+  await page.goto("/#design");
+  await expect(page.locator(".turn")).toHaveCount(3);
+  await page.evaluate(() => document.fonts.ready);
+  await page.screenshot({ path: info.outputPath("design.png") });
+  for (const lang of ["de", "en"]) {
+    await page.getByLabel("Content language").selectOption(lang);
+    for (let i = 0; i < 6; i++) {
+      await page.getByLabel("Preview card").selectOption({ index: i });
+      for (let side = 0; side < 2; side++) {
+        await expect(
+          page.locator(".design .warn"),
+          lang + " " + i + " " + side,
+        ).toHaveCount(0);
+        await expect(
+          page.locator(
+            '.turn svg[aria-label="' + (side ? "Back" : "Front") + '"]',
+          ),
+        ).toHaveCount(3);
+        await page.locator(".turn").first().click();
+      }
+    }
+  }
+});

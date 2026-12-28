@@ -31,3 +31,8 @@ Card dimensions, manufacturer, artwork rights, authoritative dataset, print colo
 - [x] Connect catalogue, bilingual editor, decks, review, encrypted storage, semantic diagrams, previews and proof export.
 - [ ] Obtain independent bilingual, trainer, visual and production sign-off.
 - [ ] Switch the repository Pages source to Actions only. Deployment succeeded with the existing setting, but the settings API denied changes.
+
+## Mobile design review
+- [x] Replace the compressed top navigation with an expandable menu and show curriculum coverage by objective on phones.
+- [x] Compare both sides of the same card across three provisional styles without editing the saved theme.
+- [ ] Evaluate on physical Android devices and actual-size proofs before choosing a final design.

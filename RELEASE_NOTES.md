@@ -21,3 +21,9 @@ Record version, date, user-visible changes, fixes, known limitations and verific
 - Added proof generation for separate, alternating and A4 duplex pages, a bilingual rules insert and overflow checks. Editing reopens reviews.
 - Verified a clean install, production build, nine unit tests and 24 Playwright checks including German exports and approval invalidation across Chromium, Firefox and WebKit. Six PDFs passed Poppler checks for page count, geometry, font embedding and side order. Live Chromium verification loaded 11 cards, opened the editor, exported a proof and reached the Journey.
 - Original artwork and exercises remain private. Field preservation is verified separately from semantic migration. See [engineering review](docs/REVIEW.md) for security boundaries, manufacturer gates, rights and outstanding human reviews.
+
+## Mobile navigation and card design preview
+
+- On narrow screens, Menu opens touch-sized sections. The menu closes on selection or Escape. Curriculum groups the five difficulty counts beneath each objective on phones.
+- [Card design](https://s0h0.github.io/ChessClueStudio/#design) opens the German comparison for the synthetic collection. Select a card, change language or tap any design to flip all previews. Choose a print theme separately in Print Studio.
+- Modern, Club and Fantasy share print geometry and embedded title typography. Visual approval and physical proof remain pending.

@@ -26,17 +26,34 @@ try {
       };
     });
   }
+  if (process.env.DUEL_DROP) {
+    await a.addInitScript(() => {
+      const Socket = window.WebSocket;
+      window.WebSocket = class extends Socket {
+        constructor(...args) {
+          super(...args);
+          if (String(args[0]).includes("peerjs")) window.signalSocket = this;
+        }
+      };
+    });
+  }
   await a.goto(url + "#spielen");
   await a
     .getByRole("button", { name: "Online-Duell erstellen", exact: true })
     .click();
   const invitation = await a.getByLabel("Einladungslink").inputValue();
+  if (process.env.DUEL_DELAY)
+    await a.waitForTimeout(Number(process.env.DUEL_DELAY));
+  if (process.env.DUEL_DROP) {
+    await a.evaluate(() => window.signalSocket.close());
+    await a.waitForTimeout(300);
+    assert.equal(await a.getByLabel("Einladungslink").inputValue(), invitation);
+  }
   await c.goto(invitation);
   await c.getByText("Duell beitreten").click();
   if (process.env.DUEL_RETRY) {
-    await c.getByText("Erneut versuchen").waitFor();
+    // A negotiation failure now triggers automatic recovery.
     assert.equal(await a.getByLabel("Einladungslink").inputValue(), invitation);
-    await c.getByText("Erneut versuchen").click();
   }
   for (const p of pages) await p.locator(".match").waitFor();
   console.log("connected");
@@ -74,7 +91,7 @@ try {
       (
         await p
           .locator("#spielen")
-          .innerText()
+          .innerText({ timeout: 1000 })
           .catch(() => "")
       ).slice(0, 112),
     );

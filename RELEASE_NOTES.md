@@ -89,3 +89,6 @@ Record version, date, user-visible changes, fixes, known limitations and verific
 - Lernen, Spielen and Üben open in the current Studio view. The public game and invitations still work separately.
 - A compact illustrated mode chooser gives way to the activity. Select a square to answer immediately. The two-target practice card waits for the pair. Use the lightbulb for help and the cross to exit.
 - Quick duels and rooms show live progress before the reveal. Answer details and earned points appear after the round closes.
+
+## Delayed quick-duel joins
+- A waiting host reconnects with the same invitation after a temporary signaling outage. Guests retry automatically before the first round. Closing the page still ends the invitation.

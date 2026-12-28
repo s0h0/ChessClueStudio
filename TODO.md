@@ -112,3 +112,7 @@ Card dimensions, manufacturer, artwork rights, authoritative dataset, print colo
 - [x] Open Lernen, Spielen and Üben inside Studio, preserve the project and support existing public links. Show only the current activity once play starts.
 - [x] Submit on selection, show live counts and protect unrevealed answers. [Independent review and verification](docs/reviews/studio-play.md).
 - [ ] Observe accidental taps, mobile keyboard use and practice feedback on physical devices with families.
+
+## Quick duel
+- [x] Recover a waiting invitation and retry guest joins after temporary signaling loss. Regression checks cover cancellation, timeout and active game isolation.
+- [ ] Check long background suspension on physical Android and iOS devices.

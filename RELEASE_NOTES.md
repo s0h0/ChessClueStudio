@@ -1,10 +1,10 @@
 # Release notes
 
-## Unreleased — 2026-12-28
+## Initial planning baseline — 2026-12-28
 - Established product concept, phased roadmap, security requirements and implementation backlog.
 - Added repository-level agent guidance and release tracking.
 
-No application release, deployment, validated print export or confidential dataset publication has occurred yet.
+At this milestone no application had shipped.
 
 ## Release policy
 Record version, date, user-visible changes, fixes, known limitations and verification status for each release. Keep unreleased changes separate from published versions.
@@ -12,3 +12,12 @@ Record version, date, user-visible changes, fixes, known limitations and verific
 ### Studio development
 - Version 2 projects, encrypted vaults and spreadsheet adapters. Legacy imports require mapping review.
 - Added synthetic examples, board authoring, review controls, coverage, deck-specific points and configurable PDF proofs. Physical and brand approvals pending.
+
+## 0.1.0 public preview — 2026-12-28
+
+[Deployed Studio](https://s0h0.github.io/ChessClueStudio/) · [Verification run](https://github.com/s0h0/ChessClueStudio/actions/runs/52313126679)
+
+- Added 11 bilingual synthetic drafts, three visual themes, interactive SVG diagrams, deck-specific order and rewards, validated v2 project files and encrypted local backups.
+- Added proof generation for separate, alternating and A4 duplex pages, a bilingual rules insert and overflow checks. Editing reopens reviews.
+- Verified a clean install, production build, nine unit tests and 24 Playwright checks including German exports and approval invalidation across Chromium, Firefox and WebKit. Six PDFs passed Poppler checks for page count, geometry, font embedding and side order. Live Chromium verification loaded 11 cards, opened the editor, exported a proof and reached the Journey.
+- Original artwork and exercises remain private. Field preservation is verified separately from semantic migration. See [engineering review](docs/REVIEW.md) for security boundaries, manufacturer gates, rights and outstanding human reviews.

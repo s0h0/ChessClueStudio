@@ -1,3 +1,7 @@
 # Security
 
 Public application, confidential quiz payload only as authenticated ciphertext. AES-256-GCM with unique random 96-bit nonce per encryption, random salt and versioned PBKDF2-SHA256 parameters (initial proposal 600000 iterations, benchmark on target devices). Strong passphrase supplied locally; never commit passphrase, key or plaintext source. Browser Web Crypto decrypts in memory; no persistent key by default. Explicit lock clears application state. No analytics or third-party scripts with access to decrypted content. Ciphertext is downloadable; authorized users can extract plaintext. Encryption is not DRM or customer authentication. Verify asset rights and scan git history before publishing. Future commercial deployment needs server-side authorization and privacy review.
+
+## 0.1 operational notes
+
+Read the [engineering review](REVIEW.md) before importing private data. The encrypted local snapshot uses the browser origin's storage quota. A save replaces one snapshot after confirmation. Use encrypted file backups to retain prior versions. Encryption and decryption require HTTPS or localhost. Uploaded artwork must be licensed local PNG or JPEG files. Import is a local file operation. Plaintext exports require a deliberate download and must be kept private. Do not copy exercise data into the Release Journey or bug reports.

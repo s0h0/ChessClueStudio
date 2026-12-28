@@ -1,0 +1,44 @@
+# ChessClue Studio
+
+Browser-based authoring for printable chess cards. Open the [Studio](https://s0h0.github.io/ChessClueStudio/) or [Release Journey](https://s0h0.github.io/ChessClueStudio/journey/). Use only synthetic exercises on a public demonstration computer.
+
+## Quick start
+
+1. Open a card from the catalogue. Choose the editing language next to the page title. Changes stay in memory until you save them.
+2. In **Chessboards & annotations**, select a piece and a square. Uppercase pieces are white. Use the dot to erase. Move and arrow tools take two squares. Tab and Enter work on the board. Copy to back to add solution annotations.
+3. Set the module, objective, difficulty and applicable stage. Select editions under **Decks & rewards**. Each membership sets its own level, points and deck order.
+4. Use **Review** for human sign-off. Check all languages and editions. Revisit any missing source, ambiguous answer, unverified chess position or print warning. Review checkboxes record attestations locally. The Studio cannot authenticate a reviewer.
+5. In **Print Studio**, select a deck and language. Uncheck **Approved only** to proof the synthetic drafts. A catalogue selection restricts the batch. Alternating pages contain a front and back per card. Allow multiple downloads for separate files. Print A4 long-edge duplex at 100%. The default trim is 63 × 88 mm plus 3 mm bleed with a 4 mm safe inset. The PDFs are RGB proofs. Obtain manufacturer requirements and a physical proof before production.
+6. In **Workspace**, enter a unique passphrase and save encrypted or download a vault. Back up the vault before clearing browser storage. Lock clears the active project, passphrase, selection and undo history. Downloads and external copies persist. Avoid shared computers and untrusted browser extensions.
+
+## Development
+
+Use Node 24 and npm. Run `npm ci`, then `npm run dev`. Use localhost or HTTPS for Web Crypto. For production verification run the following commands.
+
+```sh
+npm run build
+npm test
+npx playwright install --with-deps chromium firefox webkit
+npm run e2e
+node scripts/check-proofs.mjs
+```
+
+The last check requires Poppler utilities. The app builds to dist with relative paths. The review tracker retains its independent browser-local checklist. Keep tracker comments free of confidential information.
+
+## Data handling
+
+Canonical [JSON Schema](public/project.schema.json) is generated from the TypeScript model. The adapter accepts provisional v1 card arrays and v2 projects. CSV and XLSX use a settings record and ordered card records. JSON cells are split into numbered parts to preserve long data and images. Keep the leading tilde on data cells. Edit English or German question columns for bulk changes, retaining the original row order and complete parts. Use a single worksheet. Re-review imported content.
+
+Private legacy import reads CSV or the first workbook sheet, preserves source fields, and flags every record for review. The two trailing PNG paths are optional. Never put source files or output in the checkout. Use a private terminal with shell tracing disabled.
+
+```bash
+read -rs -p 'Vault passphrase: ' secret
+printf '%s' "$secret" | node scripts/migrate.mjs /private/master.csv /private/draft.vault /private/logo_bg_horse.png /private/unicorn_violet.png
+unset secret
+```
+
+A downloaded plaintext project, spreadsheet or print proof is sensitive. AES-GCM protects a locked vault at rest. The browser exposes unlocked data to the local user. A public GitHub Pages origin can share browser storage with other projects on that origin. Prefer a trusted dedicated local origin and offline vault files for confidential work.
+
+## Design and licenses
+
+The standard preview uses a text label until original artwork is loaded privately. Import original PNG files in Print Studio or the migration utility. The three themes are provisional. Chess silhouettes use Font Awesome Free solid icons by Fonticons, Inc., recolored and outlined under [CC BY 4.0](public/FontAwesome-license.txt). Preserve attribution with distributed cards. UI typography uses [Inter](public/Inter-license.txt) and proofs embed [DejaVu Sans](public/DejaVu-license.txt). Review the [game rules](docs/GAME_RULES.md), [security model](docs/SECURITY.md) and [remaining work](TODO.md).

@@ -7,3 +7,16 @@ Shared canonical exercise and SVG board geometry; independent format adapters an
 - School Edition (phase 4): A4 worksheets, separate answer sheets, lesson plans, smartboard and QR links with privacy controls.
 - Arena (later): timed challenges and scoring; not all tasks suitable.
 Digital-only engine play and path challenges require an explicitly authored printable equivalent or are excluded. Every adapter declares supported response types and transformation rules. Test representative samples and require human approval before production. Do not claim PDF/X or CMYK compliance without validation.
+
+## 0.1 Studio adapter
+
+| Stable kind | Front | Reverse |
+|---|---|---|
+| choice | Localized text and two or more choices, optionally illustrated | Authored answer, accepted choices and explanation |
+| diagram | At least one board with optional visible hint stages | Independent solution scene, explanation, hints |
+| image | Local PNG or JPEG with prompt | Answer and optional reverse image |
+| multi | Two or more independent scenes in a two-column grid | Authored solution with optional diagrams |
+| knowledge | Sourced factual question, optionally with choices | Answer and explanation. Source remains in the project for review |
+| action | Localized title and action label | Localized effect and optional rule text, no reward |
+
+Supported card combinations must fit the active profile. Review the printed effect text against trigger, target, duration and mode metadata. Multiple correct choices print together. Move legality is checked against the first playable question scene. The solution text must explain accepted answers. No digital response engine runs in the Studio.

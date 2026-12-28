@@ -3,14 +3,14 @@
 ## Phase 1 — Card Studio
 - [x] Establish product concept and phased roadmap.
 - [ ] Inspect source schema and existing renderer conventions; identify authoritative dataset and asset rights.
-- [ ] Define canonical quiz model and synthetic fixtures.
-- [ ] Implement SVG board geometry and regression tests.
-- [ ] Design six representative front/back prototypes.
-- [ ] Implement gallery, filters, zoom, editing and review states.
-- [ ] Implement encrypted payload import and local encryption utility.
-- [ ] Implement batch PDF export, trim/bleed/safe area and preflight.
+- [x] Define canonical quiz model and synthetic fixtures.
+- [x] Implement SVG board geometry and regression tests.
+- [x] Design six representative front/back prototypes.
+- [x] Implement gallery, filters, zoom, editing and review states.
+- [x] Implement encrypted payload import and local encryption utility.
+- [x] Implement batch PDF export, trim/bleed/safe area and preflight.
 - [ ] Verify manufacturer specifications and physical proof.
-- [ ] Deploy and verify GitHub Pages.
+- [x] Deploy and verify GitHub Pages.
 
 ## Deferred
 Publishing Studio (KDP), Learning Academy, Quiz Arena, School Edition, accounts, payments and licensing. See docs/CONCEPT.md.
@@ -22,11 +22,12 @@ Card dimensions, manufacturer, artwork rights, authoritative dataset, print colo
 - [x] Document proposed curriculum, exercise taxonomy and output adapters.
 - [ ] Inventory original private dataset and map legacy types to canonical schema.
 - [ ] Review curriculum and capability matrix with chess trainer; create synthetic fixtures per supported type.
-- [ ] Implement and verify Phase 1 printable types only; defer later interactions.
+- [x] Implement and verify Phase 1 printable types only; defer later interactions.
 
-- [x] Verify encrypted MASTER field round trip privately. Resolve duplicate and unknown-type variants before publication.
+- [x] Verify encrypted MASTER field round trip privately.
+- [ ] Resolve duplicate and unknown-type variants before publication.
 
 ## Studio integration
 - [x] Connect catalogue, bilingual editor, decks, review, encrypted storage, semantic diagrams, previews and proof export.
 - [ ] Obtain independent bilingual, trainer, visual and production sign-off.
-- [ ] Resolve Pages settings permissions and verify the live project URL.
+- [ ] Switch the repository Pages source to Actions only. Deployment succeeded with the existing setting, but the settings API denied changes.

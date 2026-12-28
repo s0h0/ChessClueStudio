@@ -72,3 +72,6 @@ Card dimensions, manufacturer, artwork rights, authoritative dataset, print colo
 - [x] Align all three card headers, use a refreshed unicorn illustration and provide five piece styles.
 - [x] Link play and rules from the Studio menu. Test solo, link comparison and a local live match with two browsers.
 - [ ] Field-test live connections on independent mobile networks. PeerJS Cloud availability and NAT traversal vary by network.
+
+## Open product findings — pedagogical quality
+- [ ] **CC-FINDING-001 (P0 for Learning Academy)** — [Web game: pedagogical progression and learning-goal coverage](docs/FINDING_CC_001_WEB_GAME_PEDAGOGY.md). Review and approve scope, remediate objective sequencing and coverage, distinguish learn/train/play, validate mastery and repetition with a chess trainer. The existing quiz preview is not a comprehensive beginner course. Keep implementation deferred until separately approved.

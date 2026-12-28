@@ -46,6 +46,7 @@ export function Arena() {
     [other, remote] = useState<string[]>([]),
     [picked, pick] = useState(""),
     [hint, show] = useState(false),
+    [roomMissing, setRoomMissing] = useState(false),
     [lost, disconnect] = useState(false),
     [pieces, style] = useState<Appearance["pieces"]>("pals");
   const link = useRef<ReturnType<typeof connect> | null>(null);
@@ -110,7 +111,8 @@ export function Arena() {
           remote((old) => [...old, message.square]);
         else disconnect(true);
       },
-      () => {
+      (missing) => {
+        setRoomMissing(missing);
         disconnect(true);
         change((old) => (old === "waiting" ? "failed" : old));
       },
@@ -217,9 +219,10 @@ export function Arena() {
       {mode === "failed" && (
         <>
           <h2>Keine Verbindung</h2>
-          <p>
-            Der Raum ist nicht erreichbar. Prüft den Link und lasst beide Seiten
-            geöffnet. Alternativ könnt ihr eure Ergebnisse per Link vergleichen.
+          <p role="alert">
+            {roomMissing
+              ? "Der Raum ist nicht erreichbar. Bitte die einladende Person, das Duell geöffnet zu lassen oder einen neuen Link zu schicken."
+              : "Lasst beide Spielseiten im Vordergrund und versucht es erneut. Falls euer Netzwerk WebRTC blockiert, wechselt zwischen WLAN und mobilen Daten."}
           </p>
           <div className="controls">
             <button onClick={() => start(true)}>Erneut versuchen</button>

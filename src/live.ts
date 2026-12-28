@@ -10,7 +10,7 @@ export function connect(
   seed: number,
   ready: () => void,
   event: (e: LiveEvent) => void,
-  failed: () => void,
+  failed: (roomMissing: boolean) => void,
 ) {
   let peer: Client | undefined,
     channel: DataConnection | undefined,
@@ -25,24 +25,35 @@ export function connect(
     channel?.close();
     peer?.destroy();
   }
-  function fail() {
+  function fail(roomMissing = false) {
     if (!closed) {
       stop();
-      failed();
+      failed(roomMissing);
     }
   }
   function attach(c: DataConnection) {
-    if (channel || closed || c.label !== "chessclue-v1") {
+    if (started || closed || c.label !== "chessclue-v1") {
       c.close();
       return;
     }
+    // A guest may retry before the abandoned offer times out.
+    const previous = channel;
     channel = c;
+    previous?.close();
+    function dropped() {
+      if (closed || channel !== c) return;
+      if (!host || started) return fail();
+      // Keep the advertised Peer ID available for the next attempt.
+      clearTimeout(timer);
+      channel = undefined;
+      c.close();
+    }
     clearTimeout(timer);
-    timer = setTimeout(fail, 20000);
-    c.on("close", fail);
-    c.on("error", fail);
+    timer = setTimeout(dropped, 20000);
+    c.on("close", dropped);
+    c.on("error", dropped);
     c.on("open", () => {
-      if (closed) return;
+      if (closed || channel !== c) return;
       if (host) {
         clearTimeout(timer);
         started = true;
@@ -51,7 +62,7 @@ export function connect(
       }
     });
     c.on("data", (raw) => {
-      if (closed || !raw || typeof raw !== "object") return;
+      if (closed || channel !== c || !raw || typeof raw !== "object") return;
       const m = raw as Record<string, unknown>;
       if (
         !host &&
@@ -98,8 +109,15 @@ export function connect(
           }
         : { secure: true };
       peer = host ? new Peer("cc-" + id, config) : new Peer(config);
-      peer.on("error", () => {
-        if (!channel?.open) fail();
+      peer.on("error", (error) => {
+        if (channel?.open) return;
+        // PeerJS also reports negotiation errors from abandoned offers here.
+        if (
+          host &&
+          (error.type === "peer-unavailable" || error.type === "webrtc")
+        )
+          return;
+        fail(error.type === "peer-unavailable");
       });
       peer.on("connection", (c) => (host ? attach(c) : c.close()));
       peer.on("open", () => {
@@ -117,7 +135,7 @@ export function connect(
           );
       });
     })
-    .catch(fail);
+    .catch(() => fail());
   return {
     close() {
       if (channel?.open) channel.send({ type: "end" });

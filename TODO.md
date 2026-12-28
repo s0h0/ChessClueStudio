@@ -71,6 +71,7 @@ Card dimensions, manufacturer, artwork rights, authoritative dataset, print colo
 ## Web game and shared design
 - [x] Align all three card headers, use a refreshed unicorn illustration and provide five piece styles.
 - [x] Link play and rules from the Studio menu. Test solo, link comparison and a local live match with two browsers.
+- [x] Preserve the waiting room across failed joins and verify a same-link retry. See [QA evidence](docs/reviews/live-join.md).
 - [ ] Field-test live connections on independent mobile networks. PeerJS Cloud availability and NAT traversal vary by network.
 
 ## Open product findings — pedagogical quality

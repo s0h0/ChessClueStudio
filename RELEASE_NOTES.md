@@ -71,3 +71,6 @@ Record version, date, user-visible changes, fixes, known limitations and verific
 - Added five consecutive German and English missions with worked examples, guided exercises, checkpoints and local progress. The remaining chapters are marked planned. Quiz and duels remain separate.
 - Added the Curriculum quality dashboard, optional v2 metadata, graph and chess-rule checks, dependency-aware review freshness, public deterministic reports and a CI snapshot gate. Reopen older approvals to bind them to a current review fingerprint.
 - No production release. Trainer calibration, learner validation, content approval and Actions-only Pages configuration remain outstanding.
+
+## Live duels · unreleased
+- A failed guest negotiation now leaves the host invitation open for another attempt. Guests receive separate guidance for an unavailable room. Both players still need a working WebRTC connection.

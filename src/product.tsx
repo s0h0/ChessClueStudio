@@ -1,3 +1,4 @@
+import { Academy } from "./learning/Academy";
 import { Arena } from "./arena";
 import unicorn from "./assets/unicorn.png";
 import { useEffect, useState } from "react";
@@ -236,6 +237,8 @@ function Product() {
           <img src={unicorn} alt="" />
           <span>Chess</span>Clue
         </a>
+        <a href="#learn">Lernen</a>
+        <a href="#train">Üben</a>
         <a href="#spielen">Spielen</a>
         <a href="#regeln">
           <BookOpen size={17} /> Regeln
@@ -292,4 +295,19 @@ function Product() {
     </>
   );
 }
-createRoot(document.getElementById("game")!).render(<Product />);
+function Website() {
+  const [route, set] = useState(location.hash);
+  useEffect(() => {
+    function sync() {
+      set(location.hash);
+    }
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
+  return route === "#learn" || route === "#train" ? (
+    <Academy train={route === "#train"} />
+  ) : (
+    <Product />
+  );
+}
+createRoot(document.getElementById("game")!).render(<Website />);

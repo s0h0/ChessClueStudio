@@ -164,7 +164,7 @@ steps.forEach((v, i) => {
   const start = v.slice(0, 2),
     dir = +v[2] - 1,
     [de, en, offset] = directions[dir],
-    n = i >= 6 && i % 3 !== 0 ? 2 : 1;
+    n = i >= 5 && i % 3 !== 0 ? 2 : 1;
   const b = scene();
   b.coordinates = false;
   b.marks = [{ from: start, shape: "circle", role: "focus", stage: 0 }];
@@ -218,6 +218,15 @@ steps.forEach((v, i) => {
       line.en + " Count " + n + " to the " + en + " from the ring.",
     ),
   );
+  academy.cards
+    .at(-1)!
+    .back[0].marks.push({
+      from: start,
+      to: target,
+      shape: "arrow",
+      role: "solution",
+      stage: 4,
+    });
 });
 for (const black of [false, true]) {
   const m = mission(
@@ -302,7 +311,7 @@ for (const set of ["KQR", "BNP"]) {
     [...set],
   );
   const places =
-    "d4 f6 c3 b5 g4 d7 a3 f2 c6 h4 e3 a7 b2 f5 d1 c5 h8 g2 b7 e6".split(" ");
+    "d4 f6 c3 b5 g4 d7 a3 f2 c6 h4 e3 a7 b2 f5 d1 c5 h8 g2 b7".split(" ");
   places.forEach((t, i) => {
     const symbol = set[i % 3],
       dark = i % 2 === 1,

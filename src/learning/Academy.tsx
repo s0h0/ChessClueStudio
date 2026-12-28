@@ -1,0 +1,597 @@
+import { useEffect, useState, useRef } from "react";
+import {
+  Lock,
+  Star,
+  Flag,
+  ChevronRight,
+  RotateCcw,
+  BookOpen,
+  Gamepad2,
+  Dumbbell,
+  Trophy,
+} from "lucide-react";
+import unicorn from "../assets/unicorn.png";
+import { Diagram } from "../board";
+import { originalLook, type Card } from "../model";
+import { audit } from "../quality/audit";
+import { correct } from "../quality/rules";
+import {
+  academy,
+  missions,
+  pieces,
+  groups,
+  policy,
+  position,
+  type Mission,
+} from "./catalogue";
+import {
+  local,
+  passed,
+  plan,
+  record,
+  states,
+  training,
+  type Attempt,
+} from "./mastery";
+import "./academy.css";
+
+const valid = audit(academy, "academy", missions).ready;
+type Lang = "de" | "en";
+const labels: Record<string, [string, string]> = {
+  locked: ["Gesperrt", "Locked"],
+  available: ["Startklar", "Available"],
+  complete: ["Geschafft", "Completed"],
+  progress: ["In Arbeit", "In progress"],
+  review: ["Wiederholen", "Review recommended"],
+};
+type Step = {
+  c: Card;
+  index: number;
+  total: number;
+  kind: Attempt["kind"];
+  run: number;
+  hinted: boolean;
+};
+function exercise(m: Mission, h: Attempt[], train: boolean): Step {
+  return train
+    ? {
+        c: training(m, h),
+        index: 0,
+        total: 1,
+        kind: "training",
+        run: 0,
+        hinted: false,
+      }
+    : plan(m, h);
+}
+function Lesson({
+  m,
+  step,
+  lang,
+  save,
+  next,
+}: {
+  m: Mission;
+  step: Step;
+  lang: Lang;
+  save: (a: Attempt) => void;
+  next: () => void;
+}) {
+  const t = (de: string, en: string) => (lang === "de" ? de : en);
+  const { c, kind, run } = step,
+    b = c.front[0],
+    worked = kind === "example",
+    test = kind === "checkpoint";
+  const [selected, select] = useState(""),
+    [focus, setFocus] = useState(b.orientation === "black" ? "h1" : "a8"),
+    [hints, show] = useState(step.hinted ? 1 : 0),
+    [result, set] = useState<boolean | null>(null);
+  const reveal = worked || result !== null;
+  const title = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    title.current?.focus();
+    window.scrollTo(0, 0);
+  }, []);
+  const target = c.learning!.accepted[0];
+  const view = reveal ? structuredClone(c.back[0]) : structuredClone(b);
+  if (reveal && result === false)
+    view.marks.push({
+      from: selected,
+      role: "incorrect",
+      shape: "circle",
+      stage: 4,
+    });
+  if (!reveal && selected)
+    view.marks.push({
+      from: selected,
+      role: "focus",
+      shape: "square",
+      stage: 0,
+    });
+  function squareLabel(s: string, p: string) {
+    const ring = b.marks[0]?.from === s;
+    const feature = pieces[p.toUpperCase()];
+    return [
+      b.coordinates
+        ? s
+        : t("Zeile ", "Row ") +
+          (1 + Math.floor(position(s) / 8)) +
+          ", " +
+          t("Platz ", "place ") +
+          ((position(s) % 8) + 1),
+      ring ? t("Kreis", "ring") : "",
+      feature ? feature[lang === "de" ? 2 : 3] : "",
+      s === selected ? t("gewählt", "selected") : "",
+    ].join(" ");
+  }
+  return (
+    <div className="lesson">
+      <div className="brief">
+        <small>
+          {kind === "training"
+            ? t("Üben", "Train")
+            : worked
+              ? t("Beispiel", "Example")
+              : test
+                ? t("Sternenprüfung", "Star challenge")
+                : kind === "repeat"
+                  ? t("Neuer Versuch", "Try again")
+                  : t("Übung", "Practice")}{" "}
+          · {step.index + 1}/{step.total}
+        </small>
+        <progress
+          value={step.index + Number(reveal)}
+          max={step.total}
+          aria-label={m.title[lang]}
+        />
+        <h1 ref={title} tabIndex={-1}>
+          {c.question[lang]}
+        </h1>
+        {worked && <p>{m.intro[lang]}</p>}
+        <strong>
+          {b.orientation === "white"
+            ? t("Sicht von Weiß", "White’s view")
+            : t("Sicht von Schwarz", "Black’s view")}
+        </strong>
+        {test && step.total - step.index === policy.size && (
+          <p>
+            {t(
+              "4 von 5 ohne Hilfe. Bei Figuren brauchst du jede Art einmal richtig. Mit Tipp übst du und bekommst danach eine neue Runde.",
+              "Get 4 of 5 without hints. For pieces, get each type right at least once. A hint makes this a practice round.",
+            )}
+          </p>
+        )}
+      </div>
+      <div className="boardbox">
+        <svg
+          className="demo"
+          viewBox={
+            b.coordinates ? "-.72 -.03 8.78 8.78" : "-.06 -.06 8.12 8.12"
+          }
+          aria-label={t("Übungsbrett", "Practice board")}
+        >
+          <Diagram
+            board={view}
+            palette={academy.layout.palette}
+            style={{ ...originalLook, pieces: "classic" }}
+            select={reveal ? undefined : select}
+            externalCoordinates={b.coordinates && !reveal}
+            accessible={{ active: focus, focus: setFocus, label: squareLabel }}
+            size={reveal && b.coordinates ? 8.65 : 8}
+            x={reveal && b.coordinates ? -0.65 : 0}
+          />
+        </svg>
+      </div>
+      <div className="respond">
+        <div aria-live="polite">
+          {reveal ? (
+            <div className={"explain " + (result === false ? "again" : "")}>
+              <strong>
+                {worked
+                  ? t("So geht’s", "How it works")
+                  : result
+                    ? t("Richtig!", "Well done!")
+                    : t("Fast! Schau noch einmal.", "Take another look.")}
+              </strong>
+              <p>{c.explanation[lang]}</p>
+              {c.learning!.rule !== "direction" && (
+                <span>
+                  {t("Zielfeld", "Target")} {target}
+                </span>
+              )}
+            </div>
+          ) : (
+            <>
+              {hints > 0 && (
+                <p className="explain">
+                  {c.hints[hints - 1][lang]}{" "}
+                  {test &&
+                    t(
+                      "Diese Runde ist jetzt eine Übung.",
+                      "This round is now practice.",
+                    )}
+                </p>
+              )}
+              <p>
+                {selected
+                  ? t("Gewählt", "Selected") +
+                    " · " +
+                    squareLabel(selected, ".")
+                  : t(
+                      "Tippe ein Feld an oder nutze Pfeiltasten und Enter.",
+                      "Tap a square or use arrow keys and Enter.",
+                    )}
+              </p>
+            </>
+          )}
+        </div>
+        <div className="controls">
+          {reveal ? (
+            <button
+              className="cta"
+              onClick={() => {
+                next();
+              }}
+            >
+              {t("Weiter", "Next")} <ChevronRight />
+            </button>
+          ) : (
+            <>
+              <button
+                className="cta"
+                disabled={!selected}
+                onClick={() => {
+                  const ok = correct(c, [selected]);
+                  set(ok);
+                  save(record(c, kind, ok, hints > 0, run));
+                }}
+              >
+                {t("Prüfen", "Check")}
+              </button>
+              <button
+                disabled={hints >= c.hints.length}
+                onClick={() => {
+                  if (!hints && test) save(record(c, "hint", false, true, run));
+                  show(hints + 1);
+                }}
+              >
+                {t("Tipp", "Hint")} {hints}/{c.hints.length}
+              </button>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+export function Academy({ train }: { train: boolean }) {
+  const [lang, setLang] = useState<Lang>("de");
+  const t = (de: string, en: string) => (lang === "de" ? de : en);
+  const [error, warn] = useState(false),
+    [history, set] = useState<Attempt[]>([]);
+  const [step, show] = useState<Step>(),
+    [active, start] = useState(-1),
+    [serial, bump] = useState(0);
+  const status = states(history);
+  const completed = status.filter((s) => s.unlocked && s.complete).length;
+  const xp =
+    new Set(history.filter((a) => a.correct && !a.hinted).map((a) => a.id))
+      .size * 5;
+  const badge = [
+    t("Pfadfinder", "Explorer"),
+    t("Feldprofi", "Square scout"),
+    t("Perspektivwechsel", "Perspective pro"),
+    t("Kronenkenner", "Crown spotter"),
+    t("Figurenprofi", "Piece expert"),
+  ];
+  function map() {
+    show(undefined);
+    start(-1);
+    window.scrollTo(0, 0);
+  }
+  useEffect(() => {
+    try {
+      set(local.read());
+    } catch {
+      warn(true);
+    }
+  }, []);
+  useEffect(() => {
+    map();
+  }, [train]);
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    return () => {
+      document.documentElement.lang = "de";
+    };
+  }, [lang]);
+  function save(a: Attempt) {
+    const h = [...history, a];
+    set(h);
+    if (!error)
+      try {
+        local.save(h);
+      } catch {
+        warn(true);
+      }
+  }
+  function begin(i: number, practice = train) {
+    if (!status[i].unlocked) return;
+    start(i);
+    bump((n) => n + 1);
+    show(exercise(missions[i], history, practice));
+    window.scrollTo(0, 0);
+  }
+  const info = status[active];
+  const success = info && passed(missions[active], history, info.run - 1);
+  const weak = (m: Mission) =>
+    history.some(
+      (a) =>
+        a.objective === m.id &&
+        a.kind !== "example" &&
+        (!a.correct || a.hinted),
+    );
+  return (
+    <div className="academy">
+      <header>
+        <a className="logo" href="#start">
+          <img src={unicorn} alt="" />
+          <span>Chess</span>Clue
+        </a>
+        <nav>
+          <a
+            href="#learn"
+            aria-current={!train ? "page" : undefined}
+            onClick={map}
+          >
+            <BookOpen />
+            {t("Lernen", "Learn")}
+          </a>
+          <a
+            href="#train"
+            aria-current={train ? "page" : undefined}
+            onClick={map}
+          >
+            <Dumbbell />
+            {t("Üben", "Train")}
+          </a>
+          <a href="#spielen">
+            <Gamepad2 />
+            {t("Spielen", "Play")}
+          </a>
+        </nav>
+        <select
+          aria-label="Sprache / Language"
+          value={lang}
+          onChange={(e) => setLang(e.target.value as Lang)}
+        >
+          <option value="de">DE</option>
+          <option value="en">EN</option>
+        </select>
+      </header>
+      <main>
+        {error && (
+          <p role="alert">
+            {t(
+              "Speichern nicht möglich. Fortschritt gilt nur für diese Sitzung.",
+              "Cannot save. Progress lasts only for this session.",
+            )}
+          </p>
+        )}
+        {!valid ? (
+          <p role="alert">
+            {t("Inhalte werden geprüft.", "Lessons under review.")}
+          </p>
+        ) : active < 0 ? (
+          <>
+            <section className="sky">
+              <div>
+                <small>ChessClue Academy · {t("Testversion", "Preview")}</small>
+                <h1>
+                  {train
+                    ? t("Dein Trainingsplatz", "Your training ground")
+                    : t("Dein Schachpfad", "Your chess trail")}
+                </h1>
+                <p>
+                  {train
+                    ? t(
+                        "Übe ohne Prüfung. Beginne mit den Aufgaben, bei denen du Hilfe brauchtest.",
+                        "Practise without a test. Start with tasks where you needed help.",
+                      )
+                    : t(
+                        "Vom ersten Feld bis zu allen sechs Figuren. In deinem Tempo.",
+                        "From the first square to all six pieces. At your own pace.",
+                      )}
+                </p>
+                <div className="stats">
+                  <Star fill="#ffca59" />
+                  {completed} / {missions.length} {t("Sterne", "stars")} · {xp}{" "}
+                  XP
+                </div>
+                <progress
+                  max={missions.length}
+                  value={completed}
+                  aria-label={t("Fortschritt", "Progress")}
+                />
+              </div>
+              <img src={unicorn} alt="" />
+            </section>
+            <div className="islands">
+              {groups.map(([module, de, en], i) => {
+                const entries = missions
+                  .map((m, j) => ({ m, j }))
+                  .filter(
+                    ({ m, j }) =>
+                      m.group === i && (!train || status[j].unlocked),
+                  );
+                if (!entries.length) return null;
+                return (
+                  <section className="island" key={de}>
+                    <small>
+                      {module} · {t("Kapitel", "Chapter")} {i + 1}
+                    </small>
+                    <h2>{t(de, en)}</h2>
+                    {entries.map(({ m, j }) => {
+                      const s = status[j],
+                        Icon = !s.unlocked
+                          ? Lock
+                          : s.complete
+                            ? Star
+                            : s.stage === "review"
+                              ? RotateCcw
+                              : Flag;
+                      return (
+                        <button
+                          key={m.id}
+                          data-mission={m.id}
+                          data-state={s.stage}
+                          disabled={!s.unlocked}
+                          onClick={() => begin(j)}
+                        >
+                          <span>
+                            <Icon />
+                          </span>
+                          <div>
+                            {m.title[lang]}
+                            <small>
+                              {train
+                                ? weak(m)
+                                  ? t("Empfohlen", "Recommended")
+                                  : t("Frei üben", "Free practice")
+                                : t(...labels[s.stage])}
+                              {!s.unlocked &&
+                                " · " +
+                                  t("Nach ", "After ") +
+                                  missions[j - 1].title[lang]}
+                              {s.complete && s.unlocked && " · ★ " + badge[j]}
+                            </small>
+                          </div>
+                          {s.unlocked && <ChevronRight />}
+                        </button>
+                      );
+                    })}
+                  </section>
+                );
+              })}
+            </div>
+            {!train && (
+              <section className="future">
+                <h2>
+                  {t("Weitere Abenteuer in Planung", "More adventures planned")}
+                </h2>
+                {groups.slice(2).map(([mod, de, en], i) => (
+                  <p key={de}>
+                    <Lock size={16} /> {i + 3}. {t(de, en)} · {mod}
+                  </p>
+                ))}
+              </section>
+            )}
+            <p>
+              {t(
+                "Dein Fortschritt bleibt in diesem Browser. Für jedes neue Feldrätsel ohne Hilfe gibt es 5 XP. Sterne gibt es nur für bestandene Prüfungen.",
+                "Progress stays in this browser. Each new task solved without hints earns 5 XP. Pass a checkpoint for a star.",
+              )}
+            </p>
+            <button
+              onClick={() => {
+                if (
+                  confirm(
+                    t(
+                      "Nur den Academy-Fortschritt löschen?",
+                      "Clear Academy progress only?",
+                    ),
+                  )
+                )
+                  try {
+                    local.clear();
+                    set([]);
+                    warn(false);
+                  } catch {
+                    warn(true);
+                  }
+              }}
+            >
+              {t("Fortschritt zurücksetzen", "Reset progress")}
+            </button>
+          </>
+        ) : (
+          <>
+            <button className="back" onClick={map}>
+              ← {t("Übersicht", "Overview")}
+            </button>
+            {step ? (
+              <Lesson
+                key={serial}
+                m={missions[active]}
+                step={step}
+                lang={lang}
+                save={save}
+                next={() => {
+                  if (step.index === step.total - 1) {
+                    show(undefined);
+                    window.scrollTo(0, 0);
+                  } else if (step.kind === "example") {
+                    const a = record(step.c, "example", false, false, step.run);
+                    save(a);
+                    show(exercise(missions[active], [...history, a], false));
+                    bump((n) => n + 1);
+                  } else begin(active, false);
+                }}
+              />
+            ) : (
+              <section className="celebrate">
+                <img src={unicorn} alt="" />
+                <h1>
+                  {train
+                    ? t("Gut geübt!", "Nice practice!")
+                    : success
+                      ? "★ " + badge[active]
+                      : t("Noch eine Runde", "Another round")}
+                </h1>
+                <p>
+                  {!train && !success
+                    ? t(
+                        "Probiere es mit neuen Feldern noch einmal ohne Hilfe. Wiederhole vorher die Übungen.",
+                        "Try fresh squares without help after revisiting the examples.",
+                      )
+                    : t(
+                        "Jede Übung bringt dich weiter.",
+                        "Every task helps you grow.",
+                      )}{" "}
+                  · {xp} XP
+                </p>
+                <div className="controls">
+                  {!train && success && active + 1 < missions.length && (
+                    <button className="cta" onClick={() => begin(active + 1)}>
+                      {t("Nächste Mission", "Next mission")}
+                    </button>
+                  )}
+                  {!train && !success && (
+                    <button
+                      className="cta"
+                      onClick={() => {
+                        location.hash = "train";
+                      }}
+                    >
+                      {t("Gezielt üben", "Targeted practice")}
+                    </button>
+                  )}
+                  <button onClick={() => begin(active)}>
+                    {train
+                      ? t("Weiter üben", "Keep practising")
+                      : t("Wiederholen", "Replay")}
+                  </button>
+                  <button onClick={map}>{t("Zur Karte", "Mission map")}</button>
+                </div>
+              </section>
+            )}
+          </>
+        )}
+      </main>
+      <footer>
+        <a href="#regeln">{t("Spielregeln", "Rules (DE)")}</a>
+        <a href="#start">{t("Kartenspiel", "Card game (DE)")}</a>
+      </footer>
+    </div>
+  );
+}

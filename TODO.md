@@ -36,3 +36,9 @@ Card dimensions, manufacturer, artwork rights, authoritative dataset, print colo
 - [x] Replace the compressed top navigation with an expandable menu and show curriculum coverage by objective on phones.
 - [x] Compare both sides of the same card across three provisional styles without editing the saved theme.
 - [ ] Evaluate on physical Android devices and actual-size proofs before choosing a final design.
+
+## Modern card design
+- [x] Enlarge diagrams within the safe area after measuring the question, solution and hints.
+- [x] Show deck-relative points with golden bulbs and a numeral. Keep actions unscored.
+- [x] Compare large front and reverse views with a translucent chess background.
+- [ ] Confirm public distribution rights for the original unicorn before bundling it.

@@ -22,3 +22,7 @@ Apply the approved identity to packaging, rules, website, studio, workbooks, wor
 2. Present three directions and representative cards for owner approval.
 3. Finalize brand guide, exact tokens and licensed assets; verify print and accessibility.
 4. Only then roll out to the complete deck. No final logo, palette, fonts or card dimensions are approved by this document.
+
+## Modern direction selected for iteration
+
+Use the Modern composition as the primary review view. The optional original violet unicorn sits beside the orange and white ChessClue lettering. The small shadows, bulbs and translucent chess motifs are vector layers shared by preview and PDF. Header sizing accounts for a five-point card across the deck. Theme comparison remains available. Local artwork can be supplied under Print Studio → Brand & teaching palette → Purple unicorn. Use an empty Original logo slot for the two-color lettering. A full supplied logo replaces that lettering. This iteration is subject to visual review and physical proof.

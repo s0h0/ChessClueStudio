@@ -27,3 +27,10 @@ Record version, date, user-visible changes, fixes, known limitations and verific
 - On narrow screens, Menu opens touch-sized sections. The menu closes on selection or Escape. Curriculum groups the five difficulty counts beneath each objective on phones.
 - [Card design](https://s0h0.github.io/ChessClueStudio/#design) opens the German comparison for the synthetic collection. Select a card, change language or tap any design to flip all previews. Choose a print theme separately in Print Studio.
 - Modern, Club and Fantasy share print geometry and embedded title typography. Visual approval and physical proof remain pending.
+
+## Modern card iteration
+
+- [Modern preview](https://s0h0.github.io/ChessClueStudio/#modern) shows front and reverse together, with the three-theme comparison still available.
+- Single diagrams fill the available space. Explanations, choices and progressive hints reserve room before board sizing.
+- The score uses one gold light bulb per point alongside the numeral. Action cards retain a separate label.
+- Added a two-color title treatment, a local unicorn medallion, a translucent knight and layered geometric shadows. The public app accepts local artwork through Print Studio. Artwork is kept inside the project.

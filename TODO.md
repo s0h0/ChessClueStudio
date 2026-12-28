@@ -116,3 +116,7 @@ Card dimensions, manufacturer, artwork rights, authoritative dataset, print colo
 ## Quick duel
 - [x] Recover a waiting invitation and retry guest joins after temporary signaling loss. Regression checks cover cancellation, timeout and active game isolation.
 - [ ] Check long background suspension on physical Android and iOS devices.
+
+## Online room entry
+- [x] Repair temporary lookup failure and pasted invitations. Check lobby, reconnection, results and rematch. [Review](docs/reviews/room-entry.md)
+- [ ] Repeat tests on physical phones on different networks, including background suspension and restrictive Wi-Fi.

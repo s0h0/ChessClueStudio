@@ -23,6 +23,7 @@ import {
   type Settings,
   type Snapshot,
 } from "./game";
+import { roomCode, codeHint, roomURL } from "./invitation";
 import type { Hello } from "./hub";
 
 const palette = empty().layout.palette;
@@ -36,8 +37,20 @@ const storage = (code: string) => "chessclue-room-" + code;
 function recover(code: string): Hello | null {
   try {
     const h = JSON.parse(sessionStorage.getItem(storage(code)) || "null");
-    if (h?.code === code && validProfile(h.profile) && (!h.create || service))
-      return { ...h, create: false };
+    if (
+      validCode(code) &&
+      h?.code === code &&
+      validProfile(h.profile) &&
+      typeof h.create === "boolean" &&
+      typeof h.token === "string" &&
+      /^[-a-f0-9]{36}$/.test(h.token)
+    )
+      return {
+        code,
+        token: h.token,
+        profile: h.profile,
+        create: h.create && !service,
+      };
   } catch {}
   return null;
 }
@@ -54,15 +67,22 @@ export function Online({
   initial: string;
   exit: () => void;
 }) {
-  const [session, set] = useState<Hello | null>(() => recover(initial));
-  const [code, enter] = useState(initial),
+  const [saved] = useState(() => recover(roomCode(initial)));
+  const [session, set] = useState<Hello | null>(saved?.create ? null : saved);
+  const [code, enter] = useState(saved?.create ? "" : roomCode(initial)),
     [suggestion] = useState(generateName),
-    [name, choose] = useState(suggestion),
-    [icon, avatar] = useState(0);
+    [name, choose] = useState(saved?.profile.name ?? suggestion),
+    [icon, avatar] = useState(saved?.profile.icon ?? 0);
+  const invited = initial && !saved?.create;
+  const [notice, explain] = useState(
+    saved?.create
+      ? "Durch das Neuladen wurde dein Raum geschlossen. Erstelle einen neuen Raum und teile den neuen Code."
+      : "",
+  );
   const nickname = name.trim().normalize("NFC") || suggestion;
   const valid = validName(nickname);
   function join(create: boolean) {
-    if (!valid) return;
+    if (!valid || (!create && !validCode(code))) return;
     const h = {
       create,
       code: create ? newCode() : code,
@@ -70,12 +90,20 @@ export function Online({
       profile: { name: nickname, icon },
     };
     history.replaceState(null, "", "#spielen/raum/" + h.code);
+    explain("");
     set(h);
   }
   if (session)
     return (
       <Room
         hello={session}
+        edit={() => {
+          remember(session.code);
+          history.replaceState(null, "", "#spielen/raum");
+          explain("");
+          set(null);
+          window.scrollTo(0, 0);
+        }}
         exit={() => {
           remember(session.code);
           exit();
@@ -85,22 +113,16 @@ export function Online({
   return (
     <div className="online">
       <small>ChessClue · Gemeinsam spielen</small>
-      <h2>{initial ? "Du bist eingeladen!" : "Online spielen"}</h2>
-      <p>Wähle dein Bild und deinen Spielnamen. Kein Konto nötig.</p>
-      <div className="setup">
+      <h2>{invited ? "Du bist eingeladen!" : "Online spielen"}</h2>
+      {notice && <p role="alert">{notice}</p>}
+      <form
+        className="setup"
+        onSubmit={(e) => {
+          e.preventDefault();
+          join(false);
+        }}
+      >
         <div className="panel">
-          <div className="portraits" role="group" aria-label="Dein Bild">
-            {icons.map((v, i) => (
-              <button
-                key={i}
-                aria-pressed={i === icon}
-                aria-label={"Bild " + v}
-                onClick={() => avatar(i)}
-              >
-                {v}
-              </button>
-            ))}
-          </div>
           <label>
             Dein Spielname{" "}
             <input
@@ -122,43 +144,61 @@ export function Online({
                 "."
               : "Beginne mit einem Buchstaben. Erlaubt sind bis zu 16 Zeichen mit Buchstaben, Zahlen, einzelnen Leerzeichen oder Bindestrichen."}
           </p>
+          <details className="avatar-choice">
+            <summary>{icons[icon]} Bild ändern</summary>
+            <div className="portraits" role="group" aria-label="Dein Bild">
+              {icons.map((v, i) => (
+                <button
+                  type="button"
+                  key={i}
+                  aria-pressed={i === icon}
+                  aria-label={"Bild " + v}
+                  onClick={() => avatar(i)}
+                >
+                  {v}
+                </button>
+              ))}
+            </div>
+          </details>
         </div>
         <div className="panel">
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (validCode(code)) join(false);
-            }}
+          <label>
+            Raumcode
+            <input
+              autoCapitalize="characters"
+              autoComplete="off"
+              placeholder="K7X4P2"
+              value={code}
+              aria-describedby="code-help"
+              spellCheck={false}
+              enterKeyHint="go"
+              onFocus={(e) => e.target.select()}
+              onChange={(e) => {
+                enter(roomCode(e.target.value));
+                explain("");
+              }}
+            />
+          </label>
+          <p className="fine" id="code-help" role="status">
+            {!valid && validCode(code)
+              ? "Code vollständig. Prüfe deinen Spielnamen."
+              : codeHint(code)}
+          </p>
+          <button
+            type="submit"
+            className="cta"
+            disabled={!valid || !validCode(code)}
           >
-            <label>
-              Raumcode
-              <input
-                autoCapitalize="characters"
-                autoComplete="off"
-                placeholder="K7X4P2"
-                value={code}
-                onChange={(e) =>
-                  enter(
-                    e.target.value.toUpperCase().replace(/\s/g, "").slice(0, 6),
-                  )
-                }
-              />
-            </label>
-            {code && !validCode(code) && (
-              <p className="fine">Sechs Zeichen, ohne I, O, 0 oder 1.</p>
-            )}
-            <button className="cta" disabled={!valid || !validCode(code)}>
-              Raum beitreten
-            </button>
-          </form>
-          {!initial && (
-            <button disabled={!valid} onClick={() => join(true)}>
+            Raum beitreten
+          </button>
+          {!invited && !code && (
+            <button type="button" disabled={!valid} onClick={() => join(true)}>
               <Users size={18} />
               Raum erstellen
             </button>
           )}
         </div>
-      </div>
+      </form>
       <p className="fine">
         Teile deinen Code nur mit Menschen, die du kennst.{" "}
         {service
@@ -170,7 +210,7 @@ export function Online({
   );
 }
 function Invite({ code }: { code: string }) {
-  const url = location.href.split("#")[0] + "#spielen/raum/" + code;
+  const url = roomURL(location, code);
   const [msg, note] = useState("");
   return (
     <div className="panel invite">
@@ -210,21 +250,26 @@ function Invite({ code }: { code: string }) {
             </button>
           )}
         </div>
-        <span role="status">{msg}</span>
+        {msg === url ? (
+          <input
+            className="link-copy"
+            aria-label="Einladungslink"
+            readOnly
+            value={url}
+            onFocus={(e) => e.target.select()}
+          />
+        ) : (
+          <span role="status">{msg}</span>
+        )}
+        {!service && (
+          <p className="fine">Lass diesen Tab offen. Nicht neu laden.</p>
+        )}
       </div>
     </div>
   );
 }
 type Send = (a: Action) => void;
-function Options({
-  s,
-  host,
-  send,
-}: {
-  s: Snapshot;
-  host: boolean;
-  send: Send;
-}) {
+function Options({ s, send }: { s: Snapshot; send: Send }) {
   const v = s.settings;
   function change(p: Partial<Settings>) {
     send({ type: "settings", value: { ...v, ...p } });
@@ -233,25 +278,8 @@ function Options({
     <div className="panel">
       <div className="options">
         <label>
-          Spielmodus
-          <select
-            disabled={!host}
-            value={v.mode}
-            onChange={(e) =>
-              change({ mode: e.target.value as Settings["mode"] })
-            }
-          >
-            {(Object.keys(rules) as Settings["mode"][]).map((k) => (
-              <option disabled={capacity(k) < s.players.length} key={k}>
-                {k}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
           Schwierigkeit
           <select
-            disabled={!host}
             value={v.level}
             onChange={(e) =>
               change({ level: e.target.value as Settings["level"] })
@@ -265,7 +293,6 @@ function Options({
         <label>
           Aufgaben
           <select
-            disabled={!host}
             value={v.count}
             onChange={(e) => change({ count: +e.target.value })}
           >
@@ -276,7 +303,7 @@ function Options({
         <label>
           Zeit je Runde
           <select
-            disabled={!host || v.mode === "Training"}
+            disabled={v.mode === "Training"}
             value={v.seconds}
             onChange={(e) => change({ seconds: +e.target.value })}
           >
@@ -299,7 +326,16 @@ function Options({
     </div>
   );
 }
-function Room({ hello, exit }: { hello: Hello; exit: () => void }) {
+function Room({
+  hello,
+  exit,
+  edit,
+}: {
+  hello: Hello;
+  exit: () => void;
+  edit: () => void;
+}) {
+  const [attempt, retry] = useState(0);
   const [data, update] = useState<{ state: Snapshot; id: string }>(),
     [error, fail] = useState(""),
     [status, info] = useState("Verbindung wird aufgebaut …");
@@ -320,7 +356,7 @@ function Room({ hello, exit }: { hello: Hello; exit: () => void }) {
     );
     connection.current = link;
     return () => link.close();
-  }, [hello]);
+  }, [hello, attempt]);
   const s = data?.state;
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -330,16 +366,48 @@ function Room({ hello, exit }: { hello: Hello; exit: () => void }) {
   }
   if (error)
     return (
-      <div>
+      <div className="online">
+        <h2>Raum {hello.code}</h2>
         <p role="alert">{error}</p>
-        <button onClick={exit}>Zurück zur Spielauswahl</button>
+        {error.includes("voll") && (
+          <p>
+            Für mehr als zwei Personen kann die Spielleitung Team oder Turnier
+            wählen, solange die Lobby offen ist.
+          </p>
+        )}
+        <div className="controls">
+          {!hello.create && !error.includes("anderen Tab") && (
+            <button
+              className="cta"
+              onClick={() => {
+                fail("");
+                update(undefined);
+                info("Wir versuchen es erneut …");
+                retry((n) => n + 1);
+              }}
+            >
+              Erneut versuchen
+            </button>
+          )}
+          <button onClick={edit}>
+            {hello.create ? "Neuen Raum einrichten" : "Code ändern"}
+          </button>
+          <button onClick={exit}>Zurück zur Spielauswahl</button>
+        </div>
       </div>
     );
   if (!s || !data)
     return (
-      <div>
+      <div className="online">
+        <h2>
+          {hello.create ? "Wir öffnen deinen Raum" : "Raum " + hello.code}
+        </h2>
         <p role="status">{status}</p>
-        <button onClick={exit}>Abbrechen</button>
+        <p className="fine">
+          Lasst beide Seiten geöffnet. Bei einer kurzen Unterbrechung versuchen
+          wir es automatisch erneut.
+        </p>
+        <button onClick={edit}>Abbrechen</button>
       </div>
     );
   const me = s.players.find((p) => p.id === data.id)!;
@@ -351,6 +419,10 @@ function Room({ hello, exit }: { hello: Hello; exit: () => void }) {
   const result = s.phase === "result",
     lobby = s.phase === "lobby",
     playing = s.phase === "play";
+  // Only the directory is offline when a browser host loses signaling.
+  // Active WebRTC channels and the local clock keep running.
+  const blocked =
+    s.paused || (!!status && (lobby || !hello.create || !!service));
   function leave() {
     if (
       !lobby &&
@@ -392,7 +464,60 @@ function Room({ hello, exit }: { hello: Hello; exit: () => void }) {
       )}
       {lobby && (
         <>
-          <h2>Wer spielt mit?</h2>
+          {host && (
+            <label className="mode-choice">
+              Spielmodus
+              <select
+                disabled={blocked}
+                value={mode}
+                onChange={(e) =>
+                  send({
+                    type: "settings",
+                    value: {
+                      ...s.settings,
+                      mode: e.target.value as Settings["mode"],
+                    },
+                  })
+                }
+              >
+                {(Object.keys(rules) as Settings["mode"][]).map((k) => (
+                  <option
+                    key={k}
+                    value={k}
+                    disabled={capacity(k) < s.players.length}
+                  >
+                    {k} · {minimum(k)}
+                    {capacity(k) > minimum(k) ? "–" + capacity(k) : ""} Personen
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+          {host && !status && <Invite code={hello.code} />}
+          <h2>
+            Wer spielt mit?{" "}
+            <small>
+              {s.players.length}/{capacity(mode)}
+            </small>
+          </h2>
+          {!blocked && (
+            <p className="lobby-step" role="status">
+              {s.players.length < minimum(mode)
+                ? "Noch " +
+                  (minimum(mode) - s.players.length) +
+                  (minimum(mode) - s.players.length === 1
+                    ? " Person fehlt. "
+                    : " Personen fehlen. ") +
+                  (host ? "Teile die Einladung." : "Warte auf die anderen.")
+                : !me.ready
+                  ? "Tippe auf „Ich bin bereit“."
+                  : !all
+                    ? "Wir warten, bis alle bereit sind."
+                    : host
+                      ? "Alle bereit! Starte die Partie."
+                      : "Alle bereit! Die Spielleitung startet."}
+            </p>
+          )}
           {s.notice && <p>{s.notice}</p>}
         </>
       )}
@@ -492,10 +617,9 @@ function Room({ hello, exit }: { hello: Hello; exit: () => void }) {
           </div>
         </>
       )}
-      <fieldset disabled={!!status || s.paused}>
+      <fieldset disabled={blocked}>
         {lobby && (
           <>
-            <Options s={s} host={host} send={send} />
             <div className="controls">
               <button
                 className={me.ready ? "" : "cta"}
@@ -516,12 +640,27 @@ function Room({ hello, exit }: { hello: Hello; exit: () => void }) {
               )}
             </div>
             {host ? (
-              <Invite code={hello.code} />
+              <>
+                <Options s={s} send={send} />
+                <p className="fine">
+                  Für 3–4 Personen wähle Team oder Turnier, für 5–8 Turnier.
+                  Änderungen setzen die Bereitschaft zurück.
+                </p>
+              </>
             ) : (
-              <details>
-                <summary>Einladung anzeigen</summary>
-                <Invite code={hello.code} />
-              </details>
+              <>
+                <p>
+                  {mode} · {s.settings.level} · {s.settings.count} Aufgaben ·{" "}
+                  {s.settings.seconds
+                    ? s.settings.seconds + " s"
+                    : "Ohne Limit"}
+                </p>
+                <p className="fine">{rules[mode]}</p>
+                <details>
+                  <summary>Einladung anzeigen</summary>
+                  <Invite code={hello.code} />
+                </details>
+              </>
             )}
             <p className="fine">
               Wer die laufende Partie verlässt, beendet sie für alle. Bei zehn
@@ -534,16 +673,17 @@ function Room({ hello, exit }: { hello: Hello; exit: () => void }) {
           <h2 role="status">Los geht’s in {s.remaining} …</h2>
         )}
         {(playing || s.phase === "review") && (
-          <Round
-            key={s.round}
-            blocked={!!status || s.paused}
-            s={s}
-            me={me}
-            send={send}
-          />
+          <Round key={s.round} blocked={blocked} s={s} me={me} send={send} />
         )}
         {result && (
           <>
+            <button
+              className="cta"
+              disabled={me.ready}
+              onClick={() => send({ type: "again" })}
+            >
+              {me.ready ? "Warte auf die anderen …" : "Revanche"}
+            </button>
             <h3>Alle Antworten</h3>
             <div className="results">
               {s.players.map((p) => (
@@ -560,13 +700,6 @@ function Room({ hello, exit }: { hello: Hello; exit: () => void }) {
                 </div>
               ))}
             </div>
-            <button
-              className="cta"
-              disabled={me.ready}
-              onClick={() => send({ type: "again" })}
-            >
-              {me.ready ? "Warte auf die anderen …" : "Revanche"}
-            </button>
           </>
         )}
       </fieldset>

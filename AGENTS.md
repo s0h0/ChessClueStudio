@@ -19,3 +19,10 @@
 - Follow docs/CORPORATE_DESIGN.md before changing brand assets, card layouts or visual identity. Preserve existing logo and purple unicorn; obtain owner approval before full rollout.
 
 - Follow the Knowledge & Fun extension in docs/CHESS_CONCEPT.md and the action-card/cooperative rules in docs/GAME_RULES.md. Support distinct printable action cards and sourced knowledge questions in Card Studio; digital gameplay remains out of scope. Treat balancing parameters as provisional pending playtests.
+
+## Mandatory recurring didactic review
+
+- Before changing question data, answer logic, curriculum/objective metadata, prerequisite relationships, deck teaching order or missions, read docs/FINDING_CC_001_WEB_GAME_PEDAGOGY.md and docs/LEARNING_QUALITY_AND_MISSIONS.md.
+- After every such change, re-run the available content checks and assess changed exercises plus impacted objectives and downstream dependencies for correctness, prerequisites, sequence, coverage, difficulty, hint/feedback quality and transfer. On deletion, import or curriculum/validator changes, review the entire affected scope. Record new, existing and resolved findings, review freshness, coverage gaps and verification limitations in the relevant review/backlog. Do not equate passing tests with independent pedagogical approval.
+- Use only the authorized local environment for private vault checks. Never commit private per-card review reports, question/answer data or credentials. Public review artifacts may contain only public cleared content and non-sensitive summaries. If a check cannot run, explicitly record pending verification; do not mark it complete.
+- Once implemented, execute the shared deterministic QA gate and review workflow in Studio and CI on content changes. Until then, each editing agent must perform the available checks and document the manual didactic review; no automatic semantic review service is currently configured. The mission architecture is a planned product expansion; preserve its phase boundary until implementation scope is approved.

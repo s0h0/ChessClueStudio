@@ -205,12 +205,33 @@ test("Modern gives diagrams the available area and repeats rewards on both sides
     .evaluateAll((nodes) =>
       nodes.map((el) => Number(el.getAttribute("data-board-mm"))),
     );
-  expect(sizes[0]).toBeGreaterThan(48);
+  // One visible hint is measured before sizing the board.
+  expect(sizes[0]).toBeGreaterThan(46);
+  await expect(pair.locator('[data-side="question"]')).toHaveText("?");
+  await expect(pair.locator('[data-side="solution"]')).toHaveText("✓");
+  await expect(pair.locator("[data-print-hint]")).toHaveCount(1);
+  await expect(pair.locator(".proof-card").last()).not.toContainText(
+    "Beginne mit dem Buchstaben",
+  );
+  await page.getByLabel("Preview card").selectOption({ index: 5 });
+  expect(
+    Number(
+      await pair
+        .locator("[data-board-mm]")
+        .first()
+        .getAttribute("data-board-mm"),
+    ),
+  ).toBeGreaterThan(52);
+  await expect(pair.locator("[data-print-hint]")).toHaveCount(0);
   expect(sizes[1]).toBeGreaterThan(40);
   for (const [index, count] of [1, 2, 3, 1, 4, 5, 0].entries()) {
     await page.getByLabel("Preview card").selectOption({ index });
     for (const panel of await pair.locator(".proof-card").all()) {
       await expect(panel.locator("[data-bulb]")).toHaveCount(count);
+      if (count)
+        await expect(panel.locator('[aria-label$=" points"] text')).toHaveCount(
+          0,
+        );
     }
   }
   await page.setViewportSize({ width: 360, height: 800 });

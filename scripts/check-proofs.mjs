@@ -20,9 +20,9 @@ for (const [file, count, width, height] of [
       encoding: "utf8",
     }).split("\f");
     for (let i = 0; i < count; i += 2) {
-      assert.match(text[i], /QUESTION/);
-      assert.doesNotMatch(text[i], /SOLUTION/);
-      assert.match(text[i + 1], /SOLUTION/);
+      assert.match(text[i], /(?:^|\s)\?(?=\s|$)/);
+      assert.doesNotMatch(text[i], /✓/);
+      assert.match(text[i + 1], /✓/);
     }
     console.log(pdf, "verified");
   }

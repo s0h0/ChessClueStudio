@@ -65,3 +65,4 @@ Record version, date, user-visible changes, fixes, known limitations and verific
 ## Card themes and web matches — 2026-12-28
 - Centered the refreshed unicorn, lettering and rewards vertically across Modern, Club and Fantasy. Added Brettfreunde and Zauberhof to board and print settings.
 - Linked Spielen and Regeln in Studio navigation. Added five-round solo play, result challenges and invitation-only two-player WebRTC matches on the German product page. Only public synthetic tasks are used.
+- Sized keyboard and pointer highlights in board units to avoid covering adjacent squares on small screens.

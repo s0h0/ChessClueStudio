@@ -368,6 +368,14 @@ test("mobile solo and shared asynchronous result", async ({ page }) => {
   await page.goto("/spiel/#spielen");
   await page.getByText("Einzelspieler", { exact: true }).click();
   const arena = page.locator("#spielen");
+  const field = arena.locator('[aria-label^="e4 "]');
+  await field.hover();
+  await expect(field).toHaveCSS("outline-style", "none");
+  const stroke = await field.evaluate((el) =>
+    parseFloat(getComputedStyle(el).strokeWidth),
+  );
+  expect(stroke).toBeGreaterThan(0);
+  expect(stroke).toBeLessThan(0.1);
   for (let i = 0; i < 5; i++) {
     await arena.locator('[aria-label^="a1 "]').click();
     await arena.getByText(/Antwort bestätigen/).click();

@@ -64,9 +64,12 @@ export function Diagram({
 }) {
   const black = b.orientation === "black",
     cells = squares(b.fen) || ".".repeat(64);
+  const margins = b.coordinates && !select ? 0.65 : 0;
   const marks = b.marks.filter((m) => m.stage <= stage);
   return (
-    <g transform={`translate(${x} ${y}) scale(${size / 8})`}>
+    <g
+      transform={`translate(${x} ${y}) scale(${size / (8 + margins)}) translate(${margins} 0)`}
+    >
       {[...cells].map((p, i) => {
         const s = square(i),
           [u, v] = center(s, black),
@@ -76,7 +79,29 @@ export function Diagram({
         return (
           <g key={s} transform={`translate(${u - 0.5} ${v - 0.5})`}>
             <rect width="1" height="1" fill={dark ? "#92ada3" : "#f1efe3"} />
-            {b.coordinates && (
+            {margins > 0 && u === 0.5 && (
+              <text
+                x="-.38"
+                y=".66"
+                fontSize=".5"
+                fill="#222438"
+                textAnchor="middle"
+              >
+                {s[1]}
+              </text>
+            )}
+            {margins > 0 && v === 7.5 && (
+              <text
+                x=".5"
+                y="1.47"
+                fontSize=".5"
+                fill="#222438"
+                textAnchor="middle"
+              >
+                {s[0]}
+              </text>
+            )}
+            {b.coordinates && select && (
               <text x=".03" y=".19" fontSize=".18" fill="#192b30">
                 {s}
               </text>

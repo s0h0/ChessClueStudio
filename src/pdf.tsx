@@ -13,6 +13,10 @@ export async function proof(
   mode: string,
 ) {
   await document.fonts.load("14px Studio");
+  await document.fonts.load("14px StudioTitle");
+  const bold = encode(
+    new Uint8Array(await (await fetch("./DejaVuSans-Bold.ttf")).arrayBuffer()),
+  );
   const { width, height, bleed: b } = p.layout,
     w = width + 2 * b,
     h = height + 2 * b;
@@ -42,6 +46,8 @@ export async function proof(
     });
     doc.addFileToVFS("Studio.ttf", font);
     doc.addFont("Studio.ttf", "Studio", "normal");
+    doc.addFileToVFS("StudioTitle.ttf", bold);
+    doc.addFont("StudioTitle.ttf", "StudioTitle", "normal");
     doc.setFont("Studio");
     let pages = 0;
     const step = sheet ? count : 1;

@@ -1,4 +1,5 @@
 import { useRef, useState, useEffect, type ReactNode } from "react";
+import { Design } from "./design";
 import { createRoot } from "react-dom/client";
 import {
   Layers,
@@ -15,6 +16,7 @@ import {
   Copy,
   Trash2,
   SlidersHorizontal,
+  Palette,
   Menu,
   X,
 } from "lucide-react";
@@ -47,6 +49,7 @@ const tabs = [
   "Review",
   "Print Studio",
   "Workspace",
+  "Card design",
 ];
 const icons = [
   LayoutGrid,
@@ -55,6 +58,7 @@ const icons = [
   ClipboardCheck,
   Printer,
   FolderLock,
+  Palette,
 ];
 const vault = "chessclue-v1";
 function initial() {
@@ -67,6 +71,13 @@ function initial() {
 function approved(c: Card) {
   return c.approved && reviews.every((r) => c.checks.includes(r));
 }
+function historyURL(hash: string) {
+  window.history.replaceState(
+    null,
+    "",
+    location.pathname + location.search + hash,
+  );
+}
 function App() {
   const [expanded, expand] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -76,9 +87,11 @@ function App() {
   }
   const [p, set] = useState<Project>(initial),
     [history, remember] = useState<Project[]>([]),
-    [tab, go] = useState(p.cards.length ? 0 : 5),
+    [tab, go] = useState(
+      p.cards.length ? (location.hash === "#design" ? 6 : 0) : 5,
+    ),
     [id, pick] = useState(""),
-    [language, choose] = useState("en"),
+    [language, choose] = useState(location.hash === "#design" ? "de" : "en"),
     [text, search] = useState(""),
     [kind, filter] = useState("All types"),
     [sort, order] = useState("Studio order"),
@@ -97,7 +110,10 @@ function App() {
     [dirty, mark] = useState(false),
     [, refresh] = useState(false);
   useEffect(() => {
-    document.fonts.load("14px Studio").then(() => refresh(true));
+    Promise.all([
+      document.fonts.load("14px Studio"),
+      document.fonts.load("14px StudioTitle"),
+    ]).then(() => refresh(true));
   }, []);
   useEffect(() => {
     if (!dirty) return;
@@ -105,6 +121,19 @@ function App() {
     window.addEventListener("beforeunload", warn);
     return () => window.removeEventListener("beforeunload", warn);
   }, [dirty]);
+  useEffect(() => {
+    function onRoute() {
+      if (location.hash === "#design" && p.cards.length) {
+        go(6);
+        pick("");
+        password("");
+        expand(false);
+        if (p.languages.includes("de")) choose("de");
+      } else if (!location.hash && tab === 6) go(0);
+    }
+    window.addEventListener("hashchange", onRoute);
+    return () => window.removeEventListener("hashchange", onRoute);
+  }, [p, tab]);
   const current = useRef(p);
   current.current = p;
   const lang = p.languages.includes(language) ? language : p.languages[0],
@@ -113,6 +142,8 @@ function App() {
   function nav(i: number) {
     password("");
     if (expanded) closeMenu();
+    if (i === 6 || location.hash === "#design")
+      historyURL(i === 6 ? "#design" : "");
     go(i);
     pick("");
     tell("");
@@ -340,6 +371,7 @@ function App() {
         review={tab === 3}
       />
     );
+  else if (tab === 6) body = <Design project={p} lang={lang} />;
   else if (tab === 0 || tab === 3)
     body = (
       <>

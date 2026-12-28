@@ -26,3 +26,6 @@ Apply the approved identity to packaging, rules, website, studio, workbooks, wor
 ## Modern direction selected for iteration
 
 Use the Modern composition as the primary review view. The optional original violet unicorn sits beside the orange and white ChessClue lettering. The small shadows, bulbs and translucent chess motifs are vector layers shared by preview and PDF. Header sizing accounts for a five-point card across the deck. Theme comparison remains available. Local artwork can be supplied under Print Studio → Brand & teaching palette → Purple unicorn. Use an empty Original logo slot for the two-color lettering. A full supplied logo replaces that lettering. This iteration is subject to visual review and physical proof.
+
+## Compact Modern proof
+The violet header and question mark identify the prompt. The deep teal header and check mark identify the reverse, including in grayscale through the shape. The original transparent mascot sits directly beside the wordmark. Keep original artwork local pending redistribution approval. A visible front hint occupies a measured amber row below the diagram. Only additional hints appear on the reverse in Modern. Inspect all languages at final size.

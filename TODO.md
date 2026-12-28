@@ -42,3 +42,8 @@ Card dimensions, manufacturer, artwork rights, authoritative dataset, print colo
 - [x] Show deck-relative points with golden bulbs and a numeral. Keep actions unscored.
 - [x] Compare large front and reverse views with a translucent chess background.
 - [ ] Confirm public distribution rights for the original unicorn before bundling it.
+
+## Compact Modern
+- [x] Slim the header, remove the mascot disc and use bulbs alone for points.
+- [x] Distinguish the two sides with shape and color. Measure optional front hints and leave the remaining space to the diagram.
+- [ ] Check the small symbols and mascot on the physical proof.

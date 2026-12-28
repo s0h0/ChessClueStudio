@@ -33,3 +33,6 @@ Print the bilingual insert from Print Studio. Pick one deck each. Agree on five 
 Resolve actions before showing the answer. For a challenge, let the original player finish first. If they miss, keep the back hidden until the challenger answers. A successful challenger scores the printed value once. A gift allows the reader to give the next hidden hint without exposing the solution. A bonus turn grants one extra question, skipping action inserts. A double applies to the next correct individual answer on the holder's own turn, including a bonus turn. For example, 3 becomes 6. Keep the action beside the scored card as evidence, outside the draw pile. A second pending double has no effect. Discard unused actions at game end.
 
 Together applies to a single team question, with shared hints and a single contribution to the shared target. No multiplier applies. In competition remove Together. In cooperative mode omit challenges between players. In balanced tournament play leave score-changing actions out. These interaction defaults await playtests.
+
+## Reading Modern cards
+Each gold bulb is worth one point. Present the side with the question mark, including any visible hint. Keep the side marked with a check concealed until the answer is final. Action cards show ACT and have no intrinsic points.

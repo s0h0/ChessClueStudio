@@ -34,3 +34,8 @@ Record version, date, user-visible changes, fixes, known limitations and verific
 - Single diagrams fill the available space. Explanations, choices and progressive hints reserve room before board sizing.
 - The score uses one gold light bulb per point alongside the numeral. Action cards retain a separate label.
 - Added a two-color title treatment, a local unicorn medallion, a translucent knight and layered geometric shadows. The public app accepts local artwork through Print Studio. Artwork is kept inside the project.
+
+## Compact Modern proof
+
+- The shorter header uses a freestanding mascot when supplied, with one gold bulb per point. Violet question marks and teal check marks distinguish the two sides.
+- The first synthetic card demonstrates an optional front hint. Choose Hints on front in the content editor. Modern prints remaining hints on the reverse.

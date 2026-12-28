@@ -16,6 +16,7 @@ async function finish(p: Page, i: number) {
     if (c.stage !== "P1") {
       await p.locator('[data-square="' + c.answer.en + '"]').click();
       if (c.stage === "P5" && c.learning?.rule === "coordinate") {
+        await expect(p.locator(".boardbox title")).toHaveCount(0);
         await expect(p.locator(".respond")).not.toContainText(c.answer.en);
         await expect(
           p.locator('[data-square="' + c.answer.en + '"]'),
@@ -181,13 +182,11 @@ test("old approvals cannot be re-stamped by reopening", async ({ page }) => {
   p.cards[0].explanation.en += " Revised.";
   await page.goto("/");
   await page.locator("nav").getByText("Workspace").click();
-  await page
-    .getByLabel("Import project")
-    .setInputFiles({
-      name: "synthetic.json",
-      mimeType: "application/json",
-      buffer: Buffer.from(JSON.stringify(p)),
-    });
+  await page.getByLabel("Import project").setInputFiles({
+    name: "synthetic.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(p)),
+  });
   await page.locator("nav").getByText("Review").click();
   await page.locator(".thumb").nth(1).click();
   await expect(page.getByText("Clear stale reviews")).toBeVisible();

@@ -137,7 +137,9 @@ export function Diagram({
           l = line(m.from, m.to || m.from, black, m.shape === "bent");
         return (
           <g key={i} data-role={m.role} data-from={m.from} data-to={m.to}>
-            <title>{[m.role, m.from, m.to].join(" ")}</title>
+            {!(accessible && select) && (
+              <title>{[m.role, m.from, m.to].join(" ")}</title>
+            )}
             {m.to ? (
               <>
                 <path

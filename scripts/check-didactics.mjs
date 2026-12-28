@@ -2,6 +2,9 @@ import { mkdirSync, writeFileSync, readFileSync } from "node:fs";
 import { academy, missions, policy } from "../src/learning/catalogue.ts";
 import { publicSamples, quiz } from "../src/quality/content.ts";
 import { audit, hash } from "../src/quality/audit.ts";
+import { checkPool } from "./check-pool.mjs";
+import { pool } from "../src/pool/catalogue.ts";
+const poolCoverage = checkPool();
 const reports = [
   audit(academy, "academy", missions),
   audit(quiz, "quiz"),
@@ -13,6 +16,10 @@ const reports = [
 }));
 const baseline = JSON.parse(readFileSync("docs/quality-baseline.json", "utf8"));
 const files = [
+  "src/pool/engine.ts",
+  "src/pool/Player.tsx",
+  "src/online/game.ts",
+  "scripts/check-pool.mjs",
   "src/match.ts",
   "src/trial.ts",
   "src/quality/rules.ts",
@@ -26,6 +33,7 @@ const files = [
 ];
 const current = {
   scope: hash([missions, policy]),
+  ...Object.fromEntries(pool.map((e) => [e.family, hash(e)])),
   logic: hash(files.map((f) => readFileSync(f, "utf8"))),
   ...Object.assign({}, ...reports.map((r) => r.fingerprints)),
 };
@@ -45,6 +53,7 @@ const regressions = changed.map((id) => ({
 }));
 const ready = reports.every((r) => r.ready) && !changed.length;
 const data = {
+  poolCoverage,
   ready,
   semanticApproval: "pending",
   current,
@@ -58,6 +67,7 @@ const lines = [
   "# Public deterministic audit",
   ready ? "PASS" : "BLOCKED",
   "Human trainer and content approval pending. Academy scope covers the first five M01 objectives. Later groups are excluded. Quiz and Studio samples are demonstrations.",
+  "Public practice pool · " + JSON.stringify(poolCoverage),
   ...regressions.map((f) => f.id + " " + f.evidence),
   ...reports.flatMap((r) => [
     "## " + r.scope + " · " + r.policy,

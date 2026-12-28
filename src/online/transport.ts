@@ -4,21 +4,22 @@ import { Hub, type Hello, type Message, type Command } from "./hub";
 export const service = import.meta.env.VITE_ROOM_SERVER as string | undefined;
 const signal = import.meta.env.VITE_PEER_SERVER as string | undefined;
 async function options(): Promise<PeerOptions> {
-  if (!signal) return { secure: true };
-  const u = new URL(signal);
-  const config: PeerOptions = {
-    host: u.hostname,
-    port: Number(u.port || (u.protocol === "https:" ? 443 : 80)),
-    path: u.pathname,
-    secure: u.protocol === "https:",
-  };
+  const u = signal ? new URL(signal) : undefined;
+  const config: PeerOptions = u
+    ? {
+        host: u.hostname,
+        port: Number(u.port || (u.protocol === "https:" ? 443 : 80)),
+        path: u.pathname,
+        secure: u.protocol === "https:",
+      }
+    : { secure: true };
   if (import.meta.env.VITE_ICE_URL) {
     const response = await fetch(import.meta.env.VITE_ICE_URL, {
       signal: AbortSignal.timeout(6000),
     });
     if (!response.ok) throw Error("TURN");
     config.config = { iceServers: await response.json() };
-  } else if (u.hostname === "127.0.0.1") config.config = { iceServers: [] };
+  } else if (u?.hostname === "127.0.0.1") config.config = { iceServers: [] };
   return config;
 }
 export function connectRoom(
@@ -44,15 +45,24 @@ export function connectRoom(
   }
   const hosting = !service && hello.create;
   const hub = hosting ? new Hub() : undefined;
-  const local = hub?.attach(hello, { send: update, close: () => {} });
+  const signalToken = hosting ? crypto.randomUUID() : undefined;
+  // The host seat exists locally before the room is reachable.
+  const local = hub?.attach(hello, {
+    send: (m) => {
+      if (joined && !stopped) update(m);
+    },
+    close: () => {},
+  });
   const clock = hub ? setInterval(() => hub.flush(), 250) : undefined;
   function stop() {
+    if (stopped) return;
     stopped = true;
     generation++;
     clearTimeout(timeout);
     clearTimeout(retry);
     clearTimeout(expiry);
     clearInterval(clock);
+    send = () => {};
     release();
   }
   function fail(error: string) {
@@ -63,15 +73,18 @@ export function connectRoom(
     if (stopped) return;
     const key = ++generation;
     const current = () => !stopped && generation === key;
-    function lost() {
+    function lost(reason?: unknown) {
+      const missing = reason === "missing";
       if (!current()) return;
       generation++;
       clearTimeout(timeout);
       release();
-      send = () => {};
-      if (!joined && ++attempt >= 3) {
+      if (!hub) send = () => {};
+      if (!joined && ++attempt >= 5) {
         fail(
-          "Keine Verbindung. Prüfe den Raumcode und das Netzwerk. Lass die Spielleitung den Raum geöffnet halten.",
+          missing
+            ? "Raum nicht gefunden. Prüfe den Code und ob der Raum noch offen ist."
+            : "Keine Verbindung. Prüft eure Internetverbindung und öffnet beide Spielseiten im Vordergrund.",
         );
         return;
       }
@@ -83,12 +96,27 @@ export function connectRoom(
             ),
           90000,
         );
-      status("Verbindung unterbrochen. Wir verbinden dich wieder …");
-      retry = setTimeout(open, 1500);
+      status(
+        joined
+          ? "Verbindung unterbrochen. Wir verbinden dich wieder …"
+          : (hello.create
+              ? "Raum wird eingerichtet"
+              : "Wir suchen Raum " + hello.code) +
+              " … Versuch " +
+              (attempt + 1) +
+              " von 5",
+      );
+      retry = setTimeout(open, joined ? 1500 : Math.min(1200 * attempt, 4000));
     }
     function receive(m: Message) {
       if (!current() || !m || typeof m !== "object") return;
       if ("error" in m) {
+        if (
+          service &&
+          !hello.create &&
+          m.error.startsWith("Raum nicht gefunden")
+        )
+          return lost("missing");
         const permitted = [
           "Dein Platz ist jetzt in einem anderen Tab geöffnet.",
           "Dieser Raum ist geschlossen.",
@@ -148,21 +176,52 @@ export function connectRoom(
       ]);
       if (!current()) return;
       const address = "chessclue-v2-" + hello.code;
-      const peer: Client = hub ? new Peer(address, config) : new Peer(config);
-      release = () => peer.destroy();
+      const peer: Client = hub
+        ? new Peer(address, { ...config, token: signalToken })
+        : new Peer(config);
+      let guest: DataConnection | undefined;
+      let reconnect: ReturnType<typeof setTimeout> | undefined;
+      release = () => {
+        clearTimeout(reconnect);
+        peer.destroy();
+      };
+      // A signaling outage need not tear down established WebRTC channels.
+      function signalLost() {
+        if (!current() || guest?.open) return;
+        if (!hub || !joined || peer.destroyed) return lost();
+        status("Einladungen kurz pausiert. Wir verbinden dich wieder …");
+        clearTimeout(reconnect);
+        clearTimeout(timeout);
+        expiry ??= setTimeout(
+          () =>
+            fail("Die Verbindung ist abgelaufen. Erstelle einen neuen Raum."),
+          90000,
+        );
+        reconnect = setTimeout(() => {
+          if (!current()) return;
+          timeout = setTimeout(lost, 14000);
+          try {
+            if (peer.disconnected) peer.reconnect();
+            else if (!peer.open) lost();
+          } catch {
+            lost();
+          }
+        }, 1500);
+      }
       peer.on("error", (e) => {
-        if (!current()) return;
-        if (e.type === "peer-unavailable" && !joined && !hub) {
-          fail(
-            "Raum nicht gefunden. Prüfe den Code und ob der Raum noch offen ist.",
-          );
+        if (!current() || guest?.open) return;
+        if (e.type === "peer-unavailable") {
+          if (!hub) lost("missing");
           return;
         }
-        if (hub && (e.type === "peer-unavailable" || e.type === "webrtc"))
+        if (hub && e.type === "webrtc") return;
+        if (hub && !joined && e.type === "unavailable-id") {
+          fail("Der Code ist schon vergeben. Erstelle einen neuen Raum.");
           return;
-        lost();
+        }
+        signalLost();
       });
-      peer.on("disconnected", lost);
+      peer.on("disconnected", signalLost);
       peer.on("connection", (c) => {
         if (
           !hub ||
@@ -178,8 +237,10 @@ export function connectRoom(
       peer.on("open", () => {
         if (!current()) return;
         if (hub) {
+          clearTimeout(reconnect);
           restored();
           send = (m) => local?.receive(m);
+          hub.flush(true);
           return;
         }
         const c = peer.connect(address, {
@@ -187,7 +248,10 @@ export function connectRoom(
           serialization: "json",
           reliable: true,
         });
-        c.on("open", () => c.send(hello));
+        guest = c;
+        c.on("open", () => {
+          if (current()) c.send(hello);
+        });
         c.on("data", (m) => receive(m as Message));
         c.on("close", lost);
         c.on("error", lost);
@@ -199,6 +263,13 @@ export function connectRoom(
       lost();
     }
   }
+  expiry = setTimeout(
+    () =>
+      fail(
+        "Keine Verbindung. Prüft, ob der Raum offen ist und beide Geräte online sind.",
+      ),
+    45000,
+  );
   const start = setTimeout(open, 0);
   return {
     send: (m: Command) => send(m),

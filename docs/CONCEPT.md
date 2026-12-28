@@ -49,3 +49,6 @@ A separate Academy preview and automated quality audit now extend phase 1 under 
 ## Spielen im Studio
 
 Lernen, Spielen und Üben teilen sich die Studio-Navigation und bleiben über die öffentliche Spielseite erreichbar. Beim Wechsel bleibt das offene Kartenprojekt im Studio. Nur der Moduswähler zeigt die gestaltete Titelgrafik. Während einer Aufgabe stehen Frage und Brett oben, die Spielaktionen sind mit beschrifteten Symbolen erreichbar. Die erste Auswahl zählt sofort. Bei mehreren Zielfeldern wird die vollständige Auswahl gewertet. Pfeiltasten bewegen nur den Fokus. Enter oder Leertaste geben die Antwort ab. Die Live-Ansicht zeigt den Bearbeitungsstand pro Person, ohne vor der Auflösung Antworten oder neue Punkte zu verraten.
+
+### Raumbeitritt und Lobby
+Ein Link aus Studio oder Spielseite, ein QR-Code und die manuelle Eingabe führen in denselben Raum. Einladungen werden erst nach erfolgreicher Anmeldung des Raums angezeigt. Bei kurzen Ausfällen wartet der Gast und versucht es automatisch erneut. Nach einem Fehler bleiben Spielname und Code zur Korrektur erhalten. Die Lobby zeigt freie Plätze, Bereitschaft und die nächste Aktion. Bei browsergeführten Räumen bleibt die Spielleitung auf der Seite.

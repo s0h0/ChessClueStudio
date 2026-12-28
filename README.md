@@ -45,12 +45,16 @@ The standard preview uses a text label until original artwork is loaded privatel
 
 ## ChessClue Online 2.0
 
-Öffne im Browser **Spielen → Online spielen**. Übernimm den zufälligen Spielnamen oder gib deinen Spitznamen ein. Verwende keine persönlichen Daten. Wähle ein Bild. Erstelle einen Raum oder gib den sechsstelligen Code ein. Link und QR-Code öffnen den Beitritt direkt. Es gibt keine Registrierung und keinen Chat. Teile den Code nur mit Menschen, die du kennst.
+Öffne im Browser **Spielen → Online spielen**. Übernimm den zufälligen Spielnamen oder gib deinen Spitznamen ein. Verwende keine persönlichen Daten. Wähle ein Bild. Erstelle einen Raum oder gib den sechsstelligen Code ein. Link und QR-Code öffnen den Beitritt direkt. Du kannst auch den ganzen Einladungslink ins Codefeld kopieren. Lass den Tab der Spielleitung offen. Bei kurzen Unterbrechungen wird der Beitritt automatisch wiederholt. Es gibt keine Registrierung und keinen Chat. Teile den Code nur mit Menschen, die du kennst.
 
-Wählt Klassisch, Blitz, Team, Überleben, Turnier oder Training. Wenn alle bereit sind, startet die Spielleitung den Countdown. Bestätige deine Antwort und schau dir mit den anderen die Lösung an. Am Schluss seht ihr die Rangliste für eure Partie. Danach könnt ihr im selben Raum eine Revanche spielen. Bei Netzproblemen lass den Tab geöffnet. Das Spiel versucht automatisch, die Verbindung wiederherzustellen.
+Wählt Klassisch, Blitz, Team, Überleben, Turnier oder Training. Wenn alle bereit sind, startet die Spielleitung den Countdown. Tippe zum Antworten direkt auf ein Feld und schau dir mit den anderen die Lösung an. Am Schluss seht ihr die Rangliste für eure Partie. Danach könnt ihr im selben Raum eine Revanche spielen. Bei Netzproblemen lass den Tab geöffnet. Das Spiel versucht automatisch, die Verbindung wiederherzustellen.
 
 [Konzept und Spielregeln](docs/CONCEPT.md#online-20--browser-spiel-für-familien) · [Serverbetrieb und Datenschutz](docs/ONLINE.md)
 
 ## Lernen, Spielen und Üben im Studio
 
 Öffne im Studio **Lernen**, **Spielen** oder **Üben** direkt im Menü. Die Karten bleiben beim Wechsel geöffnet. Die erste Feldauswahl zählt sofort. Bei Aufgaben mit zwei Zielen zählt das Paar. Mit der Tastatur bewegst du dich per Pfeiltasten und antwortest mit Enter. Die Glühbirne zeigt einen Tipp, das Kreuz beendet die aktuelle Ansicht. Im Raum siehst du sofort, wer schon geantwortet hat.
+
+## Veröffentlichung und Rollback
+
+Nach erfolgreichen Prüfungen werden abgeschlossene Änderungen über einen Pull Request auf GitHub Pages veröffentlicht. Der letzte geprüfte Live-Stand bleibt als Git-Tag erhalten. [Anleitung zur Rückkehr auf eine frühere Version](docs/ROLLBACK.md)

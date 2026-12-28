@@ -38,3 +38,7 @@
 
 ## Authorized Academy preview
 The owner authorized Learning Academy, Train and shared deterministic QA alongside the existing approved web matches. This supersedes the older phase limit only for these features. Maintain the M01–M08 taxonomy, preserve v2 compatibility and isolate local progress from Studio. Run npm run qa:didactics, npm test, npm run build and the relevant browser checks. Inspect changed fingerprints, review order and downstream scope. Never auto-accept baseline updates. Version material learning changes and policy changes separately. See docs/ARCHITECTURE.md ADR 001. Trainer, learner and owner review and production authorization remain distinct gates.
+
+## Pages release preference
+
+For completed, requested changes to ChessClue Studio, the owner authorizes publishing to the existing GitHub Pages site after review and passing checks, without another publication prompt. Honor any later instruction to hold a release. This applies to the app and public documentation only. Keep the existing privacy and learning-content review gates. Follow [the release and rollback guide](docs/ROLLBACK.md). Record the previous verified live commit as a remote tag before merging. Verify the deployment and affected flow on the live site, then report both the live link and rollback point.

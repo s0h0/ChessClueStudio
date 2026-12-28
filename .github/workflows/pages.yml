@@ -1,6 +1,7 @@
 name: Studio checks and Pages
 on:
   push:
+    branches: ["**"]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -34,11 +35,14 @@ jobs:
       - run: npm run e2e
       - name: Verify tournament and guest recovery
         run: |
-          ORIGINS=http://127.0.0.1:4177 npm run rooms &
+          ENABLE_PEER=1 ORIGINS=http://127.0.0.1:4177 npm run rooms &
           VITE_ROOM_SERVER=ws://127.0.0.1:8787/rooms npm run dev -- --host 127.0.0.1 --port 4177 &
           curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8787/health
           curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:4177/spiel/ > /dev/null
           MODE=Turnier DROP=1 RELOAD=1 node scripts/check-rooms.mjs
+          VITE_PEER_SERVER=http://127.0.0.1:9000 npm run dev -- --host 127.0.0.1 --port 4178 &
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:4178/spiel/ > /dev/null
+          SIGNAL_DROP=1 MODE=Blitz ROOM_URL=http://127.0.0.1:4178/spiel/ node scripts/check-rooms.mjs
       - run: sudo apt-get install -y poppler-utils
       - run: node scripts/check-proofs.mjs
       - name: Check public artifact

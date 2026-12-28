@@ -92,3 +92,8 @@ Record version, date, user-visible changes, fixes, known limitations and verific
 
 ## Delayed quick-duel joins
 - A waiting host reconnects with the same invitation after a temporary signaling outage. Guests retry automatically before the first round. Closing the page still ends the invitation.
+
+## Online room entry
+- Paste a whole invitation or type a code. Correct an invalid code without losing your chosen nickname and avatar.
+- Retry temporary lookup failures and delay the invitation until the room is reachable. Keep active players in the game during brief signaling outages.
+- Show mode capacity before sharing. Put the QR code, next step and readiness controls near the top. Offer a rematch directly under the leaderboard.

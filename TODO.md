@@ -17,3 +17,9 @@ Publishing Studio (KDP), Learning Academy, Quiz Arena, School Edition, accounts,
 
 ## Open decisions
 Card dimensions, manufacturer, artwork rights, authoritative dataset, print color profile and passphrase provisioning.
+
+## Curriculum and format specification
+- [x] Document proposed curriculum, exercise taxonomy and output adapters.
+- [ ] Inventory original private dataset and map legacy types to canonical schema.
+- [ ] Review curriculum and capability matrix with chess trainer; create synthetic fixtures per supported type.
+- [ ] Implement and verify Phase 1 printable types only; defer later interactions.

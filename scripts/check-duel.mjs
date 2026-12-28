@@ -45,7 +45,6 @@ try {
     );
     for (const p of pages) {
       await p.locator('.arena [aria-label^="a1 "]').click();
-      await p.getByText("Antwort bestätigen", { exact: false }).click();
       if (p === a) await p.getByText(/Antwort gesendet/).waitFor();
     }
     for (const p of pages) {

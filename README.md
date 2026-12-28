@@ -50,3 +50,7 @@ The standard preview uses a text label until original artwork is loaded privatel
 Wählt Klassisch, Blitz, Team, Überleben, Turnier oder Training. Wenn alle bereit sind, startet die Spielleitung den Countdown. Bestätige deine Antwort und schau dir mit den anderen die Lösung an. Am Schluss seht ihr die Rangliste für eure Partie. Danach könnt ihr im selben Raum eine Revanche spielen. Bei Netzproblemen lass den Tab geöffnet. Das Spiel versucht automatisch, die Verbindung wiederherzustellen.
 
 [Konzept und Spielregeln](docs/CONCEPT.md#online-20--browser-spiel-für-familien) · [Serverbetrieb und Datenschutz](docs/ONLINE.md)
+
+## Lernen, Spielen und Üben im Studio
+
+Öffne im Studio **Lernen**, **Spielen** oder **Üben** direkt im Menü. Die Karten bleiben beim Wechsel geöffnet. Die erste Feldauswahl zählt sofort. Bei Aufgaben mit zwei Zielen zählt das Paar. Mit der Tastatur bewegst du dich per Pfeiltasten und antwortest mit Enter. Die Glühbirne zeigt einen Tipp, das Kreuz beendet die aktuelle Ansicht. Im Raum siehst du sofort, wer schon geantwortet hat.

@@ -45,3 +45,7 @@ Abnahme erfordert mobile Bedienung ohne horizontales Scrollen, Beitritt auf getr
 
 ## Authorized extension
 A separate Academy preview and automated quality audit now extend phase 1 under explicit owner instruction. The public web quiz remains separate. Accounts, schools, commercialization and other roadmap phases remain deferred. See [architecture](ARCHITECTURE.md).
+
+## Spielen im Studio
+
+Lernen, Spielen und Üben teilen sich die Studio-Navigation und bleiben über die öffentliche Spielseite erreichbar. Beim Wechsel bleibt das offene Kartenprojekt im Studio. Nur der Moduswähler zeigt die gestaltete Titelgrafik. Während einer Aufgabe stehen Frage und Brett oben, die Spielaktionen sind mit beschrifteten Symbolen erreichbar. Die erste Auswahl zählt sofort. Bei mehreren Zielfeldern wird die vollständige Auswahl gewertet. Pfeiltasten bewegen nur den Fokus. Enter oder Leertaste geben die Antwort ab. Die Live-Ansicht zeigt den Bearbeitungsstand pro Person, ohne vor der Auflösung Antworten oder neue Punkte zu verraten.

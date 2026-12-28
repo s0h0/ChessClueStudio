@@ -2,6 +2,8 @@ import { CardFeedback, useClearFeedback } from "../feedback";
 import { useEffect, useState, useRef } from "react";
 import {
   Lock,
+  Lightbulb,
+  X,
   Star,
   Flag,
   ChevronRight,
@@ -37,7 +39,6 @@ import {
   training,
   type Attempt,
 } from "./mastery";
-import "./academy.css";
 
 const valid = audit(academy, "academy", missions).ready;
 type Lang = "de" | "en";
@@ -105,13 +106,13 @@ function Lesson({
       shape: "circle",
       stage: 4,
     });
-  if (!reveal && selected)
-    view.marks.push({
-      from: selected,
-      role: "focus",
-      shape: "square",
-      stage: 0,
-    });
+  function answer(square: string) {
+    if (reveal) return;
+    const ok = correct(c, [square]);
+    select(square);
+    set(ok);
+    save(record(c, kind, ok, hints > 0, run));
+  }
   function squareLabel(s: string, p: string) {
     const visualIndex =
       b.orientation === "white" ? position(s) : 63 - position(s);
@@ -180,7 +181,7 @@ function Lesson({
             board={view}
             palette={academy.layout.palette}
             style={{ ...originalLook, pieces: "classic" }}
-            select={reveal ? undefined : select}
+            select={reveal ? undefined : answer}
             externalCoordinates={b.coordinates && !reveal}
             accessible={{ active: focus, focus: setFocus, label: squareLabel }}
             size={reveal && b.coordinates ? 8.65 : 8}
@@ -231,14 +232,10 @@ function Lesson({
                 </p>
               )}
               <p>
-                {selected
-                  ? t("Gewählt", "Selected") +
-                    " · " +
-                    squareLabel(selected, ".")
-                  : t(
-                      "Tippe ein Feld an oder nutze Pfeiltasten und Enter.",
-                      "Tap a square or use arrow keys and Enter.",
-                    )}
+                {t(
+                  "Tippen oder Enter gibt deine Antwort sofort ab.",
+                  "Tap or press Enter to submit your answer immediately.",
+                )}
               </p>
             </>
           )}
@@ -256,24 +253,18 @@ function Lesson({
           ) : (
             <>
               <button
-                className="cta"
-                disabled={!selected}
-                onClick={() => {
-                  const ok = correct(c, [selected]);
-                  set(ok);
-                  save(record(c, kind, ok, hints > 0, run));
-                }}
-              >
-                {t("Prüfen", "Check")}
-              </button>
-              <button
+                className="play-icon"
+                aria-label={
+                  t("Tipp", "Hint") + " " + hints + "/" + c.hints.length
+                }
+                title={t("Tipp", "Hint")}
                 disabled={hints >= c.hints.length}
                 onClick={() => {
                   if (!hints && test) save(record(c, "hint", false, true, run));
                   show(hints + 1);
                 }}
               >
-                {t("Tipp", "Hint")} {hints}/{c.hints.length}
+                <Lightbulb />
               </button>
             </>
           )}
@@ -388,8 +379,8 @@ export function Academy({ train }: { train: boolean }) {
         <a className="logo" href="#start">
           <img src={unicorn} alt="" />
           <span>Chess</span>Clue
-          <span className="beta-badge">Beta</span>
         </a>
+        <span className="beta-badge">Beta</span>
         <nav>
           <a
             href="#learn"
@@ -576,8 +567,13 @@ export function Academy({ train }: { train: boolean }) {
           </>
         ) : (
           <>
-            <button className="back" onClick={map}>
-              ← {t("Übersicht", "Overview")}
+            <button
+              className="play-icon lesson-exit"
+              onClick={map}
+              aria-label={t("Beenden und zur Übersicht", "Exit to overview")}
+              title={t("Zur Übersicht", "Overview")}
+            >
+              <X />
             </button>
             {step ? (
               <Lesson

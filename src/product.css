@@ -348,3 +348,206 @@ header .logo {
     margin: 10px 0;
   }
 }
+
+.game-app {
+  color: #242039;
+  font:
+    16px/1.5 Inter,
+    sans-serif;
+}
+.game-app.embedded > header,
+.game-app.embedded footer,
+.embedded .academy header .logo,
+.embedded .academy nav {
+  display: none;
+}
+.game-app.embedded .academy header {
+  justify-content: space-between;
+  padding: 4px 0;
+}
+.game-app.embedded .academy header select {
+  padding: 5px 10px;
+}
+.game-app:has(.active-match, .online .match, .online .roomline)
+  > :is(header, footer) {
+  display: none;
+}
+.game-app header {
+  padding-block: 8px;
+}
+.game-app .hero {
+  grid-template-columns: 1.55fr 1fr;
+  align-items: center;
+  padding: clamp(18px, 4vw, 48px);
+  gap: 10px;
+  border-radius: 22px;
+}
+.hero .pack {
+  width: 100%;
+  max-width: 245px;
+  justify-self: center;
+}
+.hero h1 {
+  font-size: clamp(30px, 5vw, 58px);
+  margin: 10px 0;
+}
+.hero p {
+  margin: 8px 0;
+  font-size: clamp(14px, 1.5vw, 17px);
+}
+.game-app .arena {
+  margin-top: 0;
+  padding: clamp(12px, 2.4vw, 28px);
+}
+.game-app .arena.menu {
+  margin-top: 12px;
+}
+.arena.menu h2 {
+  margin: 0 0 8px;
+  font-size: clamp(24px, 3vw, 34px);
+}
+.arena.menu p {
+  margin: 6px 0;
+  max-width: none;
+}
+.arena.menu .controls {
+  margin: 14px 0;
+}
+.arena.menu .practice-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  min-height: 44px;
+}
+.matchbar {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.matchbar .score {
+  flex: 1;
+}
+.game-app .play-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  color: #51268d;
+  background: #fff;
+  border: 1px solid #d5c9e6;
+}
+.play-icon svg {
+  width: 21px;
+  height: 21px;
+}
+.game-app .play-icon[aria-pressed="true"] {
+  background: #ffdf89;
+}
+.game-app :is(.match, .try) .controls:empty {
+  display: none;
+}
+.game-app .match h2 {
+  margin: 8px 0;
+}
+.game-app .match p {
+  margin: 6px 0;
+}
+.peer-progress {
+  font-size: 14px;
+}
+.peer-progress progress,
+.progress-strip progress {
+  display: block;
+  width: 100%;
+  height: 8px;
+  accent-color: #6436ac;
+}
+.game-app .try {
+  align-items: start;
+  min-height: 0;
+  padding: 18px 4%;
+  gap: 16px;
+}
+.game-app .try h2 {
+  font-size: clamp(23px, 3vw, 36px);
+  margin: 10px 0;
+}
+.game-app .try .card-feedback {
+  margin: 4px 0;
+}
+.game-app .try .controls {
+  margin: 8px 0;
+}
+@media (max-width: 750px) {
+  .game-app > header {
+    justify-content: space-between;
+    font-size: 14px;
+    gap: 6px;
+  }
+  .game-app > header .logo {
+    display: none;
+  }
+  .hero p:not(.info) {
+    display: none;
+  }
+  .hero .info {
+    font-size: 12px;
+  }
+  .hero small {
+    font-size: 10px;
+  }
+  .game-app .hero {
+    padding: 16px 12px;
+  }
+  .arena.menu .controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .arena.menu .controls > * {
+    width: 100%;
+    font-size: 14px;
+    gap: 5px;
+    justify-content: center;
+    min-height: 60px;
+    padding: 8px;
+    line-height: 1.2;
+  }
+  .arena.menu .controls svg {
+    flex: none;
+    width: 18px;
+  }
+  .arena.menu .controls > :only-child {
+    grid-column: 1/-1;
+  }
+  .game-app .match {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .game-app .match > div {
+    min-width: 0;
+  }
+  .game-app .match .demo {
+    max-width: min(100%, 55dvh);
+  }
+  .game-app .match h2 {
+    font-size: 22px;
+  }
+  .game-app .match .controls {
+    margin: 5px 0;
+  }
+  .game-app .arena.active-match .card-feedback {
+    margin: 6px 0;
+  }
+}
+
+.game-app .trial-exit {
+  float: right;
+  margin-left: 6px;
+}

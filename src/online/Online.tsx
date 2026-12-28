@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
-import { Copy, Share2, Users, Wifi } from "lucide-react";
+import { Copy, Share2, Users, Wifi, Lightbulb, X } from "lucide-react";
 import { Diagram } from "../board";
 import { empty, originalLook } from "../model";
 import { connectRoom, service } from "./transport";
@@ -24,7 +24,7 @@ import {
   type Snapshot,
 } from "./game";
 import type { Hello } from "./hub";
-import "./online.css";
+
 const germanPieces: Record<string, string> = {
   k: "König",
   q: "Dame",
@@ -336,7 +336,7 @@ function Room({ hello, exit }: { hello: Hello; exit: () => void }) {
   }, [hello]);
   const s = data?.state;
   useEffect(() => {
-    document.getElementById("spielen")?.scrollIntoView();
+    window.scrollTo(0, 0);
   }, [s?.phase, s?.round]);
   function send(action: Action) {
     if (s) connection.current?.send({ action, revision: s.revision });
@@ -381,6 +381,14 @@ function Room({ hello, exit }: { hello: Hello; exit: () => void }) {
   return (
     <div className="online">
       <div className="roomline">
+        <button
+          className="play-icon"
+          onClick={leave}
+          aria-label={host ? "Raum schließen" : "Raum verlassen"}
+          title={host ? "Raum schließen" : "Raum verlassen"}
+        >
+          <X />
+        </button>
         <small>
           {lobby ? "Lobby" : mode} · {hello.code}
         </small>
@@ -451,34 +459,51 @@ function Room({ hello, exit }: { hello: Hello; exit: () => void }) {
           </tbody>
         </table>
       ) : (
-        <div className="roster" aria-live="polite">
-          {s.players.map((p) => (
-            <div key={p.id} className={p === me ? "self" : ""}>
-              <b>
-                {title(p)}
-                {p === me ? " (du)" : ""}
-              </b>
-              {!lobby && (
-                <span>
-                  {p.score} P. {mode === "Überleben" && "♥ " + p.hearts}
-                </span>
-              )}
-              <span>
-                {!p.online
-                  ? "Offline"
-                  : playing
-                    ? p.answered
-                      ? "Antwort gesendet"
-                      : "Überlegt"
-                    : p.ready
-                      ? "Bereit"
-                      : lobby
-                        ? "Noch nicht bereit"
-                        : ""}
-              </span>
+        <>
+          {playing && s.players.length > 2 && (
+            <div role="status" className="answer-summary">
+              {s.players.filter((p) => p.answered).length} von{" "}
+              {s.players.length} haben geantwortet
             </div>
-          ))}
-        </div>
+          )}
+          <div
+            className={lobby ? "roster" : "roster progress-strip"}
+            aria-live="polite"
+          >
+            {s.players.map((p) => (
+              <div key={p.id} className={p === me ? "self" : ""}>
+                <b>
+                  {title(p)}
+                  {p === me ? " (du)" : ""}
+                </b>
+                {!lobby && (
+                  <span>
+                    {p.score} P. {mode === "Überleben" && "♥ " + p.hearts} ·{" "}
+                    {p.history.length + Number(p.answered)}/{s.settings.count}
+                    <progress
+                      aria-label={"Fortschritt " + p.name}
+                      value={p.history.length + Number(p.answered)}
+                      max={s.settings.count}
+                    />
+                  </span>
+                )}
+                <span>
+                  {!p.online
+                    ? "Offline"
+                    : playing
+                      ? p.answered
+                        ? "Antwort gesendet"
+                        : "Überlegt"
+                      : p.ready
+                        ? "Bereit"
+                        : lobby
+                          ? "Noch nicht bereit"
+                          : ""}
+                </span>
+              </div>
+            ))}
+          </div>
+        </>
       )}
       <fieldset disabled={!!status || s.paused}>
         {lobby && (
@@ -522,7 +547,13 @@ function Room({ hello, exit }: { hello: Hello; exit: () => void }) {
           <h2 role="status">Los geht’s in {s.remaining} …</h2>
         )}
         {(playing || s.phase === "review") && (
-          <Round key={s.round} s={s} me={me} send={send} />
+          <Round
+            key={s.round}
+            blocked={!!status || s.paused}
+            s={s}
+            me={me}
+            send={send}
+          />
         )}
         {result && (
           <>
@@ -552,17 +583,16 @@ function Room({ hello, exit }: { hello: Hello; exit: () => void }) {
           </>
         )}
       </fieldset>
-      <button className="leave" onClick={leave}>
-        {host ? "Raum schließen" : "Raum verlassen"}
-      </button>
     </div>
   );
 }
 function Round({
+  blocked,
   s,
   me,
   send,
 }: {
+  blocked: boolean;
   s: Snapshot;
   me: Snapshot["players"][number];
   send: Send;
@@ -571,7 +601,10 @@ function Round({
     [hint, show] = useState(false);
   const t = task(s.current),
     review = s.phase === "review",
-    locked = review || me.answered;
+    locked = review || me.answered || blocked || !!picked;
+  useEffect(() => {
+    if (blocked && !me.answered) pick("");
+  }, [blocked, me.answered]);
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     heading.current?.focus({ preventScroll: true });
@@ -614,7 +647,7 @@ function Round({
           {board.kind === "teaching" ? "Übungsbild" : "Weiß am Zug"}
           <span className="keyhint">
             {" "}
-            · Pfeiltasten zum Bewegen, Enter zum Wählen, Tab zum Bestätigen
+            · Pfeiltasten zum Bewegen, Enter zum Antworten
           </span>
         </p>
         {review ? (
@@ -636,7 +669,14 @@ function Round({
           (hint ? (
             <p>{t.hint}</p>
           ) : (
-            <button onClick={() => show(true)}>Tipp zeigen</button>
+            <button
+              className="play-icon"
+              aria-label="Tipp zeigen"
+              title="Tipp zeigen"
+              onClick={() => show(true)}
+            >
+              <Lightbulb />
+            </button>
           ))
         )}
       </div>
@@ -654,7 +694,14 @@ function Round({
             focus,
             label: (s, p) => s + " " + pieceLabel(p),
           }}
-          select={locked ? undefined : pick}
+          select={
+            locked
+              ? undefined
+              : (square) => {
+                  pick(square);
+                  send({ type: "answer", square });
+                }
+          }
           externalCoordinates
         />
       </svg>
@@ -673,17 +720,13 @@ function Round({
                 : "Weiter"}
           </button>
         ) : (
-          <button
-            className="cta"
-            disabled={locked || !picked}
-            onClick={() => send({ type: "answer", square: picked })}
-          >
+          <span role="status">
             {me.answered
               ? "Antwort gesendet"
               : picked
-                ? picked + " bestätigen"
-                : "Wähle ein Feld"}
-          </button>
+                ? "Wird gesendet …"
+                : "Tippe auf ein Feld, um zu antworten."}
+          </span>
         )}
       </div>
     </div>

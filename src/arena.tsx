@@ -1,6 +1,14 @@
 import { CardFeedback } from "./feedback";
-import { useEffect, useRef, useState } from "react";
-import { UserRound, Users, Copy, ArrowRight } from "lucide-react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
+import {
+  UserRound,
+  Users,
+  Copy,
+  ArrowRight,
+  Lightbulb,
+  X,
+  Puzzle,
+} from "lucide-react";
 import { empty, originalLook, type Appearance, pieceStyles } from "./model";
 import { lesson, score, invite, challenge, rounds } from "./match";
 import { connect } from "./live";
@@ -38,7 +46,7 @@ function LinkBox({ url }: { url: string }) {
 }
 type Mode =
   "menu" | "solo" | "challenge" | "waiting" | "live" | "finished" | "failed";
-export function Arena() {
+export function Arena({ welcome }: { welcome: ReactNode }) {
   const [hash, setHash] = useState(location.hash),
     [mode, change] = useState<Mode>("menu"),
     [seed, deal] = useState(0),
@@ -60,7 +68,7 @@ export function Arena() {
         link.current?.close();
         change("menu");
         setHash(location.hash);
-        document.getElementById("spielen")?.scrollIntoView();
+        window.scrollTo(0, 0);
       }
     }
     sync();
@@ -70,6 +78,9 @@ export function Arena() {
       link.current?.close();
     };
   }, []);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [index, mode, hash]);
   function reset() {
     link.current?.close();
     link.current = null;
@@ -161,268 +172,295 @@ export function Arena() {
       answers.map((a, i) => Number(a === lesson(seed, i).target)).join(""),
   );
   return (
-    <section id="spielen" className="arena">
-      <small>ChessClue · 5 Aufgaben · 15 Punkte</small>
-      {mode === "menu" && (
-        <>
-          <h2>
-            {guest
-              ? "Zum Live-Duell eingeladen"
-              : rival
-                ? "Du wurdest herausgefordert!"
-                : "Wie möchtest du spielen?"}
-          </h2>
-          <p>
-            Wähle das passende Feld. Von Runde zu Runde steigt der Wert um einen
-            Punkt. Es zählt der erste bestätigte Versuch.
-          </p>
-          <div className="controls">
-            {rival && (
-              <button className="cta" onClick={() => start(false, true)}>
-                Herausforderung annehmen
-              </button>
-            )}
-            {!guest && !rival && (
-              <button className="cta" onClick={() => start(false)}>
-                <UserRound />
-                Einzelspieler
-              </button>
-            )}
-            {!rival && !guest && (
-              <button
-                className="cta"
-                onClick={() => {
-                  location.hash = "spielen/raum";
-                }}
-              >
-                <Users />
-                Online spielen
-              </button>
-            )}
-            {!rival && (
-              <button
-                className={guest ? "cta" : ""}
-                onClick={() => start(true)}
-              >
-                <Users />
-                {guest ? "Duell beitreten" : "Online-Duell erstellen"}
-              </button>
-            )}
-            {(guest || rival) && (
-              <button onClick={exit}>Andere Spielmodi</button>
-            )}
-          </div>
-          <p className="fine">
-            Online spielen öffnet die Lobby für zwei bis acht Personen. Für ein
-            schnelles Spiel zu zweit wählt ihr „Online-Duell erstellen“. Im
-            Live-Duell verbindet PeerJS Cloud zwei Browser über WebRTC. Dabei
-            können Verbindungsdienste und Mitspieler deine IP-Adresse sehen.
-            Teile die Einladung nur mit vertrauten Personen.
-          </p>
-        </>
-      )}
-      {mode === "waiting" && (
-        <>
-          <h2>{room ? "Lade jemanden ein" : "Verbindung wird aufgebaut …"}</h2>
-          {room && (
-            <>
-              <p>
-                Öffnet den Link auf dem zweiten Gerät. Lass diesen Tab offen.
-                Sobald die andere Person beitritt, startet ihr gemeinsam.
-              </p>
-              <LinkBox url={share("#spielen/live/" + room)} />
-            </>
-          )}
-          <button onClick={exit}>Abbrechen</button>
-        </>
-      )}
-      {mode === "failed" && (
-        <>
-          <h2>Keine Verbindung</h2>
-          <p role="alert">
-            {roomMissing
-              ? "Der Raum ist nicht erreichbar. Bitte die einladende Person, das Duell geöffnet zu lassen oder einen neuen Link zu schicken."
-              : "Lasst beide Spielseiten im Vordergrund und versucht es erneut. Falls euer Netzwerk WebRTC blockiert, wechselt zwischen WLAN und mobilen Daten."}
-          </p>
-          <div className="controls">
-            <button onClick={() => start(true)}>Erneut versuchen</button>
-            <button onClick={() => start(false)}>Solo starten</button>
-            <button onClick={exit}>Zurück</button>
-          </div>
-        </>
-      )}
-      {playing && (
-        <div className="match">
-          <div>
-            <p className="score">
-              Runde {index + 1}/5 · {index + 1} {index ? "Punkte" : "Punkt"} ·
-              Du {score(seed, answers.slice(0, index + Number(done)))}{" "}
-              {live &&
-                " · Gegenüber " +
-                  score(seed, other.slice(0, index + Number(done)))}
+    <>
+      {mode === "menu" && !guest && !rival && welcome}
+      <section
+        id="spielen"
+        className={"arena " + (playing ? "active-match" : mode)}
+      >
+        {mode === "menu" && (
+          <>
+            <h2>
+              {guest
+                ? "Zum Live-Duell eingeladen"
+                : rival
+                  ? "Du wurdest herausgefordert!"
+                  : "Wie möchtest du spielen?"}
+            </h2>
+            <p>
+              Tippe auf ein Feld, um direkt zu antworten. Die erste Wahl zählt.
             </p>
-            <h2>{t.q}</h2>
-            <p>{board.kind === "teaching" ? "Übungsbild" : "Weiß am Zug"}</p>
-            <div aria-live="polite">
-              {done ? (
-                <>
-                  <p>
-                    <strong>
-                      {mine === t.target
-                        ? "Richtig!"
-                        : "Lösung: " + t.target + "."}
-                    </strong>{" "}
-                    {t.why}
-                  </p>
-                  {live && <p>Gegenüber hat {theirs} gewählt.</p>}
-                </>
-              ) : mine ? (
-                <p>Antwort gesendet. Warte auf die andere Person …</p>
-              ) : (
-                <>
-                  <div className="controls">
-                    <button
-                      className="cta"
-                      disabled={!picked}
-                      onClick={() => {
-                        if (live && !link.current?.send(picked)) {
-                          disconnect(true);
-                          return;
-                        }
-                        setAnswers([...answers, picked]);
-                      }}
-                    >
-                      Antwort bestätigen {picked}
-                    </button>
-                    {!live && (
-                      <button aria-pressed={hint} onClick={() => show(!hint)}>
-                        Hinweis
-                      </button>
-                    )}
-                  </div>
-                  {hint && <p>{t.hint}</p>}
-                </>
-              )}
-              {lost && (other.length < rounds || answers.length < rounds) && (
-                <p role="alert">
-                  Verbindung beendet. Du kannst dieselben Aufgaben allein
-                  beenden.
-                </p>
-              )}
-            </div>
             <div className="controls">
-              {lost && (other.length < rounds || answers.length < rounds) ? (
+              {rival && (
+                <button className="cta" onClick={() => start(false, true)}>
+                  Herausforderung annehmen
+                </button>
+              )}
+              {!guest && !rival && (
+                <button className="cta" onClick={() => start(false)}>
+                  <UserRound />
+                  Einzelspieler
+                </button>
+              )}
+              {!rival && !guest && (
                 <button
+                  className="cta"
                   onClick={() => {
-                    link.current?.close();
-                    disconnect(false);
-                    remote([]);
-                    change("solo");
+                    location.hash = "spielen/raum";
                   }}
                 >
-                  Solo fortsetzen
+                  <Users />
+                  Online spielen
                 </button>
-              ) : (
-                done && (
+              )}
+              {!rival && (
+                <button
+                  className={guest ? "cta" : ""}
+                  onClick={() => start(true)}
+                >
+                  <Users />
+                  {guest ? "Duell beitreten" : "Online-Duell erstellen"}
+                </button>
+              )}
+              {!guest && !rival && (
+                <a className="practice-link" href="#probieren">
+                  <Puzzle /> Probekarten
+                </a>
+              )}
+              {(guest || rival) && (
+                <button onClick={exit}>Andere Spielmodi</button>
+              )}
+            </div>
+            <p className="fine">
+              Online spielen öffnet die Lobby für zwei bis acht Personen. Für
+              ein schnelles Spiel zu zweit wählt ihr „Online-Duell erstellen“.
+              Im Live-Duell verbindet PeerJS Cloud zwei Browser über WebRTC.
+              Dabei können Verbindungsdienste und Mitspieler deine IP-Adresse
+              sehen. Teile die Einladung nur mit vertrauten Personen.
+            </p>
+          </>
+        )}
+        {mode === "waiting" && (
+          <>
+            <h2>
+              {room ? "Lade jemanden ein" : "Verbindung wird aufgebaut …"}
+            </h2>
+            {room && (
+              <>
+                <p>
+                  Öffnet den Link auf dem zweiten Gerät. Lass diesen Tab offen.
+                  Sobald die andere Person beitritt, startet ihr gemeinsam.
+                </p>
+                <LinkBox url={share("#spielen/live/" + room)} />
+              </>
+            )}
+            <button onClick={exit}>Abbrechen</button>
+          </>
+        )}
+        {mode === "failed" && (
+          <>
+            <h2>Keine Verbindung</h2>
+            <p role="alert">
+              {roomMissing
+                ? "Der Raum ist nicht erreichbar. Bitte die einladende Person, das Duell geöffnet zu lassen oder einen neuen Link zu schicken."
+                : "Lasst beide Spielseiten im Vordergrund und versucht es erneut. Falls euer Netzwerk WebRTC blockiert, wechselt zwischen WLAN und mobilen Daten."}
+            </p>
+            <div className="controls">
+              <button onClick={() => start(true)}>Erneut versuchen</button>
+              <button onClick={() => start(false)}>Solo starten</button>
+              <button onClick={exit}>Zurück</button>
+            </div>
+          </>
+        )}
+        {playing && (
+          <div className="match">
+            <div>
+              <div className="matchbar">
+                <p className="score">
+                  Runde {index + 1}/5 · {index + 1} {index ? "Punkte" : "Punkt"}{" "}
+                  · Du {score(seed, answers.slice(0, index + Number(done)))}{" "}
+                  {live &&
+                    " · Gegenüber " +
+                      score(seed, other.slice(0, index + Number(done)))}
+                </p>
+                {!live && !mine && (
                   <button
-                    className="cta"
+                    className="play-icon"
+                    aria-label="Hinweis"
+                    title="Hinweis"
+                    aria-pressed={hint}
+                    onClick={() => show(!hint)}
+                  >
+                    <Lightbulb />
+                  </button>
+                )}
+                <button
+                  className="play-icon"
+                  aria-label="Beenden"
+                  title="Beenden"
+                  onClick={exit}
+                >
+                  <X />
+                </button>
+              </div>
+              {live && (
+                <div className="peer-progress" role="status">
+                  Gegenüber · {other.length}/{rounds} beantwortet
+                  <progress
+                    aria-label="Fortschritt Gegenüber"
+                    value={other.length}
+                    max={rounds}
+                  />
+                </div>
+              )}
+              <h2>{t.q}</h2>
+              <p>{board.kind === "teaching" ? "Übungsbild" : "Weiß am Zug"}</p>
+              <div aria-live="polite">
+                {done ? (
+                  <>
+                    <p>
+                      <strong>
+                        {mine === t.target
+                          ? "Richtig!"
+                          : "Lösung: " + t.target + "."}
+                      </strong>{" "}
+                      {t.why}
+                    </p>
+                    {live && <p>Gegenüber hat {theirs} gewählt.</p>}
+                  </>
+                ) : mine ? (
+                  <p>Antwort gesendet. Warte auf die andere Person …</p>
+                ) : (
+                  hint && <p>{t.hint}</p>
+                )}
+                {lost && (other.length < rounds || answers.length < rounds) && (
+                  <p role="alert">
+                    Verbindung beendet. Du kannst dieselben Aufgaben allein
+                    beenden.
+                  </p>
+                )}
+              </div>
+              <div className="controls">
+                {lost && (other.length < rounds || answers.length < rounds) ? (
+                  <button
                     onClick={() => {
-                      if (index === rounds - 1) {
-                        change("finished");
-                        link.current?.close();
-                      } else {
-                        next(index + 1);
-                        pick("");
-                        show(false);
-                      }
+                      link.current?.close();
+                      disconnect(false);
+                      remote([]);
+                      change("solo");
                     }}
                   >
-                    {index === rounds - 1 ? "Ergebnis" : "Weiter"}{" "}
-                    <ArrowRight size={17} />
+                    Solo fortsetzen
                   </button>
-                )
+                ) : (
+                  done && (
+                    <button
+                      className="cta"
+                      onClick={() => {
+                        if (index === rounds - 1) {
+                          change("finished");
+                          link.current?.close();
+                        } else {
+                          next(index + 1);
+                          pick("");
+                          show(false);
+                        }
+                      }}
+                    >
+                      {index === rounds - 1 ? "Ergebnis" : "Weiter"}{" "}
+                      <ArrowRight size={17} />
+                    </button>
+                  )
+                )}
+              </div>
+              {done && (
+                <CardFeedback
+                  id={"quiz." + index + "." + ((seed >> index) & 1)}
+                />
               )}
-              <button onClick={exit}>Beenden</button>
             </div>
-            {done && (
-              <CardFeedback
-                id={"quiz." + index + "." + ((seed >> index) & 1)}
-              />
-            )}
-          </div>
-          <div>
-            <svg
-              className="demo"
-              viewBox="-.72 -.03 8.78 8.78"
-              aria-label="Spielbrett"
-            >
-              <Diagram
-                board={board}
-                style={{ ...originalLook, pieces }}
-                palette={palette}
-                select={(s) => {
-                  if (!mine) pick(s);
-                }}
-                externalCoordinates
-              />
-            </svg>
-            <label>
-              Figuren{" "}
-              <select
-                value={pieces}
-                onChange={(e) => style(e.target.value as Appearance["pieces"])}
+            <div>
+              <svg
+                className="demo"
+                viewBox="-.72 -.03 8.78 8.78"
+                aria-label="Spielbrett"
               >
-                {pieceStyles.map((v, i) => (
-                  <option value={v} key={v}>
-                    {
-                      [
-                        "Klassisch",
-                        "Silhouette",
-                        "Facette",
-                        "Brettfreunde",
-                        "Zauberhof",
-                      ][i]
+                <Diagram
+                  board={board}
+                  style={{ ...originalLook, pieces }}
+                  palette={palette}
+                  select={(s) => {
+                    if (mine || lost) return;
+                    if (live && !link.current?.send(s)) {
+                      disconnect(true);
+                      return;
                     }
-                  </option>
-                ))}
-              </select>
-            </label>
+                    pick(s);
+                    setAnswers([...answers, s]);
+                  }}
+                  externalCoordinates
+                />
+              </svg>
+              <label>
+                Figuren{" "}
+                <select
+                  value={pieces}
+                  onChange={(e) =>
+                    style(e.target.value as Appearance["pieces"])
+                  }
+                >
+                  {pieceStyles.map((v, i) => (
+                    <option value={v} key={v}>
+                      {
+                        [
+                          "Klassisch",
+                          "Silhouette",
+                          "Facette",
+                          "Brettfreunde",
+                          "Zauberhof",
+                        ][i]
+                      }
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
           </div>
-        </div>
-      )}
-      {mode === "finished" && (
-        <>
-          <h2>
-            {against === undefined
-              ? "Runde geschafft"
-              : total === against
-                ? "Unentschieden"
-                : total > against
-                  ? "Gewonnen!"
-                  : "Duell beendet"}
-          </h2>
-          <p>
-            Du hast <b>{total} von 15 Punkten</b> erreicht.{" "}
-            {against !== undefined && "Gegenüber: " + against + " Punkte."}
-          </p>
-          <ol>
-            {answers.map((a, i) => (
-              <li key={i}>
-                {lesson(seed, i).q} ·{" "}
-                {a === lesson(seed, i).target
-                  ? "✓ " + a
-                  : a + " → " + lesson(seed, i).target}
-              </li>
-            ))}
-          </ol>
-          <p>
-            Fordere jemanden mit denselben Aufgaben heraus. Der Link enthält
-            deine Rundenergebnisse.
-          </p>
-          <LinkBox url={url} />
-          <button onClick={exit}>Neue Partie</button>
-        </>
-      )}
-    </section>
+        )}
+        {mode === "finished" && (
+          <>
+            <h2>
+              {against === undefined
+                ? "Runde geschafft"
+                : total === against
+                  ? "Unentschieden"
+                  : total > against
+                    ? "Gewonnen!"
+                    : "Duell beendet"}
+            </h2>
+            <p>
+              Du hast <b>{total} von 15 Punkten</b> erreicht.{" "}
+              {against !== undefined && "Gegenüber: " + against + " Punkte."}
+            </p>
+            <ol>
+              {answers.map((a, i) => (
+                <li key={i}>
+                  {lesson(seed, i).q} ·{" "}
+                  {a === lesson(seed, i).target
+                    ? "✓ " + a
+                    : a + " → " + lesson(seed, i).target}
+                </li>
+              ))}
+            </ol>
+            <p>
+              Fordere jemanden mit denselben Aufgaben heraus. Der Link enthält
+              deine Rundenergebnisse.
+            </p>
+            <LinkBox url={url} />
+            <button onClick={exit}>Neue Partie</button>
+          </>
+        )}
+      </section>
+    </>
   );
 }

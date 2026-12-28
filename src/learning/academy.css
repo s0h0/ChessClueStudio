@@ -315,17 +315,74 @@ header > a {
   }
 }
 
-.academy .logo .beta-badge {
-  margin-left: 8px;
-  padding: 4px 8px;
+.academy .beta-badge {
+  padding: 4px 7px;
   border-radius: 12px;
   color: #482184;
   background: #e8ddff;
-  font: 700 14px/1.2 Inter, sans-serif;
+  font:
+    700 14px/1.2 Inter,
+    sans-serif;
   letter-spacing: normal;
 }
 .academy .beta-note {
   max-width: none;
   color: #504265;
   font-size: 15px;
+}
+.academy main {
+  position: relative;
+}
+.academy .lesson-exit {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  z-index: 1;
+}
+.academy .lesson {
+  padding: clamp(12px, 2vw, 24px);
+}
+.academy:has(.lesson) header {
+  padding-block: 4px;
+}
+.academy:has(.lesson) .logo {
+  display: none;
+}
+.academy:has(.lesson) nav {
+  order: initial;
+  flex: auto;
+}
+@media (max-width: 740px) {
+  .academy:has(.lesson) header {
+    gap: 4px;
+  }
+  .academy:has(.lesson) nav {
+    font-size: 13px;
+  }
+  .academy:has(.lesson) select {
+    padding: 5px;
+    font-size: 14px;
+  }
+  .academy:has(.lesson) .beta-badge {
+    font-size: 11px;
+  }
+  .academy:has(.lesson) nav svg {
+    display: none;
+  }
+  .academy:has(.lesson) nav a {
+    padding: 7px 5px;
+  }
+  .lesson .brief small {
+    padding-right: 44px;
+  }
+  .lesson .brief progress {
+    max-width: calc(100% - 45px);
+  }
+  .lesson .brief h1 {
+    font-size: 21px;
+    margin: 6px 0;
+  }
+  .lesson .demo {
+    max-width: min(100%, 51dvh);
+  }
 }

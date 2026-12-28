@@ -14,7 +14,6 @@ async function finish(p: Page, i: number) {
     )) {
     await expect(p.locator(".lesson h1")).toHaveText(c.question.en);
     if (c.stage !== "P1") {
-      await p.locator('[data-square="' + c.answer.en + '"]').click();
       if (c.stage === "P5" && c.learning?.rule === "coordinate") {
         await expect(p.locator(".boardbox title")).toHaveCount(0);
         await expect(p.locator(".respond")).not.toContainText(c.answer.en);
@@ -22,7 +21,7 @@ async function finish(p: Page, i: number) {
           p.locator('[data-square="' + c.answer.en + '"]'),
         ).not.toHaveAttribute("aria-label", /[a-h][1-8]/);
       }
-      await p.getByRole("button", { name: "Check", exact: true }).click();
+      await p.locator('[data-square="' + c.answer.en + '"]').click();
       await expect(p.locator(".explain")).toContainText("Well done!");
     }
     await p.getByRole("button", { name: "Next", exact: true }).click();
@@ -46,7 +45,6 @@ test("mobile Academy, keyboard, feedback, assisted checkpoint and persistence", 
   await field.focus();
   await page.keyboard.press("ArrowRight");
   await page.keyboard.press("Enter");
-  await page.getByText("Prüfen", { exact: true }).click();
   await expect(page.locator(".again")).toContainText("Reihe");
   await page.getByText("Weiter", { exact: true }).click();
   await expect(page.locator(".brief small")).toContainText("Neuer Versuch");
@@ -58,7 +56,7 @@ test("mobile Academy, keyboard, feedback, assisted checkpoint and persistence", 
   await expect(mission(page, 0)).toHaveAttribute("data-state", "progress");
   await mission(page, 0).click();
   await expect(page.locator(".brief small")).toContainText("Neuer Versuch");
-  await page.getByText("Übersicht", { exact: false }).click();
+  await page.getByRole("button", { name: /zur Übersicht/ }).click();
   page.once("dialog", (d) => d.accept());
   await page.getByText("Fortschritt zurücksetzen").click();
   await expect(mission(page, 0)).toHaveAttribute("data-state", "available");
@@ -66,13 +64,12 @@ test("mobile Academy, keyboard, feedback, assisted checkpoint and persistence", 
   for (const c of tasks(missions[0]).slice(0, 11)) {
     if (c.stage !== "P1") {
       if (c === tasks(missions[0])[6]) {
-        await page.getByText(/Tipp 0/).click();
+        await page.getByRole("button", { name: /Tipp 0/ }).click();
         await page.reload();
         await mission(page, 0).click();
         await expect(page.locator(".explain")).toContainText("Übung");
       }
       await page.locator('[data-square="' + c.answer.de + '"]').click();
-      await page.getByText("Prüfen", { exact: true }).click();
     }
     await page.getByText("Weiter", { exact: true }).click();
   }
@@ -127,7 +124,7 @@ test("two tabs respect new attempts and reset", async ({ page, context }) => {
   await page.getByText("Weiter", { exact: true }).click();
   await expect(mission(b, 0)).toHaveAttribute("data-state", "progress");
   await mission(b, 0).click();
-  await page.getByText("Übersicht", { exact: false }).click();
+  await page.getByRole("button", { name: /zur Übersicht/ }).click();
   page.once("dialog", (d) => d.accept());
   await page.getByText("Fortschritt zurücksetzen").click();
   await expect(mission(b, 0)).toHaveAttribute("data-state", "available");

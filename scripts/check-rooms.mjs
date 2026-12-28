@@ -34,6 +34,25 @@ async function fits(p) {
 }
 try {
   const host = await mobile();
+  if (process.env.SIGNAL_DROP) {
+    await host.addInitScript(() => {
+      const Base = window.WebSocket;
+      window.WebSocket = class extends Base {
+        constructor(...args) {
+          super(...args);
+          if (this.url.includes("peerjs")) window.directory = this;
+        }
+      };
+    });
+  }
+  async function dropDirectory() {
+    await host.evaluate(() => window.directory.close());
+    await host.getByText(/Einladungen kurz pausiert/).waitFor();
+    console.log(
+      "Host signaling interrupted",
+      (await host.locator(".match").count()) ? "during round" : "before join",
+    );
+  }
   await host.goto(url + "#spielen");
   await btn(host, "Online spielen").click();
   await fits(host);
@@ -59,10 +78,17 @@ try {
       };
     });
   await guest.goto(url + "#spielen/raum");
-  await guest.getByLabel("Raumcode").fill(code.toLowerCase());
+  const input = guest.getByLabel("Raumcode");
+  await input.fill(host.url());
+  assert.equal(await input.inputValue(), code);
+  await input.fill(code.toLowerCase());
   await guest.getByLabel("Dein Spielname").fill("Löwe!");
   assert.ok(await btn(guest, "Raum beitreten").isDisabled());
   await guest.getByLabel("Dein Spielname").fill("Löwe 7");
+  if (process.env.SIGNAL_DROP) {
+    await dropDirectory();
+    assert.equal(await host.locator(".lobby-step").count(), 0);
+  }
   await btn(guest, "Raum beitreten").click();
   if (mode === "Turnier") {
     const third = await mobile();
@@ -97,6 +123,10 @@ try {
         ) ?? "a2";
       if (!i && p === host) {
         await p.locator(".match h2").waitFor();
+        if (process.env.SIGNAL_DROP) {
+          await dropDirectory();
+          assert.equal(await p.locator(".online fieldset").isDisabled(), false);
+        }
         const first = p.locator('.online [data-square="h1"]');
         const before = (await first.boundingBox()).x;
         await first.focus();

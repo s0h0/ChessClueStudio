@@ -102,3 +102,6 @@ Die Beta umfasst **550 Aufgabenfamilien** mit eigenen Stellungen oder Wissensfra
 | Planwert | 60 | 90 | 60 | 60 | 100 | 40 | 50 | 40 | 50 |
 
 Die Verteilung entspricht dem ersten technischen Stand. Trainerprüfung und Erprobung mit Kindern stehen aus. Die Academy bleibt bis zur menschlichen Trainerfreigabe als Beta gekennzeichnet.
+
+### Raumbeitritt und Lobby
+Ein Link aus Studio oder Spielseite, ein QR-Code und die manuelle Eingabe führen in denselben Raum. Einladungen werden erst nach erfolgreicher Anmeldung des Raums angezeigt. Bei kurzen Ausfällen wartet der Gast und versucht es automatisch erneut. Nach einem Fehler bleiben Spielname und Code zur Korrektur erhalten. Die Lobby zeigt freie Plätze, Bereitschaft und die nächste Aktion. Bei browsergeführten Räumen bleibt die Spielleitung auf der Seite.

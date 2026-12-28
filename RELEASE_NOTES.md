@@ -99,3 +99,9 @@ Record version, date, user-visible changes, fixes, known limitations and verific
 - Explore 500 generated board exercises and 50 sourced knowledge questions through free practice, solo discovery and private rooms. The classic invitation format remains available.
 - Added team roles, attack diagrams, memory, counting, shortest paths, position comparisons, multiple-choice and branching mates. Five- and ten-question rounds draw distinct families.
 - Updated clients and room servers must use matching versions. The beta does not add mastery requirements. See [review results and outstanding human checks](docs/reviews/shared-pool.md).
+
+
+## Online room entry
+- Paste a whole invitation or type a code. Correct an invalid code without losing your chosen nickname and avatar.
+- Retry temporary lookup failures and delay the invitation until the room is reachable. Keep active players in the game during brief signaling outages.
+- Show mode capacity before sharing. Put the QR code, next step and readiness controls near the top. Offer a rematch directly under the leaderboard.

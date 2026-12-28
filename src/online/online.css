@@ -277,3 +277,68 @@
 .online .match .controls [role="status"] {
   font-size: 14px;
 }
+.online .avatar-choice summary,
+.online details summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding: 10px 0;
+  color: var(--violet);
+  font-weight: 700;
+}
+.online .avatar-choice .portraits {
+  margin: 4px 0;
+}
+.online .setup .fine {
+  margin: 6px 0;
+  line-height: 1.4;
+}
+.online .setup .panel button[type="submit"] {
+  margin-top: 6px;
+}
+.online .invite {
+  margin: 12px 0;
+  padding: 12px;
+}
+.online .invite .fine {
+  margin: 4px 0;
+}
+.online .invite .link-copy {
+  text-transform: none;
+  letter-spacing: normal;
+}
+.online .lobby-step {
+  color: var(--violet);
+  font-weight: 700;
+}
+.online .roomline + .invite + h2 {
+  margin-top: 14px;
+}
+.online .controls + .panel {
+  margin-top: 14px;
+}
+.online h2 small {
+  font-size: 16px;
+}
+.online .mode-choice {
+  display: block;
+  margin: 10px 0;
+}
+.online .invite > div {
+  flex: 1 1 138px;
+  min-width: 0;
+}
+.online .invite > svg {
+  width: clamp(110px, 30vw, 150px);
+  height: auto;
+}
+.online .invite .controls {
+  gap: 5px;
+  margin-block: 4px;
+}
+.online .invite .controls button {
+  padding: 8px;
+  font-size: 14px;
+}
+.online .options label:first-child {
+  grid-column: 1/-1;
+}

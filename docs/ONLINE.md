@@ -35,3 +35,13 @@ Rooms use random six-character invitation codes. Anyone with a code can request 
 Test on independent mobile networks, review children's privacy obligations, operating costs and TLS before enabling remote services. The public domain, DNS, certificates and production host are operator resources.
 
 For a configured WebRTC relay, start two isolated Chromium profiles with `ROOM_URL=https://your-test-origin.example/spiel/ RELAY_ONLY=1 node scripts/check-rooms.mjs`. The test forces relay-only ICE, requires a relay candidate in each browser, plays five rounds and starts a rematch. Use a test deployment and disposable room. DROP=1 tests interruption on the central WebSocket transport only.
+
+## Joining and reconnecting
+
+The room link contains only the origin, path and room fragment. Both entry points accept a six-character code, a grouped or lowercase code, and a pasted room invitation. The app extracts the code locally, without following an external URL. The host advertises a peer room only after signaling registration. The default classic mode seats two, including the host. Select Team for two to four or Turnier for three to eight before sharing with a larger group.
+
+Missing rooms are retried up to five total attempts within 45 seconds. Reopening the guest view after a brief interruption reuses the seat credential. The host keeps the original PeerJS identity while reconnecting. Temporary loss of signaling prevents new invitations but established WebRTC channels can still carry gameplay. Loss of a player's actual data connection pauses the shared clock. A browser host must keep the original page open. Refreshing it destroys the local room. A WebSocket room service is the deployment option for networks where direct peer connections fail.
+
+For a reproducible browser test with the local signaling service above, run
+`SIGNAL_DROP=1 MODE=Blitz ROOM_URL=http://127.0.0.1:4178/spiel/ node scripts/check-rooms.mjs`.
+This closes the signaling socket immediately before a guest joins and again in a timed round. The host must still be able to answer. The script checks progress before reveal, results and rematch.

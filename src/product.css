@@ -191,9 +191,11 @@ button:hover {
   max-width: 450px;
   margin: auto;
 }
+.pool-question [data-square],
 .demo [role="button"] {
   cursor: pointer;
 }
+.pool-question [data-square]:is(:focus-visible, :hover),
 .demo [role="button"]:hover,
 .demo [role="button"]:focus-visible {
   fill: #4c198633;
@@ -604,8 +606,8 @@ header .logo {
   background: #45217a;
   color: white;
 }
-.pool-question :focus-visible,
-.pool-panel :focus-visible {
+.pool-question :focus-visible:not([data-square]),
+.pool-panel :focus-visible:not([data-square]) {
   outline: 3px solid #9355dd;
   outline-offset: 3px;
 }
@@ -686,4 +688,14 @@ header .logo {
   .pool-question[data-format="compare"] figure {
     max-width: 250px;
   }
+}
+.pool-question[data-format="compare"] .pool-boards {
+  flex-wrap: wrap;
+}
+.pool-question[data-format="compare"] figure {
+  flex: 1;
+  min-width: 0;
+}
+.pool-question .pool-boards > .pool-actions {
+  flex-basis: 100%;
 }

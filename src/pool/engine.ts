@@ -2,12 +2,16 @@ import { pool, single, sets, type Exercise } from "./catalogue.ts";
 
 import { sha256 } from "@noble/hashes/sha2.js";
 import { bytesToHex } from "@noble/hashes/utils.js";
-export const version =
+export const digest = (items: Exercise[]) =>
   "pool-1-" +
-  bytesToHex(sha256(new TextEncoder().encode(JSON.stringify(pool)))).slice(
+  bytesToHex(sha256(new TextEncoder().encode(JSON.stringify(items)))).slice(
     0,
     20,
   );
+// Exact public synthetic beta set only. No Studio/vault records or checkpoints.
+export const betaDigest = "pool-1-838118fac7e156967f20";
+export const version = digest(pool);
+export const betaPool = version === betaDigest ? pool : [];
 export const themes = [
   "Gemischt",
   "Grundlagen",
@@ -18,7 +22,7 @@ export const themes = [
 ] as const;
 export type Theme = (typeof themes)[number];
 export function available(theme: string) {
-  return pool.filter((e) => {
+  return betaPool.filter((e) => {
     const { format: f, card } = e;
     switch (theme) {
       case "Grundlagen":
@@ -37,6 +41,17 @@ export function available(theme: string) {
         return theme === f || theme === card.module;
     }
   });
+}
+export function capacityFor(items: Exercise[]) {
+  const families = new Set<string>(),
+    positions = new Set<string>();
+  for (const e of items) {
+    const fen = e.card.front[0]?.fen.split(" ")[0];
+    if (families.has(e.family) || positions.has(fen)) continue;
+    families.add(e.family);
+    if (fen) positions.add(fen);
+  }
+  return families.size;
 }
 export function draw(
   theme: string,
@@ -88,7 +103,7 @@ export function example(e: Exercise) {
   ].join(" ");
 }
 export function accepts(e: Exercise, response: string) {
-  if (!response || response.length > 128) return false;
+  if (!response || response.length > 192) return false;
   if (sets.includes(e.format))
     return e.solutions.some(
       (s) =>
@@ -112,12 +127,12 @@ export function accepts(e: Exercise, response: string) {
   return e.solutions.includes(response);
 }
 export const wire =
-  /^(?:[a-h][1-8](?: [a-h][1-8]){0,31}|[QRBNPqrbnp] [a-h][1-8]|yes|no|mate|stale|free|check|[0-9]{1,2})$/;
+  /^(?:[a-h][1-8](?: [a-h][1-8]){0,63}|[QRBNPqrbnp] [a-h][1-8]|india|greece|egypt|sixtyfour|forty|eighty|yes|no|mate|stale|free|check|[0-9]{1,2})$/;
 export function validResponse(e: Exercise, s: unknown): s is string {
-  if (typeof s !== "string" || s.length > 128 || !wire.test(s)) return false;
+  if (typeof s !== "string" || s.length > 192 || !wire.test(s)) return false;
   switch (e.format) {
     case "fact":
-      return s === "yes" || s === "no";
+      return e.card.options.some((o) => o.id === s);
     case "status":
       return ["mate", "stale", "free", "check"].includes(s);
     case "count":

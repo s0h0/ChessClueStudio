@@ -1,5 +1,7 @@
-import { pool } from "../pool/catalogue.ts";
 import {
+  betaPool,
+  available,
+  capacityFor,
   accepts,
   example,
   validResponse,
@@ -101,7 +103,7 @@ type Player = Profile & {
   pending?: Result;
 };
 type Task = { index: number; id: string; version: string };
-export const catalogue = new Map(pool.map((e) => [e.card.id, e]));
+export const catalogue = new Map(betaPool.map((e) => [e.card.id, e]));
 export const task = (t: Task) => {
   const e = catalogue.get(t.id)!;
   return { e, target: example(e) };
@@ -140,13 +142,24 @@ export function leaderboard(s: Snapshot) {
     correct: player.history.filter((r) => r.points > 0).length,
   }));
 }
-export function deck(s: Settings, previous: Task[] = []): Task[] {
+
+function choices(s: Settings) {
   const theme =
     s.mode === "Team" && s.level === "Gemischt" ? "Partner" : s.level;
+  return available(theme).filter(
+    (e) => s.mode !== "Team" || theme === "Partner" || e.format !== "team",
+  );
+}
+export function enough(s: Settings) {
+  return capacityFor(choices(s)) >= s.count;
+}
+export function deck(s: Settings, previous: Task[] = []): Task[] {
   const selected = draw(
-    theme,
+    s.level,
     s.count,
     previous.map((t) => task(t).e),
+    Math.random,
+    choices(s),
   );
   return selected.map((e, i) => ({ index: i % 5, id: e.card.id, version }));
 }
@@ -160,7 +173,7 @@ export class Game {
   players: Player[] = [];
   settings = { ...defaults };
   phase: Phase = "lobby";
-  tasks = deck(this.settings);
+  tasks = enough(this.settings) ? deck(this.settings) : [];
   round = 0;
   deadline = 0;
   private offlineSince = new Map<string, number>();
@@ -359,6 +372,7 @@ export class Game {
       else if (
         a.type === "start" &&
         host &&
+        enough(this.settings) &&
         all() &&
         this.players.length >= minimum(this.settings.mode)
       )
@@ -408,7 +422,11 @@ export class Game {
       phase: this.phase,
       round: this.round,
       settings: this.settings,
-      current: this.tasks[this.round],
+      current: this.tasks[this.round] ?? {
+        index: 0,
+        version,
+        id: "unavailable",
+      },
       remaining: Math.max(
         0,
         Math.ceil((this.deadline - (this.pausedAt ?? now)) / 1000),

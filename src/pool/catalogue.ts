@@ -13,6 +13,12 @@ export const pieces: Record<string, ReturnType<typeof loc>> = {
   P: loc("Bauer", "pawn"),
 };
 export const words: Record<string, ReturnType<typeof loc>> = {
+  india: loc("Indien", "India"),
+  greece: loc("Griechenland", "Greece"),
+  egypt: loc("Ägypten", "Egypt"),
+  sixtyfour: loc("64", "64"),
+  forty: loc("40", "40"),
+  eighty: loc("80", "80"),
   mate: loc("Matt", "Checkmate"),
   check: loc("Schach mit Ausweg", "Check, with a way out"),
   stale: loc("Patt", "Stalemate"),
@@ -357,13 +363,21 @@ function make(
   });
   return { card, targets, format, solutions, cue, family: id, revision: 1 };
 }
-const counts: Record<string, number> = {};
-export const pool = positions.map(([m, f, b, s, c, a]) =>
-  make(m, f, b, s, c, a, (counts[f] = (counts[f] || 0) + 1)),
+
+export const pool = positions.map(([m, f, id, b, s, c, a]) =>
+  make(m, f, b, s, c, a, id),
 );
-for (const [i, [ref, right, de, en, why, whyEn]] of facts.entries()) {
-  const a = right === "1" ? "yes" : "no";
-  const e = make(0, "fact", "", [a], "", "", i + 1);
+for (const [id, ref, right, de, en, why, whyEn] of facts) {
+  const a = right === "1" ? "yes" : right === "0" ? "no" : right;
+  const choices =
+    a === "india"
+      ? ["greece", "egypt", "india"]
+      : a === "sixtyfour"
+        ? ["forty", "sixtyfour", "eighty"]
+        : a === "d1"
+          ? ["d1", "e1", "d8"]
+          : ["yes", "no"];
+  const e = make(0, "fact", "", [a], "", "", Number(id));
   Object.assign(e.card, {
     ...text(
       de,
@@ -373,13 +387,17 @@ for (const [i, [ref, right, de, en, why, whyEn]] of facts.entries()) {
       why,
       whyEn,
     ),
-    source: laws,
-    options: ["yes", "no"].map((id) => ({
+    source:
+      ref === "Britannica"
+        ? "https://www.britannica.com/topic/chess/History"
+        : laws,
+    options: choices.map((id) => ({
       id,
-      text: words[id],
+      text: words[id] ?? loc(id, id),
       correct: id === a,
     })),
   });
-  e.card.explanation = loc(why + " · FIDE " + ref, whyEn + " · FIDE " + ref);
+  if (ref !== "Britannica")
+    e.card.explanation = loc(why + " · FIDE " + ref, whyEn + " · FIDE " + ref);
   pool.push(e);
 }

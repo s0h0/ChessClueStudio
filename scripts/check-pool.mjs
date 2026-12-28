@@ -1,7 +1,14 @@
 import { Chess, SQUARES } from "chess.js";
 import assert from "node:assert/strict";
 import { pool, sets, single, full } from "../src/pool/catalogue.ts";
-import { example, accepts, validResponse, draw } from "../src/pool/engine.ts";
+import {
+  betaDigest,
+  version,
+  example,
+  accepts,
+  validResponse,
+  draw,
+} from "../src/pool/engine.ts";
 import { parse, empty } from "../src/model.ts";
 
 const path = (m) => m.from + " " + m.to;
@@ -196,10 +203,20 @@ function geometry(e) {
   }
 }
 export function checkPool() {
+  assert.equal(
+    version,
+    betaDigest,
+    "Review synthetic public pool before changing beta manifest",
+  );
+  assert.equal(new Set(pool.map((e) => e.family)).size, 550);
   parse({ ...empty(), cards: pool.map((e) => e.card) });
   const unique = new Set(),
     counts = {};
   for (const e of pool) {
+    for (const board of e.card.front) {
+      const ranks = board.fen.split("/");
+      assert(!/[pP]/.test(ranks[0] + ranks[7].split(" ")[0]), e.family);
+    }
     const { card, format: f } = e;
     counts[card.module] = (counts[card.module] || 0) + 1;
     const key = card.front[0]?.fen.split(" ")[0] ?? card.question.en;
@@ -215,7 +232,10 @@ export function checkPool() {
         assert(field[lang]?.trim(), card.id);
     assert(validResponse(e, example(e)) && accepts(e, example(e)), card.id);
     if (f === "fact") {
-      assert(card.source.startsWith("https://handbook.fide.com/"));
+      assert(
+        card.source.startsWith("https://handbook.fide.com/") ||
+          card.source === "https://www.britannica.com/topic/chess/History",
+      );
       assert.equal(card.options.filter((o) => o.correct)[0].id, example(e));
       continue;
     }

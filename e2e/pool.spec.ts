@@ -55,7 +55,31 @@ test("English free practice is isolated from Academy evidence", async ({
   await page.getByLabel("Topic", { exact: true }).selectOption("fact");
   const before = await page.evaluate(() => JSON.stringify(localStorage));
   await page.getByText("Start round", { exact: true }).click();
-  await page.getByRole("button", { name: "True", exact: true }).click();
-  await expect(page.locator(".pool-result")).toContainText("FIDE");
+  await page.locator("[data-response]").first().click();
+  await expect(page.locator(".pool-result")).toContainText("Source");
   expect(await page.evaluate(() => JSON.stringify(localStorage))).toBe(before);
+});
+test("all ten combinations wait for both clicks and every defence", async ({
+  page,
+}) => {
+  test.setTimeout(120000);
+  await page.goto("/spiel/#spielen");
+  const btn = (name: string) => page.getByRole("button", { name, exact: true });
+  await btn("Entdeckerrunde").click();
+  await page.getByLabel("Thema", { exact: true }).selectOption("two");
+  await page.getByLabel("Aufgaben", { exact: true }).selectOption("10");
+  await btn("Runde starten").click();
+  let multiple = false;
+  for (let i = 0; i < 10; i++) {
+    const q = page.locator(".pool-question");
+    const awaitId = await q.getAttribute("data-id");
+    const e = pool.find((e) => e.family === awaitId)!;
+    const answer = example(e).split(" ");
+    if (answer.length > 4) multiple = true;
+    for (const s of answer)
+      await q.locator('[data-square="' + s + '"]').click({ timeout: 5000 });
+    await expect(q.locator(".pool-result strong")).toHaveText("Richtig!");
+    await btn(i === 9 ? "Ergebnis" : "Weiter").click();
+  }
+  expect(multiple).toBe(true);
 });

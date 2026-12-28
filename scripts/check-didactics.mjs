@@ -33,7 +33,7 @@ const files = [
 ];
 const current = {
   scope: hash([missions, policy]),
-  ...Object.fromEntries(pool.map((e) => [e.family, hash(e)])),
+  ...Object.fromEntries(pool.map((e) => [e.card.id, hash(e)])),
   logic: hash(files.map((f) => readFileSync(f, "utf8"))),
   ...Object.assign({}, ...reports.map((r) => r.fingerprints)),
 };

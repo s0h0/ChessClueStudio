@@ -21,7 +21,7 @@ const player = z.object({
   history: z
     .array(
       z.object({
-        square: z.union([z.literal(""), z.string().max(128).regex(wire)]),
+        square: z.union([z.literal(""), z.string().max(192).regex(wire)]),
         points: index(6),
       }),
     )

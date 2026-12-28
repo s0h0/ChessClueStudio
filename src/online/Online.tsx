@@ -2,10 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { Copy, Share2, Users, Wifi, X } from "lucide-react";
 import { Question } from "../pool/Player";
-import { version } from "../pool/engine";
+import { version, validResponse, betaPool } from "../pool/engine";
 import { teamRole } from "./game";
 import { connectRoom, service } from "./transport";
 import {
+  enough,
   generateName,
   nameLimit,
   validName,
@@ -78,6 +79,10 @@ export function Online({
     history.replaceState(null, "", "#spielen/raum/" + h.code);
     set(h);
   }
+  if (!betaPool.length)
+    return (
+      <p role="alert">Aufgaben werden geprüft. Bitte aktualisiere das Spiel.</p>
+    );
   if (session)
     return (
       <Room
@@ -295,6 +300,11 @@ function Options({
         </label>
       </div>
       <p>{rules[v.mode]}</p>
+      {!enough(v) && (
+        <p role="alert">
+          Bitte wählt eine kürzere Runde oder ein anderes Thema.
+        </p>
+      )}
       <small>
         {minimum(v.mode)}
         {capacity(v.mode) > minimum(v.mode)
@@ -515,7 +525,11 @@ function Room({ hello, exit }: { hello: Hello; exit: () => void }) {
               {host ? (
                 <button
                   className="cta"
-                  disabled={!all || s.players.length < minimum(mode)}
+                  disabled={
+                    !enough(s.settings) ||
+                    !all ||
+                    s.players.length < minimum(mode)
+                  }
                   onClick={() => send({ type: "start" })}
                 >
                   Spiel starten
@@ -615,6 +629,7 @@ function Round({
         help={s.settings.mode === "Training"}
         reveal={review ? me.history[s.round].square : undefined}
         submit={(square) => {
+          if (!validResponse(t.e, square)) return;
           pick(square);
           send({ type: "answer", square });
         }}

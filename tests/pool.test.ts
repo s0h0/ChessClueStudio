@@ -75,3 +75,44 @@ it("rejects incompatible peers before assigning seats", () => {
   expect(error).toContain("aktualisiert");
   expect(hub.game.players).toHaveLength(0);
 });
+import { dangerLines } from "../src/pool/Player";
+import { SQUARES } from "chess.js";
+it("shows attackers after captures and opening lines when the king leaves", () => {
+  for (const [start, target, attacker, fen] of [
+    ["c3", "b4", "e1", "k7/8/8/8/8/2K5/8/4b3 w - - 0 1"],
+    ["h7", "h8", "h3", "k7/7K/8/8/8/7r/8/8 w - - 0 1"],
+    ["d5", "e4", "c6", "k7/8/2b5/3K4/4n3/8/8/8 w - - 0 1"],
+    ["a3", "a2", "a8", "r6k/8/8/8/8/K7/8/8 w - - 0 1"],
+  ]) {
+    const b = { ...pool[0].card.front[0], fen };
+    const [line] = dangerLines(b, start, target);
+    expect(line.attackers).toContain(attacker);
+    expect(line.board.marks[0]).toMatchObject({
+      from: attacker,
+      to: target,
+      role: "threat",
+    });
+  }
+});
+it("supports all 64 selectable squares and never doubles cooperative points in discovery", () => {
+  const e = pool.find((x) => x.format === "reach")!;
+  expect(validResponse(e, SQUARES.join(" "))).toBe(true);
+  expect(accepts(e, SQUARES.join(" "))).toBe(false);
+  for (let i = 0; i < 20; i++)
+    expect(
+      deck({ ...defaults, mode: "Team", level: "Entdecken", count: 10 }).every(
+        (t) => task(t).e.format !== "team",
+      ),
+    ).toBe(true);
+});
+import { capacityFor, betaDigest, digest } from "../src/pool/engine";
+it("binds public eligibility to exact reviewed content and tracks independent families", () => {
+  expect(digest(pool)).toBe(betaDigest);
+  expect(digest([...pool, { ...pool[0], revision: 99 }])).not.toBe(betaDigest);
+  expect(capacityFor([pool[0], { ...pool[1], family: pool[0].family }])).toBe(
+    1,
+  );
+  expect(pool.some((e) => e.format === "two" && branches(e).length > 1)).toBe(
+    true,
+  );
+});

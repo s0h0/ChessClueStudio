@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { place, square } from "../board";
-import { Chess } from "chess.js";
+import { Chess, type Square } from "chess.js";
 import { PlayBoard } from "../PlayBoard";
 import { empty, originalLook, squares, type Board } from "../model";
 import { CardFeedback } from "../feedback";
@@ -14,7 +14,14 @@ import {
   type Lang,
   type Exercise,
 } from "./catalogue";
-import { accepts, branches, draw, example } from "./engine";
+import {
+  accepts,
+  branches,
+  draw,
+  example,
+  capacityFor,
+  available,
+} from "./engine";
 import { Lightbulb, RotateCcw, ArrowRight } from "lucide-react";
 
 const palette = empty().layout.palette;
@@ -120,7 +127,33 @@ function solution(e: Exercise, answer: string) {
       }
     }
   } else marks.push(arrow(parts[0], parts[1]));
+  if (f === "fork" || f === "place") {
+    const base =
+      f === "fork"
+        ? { ...b, fen: place(b, square(squares(b.fen)!.indexOf("N")), ".") }
+        : b;
+    return { ...b, fen: place(base, parts[0], "N"), marks };
+  }
   return { ...b, marks };
+}
+export function dangerLines(board: Board, origin: string, targets: string) {
+  const vacant = { ...board, fen: place(board, origin, ".") };
+  return targets.split(" ").map((target) => {
+    const fen = place(vacant, target, "K");
+    const attackers = new Chess(fen, { skipValidation: true }).attackers(
+      target as Square,
+      "b",
+    );
+    return {
+      target,
+      attackers,
+      board: {
+        ...board,
+        fen,
+        marks: attackers.map((s) => arrow(s, target, "threat")),
+      },
+    };
+  });
 }
 type Props = {
   e: Exercise;
@@ -142,6 +175,7 @@ export function Question({
 }: Props) {
   const { card, format: f } = e,
     t = (de: string, en: string) => (lang === "de" ? de : en);
+  const [danger, inspect] = useState("");
   const [p, set] = useState<string[]>([]),
     [hidden, hide] = useState(false),
     [hint, show] = useState(false),
@@ -163,7 +197,7 @@ export function Question({
         : card.question[lang];
   const responses =
     f === "fact"
-      ? ["yes", "no"]
+      ? card.options.map((o) => o.id)
       : f === "status"
         ? ["mate", "check", "stale", "free"]
         : memory && hidden
@@ -225,7 +259,6 @@ export function Question({
     if (open) return;
     if (
       two &&
-      a.length % 2 === 0 &&
       v.slice(0, 5) === example(e).slice(0, 5) &&
       a.length < 2 + replies.length * 2
     )
@@ -233,12 +266,33 @@ export function Question({
     if (a.length >= (f === "team" && !role ? 3 : 2)) submit(v);
   }
   function render(b: Board, onSelect?: (s: string) => void, caption?: string) {
+    const description = [
+      caption || t("Spielbrett", "Board"),
+      b.orientation === "black"
+        ? t("Sicht von Schwarz", "Black perspective")
+        : t("Sicht von Weiß", "White perspective"),
+      ...[...squares(b.fen)!].flatMap((piece, i) =>
+        piece === "." ? [] : [square(i) + " " + label(piece, lang)],
+      ),
+      ...b.marks.map(
+        (m) =>
+          (m.role === "threat"
+            ? t("Gefahr", "Danger")
+            : m.role === "solution"
+              ? t("Lösung", "Solution")
+              : t("Markierung", "Mark")) +
+          " " +
+          m.from +
+          (m.to ? " → " + m.to : ""),
+      ),
+    ].join(", ");
     return (
       <figure>
         {caption && <figcaption>{caption}</figcaption>}
         <svg
           viewBox="-.72 -.03 8.78 8.78"
-          aria-label={caption || t("Spielbrett", "Board")}
+          role={onSelect ? "group" : "img"}
+          aria-label={description}
         >
           <PlayBoard
             lang={lang}
@@ -262,14 +316,23 @@ export function Question({
     !disabled &&
     !["count", "status", "fact"].includes(f) &&
     (!memory || (hidden && p.length === 1));
-  const sol = done ? solution(e, chosen) : undefined;
+  let sol = done ? solution(e, chosen) : undefined;
+  const dangerMap =
+    done && f === "danger" ? dangerLines(first, e.cue, chosen) : [];
+  const line = dangerMap.find((v) => v.target === danger);
+  if (line) sol = line.board;
   const alternatives = e.solutions.filter((s) => s !== chosen);
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     heading.current?.focus({ preventScroll: true });
   }, [done]);
   return (
-    <div className="pool-question" data-id={e.family} data-format={f} lang={lang}>
+    <div
+      className="pool-question"
+      data-id={e.family}
+      data-format={f}
+      lang={lang}
+    >
       <div className="pool-copy">
         <small>
           {names[f][lang]} · {card.module}
@@ -278,7 +341,14 @@ export function Question({
           {done ? card.question[lang] : prompt}
         </h2>
         {first?.kind === "teaching" && (
-          <small>{t("Übungsbild", "Teaching diagram")}</small>
+          <small>
+            {f === "detect"
+              ? t(
+                  "Absichtlicher Fehler · Könige kontrollieren alle Nachbarfelder.",
+                  "Deliberate error · Kings control all adjacent squares.",
+                )
+              : t("Übungsbild", "Teaching diagram")}
+          </small>
         )}
         {done ? (
           <div className="pool-result" role="status">
@@ -314,10 +384,25 @@ export function Question({
               </details>
             )}
             {card.explanation[lang]}
+            {dangerMap.length > 0 && (
+              <div className="pool-actions">
+                {dangerMap.map(({ target, attackers }) => (
+                  <button
+                    key={target}
+                    aria-pressed={danger === target}
+                    onClick={() => inspect(danger === target ? "" : target)}
+                  >
+                    {attackers.join(", ")} → {target}
+                  </button>
+                ))}
+              </div>
+            )}
             {card.source && (
               <p>
                 <a href={card.source} target="_blank" rel="noreferrer">
-                  {t("Quelle · FIDE-Regeln", "Source · FIDE Laws")}
+                  {card.source.includes("britannica")
+                    ? t("Quelle · Britannica", "Source · Britannica")
+                    : t("Quelle · FIDE-Regeln", "Source · FIDE Laws")}
                 </a>
               </p>
             )}
@@ -363,7 +448,7 @@ export function Question({
               <form
                 onSubmit={(ev) => {
                   ev.preventDefault();
-                  if (number) submit(number);
+                  if (number) submit(String(Number(number)));
                 }}
               >
                 <input
@@ -385,22 +470,6 @@ export function Question({
                 {replies.length} · {replies[step]} ·{" "}
                 {t("Jetzt mattsetzen!", "Now give mate!")}
               </p>
-            )}
-            {p.length > 0 && !locked && (
-              <div className="pool-actions">
-                <span aria-live="polite">{label(p.join(" "), lang)}</span>
-                <button
-                  aria-label={t("Auswahl zurücksetzen", "Clear selection")}
-                  onClick={() => set([])}
-                >
-                  <RotateCcw size={17} />
-                </button>
-                {open && (
-                  <button className="cta" onClick={() => submit(p.join(" "))}>
-                    {t("Prüfen", "Check")}
-                  </button>
-                )}
-              </div>
             )}
           </>
         )}
@@ -429,6 +498,22 @@ export function Question({
                 canPick ? pick : undefined,
               )
             ))}
+        {!done && p.length > 0 && !locked && (
+          <div className="pool-actions">
+            <span aria-live="polite">{label(p.join(" "), lang)}</span>
+            <button
+              aria-label={t("Auswahl zurücksetzen", "Clear selection")}
+              onClick={() => set([])}
+            >
+              <RotateCcw size={17} />
+            </button>
+            {open && (
+              <button className="cta" onClick={() => submit(p.join(" "))}>
+                {t("Prüfen", "Check")}
+              </button>
+            )}
+          </div>
+        )}
         {done && f === "detect" && repairBoard()}
       </div>
       {done && <CardFeedback id={card.id} lang={lang} />}
@@ -451,6 +536,7 @@ export function Practice({
     [answer, choose] = useState<string>(),
     [points, score] = useState(0),
     [size, length] = useState(5);
+  const capacity = capacityFor(available(theme));
   function start() {
     deal(draw(theme, size, items));
     next(0);
@@ -502,7 +588,7 @@ export function Practice({
           {items.length > 0 && (
             <h2>
               {t("Geschafft!", "Complete!")} {points} /{" "}
-              {training ? size : size * 3}
+              {training ? items.length : items.length * 3}
             </h2>
           )}
           <p>
@@ -511,6 +597,14 @@ export function Practice({
               "Choose a topic. Each exercise appears once.",
             )}
           </p>
+          {capacity < size && (
+            <p role="alert">
+              {t(
+                "Wähle eine kürzere Runde oder ein anderes Thema.",
+                "Choose a shorter round or another topic.",
+              )}
+            </p>
+          )}
           <div className="pool-actions">
             <select
               aria-label={t("Thema", "Topic")}
@@ -562,7 +656,7 @@ export function Practice({
               <option>5</option>
               <option>10</option>
             </select>
-            <button className="cta" onClick={start}>
+            <button className="cta" disabled={capacity < size} onClick={start}>
               {t("Runde starten", "Start round")} <ArrowRight />
             </button>
           </div>

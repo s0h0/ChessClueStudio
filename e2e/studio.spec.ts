@@ -1,0 +1,100 @@
+import { test, expect } from "@playwright/test";
+test.beforeEach(async ({ page }) => {
+  page.on("pageerror", (e) => console.error(e.message));
+  page.on("dialog", (d) => d.accept());
+  await page.goto("/");
+  await expect(page.locator("article")).toHaveCount(11);
+});
+test("edit and lock", async ({ page }) => {
+  await page.getByText("New card").click();
+  await page
+    .getByRole("textbox", { name: "Question", exact: true })
+    .fill("Test synthetic exercise");
+  await page.getByText("Chessboards & annotations").click();
+  await page.getByRole("button", { name: "e4 ." }).click();
+  await expect(page.getByLabel("Position · FEN")).toHaveValue(/4N3/);
+  await page.getByText("Duplicate", { exact: true }).click();
+  await page.getByLabel("Delete", { exact: true }).click();
+  await expect(page.locator("article")).toHaveCount(12);
+  await page.locator("nav").getByText("Workspace").click();
+  const key = crypto.randomUUID();
+  await page.getByLabel("Local passphrase").fill(key);
+  await page.getByText("Save encrypted", { exact: true }).click();
+  await expect(page.getByRole("status")).toContainText("success");
+  expect(await page.evaluate(() => JSON.stringify(localStorage))).not.toContain(
+    "Test synthetic",
+  );
+  await page.getByText("Lock", { exact: true }).click();
+  await page.getByLabel("Local passphrase").fill(key);
+  await page.getByText("Unlock saved").click();
+  await expect(page.locator("article")).toHaveCount(12);
+  await page.getByLabel("Search cards").fill("Test synthetic");
+  await expect(page.locator("article")).toHaveCount(1);
+});
+test("proof", async ({ page }, info) => {
+  await page.getByText("Print Studio").click();
+  await page.getByLabel("Approved only").uncheck();
+  const file = page.waitForEvent("download", { timeout: 15000 });
+  await page.getByText("Export PDF proof").click();
+  await expect(page.getByRole("status")).toHaveText("Completed successfully", {
+    timeout: 12000,
+  });
+  await (await file).saveAs(info.outputPath("proof.pdf"));
+});
+test("mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const label of [
+    "Decks",
+    "Curriculum",
+    "Review",
+    "Print Studio",
+    "Workspace",
+    "Catalogue",
+  ]) {
+    await page.locator("nav").getByText(label).click();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(390);
+  }
+});
+test("spreadsheet", async ({ page }) => {
+  await page.locator("nav").getByText("Workspace").click();
+  for (const ext of ["XLSX", "CSV"]) {
+    const download = page.waitForEvent("download");
+    await page.getByText(ext, { exact: true }).click();
+    const f = await download;
+    await page
+      .getByLabel("Import project")
+      .setInputFiles({
+        name: f.suggestedFilename(),
+        mimeType: "application/octet-stream",
+        buffer: await (
+          await import("node:fs/promises")
+        ).readFile(await f.path()),
+      });
+    await expect(page.locator("article")).toHaveCount(11);
+    await page.locator("nav").getByText("Workspace").click();
+  }
+});
+test("overflow blocks proof", async ({ page }) => {
+  await page.locator(".thumb").first().click();
+  await page
+    .getByRole("textbox", { name: "Question", exact: true })
+    .fill("overflow ".repeat(60));
+  await expect(page.getByText(/exceeds safe area/)).toBeVisible();
+  await page.getByText("Print Studio").click();
+  await page.getByLabel("Approved only").uncheck();
+  await page.getByText("Export PDF proof").click();
+  await expect(page.getByRole("status")).toContainText("Overflow");
+});
+test("duplex and screenshots", async ({ page }, info) => {
+  await page.screenshot({ path: info.outputPath("catalogue.png") });
+  await page.locator(".thumb").first().click();
+  await page.screenshot({ path: info.outputPath("editor.png") });
+  await page.getByText("Print Studio").click();
+  await page.getByLabel("Approved only").uncheck();
+  await page.getByLabel("Pages").selectOption("A4 duplex");
+  const file = page.waitForEvent("download");
+  await page.getByText("Export PDF proof").click();
+  await (await file).saveAs(info.outputPath("duplex.pdf"));
+});

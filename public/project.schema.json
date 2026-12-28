@@ -752,7 +752,9 @@
               "enum": [
                 "classic",
                 "solid",
-                "facet"
+                "facet",
+                "pals",
+                "royal"
               ]
             },
             "light": {

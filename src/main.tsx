@@ -1,9 +1,11 @@
+import unicorn from "./assets/unicorn.png?inline";
 import { deckCards, reopenRenumbered } from "./order";
 import { storeVault, readVault } from "./storage";
 import { useRef, useState, useEffect, type ReactNode } from "react";
 import { Design } from "./design";
 import { createRoot } from "react-dom/client";
 import {
+  Gamepad2,
   Layers,
   LayoutGrid,
   BookOpen,
@@ -951,7 +953,10 @@ function App() {
           {layout.logo ? (
             <img src={layout.logo} alt="ChessClue" />
           ) : (
-            "ChessClue"
+            <span className="brand-line">
+              <img alt="" src={layout.mascot || unicorn} />
+              ChessClue
+            </span>
           )}
           <small>STUDIO</small>
         </div>
@@ -974,10 +979,15 @@ function App() {
               </button>
             );
           })}
+          <a href="./spiel/#spielen" target="_blank" rel="noopener">
+            <Gamepad2 />
+            Spielen
+          </a>
+          <a href="./spiel/#regeln" target="_blank" rel="noopener">
+            <BookOpen />
+            Regeln
+          </a>
         </nav>
-        {layout.mascot && (
-          <img className="mascot" alt="ChessClue unicorn" src={layout.mascot} />
-        )}
         <button
           className="lock"
           aria-label="Lock"

@@ -854,3 +854,41 @@ figcaption {
   color: #52318e;
   font-weight: 600;
 }
+.brand-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  vertical-align: middle;
+  font-size: 0.92em;
+}
+.word .brand-line img {
+  height: 1.55em;
+  width: auto;
+}
+#sections a {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-weight: 600;
+  min-height: 48px;
+  color: inherit;
+  text-decoration: none;
+  padding: 10px 15px;
+  border-radius: 9px;
+}
+#sections a:hover {
+  background: #45375f;
+}
+#sections a svg {
+  width: 18px;
+  height: 18px;
+}
+@media (max-width: 370px) {
+  .brand-line {
+    font-size: 14px;
+    gap: 2px;
+  }
+  .word .brand-line img {
+    height: 1.3em;
+  }
+}

@@ -1,3 +1,4 @@
+import { Playful } from "./playful";
 import {
   faChessKing,
   faChessQueen,
@@ -76,6 +77,8 @@ export function Piece({
     white = piece === piece.toUpperCase();
   const icon = icons[key]?.icon;
   if (!icon) return null;
+  if (variant === "pals" || variant === "royal")
+    return <Playful piece={piece} royal={variant === "royal"} />;
   const fill = white ? "#fffef7" : "#202038",
     ink = white ? "#211d36" : "#fffef7";
   if (variant === "solid")

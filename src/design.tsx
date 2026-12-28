@@ -196,8 +196,20 @@ export function Design({
             >
               {
                 (de
-                  ? ["Klassisch", "Silhouette", "Facette"]
-                  : ["Classic", "Silhouette", "Facet"])[i]
+                  ? [
+                      "Klassisch",
+                      "Silhouette",
+                      "Facette",
+                      "Brettfreunde",
+                      "Zauberhof",
+                    ]
+                  : [
+                      "Classic",
+                      "Silhouette",
+                      "Facet",
+                      "Board buddies",
+                      "Magic court",
+                    ])[i]
               }
               <svg
                 viewBox="0 0 6 2"

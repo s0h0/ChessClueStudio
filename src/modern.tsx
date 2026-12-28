@@ -56,7 +56,8 @@ export function Rewards({
     >
       <rect
         x={-width}
-        y="-4.2"
+        data-score-band=""
+        y="-3.9"
         width={width}
         height="7.8"
         rx="3.9"
@@ -64,7 +65,9 @@ export function Rewards({
         fillOpacity=".52"
       />
       {Array.from({ length: count }, (_, i) => (
-        <Bulb key={i} x={-3.9 - i * 5} />
+        <g transform="translate(0 .55)" key={i}>
+          <Bulb x={-3.9 - i * 5} />
+        </g>
       ))}
       {!count && (
         <text
@@ -100,6 +103,7 @@ export function Wordmark({
         <image
           href={mascot}
           xlinkHref={mascot}
+          data-brand-icon=""
           x="0"
           y="-3.65"
           width="6.15"
@@ -123,13 +127,13 @@ export function Wordmark({
           fontSize="3.9"
           fontFamily="StudioTitle"
         >
-          <text y="1.37" fill="#2b174e">
+          <text y="1.84" fill="#2b174e">
             ChessClue
           </text>
-          <text y=".97" fill="#ffba52">
+          <text data-brand-name="" y="1.44" fill="#ffba52">
             Chess
           </text>
-          <text x="12.95" y=".97" fill="#fff">
+          <text x="12.95" y="1.44" fill="#fff">
             Clue
           </text>
         </g>

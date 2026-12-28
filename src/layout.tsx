@@ -1,3 +1,4 @@
+import unicorn from "./assets/unicorn.png?inline";
 import { Artwork, UnicornIcon } from "./illustration";
 import { deckCards } from "./order";
 import { Surface, Rewards, Wordmark, boardSpace } from "./modern";
@@ -162,36 +163,12 @@ export function face(
         ? "FRAGE"
         : "QUESTION";
   const modern = theme === "Modern";
-  if (modern) {
-    add(<Surface W={W} H={H} top={left + 5.55} accent={accent} back={back} />);
-    // Keep brand scale identical on every card, including a five-bulb edition.
-    const scoreWidth = 3 + 5 * 5;
-    const wordWidth = (mascot || !logo ? 8 : 1) + (logo ? 18 : 23);
-    const ratio = Math.min(0.68, span / (wordWidth + scoreWidth + 1));
-    add(
-      <g transform={`translate(${left} ${left + 2.88}) scale(${ratio})`}>
-        {!mascot && !logo && (
-          <g transform="translate(0 -3.55) scale(.285)">
-            <UnicornIcon />
-          </g>
-        )}
-        <Wordmark
-          x={mascot ? 0.8 : logo ? 0 : 8}
-          y={0}
-          mascot={mascot}
-          logo={logo}
-        />
-        <Rewards
-          right={span / ratio - 0.65}
-          y={0}
-          points={edition?.points}
-          action={!!c.action}
-        />
-      </g>,
-    );
-    y = left + 7.25;
-  } else {
+  const barBottom = left + 5.9;
+  if (modern)
+    add(<Surface W={W} H={H} top={barBottom} accent={accent} back={back} />);
+  else {
     add(<rect width={W} height={H} fill={paper} />);
+    add(<rect width={W} height={barBottom} fill={accent} />);
     if (club) {
       add(
         <rect
@@ -200,86 +177,54 @@ export function face(
           width={w - 2}
           height={h - 2}
           fill="none"
-          stroke={accent}
-          strokeWidth=".45"
+          stroke={detail}
+          strokeWidth=".38"
         />,
       );
       add(
         <path
-          d={`M${left} ${left + 6}h${span}m0 .8h-${span}`}
+          d={`M0 ${barBottom}H${W}m0 .55H0`}
           stroke={detail}
-          strokeWidth=".22"
+          strokeWidth=".2"
         />,
       );
     } else {
-      add(<rect width={W} height={left + 6} fill={accent} />);
-      if (fantasy) {
+      add(
+        <path
+          d={`M0 ${barBottom - 0.6}L${W / 2} ${barBottom + 0.75}L${W} ${barBottom - 0.6}v.7L${W / 2} ${barBottom + 1.45}L0 ${barBottom + 0.1}Z`}
+          fill="#e1ae55"
+        />,
+      );
+      for (const x of [b + 1.65, W - b - 1.65])
         add(
           <path
-            d={`M0 ${left + 5}H${W}v1L${W / 2} ${left + 8}L0 ${left + 6}Z`}
+            d={`M${x} ${barBottom + 2}v${H - left - barBottom - 5}m-1 0l1 2 1 -2 -1 -2 -1 2`}
+            stroke={detail}
+            strokeWidth=".28"
             fill={detail}
           />,
         );
-        for (const x of [b + 1.6, W - b - 1.6])
-          add(
-            <path
-              d={`M${x} ${left + 10}v${H - left * 2 - 15}m-1 0l1 2 1 -2 -1 -2 -1 2`}
-              stroke={detail}
-              strokeWidth=".28"
-              fill={detail}
-            />,
-          );
-      }
     }
-    add(
-      <rect
-        x={left}
-        y={left}
-        width="1.25"
-        height="3.9"
-        rx=".55"
-        fill={d?.color || ink}
-        stroke={club ? accent : paper}
-        strokeWidth=".25"
-      />,
-    );
-    text(
-      d?.name || "No deck",
-      2.85,
-      club ? accent : "#ffffff",
-      left + 2.6,
-      span - 17,
-      true,
-    );
-    if (y > left + 6) overflow = true;
-    add(
-      <rect
-        x={right - 13}
-        y={left}
-        width="13"
-        height="4.9"
-        rx={club ? 0.4 : 2.45}
-        fill={club ? accent : paper}
-      />,
-    );
-    add(
-      <text
-        x={right - 6.5}
-        y={left + 3.45}
-        fontFamily="StudioTitle"
-        fontSize="2.55"
-        textAnchor="middle"
-        fill={club ? paper : accent}
-      >
-        {c.action
-          ? "ACT"
-          : (edition?.points ?? "?") +
-            (de ? " Pkt" : edition?.points === 1 ? " pt" : " pts")}
-      </text>,
-    );
-    y = left + 10;
-    text(side, 2.2, accent, left, span, true);
   }
+  // All three elements share the centreline within the print-safe title band.
+  const icon = mascot ?? (logo ? undefined : unicorn);
+  const ratio = Math.min(0.68, span / ((icon ? 8 : 1) + (logo ? 18 : 23) + 29));
+  const mid = left + 4 * ratio;
+  add(
+    <g
+      data-card-header=""
+      transform={`translate(${left} ${mid}) scale(${ratio})`}
+    >
+      <Wordmark x={0} y={0} mascot={icon} logo={logo} />
+      <Rewards
+        right={span / ratio}
+        y={0}
+        points={edition?.points}
+        action={!!c.action}
+      />
+    </g>,
+  );
+  y = left + (fantasy ? 8.3 : 7.6);
   const visual = back ? c.solutionVisual : c.visual;
   const feature =
     !visual && !c.front.length && !c.picture && !c.options.length && !back;
@@ -331,7 +276,7 @@ export function face(
     left,
     span,
     true,
-    modern,
+    true,
   );
   y += 1;
   const pic = back ? c.reverse : c.picture;
@@ -426,7 +371,7 @@ export function face(
   }
   c.hints.forEach((hint, i) => {
     if (!back && i >= c.visible) return;
-    if (modern && back && i < c.visible) return;
+    if (back && i < c.visible) return;
     const start = y,
       layer = elements.length;
     y += 0.58;
@@ -455,7 +400,7 @@ export function face(
     );
     y += 1.35;
   });
-  if (modern) {
+  {
     const footer = H - left - 4.25;
     if (boards.length) {
       const tail = elements.splice(tailStart);
@@ -563,81 +508,6 @@ export function face(
         </text>
       </g>,
     );
-  } else {
-    if (boards.length) {
-      const tail = elements.splice(tailStart);
-      const cols = boards.length > 1 ? 2 : 1,
-        rows = Math.ceil(boards.length / cols);
-      const available = H - left - 5.7 - y;
-      const sz = Math.max(
-        15,
-        Math.min(
-          cols === 1 ? (back ? 32 : 38) : 25,
-          (span - 2) / cols,
-          available / rows - 1,
-        ),
-      );
-      boards.forEach((board, i) =>
-        add(
-          <Diagram
-            style={p.layout.boardStyle}
-            board={board}
-            palette={palette}
-            key={i}
-            size={sz}
-            x={left + (span - cols * sz - cols + 1) / 2 + (i % cols) * (sz + 1)}
-            y={boardY + Math.floor(i / cols) * (sz + 1)}
-            stage={back ? 4 : c.visible}
-          />,
-        ),
-      );
-      const offset = rows * (sz + 1);
-      if (tail.length) add(<g transform={`translate(0 ${offset})`}>{tail}</g>);
-      y += offset;
-    }
-    if (y > H - left - 5.7 + 0.001) overflow = true;
-    add(
-      <path
-        d={`M${left} ${H - left - 5.7}h${span}`}
-        stroke={d?.color || ink}
-        strokeWidth=".25"
-      />,
-    );
-    if (logo) picture(logo, left, H - left - 5, 11, 5);
-    else
-      add(
-        <text
-          x={left}
-          y={H - left - 0.5}
-          fontSize="2.5"
-          fontFamily="StudioTitle"
-          fill={accent}
-        >
-          ChessClue
-        </text>,
-      );
-    if (mascot) picture(mascot, left + span - 4, H - left - 5, 4, 5);
-    if (!mascot) {
-      if (fantasy)
-        for (const x of [right - 8, right - 4.5, right - 1])
-          add(
-            <path
-              d={`M${x} ${H - left - 4}l1 1.8 -1 1.8 -1 -1.8Z`}
-              fill={detail}
-            />,
-          );
-      else
-        for (let i = 0; i < 10; i += 2)
-          add(
-            <rect
-              x={right - 8 + (i % 5) * 1.6}
-              y={H - left - 3.8 + Math.floor(i / 5) * 1.6}
-              width="1.6"
-              height="1.6"
-              fill={accent}
-            />,
-          );
-    }
   }
   if (deck === "basics" && edition) {
     const number = deckCards(p, deck).findIndex((item) => item.id === c.id) + 1;
@@ -645,12 +515,12 @@ export function face(
       add(
         <text
           data-sequence={number}
-          x={modern ? right - 6 : W / 2}
-          y={H - left - (modern ? 1.12 : 1.55)}
+          x={right - 6}
+          y={H - left - 1.12}
           fontFamily="StudioTitle"
           fontSize="2.35"
           fill={accent}
-          textAnchor={modern ? "end" : "middle"}
+          textAnchor="end"
         >
           {String(number).padStart(3, "0")}
         </text>,

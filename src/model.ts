@@ -141,7 +141,13 @@ const card = z.strictObject({
 });
 export type Card = z.infer<typeof card>;
 export const themes = ["Modern", "Club", "Fantasy"] as const;
-export const pieceStyles = ["classic", "solid", "facet"] as const;
+export const pieceStyles = [
+  "classic",
+  "solid",
+  "facet",
+  "pals",
+  "royal",
+] as const;
 const appearance = z.strictObject({
   pieces: z.enum(pieceStyles),
   light: color,

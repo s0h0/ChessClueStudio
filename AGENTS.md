@@ -7,3 +7,5 @@
 - Test orientation, square centers, arrows (including knight moves), highlights, text overflow, front/back pairing and print dimensions. Do not claim print readiness without manufacturer-specific preflight and proof.
 - Update TODO.md after work; update RELEASE_NOTES.md for user-visible changes. Record blockers and assumptions. Never mark unverified work complete.
 - Keep changes small, reviewable and documented; do not publish or deploy confidential content.
+
+- Read docs/CHESS_CONCEPT.md, docs/EXERCISE_TYPES.md and docs/OUTPUT_FORMATS.md before content, schema or renderer changes. Preserve stable objective/type IDs, explicit output capabilities and independent review. Treat future types as planned, not implemented.

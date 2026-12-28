@@ -28,7 +28,7 @@ Open decisions: manufacturer, card dimensions, authoritative dataset, artwork ri
 
 Beim Erstellen und Beitreten schlägt das Spiel einen zufälligen Fantasienamen vor. Das Kind kann ihn durch einen eigenen Spitznamen ersetzen und ein Bild wählen. Am Schluss zeigt eine Rangliste im Raum die Plätze, Punkte und richtigen Antworten. Gleichstände teilen einen Platz. Es braucht weder Konto noch App. Im privaten Raum gibt es keinen Chat, keine öffentliche Suche, keine Werbung und keine dauerhaften Profile. Ein sechsstelliger Zufallscode, ein kopierbarer Link und ein lokal erzeugter QR-Code führen zur gleichen Lobby. Teile die Einladung nur mit vertrauten Personen. Auf kleinen Displays stehen der aktuelle Schritt, große Tasten und das Brett im Mittelpunkt. Text ergänzt Farben und Symbole.
 
-Die Spielleitung wählt Modus, fünf oder zehn Aufgaben, Grundlagen, gemischte Aufgaben oder Taktik und gegebenenfalls ein Zeitlimit. Alle sehen die Regeln, die Verbindung und wer bereit ist. Änderungen erfordern erneute Zustimmung. Nach dem Start zählen alle gemeinsam von drei herunter. Jede Person bestätigt ein Feld. Bis zur Auflösung sehen andere nur, wer schon geantwortet hat. Erst danach erscheinen Punkte, Lösung und Begründung. Alle bestätigen den nächsten Schritt. Eine gemeinsame Auswertung zeigt richtige, falsche und fehlende Antworten je Runde. Wer Revanche wählt, stimmt im selben Raum für ein neues Spiel.
+Die Spielleitung wählt Modus, fünf oder zehn Aufgaben, Grundlagen, gemischte Aufgaben oder Taktik und gegebenenfalls ein Zeitlimit. Alle sehen die Regeln, die Verbindung und wer bereit ist. Änderungen erfordern erneute Zustimmung. Nach dem Start zählen alle gemeinsam von drei herunter. Die Auswahl eines Feldes gibt die Antwort sofort ab. Bis zur Auflösung sehen andere nur, wer schon geantwortet hat. Erst danach erscheinen Punkte, Lösung und Begründung. Alle bestätigen den nächsten Schritt. Eine gemeinsame Auswertung zeigt richtige, falsche und fehlende Antworten je Runde. Wer Revanche wählt, stimmt im selben Raum für ein neues Spiel.
 
 - Klassisch spielt zu zweit um Punkte. Die Aufgabenwerte reichen von eins bis fünf.
 - Blitz belohnt schnelle richtige Antworten mit einem Zusatzpunkt in der ersten Hälfte der Zeit.
@@ -45,3 +45,7 @@ Abnahme erfordert mobile Bedienung ohne horizontales Scrollen, Beitritt auf getr
 
 ## Authorized extension
 A separate Academy preview and automated quality audit now extend phase 1 under explicit owner instruction. The public web quiz remains separate. Accounts, schools, commercialization and other roadmap phases remain deferred. See [architecture](ARCHITECTURE.md).
+
+## Spielen im Studio
+
+Lernen, Spielen und Üben teilen sich die Studio-Navigation und bleiben über die öffentliche Spielseite erreichbar. Beim Wechsel bleibt das offene Kartenprojekt im Studio. Nur der Moduswähler zeigt die gestaltete Titelgrafik. Während einer Aufgabe stehen Frage und Brett oben, die Spielaktionen sind mit beschrifteten Symbolen erreichbar. Die erste Auswahl zählt sofort. Bei mehreren Zielfeldern wird die vollständige Auswahl gewertet. Pfeiltasten bewegen nur den Fokus. Enter oder Leertaste geben die Antwort ab. Die Live-Ansicht zeigt den Bearbeitungsstand pro Person, ohne vor der Auflösung Antworten oder neue Punkte zu verraten.

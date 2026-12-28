@@ -288,20 +288,19 @@ test("public trial handles a rotated board, multiple targets and blocking check"
   const button = (name: string) =>
     page.getByRole("button", { name, exact: false });
   await hit("b6");
-  await button("Prüfen").click();
   await expect(page.getByText(/Versuch es/)).toBeVisible();
-  await hit("c6");
-  await button("Prüfen").click();
+  await page.locator('[data-square="c6"]').focus();
+  await page.keyboard.press("Enter");
+  await expect(button("Nächste")).toBeFocused();
   await expect(page.getByText("Richtig!")).toBeVisible();
   await button("Nächste").click();
   await hit("c5");
-  await expect(button("Prüfen")).toBeDisabled();
+  await expect(button("Prüfen")).toHaveCount(0);
+  await expect(button("Nächste")).toHaveCount(0);
   await hit("f6");
-  await button("Prüfen").click();
   await expect(page.locator(".demo [data-to]")).toHaveCount(2);
   await button("Nächste").click();
   await hit("e2");
-  await button("Prüfen").click();
   await expect(page.getByText("Richtig!")).toBeVisible();
   await button("Noch einmal").click();
   await page.getByText("Regeln", { exact: true }).click();
@@ -337,10 +336,10 @@ test("numbered lessons, hint clearance and illustrated choice explanation", asyn
 test("menu, illustrated title bars and five piece sets", async ({ page }) => {
   await expect(
     page.getByRole("link", { name: "Spielen", exact: true }),
-  ).toHaveAttribute("href", "./spiel/#spielen");
+  ).toHaveAttribute("href", "#spielen");
   await expect(
     page.getByRole("link", { name: "Regeln", exact: true }),
-  ).toHaveAttribute("href", "./spiel/#regeln");
+  ).toHaveAttribute("href", "#regeln");
   await page.goto("/#design");
   await expect(page.locator("[data-set]")).toHaveCount(5);
   for (const set of ["pals", "royal"])
@@ -378,7 +377,6 @@ test("mobile solo and shared asynchronous result", async ({ page }) => {
   expect(stroke).toBeLessThan(0.1);
   for (let i = 0; i < 5; i++) {
     await arena.locator('[aria-label^="a1 "]').click();
-    await arena.getByText(/Antwort bestätigen/).click();
     await arena
       .getByText(i === 4 ? "Ergebnis" : "Weiter", { exact: true })
       .click();
@@ -391,4 +389,43 @@ test("mobile solo and shared asynchronous result", async ({ page }) => {
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(360);
+});
+test("Studio switches between play and Academy with the editor intact", async ({
+  page,
+}) => {
+  await page.getByText("New card").click();
+  const question = page.getByRole("textbox", { name: "Question", exact: true });
+  await question.fill("Keep my unsaved question");
+  const nav = page.locator("#sections");
+  await nav.getByText("Spielen", { exact: true }).click();
+  await expect(page.locator(".hero")).toBeVisible();
+  await page.getByText("Einzelspieler", { exact: true }).click();
+  await expect(page.locator(".hero")).toHaveCount(0);
+  await page.getByRole("button", { name: "Hinweis", exact: true }).click();
+  await expect(page.locator('.match [data-square][tabindex="0"]')).toHaveCount(
+    1,
+  );
+  await page.locator('.match [data-square="h1"]').focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.locator('.match [data-square="g1"]')).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.getByText("Weiter", { exact: true })).toBeFocused();
+  await expect(page.locator(".match [data-square]")).toHaveCount(0);
+  await expect(page.getByText(/Antwort bestätigen/)).toHaveCount(0);
+  await page.getByRole("button", { name: "Beenden", exact: true }).click();
+  await nav.getByText("Lernen", { exact: true }).click();
+  await expect(page.locator(".sky")).toBeVisible();
+  await page.getByLabel("Sprache / Language").selectOption("en");
+  await expect(page.locator(".academy")).toHaveAttribute("lang", "en");
+  await page.locator("[data-mission]").first().click();
+  await expect(page.locator(".lesson")).toBeVisible();
+  await nav.getByText("Lernen", { exact: true }).click();
+  await expect(page.locator(".sky")).toBeVisible();
+  await nav.getByText("Üben", { exact: true }).click();
+  await expect(page.locator(".academy")).toBeVisible();
+  await page.goBack();
+  await page.goBack();
+  await page.goBack();
+  await expect(question).toHaveValue("Keep my unsaved question");
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
 });

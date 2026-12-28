@@ -58,7 +58,6 @@ test("Academy only offers feedback on reveal and does not change progress", asyn
   await page.getByText("Next", { exact: true }).click();
   await expect(box).toHaveCount(0);
   await page.locator('[data-square="a8"]').click();
-  await page.getByText("Check", { exact: true }).click();
   const saved = await page.evaluate(() => JSON.stringify(localStorage));
   await box.getByRole("button", { name: "Comment" }).click();
   await box.getByRole("textbox").fill("Synthetic comment");
@@ -78,15 +77,15 @@ test("quiz and trial have separate feedback and explicit copy", async ({
       },
     }),
   );
-  await page.goto("/spiel/#spielen");
+  await page.goto("/spiel/#probieren");
   await page
     .locator("#probieren")
     .getByRole("button", { name: "Daumen hoch" })
     .click();
+  await page.getByRole("link", { name: "Spielen", exact: true }).click();
   await page.getByText("Einzelspieler", { exact: true }).click();
   const arena = page.locator("#spielen");
   await arena.locator('[aria-label^="a1 "]').click();
-  await arena.getByText(/Antwort bestätigen/).click();
   const up = arena.getByRole("button", { name: "Daumen hoch" });
   await expect(up).toHaveAttribute("aria-pressed", "false");
   await up.click();
@@ -110,12 +109,13 @@ test("Academy reset erases only Academy notes, not trial feedback", async ({
   await page.locator("[data-mission]").first().click();
   const down = page.getByRole("button", { name: "Daumen runter" });
   await down.click();
-  await page.getByText("Übersicht", { exact: false }).click();
+  await page.getByRole("button", { name: /zur Übersicht/ }).click();
   page.once("dialog", (d) => d.accept());
   await page.getByText("Fortschritt zurücksetzen").click();
   await page.locator("[data-mission]").first().click();
   await expect(down).toHaveAttribute("aria-pressed", "false");
   await page.getByRole("link", { name: "Spielen", exact: true }).click();
+  await page.getByRole("link", { name: "Probekarten" }).click();
   await expect(up).toHaveAttribute("aria-pressed", "true");
   await trial.getByRole("button", { name: "Kommentar" }).click();
   await expect(trial.getByRole("textbox")).toHaveValue("Probe");

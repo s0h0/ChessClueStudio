@@ -237,3 +237,43 @@
     width: 1%;
   }
 }
+
+.online .roster.progress-strip {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  margin: 8px 0;
+  gap: 6px;
+  padding-bottom: 3px;
+}
+.online .roster.progress-strip > div {
+  flex: 1 0 120px;
+  border-radius: 12px;
+  padding: 6px 9px;
+  font-size: 13px;
+}
+.online .roster.progress-strip b {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 15em;
+}
+.online .roster.progress-strip span {
+  font-size: 12px;
+}
+.online .roomline {
+  gap: 5px;
+}
+.online .roomline small {
+  margin-right: auto;
+  letter-spacing: 0.04em;
+}
+.online .roomline span {
+  font-size: 12px;
+}
+.online .match .demo {
+  margin-inline: auto;
+}
+.online .answer-summary,
+.online .match .controls [role="status"] {
+  font-size: 14px;
+}

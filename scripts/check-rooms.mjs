@@ -93,28 +93,30 @@ try {
         await p.locator('.online [data-square="h1"]').focus();
         await p.keyboard.press("ArrowRight");
         assert.equal(
-          await p.evaluate(() =>
-            document.activeElement.getAttribute("data-square"),
-          ),
+          await p
+            .locator(".online")
+            .evaluate((el) =>
+              el.getRootNode().activeElement?.getAttribute("data-square"),
+            ),
           "g1",
         );
         await p.keyboard.press("Enter");
-        await p.keyboard.press("Tab");
-        assert.equal(
-          await p.evaluate(() => document.activeElement.innerText),
-          "g1 bestätigen",
-        );
-      }
-      await p.locator('.online [aria-label^="a1 "]').click();
-      await btn(p, "a1 bestätigen").click();
+      } else await p.locator('.online [aria-label^="a1 "]').click();
       if (p === host) {
-        await btn(host, "Antwort gesendet").waitFor();
+        await host.locator(".match").getByText("Antwort gesendet").waitFor();
+        await guest
+          .locator(
+            '.progress-strip > div:first-child progress[value="' +
+              (i + 1) +
+              '"]',
+          )
+          .waitFor();
         assert.equal(await guest.getByText(/Lösung ·/).count(), 0);
         if (i === 1 && process.env.DROP) {
           await guest.evaluate(() => window.roomSocket.close());
           await guest.getByText(/Verbindung unterbrochen/).waitFor();
           await guest.getByText("Verbunden", { exact: true }).waitFor();
-          await btn(host, "Antwort gesendet").waitFor();
+          await host.locator(".match").getByText("Antwort gesendet").waitFor();
         }
         if (!i && process.env.RELOAD) {
           await guest.reload();

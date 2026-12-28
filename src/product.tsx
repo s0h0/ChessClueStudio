@@ -6,15 +6,14 @@ const Academy = lazy(() =>
 import { Arena } from "./arena";
 import unicorn from "./assets/unicorn.png";
 import { useEffect, useState } from "react";
-import { createRoot } from "react-dom/client";
-import { ArrowRight, Lightbulb, BookOpen, RotateCcw } from "lucide-react";
-import { Diagram } from "./board";
+
+import { ArrowRight, Lightbulb, BookOpen, RotateCcw, X } from "lucide-react";
+import { PlayBoard } from "./PlayBoard";
 import { empty, scene } from "./model";
 import { samples } from "./samples";
 import { face } from "./layout";
 import "@fontsource/inter/400.css";
 import "@fontsource/inter/700.css";
-import "./product.css";
 
 import { puzzles, trialBoard, trialMarks } from "./trial";
 const palette = empty().layout.palette;
@@ -29,11 +28,17 @@ function Try() {
 
   const choose = (s: string) => {
     if (!done) {
-      check("");
-      set(
-        picked.includes(s)
-          ? picked.filter((v) => v !== s)
-          : [...picked, s].slice(-t.targets.length),
+      const current = result === "retry" ? [] : picked;
+      const fields = current.includes(s)
+        ? current.filter((v) => v !== s)
+        : [...current, s];
+      set(fields);
+      check(
+        fields.length < t.targets.length
+          ? ""
+          : t.targets.every((v) => fields.includes(v))
+            ? "ok"
+            : "retry",
       );
     }
   };
@@ -41,13 +46,21 @@ function Try() {
   return (
     <section id="probieren" className="try">
       <div>
+        <a
+          href="#spielen"
+          aria-label="Beenden"
+          title="Beenden"
+          className="play-icon trial-exit"
+        >
+          <X />
+        </a>
         <small>
           Probekarte {index + 1} / 3 · {t.name}
         </small>
         <h2>{t.q}</h2>
         <p>
           {index === 1
-            ? "Wähle zwei besetzte Felder."
+            ? "Wähle zwei besetzte Felder. Das zweite Feld schließt die Antwort ab."
             : "Wähle ein Feld auf dem Brett."}{" "}
           {index < 2 ? "Vereinfachtes Übungsbild." : "Weiß am Zug."}
         </p>
@@ -55,24 +68,20 @@ function Try() {
           {!done && (
             <>
               <button
-                className="cta"
-                disabled={picked.length !== t.targets.length}
-                onClick={() =>
-                  check(
-                    t.targets.every((s) => picked.includes(s)) ? "ok" : "retry",
-                  )
-                }
+                className="play-icon"
+                aria-label="Tipp"
+                title="Tipp"
+                aria-pressed={hint}
+                onClick={() => show(!hint)}
               >
-                Prüfen {picked.join(", ")}
-              </button>
-              <button aria-pressed={hint} onClick={() => show(!hint)}>
-                <Lightbulb size={18} /> Tipp
+                <Lightbulb />
               </button>
               <button onClick={() => check("show")}>Auflösen</button>
             </>
           )}
           {done && (
             <button
+              autoFocus
               className="cta"
               onClick={() => {
                 set([]);
@@ -109,11 +118,11 @@ function Try() {
         viewBox="-.72 -.03 8.78 8.78"
         aria-label="Übungsbrett"
       >
-        <Diagram
+        <PlayBoard
+          key={index}
           board={board}
           palette={palette}
-          select={choose}
-          externalCoordinates
+          select={done ? undefined : choose}
         />
       </svg>
     </section>
@@ -173,11 +182,11 @@ function Rules() {
       </p>
       <h3>Solo und schnelles Duell</h3>
       <p>
-        Spiele fünf Aufgaben allein oder zu zweit. Tippe auf ein Feld und
-        bestätige deine Wahl. Jede richtige Antwort bringt so viele Punkte wie
-        die Rundennummer. Im Live-Duell sehen beide dieselben Aufgaben. Die
-        Lösung erscheint nach beiden Antworten. Wer mehr Punkte sammelt,
-        gewinnt. Bei Gleichstand teilt ihr den Sieg.
+        Spiele fünf Aufgaben allein oder zu zweit. Tippe auf ein Feld. Die erste
+        Wahl zählt sofort. Jede richtige Antwort bringt so viele Punkte wie die
+        Rundennummer. Im Live-Duell sehen beide dieselben Aufgaben. Die Lösung
+        erscheint nach beiden Antworten. Wer mehr Punkte sammelt, gewinnt. Bei
+        Gleichstand teilt ihr den Sieg.
       </p>
       <p>
         Für ein Duell zu unterschiedlichen Zeiten spielt eine Person zuerst
@@ -233,14 +242,12 @@ function Rules() {
   );
 }
 const p = samples();
-function Product() {
+function Product({ route, embedded }: { route: string; embedded: boolean }) {
   const [, render] = useState(false);
   useEffect(() => {
     Promise.all(
       ["Studio", "StudioTitle"].map((f) => document.fonts.load("16px " + f)),
     ).then(() => render(true));
-    if (location.hash)
-      document.getElementById(location.hash.slice(1))?.scrollIntoView();
   }, []);
   return (
     <>
@@ -257,57 +264,75 @@ function Product() {
         </a>
       </header>
       <main id="start">
-        <section className="hero">
-          <div>
-            <small>Das Schachkartenspiel</small>
-            <h1>
-              Ein Brett.
-              <br />
-              <em>Viele Ideen.</em>
-            </h1>
+        {route === "#probieren" ? (
+          <Try />
+        ) : route === "#regeln" ? (
+          <Rules />
+        ) : route === "#kaufen" ? (
+          <section id="kaufen">
+            <small>Die gedruckte Ausgabe</small>
+            <h2>Schach für den Spieltisch</h2>
             <p>
-              Wer entdeckt die Gabel? Wer rettet den König? Knackt kleine
-              Schachrätsel am Küchentisch, im Verein oder unterwegs.
+              Frage vorn, Erklärung hinten. Spielt mit verschiedenen
+              Schwierigkeitsstufen und sammelt gemeinsam oder gegeneinander
+              Punkte. Ein zusätzliches Schachbrett braucht ihr dafür nicht.
             </p>
-            <a className="cta" href="#spielen">
-              Jetzt spielen <ArrowRight />
-            </a>
-            <p className="info">2–6 Personen · ab 5 Runden · auch solo</p>
-          </div>
-          <div className="pack" aria-hidden="true">
-            {[true, false].map((side) => (
-              <div key={String(side)}>
-                {face(p.cards[5], p, "de", "basics", side).svg}
-              </div>
-            ))}
-          </div>
-        </section>
-        <Arena />
-        <Try />
-        <section id="kaufen">
-          <small>Die gedruckte Ausgabe</small>
-          <h2>Schach für den Spieltisch</h2>
-          <p>
-            Frage vorn, Erklärung hinten. Spielt mit verschiedenen
-            Schwierigkeitsstufen und sammelt gemeinsam oder gegeneinander
-            Punkte. Ein zusätzliches Schachbrett braucht ihr dafür nicht.
-          </p>
-          <strong>Noch nicht erhältlich</strong>
-          <p>
-            Die Karten im Format 63 × 88 mm werden zurzeit getestet. Preis und
-            Verkaufsstart stehen noch nicht fest.
-          </p>
-        </section>
-        <Rules />
+            <strong>Noch nicht erhältlich</strong>
+            <p>
+              Die Karten im Format 63 × 88 mm werden zurzeit getestet. Preis und
+              Verkaufsstart stehen noch nicht fest.
+            </p>
+          </section>
+        ) : (
+          <Arena
+            key={route}
+            welcome={
+              <>
+                <section className="hero">
+                  <div>
+                    <small>Das Schachkartenspiel</small>
+                    <h1>
+                      Ein Brett.
+                      <br />
+                      <em>Viele Ideen.</em>
+                    </h1>
+                    <p>
+                      Wer entdeckt die Gabel? Wer rettet den König? Knackt
+                      kleine Schachrätsel am Küchentisch, im Verein oder
+                      unterwegs.
+                    </p>
+
+                    <p className="info">1–8 Personen · 5 oder 10 Runden</p>
+                  </div>
+                  <div className="pack" aria-hidden="true">
+                    {[true, false].map((side) => (
+                      <div key={String(side)}>
+                        {face(p.cards[5], p, "de", "basics", side).svg}
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              </>
+            }
+          />
+        )}
       </main>
-      <footer>
-        <a href="#start">ChessClue ↑</a>
-        <a href="../#modern">Card Studio</a>
-      </footer>
+      {!embedded && (
+        <footer>
+          <a href="#start">ChessClue ↑</a>
+          <a href="../#modern">Card Studio</a>
+        </footer>
+      )}
     </>
   );
 }
-function Website() {
+function Routes({
+  embedded,
+  mapRequest,
+}: {
+  embedded: boolean;
+  mapRequest: number;
+}) {
   const [route, set] = useState(location.hash);
   useEffect(() => {
     function sync() {
@@ -316,16 +341,29 @@ function Website() {
     window.addEventListener("hashchange", sync);
     return () => window.removeEventListener("hashchange", sync);
   }, []);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [route]);
   return route === "#learn" || route === "#train" ? (
     <Suspense fallback={<p role="status">ChessClue Academy …</p>}>
-      <Academy train={route === "#train"} />
+      <Academy train={route === "#train"} mapRequest={mapRequest} />
     </Suspense>
   ) : (
-    <Product />
+    <Product route={route} embedded={embedded} />
   );
 }
-createRoot(document.getElementById("game")!).render(
-  <FeedbackSession>
-    <Website />
-  </FeedbackSession>,
-);
+export function Website({
+  embedded = false,
+  mapRequest = 0,
+}: {
+  embedded?: boolean;
+  mapRequest?: number;
+}) {
+  return (
+    <FeedbackSession>
+      <div className={embedded ? "game-app embedded" : "game-app"}>
+        <Routes embedded={embedded} mapRequest={mapRequest} />
+      </div>
+    </FeedbackSession>
+  );
+}

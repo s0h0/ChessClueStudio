@@ -4,11 +4,20 @@ import { audit } from "./quality/audit";
 import unicorn from "./assets/unicorn.png?inline";
 import { deckCards, reopenRenumbered } from "./order";
 import { storeVault, readVault } from "./storage";
-import { useRef, useState, useEffect, type ReactNode } from "react";
+import {
+  lazy,
+  Suspense,
+  useRef,
+  useState,
+  useEffect,
+  type ReactNode,
+} from "react";
 import { Design } from "./design";
 import { createRoot } from "react-dom/client";
 import {
   Gamepad2,
+  GraduationCap,
+  Dumbbell,
   Layers,
   LayoutGrid,
   BookOpen,
@@ -85,7 +94,30 @@ function historyURL(hash: string) {
     location.pathname + location.search + hash,
   );
 }
+const StudioPlay = lazy(() => import("./StudioPlay"));
+function playRoute() {
+  return /^#(spielen(?:\/.*)?|learn|train|probieren|regeln|start|kaufen)$/.test(
+    location.hash,
+  )
+    ? location.hash
+    : "";
+}
 function App() {
+  const [play, openPlay] = useState(playRoute);
+  const [mapRequest, requestMap] = useState(0);
+  useEffect(() => {
+    function switchArea() {
+      const route = playRoute();
+      openPlay(route);
+      if (route) {
+        password("");
+        expand(false);
+        window.scrollTo(0, 0);
+      }
+    }
+    window.addEventListener("hashchange", switchArea);
+    return () => window.removeEventListener("hashchange", switchArea);
+  }, []);
   const clearFeedback = useClearFeedback();
   const [expanded, expand] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -154,6 +186,10 @@ function App() {
     active = p.decks.find((d) => d.id === deck) || p.decks[0];
   const card = p.cards.find((c) => c.id === id);
   function nav(i: number) {
+    if (play) {
+      openPlay("");
+      historyURL("");
+    }
     password("");
     if (expanded) closeMenu();
     if (i === 6 || ["#design", "#modern"].includes(location.hash))
@@ -1026,13 +1062,38 @@ function App() {
           aria-label="Studio"
           className={expanded ? "expanded" : ""}
         >
+          {(
+            [
+              ["#learn", "Lernen", GraduationCap],
+              ["#spielen", "Spielen", Gamepad2],
+              ["#train", "Üben", Dumbbell],
+              ["#regeln", "Regeln", BookOpen],
+            ] as const
+          ).map(([href, label, Icon]) => (
+            <a
+              key={href}
+              href={href}
+              aria-current={play.split("/")[0] === href ? "page" : undefined}
+              onClick={() => {
+                if (
+                  location.hash === href &&
+                  (href === "#learn" || href === "#train")
+                )
+                  requestMap((v) => v + 1);
+                expand(false);
+              }}
+            >
+              <Icon />
+              {label}
+            </a>
+          ))}
           {tabs.map((t, i) => {
             const Icon = icons[i];
             return (
               <button
                 key={t}
-                aria-current={tab === i && !card ? "page" : undefined}
-                className={tab === i ? "active" : ""}
+                aria-current={!play && tab === i && !card ? "page" : undefined}
+                className={!play && tab === i ? "active" : ""}
                 onClick={() => nav(i)}
               >
                 <Icon />
@@ -1040,15 +1101,6 @@ function App() {
               </button>
             );
           })}
-          <a href="./spiel/#learn">Academy · Beta</a>
-          <a href="./spiel/#spielen" target="_blank" rel="noopener">
-            <Gamepad2 />
-            Spielen
-          </a>
-          <a href="./spiel/#regeln" target="_blank" rel="noopener">
-            <BookOpen />
-            Regeln
-          </a>
         </nav>
         <button
           className="lock"
@@ -1073,31 +1125,43 @@ function App() {
           <span>Lock</span>
         </button>
       </aside>
-      <main inert={busy}>
-        <header>
-          <div>
-            {card && (
-              <button onClick={() => nav(tab)}>
-                <ArrowLeft />
-                {tabs[tab]}
-              </button>
-            )}
-            <h1>{title}</h1>
-          </div>
-          {tools}
-        </header>
-        {dirty && (
-          <button className="unsaved" onClick={() => nav(5)}>
-            Unsaved changes · Save in Workspace
-          </button>
-        )}
-        {note && (
-          <p role="status" className="panel">
-            {note}
-          </p>
-        )}
-        {body}
-      </main>
+      {play ? (
+        <Suspense
+          fallback={
+            <div className="studio-play" role="status">
+              ChessClue …
+            </div>
+          }
+        >
+          <StudioPlay mapRequest={mapRequest} />
+        </Suspense>
+      ) : (
+        <main inert={busy}>
+          <header>
+            <div>
+              {card && (
+                <button onClick={() => nav(tab)}>
+                  <ArrowLeft />
+                  {tabs[tab]}
+                </button>
+              )}
+              <h1>{title}</h1>
+            </div>
+            {tools}
+          </header>
+          {dirty && (
+            <button className="unsaved" onClick={() => nav(5)}>
+              Unsaved changes · Save in Workspace
+            </button>
+          )}
+          {note && (
+            <p role="status" className="panel">
+              {note}
+            </p>
+          )}
+          {body}
+        </main>
+      )}
       {busy && <div className="busy">Working locally…</div>}
     </>
   );

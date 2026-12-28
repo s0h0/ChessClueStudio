@@ -914,3 +914,21 @@ figcaption {
 .qa td {
   padding: 6px;
 }
+
+.studio-play {
+  margin-left: 212px;
+  min-height: 100dvh;
+  background: #faf9f5;
+}
+#sections a[aria-current="page"] {
+  background: #6845ad;
+}
+#sections a:last-of-type {
+  border-bottom: 1px solid #ffffff30;
+  margin-bottom: 8px;
+}
+@media (max-width: 1000px) {
+  .studio-play {
+    margin-left: 0;
+  }
+}

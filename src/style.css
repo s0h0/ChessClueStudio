@@ -847,3 +847,10 @@ figcaption {
     padding: 6px;
   }
 }
+.product-link {
+  display: block;
+  width: fit-content;
+  margin: 0 0 16px;
+  color: #52318e;
+  font-weight: 600;
+}

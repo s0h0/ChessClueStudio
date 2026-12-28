@@ -273,3 +273,35 @@ test("piece and colour comparison previews trim and applies to print", async ({
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(320);
 });
+test("public trial handles a rotated board, multiple targets and blocking check", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto("/spiel/#probieren");
+  const hit = async (s: string) =>
+    page.locator('.demo [aria-label^="' + s + ' "]').click();
+  const button = (name: string) =>
+    page.getByRole("button", { name, exact: false });
+  await hit("b6");
+  await button("Prüfen").click();
+  await expect(page.getByText(/Versuch es/)).toBeVisible();
+  await hit("c6");
+  await button("Prüfen").click();
+  await expect(page.getByText("Richtig!")).toBeVisible();
+  await button("Nächste").click();
+  await hit("c5");
+  await expect(button("Prüfen")).toBeDisabled();
+  await hit("f6");
+  await button("Prüfen").click();
+  await expect(page.locator(".demo [data-to]")).toHaveCount(2);
+  await button("Nächste").click();
+  await hit("e2");
+  await button("Prüfen").click();
+  await expect(page.getByText("Richtig!")).toBeVisible();
+  await button("Noch einmal").click();
+  await page.getByText("Regeln", { exact: true }).click();
+  await expect(page.locator("#regeln details")).toHaveCount(5);
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(360);
+});

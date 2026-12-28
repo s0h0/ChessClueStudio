@@ -55,6 +55,16 @@ export function Design({
   const names = de ? ["Modern", "Schachclub", "Fantasie"] : themes;
   return (
     <section className="design" id="card-view" tabIndex={-1}>
+      <a
+        className="product-link"
+        href="./spiel/"
+        target="_blank"
+        rel="noopener"
+      >
+        {de
+          ? "Kartenspiel ausprobieren · Regeln ↗"
+          : "Try the cards · Rules (DE) ↗"}
+      </a>
       <div className="chooser">
         <div className="picker">
           <button aria-label="Previous card" onClick={() => move(-1)}>

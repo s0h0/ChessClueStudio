@@ -88,10 +88,16 @@ function App() {
   const [p, set] = useState<Project>(initial),
     [history, remember] = useState<Project[]>([]),
     [tab, go] = useState(
-      p.cards.length ? (location.hash === "#design" ? 6 : 0) : 5,
+      p.cards.length
+        ? ["#design", "#modern"].includes(location.hash)
+          ? 6
+          : 0
+        : 5,
     ),
     [id, pick] = useState(""),
-    [language, choose] = useState(location.hash === "#design" ? "de" : "en"),
+    [language, choose] = useState(
+      ["#design", "#modern"].includes(location.hash) ? "de" : "en",
+    ),
     [text, search] = useState(""),
     [kind, filter] = useState("All types"),
     [sort, order] = useState("Studio order"),
@@ -123,7 +129,7 @@ function App() {
   }, [dirty]);
   useEffect(() => {
     function onRoute() {
-      if (location.hash === "#design" && p.cards.length) {
+      if (["#design", "#modern"].includes(location.hash) && p.cards.length) {
         go(6);
         pick("");
         password("");
@@ -142,8 +148,8 @@ function App() {
   function nav(i: number) {
     password("");
     if (expanded) closeMenu();
-    if (i === 6 || location.hash === "#design")
-      historyURL(i === 6 ? "#design" : "");
+    if (i === 6 || ["#design", "#modern"].includes(location.hash))
+      historyURL(i === 6 ? "#modern" : "");
     go(i);
     pick("");
     tell("");

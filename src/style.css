@@ -748,3 +748,38 @@ figcaption {
     padding: 0 10px;
   }
 }
+.modern-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 3vw, 48px);
+  max-width: 935px;
+  margin: auto;
+  padding: 0 12px 40px;
+}
+.proof-card {
+  border-radius: 5%;
+  overflow: hidden;
+  box-shadow:
+    0 1px 1px #fff inset,
+    0 2px 2px #241a4220,
+    0 10px 24px #32185820,
+    0 26px 56px -28px #311b6255;
+}
+.proof-card svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.compare {
+  min-height: 44px;
+}
+@media (max-width: 680px) {
+  .modern-pair {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 0 2px 30px;
+  }
+  .compare {
+    width: 100%;
+  }
+}

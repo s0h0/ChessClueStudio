@@ -193,3 +193,28 @@ test("design comparison uses the same translated exercise across all themes", as
     }
   }
 });
+test("Modern gives diagrams the available area and repeats rewards on both sides", async ({
+  page,
+}) => {
+  await page.goto("/#modern");
+  const pair = page.locator(".modern-pair");
+  await expect(pair.locator("svg")).toHaveCount(2);
+  await page.evaluate(() => document.fonts.ready);
+  const sizes = await pair
+    .locator("[data-board-mm]")
+    .evaluateAll((nodes) =>
+      nodes.map((el) => Number(el.getAttribute("data-board-mm"))),
+    );
+  expect(sizes[0]).toBeGreaterThan(48);
+  expect(sizes[1]).toBeGreaterThan(40);
+  for (const [index, count] of [1, 2, 3, 1, 4, 5, 0].entries()) {
+    await page.getByLabel("Preview card").selectOption({ index });
+    for (const panel of await pair.locator(".proof-card").all()) {
+      await expect(panel.locator("[data-bulb]")).toHaveCount(count);
+    }
+  }
+  await page.setViewportSize({ width: 360, height: 800 });
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(360);
+});

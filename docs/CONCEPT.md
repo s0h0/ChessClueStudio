@@ -37,7 +37,7 @@ Die Spielleitung wählt Modus, fünf oder zehn Aufgaben, Grundlagen, gemischte A
 - Turnier ist ein simultaner Quizwettbewerb für drei bis acht Kinder mit gemeinsamer Rangliste und geteilten Plätzen.
 - Training gibt Tipps, lässt Zeit zum Erklären und zeigt den gemeinsamen Lernfortschritt ohne Siegerdruck.
 
-Aktuell bilden fünf öffentliche Übungsbilder die Grundlage. Zehn Runden nutzen auch Spiegelungen, engere Themen wiederholen Muster. Es handelt sich um ein Quiz, nicht um einen Nachweis von Lernzielen. Keine privaten Karten einbinden.
+Das klassische Kurzduell behält seine fünf Vorlagen. Räume verwenden den gemeinsamen Fragenpool. Es handelt sich um ein Quiz, nicht um einen Nachweis von Lernzielen. Keine privaten Karten einbinden.
 
 Ein eigener Spielserver verwaltet kurzlebige Räume, Zeit, bestätigte Antworten und Punkte. Nach einem Verbindungsverlust pausiert die Runde vorübergehend. Der Browser versucht automatisch, den Platz mit einem geheimen Sitzungsschlüssel wieder einzunehmen. Fehlermeldungen unterscheiden falschen Code, vollen Raum, unterbrochene Verbindung und abgelaufene Sitzung. Für statisches Hosting kann der Browser der Spielleitung die Raumlogik über PeerJS übernehmen. Dann muss er geöffnet bleiben und ist Vertrauensinstanz. Ein eigener PeerServer und TURN mit kurzlebigen Zugangsdaten unterstützen WebRTC in eingeschränkten Netzen. Der zentrale Spielbetrieb läuft unabhängig von WebRTC über WebSocket.
 
@@ -52,7 +52,7 @@ Lernen, Spielen und Üben teilen sich die Studio-Navigation und bleiben über di
 
 ## Gemeinsamer Fragenpool und Aufgabenvielfalt
 
-Nächste Produktpriorität. Academy, Einzelspieler und Mehrspieler sollen dieselben geprüften öffentlichen Aufgaben nutzen können. Die Auswahl richtet sich nach dem Lernziel oder der Partie. Das erste Ziel sind zehn unterschiedliche Aufgabenfamilien in jeder Zehnerrunde, auch bei Grundlagen und Taktik. Die bisherige Beschränkung auf fünf Vorlagen beschreibt den aktuellen Stand. Die folgenden Punkte sind geplant.
+Nächste Produktpriorität. Academy, Einzelspieler und Mehrspieler sollen dieselben geprüften öffentlichen Aufgaben nutzen können. Die Auswahl richtet sich nach dem Lernziel oder der Partie. Das erste Ziel sind zehn unterschiedliche Aufgabenfamilien in jeder Zehnerrunde, auch bei Grundlagen und Taktik. Die bisherige Beschränkung auf fünf Vorlagen beschreibt den aktuellen Stand. Die Beta setzt diese Aufgaben im freien Üben, der Entdeckerrunde und in Räumen um. Die fünf Vorlagen bleiben für alte Ergebnislinks und Kurzduelle erhalten.
 
 ### Was Kinder auf dem Brett tun können
 
@@ -95,10 +95,10 @@ Nächste Produktpriorität. Academy, Einzelspieler und Mehrspieler sollen diesel
 
 Zuerst Feldsuche, Figurenerkennung, Angriff, Deckung, Hindernisse und Gabeln mit eindeutigen Feldantworten gemeinsam nutzen. Danach Mehrfachauswahl, Zugausführung, Pfeile, Vergleich und Wahlfragen ergänzen. Zuletzt folgen mehrzügige Varianten, Gedächtnisaufgaben und gemeinsame Rollen. Die [Aufgabentypen](EXERCISE_TYPES.md) beschreiben die Umsetzung und Abnahme.
 
-Langfristiger Planwert sind **550 eigenständige Aufgabenfamilien**. Übersetzungen, Spiegelungen und Varianten erhöhen diesen Wert nicht. Jede Familie zählt einmal nach ihrem Hauptlernziel.
+Die Beta umfasst **550 Aufgabenfamilien** mit eigenen Stellungen oder Wissensfragen. Die Aufgaben verwenden wiederkehrende Muster. Übersetzungen, Spiegelungen und Varianten erhöhen diesen Wert nicht. Jede Familie zählt einmal nach ihrem Hauptlernziel.
 
 | Bereich | M01 | M02 | M03 | M04 | M05 | M06 | M07 | M08 | Wissen & Spaß |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Planwert | 60 | 90 | 60 | 60 | 100 | 40 | 50 | 40 | 50 |
 
-Die Verteilung ist ein Vorschlag für die Redaktion. Trainerprüfung und Erprobung mit Kindern stehen aus. Die Academy bleibt bis zur menschlichen Trainerfreigabe als Beta gekennzeichnet.
+Die Verteilung entspricht dem ersten technischen Stand. Trainerprüfung und Erprobung mit Kindern stehen aus. Die Academy bleibt bis zur menschlichen Trainerfreigabe als Beta gekennzeichnet.

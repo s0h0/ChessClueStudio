@@ -94,3 +94,8 @@ Record version, date, user-visible changes, fixes, known limitations and verific
 - A waiting host reconnects with the same invitation after a temporary signaling outage. Guests retry automatically before the first round. Closing the page still ends the invitation.
 ## Planning · shared question pool · unreleased
 - Prioritized variety across Academy practice, solo and multiplayer. The concept describes 16 task formats and five play ideas. This documentation update leaves playable content and scoring unchanged.
+
+## Shared discovery pool · unreleased beta
+- Explore 500 generated board exercises and 50 sourced knowledge questions through free practice, solo discovery and private rooms. The classic invitation format remains available.
+- Added team roles, attack diagrams, memory, counting, shortest paths, position comparisons, multiple-choice and branching mates. Five- and ten-question rounds draw distinct families.
+- Updated clients and room servers must use matching versions. The beta does not add mastery requirements. See [review results and outstanding human checks](docs/reviews/shared-pool.md).

@@ -1,3 +1,4 @@
+import { wording } from "./language.ts";
 import { z } from "zod";
 import Ajv from "ajv/dist/2020.js";
 import { Chess } from "chess.js";
@@ -369,6 +370,10 @@ export function issues(c: Card, p: Project) {
       ...c.hints,
       ...c.options.map((o) => o.text),
     ];
+    for (const field of fields) {
+      const warning = wording(l, field[l] || "");
+      if (warning) fail(warning);
+    }
     if (fields.some((t) => !t[l]?.trim())) fail("Missing text in " + l);
     if (
       new Set(c.options.map((o) => o.text[l]?.trim().toLowerCase())).size !==
@@ -410,12 +415,39 @@ export function issues(c: Card, p: Project) {
           )
         )
           fail("Inactive king in check");
-        if (c.move && b === c.front[0]) game.move(c.move);
+        if (c.move && b === c.front[0]) {
+          const move = game.move(c.move);
+          const arrows =
+            c.back[0]?.marks.filter((m) => m.role === "solution" && m.to) ?? [];
+          if (
+            arrows.length &&
+            !arrows.some(
+              (m) =>
+                m.from === move.from &&
+                m.to === move.to &&
+                (move.piece !== "n" || m.shape === "bent"),
+            )
+          )
+            fail("Solution arrow must show the recorded move");
+        }
       } catch {
         fail("Illegal position or solution move");
       }
     else if (!b.rule.trim()) fail("Specify teaching rule");
+    const seen = new Set<string>();
     for (const m of b.marks) {
+      const key = [m.from, m.to, m.shape, m.stage].join(":");
+      if (seen.has(key)) fail("Duplicate annotation");
+      seen.add(key);
+      if (
+        m.shape === "bent" &&
+        m.to &&
+        Math.abs(
+          (m.from.charCodeAt(0) - m.to.charCodeAt(0)) * (+m.from[1] - +m.to[1]),
+        ) !== 2
+      )
+        fail("Bent arrows need a knight jump");
+
       if (["circle", "square"].includes(m.shape) && m.to)
         fail("Unexpected annotation endpoint");
       if (["arrow", "bent"].includes(m.shape) && (!m.to || m.to === m.from))

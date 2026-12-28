@@ -20,7 +20,27 @@ export function line(from: string, to: string, black: boolean, bent: boolean) {
     [u, v] = center(to, black);
   const turn = Math.abs(x - u) > Math.abs(y - v) ? [u, y] : [x, v];
   const [a, b] = bent ? turn : [x, y];
+  // Keep the centreline for geometry checks. Shorten visible shafts at both pieces.
+  const dx = bent ? turn[0] - x : u - x,
+    dy = bent ? turn[1] - y : v - y;
+  const first = Math.hypot(dx, dy) || 1,
+    last = Math.hypot(u - a, v - b) || 1;
+  const ux = (u - a) / last,
+    uy = (v - b) / last;
+  const tip = [u - 0.24 * ux, v - 0.24 * uy];
+  const shaft =
+    "M" +
+    (x + (0.29 * dx) / first) +
+    " " +
+    (y + (0.29 * dy) / first) +
+    (bent ? " L" + turn.join(" ") : "") +
+    " L" +
+    (tip[0] - 0.2 * ux) +
+    " " +
+    (tip[1] - 0.2 * uy);
   return {
+    tip,
+    shaft,
     path:
       "M" +
       x +
@@ -45,6 +65,7 @@ export function Diagram({
   y = 0,
   size = 8,
   select,
+  externalCoordinates = false,
 }: {
   board: Board;
   palette: Project["layout"]["palette"];
@@ -54,6 +75,7 @@ export function Diagram({
   y?: number;
   size?: number;
   select?: (s: string) => void;
+  externalCoordinates?: boolean;
 }) {
   const black = b.orientation === "black",
     cells = squares(b.fen) || ".".repeat(64);
@@ -70,7 +92,7 @@ export function Diagram({
         return (
           <g key={s} transform={`translate(${u - 0.5} ${v - 0.5})`}>
             <rect width="1" height="1" fill={dark ? style.dark : style.light} />
-            {margins > 0 && u === 0.5 && (
+            {(margins > 0 || externalCoordinates) && u === 0.5 && (
               <text
                 x="-.38"
                 y=".66"
@@ -81,7 +103,7 @@ export function Diagram({
                 {s[1]}
               </text>
             )}
-            {margins > 0 && v === 7.5 && (
+            {(margins > 0 || externalCoordinates) && v === 7.5 && (
               <text
                 x=".5"
                 y="1.59"
@@ -92,7 +114,7 @@ export function Diagram({
                 {s[0]}
               </text>
             )}
-            {b.coordinates && select && (
+            {b.coordinates && select && !externalCoordinates && (
               <text x=".03" y=".19" fontSize=".18" fill="#192b30">
                 {s}
               </text>
@@ -108,14 +130,33 @@ export function Diagram({
           c = palette[m.role],
           l = line(m.from, m.to || m.from, black, m.shape === "bent");
         return (
-          <g key={i}>
+          <g key={i} data-role={m.role} data-from={m.from} data-to={m.to}>
+            <title>{[m.role, m.from, m.to].join(" ")}</title>
             {m.to ? (
               <>
-                <path d={l.path} fill="none" stroke={c} strokeWidth=".095" />
                 <path
-                  d="M0 0 L-.34 -.2 L-.34 .2Z"
+                  d={l.shaft}
+                  fill="none"
+                  stroke="white"
+                  strokeWidth=".16"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d={l.shaft}
+                  fill="none"
+                  stroke={c}
+                  strokeWidth=".1"
+                  strokeLinejoin="round"
+                  strokeDasharray={
+                    m.role === "candidate" ? ".18 .09" : undefined
+                  }
+                />
+                <path
+                  d="M0 0 L-.32 -.19 L-.32 .19Z"
                   fill={c}
-                  transform={`translate(${l.u} ${l.v}) rotate(${l.angle})`}
+                  stroke="white"
+                  strokeWidth=".025"
+                  transform={`translate(${l.tip.join(" ")}) rotate(${l.angle})`}
                 />
               </>
             ) : m.shape === "circle" ? (
@@ -125,7 +166,9 @@ export function Diagram({
                 r=".43"
                 stroke={c}
                 strokeWidth=".09"
-                fill="none"
+                strokeDasharray={m.role === "threat" ? ".14 .06" : undefined}
+                fill={c}
+                fillOpacity=".1"
               />
             ) : (
               <rect
@@ -135,19 +178,11 @@ export function Diagram({
                 height=".92"
                 stroke={c}
                 strokeWidth=".08"
-                fill="none"
+                strokeDasharray={m.role === "threat" ? ".14 .06" : undefined}
+                fill={c}
+                fillOpacity=".1"
               />
             )}
-            <rect
-              x={a + 0.08}
-              y={d + 0.16}
-              width=".41"
-              height=".3"
-              fill="#fff"
-            />
-            <text x={a + 0.09} y={d + 0.39} fill={c} fontSize=".21">
-              {m.role.slice(0, 2).toUpperCase()}
-            </text>
           </g>
         );
       })}

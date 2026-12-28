@@ -1,3 +1,4 @@
+import { storeVault, readVault } from "./storage";
 import { useRef, useState, useEffect, type ReactNode } from "react";
 import { Design } from "./design";
 import { createRoot } from "react-dom/client";
@@ -839,7 +840,7 @@ function App() {
                     !confirm("Replace the saved encrypted project?")
                   )
                     return;
-                  localStorage.setItem(vault, await seal(p, pass));
+                  await storeVault(vault, await seal(p, pass));
                   password("");
                   mark(false);
                 })
@@ -850,9 +851,7 @@ function App() {
             <button
               onClick={() =>
                 run(async () =>
-                  load(
-                    await openVault(localStorage.getItem(vault) || "", pass),
-                  ),
+                  load(await openVault(await readVault(vault), pass)),
                 )
               }
             >

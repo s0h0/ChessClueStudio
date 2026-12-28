@@ -75,7 +75,7 @@ export function samples() {
     ),
     l("The same square.", "Dasselbe Feld."),
     l(
-      "Both knights stand on d4. The board turned.",
+      "Both knights stand on d4. The board was rotated.",
       "Beide Springer stehen auf d4. Das Brett wurde gedreht.",
     ),
     3,
@@ -90,12 +90,12 @@ export function samples() {
     "image",
     "colors",
     l(
-      "What color is the top left tile?",
-      "Welche Farbe hat das Feld oben links?",
+      "What colour is the top left square in this cropped diagram?",
+      "Welche Farbe hat das Feld oben links im Bildausschnitt?",
     ),
     l("Dark.", "Dunkel."),
     l(
-      "The tiles alternate in both directions.",
+      "The square colours alternate in both directions.",
       "Die Felder wechseln in beiden Richtungen die Farbe.",
     ),
     1,
@@ -112,7 +112,10 @@ export function samples() {
     "knowledge",
     "terminology",
     l("What is a file in chess?", "Was ist eine Linie im Schach?"),
-    l("A vertical column.", "Eine senkrechte Spalte."),
+    l(
+      "Eight squares aligned vertically.",
+      "Acht Felder senkrecht übereinander.",
+    ),
     l(
       "The eight files are labeled a through h.",
       "Die acht Linien heißen a bis h.",

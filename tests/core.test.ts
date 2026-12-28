@@ -139,3 +139,105 @@ it("preserves v2 layouts and validates optional board appearance", () => {
   p.layout.boardStyle.dark = "url(external)";
   expect(() => parse(p)).toThrow();
 });
+import { wording } from "../src/language";
+import { legacyScene } from "../src/legacy";
+it("uses chess vocabulary in all translated content", () => {
+  for (const term of [
+    "Rows and columns",
+    "a vertical rank",
+    "the d-rank",
+    "horizontal file",
+  ])
+    expect(wording("en", term)).toBeTruthy();
+  for (const term of [
+    "Reihen und Spalten",
+    "die Spalte",
+    "senkrechte Reihe",
+    "die 4. Linie",
+    "a-Reihe",
+  ])
+    expect(wording("de", term)).toBeTruthy();
+  expect(
+    wording("de", "Auf der c-Linie und der vierten Reihe."),
+  ).toBeUndefined();
+  expect(wording("en", "On the c-file and the fourth rank.")).toBeUndefined();
+  const p = empty(),
+    c = create("choice");
+  for (const t of [
+    c.question,
+    c.answer,
+    c.explanation,
+    ...c.options.map((o) => o.text),
+    ...(c.hints = [{}]),
+  ]) {
+    t.en = "column";
+    expect(issues(c, p).some((e) => e.startsWith("EN ·"))).toBe(true);
+    t.en = "file";
+  }
+});
+it("sorts numeric master order stably and keeps the original fields", () => {
+  const p = fromRows([
+    [
+      "ID",
+      "Order",
+      "QuestionType",
+      "Difficulty",
+      "QuestionText",
+      "QuestionTextDE",
+      "AnswearText",
+      "AnswearTextDE",
+    ],
+    ...["10", "2", "2"].map((n, i) => [
+      String(i),
+      n,
+      "Diagram",
+      "1",
+      "Q",
+      "F",
+      "A",
+      "A",
+    ]),
+  ]);
+  expect(p.cards.map((c) => c.id)).toEqual(["1", "2", "0"]);
+  expect(p.cards[0].legacy?.Order).toBe("2");
+});
+it("maps highlights, bent arrows and rotated tips to their target squares", () => {
+  const b = legacyScene(
+    scene().fen,
+    "coordinates##b1x,c3x,orange,20,5",
+    "a1#dodgerblue#h8#indianred#",
+  );
+  expect(b.marks.map((m) => m.shape)).toEqual(["bent", "square", "square"]);
+  for (const black of [true, false])
+    for (let i = 0; i < 64; i++)
+      for (let j = 0; j < 64; j++) {
+        if (i === j) continue;
+        const [x, y] = center(square(i), black),
+          [u, v] = center(square(j), black);
+        const { tip, angle } = line(
+          square(i),
+          square(j),
+          black,
+          Math.abs((u - x) * (v - y)) === 2,
+        );
+        expect(Math.hypot(u - tip[0], v - tip[1])).toBeCloseTo(0.24);
+        expect(
+          (Math.atan2(v - tip[1], u - tip[0]) * 180) / Math.PI,
+        ).toBeCloseTo(angle);
+      }
+});
+it("flags misleading knight arrows and mismatched solution arrows", () => {
+  const c = create("diagram"),
+    p = empty();
+  c.front[0] = { ...scene("7k/8/8/8/3N4/8/8/K7 w - - 0 1"), kind: "playable" };
+  c.move = "Ne6";
+  c.back = [legacyScene(c.front[0].fen, "d4,e5,orange")];
+  c.back[0].marks[0].shape = "bent";
+  c.back[0].marks[0].role = "solution";
+  expect(issues(c, p)).toEqual(
+    expect.arrayContaining([
+      "Bent arrows need a knight jump",
+      "Solution arrow must show the recorded move",
+    ]),
+  );
+});

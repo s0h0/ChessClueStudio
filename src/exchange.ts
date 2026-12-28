@@ -1,12 +1,6 @@
+import { legacyScene } from "./legacy.ts";
 import Papa from "papaparse";
-import {
-  create,
-  empty,
-  parse,
-  scene,
-  type Card,
-  type Project,
-} from "./model.ts";
+import { create, empty, parse, type Card, type Project } from "./model.ts";
 import { openVault } from "./vault.ts";
 export function migrate(rows: string[][]) {
   const [header, ...data] = rows,
@@ -38,11 +32,31 @@ export function migrate(rows: string[][]) {
     c.objective = raw.Topic || "";
     c.difficulty = n;
     c.editions[0].level = n;
+    if (/^\d+$/.test(raw.Order)) c.editions[0].order = Number(raw.Order);
     c.editions[0].points = n;
     c.question = { en: raw.QuestionText, de: raw.QuestionTextDE };
     c.answer = { en: raw.AnswearText, de: raw.AnswearTextDE };
-    c.front = raw.QuestionFEN ? [scene(raw.QuestionFEN)] : [];
-    c.back = raw.AnswearFEN ? [scene(raw.AnswearFEN)] : [];
+    c.front = raw.QuestionFEN
+      ? [
+          legacyScene(
+            raw.QuestionFEN,
+            raw.QuestionArrow,
+            raw.QuestionFENcoloring,
+            raw.QuestionFenStyle,
+          ),
+        ]
+      : [];
+    c.back = raw.AnswearFEN
+      ? [
+          legacyScene(
+            raw.AnswearFEN,
+            raw.AnswerArrow,
+            raw.AnswearFENcoloring,
+            raw.AnswerFenStyle,
+            true,
+          ),
+        ]
+      : [];
     if (raw.QuestionOptions)
       c.options = raw.QuestionOptions.split("#").map((en, i) => ({
         id: String(i),
@@ -51,6 +65,10 @@ export function migrate(rows: string[][]) {
       }));
     p.cards.push(c);
   }
+  p.cards.sort(
+    (a, b) =>
+      (a.editions[0].order ?? Infinity) - (b.editions[0].order ?? Infinity),
+  );
   return parse(p);
 }
 export function csvRows(s: string) {

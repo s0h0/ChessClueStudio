@@ -352,10 +352,13 @@ export function face(
     const start = y,
       layer = elements.length;
     y += 1;
-    if (o.image) picture(o.image, left + 8, y, 8, 7);
+    const visual = o.image && /^(Bild|Diagram) \d+$/.test(o.text[lang]);
+    if (o.image)
+      picture(o.image, left + 8, y, visual ? span - 9 : 8, visual ? 10 : 7);
     const inset = o.image ? 17 : 9;
-    text(o.text[lang] || "", f * 0.94, ink, left + inset, span - inset - 1);
-    y = Math.max(y, start + (o.image ? 9 : 7.7));
+    if (!visual)
+      text(o.text[lang] || "", f * 0.94, ink, left + inset, span - inset - 1);
+    y = Math.max(y, start + (visual ? 12 : o.image ? 9 : 7.7));
     elements.splice(
       layer,
       0,

@@ -95,8 +95,19 @@ export function Piece({
           strokeLinejoin="round"
           fill={fill}
           stroke={ink}
-          strokeWidth={white ? 20 : 7}
+          strokeWidth={white ? 22 : 14}
         />
+        {key === "n" && <circle cx=".39" cy=".35" r=".035" fill={ink} />}
+        {key === "p" && (
+          <path
+            d="M.44 .31Q.45 .25 .51 .25"
+            fill="none"
+            stroke={ink}
+            strokeOpacity=".6"
+            strokeWidth=".03"
+            strokeLinecap="round"
+          />
+        )}
       </g>
     );
   const [outline, cut] = (variant === "classic" ? classic : facet)[key];

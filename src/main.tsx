@@ -15,6 +15,8 @@ import {
   Copy,
   Trash2,
   SlidersHorizontal,
+  Menu,
+  X,
 } from "lucide-react";
 import {
   create,
@@ -66,6 +68,12 @@ function approved(c: Card) {
   return c.approved && reviews.every((r) => c.checks.includes(r));
 }
 function App() {
+  const [expanded, expand] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+  function closeMenu() {
+    expand(false);
+    trigger.current?.focus({ preventScroll: true });
+  }
   const [p, set] = useState<Project>(initial),
     [history, remember] = useState<Project[]>([]),
     [tab, go] = useState(p.cards.length ? 0 : 5),
@@ -104,6 +112,7 @@ function App() {
   const card = p.cards.find((c) => c.id === id);
   function nav(i: number) {
     password("");
+    if (expanded) closeMenu();
     go(i);
     pick("");
     tell("");
@@ -573,7 +582,7 @@ function App() {
           trainer.
         </p>
         <div className="scroll">
-          <table>
+          <table className="coverage">
             <thead>
               <tr>
                 {[
@@ -606,18 +615,20 @@ function App() {
                       <td>{m}</td>
                       <td>{o || "—"}</td>
                       {levels.map((l) => (
-                        <td key={l}>
+                        <td key={l} data-title={"D" + l}>
                           {matches.filter((c) => c.difficulty === l).length ||
                             "·"}
                         </td>
                       ))}
-                      <td>
-                        {[...new Set(matches.map((c) => c.stage))].join(" ")}
+                      <td data-title="Stages">
+                        {[...new Set(matches.map((c) => c.stage))].join(" ") ||
+                          "—"}
                       </td>
-                      <td>
-                        {[...new Set(matches.map((c) => c.kind))].join(", ")}
+                      <td data-title="Formats">
+                        {[...new Set(matches.map((c) => c.kind))].join(", ") ||
+                          "—"}
                       </td>
-                      <td>
+                      <td data-title="Repeated prompts">
                         {matches.length -
                           new Set(matches.map((c) => c.question[lang])).size}
                       </td>
@@ -870,7 +881,22 @@ function App() {
     );
   return (
     <>
-      <aside inert={busy}>
+      <aside
+        inert={busy}
+        onKeyDown={(e) => {
+          if (expanded && e.key === "Escape") closeMenu();
+        }}
+      >
+        <button
+          ref={trigger}
+          className="menu"
+          aria-label="Menu"
+          aria-expanded={expanded}
+          aria-controls="sections"
+          onClick={() => expand(!expanded)}
+        >
+          {expanded ? <X /> : <Menu />}Menu
+        </button>
         <div className="word">
           {layout.logo ? (
             <img src={layout.logo} alt="ChessClue" />
@@ -879,12 +905,17 @@ function App() {
           )}
           <small>STUDIO</small>
         </div>
-        <nav>
+        <nav
+          id="sections"
+          aria-label="Studio"
+          className={expanded ? "expanded" : ""}
+        >
           {tabs.map((t, i) => {
             const Icon = icons[i];
             return (
               <button
                 key={t}
+                aria-current={tab === i && !card ? "page" : undefined}
                 className={tab === i ? "active" : ""}
                 onClick={() => nav(i)}
               >
@@ -899,6 +930,7 @@ function App() {
         )}
         <button
           className="lock"
+          aria-label="Lock"
           onClick={() => {
             if (!dirty || confirm("Lock and discard unsaved changes?")) {
               revokeDownloads();
@@ -914,7 +946,7 @@ function App() {
           }}
         >
           <Lock />
-          Lock
+          <span>Lock</span>
         </button>
       </aside>
       <main inert={busy}>

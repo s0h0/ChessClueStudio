@@ -51,7 +51,11 @@ test("mobile", async ({ page }) => {
     "Workspace",
     "Catalogue",
   ]) {
+    const menu = page.getByRole("button", { name: "Menu", exact: true });
+    await menu.click();
+    await expect(menu).toHaveAttribute("aria-expanded", "true");
     await page.locator("nav").getByText(label).click();
+    await expect(menu).toHaveAttribute("aria-expanded", "false");
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(390);

@@ -1,3 +1,5 @@
+import { SQUARES } from "chess.js";
+import { accepts, version } from "../src/pool/engine";
 import { describe, it, expect } from "vitest";
 import {
   Game,
@@ -17,6 +19,10 @@ import {
   type Action,
 } from "../src/online/game";
 import { Hub, type Message } from "../src/online/hub";
+function wrong(game: Game) {
+  const { e } = task(game.tasks[game.round]);
+  return SQUARES.find((s) => !accepts(e, s))!;
+}
 const profile = { name: "Fuchs", icon: 0 };
 function fixture(mode: Settings["mode"] = "Klassisch") {
   const game = new Game();
@@ -37,17 +43,31 @@ function fixture(mode: Settings["mode"] = "Klassisch") {
 describe("Online quiz", () => {
   for (const mode of Object.keys(rules) as Settings["mode"][])
     it(mode + " scores and rematches", () => {
-      const { game, all } = fixture(mode);
+      const { game, act, all } = fixture(mode);
       expect(game.players).toHaveLength(minimum(mode));
       for (let i = 0; i < 5; i++) {
         const current = game.view(3000).current;
-        all({ type: "answer", square: task(current).target }, 3500);
+        game.players.forEach((p) =>
+          act(
+            p.id,
+            {
+              type: "answer",
+              square:
+                mode === "Team"
+                  ? game.players.indexOf(p) % 2 === i % 2
+                    ? task(current).target.slice(0, 2)
+                    : task(current).target.slice(3)
+                  : task(current).target,
+            },
+            3500,
+          ),
+        );
         expect(game.phase).toBe("review");
         all({ type: "next" }, 4000);
       }
       expect(game.phase).toBe("result");
       expect(game.players[0].score).toBe(mode === "Blitz" ? 20 : 15);
-      if (mode === "Team") expect(game.goal).toBe(18);
+      if (mode === "Team") expect(game.goal).toBe(9);
       all({ type: "again" }, 5000);
       expect(game.phase).toBe("countdown");
       expect(game.players[0].history).toHaveLength(0);
@@ -55,13 +75,42 @@ describe("Online quiz", () => {
   it("keeps answers private and rejects duplicate or stale actions", () => {
     const { game, act, all } = fixture();
     const rev = game.revision;
-    act("h", { type: "answer", square: "a1" }, 3001);
-    expect(JSON.stringify(game.view(3001))).not.toContain("a1");
+    act(
+      "h",
+      {
+        type: "answer",
+        square: wrong(game),
+      },
+      3001,
+    );
+    expect(game.view(3001).players[0]).toMatchObject({
+      answered: true,
+      history: [],
+      score: 0,
+    });
+    expect(JSON.stringify(game.view(3001))).not.toContain(
+      JSON.stringify(wrong(game)),
+    );
     act("h", { type: "answer", square: task(game.tasks[0]).target }, 3002);
-    act("g", { type: "answer", square: "a1" }, 3003);
+    act(
+      "g",
+      {
+        type: "answer",
+        square: wrong(game),
+      },
+      3003,
+    );
     expect(game.players[0].score).toBe(0);
     all({ type: "next" }, 3004);
-    game.act("g", { type: "answer", square: "a1" }, 3005, rev);
+    game.act(
+      "g",
+      {
+        type: "answer",
+        square: wrong(game),
+      },
+      3005,
+      rev,
+    );
     expect(game.view(3005).players[1].answered).toBe(false);
   });
   it("pauses a timed round, resumes then expires unanswered attempts", () => {
@@ -82,7 +131,13 @@ describe("Online quiz", () => {
   it("ends survival at zero hearts", () => {
     const { game, all } = fixture("Überleben");
     for (let i = 0; i < 3; i++) {
-      all({ type: "answer", square: "a1" }, 3500);
+      all(
+        {
+          type: "answer",
+          square: wrong(game),
+        },
+        3500,
+      );
       all({ type: "next" }, 3501);
     }
     expect(game.phase).toBe("result");
@@ -104,16 +159,10 @@ describe("Online quiz", () => {
     expect(new Set(g.players.map((p) => p.name)).size).toBe(8);
     expect(g.join("last", profile, 0)).toBeTruthy();
   });
-  it("uses only the selected templates and alternates mirrors", () => {
+  it("shares ten different families in every topic", () => {
     for (const level of Object.keys(levels) as Settings["level"][]) {
       const v = deck({ ...defaults, count: 10, level });
-      for (const [i, t] of v.entries()) {
-        expect(levels[level]).toContain(t.index);
-        if (i >= levels[level].length)
-          expect(task(t).target).not.toBe(
-            task(v[i - levels[level].length]).target,
-          );
-      }
+      expect(new Set(v.map((t) => task(t).e.family)).size).toBe(10);
     }
   });
   it("reconnects one seat without disclosing tokens or accepting replaced sockets", () => {
@@ -124,6 +173,7 @@ describe("Online quiz", () => {
       profile,
       token: crypto.randomUUID(),
       create: true,
+      version,
     };
     expect(validCode(h.code)).toBe(true);
     const wire = () => ({
@@ -159,6 +209,7 @@ it("tells a displaced browser to stop reconnecting", () => {
     profile,
     token: crypto.randomUUID(),
     create: true,
+    version,
   };
   hub.attach(h, { send: (m) => messages.push(m), close: () => {} });
   hub.attach(h, { send: () => {}, close: () => {} });

@@ -1,6 +1,6 @@
 import { incoming } from "./protocol";
 import type { DataConnection, PeerOptions, Peer as Client } from "peerjs";
-import { Hub, type Hello, type Message, type Command } from "./hub";
+import { mismatch, Hub, type Hello, type Message, type Command } from "./hub";
 export const service = import.meta.env.VITE_ROOM_SERVER as string | undefined;
 const signal = import.meta.env.VITE_PEER_SERVER as string | undefined;
 async function options(): Promise<PeerOptions> {
@@ -118,6 +118,7 @@ export function connectRoom(
         )
           return lost("missing");
         const permitted = [
+          mismatch,
           "Dein Platz ist jetzt in einem anderen Tab geöffnet.",
           "Dieser Raum ist geschlossen.",
           "Die Partie läuft schon. Warte auf die nächste Einladung.",

@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
-import { Copy, Share2, Users, Wifi, Lightbulb, X } from "lucide-react";
-import { PlayBoard } from "../PlayBoard";
-import { empty, originalLook } from "../model";
+import { Copy, Share2, Users, Wifi, X } from "lucide-react";
+import { Question } from "../pool/Player";
+import { version, validResponse, betaPool } from "../pool/engine";
+import { teamRole } from "./game";
 import { connectRoom, service } from "./transport";
 import {
+  enough,
   generateName,
   nameLimit,
   validName,
@@ -29,7 +31,6 @@ import type { Hello } from "./hub";
 export const roomPrivacy = service
   ? "Der Spielserver sieht deine IP-Adresse und speichert den Spielstand vorübergehend."
   : "Die Spielleitung lässt diesen Tab offen. Bei WebRTC können Verbindungsdienste und Mitspielende deine IP-Adresse sehen.";
-const palette = empty().layout.palette;
 const title = (p: Profile) => icons[p.icon] + " " + p.name;
 function outcome(r: { square: string; points: number }) {
   return r.square
@@ -41,6 +42,7 @@ function recover(code: string): Hello | null {
   try {
     const h = JSON.parse(sessionStorage.getItem(storage(code)) || "null");
     if (
+      h?.version === version &&
       validCode(code) &&
       h?.code === code &&
       validProfile(h.profile) &&
@@ -49,6 +51,7 @@ function recover(code: string): Hello | null {
       /^[-a-f0-9]{36}$/.test(h.token)
     )
       return {
+        version,
         code,
         token: h.token,
         profile: h.profile,
@@ -65,6 +68,7 @@ function remember(code: string, h?: Hello) {
 }
 function newSession(profile: Profile, code?: string): Hello {
   return {
+    version,
     create: code === undefined,
     code: code ?? newCode(),
     token: crypto.randomUUID(),
@@ -114,6 +118,10 @@ export function Online({
     explain("");
     set(h);
   }
+  if (!betaPool.length)
+    return (
+      <p role="alert">Aufgaben werden geprüft. Bitte aktualisiere das Spiel.</p>
+    );
   if (session)
     return (
       <Room
@@ -296,7 +304,7 @@ function Options({ s, send }: { s: Snapshot; send: Send }) {
     <div className="panel">
       <div className="options">
         <label>
-          Schwierigkeit
+          Thema
           <select
             value={v.level}
             onChange={(e) =>
@@ -334,6 +342,11 @@ function Options({ s, send }: { s: Snapshot; send: Send }) {
         </label>
       </div>
       <p>{rules[v.mode]}</p>
+      {!enough(v) && (
+        <p role="alert">
+          Bitte wählt eine kürzere Runde oder ein anderes Thema.
+        </p>
+      )}
       <small>
         {minimum(v.mode)}
         {capacity(v.mode) > minimum(v.mode)
@@ -432,7 +445,10 @@ function Room({
   const host = me === s.players[0],
     all = s.players.every((p) => p.ready),
     mode = s.settings.mode;
-  const total = s.players.reduce((n, p) => n + p.score, 0);
+  const total =
+    mode === "Team" && s.settings.level === "Gemischt"
+      ? me.score
+      : s.players.reduce((n, p) => n + p.score, 0);
   const podium = leaderboard(s);
   const result = s.phase === "result",
     lobby = s.phase === "lobby",
@@ -648,7 +664,11 @@ function Room({
               {host ? (
                 <button
                   className="cta"
-                  disabled={!all || s.players.length < minimum(mode)}
+                  disabled={
+                    !enough(s.settings) ||
+                    !all ||
+                    s.players.length < minimum(mode)
+                  }
                   onClick={() => send({ type: "start" })}
                 >
                   Spiel starten
@@ -681,9 +701,9 @@ function Room({
               </>
             )}
             <p className="fine">
-              Wer die laufende Partie verlässt, beendet sie für alle. Bei zehn
-              Aufgaben oder einem einzelnen Thema wiederholen sich Übungsbilder,
-              teils gespiegelt.
+              Wer die laufende Partie verlässt, beendet sie für alle. Entdecken
+              mischt alle Formate. Team mit gemischtem Thema wechselt zwischen
+              Angriff und Abwehr.
             </p>
           </>
         )}
@@ -735,108 +755,42 @@ function Round({
   me: Snapshot["players"][number];
   send: Send;
 }) {
-  const [picked, pick] = useState(""),
-    [hint, show] = useState(false);
+  const [picked, pick] = useState("");
   const t = task(s.current),
     review = s.phase === "review",
     locked = review || me.answered || blocked || !!picked;
   useEffect(() => {
     if (blocked && !me.answered) pick("");
   }, [blocked, me.answered]);
-  const heading = useRef<HTMLHeadingElement>(null);
-  useEffect(() => {
-    heading.current?.focus({ preventScroll: true });
-  }, [review]);
-
-  const board = {
-    ...t.board,
-    marks: review
-      ? t.marks
-      : picked
-        ? [
-            {
-              from: picked,
-              shape: "square" as const,
-              role: "focus" as const,
-              stage: 0,
-            },
-          ]
-        : [],
-  };
+  const role = teamRole(s, me.id);
   return (
-    <div className="match">
-      <div>
-        <p className="score">
-          Runde {s.round + 1}/{s.settings.count} · {s.current.index + 1} P.{" "}
-          {s.remaining > 0 && " · " + s.remaining + " s"}
-        </p>
-        <h2
-          tabIndex={-1}
-          ref={heading}
-          aria-label={
-            review
-              ? "Lösung " + t.target + ". " + t.why
-              : "Runde " + (s.round + 1) + ". " + t.q
-          }
-        >
-          {t.q}
-        </h2>
-        <p className="fine">
-          {board.kind === "teaching" ? "Übungsbild" : "Weiß am Zug"}
-          <span className="keyhint">
-            {" "}
-            · Pfeiltasten zum Bewegen, Enter zum Antworten
-          </span>
-        </p>
-        {review ? (
-          <>
-            <p>
-              <strong>Lösung · {t.target}</strong> {t.why}
-            </p>
-            {s.players.map((p) => {
-              const r = p.history[s.round];
-              return (
-                <div key={p.id}>
-                  {title(p)} · {outcome(r)}
-                </div>
-              );
-            })}
-          </>
-        ) : (
-          s.settings.mode === "Training" &&
-          (hint ? (
-            <p>{t.hint}</p>
-          ) : (
-            <button
-              className="play-icon"
-              aria-label="Tipp zeigen"
-              title="Tipp zeigen"
-              onClick={() => show(true)}
-            >
-              <Lightbulb />
-            </button>
-          ))
-        )}
-      </div>
-      <svg
-        className="demo"
-        viewBox="-.72 -.03 8.78 8.78"
-        aria-label="Spielbrett"
-      >
-        <PlayBoard
-          board={board}
-          style={{ ...originalLook, pieces: "pals" }}
-          palette={palette}
-          select={
-            locked
-              ? undefined
-              : (square) => {
-                  pick(square);
-                  send({ type: "answer", square });
-                }
-          }
-        />
-      </svg>
+    <div className="match pool-match">
+      <p className="score">
+        Runde {s.round + 1}/{s.settings.count} · {s.current.index + 1} P.{" "}
+        {s.remaining > 0 && " · " + s.remaining + " s"}
+      </p>
+      <Question
+        e={t.e}
+        role={role}
+        lang="de"
+        locked={locked}
+        help={s.settings.mode === "Training"}
+        reveal={review ? me.history[s.round].square : undefined}
+        submit={(square) => {
+          if (!validResponse(t.e, square)) return;
+          pick(square);
+          send({ type: "answer", square });
+        }}
+      />
+      {review && (
+        <div>
+          {s.players.map((p) => (
+            <div key={p.id}>
+              {title(p)} · {outcome(p.history[s.round])}
+            </div>
+          ))}
+        </div>
+      )}
       <div className="controls">
         {review ? (
           <button
@@ -857,7 +811,7 @@ function Round({
               ? "Antwort gesendet"
               : picked
                 ? "Wird gesendet …"
-                : "Tippe auf ein Feld, um zu antworten."}
+                : "Deine Antwort steht noch aus."}
           </span>
         )}
       </div>

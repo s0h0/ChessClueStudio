@@ -40,6 +40,8 @@ jobs:
           curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8787/health
           curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:4177/spiel/ > /dev/null
           MODE=Turnier DROP=1 RELOAD=1 node scripts/check-rooms.mjs
+          MODE=Team node scripts/check-rooms.mjs
+
           VITE_PEER_SERVER=http://127.0.0.1:9000 npm run dev -- --host 127.0.0.1 --port 4178 &
           curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:4178/spiel/ > /dev/null
           DIRECT=1 SIGNAL_DROP=1 MODE=Blitz ROOM_URL=http://127.0.0.1:4178/spiel/ node scripts/check-rooms.mjs

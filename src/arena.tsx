@@ -1,3 +1,4 @@
+import { Practice } from "./pool/Player";
 import { CardFeedback } from "./feedback";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import {
@@ -45,6 +46,7 @@ function LinkBox({ url }: { url: string }) {
   );
 }
 type Mode =
+  | "discovery"
   | "menu"
   | "room"
   | "solo"
@@ -184,6 +186,12 @@ export function Arena({ welcome }: { welcome: ReactNode }) {
           ? rival.points
           : undefined;
   const playing = mode === "solo" || mode === "challenge" || live;
+  if (mode === "discovery")
+    return (
+      <section id="spielen" className="arena">
+        <Practice lang="de" close={exit} />
+      </section>
+    );
   const url = share(
     "#spielen/v1/" +
       seed +
@@ -207,7 +215,8 @@ export function Arena({ welcome }: { welcome: ReactNode }) {
                   : "Wie möchtest du spielen?"}
             </h2>
             <p>
-              Tippe auf ein Feld, um direkt zu antworten. Die erste Wahl zählt.
+              Wähle die Entdeckerrunde für neue Aufgaben oder spiele das
+              klassische Einzelspiel.
             </p>
             <div className="controls">
               {rival && (
@@ -219,6 +228,12 @@ export function Arena({ welcome }: { welcome: ReactNode }) {
                 <button className="cta" onClick={() => start(false)}>
                   <UserRound />
                   Einzelspieler
+                </button>
+              )}
+              {!guest && !rival && (
+                <button className="cta" onClick={() => change("discovery")}>
+                  <Puzzle />
+                  Entdeckerrunde
                 </button>
               )}
               {!rival && !guest && (

@@ -1,7 +1,7 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 const b = await chromium.launch();
-const url = "http://127.0.0.1:4176/spiel/";
+const url = process.env.DUEL_URL || "http://127.0.0.1:4176/spiel/";
 const pages = [
   await b.newPage({ viewport: { width: 360, height: 800 } }),
   await b.newPage(),
@@ -15,11 +15,27 @@ for (const p of pages) {
   });
 }
 try {
+  // Reject the first offer on the host. PeerJS reports this at peer level.
+  if (process.env.DUEL_RETRY) {
+    await a.addInitScript(() => {
+      const rtc = RTCPeerConnection.prototype;
+      const original = rtc.setRemoteDescription;
+      rtc.setRemoteDescription = function () {
+        rtc.setRemoteDescription = original;
+        return Promise.reject(new Error("Simulated negotiation failure"));
+      };
+    });
+  }
   await a.goto(url + "#spielen");
   await a.getByText("Online-Duell erstellen").click();
   const invitation = await a.getByLabel("Einladungslink").inputValue();
   await c.goto(invitation);
   await c.getByText("Duell beitreten").click();
+  if (process.env.DUEL_RETRY) {
+    await c.getByText("Erneut versuchen").waitFor();
+    assert.equal(await a.getByLabel("Einladungslink").inputValue(), invitation);
+    await c.getByText("Erneut versuchen").click();
+  }
   for (const p of pages) await p.locator(".match").waitFor();
   console.log("connected");
   for (let i = 0; i < 5; i++) {

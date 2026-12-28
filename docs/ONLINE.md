@@ -1,0 +1,37 @@
+# Online rooms
+
+## Local development
+
+Use Node 24, run `npm ci`, then run each line below in a separate terminal in the project root.
+
+```sh
+ORIGINS=http://127.0.0.1:4177,http://127.0.0.1:4178 ENABLE_PEER=1 npm run rooms
+VITE_ROOM_SERVER=ws://127.0.0.1:8787/rooms npm run dev -- --host 127.0.0.1 --port 4177
+VITE_PEER_SERVER=http://127.0.0.1:9000 npm run dev -- --host 127.0.0.1 --port 4178
+```
+
+Open `/spiel/#spielen` on port 4177 for the central service or 4178 for browser-hosted games. Use the same port for all participants. Use HTTPS on real phones. A QR code containing localhost works only on the same computer.
+
+```sh
+npm run typecheck:rooms
+npm test
+npx playwright install chromium
+MODE=Turnier DROP=1 RELOAD=1 node scripts/check-rooms.mjs
+ROOM_URL=http://127.0.0.1:4178/spiel/ RELOAD=1 node scripts/check-rooms.mjs
+```
+
+## Hosting
+
+GitHub Pages serves static assets. With no environment variables the lobby uses public PeerJS signaling and its default ICE services. The host browser manages the game and must remain open. Reloading the host ends that room. WebRTC can disclose IP addresses to other players. The original quick duel and old invitation links retain their original PeerJS protocol.
+
+For a central service run `npm run rooms` under a supervised unprivileged user on one Node 24 host with all lockfile dependencies. Terminate TLS at a reverse proxy. Forward WebSocket upgrades at `/rooms` to loopback port 8787 with an idle timeout over 30 seconds. Set `ORIGINS=https://s0h0.github.io` or a comma-separated exact origin list. Health checks use `GET /health`. Configure rate limits at the edge per client, since behind a proxy the built-in limit of 90 attempts per minute applies to the proxy address. Build with `VITE_ROOM_SERVER=wss://games.example.org/rooms`. Use the corresponding GitHub Actions repository variable for Pages. This transport needs only HTTPS and WebSocket. A restart loses all rooms. Run a single instance until a shared state store is available.
+
+For self-hosted WebRTC instead, leave VITE_ROOM_SERVER unset and set ENABLE_PEER=1 on the service. Proxy a dedicated HTTPS signaling origin including WebSocket upgrades to loopback port 9000. Set VITE_PEER_SERVER to that origin. Deploy coturn using [the example](../server/turnserver.conf.example) with real certificates, public address mapping if needed, an isolated network and egress rules blocking internal infrastructure. Allow UDP and TCP 3478, TLS 5349 and UDP relay ports 49160–49260. Supply a high-entropy static-auth-secret outside Git. Set the same TURN_SECRET and the relay hostname TURN_HOST on the Node process. Reverse proxy /ice to port 8787 and build with VITE_ICE_URL=https://games.example.org/ice. Verify relay-only connectivity on distinct networks before public use. Never put secrets into VITE variables. Credentials expire after an hour. Origin checks are not user authentication. Apply quotas and monitor relay usage before opening public access.
+
+## Privacy and limitations
+
+Rooms use random six-character invitation codes. Anyone with a code can request a seat. Share privately. The server sees addresses, avatar numbers, chosen or generated nicknames, answers and timestamps during play. Keep proxy access logs off or minimize retention. The browser stores a random seat credential in sessionStorage for rejoining on the same tab. No accounts, chat, tracking or public leaderboard. Confirmed answers stay hidden in other players' views until review. The synthetic quiz data ships in the app, so this is unsuitable for high-stakes exams. A disconnect pauses play after detection for up to 90 seconds. When the host expires, the room closes. If another player expires, the others return to the lobby.
+
+Test on independent mobile networks, review children's privacy obligations, operating costs and TLS before enabling remote services. The public domain, DNS, certificates and production host are operator resources.
+
+For a configured WebRTC relay, start two isolated Chromium profiles with `ROOM_URL=https://your-test-origin.example/spiel/ RELAY_ONLY=1 node scripts/check-rooms.mjs`. The test forces relay-only ICE, requires a relay candidate in each browser, plays five rounds and starts a rematch. Use a test deployment and disposable room. DROP=1 tests interruption on the central WebSocket transport only.

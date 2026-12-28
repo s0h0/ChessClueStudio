@@ -4,7 +4,7 @@ Browser-first static application on GitHub Pages. Separate data adapters, normal
 
 ## ADR 001 · Local Academy and deterministic review
 
-The Academy extension is authorized separately from the original phase 1 brief. The product entry point supports #learn and #train alongside #spielen. Only the German legacy game uses opt-in signaling. No Studio state flows into the Academy. See [learning quality](LEARNING_QUALITY_AND_MISSIONS.md).
+The Academy extension is authorized separately from the original phase 1 brief. The product entry point supports #learn and #train alongside #spielen. The German quick duel and browser-hosted online rooms use opt-in signaling. Rooms can also use the optional central WebSocket service. Academy sessions remain local. No Studio state flows into the Academy. See [learning quality](LEARNING_QUALITY_AND_MISSIONS.md).
 
 - The Zod v2 Card has an optional learning contract. Its objective string holds a stable ID for new lessons. Legacy labels are retained verbatim. Existing prerequisites accept comma, semicolon or newline delimiters. A label with no exact match is reported for mapping. No guessed translations or forced migration. JSON remains canonical and both spreadsheet adapters transport the same data.
 - The catalogue links five mission IDs to five M01 objectives and ordered Card IDs. The nine map groups reference M01–M08 and have no authority over unlocks. Only board navigation, square location and piece identification are in the initial teaching scope. Setup, movement and later objectives require their own original examples, review and calibration. Three trial tasks, ten quiz variants and eleven synthetic Studio samples are included as separate demonstration scopes. Quiz results cannot establish mastery.

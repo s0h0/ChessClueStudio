@@ -88,6 +88,12 @@ Card dimensions, manufacturer, artwork rights, authoritative dataset, print colo
 ## Engineering workflow
 - [x] Establish [repository-wide implementation and independent review workflow](docs/DEVELOPMENT_WORKFLOW.md) and make it mandatory in AGENTS.md. Apply the documented gates and independent remediation/re-review cycle to future substantive changes; track actual verification and approvals for each work item.
 
+## Online 2.0
+- [x] Add private rooms, six quiz modes, reconnect, shared review, results and rematch. Verify mobile Chromium profiles, central server and local relay. See [review](docs/reviews/online-rooms.md).
+- [ ] Verify on separate mobile networks, physical phones and assistive technology. Confirm operational hosting, privacy, DNS, TLS and relay limits before enabling managed services.
+- [ ] Obtain human playtest and trainer feedback. CC-FINDING-001 remains open.
+- [x] Support editable generated nicknames and a room-only leaderboard with shared ranks after every game.
+
 ## Academy verification and release
 - [x] Four independent AI reviews and verification of remediation. See [disposition](docs/reviews/academy.md).
 - [ ] Product owner and trainer to assess both languages, calibrate checkpoints and observe first-time learners and screen-reader users on physical devices.

@@ -9,14 +9,20 @@
     "test": "vitest run tests",
     "preview": "vite preview --host 127.0.0.1",
     "e2e": "playwright test",
+    "rooms": "tsx server/index.ts",
+    "typecheck:rooms": "tsc --noEmit -p server/tsconfig.json",
     "qa:didactics": "node scripts/check-didactics.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
     "@types/papaparse": "^5.5.3",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "@types/ws": "^8.18.2",
     "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
     "typescript": "^5.9.3",
     "vite": "^7.2.0",
     "vitest": "^4.0.0"
@@ -28,15 +34,19 @@
     "@noble/hashes": "^2.5.1",
     "ajv": "^8.21.0",
     "chess.js": "^1.4.0",
+    "express": "^5.3.0",
     "jspdf": "^4.2.1",
     "lucide-react": "^1.96.0",
     "papaparse": "^5.7.2",
+    "peer": "^1.0.2",
     "peerjs": "^1.5.5",
+    "qrcode.react": "^4.2.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "read-excel-file": "^9.3.32",
     "svg2pdf.js": "^2.10.0",
     "write-excel-file": "^4.1.23",
+    "ws": "^8.23.4",
     "zod": "^4.6.7"
   }
 }

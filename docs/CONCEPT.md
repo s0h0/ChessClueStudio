@@ -24,5 +24,24 @@ Static browser app with independent data adapter, quiz model, SVG renderer, layo
 
 Open decisions: manufacturer, card dimensions, authoritative dataset, artwork rights, color profile and passphrase provisioning. Original private repository remains unchanged.
 
+## Online 2.0 · Browser-Spiel für Familien
+
+Beim Erstellen und Beitreten schlägt das Spiel einen zufälligen Fantasienamen vor. Das Kind kann ihn durch einen eigenen Spitznamen ersetzen und ein Bild wählen. Am Schluss zeigt eine Rangliste im Raum die Plätze, Punkte und richtigen Antworten. Gleichstände teilen einen Platz. Es braucht weder Konto noch App. Im privaten Raum gibt es keinen Chat, keine öffentliche Suche, keine Werbung und keine dauerhaften Profile. Ein sechsstelliger Zufallscode, ein kopierbarer Link und ein lokal erzeugter QR-Code führen zur gleichen Lobby. Teile die Einladung nur mit vertrauten Personen. Auf kleinen Displays stehen der aktuelle Schritt, große Tasten und das Brett im Mittelpunkt. Text ergänzt Farben und Symbole.
+
+Die Spielleitung wählt Modus, fünf oder zehn Aufgaben, Grundlagen, gemischte Aufgaben oder Taktik und gegebenenfalls ein Zeitlimit. Alle sehen die Regeln, die Verbindung und wer bereit ist. Änderungen erfordern erneute Zustimmung. Nach dem Start zählen alle gemeinsam von drei herunter. Jede Person bestätigt ein Feld. Bis zur Auflösung sehen andere nur, wer schon geantwortet hat. Erst danach erscheinen Punkte, Lösung und Begründung. Alle bestätigen den nächsten Schritt. Eine gemeinsame Auswertung zeigt richtige, falsche und fehlende Antworten je Runde. Wer Revanche wählt, stimmt im selben Raum für ein neues Spiel.
+
+- Klassisch spielt zu zweit um Punkte. Die Aufgabenwerte reichen von eins bis fünf.
+- Blitz belohnt schnelle richtige Antworten mit einem Zusatzpunkt in der ersten Hälfte der Zeit.
+- Team spielt gemeinsam um mindestens 60 Prozent der verfügbaren Punkte.
+- Überleben beginnt mit drei Herzen. Fehler und Zeitüberschreitungen kosten ein Herz. Bei null endet das Duell. Herzen entscheiden vor Punkten.
+- Turnier ist ein simultaner Quizwettbewerb für drei bis acht Kinder mit gemeinsamer Rangliste und geteilten Plätzen.
+- Training gibt Tipps, lässt Zeit zum Erklären und zeigt den gemeinsamen Lernfortschritt ohne Siegerdruck.
+
+Die fünf öffentlichen Übungsbilder bleiben die Grundlage. Zehn Runden nutzen auch Spiegelungen, engere Themen wiederholen Muster. Es handelt sich um ein Quiz, nicht um einen Nachweis von Lernzielen. Keine privaten Karten einbinden.
+
+Ein eigener Spielserver verwaltet kurzlebige Räume, Zeit, bestätigte Antworten und Punkte. Nach einem Verbindungsverlust pausiert die Runde vorübergehend. Der Browser versucht automatisch, den Platz mit einem geheimen Sitzungsschlüssel wieder einzunehmen. Fehlermeldungen unterscheiden falschen Code, vollen Raum, unterbrochene Verbindung und abgelaufene Sitzung. Für statisches Hosting kann der Browser der Spielleitung die Raumlogik über PeerJS übernehmen. Dann muss er geöffnet bleiben und ist Vertrauensinstanz. Ein eigener PeerServer und TURN mit kurzlebigen Zugangsdaten unterstützen WebRTC in eingeschränkten Netzen. Der zentrale Spielbetrieb läuft unabhängig von WebRTC über WebSocket.
+
+Abnahme erfordert mobile Bedienung ohne horizontales Scrollen, Beitritt auf getrennten Browserprofilen, verdeckte Antworten, synchronen Ablauf, Wiederverbindung, vollständige Auswertung, Revanche und Tests für alle sechs Modi. Infrastruktur und Prüfungen auf realen Mobilfunknetzen werden gesondert ausgewiesen.
+
 ## Authorized extension
 A separate Academy preview and automated quality audit now extend phase 1 under explicit owner instruction. The public web quiz remains separate. Accounts, schools, commercialization and other roadmap phases remain deferred. See [architecture](ARCHITECTURE.md).

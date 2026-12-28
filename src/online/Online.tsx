@@ -25,6 +25,19 @@ import {
 } from "./game";
 import type { Hello } from "./hub";
 import "./online.css";
+const germanPieces: Record<string, string> = {
+  k: "König",
+  q: "Dame",
+  r: "Turm",
+  b: "Läufer",
+  n: "Springer",
+  p: "Bauer",
+};
+function pieceLabel(piece: string) {
+  if (piece === ".") return "leer";
+  const key = piece.toLowerCase();
+  return germanPieces[key] + (piece === key ? ", schwarz" : ", weiß");
+}
 const palette = empty().layout.palette;
 const title = (p: Profile) => icons[p.icon] + " " + p.name;
 function outcome(r: { square: string; points: number }) {
@@ -563,7 +576,7 @@ function Round({
   useEffect(() => {
     heading.current?.focus({ preventScroll: true });
   }, [review]);
-  const [cell, focus] = useState(t.board.orientation === "black" ? 63 : 0);
+  const [cell, focus] = useState(t.board.orientation === "black" ? "h1" : "a8");
   const board = {
     ...t.board,
     marks: review
@@ -636,7 +649,11 @@ function Round({
           board={board}
           style={{ ...originalLook, pieces: "pals" }}
           palette={palette}
-          keyboardBoard={{ cell, focus }}
+          accessible={{
+            active: cell,
+            focus,
+            label: (s, p) => s + " " + pieceLabel(p),
+          }}
           select={locked ? undefined : pick}
           externalCoordinates
         />

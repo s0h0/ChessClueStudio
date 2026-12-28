@@ -1,3 +1,6 @@
+import { FeedbackSession, useClearFeedback } from "./feedback";
+import { Dashboard, useAudit } from "./quality/dashboard";
+import { audit } from "./quality/audit";
 import unicorn from "./assets/unicorn.png?inline";
 import { deckCards, reopenRenumbered } from "./order";
 import { storeVault, readVault } from "./storage";
@@ -83,6 +86,7 @@ function historyURL(hash: string) {
   );
 }
 function App() {
+  const clearFeedback = useClearFeedback();
   const [expanded, expand] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   function closeMenu() {
@@ -177,7 +181,29 @@ function App() {
   function edit(f: (c: Card) => void, preserve = false) {
     update((d) => {
       const c = d.cards.find((x) => x.id === id)!;
+      const was = c.approved;
       f(c);
+      if (preserve && stale.has(c.id)) {
+        c.approved = false;
+        c.checks = [];
+        delete c.reviewFingerprint;
+        return;
+      }
+      if (preserve && c.checks.length)
+        c.reviewFingerprint = report.fingerprints.get(c.id);
+      if (!was && c.approved) {
+        const full = audit(p);
+        if (
+          invalid.get(c.id)?.length ||
+          full.findings.some(
+            (x) => x.severity === "blocker" && x.scope === "project",
+          )
+        ) {
+          c.approved = false;
+          return;
+        }
+        c.reviewFingerprint = full.fingerprints.get(c.id);
+      }
       if (!preserve) {
         c.approved = false;
         c.checks = [];
@@ -187,6 +213,8 @@ function App() {
   function load(d: Project) {
     if (dirty && !confirm("Discard unsaved changes and replace this project?"))
       return;
+    clearFeedback();
+    resetAudit();
     set(d);
     remember([]);
     pick("");
@@ -231,7 +259,26 @@ function App() {
     step("All stages");
     translated("Any language");
   }
-  const invalid = new Map(p.cards.map((c) => [c.id, issues(c, p)]));
+  const { report, resetAudit } = useAudit(p);
+  const blocking = report.findings.filter(
+    (f) => f.severity === "blocker" && f.status !== "resolved",
+  );
+  const stale = new Set(
+    blocking.filter((f) => f.rule === "stale").map((f) => f.entity),
+  );
+  const invalid = new Map(
+    p.cards.map((c) => [
+      c.id,
+      blocking
+        .filter(
+          (f) =>
+            f.scope === "project" ||
+            (f.scope === "objective" && f.entity === c.objective) ||
+            (f.scope === "exercise" && f.entity === c.id),
+        )
+        .map((f) => f.evidence),
+    ]),
+  );
   const state = (c: Card) =>
     invalid.get(c.id)?.length
       ? "Needs work"
@@ -373,6 +420,8 @@ function App() {
         c={card}
         lang={lang}
         change={edit}
+        stale={stale.has(card.id)}
+        blockers={invalid.get(card.id)}
         review={tab === 3}
       />
     );
@@ -630,6 +679,14 @@ function App() {
     body = (
       <section className="panel">
         {deckSelect(true)}
+        <Dashboard
+          report={report}
+          drafts={p.cards.filter((c) => !approved(c)).length}
+          open={(id) => {
+            nav(3);
+            pick(id);
+          }}
+        />
         <h2>Coverage by objective</h2>
         <p>
           Counts by difficulty. Empty cells indicate areas to review with a
@@ -727,6 +784,10 @@ function App() {
             onClick={() =>
               run(async () => {
                 parse(p);
+                if (only && !audit(p).ready)
+                  throw Error(
+                    "Resolve didactic blockers in Curriculum before approved export.",
+                  );
                 await (
                   await import("./pdf")
                 ).proof(p, batch, lang, active.id, mode);
@@ -979,6 +1040,7 @@ function App() {
               </button>
             );
           })}
+          <a href="./spiel/#learn">Academy · Beta</a>
           <a href="./spiel/#spielen" target="_blank" rel="noopener">
             <Gamepad2 />
             Spielen
@@ -994,6 +1056,8 @@ function App() {
           onClick={() => {
             if (!dirty || confirm("Lock and discard unsaved changes?")) {
               revokeDownloads();
+              clearFeedback();
+              resetAudit();
               set(empty());
               remember([]);
               password("");
@@ -1038,4 +1102,8 @@ function App() {
     </>
   );
 }
-createRoot(document.getElementById("root")!).render(<App />);
+createRoot(document.getElementById("root")!).render(
+  <FeedbackSession>
+    <App />
+  </FeedbackSession>,
+);

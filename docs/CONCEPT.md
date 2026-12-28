@@ -42,3 +42,6 @@ Die fünf öffentlichen Übungsbilder bleiben die Grundlage. Zehn Runden nutzen 
 Ein eigener Spielserver verwaltet kurzlebige Räume, Zeit, bestätigte Antworten und Punkte. Nach einem Verbindungsverlust pausiert die Runde vorübergehend. Der Browser versucht automatisch, den Platz mit einem geheimen Sitzungsschlüssel wieder einzunehmen. Fehlermeldungen unterscheiden falschen Code, vollen Raum, unterbrochene Verbindung und abgelaufene Sitzung. Für statisches Hosting kann der Browser der Spielleitung die Raumlogik über PeerJS übernehmen. Dann muss er geöffnet bleiben und ist Vertrauensinstanz. Ein eigener PeerServer und TURN mit kurzlebigen Zugangsdaten unterstützen WebRTC in eingeschränkten Netzen. Der zentrale Spielbetrieb läuft unabhängig von WebRTC über WebSocket.
 
 Abnahme erfordert mobile Bedienung ohne horizontales Scrollen, Beitritt auf getrennten Browserprofilen, verdeckte Antworten, synchronen Ablauf, Wiederverbindung, vollständige Auswertung, Revanche und Tests für alle sechs Modi. Infrastruktur und Prüfungen auf realen Mobilfunknetzen werden gesondert ausgewiesen.
+
+## Authorized extension
+A separate Academy preview and automated quality audit now extend phase 1 under explicit owner instruction. The public web quiz remains separate. Accounts, schools, commercialization and other roadmap phases remain deferred. See [architecture](ARCHITECTURE.md).

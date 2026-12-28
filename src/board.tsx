@@ -56,19 +56,6 @@ export function line(from: string, to: string, black: boolean, bent: boolean) {
     v,
   };
 }
-const germanPieces: Record<string, string> = {
-  k: "König",
-  q: "Dame",
-  r: "Turm",
-  b: "Läufer",
-  n: "Springer",
-  p: "Bauer",
-};
-function pieceLabel(piece: string) {
-  if (piece === ".") return "leer";
-  const key = piece.toLowerCase();
-  return germanPieces[key] + (piece === key ? ", schwarz" : ", weiß");
-}
 export function Diagram({
   board: b,
   palette,
@@ -79,7 +66,7 @@ export function Diagram({
   size = 8,
   select,
   externalCoordinates = false,
-  keyboardBoard,
+  accessible,
 }: {
   board: Board;
   palette: Project["layout"]["palette"];
@@ -90,7 +77,11 @@ export function Diagram({
   size?: number;
   select?: (s: string) => void;
   externalCoordinates?: boolean;
-  keyboardBoard?: { cell: number; focus: (i: number) => void };
+  accessible?: {
+    label: (s: string, p: string) => string;
+    active: string;
+    focus: (s: string) => void;
+  };
 }) {
   const black = b.orientation === "black",
     cells = squares(b.fen) || ".".repeat(64);
@@ -146,7 +137,9 @@ export function Diagram({
           l = line(m.from, m.to || m.from, black, m.shape === "bent");
         return (
           <g key={i} data-role={m.role} data-from={m.from} data-to={m.to}>
-            <title>{[m.role, m.from, m.to].join(" ")}</title>
+            {!(accessible && select) && (
+              <title>{[m.role, m.from, m.to].join(" ")}</title>
+            )}
             {m.to ? (
               <>
                 <path
@@ -214,36 +207,35 @@ export function Diagram({
               height="1"
               fill="transparent"
               role="button"
-              aria-label={
-                s + " " + (keyboardBoard ? pieceLabel(cells[i]) : cells[i])
-              }
-              data-cell={keyboardBoard ? i : undefined}
-              tabIndex={!keyboardBoard || i === keyboardBoard.cell ? 0 : -1}
-              onFocus={() => keyboardBoard?.focus(i)}
+              data-square={s}
+              aria-label={accessible?.label(s, cells[i]) ?? s + " " + cells[i]}
+              tabIndex={accessible && s !== accessible.active ? -1 : 0}
+              onFocus={() => accessible?.focus(s)}
               onClick={() => select(s)}
               onKeyDown={(e) => {
-                if (keyboardBoard) {
-                  const delta = (
-                    {
-                      ArrowUp: -8,
-                      ArrowDown: 8,
-                      ArrowLeft: -1,
-                      ArrowRight: 1,
-                    } as Record<string, number>
-                  )[e.key];
-                  if (delta) {
-                    e.preventDefault();
-                    const next = i + (black ? -delta : delta);
-                    if (
-                      Math.abs(delta) === 1 &&
-                      Math.floor(i / 8) !== Math.floor(next / 8)
-                    )
-                      return;
+                if (accessible && e.key.startsWith("Arrow")) {
+                  e.preventDefault();
+                  const delta =
+                    (
+                      {
+                        ArrowRight: 1,
+                        ArrowLeft: -1,
+                        ArrowUp: -8,
+                        ArrowDown: 8,
+                      } as Record<string, number>
+                    )[e.key] * (black ? -1 : 1);
+                  const next = i + delta;
+                  if (
+                    next >= 0 &&
+                    next < 64 &&
+                    (Math.abs(delta) > 1 ||
+                      Math.floor(next / 8) === Math.floor(i / 8))
+                  )
                     e.currentTarget.parentElement
-                      ?.querySelector<SVGRectElement>(`[data-cell="${next}"]`)
+                      ?.querySelector<SVGRectElement>(
+                        '[data-square="' + square(next) + '"]',
+                      )
                       ?.focus();
-                    return;
-                  }
                 }
                 if (["Enter", " "].includes(e.key)) {
                   e.preventDefault();

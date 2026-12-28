@@ -90,13 +90,13 @@ try {
     for (const p of pages) {
       if (!i && p === host) {
         await p.locator(".match h2").waitFor();
-        await p.locator('[data-cell="63"]').focus();
+        await p.locator('[data-square="h1"]').focus();
         await p.keyboard.press("ArrowRight");
         assert.equal(
           await p.evaluate(() =>
-            document.activeElement.getAttribute("data-cell"),
+            document.activeElement.getAttribute("data-square"),
           ),
-          "62",
+          "g1",
         );
         await p.keyboard.press("Enter");
         await p.keyboard.press("Tab");

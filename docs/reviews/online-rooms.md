@@ -24,3 +24,7 @@ The five public exercises, their answer keys, board semantics and hints are unch
 ## Nickname and leaderboard follow-up
 
 A targeted independent QA review covered nickname input, network validation and final standings because the follow-up retains the existing scoring and room lifecycle. The reviewer independently passed 36 tests and found no blockers. The compatibility finding for previously stored numeric profiles led to a recovery guard and browser regression coverage. New cases cover generated defaults, invalid and duplicate names, ranking ties and survival priority. Names are chosen by participants and visible in the private room. Character validation does not moderate meaning.
+
+## Academy beta integration
+
+Merged the Academy release at 1419cd9 with the reviewed online branch at 5a539c3. The online board now uses the Academy shared accessible interface for keyboard focus and labels. The deterministic check reported only the aggregate logic fingerprint. The two changed inputs are arena.tsx (room route and button) and product.tsx (instructions). The scope and individual fixtures matched, all three audited groups reported zero findings, and no exercise, ordering, prerequisite, mastery or policy change was made. Independent product review confirmed the technical snapshot update. This is a technical beta comparison, with no change to trainer approval.

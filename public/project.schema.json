@@ -20,6 +20,83 @@
       "items": {
         "type": "object",
         "properties": {
+          "learning": {
+            "type": "object",
+            "properties": {
+              "family": {
+                "type": "string",
+                "minLength": 1
+              },
+              "variation": {
+                "type": "string",
+                "minLength": 1
+              },
+              "revision": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "activity": {
+                "type": "string",
+                "enum": [
+                  "example",
+                  "practice",
+                  "checkpoint",
+                  "quiz"
+                ]
+              },
+              "accepted": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-h][1-8]$"
+                }
+              },
+              "response": {
+                "type": "string",
+                "enum": [
+                  "one",
+                  "all"
+                ]
+              },
+              "rule": {
+                "type": "string",
+                "enum": [
+                  "coordinate",
+                  "direction",
+                  "identify",
+                  "capture",
+                  "fork",
+                  "check",
+                  "attack"
+                ]
+              },
+              "cue": {
+                "type": "string",
+                "minLength": 1
+              },
+              "provenance": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "family",
+              "variation",
+              "revision",
+              "activity",
+              "accepted",
+              "response",
+              "rule",
+              "cue",
+              "provenance"
+            ],
+            "additionalProperties": false
+          },
+          "reviewFingerprint": {
+            "type": "string"
+          },
           "id": {
             "type": "string",
             "minLength": 1

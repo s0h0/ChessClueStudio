@@ -1,0 +1,73 @@
+.card-feedback {
+  max-width: 34rem;
+  margin: 16px auto;
+  color: #473462;
+  font:
+    600 14px/1.45 Inter,
+    sans-serif;
+  text-align: left;
+}
+.feedback-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.feedback-actions > span {
+  margin-right: 5px;
+}
+.card-feedback .feedback-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: #fff;
+  color: #54318e;
+  border: 1px solid #d5c9e6;
+  border-radius: 14px;
+  font: inherit;
+  padding: 8px;
+  min-width: 44px;
+  min-height: 44px;
+}
+.card-feedback button:focus-visible {
+  outline: 3px solid #2369c1;
+  outline-offset: 2px;
+}
+.card-feedback button[aria-pressed="true"],
+.card-feedback button[aria-expanded="true"] {
+  background: #5b329c;
+  color: white;
+  border-color: #5b329c;
+}
+.feedback-note {
+  margin-top: 10px;
+  padding: 12px;
+  background: #f4f0fb;
+  border-radius: 15px;
+  overflow-wrap: anywhere;
+}
+.card-feedback .feedback-note label {
+  display: block;
+  color: inherit;
+  text-align: left;
+  margin: 0;
+}
+.card-feedback .feedback-note p {
+  font-size: 13px;
+  font-weight: 400;
+  margin: 6px 0;
+}
+.card-feedback textarea {
+  display: block;
+  width: 100%;
+  margin: 6px 0;
+  padding: 10px;
+  border: 1px solid #aca0c6;
+  border-radius: 10px;
+  resize: vertical;
+  font:
+    400 16px/1.4 Inter,
+    sans-serif;
+}

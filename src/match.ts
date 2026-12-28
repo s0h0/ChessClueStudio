@@ -1,5 +1,5 @@
-import { scene } from "./model";
-import type { Board } from "./model";
+import { scene } from "./model.ts";
+import type { Board } from "./model.ts";
 export const rounds = 5;
 export const isSquare = (s: unknown): s is string =>
   typeof s === "string" && /^[a-h][1-8]$/.test(s);

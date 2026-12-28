@@ -1,4 +1,4 @@
-import { create, empty, scene, effects, type Card } from "./model";
+import { create, empty, scene, effects, type Card } from "./model.ts";
 const l = (en: string, de: string) => ({ en, de });
 export function samples() {
   const p = empty();
@@ -108,14 +108,8 @@ export function samples() {
     ),
     1,
   );
-  const canvas = document.createElement("canvas");
-  canvas.width = canvas.height = 240;
-  const ctx = canvas.getContext("2d")!;
-  for (let i = 0; i < 16; i++) {
-    ctx.fillStyle = (i + Math.floor(i / 4)) % 2 ? "#f3e7d0" : "#283459";
-    ctx.fillRect((i % 4) * 60, Math.floor(i / 4) * 60, 60, 60);
-  }
-  d.picture = canvas.toDataURL();
+  d.picture =
+    "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPAAAADwCAIAAACxN37FAAADdklEQVR42u3SAQkAIAwAwcUxgGVsbQsDWMAWwraDT/BcjLnSdc9Ol89/CqOBBtpooIEG2meggfYZaKCBNhpooI0GGmigfQYaaJ+BBhpoo4EG2miggQbaZ6CB9hlooIE2GmigjQYaaKB9Bhpon4EGGmijgQbaaKCBBtpnoIH2GWiggTYaaKCNBhpooH0GGmifgQYaaKOBBtpooIEG2meggfYZaKCBNhpooI32GWigfQYaaKCNBhpoo4EGGmifgQbaZ6CBBtpooIE2GmiggfYZaKB9BhpooI0GGmijgQYaaJ+BBtpnoIEG2miggTYaaKCB9hlooH0GGugGoOGAo9JnoIEG2miggQbaZ6CB9hlooIE2GmigjQYaaKB9Bhpon4EGGmijgQbaaKCBBtpnoIH2GWiggTYaaKCNBhpooH0GGmifgQYaaKOBBtpooIEG2meggfYZaKCBNhpooI0GGmigfQYaaJ+BBhpoo4EG2miggQbaZ6CB9hlooIE2GmigjQYaaKB9BhpooI0GGmijgQYaaJ+BBtpnoIEG2miggTYaaKCB9hlooH0GGmigjQYaaKOBBhpon4EG2meggQbaaKCBNhpooIH2GWigfQYa6A6g4YCj0meggQbaaKCBBtpnoIH2GWiggTYaaKCNBhpooH0GGmifgQYaaKOBBtpooIEG2meggfYZaKCBNhpooI0GGmigfQYaaJ+BBhpoo4EG2miggQbaZ6CB9hlooIE2GmigjQYaaKB9Bhpon4EGGmijgQbaaKCBBtpnoIH2GWiggTYaaKCNBhpooH0GGmigjQYaaKOBBhpon4EG2meggQbaaKCBNhpooIH2GWigfQYaaKCNBhpoo4EGGmifgQbaZ6CBBtpooIE2GmiggfYZaKB9BhroDqDhgKPSZ6CBBtpooIEG2meggfYZaKCBNhpooI0GGmigfQYaaJ+BBhpoo4EG2miggQbaZ6CB9hlooIE2GmigjQYaaKB9Bhpon4EGGmijgQbaaKCBBtpnoIH2GWiggTYaaKCNBhpooH0GGmifgQYaaKOBBtpooIEG2meggfYZaKCBNhpooI0GGmigfQYaaKCNBhpoo4EGGmifgQbaZ6CBBtpooIE2GmiggfYZaKB9BhpooI0GGmijgQYaaJ+BBtpnoIEG2miggTYaaKCB9hlooH0GGugGnx9qr1W2iYxzxgAAAABJRU5ErkJggg==";
   const e = add(
     "knowledge",
     "terminology",

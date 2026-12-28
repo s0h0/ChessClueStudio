@@ -10,7 +10,8 @@
     "preview": "vite preview --host 127.0.0.1",
     "e2e": "playwright test",
     "rooms": "tsx server/index.ts",
-    "typecheck:rooms": "tsc --noEmit -p server/tsconfig.json"
+    "typecheck:rooms": "tsc --noEmit -p server/tsconfig.json",
+    "qa:didactics": "node scripts/check-didactics.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",
@@ -30,6 +31,7 @@
     "@fontsource/inter": "^6.0.1",
     "@fortawesome/free-regular-svg-icons": "^7.3.1",
     "@fortawesome/free-solid-svg-icons": "^7.3.1",
+    "@noble/hashes": "^2.5.1",
     "ajv": "^8.21.0",
     "chess.js": "^1.4.0",
     "express": "^5.3.0",

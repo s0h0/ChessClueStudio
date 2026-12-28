@@ -1,3 +1,4 @@
+import { CardFeedback } from "./feedback";
 import { Field, BoardTools, ImageField } from "./controls";
 import {
   scene,
@@ -16,12 +17,16 @@ export function Editor({
   c,
   lang,
   change,
+  stale,
+  blockers,
   review,
 }: {
   p: Project;
   c: Card;
   lang: string;
   change: (f: (card: Card) => void, preserve?: boolean) => void;
+  stale?: boolean;
+  blockers?: string[];
   review: boolean;
 }) {
   const [zoom, set] = useState(100),
@@ -32,7 +37,7 @@ export function Editor({
     c.editions[0]?.deck ||
     "";
   const sides = [false, true].map((b) => face(c, p, lang, deck, b, guides));
-  const errors = issues(c, p);
+  const errors = [...(blockers ?? issues(c, p))];
   if (
     c.editions.some((e) =>
       p.languages.some((l) =>
@@ -333,10 +338,16 @@ export function Editor({
         )}
         <details open={review}>
           <summary>Independent review · {c.checks.length}/5</summary>
+          {stale && (
+            <button onClick={() => change(() => {}, true)}>
+              Clear stale reviews
+            </button>
+          )}
           {reviews.map((r) => (
             <label key={r}>
               <input
                 type="checkbox"
+                disabled={stale}
                 checked={c.checks.includes(r)}
                 onChange={() =>
                   change((d) => {
@@ -396,6 +407,7 @@ export function Editor({
             </div>
           ))}
         </div>
+        <CardFeedback id={c.id} lang={lang} />
         <div
           className={"panel " + (errors.length ? "warn" : "")}
           aria-live="polite"

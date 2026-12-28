@@ -1,0 +1,331 @@
+header {
+  flex-wrap: wrap;
+}
+header > a {
+  min-height: 44px;
+}
+.academy nav,
+.academy nav a,
+.stats,
+.future p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.academy nav a,
+.academy select {
+  padding: 10px 16px;
+  min-height: 44px;
+  border-radius: 22px;
+}
+.academy nav a[aria-current] {
+  background: #e8ddff;
+  color: #4a208b;
+}
+.academy select {
+  border: 1px solid #c7b9d8;
+  background: white;
+  font: inherit;
+}
+.academy main {
+  padding-bottom: 24px;
+}
+.sky,
+.celebrate {
+  position: relative;
+  background:
+    radial-gradient(ellipse at 86% 20%, #8556ca, transparent 58%),
+    linear-gradient(130deg, #231637, #452483);
+  color: white;
+  padding: clamp(20px, 4vw, 48px);
+  border-radius: 28px;
+  overflow: hidden;
+}
+.sky:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-conic-gradient(#fff1 0 25%, transparent 0 50%) 0/74px
+    74px;
+  mask-image: linear-gradient(110deg, transparent 40%, black);
+}
+.sky h1,
+.celebrate h1 {
+  font-size: clamp(32px, 5vw, 62px);
+}
+.sky small,
+.stats {
+  color: #ffdc88;
+}
+.sky img {
+  position: absolute;
+  height: 86%;
+  right: 7%;
+  top: 7%;
+  filter: drop-shadow(0 10px 14px #22113880);
+  z-index: 1;
+}
+.sky > div {
+  width: 64%;
+}
+.academy progress {
+  display: block;
+  width: 100%;
+  height: 13px;
+  border: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  accent-color: #7449c7;
+  margin: 12px 0;
+}
+.sky progress {
+  max-width: 380px;
+  accent-color: #ffca59;
+}
+.stats {
+  font-weight: bold;
+}
+.islands {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 24px;
+}
+.island,
+.lesson,
+.future {
+  padding: clamp(16px, 2.4vw, 30px);
+  border: 1px solid #ddd6ea;
+  background: white;
+  border-radius: 24px;
+}
+.island {
+  background: linear-gradient(160deg, #eee7ff, white);
+}
+.island:nth-child(2) {
+  background: linear-gradient(160deg, #d9f3ea, white);
+}
+.island h2,
+.future h2 {
+  font-size: clamp(24px, 3vw, 34px);
+  margin: 10px 0 22px;
+}
+.island button {
+  position: relative;
+  display: flex;
+  width: 94%;
+  text-align: left;
+  color: #35234f;
+  margin-top: 14px;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid #dcd4e8;
+  border-radius: 18px;
+  box-shadow: 0 4px 0 #e7e1ef;
+}
+.island button:nth-of-type(even) {
+  margin-left: 6%;
+}
+.island button + button:before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  height: 15px;
+  left: 48px;
+  border-left: 3px dotted #9975c7;
+}
+.island button span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #602ba0;
+  color: white;
+}
+.island button:disabled {
+  background: #f9f8fb;
+  color: #514961;
+  cursor: default;
+}
+.island button:disabled span {
+  background: #655b76;
+}
+.island button[data-state="complete"] span {
+  background: #006c60;
+  color: #ffdc88;
+}
+.island button small {
+  display: block;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
+  margin-top: 5px;
+}
+.island button > svg {
+  margin-left: auto;
+  flex: none;
+}
+.future {
+  margin: 22px auto;
+  background: #f2eff6;
+}
+.future p {
+  font-size: 0.92rem;
+  margin: 8px 0;
+}
+.future svg {
+  flex: none;
+}
+.lesson {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas: "brief board" "reply board";
+  column-gap: 4%;
+  align-items: center;
+}
+.brief {
+  grid-area: brief;
+  align-self: end;
+}
+.brief small,
+.brief strong {
+  color: #593694;
+}
+.brief h1 {
+  font-size: clamp(24px, 3vw, 40px);
+  margin: 10px 0;
+  outline: none;
+}
+.boardbox {
+  grid-area: board;
+  min-width: 0;
+}
+.respond {
+  grid-area: reply;
+  align-self: start;
+}
+.explain {
+  padding: 14px;
+  border-radius: 16px;
+  background: #d9f3ea;
+}
+.explain p {
+  margin: 6px 0;
+}
+.again {
+  background: #fff1ce;
+}
+.academy .back {
+  border: none;
+  background: none;
+  padding: 6px 0;
+  color: #522396;
+}
+.academy .controls {
+  flex-wrap: wrap;
+  margin: 12px 0 0;
+}
+.celebrate img {
+  height: 110px;
+}
+.celebrate button {
+  color: #35234f;
+}
+.celebrate .cta {
+  background: #ffca59;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .celebrate img {
+    animation: hop 0.65s ease-out;
+  }
+}
+@keyframes hop {
+  50% {
+    transform: translateY(-15px) rotate(7deg);
+  }
+}
+@media (max-width: 740px) {
+  header {
+    padding: 10px 0;
+    gap: 6px 14px;
+  }
+  header .logo {
+    flex-basis: 100%;
+  }
+  .academy header .logo {
+    flex-basis: auto;
+  }
+  .academy nav {
+    order: 3;
+    flex: 1 0 100%;
+    justify-content: space-between;
+    font-size: 15px;
+    gap: 2px;
+  }
+  .academy nav a {
+    padding: 10px;
+  }
+  .islands,
+  .lesson {
+    display: block;
+  }
+  .sky > div {
+    width: 100%;
+  }
+  .sky img {
+    height: auto;
+    width: 23%;
+    right: 3%;
+    top: 22px;
+  }
+  .sky small {
+    font-size: 10px;
+    letter-spacing: 0.07em;
+  }
+  .sky h1 {
+    max-width: 74%;
+    margin: 12px 0;
+  }
+  .island button {
+    width: 97%;
+    padding: 12px;
+  }
+  .island button:nth-of-type(even) {
+    margin-left: 3%;
+  }
+  .lesson {
+    padding: 12px;
+  }
+  .lesson p {
+    font-size: 15px;
+    margin: 6px 0;
+  }
+  .lesson .demo {
+    max-width: 360px;
+    margin: 10px auto;
+  }
+  .respond button {
+    padding: 10px 14px;
+  }
+  .academy progress {
+    margin: 6px 0;
+  }
+}
+
+.academy .logo .beta-badge {
+  margin-left: 8px;
+  padding: 4px 8px;
+  border-radius: 12px;
+  color: #482184;
+  background: #e8ddff;
+  font: 700 14px/1.2 Inter, sans-serif;
+  letter-spacing: normal;
+}
+.academy .beta-note {
+  max-width: none;
+  color: #504265;
+  font-size: 15px;
+}

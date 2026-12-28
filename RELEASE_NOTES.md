@@ -67,11 +67,20 @@ Record version, date, user-visible changes, fixes, known limitations and verific
 - Linked Spielen and Regeln in Studio navigation. Added five-round solo play, result challenges and invitation-only two-player WebRTC matches on the German product page. Only public synthetic tasks are used.
 - Sized keyboard and pointer highlights in board units to avoid covering adjacent squares on small screens.
 
-## Live duels · unreleased
+## Academy · public beta
+- Added five consecutive German and English missions with worked examples, guided exercises, checkpoints and local progress. The remaining chapters are marked planned. Quiz and duels remain separate.
+- Added the Curriculum quality dashboard, optional v2 metadata, graph and chess-rule checks, dependency-aware review freshness, public deterministic reports and a CI snapshot gate. Reopen older approvals to bind them to a current review fingerprint.
+- Automatic Pages deployment from main follows mandatory verification. Keep the beta label until human trainer approval. Trainer calibration and learner validation remain outstanding.
+
+## Live duels · invitation retry
 - A failed guest negotiation now leaves the host invitation open for another attempt. Guests receive separate guidance for an unavailable room. Both players still need a working WebRTC connection.
 
-## Online 2.0 · unreleased
+## Online 2.0 · browser preview
 - Added mobile rooms with nicknames and avatars, a six-character invitation, QR code, readiness, countdown, shared answers after reveal, scores and rematches.
 - Added classic, blitz, cooperative, survival, ranked group quiz and training options using the existing five public templates. Longer sets repeat mirrored positions.
 - Added automatic recovery with a 90-second grace period, a central WebSocket service and optional PeerServer and TURN support. Public infrastructure has not been provisioned. See [operations](docs/ONLINE.md) and [verification](docs/reviews/online-rooms.md).
 - Online rooms suggest an editable nickname on entry. Empty names use the suggestion, duplicates receive a number. The final leaderboard shows shared ranks, correct answers and points. Survival ranks hearts before points.
+
+## Card feedback · beta
+- Rate a card with thumbs up or down, write a comment, or do both. Repeat a vote to undo it. In Studio, feedback follows the card and language across editor and design views. In Academy and the scored game it appears after reveal. Trial cards also accept feedback.
+- Feedback lives in this tab until reload. Copy explicitly to share the card ID, language, vote and comment. No automatic delivery, analytics, project mutation or effect on progress.

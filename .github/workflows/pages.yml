@@ -1,7 +1,6 @@
 name: Studio checks and Pages
 on:
   push:
-    branches: [main]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -25,6 +24,12 @@ jobs:
           VITE_PEER_SERVER: ${{ vars.VITE_PEER_SERVER }}
           VITE_ICE_URL: ${{ vars.VITE_ICE_URL }}
       - run: npm test
+      - run: npm run qa:didactics
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: public-didactics
+          path: reports/didactics.*
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run e2e
       - name: Verify tournament and guest recovery
@@ -39,6 +44,7 @@ jobs:
       - name: Check public artifact
         run: |
           test -f dist/journey/index.html
+          test -f dist/spiel/index.html
           test -z "$(find dist -type f \( -iname '*.csv' -o -iname '*.xlsx' -o -iname '*.vault' -o -iname '*.pem' -o -iname '.env*' \) -print -quit)"
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

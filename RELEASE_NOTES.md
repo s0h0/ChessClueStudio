@@ -74,3 +74,7 @@ Record version, date, user-visible changes, fixes, known limitations and verific
 
 ## Live duels · unreleased
 - A failed guest negotiation now leaves the host invitation open for another attempt. Guests receive separate guidance for an unavailable room. Both players still need a working WebRTC connection.
+
+## Unreleased · Card feedback
+- Rate a card with thumbs up or down, write a comment, or do both. Repeat a vote to undo it. In Studio, feedback follows the card and language across editor and design views. In Academy and the scored game it appears after reveal. Trial cards also accept feedback.
+- Feedback lives in this tab until reload. Copy explicitly to share the card ID, language, vote and comment. No automatic delivery, analytics, project mutation or effect on progress.

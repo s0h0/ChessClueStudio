@@ -25,3 +25,6 @@ node scripts/check-duel.mjs
 
 ## Academy preview
 The key chessclue.academy.progress.v1 contains public task references, semantic digests, timestamps and attempt outcomes on the current browser profile. No learner name, credentials, private cards, selected squares or analytics are sent. Local progress is readable by other users of that profile and scripts on the same origin. On shared equipment use separate browser profiles or reset progress between learners. The data is not a trusted certificate. A reset targets this key only. Storage failures are disclosed. The private CLI produces local aggregate checks and must never run with private input on shared CI. Actions uploads only the explicit public didactics reports.
+
+## Card feedback
+Votes and notes live only in the mounted application’s memory. Reload, Studio lock and project replacement clear them. Resetting progress in Academy also clears Academy feedback in that tab after confirmation. Quiz and trial feedback are separate. Reload before handing over a shared device. Nothing is appended to local storage, vaults, reports, PDF proofs or WebRTC messages. Copy is an explicit action. It includes the card identifier, locale, optional vote and comment. Clipboard history may survive a lock. Keep private details out of comments. No recipient is configured.

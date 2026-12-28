@@ -53,18 +53,32 @@ try {
     );
   }
   await host.goto(url + "#spielen");
-  await btn(host, "Online spielen").click();
-  await fits(host);
-  const generated = await host.getByLabel("Dein Spielname").inputValue();
-  assert.ok(generated);
-  await host.getByLabel("Dein Spielname").fill("");
-  await btn(host, "Raum erstellen").click();
-  assert.ok((await host.locator(".roster").innerText()).includes(generated));
+  if (process.env.DIRECT) {
+    await btn(host, "Online-Duell erstellen").click();
+    await host.locator(".roster .self").waitFor();
+    assert.equal(
+      await host.getByText("Lade jemanden ein", { exact: true }).count(),
+      0,
+    );
+    assert.equal(await host.getByLabel("Dein Spielname").count(), 0);
+    assert.equal(await host.getByLabel("Spielmodus").inputValue(), "Klassisch");
+  } else {
+    await btn(host, "Online spielen").click();
+    await fits(host);
+    const generated = await host.getByLabel("Dein Spielname").inputValue();
+    assert.ok(generated);
+    await host.getByLabel("Dein Spielname").fill("");
+    await btn(host, "Raum erstellen").click();
+    assert.ok((await host.locator(".roster").innerText()).includes(generated));
+  }
   const code = await host.locator(".invite strong").innerText();
   assert.match(code, /^[A-Z2-9]{6}$/);
+  assert.equal(new URL(host.url()).hash, "#spielen/raum/" + code);
   await host.locator(".invite svg").first().waitFor();
   await host.getByLabel("Spielmodus").selectOption(mode);
   await fits(host);
+  if (process.env.DIRECT && process.env.DUEL_DELAY)
+    await host.waitForTimeout(Number(process.env.DUEL_DELAY));
   const guest = await mobile();
   if (process.env.DROP)
     await guest.addInitScript(() => {

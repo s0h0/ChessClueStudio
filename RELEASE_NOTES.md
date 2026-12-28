@@ -97,3 +97,6 @@ Record version, date, user-visible changes, fixes, known limitations and verific
 - Paste a whole invitation or type a code. Correct an invalid code without losing your chosen nickname and avatar.
 - Retry temporary lookup failures and delay the invitation until the room is reachable. Keep active players in the game during brief signaling outages.
 - Show mode capacity before sharing. Put the QR code, next step and readiness controls near the top. Offer a rematch directly under the leaderboard.
+
+## Direct duel lobby
+- Creating an online duel now opens the Classic room overview with a generated name, QR code, player list and ready controls. Existing live invitations can still join the original host.

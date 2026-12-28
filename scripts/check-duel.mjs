@@ -1,5 +1,12 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
+if (!process.env.LEGACY_HOST_URL) {
+  process.env.DIRECT = "1";
+  process.env.ROOM_URL = process.env.DUEL_URL || "http://127.0.0.1:4176/spiel/";
+  if (process.env.DUEL_DROP) process.env.SIGNAL_DROP = "1";
+  await import("./check-rooms.mjs");
+  process.exit(0);
+}
 const b = await chromium.launch();
 const url = process.env.DUEL_URL || "http://127.0.0.1:4176/spiel/";
 const pages = [
@@ -37,7 +44,7 @@ try {
       };
     });
   }
-  await a.goto(url + "#spielen");
+  await a.goto(process.env.LEGACY_HOST_URL + "#spielen");
   await a
     .getByRole("button", { name: "Online-Duell erstellen", exact: true })
     .click();
@@ -49,7 +56,7 @@ try {
     await a.waitForTimeout(300);
     assert.equal(await a.getByLabel("Einladungslink").inputValue(), invitation);
   }
-  await c.goto(invitation);
+  await c.goto(url + new URL(invitation).hash);
   await c.getByText("Duell beitreten").click();
   if (process.env.DUEL_RETRY) {
     // A negotiation failure now triggers automatic recovery.

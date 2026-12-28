@@ -26,6 +26,9 @@ import {
 import { roomCode, codeHint, roomURL } from "./invitation";
 import type { Hello } from "./hub";
 
+export const roomPrivacy = service
+  ? "Der Spielserver sieht deine IP-Adresse und speichert den Spielstand vorübergehend."
+  : "Die Spielleitung lässt diesen Tab offen. Bei WebRTC können Verbindungsdienste und Mitspielende deine IP-Adresse sehen.";
 const palette = empty().layout.palette;
 const title = (p: Profile) => icons[p.icon] + " " + p.name;
 function outcome(r: { square: string; points: number }) {
@@ -60,19 +63,43 @@ function remember(code: string, h?: Hello) {
     else sessionStorage.removeItem(storage(code));
   } catch {}
 }
+function newSession(profile: Profile, code?: string): Hello {
+  return {
+    create: code === undefined,
+    code: code ?? newCode(),
+    token: crypto.randomUUID(),
+    profile,
+  };
+}
 export function Online({
+  direct = false,
   initial,
   exit,
 }: {
+  direct?: boolean;
   initial: string;
   exit: () => void;
 }) {
   const [saved] = useState(() => recover(roomCode(initial)));
-  const [session, set] = useState<Hello | null>(saved?.create ? null : saved);
   const [code, enter] = useState(saved?.create ? "" : roomCode(initial)),
     [suggestion] = useState(generateName),
     [name, choose] = useState(saved?.profile.name ?? suggestion),
     [icon, avatar] = useState(saved?.profile.icon ?? 0);
+  const [session, set] = useState<Hello | null>(() =>
+    direct
+      ? newSession({ name: suggestion, icon: 0 })
+      : saved?.create
+        ? null
+        : saved,
+  );
+  useEffect(() => {
+    if (!session) return;
+    const target = "#spielen/raum/" + session.code;
+    if (location.hash === target) return;
+    if (direct && !location.hash.startsWith("#spielen/raum"))
+      history.pushState(null, "", target);
+    else history.replaceState(null, "", target);
+  }, [session]);
   const invited = initial && !saved?.create;
   const [notice, explain] = useState(
     saved?.create
@@ -83,13 +110,7 @@ export function Online({
   const valid = validName(nickname);
   function join(create: boolean) {
     if (!valid || (!create && !validCode(code))) return;
-    const h = {
-      create,
-      code: create ? newCode() : code,
-      token: crypto.randomUUID(),
-      profile: { name: nickname, icon },
-    };
-    history.replaceState(null, "", "#spielen/raum/" + h.code);
+    const h = newSession({ name: nickname, icon }, create ? undefined : code);
     explain("");
     set(h);
   }
@@ -200,10 +221,7 @@ export function Online({
         </div>
       </form>
       <p className="fine">
-        Teile deinen Code nur mit Menschen, die du kennst.{" "}
-        {service
-          ? "Der Spielserver sieht deine IP-Adresse und speichert den Spielstand vorübergehend."
-          : "Die Spielleitung lässt diesen Tab offen. Bei WebRTC können Verbindungsdienste und Mitspielende deine IP-Adresse sehen."}
+        Teile deinen Code nur mit Menschen, die du kennst. {roomPrivacy}
       </p>
       <button onClick={exit}>Zurück</button>
     </div>

@@ -175,18 +175,19 @@ function Rules() {
       <h2>So spielt ihr ChessClue</h2>
       <h3>Online spielen</h3>
       <p>
-        Wählt eure Bilder und Spielnamen. Eine Person erstellt einen Raum und
-        teilt den Code, den Link oder den QR-Code. Alle drücken „Ich bin
-        bereit“. Die Spielleitung startet. Nach jeder Aufgabe geht es gemeinsam
-        weiter. Für eine Revanche bleibt ihr im selben Raum.
+        „Online-Duell erstellen“ öffnet direkt die Lobby für zwei. Unter „Online
+        spielen“ wählt ihr Bild und Namen selbst. Die Spielleitung teilt den
+        Code, den Link oder den QR-Code. Alle drücken „Ich bin bereit“. Die
+        Spielleitung startet. Nach jeder Aufgabe geht es gemeinsam weiter. Für
+        eine Revanche bleibt ihr im selben Raum.
       </p>
       <h3>Solo und schnelles Duell</h3>
       <p>
         Spiele fünf Aufgaben allein oder zu zweit. Tippe auf ein Feld. Die erste
-        Wahl zählt sofort. Jede richtige Antwort bringt so viele Punkte wie die
-        Rundennummer. Im Live-Duell sehen beide dieselben Aufgaben. Die Lösung
-        erscheint nach beiden Antworten. Wer mehr Punkte sammelt, gewinnt. Bei
-        Gleichstand teilt ihr den Sieg.
+        Wahl zählt sofort. Die Punkte stehen bei der Aufgabe. Im Live-Duell
+        sehen beide dieselben Aufgaben. Die Lösung erscheint nach beiden
+        Antworten. Wer mehr Punkte sammelt, gewinnt. Bei Gleichstand teilt ihr
+        den Sieg.
       </p>
       <p>
         Für ein Duell zu unterschiedlichen Zeiten spielt eine Person zuerst

@@ -12,7 +12,7 @@ import {
 import { empty, originalLook, type Appearance, pieceStyles } from "./model";
 import { lesson, score, invite, challenge, rounds } from "./match";
 import { connect } from "./live";
-import { Online } from "./online/Online";
+import { Online, roomPrivacy } from "./online/Online";
 import { PlayBoard } from "./PlayBoard";
 const palette = empty().layout.palette;
 function share(hash: string) {
@@ -45,12 +45,18 @@ function LinkBox({ url }: { url: string }) {
   );
 }
 type Mode =
-  "menu" | "solo" | "challenge" | "waiting" | "live" | "finished" | "failed";
+  | "menu"
+  | "room"
+  | "solo"
+  | "challenge"
+  | "waiting"
+  | "live"
+  | "finished"
+  | "failed";
 export function Arena({ welcome }: { welcome: ReactNode }) {
   const [hash, setHash] = useState(location.hash),
     [mode, change] = useState<Mode>("menu"),
     [seed, deal] = useState(0),
-    [room, setRoom] = useState(""),
     [index, next] = useState(0),
     [answers, setAnswers] = useState<string[]>([]),
     [other, remote] = useState<string[]>([]),
@@ -64,7 +70,12 @@ export function Arena({ welcome }: { welcome: ReactNode }) {
     guest = invite(hash);
   useEffect(() => {
     function sync() {
-      if (location.hash.startsWith("#spielen/")) {
+      if (
+        !location.hash ||
+        location.hash === "#start" ||
+        location.hash === "#spielen" ||
+        location.hash.startsWith("#spielen/")
+      ) {
         link.current?.close();
         change("menu");
         setHash(location.hash);
@@ -84,7 +95,6 @@ export function Arena({ welcome }: { welcome: ReactNode }) {
   function reset() {
     link.current?.close();
     link.current = null;
-    setRoom("");
     next(0);
     setAnswers([]);
     remote([]);
@@ -109,13 +119,17 @@ export function Arena({ welcome }: { welcome: ReactNode }) {
       change(compare ? "challenge" : "solo");
       return;
     }
+    if (!guest) {
+      change("room");
+      return;
+    }
+    // Existing live links still connect to hosts running the old duel client.
     change("waiting");
-    const id = guest || crypto.randomUUID().replaceAll("-", "");
     link.current = connect(
-      id,
-      !guest,
+      guest,
+      false,
       number,
-      () => setRoom(id),
+      () => {},
       (message) => {
         if (message.type === "start") {
           deal(message.seed);
@@ -131,10 +145,15 @@ export function Arena({ welcome }: { welcome: ReactNode }) {
       },
     );
   }
-  if (hash.startsWith("#spielen/raum"))
+  if (mode === "room" || hash.startsWith("#spielen/raum"))
     return (
       <section id="spielen" className="arena">
-        <Online key={hash} initial={hash.split("/")[2] || ""} exit={exit} />
+        <Online
+          key={hash}
+          direct={mode === "room"}
+          initial={hash.split("/")[2] || ""}
+          exit={exit}
+        />
       </section>
     );
   const t = lesson(seed, index),
@@ -232,28 +251,23 @@ export function Arena({ welcome }: { welcome: ReactNode }) {
               )}
             </div>
             <p className="fine">
-              Online spielen öffnet die Lobby für zwei bis acht Personen. Für
-              ein schnelles Spiel zu zweit wählt ihr „Online-Duell erstellen“.
-              Im Live-Duell verbindet PeerJS Cloud zwei Browser über WebRTC.
-              Dabei können Verbindungsdienste und Mitspieler deine IP-Adresse
-              sehen. Teile die Einladung nur mit vertrauten Personen.
+              {guest
+                ? "Im Live-Duell können Verbindungsdienste und Mitspielende deine IP-Adresse sehen."
+                : !rival && (
+                    <>
+                      „Online-Duell erstellen“ öffnet direkt einen Raum für zwei
+                      mit einem zufälligen Spielnamen. Unter „Online spielen“
+                      kannst du deinen Namen wählen oder einem Raum beitreten.{" "}
+                      {roomPrivacy}
+                    </>
+                  )}{" "}
+              Teile die Einladung nur mit vertrauten Personen.
             </p>
           </>
         )}
         {mode === "waiting" && (
           <>
-            <h2>
-              {room ? "Lade jemanden ein" : "Verbindung wird aufgebaut …"}
-            </h2>
-            {room && (
-              <>
-                <p>
-                  Öffnet den Link auf dem zweiten Gerät. Lass diesen Tab offen.
-                  Sobald die andere Person beitritt, startet ihr gemeinsam.
-                </p>
-                <LinkBox url={share("#spielen/live/" + room)} />
-              </>
-            )}
+            <h2>Verbindung wird aufgebaut …</h2>
             <button onClick={exit}>Abbrechen</button>
           </>
         )}

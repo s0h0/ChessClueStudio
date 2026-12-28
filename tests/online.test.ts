@@ -1,6 +1,9 @@
 import { describe, it, expect } from "vitest";
 import {
   Game,
+  generateName,
+  validName,
+  leaderboard,
   defaults,
   rules,
   levels,
@@ -14,7 +17,7 @@ import {
   type Action,
 } from "../src/online/game";
 import { Hub, type Message } from "../src/online/hub";
-const profile = { name: 0, icon: 0 };
+const profile = { name: "Fuchs", icon: 0 };
 function fixture(mode: Settings["mode"] = "Klassisch") {
   const game = new Game();
   const act = (id: string, a: Action, time = 0) =>
@@ -181,4 +184,32 @@ it("rejects incomplete or malformed snapshots", async () => {
     incoming.safeParse({ id, state: { ...state, current: { index: 99 } } })
       .success,
   ).toBe(false);
+});
+it("checks names at join and keeps duplicates distinct within the limit", () => {
+  const g = new Game();
+  expect(validName(generateName())).toBe(true);
+  for (const name of ["", "123", "A\nB", "a@b", "A".repeat(17)])
+    expect(g.join("h", { ...profile, name }, 0)).toBeTruthy();
+  const name = "Schachkönigin123";
+  g.join("h", { ...profile, name }, 0);
+  g.join("g", { ...profile, name: name.toLowerCase() }, 0);
+  expect(g.players[1].name.endsWith(" 2")).toBe(true);
+  expect(validName(g.players[1].name)).toBe(true);
+});
+it("ranks scores, shares ties and keeps the original seat order", () => {
+  const { game } = fixture("Turnier");
+  game.players[1].score = 5;
+  game.players[2].score = 5;
+  expect(
+    leaderboard(game.view(3000)).map((r) => [r.place, r.player.id]),
+  ).toEqual([
+    [1, "g"],
+    [1, "third"],
+    [3, "h"],
+  ]);
+  expect(game.players[0].id).toBe("h");
+  const survival = fixture("Überleben").game;
+  survival.players[0].score = 8;
+  survival.players[0].hearts = 1;
+  expect(leaderboard(survival.view(3000))[0].player.id).toBe("g");
 });

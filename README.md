@@ -45,8 +45,8 @@ The standard preview uses a text label until original artwork is loaded privatel
 
 ## ChessClue Online 2.0
 
-Öffne im Browser **Spielen → Online spielen**. Wähle einen Fantasienamen und ein Bild. Erstelle einen Raum oder gib den sechsstelligen Code ein. Link und QR-Code öffnen den Beitritt direkt. Es gibt keine Registrierung und keinen Chat. Teile den Code nur mit Menschen, die du kennst.
+Öffne im Browser **Spielen → Online spielen**. Übernimm den zufälligen Spielnamen oder gib deinen Spitznamen ein. Verwende keine persönlichen Daten. Wähle ein Bild. Erstelle einen Raum oder gib den sechsstelligen Code ein. Link und QR-Code öffnen den Beitritt direkt. Es gibt keine Registrierung und keinen Chat. Teile den Code nur mit Menschen, die du kennst.
 
-Wählt Klassisch, Blitz, Team, Überleben, Turnier oder Training. Wenn alle bereit sind, startet die Spielleitung den Countdown. Bestätige deine Antwort und schau dir mit den anderen die Lösung an. Nach der Auswertung könnt ihr im selben Raum eine Revanche spielen. Bei Netzproblemen lass den Tab geöffnet. Das Spiel versucht automatisch, die Verbindung wiederherzustellen.
+Wählt Klassisch, Blitz, Team, Überleben, Turnier oder Training. Wenn alle bereit sind, startet die Spielleitung den Countdown. Bestätige deine Antwort und schau dir mit den anderen die Lösung an. Am Schluss seht ihr die Rangliste für eure Partie. Danach könnt ihr im selben Raum eine Revanche spielen. Bei Netzproblemen lass den Tab geöffnet. Das Spiel versucht automatisch, die Verbindung wiederherzustellen.
 
 [Konzept und Spielregeln](docs/CONCEPT.md#online-20--browser-spiel-für-familien) · [Serverbetrieb und Datenschutz](docs/ONLINE.md)

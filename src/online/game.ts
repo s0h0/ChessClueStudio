@@ -1,6 +1,6 @@
 import { isSquare, lesson } from "../match";
 
-export const names = [
+const animals = [
   "Fuchs",
   "Luchs",
   "Otter",
@@ -50,13 +50,33 @@ export const newCode = () =>
     crypto.getRandomValues(new Uint8Array(6)),
     (x) => alphabet[x % 32],
   ).join("");
-export type Profile = { name: number; icon: number };
+export const nameLimit = 16;
+export function generateName() {
+  const prefixes = [
+    "Blitz",
+    "Mond",
+    "Stern",
+    "Zauber",
+    "Wolken",
+    "Sonnen",
+    "Schach",
+    "Turbo",
+  ];
+  const random = (items: string[]) =>
+    items[Math.floor(Math.random() * items.length)];
+  return random(prefixes) + random(animals);
+}
+export function validName(name: unknown): name is string {
+  return (
+    typeof name === "string" &&
+    name.length <= nameLimit &&
+    name === name.normalize("NFC") &&
+    /^[\p{L}][\p{L}0-9]*(?:[ -][\p{L}0-9]+)*$/u.test(name)
+  );
+}
+export type Profile = { name: string; icon: number };
 export const validProfile = (p: Profile) =>
-  p &&
-  Number.isInteger(p.name) &&
-  !!names[p.name] &&
-  Number.isInteger(p.icon) &&
-  !!icons[p.icon];
+  p && validName(p.name) && Number.isInteger(p.icon) && !!icons[p.icon];
 export type Action =
   | { type: "ready" | "start" | "next" | "again" | "leave" }
   | { type: "settings"; value: Settings }
@@ -93,6 +113,20 @@ export function capacity(mode: Settings["mode"]) {
 export const minimum = (mode: Settings["mode"]) => (mode === "Turnier" ? 3 : 2);
 export const rank = (s: Settings, p: Player) =>
   p.score + (s.mode === "Überleben" ? 100 * p.hearts : 0);
+export function leaderboard(s: Snapshot) {
+  const sorted = [...s.players].sort(
+    (a, b) => rank(s.settings, b) - rank(s.settings, a),
+  );
+  return sorted.map((player) => ({
+    player,
+    place:
+      1 +
+      sorted.findIndex(
+        (other) => rank(s.settings, other) === rank(s.settings, player),
+      ),
+    correct: player.history.filter((r) => r.points > 0).length,
+  }));
+}
 export function deck(s: Settings) {
   const pool = levels[s.level],
     bits = crypto.getRandomValues(new Uint8Array(1))[0];
@@ -138,8 +172,17 @@ export class Game {
       return "Der Raum ist voll.";
     if (!validProfile(p)) return "Wähle ein Bild und einen Namen.";
     let name = p.name;
-    while (this.players.some((x) => x.name === name))
-      name = (name + 1) % names.length;
+    for (
+      let n = 2;
+      this.players.some((x) => x.name.toLowerCase() === name.toLowerCase());
+      n++
+    ) {
+      const suffix = " " + n;
+      const base = p.name
+        .slice(0, nameLimit - suffix.length)
+        .replace(/[- \uD800-\uDBFF]+$/u, "");
+      name = base + suffix;
+    }
     this.players.push({
       id,
       name,

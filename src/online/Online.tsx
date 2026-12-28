@@ -5,7 +5,11 @@ import { Diagram } from "../board";
 import { empty, originalLook } from "../model";
 import { connectRoom, service } from "./transport";
 import {
-  names,
+  generateName,
+  nameLimit,
+  validName,
+  validProfile,
+  leaderboard,
   icons,
   levels,
   rules,
@@ -14,7 +18,7 @@ import {
   minimum,
   capacity,
   task,
-  rank,
+  type Profile,
   type Action,
   type Settings,
   type Snapshot,
@@ -22,8 +26,7 @@ import {
 import type { Hello } from "./hub";
 import "./online.css";
 const palette = empty().layout.palette;
-const title = (p: { icon: number; name: number }) =>
-  icons[p.icon] + " " + names[p.name];
+const title = (p: Profile) => icons[p.icon] + " " + p.name;
 function outcome(r: { square: string; points: number }) {
   return r.square
     ? r.square + " · " + (r.points ? "Richtig +" + r.points : "Falsch")
@@ -33,7 +36,7 @@ const storage = (code: string) => "chessclue-room-" + code;
 function recover(code: string): Hello | null {
   try {
     const h = JSON.parse(sessionStorage.getItem(storage(code)) || "null");
-    if (h?.code === code && (!h.create || service))
+    if (h?.code === code && validProfile(h.profile) && (!h.create || service))
       return { ...h, create: false };
   } catch {}
   return null;
@@ -53,14 +56,18 @@ export function Online({
 }) {
   const [session, set] = useState<Hello | null>(() => recover(initial));
   const [code, enter] = useState(initial),
-    [name, choose] = useState(() => Math.floor(Math.random() * names.length)),
+    [suggestion] = useState(generateName),
+    [name, choose] = useState(suggestion),
     [icon, avatar] = useState(0);
+  const nickname = name.trim().normalize("NFC") || suggestion;
+  const valid = validName(nickname);
   function join(create: boolean) {
+    if (!valid) return;
     const h = {
       create,
       code: create ? newCode() : code,
       token: crypto.randomUUID(),
-      profile: { name, icon },
+      profile: { name: nickname, icon },
     };
     history.replaceState(null, "", "#spielen/raum/" + h.code);
     set(h);
@@ -96,14 +103,25 @@ export function Online({
           </div>
           <label>
             Dein Spielname{" "}
-            <select value={name} onChange={(e) => choose(+e.target.value)}>
-              {names.map((n, i) => (
-                <option key={i} value={i}>
-                  {n}
-                </option>
-              ))}
-            </select>
+            <input
+              className="nickname"
+              autoComplete="off"
+              maxLength={nameLimit}
+              value={name}
+              placeholder={suggestion}
+              aria-describedby="name-help"
+              aria-invalid={!valid}
+              onFocus={(e) => e.target.select()}
+              onChange={(e) => choose(e.target.value)}
+            />
           </label>
+          <p className="fine" id="name-help" role="status">
+            {valid
+              ? "Nutze einen Spitznamen, keinen echten Namen. Lass das Feld leer für " +
+                suggestion +
+                "."
+              : "Beginne mit einem Buchstaben. Erlaubt sind bis zu 16 Zeichen mit Buchstaben, Zahlen, einzelnen Leerzeichen oder Bindestrichen."}
+          </p>
         </div>
         <div className="panel">
           <form
@@ -129,12 +147,12 @@ export function Online({
             {code && !validCode(code) && (
               <p className="fine">Sechs Zeichen, ohne I, O, 0 oder 1.</p>
             )}
-            <button className="cta" disabled={!validCode(code)}>
+            <button className="cta" disabled={!valid || !validCode(code)}>
               Raum beitreten
             </button>
           </form>
           {!initial && (
-            <button onClick={() => join(true)}>
+            <button disabled={!valid} onClick={() => join(true)}>
               <Users size={18} />
               Raum erstellen
             </button>
@@ -329,9 +347,7 @@ function Room({ hello, exit }: { hello: Hello; exit: () => void }) {
     all = s.players.every((p) => p.ready),
     mode = s.settings.mode;
   const total = s.players.reduce((n, p) => n + p.score, 0);
-  const podium = [...s.players].sort(
-    (a, b) => rank(s.settings, b) - rank(s.settings, a),
-  );
+  const podium = leaderboard(s);
   const result = s.phase === "result",
     lobby = s.phase === "lobby",
     playing = s.phase === "play";
@@ -380,9 +396,9 @@ function Room({ hello, exit }: { hello: Hello; exit: () => void }) {
               ? total >= s.goal
                 ? "Teamziel erreicht!"
                 : "Weiter zusammen üben!"
-              : rank(s.settings, podium[0]) === rank(s.settings, podium[1])
+              : podium[1].place === 1
                 ? "Geteilter Sieg!"
-                : title(podium[0]) + " gewinnt!"}
+                : title(podium[0].player) + " gewinnt!"}
         </h2>
       )}
       {mode === "Team" && !lobby && (
@@ -390,47 +406,67 @@ function Room({ hello, exit }: { hello: Hello; exit: () => void }) {
           Gemeinsam · {total} von {s.goal} Punkten
         </p>
       )}
-      <div className="roster" aria-live="polite">
-        {(result && mode !== "Team" && mode !== "Training"
-          ? podium
-          : s.players
-        ).map((p) => (
-          <div key={p.id} className={p === me ? "self" : ""}>
-            <b>
-              {result &&
-                mode !== "Team" &&
-                mode !== "Training" &&
-                1 +
-                  podium.findIndex(
-                    (x) => rank(s.settings, x) === rank(s.settings, p),
-                  ) +
-                  ". "}
-              {title(p)}
-              {p === me ? " (du)" : ""}
-            </b>
-            {!lobby && (
+      {result ? (
+        <table className="leaderboard">
+          <caption>Rangliste</caption>
+          <thead>
+            <tr>
+              <th scope="col">Platz</th>
+              <th scope="col">Name</th>
+              <th scope="col">Richtig</th>
+              <th scope="col">Punkte</th>
+            </tr>
+          </thead>
+          <tbody>
+            {podium.map(({ player: p, place, correct }) => (
+              <tr key={p.id} className={p === me ? "self" : ""}>
+                <td>{place}.</td>
+                <th scope="row">
+                  {title(p)}
+                  {p === me ? " (du)" : ""}
+                  {mode === "Überleben" && <span> ♥ {p.hearts}</span>}
+                  {(!p.online || p.ready) && (
+                    <span>{p.online ? "Revanche" : "Offline"}</span>
+                  )}
+                </th>
+                <td>
+                  {correct}/{p.history.length}
+                </td>
+                <td>{p.score}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      ) : (
+        <div className="roster" aria-live="polite">
+          {s.players.map((p) => (
+            <div key={p.id} className={p === me ? "self" : ""}>
+              <b>
+                {title(p)}
+                {p === me ? " (du)" : ""}
+              </b>
+              {!lobby && (
+                <span>
+                  {p.score} P. {mode === "Überleben" && "♥ " + p.hearts}
+                </span>
+              )}
               <span>
-                {p.score} P. {mode === "Überleben" && "♥ " + p.hearts}
+                {!p.online
+                  ? "Offline"
+                  : playing
+                    ? p.answered
+                      ? "Antwort gesendet"
+                      : "Überlegt"
+                    : p.ready
+                      ? "Bereit"
+                      : lobby
+                        ? "Noch nicht bereit"
+                        : ""}
               </span>
-            )}
-            <span>
-              {!p.online
-                ? "Offline"
-                : playing
-                  ? p.answered
-                    ? "Antwort gesendet"
-                    : "Überlegt"
-                  : p.ready
-                    ? result
-                      ? "Revanche"
-                      : "Bereit"
-                    : lobby
-                      ? "Noch nicht bereit"
-                      : ""}
-            </span>
-          </div>
-        ))}
-      </div>
+            </div>
+          ))}
+        </div>
+      )}
       <fieldset disabled={!!status || s.paused}>
         {lobby && (
           <>

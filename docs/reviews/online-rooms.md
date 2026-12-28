@@ -20,3 +20,7 @@ The five public exercises, their answer keys, board semantics and hints are unch
 - scripts/check-rooms.mjs exercised all six modes with isolated Chromium contexts at 360 × 800. The three-player test included a code, an invitation link, a reload, a forced WebSocket interruption, synchronized rounds and a rematch. PeerServer also passed guest reload and rematch.
 - A separate relay-only Chromium run passed five rounds and rematch with local coturn, temporary credentials and both browsers reporting relay candidates. Verified rejection of the ICE request without a permitted origin. This does not cover real network separation or production certificates.
 - Physical devices, real screen readers, independent mobile networks, production limits, hosting, public rollout and human review remain open.
+
+## Nickname and leaderboard follow-up
+
+A targeted independent QA review covered nickname input, network validation and final standings because the follow-up retains the existing scoring and room lifecycle. The reviewer independently passed 36 tests and found no blockers. The compatibility finding for previously stored numeric profiles led to a recovery guard and browser regression coverage. New cases cover generated defaults, invalid and duplicate names, ranking ties and survival priority. Names are chosen by participants and visible in the private room. Character validation does not moderate meaning.

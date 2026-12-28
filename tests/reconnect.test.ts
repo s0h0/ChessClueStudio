@@ -5,7 +5,7 @@ it("ends retries 90 seconds after loss even when new sockets keep failing", asyn
   vi.stubEnv("VITE_ROOM_SERVER", "ws://127.0.0.1/rooms");
   const peer = crypto.randomUUID();
   const game = new Game();
-  const profile = { icon: 1, name: 1 };
+  const profile = { icon: 1, name: "Otter" };
   game.join(peer, profile, 0);
   let count = 0;
   class TestSocket {

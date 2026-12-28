@@ -30,7 +30,7 @@ For self-hosted WebRTC instead, leave VITE_ROOM_SERVER unset and set ENABLE_PEER
 
 ## Privacy and limitations
 
-Rooms use random six-character invitation codes. Anyone with a code can request a seat. Share privately. The server sees addresses, avatar numbers, predefined name indices, answers and timestamps during play. Keep proxy access logs off or minimize retention. The browser stores a random seat credential in sessionStorage for rejoining on the same tab. No accounts, chat, tracking or public leaderboard. Confirmed answers stay hidden in other players' views until review. The synthetic quiz data ships in the app, so this is unsuitable for high-stakes exams. A disconnect pauses play after detection for up to 90 seconds. When the host expires, the room closes. If another player expires, the others return to the lobby.
+Rooms use random six-character invitation codes. Anyone with a code can request a seat. Share privately. The server sees addresses, avatar numbers, chosen or generated nicknames, answers and timestamps during play. Keep proxy access logs off or minimize retention. The browser stores a random seat credential in sessionStorage for rejoining on the same tab. No accounts, chat, tracking or public leaderboard. Confirmed answers stay hidden in other players' views until review. The synthetic quiz data ships in the app, so this is unsuitable for high-stakes exams. A disconnect pauses play after detection for up to 90 seconds. When the host expires, the room closes. If another player expires, the others return to the lobby.
 
 Test on independent mobile networks, review children's privacy obligations, operating costs and TLS before enabling remote services. The public domain, DNS, certificates and production host are operator resources.
 

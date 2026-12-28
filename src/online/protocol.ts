@@ -1,9 +1,9 @@
 import { z } from "zod";
-import { levels, rules, names, icons, type Snapshot } from "./game";
+import { levels, rules, validName, icons, type Snapshot } from "./game";
 const index = (n: number) => z.int().min(0).max(n);
 const player = z.object({
   id: z.uuid(),
-  name: index(names.length - 1),
+  name: z.string().refine(validName),
   icon: index(icons.length - 1),
   online: z.boolean(),
   ready: z.boolean(),

@@ -181,3 +181,59 @@
     display: none;
   }
 }
+.online .nickname {
+  text-transform: none;
+  letter-spacing: normal;
+}
+.online .nickname[aria-invalid="true"] {
+  border-color: #9c2640;
+}
+.online .leaderboard {
+  width: 100%;
+  border-spacing: 0;
+  background: white;
+  border-radius: 16px;
+  margin-bottom: 22px;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+.online .leaderboard caption {
+  font-size: 24px;
+  font-weight: 700;
+  text-align: left;
+  margin: 12px 0;
+}
+.online .leaderboard :is(td, th) {
+  padding: 12px 8px;
+  text-align: center;
+}
+.online .leaderboard th:nth-child(2) {
+  text-align: left;
+}
+.online .leaderboard thead {
+  background: var(--violet);
+  color: white;
+}
+.online .leaderboard tbody tr + tr > * {
+  border-top: 1px solid #e6ddf7;
+}
+.online .leaderboard .self {
+  background: #fff1c8;
+}
+.online .leaderboard span {
+  display: block;
+  font-weight: 400;
+}
+@media (max-width: 480px) {
+  .online .leaderboard {
+    font-size: 13px;
+  }
+  .online .leaderboard :is(td, th) {
+    padding: 10px 4px;
+  }
+  .online .leaderboard :is(td, th):not(:nth-child(2)) {
+    white-space: nowrap;
+    overflow-wrap: normal;
+    width: 1%;
+  }
+}

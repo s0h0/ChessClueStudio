@@ -71,6 +71,7 @@ Record version, date, user-visible changes, fixes, known limitations and verific
 - A failed guest negotiation now leaves the host invitation open for another attempt. Guests receive separate guidance for an unavailable room. Both players still need a working WebRTC connection.
 
 ## Online 2.0 · unreleased
-- Added mobile rooms with predefined names and avatars, a six-character invitation, QR code, readiness, countdown, shared answers after reveal, scores and rematches.
+- Added mobile rooms with nicknames and avatars, a six-character invitation, QR code, readiness, countdown, shared answers after reveal, scores and rematches.
 - Added classic, blitz, cooperative, survival, ranked group quiz and training options using the existing five public templates. Longer sets repeat mirrored positions.
 - Added automatic recovery with a 90-second grace period, a central WebSocket service and optional PeerServer and TURN support. Public infrastructure has not been provisioned. See [operations](docs/ONLINE.md) and [verification](docs/reviews/online-rooms.md).
+- Online rooms suggest an editable nickname on entry. Empty names use the suggestion, duplicates receive a number. The final leaderboard shows shared ranks, correct answers and points. Survival ranks hearts before points.

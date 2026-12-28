@@ -36,7 +36,11 @@ try {
   await host.goto(url + "#spielen");
   await btn(host, "Online spielen").click();
   await fits(host);
+  const generated = await host.getByLabel("Dein Spielname").inputValue();
+  assert.ok(generated);
+  await host.getByLabel("Dein Spielname").fill("");
   await btn(host, "Raum erstellen").click();
+  assert.ok((await host.locator(".roster").innerText()).includes(generated));
   const code = await host.locator(".invite strong").innerText();
   assert.match(code, /^[A-Z2-9]{6}$/);
   await host.locator(".invite svg").first().waitFor();
@@ -55,10 +59,22 @@ try {
     });
   await guest.goto(url + "#spielen/raum");
   await guest.getByLabel("Raumcode").fill(code.toLowerCase());
+  await guest.getByLabel("Dein Spielname").fill("Löwe!");
+  assert.ok(await btn(guest, "Raum beitreten").isDisabled());
+  await guest.getByLabel("Dein Spielname").fill("Löwe 7");
   await btn(guest, "Raum beitreten").click();
   if (mode === "Turnier") {
     const third = await mobile();
+    await third.addInitScript(
+      (code) =>
+        sessionStorage.setItem(
+          "chessclue-room-" + code,
+          JSON.stringify({ code, profile: { name: 1, icon: 0 } }),
+        ),
+      code,
+    );
     await third.goto(host.url());
+    await third.getByLabel("Dein Spielname").fill("Löwe 7");
     await btn(third, "Raum beitreten").click();
   }
   for (const p of pages) {
@@ -118,6 +134,17 @@ try {
   }
   for (const p of pages) {
     await p.locator(".results").waitFor();
+    const rows = p
+      .getByRole("table", { name: "Rangliste" })
+      .locator("tbody tr");
+    assert.equal(await rows.count(), pages.length);
+    assert.ok((await rows.nth(1).innerText()).includes("Löwe 7"));
+    if (mode === "Turnier")
+      assert.ok((await rows.nth(2).innerText()).includes("Löwe 7 2"));
+    assert.deepEqual(
+      await rows.locator("td:first-child").allTextContents(),
+      pages.map(() => "1."),
+    );
     await fits(p);
     await btn(p, "Revanche").click();
   }

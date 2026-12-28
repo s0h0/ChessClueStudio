@@ -1,31 +1,412 @@
-export type Level = 1 | 2 | 3 | 4 | 5;
-export type Stage = 'P1' | 'P2' | 'P3' | 'P4' | 'P5';
-export type Localized = Record<string, string>;
-export type Square = `${'a'|'b'|'c'|'d'|'e'|'f'|'g'|'h'}${Level|6|7|8}`;
-export type Role = 'focus'|'candidate'|'legal'|'threat'|'defense'|'correct'|'incorrect'|'solution'|'neutral';
-export interface BoardScene {
-  fen: string;
-  kind: 'teaching' | 'playable';
-  orientation: 'white' | 'black';
-  highlights: { square: Square; role: Role }[];
-  arrows: { from: Square; to: Square; role: Role }[];
+import { z } from "zod";
+import Ajv from "ajv/dist/2020.js";
+import { Chess } from "chess.js";
+import type { Card as Old } from "./v1.ts";
+const str = z.string(),
+  id = str.min(1),
+  local = z.record(str.regex(/^[a-zA-Z][\w-]{0,20}$/), str),
+  level = z.int().min(1).max(5),
+  color = str.regex(/^#[0-9a-f]{6}$/i),
+  image = str.regex(/^data:image\/(png|jpeg);base64,[A-Za-z0-9+/]+=*$/);
+export const roles = [
+  "focus",
+  "candidate",
+  "legal",
+  "threat",
+  "defense",
+  "correct",
+  "incorrect",
+  "solution",
+  "neutral",
+] as const;
+const sq = str.regex(/^[a-h][1-8]$/);
+const board = z.strictObject({
+  fen: str,
+  kind: z.enum(["teaching", "playable"]),
+  orientation: z.enum(["white", "black"]),
+  coordinates: z.boolean(),
+  rule: str,
+  marks: z.array(
+    z.strictObject({
+      from: sq,
+      to: sq.optional(),
+      shape: z.enum(["arrow", "circle", "square", "bent"]),
+      role: z.enum(roles),
+      stage: z.int().min(0).max(4),
+    }),
+  ),
+});
+export type Board = z.infer<typeof board>;
+export const kinds = [
+  "choice",
+  "diagram",
+  "image",
+  "multi",
+  "knowledge",
+  "action",
+] as const;
+export const effects = [
+  "Double points",
+  "Extra turn",
+  "Gift a hint",
+  "Challenge next player",
+  "Together",
+] as const;
+export const reviews = [
+  "Language",
+  "Chess",
+  "Teaching",
+  "Sources",
+  "Layout",
+] as const;
+const card = z.strictObject({
+  id,
+  kind: z.enum(kinds),
+  module: str,
+  objective: str,
+  prerequisites: str,
+  difficulty: level,
+  stage: z.enum(["", "P1", "P2", "P3", "P4", "P5"]),
+  editions: z.array(
+    z.strictObject({ deck: id, level, points: level.optional() }),
+  ),
+  question: local,
+  answer: local,
+  explanation: local,
+  hints: z.array(local),
+  visible: z.int().min(0).max(3),
+  options: z.array(
+    z.strictObject({
+      id,
+      text: local,
+      correct: z.boolean(),
+      image: image.optional(),
+    }),
+  ),
+  front: z.array(board),
+  back: z.array(board),
+  picture: image.optional(),
+  reverse: image.optional(),
+  source: str,
+  asOf: str,
+  move: str,
+  action: z
+    .strictObject({
+      effect: z.enum(effects),
+      trigger: str,
+      target: str,
+      duration: str,
+      modes: str,
+    })
+    .optional(),
+  checks: z.array(z.enum(reviews)),
+  approved: z.boolean(),
+  legacy: z.record(str, str).optional(),
+  mapped: z.boolean(),
+});
+export type Card = z.infer<typeof card>;
+export const themes = ["Modern", "Club", "Fantasy"] as const;
+const project = z.strictObject({
+  schemaVersion: z.literal(2),
+  languages: z.array(id.regex(/^[a-zA-Z][\w-]{0,20}$/)).min(1),
+  cards: z.array(card),
+  decks: z.array(z.strictObject({ id, name: id, color, target: str })).min(1),
+  layout: z.strictObject({
+    width: z.number().min(40).max(200),
+    height: z.number().min(50).max(280),
+    bleed: z.number().min(0).max(10),
+    safe: z.number().min(2).max(15),
+    font: z.number().min(2.4).max(6),
+    theme: z.enum(themes),
+    brand: color,
+    palette: z.record(z.enum(roles), color),
+    logo: image.optional(),
+    mascot: image.optional(),
+  }),
+});
+export type Project = z.infer<typeof project>;
+export const schema = z.toJSONSchema(project);
+const validate = new Ajv({ strict: false }).compile<Project>(schema);
+export const uid = () => crypto.randomUUID().slice(0, 12);
+export function empty(): Project {
+  return {
+    schemaVersion: 2,
+    languages: ["en", "de"],
+    cards: [],
+    decks: [
+      {
+        id: "basics",
+        name: "Foundations",
+        color: "#006c60",
+        target: "Beginner",
+      },
+    ],
+    layout: {
+      width: 63,
+      height: 88,
+      bleed: 3,
+      safe: 4,
+      font: 3.2,
+      theme: "Modern",
+      brand: "#673eb4",
+      palette: {
+        focus: "#1266ab",
+        candidate: "#a45b00",
+        legal: "#00685b",
+        threat: "#ba2042",
+        defense: "#7232ad",
+        correct: "#197337",
+        incorrect: "#af301b",
+        solution: "#5732a0",
+        neutral: "#384553",
+      },
+    },
+  };
 }
-export interface Card {
-  schemaVersion: 1;
-  id: string;
-  moduleIds: string[];
-  objectiveId: string;
-  deckId: string;
-  difficulty: Level;
-  deckDifficulty: Level;
-  rewardPoints: Level;
-  instructionalStage: Stage;
-  question: Localized;
-  answer: Localized;
-  explanation: Localized;
-  hints: Localized[];
-  options?: { id: string; text: Localized; correct: boolean }[];
-  questionBoard?: BoardScene;
-  solutionBoard?: BoardScene;
-  reviewStatus: 'draft'|'reviewed'|'approved';
+export function scene(fen = "8/8/8/8/8/8/8/8 w - - 0 1"): Board {
+  return {
+    fen,
+    kind: "teaching",
+    orientation: "white",
+    coordinates: true,
+    rule: "Identify pieces or squares only",
+    marks: [],
+  };
+}
+export function create(kind: Card["kind"], deck = "basics"): Card {
+  const action = kind === "action";
+  return {
+    id: uid(),
+    kind,
+    module: kind === "knowledge" ? "Knowledge" : "M01",
+    objective: "",
+    prerequisites: "",
+    difficulty: 1,
+    stage: "",
+    editions: [{ deck, level: 1, ...(action ? {} : { points: 1 }) }],
+    question: {},
+    answer: {},
+    explanation: {},
+    hints: [],
+    visible: 0,
+    options: [],
+    front:
+      kind === "diagram"
+        ? [scene()]
+        : kind === "multi"
+          ? [scene(), scene()]
+          : [],
+    back: [],
+    source: "",
+    asOf: "",
+    move: "",
+    checks: [],
+    approved: false,
+    mapped: true,
+    ...(action
+      ? {
+          action: {
+            effect: effects[0],
+            trigger: "On draw",
+            target: "Self",
+            duration: "Next success",
+            modes: "Family",
+          },
+        }
+      : {}),
+  };
+}
+function upgrade(cards: Old[]) {
+  const p = empty();
+  p.decks = [];
+  for (const o of cards) {
+    if (o.schemaVersion !== 1) throw Error("Unknown schema version");
+    if (!p.decks.some((d) => d.id === o.deckId))
+      p.decks.push({
+        id: o.deckId,
+        name: o.deckId,
+        color: "#006c60",
+        target: "",
+      });
+    const convert = (b?: Old["questionBoard"]): Board[] =>
+      b
+        ? [
+            {
+              ...scene(b.fen),
+              orientation: b.orientation,
+              kind: b.kind,
+              marks: [
+                ...b.arrows.map((a) => ({
+                  ...a,
+                  shape: "arrow" as const,
+                  stage: 0,
+                })),
+                ...b.highlights.map((a) => ({
+                  from: a.square,
+                  role: a.role,
+                  shape: "square" as const,
+                  stage: 0,
+                })),
+              ],
+            },
+          ]
+        : [];
+    p.cards.push({
+      ...create(o.options ? "choice" : "diagram"),
+      id: o.id,
+      module: o.moduleIds.join(","),
+      objective: o.objectiveId,
+      difficulty: o.difficulty,
+      stage: o.instructionalStage,
+      question: o.question,
+      answer: o.answer,
+      explanation: o.explanation,
+      hints: o.hints,
+      options: o.options ?? [],
+      front: convert(o.questionBoard),
+      back: convert(o.solutionBoard),
+      editions: [
+        { deck: o.deckId, points: o.rewardPoints, level: o.deckDifficulty },
+      ],
+      legacy: { v1: JSON.stringify(o) },
+      mapped: false,
+    });
+  }
+  return p;
+}
+export function parse(input: unknown): Project {
+  const p = Array.isArray(input) ? upgrade(input) : input;
+  if (!validate(p))
+    throw Error(
+      "Invalid project " +
+        validate.errors?.[0]?.instancePath +
+        " " +
+        validate.errors?.[0]?.message,
+    );
+  const unique = (ids: string[]) => new Set(ids).size === ids.length;
+  if (
+    !unique(p.cards.map((c) => c.id)) ||
+    !unique(p.decks.map((d) => d.id)) ||
+    !unique(p.languages)
+  )
+    throw Error("Duplicate identifiers");
+  for (const c of p.cards) {
+    if (
+      !unique(c.options.map((o) => o.id)) ||
+      !unique(c.editions.map((e) => e.deck)) ||
+      c.editions.some(
+        (e) =>
+          !p.decks.some((d) => d.id === e.deck) ||
+          (c.kind === "action") !== (e.points === undefined),
+      ) ||
+      !!c.action !== (c.kind === "action")
+    )
+      throw Error("Invalid membership, option IDs or action scoring");
+  }
+  return p;
+}
+export function squares(fen: string) {
+  const rows = fen.trim().split(/\s/)[0].split("/");
+  const expanded = rows.map((row) =>
+    row.replace(/[1-8]/g, (x) => ".".repeat(+x)),
+  );
+  if (
+    rows.length !== 8 ||
+    rows.some((r) => /[^prnbqk1-8]|\d\d/i.test(r)) ||
+    expanded.some((r) => r.length !== 8)
+  )
+    return null;
+  return expanded.join("");
+}
+export function issues(c: Card, p: Project) {
+  const errors = new Set<string>();
+  const fail = (msg: string) => errors.add(msg);
+  if (!c.mapped) fail("Review source mapping, markup and assets");
+  if (!c.editions.length) fail("Choose a deck");
+  if (!c.action && (!c.objective.trim() || !c.module.trim()))
+    fail("Specify module and objective");
+  if (c.action && Object.values(c.action).some((v) => !v.trim()))
+    fail("Complete action rules");
+  if (c.kind === "knowledge" && !/^https?:\/\/[^\s.]+\.\S+/.test(c.source))
+    fail("Add a verifiable source URL");
+  if (c.kind === "image" && !c.picture) fail("Attach a front image");
+  if (
+    (c.kind === "diagram" && !c.front.length) ||
+    (c.kind === "multi" && c.front.length < 2)
+  )
+    fail("Missing diagrams");
+  if (
+    (c.kind === "choice" || c.options.length) &&
+    (c.options.length < 2 ||
+      !c.options.some((o) => o.correct) ||
+      c.options.every((o) => o.correct))
+  )
+    fail("Provide correct and incorrect choices");
+  if (c.visible > c.hints.length) fail("Missing visible hints");
+  for (const l of p.languages) {
+    const fields = [
+      c.question,
+      c.answer,
+      ...(c.action ? [] : [c.explanation]),
+      ...c.hints,
+      ...c.options.map((o) => o.text),
+    ];
+    if (fields.some((t) => !t[l]?.trim())) fail("Missing text in " + l);
+    if (
+      new Set(c.options.map((o) => o.text[l]?.trim().toLowerCase())).size !==
+      c.options.length
+    )
+      fail("Duplicate options in " + l);
+    if (
+      [
+        c.question,
+        ...c.hints.slice(0, c.visible),
+        ...c.options.map((o) => o.text),
+      ].some((t) => /\[(correct|solution|incorrect)\|/.test(t[l]))
+    )
+      fail("Answer style on front");
+    for (const t of fields)
+      if (
+        /[[\]]/.test(
+          (t[l] || "").replace(/\[([a-z]+)\|[^\[\]]+\]/g, (m, r) =>
+            roles.includes(r) ? "" : m,
+          ),
+        )
+      )
+        fail("Invalid role span in " + l);
+  }
+  for (const b of [...c.front, ...c.back]) {
+    if (!squares(b.fen)) fail("Invalid board placement");
+    if (b.kind === "playable")
+      try {
+        const game = new Chess(b.fen);
+        if (
+          game.isAttacked(
+            game.findPiece({
+              type: "k",
+              color: game.turn() === "w" ? "b" : "w",
+            })[0],
+            game.turn(),
+          )
+        )
+          fail("Inactive king in check");
+        if (c.move && b === c.front[0]) game.move(c.move);
+      } catch {
+        fail("Illegal position or solution move");
+      }
+    else if (!b.rule.trim()) fail("Specify teaching rule");
+    for (const m of b.marks) {
+      if (["arrow", "bent"].includes(m.shape) && (!m.to || m.to === m.from))
+        fail("Invalid arrow");
+      if (
+        c.front.includes(b) &&
+        m.stage <= c.visible &&
+        ["correct", "incorrect", "solution"].includes(m.role)
+      )
+        fail("Solution visible on front");
+    }
+  }
+  if (c.move && c.front[0]?.kind !== "playable")
+    fail("Solution move needs playable front");
+  return [...errors];
 }

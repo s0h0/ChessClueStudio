@@ -1,0 +1,596 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "number",
+      "const": 2
+    },
+    "languages": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^[a-zA-Z][\\w-]{0,20}$"
+      }
+    },
+    "cards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "choice",
+              "diagram",
+              "image",
+              "multi",
+              "knowledge",
+              "action"
+            ]
+          },
+          "module": {
+            "type": "string"
+          },
+          "objective": {
+            "type": "string"
+          },
+          "prerequisites": {
+            "type": "string"
+          },
+          "difficulty": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "stage": {
+            "type": "string",
+            "enum": [
+              "",
+              "P1",
+              "P2",
+              "P3",
+              "P4",
+              "P5"
+            ]
+          },
+          "editions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "deck": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "level": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                },
+                "points": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                }
+              },
+              "required": [
+                "deck",
+                "level"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "question": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "pattern": "^[a-zA-Z][\\w-]{0,20}$"
+            },
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "answer": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "pattern": "^[a-zA-Z][\\w-]{0,20}$"
+            },
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "explanation": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "pattern": "^[a-zA-Z][\\w-]{0,20}$"
+            },
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "hints": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "pattern": "^[a-zA-Z][\\w-]{0,20}$"
+              },
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          },
+          "visible": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "text": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z][\\w-]{0,20}$"
+                  },
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                },
+                "correct": {
+                  "type": "boolean"
+                },
+                "image": {
+                  "type": "string",
+                  "pattern": "^data:image\\/(png|jpeg);base64,[A-Za-z0-9+/]+=*$"
+                }
+              },
+              "required": [
+                "id",
+                "text",
+                "correct"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "front": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "fen": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "teaching",
+                    "playable"
+                  ]
+                },
+                "orientation": {
+                  "type": "string",
+                  "enum": [
+                    "white",
+                    "black"
+                  ]
+                },
+                "coordinates": {
+                  "type": "boolean"
+                },
+                "rule": {
+                  "type": "string"
+                },
+                "marks": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "from": {
+                        "type": "string",
+                        "pattern": "^[a-h][1-8]$"
+                      },
+                      "to": {
+                        "type": "string",
+                        "pattern": "^[a-h][1-8]$"
+                      },
+                      "shape": {
+                        "type": "string",
+                        "enum": [
+                          "arrow",
+                          "circle",
+                          "square",
+                          "bent"
+                        ]
+                      },
+                      "role": {
+                        "type": "string",
+                        "enum": [
+                          "focus",
+                          "candidate",
+                          "legal",
+                          "threat",
+                          "defense",
+                          "correct",
+                          "incorrect",
+                          "solution",
+                          "neutral"
+                        ]
+                      },
+                      "stage": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 4
+                      }
+                    },
+                    "required": [
+                      "from",
+                      "shape",
+                      "role",
+                      "stage"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "fen",
+                "kind",
+                "orientation",
+                "coordinates",
+                "rule",
+                "marks"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "back": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "fen": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "teaching",
+                    "playable"
+                  ]
+                },
+                "orientation": {
+                  "type": "string",
+                  "enum": [
+                    "white",
+                    "black"
+                  ]
+                },
+                "coordinates": {
+                  "type": "boolean"
+                },
+                "rule": {
+                  "type": "string"
+                },
+                "marks": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "from": {
+                        "type": "string",
+                        "pattern": "^[a-h][1-8]$"
+                      },
+                      "to": {
+                        "type": "string",
+                        "pattern": "^[a-h][1-8]$"
+                      },
+                      "shape": {
+                        "type": "string",
+                        "enum": [
+                          "arrow",
+                          "circle",
+                          "square",
+                          "bent"
+                        ]
+                      },
+                      "role": {
+                        "type": "string",
+                        "enum": [
+                          "focus",
+                          "candidate",
+                          "legal",
+                          "threat",
+                          "defense",
+                          "correct",
+                          "incorrect",
+                          "solution",
+                          "neutral"
+                        ]
+                      },
+                      "stage": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 4
+                      }
+                    },
+                    "required": [
+                      "from",
+                      "shape",
+                      "role",
+                      "stage"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "fen",
+                "kind",
+                "orientation",
+                "coordinates",
+                "rule",
+                "marks"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "picture": {
+            "type": "string",
+            "pattern": "^data:image\\/(png|jpeg);base64,[A-Za-z0-9+/]+=*$"
+          },
+          "reverse": {
+            "type": "string",
+            "pattern": "^data:image\\/(png|jpeg);base64,[A-Za-z0-9+/]+=*$"
+          },
+          "source": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "move": {
+            "type": "string"
+          },
+          "action": {
+            "type": "object",
+            "properties": {
+              "effect": {
+                "type": "string",
+                "enum": [
+                  "Double points",
+                  "Extra turn",
+                  "Gift a hint",
+                  "Challenge next player",
+                  "Together"
+                ]
+              },
+              "trigger": {
+                "type": "string"
+              },
+              "target": {
+                "type": "string"
+              },
+              "duration": {
+                "type": "string"
+              },
+              "modes": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "effect",
+              "trigger",
+              "target",
+              "duration",
+              "modes"
+            ],
+            "additionalProperties": false
+          },
+          "checks": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "Language",
+                "Chess",
+                "Teaching",
+                "Sources",
+                "Layout"
+              ]
+            }
+          },
+          "approved": {
+            "type": "boolean"
+          },
+          "legacy": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "mapped": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "module",
+          "objective",
+          "prerequisites",
+          "difficulty",
+          "stage",
+          "editions",
+          "question",
+          "answer",
+          "explanation",
+          "hints",
+          "visible",
+          "options",
+          "front",
+          "back",
+          "source",
+          "asOf",
+          "move",
+          "checks",
+          "approved",
+          "mapped"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "decks": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^#[0-9a-f]{6}$"
+          },
+          "target": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "color",
+          "target"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "layout": {
+      "type": "object",
+      "properties": {
+        "width": {
+          "type": "number",
+          "minimum": 40,
+          "maximum": 200
+        },
+        "height": {
+          "type": "number",
+          "minimum": 50,
+          "maximum": 280
+        },
+        "bleed": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "safe": {
+          "type": "number",
+          "minimum": 2,
+          "maximum": 15
+        },
+        "font": {
+          "type": "number",
+          "minimum": 2.4,
+          "maximum": 6
+        },
+        "theme": {
+          "type": "string",
+          "enum": [
+            "Modern",
+            "Club",
+            "Fantasy"
+          ]
+        },
+        "brand": {
+          "type": "string",
+          "pattern": "^#[0-9a-f]{6}$"
+        },
+        "palette": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "enum": [
+              "focus",
+              "candidate",
+              "legal",
+              "threat",
+              "defense",
+              "correct",
+              "incorrect",
+              "solution",
+              "neutral"
+            ]
+          },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^#[0-9a-f]{6}$"
+          },
+          "required": [
+            "focus",
+            "candidate",
+            "legal",
+            "threat",
+            "defense",
+            "correct",
+            "incorrect",
+            "solution",
+            "neutral"
+          ]
+        },
+        "logo": {
+          "type": "string",
+          "pattern": "^data:image\\/(png|jpeg);base64,[A-Za-z0-9+/]+=*$"
+        },
+        "mascot": {
+          "type": "string",
+          "pattern": "^data:image\\/(png|jpeg);base64,[A-Za-z0-9+/]+=*$"
+        }
+      },
+      "required": [
+        "width",
+        "height",
+        "bleed",
+        "safe",
+        "font",
+        "theme",
+        "brand",
+        "palette"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "languages",
+    "cards",
+    "decks",
+    "layout"
+  ],
+  "additionalProperties": false
+}

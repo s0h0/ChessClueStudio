@@ -23,3 +23,5 @@ Card dimensions, manufacturer, artwork rights, authoritative dataset, print colo
 - [ ] Inventory original private dataset and map legacy types to canonical schema.
 - [ ] Review curriculum and capability matrix with chess trainer; create synthetic fixtures per supported type.
 - [ ] Implement and verify Phase 1 printable types only; defer later interactions.
+
+- [x] Verify encrypted MASTER field round trip privately. Resolve duplicate and unknown-type variants before publication.

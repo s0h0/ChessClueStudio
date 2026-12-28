@@ -8,3 +8,6 @@ No application release, deployment, validated print export or confidential datas
 
 ## Release policy
 Record version, date, user-visible changes, fixes, known limitations and verification status for each release. Keep unreleased changes separate from published versions.
+
+### Studio development
+- Version 2 projects, encrypted vaults and spreadsheet adapters. Legacy imports require mapping review.

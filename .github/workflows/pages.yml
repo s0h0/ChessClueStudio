@@ -1,7 +1,6 @@
 name: Studio checks and Pages
 on:
   push:
-    branches: [main]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -20,6 +19,12 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm test
+      - run: npm run qa:didactics
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: public-didactics
+          path: reports/didactics.*
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run e2e
       - run: sudo apt-get install -y poppler-utils
@@ -29,12 +34,12 @@ jobs:
           test -f dist/journey/index.html
           test -z "$(find dist -type f \( -iname '*.csv' -o -iname '*.xlsx' -o -iname '*.vault' -o -iname '*.pem' -o -iname '.env*' \) -print -quit)"
       - uses: actions/upload-pages-artifact@v3
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.ACADEMY_RELEASE_SHA == github.sha
         with:
           path: dist
   deploy:
     needs: verify
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.ACADEMY_RELEASE_SHA == github.sha
     runs-on: ubuntu-latest
     permissions:
       contents: read

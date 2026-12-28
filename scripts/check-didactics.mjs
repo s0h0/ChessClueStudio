@@ -1,0 +1,82 @@
+import { mkdirSync, writeFileSync, readFileSync } from "node:fs";
+import { academy, missions, policy } from "../src/learning/catalogue.ts";
+import { publicSamples, quiz } from "../src/quality/content.ts";
+import { audit, hash } from "../src/quality/audit.ts";
+const reports = [
+  audit(academy, "academy", missions),
+  audit(quiz, "quiz"),
+  audit(publicSamples, "samples"),
+].map(({ cache, fingerprints, ...r }) => ({
+  ...r,
+  changed: [],
+  fingerprints: Object.fromEntries(fingerprints),
+}));
+const baseline = JSON.parse(readFileSync("docs/quality-baseline.json", "utf8"));
+const files = [
+  "src/match.ts",
+  "src/trial.ts",
+  "src/quality/rules.ts",
+  "src/learning/mastery.ts",
+  "src/quality/audit.ts",
+  "src/model.ts",
+  "src/learning/catalogue.ts",
+  "src/learning/Academy.tsx",
+  "src/arena.tsx",
+  "src/product.tsx",
+];
+const current = {
+  scope: hash([missions, policy]),
+  logic: hash(files.map((f) => readFileSync(f, "utf8"))),
+  ...Object.assign({}, ...reports.map((r) => r.fingerprints)),
+};
+const changed = [
+  ...new Set([...Object.keys(current), ...Object.keys(baseline)]),
+].filter((k) => current[k] !== baseline[k]);
+const regressions = changed.map((id) => ({
+  id: "baseline/" + id,
+  scope: "public",
+  entity: id,
+  severity: "blocker",
+  status: "new",
+  rule: "baseline",
+  revision: current[id] ?? "deleted",
+  evidence: "Changed or missing from technical snapshot",
+  recommendation: "Review diff and update snapshot only after review.",
+}));
+const ready = reports.every((r) => r.ready) && !changed.length;
+const data = {
+  ready,
+  semanticApproval: "pending",
+  current,
+  changed,
+  regressions,
+  reports,
+};
+mkdirSync("reports", { recursive: true });
+writeFileSync("reports/didactics.json", JSON.stringify(data, null, 2));
+const lines = [
+  "# Public deterministic audit",
+  ready ? "PASS" : "BLOCKED",
+  "Human trainer and content approval pending. Academy scope covers the first five M01 objectives. Later groups are excluded. Quiz and Studio samples are demonstrations.",
+  ...regressions.map((f) => f.id + " " + f.evidence),
+  ...reports.flatMap((r) => [
+    "## " + r.scope + " · " + r.policy,
+    "Objective | P1–5 | D1–5 | Types | Checkpoints",
+    "---|---|---|---|---",
+    ...r.coverage.map((c) =>
+      [
+        c.module + " " + c.objective,
+        c.stages.join(" "),
+        c.difficulty.join(" "),
+        c.types.join(", "),
+        c.checkpoints,
+      ].join(" | "),
+    ),
+    ...r.findings.map((f) =>
+      [f.id, f.severity, f.evidence, f.recommendation].join(" · "),
+    ),
+  ]),
+];
+writeFileSync("reports/didactics.md", lines.join("\n"));
+console.log(lines.join("\n"));
+if (!ready) process.exitCode = 1;

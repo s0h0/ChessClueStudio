@@ -83,3 +83,6 @@ Card dimensions, manufacturer, artwork rights, authoritative dataset, print colo
 - [ ] P0: Mission MVP for foundational objectives, prerequisite-driven unlocks, distinct worked/guided/checkpoint activity, targeted repeat and local progress persistence. Keep existing quiz modes available.
 - [ ] P1: Extend mission content with independently reviewed foundations and further modules; demonstrate transfer with varied tasks and calibrate mastery policy with trainer/learner tests.
 - [ ] P1: Verify content revision migration, accessibility, mobile use, and coverage/retention. AI-assisted semantic review remains an explicit authorization and architecture decision.
+
+## Engineering workflow
+- [x] Establish [repository-wide implementation and independent review workflow](docs/DEVELOPMENT_WORKFLOW.md) and make it mandatory in AGENTS.md. Apply the documented gates and independent remediation/re-review cycle to future substantive changes; track actual verification and approvals for each work item.

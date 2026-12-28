@@ -48,33 +48,36 @@ export function Rewards({
   action: boolean;
 }) {
   const count = points ?? 0;
+  const width = count ? 5 * count + 2.8 : 9;
   return (
     <g
       transform={`translate(${right} ${y})`}
       aria-label={action ? "Action" : count + " points"}
     >
       <rect
-        x={-8 - count * 5}
+        x={-width}
         y="-4.2"
-        width={8.6 + count * 5}
+        width={width}
         height="7.8"
         rx="3.9"
         fill="#241146"
         fillOpacity=".52"
       />
       {Array.from({ length: count }, (_, i) => (
-        <Bulb key={i} x={-3 - i * 5} />
+        <Bulb key={i} x={-3.9 - i * 5} />
       ))}
-      <text
-        x={-4 - count * 5}
-        y=".9"
-        fill="white"
-        textAnchor="middle"
-        fontFamily="StudioTitle"
-        fontSize={action ? 2.45 : 3.8}
-      >
-        {action ? "ACT" : (points ?? "?")}
-      </text>
+      {!count && (
+        <text
+          x={-width / 2}
+          y=".9"
+          fill="white"
+          textAnchor="middle"
+          fontFamily="StudioTitle"
+          fontSize={action ? 2.45 : 3.8}
+        >
+          {action ? "ACT" : "?"}
+        </text>
+      )}
     </g>
   );
 }
@@ -90,30 +93,19 @@ export function Wordmark({
   mascot?: string;
   logo?: string;
 }) {
-  const word = mascot ? 9.5 : 0;
+  const word = mascot ? 7.5 : 0;
   return (
     <g transform={`translate(${x} ${y})`}>
       {mascot && (
-        <>
-          <circle cx="4" cy="0" r="4.85" fill="#30164a" />
-          <circle
-            cx="4"
-            cy="-.35"
-            r="4.8"
-            fill="#fff"
-            stroke="#eadcff"
-            strokeWidth=".32"
-          />
-          <image
-            href={mascot}
-            xlinkHref={mascot}
-            x=".4"
-            y="-4.55"
-            width="7.2"
-            height="8.5"
-            preserveAspectRatio="xMidYMid meet"
-          />
-        </>
+        <image
+          href={mascot}
+          xlinkHref={mascot}
+          x="0"
+          y="-3.65"
+          width="6.15"
+          height="7.3"
+          preserveAspectRatio="xMidYMid meet"
+        />
       )}
       {logo ? (
         <image
@@ -163,7 +155,7 @@ export function Surface({
   const scale = Math.min((H * 0.68) / ih, (W * 0.87) / iw);
   return (
     <g aria-hidden="true">
-      <rect width={W} height={H} fill={back ? "#f4f3ff" : "#fffeff"} />
+      <rect width={W} height={H} fill={back ? "#f0faf8" : "#fffeff"} />
       <g
         transform={`translate(${W - iw * scale * 0.72} ${H - ih * scale * 0.99}) rotate(-13) scale(${scale})`}
       >
@@ -188,7 +180,7 @@ export function Surface({
       />
       <path
         d={`M0 0H${W}V${top}Q${W * 0.52} ${top + 3} 0 ${top + 0.6}Z`}
-        fill="#c6a9ed"
+        fill={back ? "#90dfc8" : "#c6a9ed"}
       />
       <path
         d={`M0 0H${W}V${top}Q${W * 0.5} ${top + 1.6} 0 ${top - 0.3}Z`}

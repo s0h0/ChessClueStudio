@@ -47,6 +47,7 @@ export function samples() {
     stage: 4,
     shape: "circle",
   });
+  a.visible = 1;
   a.hints = [l("Start with the letter.", "Beginne mit dem Buchstaben.")];
   const b = add(
     "choice",
@@ -135,6 +136,7 @@ export function samples() {
     5,
   );
   f.front = [{ ...scene("7k/8/8/5r2/3N4/8/8/K7 w - - 0 1"), kind: "playable" }];
+  f.hints = [l("Look for an L shape.", "Suche nach einer L-Form.")];
   f.move = "Nxf5";
   f.module = "M02";
   f.stage = "P4";

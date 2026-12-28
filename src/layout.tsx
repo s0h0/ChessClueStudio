@@ -32,7 +32,13 @@ export function face(
     d = p.decks.find((d) => d.id === deck);
   const ink = "#211f37",
     accent =
-      theme === "Club" ? "#19374a" : theme === "Fantasy" ? "#644184" : brand;
+      theme === "Club"
+        ? "#19374a"
+        : theme === "Fantasy"
+          ? "#644184"
+          : back
+            ? "#12695f"
+            : brand;
   const elements: ReactNode[] = [];
   let y = left,
     overflow = span < 20;
@@ -130,13 +136,13 @@ export function face(
         : "QUESTION";
   const modern = theme === "Modern";
   if (modern) {
-    add(<Surface W={W} H={H} top={left + 9.4} accent={accent} back={back} />);
+    add(<Surface W={W} H={H} top={left + 6.6} accent={accent} back={back} />);
     // Keep brand scale identical on every card, including a five-bulb edition.
-    const scoreWidth = 9 + 5 * 5;
-    const wordWidth = (mascot ? 10 : 1) + (logo ? 18 : 23);
-    const ratio = Math.min(1, span / (wordWidth + scoreWidth + 1));
+    const scoreWidth = 3 + 5 * 5;
+    const wordWidth = (mascot ? 8 : 1) + (logo ? 18 : 23);
+    const ratio = Math.min(0.8, span / (wordWidth + scoreWidth + 1));
     add(
-      <g transform={`translate(${left} ${left + 4.25}) scale(${ratio})`}>
+      <g transform={`translate(${left} ${left + 3.4}) scale(${ratio})`}>
         <Wordmark x={mascot ? 0.8 : 0} y={0} mascot={mascot} logo={logo} />
         <Rewards
           right={span / ratio - 0.65}
@@ -146,7 +152,7 @@ export function face(
         />
       </g>,
     );
-    y = left + 11.5;
+    y = left + 8.5;
   } else {
     add(<rect width={W} height={H} fill={paper} />);
     if (club) {
@@ -359,18 +365,53 @@ export function face(
     }
     text(c.explanation[lang], f * 0.94);
   }
-  c.hints
-    .slice(0, back ? undefined : c.visible)
-    .forEach((hint, i) =>
+  c.hints.forEach((hint, i) => {
+    if (!back && i >= c.visible) return;
+    if (modern && back && i < c.visible) return;
+    if (modern && !back) {
+      const start = y,
+        layer = elements.length;
+      y += 0.35;
       text(
-        (lang === "de" ? "Tipp " : "Hint ") +
-          (i + 1) +
+        (de ? "Tipp" : "Hint") +
+          (c.visible > 1 ? " " + (i + 1) : "") +
           " · " +
           (hint[lang] || ""),
         f * 0.82,
+        "#503601",
+        left + 2,
+        span - 3,
+      );
+      elements.splice(
+        layer,
+        0,
+        <g key={"hint" + i} data-print-hint="">
+          <rect
+            x={left}
+            y={start}
+            width={span}
+            height={y - start - 0.12}
+            rx="1"
+            fill="#fff1cd"
+          />
+          <rect
+            x={left}
+            y={start}
+            width=".72"
+            height={y - start - 0.12}
+            rx=".36"
+            fill="#dd9220"
+          />
+        </g>,
+      );
+    } else {
+      text(
+        (de ? "Tipp " : "Hint ") + (i + 1) + " · " + (hint[lang] || ""),
+        f * 0.82,
         accent,
-      ),
-    );
+      );
+    }
+  });
   if (modern) {
     const footer = H - left - 5.8;
     if (boards.length) {
@@ -451,19 +492,25 @@ export function face(
       />,
     );
     y = footer + 1.45;
-    text(d?.name || "No deck", 2.4, ink, left + 4, span - 21, true);
+    text(d?.name || "No deck", 2.4, ink, left + 4, span - 11, true);
     if (y > H - left + 0.1) overflow = true;
     add(
-      <text
-        x={right}
-        y={footer + 4}
-        fontFamily="StudioTitle"
-        fontSize="2.25"
-        textAnchor="end"
-        fill={accent}
+      <g
+        transform={`translate(${right - 2.45} ${footer + 3.23})`}
+        data-side={back ? "solution" : "question"}
+        aria-label={side}
       >
-        {side}
-      </text>,
+        <circle r="2.4" fill={accent} />
+        <text
+          y={back ? 1.18 : 1.22}
+          fontSize={back ? 3.9 : 3.55}
+          textAnchor="middle"
+          fontFamily="StudioTitle"
+          fill="white"
+        >
+          {back ? "✓" : "?"}
+        </text>
+      </g>,
     );
   } else {
     if (y > H - left - 5.7) overflow = true;
@@ -531,6 +578,10 @@ export function face(
         xmlnsXlink="http://www.w3.org/1999/xlink"
         role="img"
         aria-label={back ? "Back" : "Front"}
+        aria-description={[
+          side,
+          edition?.points ? edition.points + (de ? " Punkte" : " points") : "",
+        ].join(" ")}
         viewBox={`0 0 ${W} ${H}`}
         width={W * 4}
         height={H * 4}

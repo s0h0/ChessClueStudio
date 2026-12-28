@@ -16,3 +16,6 @@ The Academy extension is authorized separately from the original phase 1 brief. 
 ## Shared Studio and public play views
 
 The Studio lazily loads the same React play routes as the public entry point. A shadow root isolates editor and game styles. It is not a security boundary. The Studio keeps project state mounted while the public play components own their own feedback session and Academy progress. Switching routes does not pass Studio cards, private vault data, passwords or feedback to a room. Both entry points support the same invitation hashes.
+
+### Quick-duel waiting room
+A connected host can wait without an application deadline. During recovery the same page reuses the host ID and ephemeral PeerJS token. No token goes into the invitation or persistent storage. Initial setup and guest joins have up to five retries within 45 seconds. After advertising, host recovery allows up to 15 retries within 90 seconds per outage. A started match never restarts automatically. The change is confined to the quick-duel transport, so review focuses on lifecycle and cancellation with simulated clocks and real browser connections. Room protocols, scoring, tasks and learning data are unchanged.

@@ -12,6 +12,81 @@ export function connect(
   event: (e: LiveEvent) => void,
   failed: (roomMissing: boolean) => void,
 ) {
+  const token = crypto.randomUUID();
+  let stopped = false,
+    playing = false,
+    advertised = false,
+    retries = 0;
+  let retry: ReturnType<typeof setTimeout> | undefined;
+  let current: ReturnType<typeof attempt> | undefined;
+  let deadline: ReturnType<typeof setTimeout> | undefined;
+  function expire() {
+    stopped = true;
+    clearTimeout(retry);
+    current?.close();
+    failed(false);
+  }
+  function open() {
+    if (stopped) return;
+    current = attempt(
+      id,
+      host,
+      seed,
+      token,
+      () => {
+        clearTimeout(deadline);
+        deadline = undefined;
+        advertised = true;
+        retries = 0;
+        ready();
+      },
+      (message) => {
+        if (message.type === "start") {
+          clearTimeout(deadline);
+          playing = true;
+        }
+        event(message);
+      },
+      (missing) => {
+        if (stopped) return;
+        // Only recover the lobby. Replaying a started match would reset scores.
+        if (playing || retries >= (advertised ? 15 : 5)) {
+          clearTimeout(deadline);
+          stopped = true;
+          failed(missing);
+          return;
+        }
+        deadline ??= setTimeout(expire, 90000);
+        retry = setTimeout(open, Math.min(1000 * 2 ** retries++, 6000));
+      },
+    );
+  }
+  // Once advertised, a healthy invitation has no waiting deadline.
+  deadline = setTimeout(expire, 45000);
+  open();
+  return {
+    close() {
+      stopped = true;
+      clearTimeout(deadline);
+      clearTimeout(retry);
+      current?.close();
+      current = undefined;
+    },
+    send(square: string) {
+      return current?.send(square) ?? false;
+    },
+  };
+}
+
+function attempt(
+  id: string,
+  host: boolean,
+  seed: number,
+  token: string,
+  ready: () => void,
+  event: (e: LiveEvent) => void,
+  failed: (roomMissing: boolean) => void,
+) {
   let peer: Client | undefined,
     channel: DataConnection | undefined,
     closed = false,
@@ -108,7 +183,12 @@ export function connect(
             config: { iceServers: [] },
           }
         : { secure: true };
-      peer = host ? new Peer("cc-" + id, config) : new Peer(config);
+      peer = host
+        ? new Peer("cc-" + id, { ...config, token })
+        : new Peer(config);
+      peer.on("disconnected", () => {
+        if (!started && !channel?.open) fail();
+      });
       peer.on("error", (error) => {
         if (channel?.open) return;
         // PeerJS also reports negotiation errors from abandoned offers here.
@@ -138,7 +218,7 @@ export function connect(
     .catch(() => fail());
   return {
     close() {
-      if (channel?.open) channel.send({ type: "end" });
+      if (!closed && channel?.open) channel.send({ type: "end" });
       stop();
     },
     send(square: string) {

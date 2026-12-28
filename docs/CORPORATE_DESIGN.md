@@ -1,0 +1,24 @@
+# ChessClue corporate design
+
+Status: proposed design baseline; final visual approval pending.
+
+## Brand identity
+- Preserve the existing ChessClue logo and purple unicorn mascot as the starting identity. Inventory original assets, exact colors, typography, provenance and usage rights before adopting or modifying them. Do not invent a replacement logo or claim exact brand colors before inspection.
+- Brand character: friendly, intelligent, modern, premium and accessible to children and adults.
+- Define approved primary logo, wordmark, icon, monochrome and small-size variants; clear space, minimum sizes, backgrounds and prohibited distortions. Maintain master SVG assets and export variants.
+- Establish semantic brand tokens for primary purple, neutrals, typography, spacing, icons and illustration style. Keep brand colors separate from deck identification and pedagogical annotations; never rely on color alone.
+
+## Card design
+- Consistent front/back grid: deck identity, question, diagram or answer options, optional hints and 1–5 reward points; reverse shows solution and explanation. Support all exercise types without forcing a board onto every card.
+- Evaluate a replacement SVG chess piece set: recognizable silhouettes, consistent proportions, contrast at actual print size, and verified commercial redistribution rights. Preserve board geometry and annotation semantics.
+- Compare three visual directions on the same six representative exercises: friendly modern, restrained club style, and subtle fantasy. Preserve the existing logo and mascot across all directions.
+- Validate actual-size print, typography, accessibility, bleed, safe area and front/back registration against the selected manufacturer's specifications.
+
+## Cross-product consistency
+Apply the approved identity to packaging, rules, website, studio, workbooks, worksheets and marketing. Maintain versioned design tokens and reusable assets; future agents must not introduce arbitrary branding.
+
+## Approval gates
+1. Inventory existing logo, mascot, colors and asset licenses.
+2. Present three directions and representative cards for owner approval.
+3. Finalize brand guide, exact tokens and licensed assets; verify print and accessibility.
+4. Only then roll out to the complete deck. No final logo, palette, fonts or card dimensions are approved by this document.

@@ -1,4 +1,5 @@
-import { version } from "../src/pool/engine";
+import { SQUARES } from "chess.js";
+import { accepts, version } from "../src/pool/engine";
 import { describe, it, expect } from "vitest";
 import {
   Game,
@@ -18,6 +19,10 @@ import {
   type Action,
 } from "../src/online/game";
 import { Hub, type Message } from "../src/online/hub";
+function wrong(game: Game) {
+  const { e } = task(game.tasks[game.round]);
+  return SQUARES.find((s) => !accepts(e, s))!;
+}
 const profile = { name: "Fuchs", icon: 0 };
 function fixture(mode: Settings["mode"] = "Klassisch") {
   const game = new Game();
@@ -74,17 +79,24 @@ describe("Online quiz", () => {
       "h",
       {
         type: "answer",
-        square: task(game.tasks[game.round]).target === "a1" ? "b1" : "a1",
+        square: wrong(game),
       },
       3001,
     );
-    expect(JSON.stringify(game.view(3001))).not.toContain("a1");
+    expect(game.view(3001).players[0]).toMatchObject({
+      answered: true,
+      history: [],
+      score: 0,
+    });
+    expect(JSON.stringify(game.view(3001))).not.toContain(
+      JSON.stringify(wrong(game)),
+    );
     act("h", { type: "answer", square: task(game.tasks[0]).target }, 3002);
     act(
       "g",
       {
         type: "answer",
-        square: task(game.tasks[game.round]).target === "a1" ? "b1" : "a1",
+        square: wrong(game),
       },
       3003,
     );
@@ -94,7 +106,7 @@ describe("Online quiz", () => {
       "g",
       {
         type: "answer",
-        square: task(game.tasks[game.round]).target === "a1" ? "b1" : "a1",
+        square: wrong(game),
       },
       3005,
       rev,
@@ -122,7 +134,7 @@ describe("Online quiz", () => {
       all(
         {
           type: "answer",
-          square: task(game.tasks[game.round]).target === "a1" ? "b1" : "a1",
+          square: wrong(game),
         },
         3500,
       );

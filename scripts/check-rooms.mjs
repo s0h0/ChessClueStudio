@@ -8,6 +8,18 @@ const btn = (page, name) => page.getByRole("button", { name, exact: true });
 const errors = [];
 async function mobile() {
   const p = await browser.newPage({ viewport: { width: 360, height: 800 } });
+  if (process.env.RELAY_ONLY)
+    await p.addInitScript(() => {
+      const Base = window.RTCPeerConnection;
+      window.RTCPeerConnection = class extends Base {
+        constructor(options) {
+          super({ ...options, iceTransportPolicy: "relay" });
+          this.addEventListener("icecandidate", (e) => {
+            if (e.candidate?.type === "relay") window.relaySeen = true;
+          });
+        }
+      };
+    });
   pages.push(p);
   p.on("pageerror", (e) => errors.push(e.message));
   p.setDefaultTimeout(14000);
@@ -110,6 +122,9 @@ try {
     await btn(p, "Revanche").click();
   }
   for (const p of pages) await p.locator(".match").waitFor();
+  if (process.env.RELAY_ONLY)
+    for (const p of pages)
+      assert.equal(await p.evaluate(() => window.relaySeen), true);
   assert.deepEqual(errors, []);
   console.log(mode, "OK", pages.length);
 } finally {

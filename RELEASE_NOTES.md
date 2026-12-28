@@ -66,3 +66,8 @@ Record version, date, user-visible changes, fixes, known limitations and verific
 - Centered the refreshed unicorn, lettering and rewards vertically across Modern, Club and Fantasy. Added Brettfreunde and Zauberhof to board and print settings.
 - Linked Spielen and Regeln in Studio navigation. Added five-round solo play, result challenges and invitation-only two-player WebRTC matches on the German product page. Only public synthetic tasks are used.
 - Sized keyboard and pointer highlights in board units to avoid covering adjacent squares on small screens.
+
+## Unreleased · Academy technical preview
+- Added five consecutive German and English missions with worked examples, guided exercises, checkpoints and local progress. The remaining chapters are marked planned. Quiz and duels remain separate.
+- Added the Curriculum quality dashboard, optional v2 metadata, graph and chess-rule checks, dependency-aware review freshness, public deterministic reports and a CI snapshot gate. Reopen older approvals to bind them to a current review fingerprint.
+- No production release. Trainer calibration, learner validation, content approval and Actions-only Pages configuration remain outstanding.

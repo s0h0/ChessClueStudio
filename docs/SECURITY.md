@@ -22,3 +22,6 @@ npx --yes --package=peer@1.0.2 peerjs --port 9000 --host 127.0.0.1
 VITE_LOCAL_PEER=1 npm run dev -- --host 127.0.0.1 --port 4176
 node scripts/check-duel.mjs
 ```
+
+## Academy preview
+The key chessclue.academy.progress.v1 contains public task references, semantic digests, timestamps and attempt outcomes on the current browser profile. No learner name, credentials, private cards, selected squares or analytics are sent. Local progress is readable by other users of that profile and scripts on the same origin. On shared equipment use separate browser profiles or reset progress between learners. The data is not a trusted certificate. A reset targets this key only. Storage failures are disclosed. The private CLI produces local aggregate checks and must never run with private input on shared CI. Actions uploads only the explicit public didactics reports.

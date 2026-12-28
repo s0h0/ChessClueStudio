@@ -104,3 +104,6 @@ Keep the existing quiz as a playable preview. Do not require learning-mode progr
 ## Release / triage decision
 
 Track this as an open product finding. No game code, private content, UI or release implementation is changed by recording it. The current public preview can remain a quiz; a claim of comprehensive beginner instruction is not supported. Learning Academy implementation remains a separately approved roadmap item.
+
+## Remediation evidence · feature/academy-didactics
+The initial M01 Academy path addresses F01, F04 and F05 for the declared objectives. F02 and F06 remain characteristics of the separately chosen competitive quiz. No Academy credit derives from it. F03 remains open beyond the first five objectives. F07 remains outside this authorization. See [ADR 001](ARCHITECTURE.md) and [reviews](reviews/). Human teaching approval, retention studies and a complete beginner course remain outstanding.

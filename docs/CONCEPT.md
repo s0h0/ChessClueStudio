@@ -23,3 +23,6 @@ Static browser app with independent data adapter, quiz model, SVG renderer, layo
 6. Deploy and verify GitHub Pages.
 
 Open decisions: manufacturer, card dimensions, authoritative dataset, artwork rights, color profile and passphrase provisioning. Original private repository remains unchanged.
+
+## Authorized extension
+A separate Academy preview and automated quality audit now extend phase 1 under explicit owner instruction. The public web quiz remains separate. Accounts, schools, commercialization and other roadmap phases remain deferred. See [architecture](ARCHITECTURE.md).

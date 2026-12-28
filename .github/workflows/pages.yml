@@ -1,6 +1,7 @@
 name: Studio checks and Pages
 on:
   push:
+    branches: ["**"]
   pull_request:
   workflow_dispatch:
 permissions:

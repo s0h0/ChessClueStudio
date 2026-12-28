@@ -54,3 +54,7 @@ Wählt Klassisch, Blitz, Team, Überleben, Turnier oder Training. Wenn alle bere
 ## Lernen, Spielen und Üben im Studio
 
 Öffne im Studio **Lernen**, **Spielen** oder **Üben** direkt im Menü. Die Karten bleiben beim Wechsel geöffnet. Die erste Feldauswahl zählt sofort. Bei Aufgaben mit zwei Zielen zählt das Paar. Mit der Tastatur bewegst du dich per Pfeiltasten und antwortest mit Enter. Die Glühbirne zeigt einen Tipp, das Kreuz beendet die aktuelle Ansicht. Im Raum siehst du sofort, wer schon geantwortet hat.
+
+## Veröffentlichung und Rollback
+
+Nach erfolgreichen Prüfungen werden abgeschlossene Änderungen über einen Pull Request auf GitHub Pages veröffentlicht. Der letzte geprüfte Live-Stand bleibt als Git-Tag erhalten. [Anleitung zur Rückkehr auf eine frühere Version](docs/ROLLBACK.md)

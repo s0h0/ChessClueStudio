@@ -134,7 +134,7 @@ function App() {
         pick("");
         password("");
         expand(false);
-        if (p.languages.includes("de")) choose("de");
+        if (tab !== 6 && p.languages.includes("de")) choose("de");
       } else if (!location.hash && tab === 6) go(0);
     }
     window.addEventListener("hashchange", onRoute);
@@ -377,7 +377,23 @@ function App() {
         review={tab === 3}
       />
     );
-  else if (tab === 6) body = <Design project={p} lang={lang} />;
+  else if (tab === 6)
+    body = (
+      <Design
+        project={p}
+        lang={lang}
+        apply={(look) =>
+          update((d) => {
+            d.layout.boardStyle = look;
+            for (const c of d.cards)
+              if (c.front.length || c.back.length) {
+                c.approved = false;
+                c.checks = c.checks.filter((r) => r !== "Layout");
+              }
+          })
+        }
+      />
+    );
   else if (tab === 0 || tab === 3)
     body = (
       <>

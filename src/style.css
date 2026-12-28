@@ -783,3 +783,67 @@ figcaption {
     width: 100%;
   }
 }
+#board-design {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: clamp(12px, 2vw, 26px);
+  scroll-margin-top: 12px;
+}
+#board-design h2 {
+  margin: 0 0 16px;
+}
+#board-design button {
+  min-height: 44px;
+}
+#board-design [aria-pressed="true"] {
+  background: #f3eeff;
+  color: #492884;
+  border-color: var(--purple);
+  box-shadow: 0 0 0 1px var(--purple);
+}
+.sets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 238px), 1fr));
+  gap: 14px;
+}
+.sets button {
+  padding: 10px;
+  font-size: 15px;
+}
+.sets svg {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  display: block;
+}
+.swatch-pair {
+  width: 36px;
+  height: 22px;
+  border-radius: 5px;
+  border: 1px solid #2012381a;
+}
+.custom {
+  margin: 18px 0;
+  gap: 12px 32px;
+}
+.custom label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.custom input {
+  cursor: pointer;
+  width: 56px;
+}
+@media (max-width: 600px) {
+  #board-design {
+    scroll-margin-top: 180px;
+  }
+  .chooser .compare {
+    flex: 1 1 40%;
+    width: auto;
+    padding: 6px;
+  }
+}

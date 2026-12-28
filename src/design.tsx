@@ -1,9 +1,40 @@
 import { useState, useEffect } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { themes, type Project } from "./model";
+import { Piece } from "./piece";
+import {
+  originalLook,
+  pieceStyles,
+  type Appearance,
+  themes,
+  type Project,
+} from "./model";
 import { face } from "./layout";
 
-export function Design({ project, lang }: { project: Project; lang: string }) {
+export function Design({
+  project,
+  lang,
+  apply,
+}: {
+  project: Project;
+  lang: string;
+  apply: (look: Appearance) => void;
+}) {
+  const [draft, setDraft] = useState<Appearance | null>(null);
+  const saved = project.layout.boardStyle ?? originalLook;
+  const look = draft ?? saved;
+  const layout = { ...project.layout, boardStyle: look };
+  const { width: w, height: h, safe, bleed } = layout;
+  const pending =
+    look.pieces !== saved.pieces ||
+    look.light !== saved.light ||
+    look.dark !== saved.dark;
+  const contrast = brightness(look.light) - brightness(look.dark);
+  const jump = (id: string) => {
+    const target = document.getElementById(id);
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({ block: "start" });
+  };
+
   const [index, show] = useState(0),
     [back, flip] = useState(false);
   const [solo, focus] = useState(location.hash === "#modern");
@@ -23,7 +54,7 @@ export function Design({ project, lang }: { project: Project; lang: string }) {
     show((cards.indexOf(card) + step + cards.length) % cards.length);
   const names = de ? ["Modern", "Schachclub", "Fantasie"] : themes;
   return (
-    <section className="design">
+    <section className="design" id="card-view" tabIndex={-1}>
       <div className="chooser">
         <div className="picker">
           <button aria-label="Previous card" onClick={() => move(-1)}>
@@ -44,6 +75,9 @@ export function Design({ project, lang }: { project: Project; lang: string }) {
             <ArrowRight />
           </button>
         </div>
+        <button className="compare" onClick={() => jump("board-design")}>
+          {de ? "Figuren & Brett" : "Pieces & board"}
+        </button>
         <button
           className="compare"
           onClick={() => {
@@ -73,7 +107,7 @@ export function Design({ project, lang }: { project: Project; lang: string }) {
           {[false, true].map((reverse) => {
             const { svg, overflow } = face(
               card,
-              { ...project, layout: { ...project.layout, theme: "Modern" } },
+              { ...project, layout: { ...layout, theme: "Modern" } },
               lang,
               deck,
               reverse,
@@ -100,7 +134,7 @@ export function Design({ project, lang }: { project: Project; lang: string }) {
           {themes.map((theme, i) => {
             const view = face(
               card,
-              { ...project, layout: { ...project.layout, theme } },
+              { ...project, layout: { ...layout, theme } },
               lang,
               deck,
               back,
@@ -130,6 +164,142 @@ export function Design({ project, lang }: { project: Project; lang: string }) {
             : "Tap a card to flip all three designs. Set the print theme in Print Studio."}
         </p>
       )}
+      <p>
+        <b>
+          {de ? "Endformat" : "Trim"} {w} × {h} mm
+        </b>{" "}
+        · {de ? "Mit Beschnitt" : "With bleed"} {+(w + 2 * bleed).toFixed(2)} ×{" "}
+        {+(h + 2 * bleed).toFixed(2)} mm ·{" "}
+        {de ? "Sicherer Bereich" : "Safe area"} {+(w - 2 * safe).toFixed(2)} ×{" "}
+        {+(h - 2 * safe).toFixed(2)} mm
+      </p>
+      <section id="board-design" tabIndex={-1}>
+        <h2>{de ? "Figuren & Brett" : "Pieces & board"}</h2>
+        <div className="sets">
+          {pieceStyles.map((pieces, i) => (
+            <button
+              key={pieces}
+              data-set={pieces}
+              aria-pressed={look.pieces === pieces}
+              onClick={() => setDraft({ ...look, pieces })}
+            >
+              {
+                (de
+                  ? ["Klassisch", "Silhouette", "Facette"]
+                  : ["Classic", "Silhouette", "Facet"])[i]
+              }
+              <svg
+                viewBox="0 0 6 2"
+                role="img"
+                aria-label={
+                  de
+                    ? "Weiß und Schwarz · König, Dame, Turm, Läufer, Springer, Bauer"
+                    : "White and black · king, queen, rook, bishop, knight, pawn"
+                }
+              >
+                {Array.from("KQRBNPkqrbnp", (piece, j) => (
+                  <g
+                    key={piece}
+                    transform={`translate(${j % 6} ${Math.floor(j / 6)})`}
+                  >
+                    <rect
+                      width="1"
+                      height="1"
+                      fill={
+                        ((j % 6) + Math.floor(j / 6)) % 2
+                          ? look.dark
+                          : look.light
+                      }
+                    />
+                    <Piece piece={piece} variant={pieces} />
+                  </g>
+                ))}
+              </svg>
+            </button>
+          ))}
+        </div>
+        <h3>{de ? "Brettfarben" : "Board colours"}</h3>
+        <div className="actions">
+          {palettes.map(([name, en, light, dark]) => (
+            <button
+              key={en}
+              aria-pressed={light === look.light && dark === look.dark}
+              onClick={() => setDraft({ ...look, light, dark })}
+            >
+              <span
+                className="swatch-pair"
+                style={{
+                  background: `linear-gradient(90deg,${light} 50%,${dark} 50%)`,
+                }}
+              />
+              {de ? name : en}
+            </button>
+          ))}
+        </div>
+        <div className="actions custom">
+          {(["light", "dark"] as const).map((field, i) => (
+            <label key={field}>
+              {
+                (de
+                  ? ["Helle Felder", "Dunkle Felder"]
+                  : ["Light squares", "Dark squares"])[i]
+              }{" "}
+              <input
+                type="color"
+                value={look[field]}
+                onChange={(e) => setDraft({ ...look, [field]: e.target.value })}
+              />
+              <code>{look[field]}</code>
+            </label>
+          ))}
+        </div>
+        {contrast < 45 && (
+          <p role="alert">
+            {de
+              ? "Bitte die hellen Felder deutlich heller als die dunklen wählen."
+              : "Choose a lighter colour for light squares to improve contrast."}
+          </p>
+        )}
+        <p role="status">
+          {pending
+            ? de
+              ? "Vorschau · Übernehmen setzt die Layoutfreigabe für Karten mit Diagramm zurück."
+              : "Preview · Applying resets layout approval for cards with diagrams."
+            : de
+              ? "Aktiv im Projekt · Editor, Vorschau und PDF"
+              : "Active in project · editor, preview and PDF"}
+        </p>
+        <div className="actions">
+          <button
+            className="primary"
+            disabled={!pending || contrast <= 0}
+            onClick={() => {
+              apply(look);
+              setDraft(null);
+            }}
+          >
+            {de ? "Ins Projekt übernehmen" : "Apply to project"}
+          </button>
+          <button disabled={!pending} onClick={() => setDraft(null)}>
+            {de ? "Verwerfen" : "Discard"}
+          </button>
+          <button onClick={() => jump("card-view")}>
+            {de ? "Zur Karte" : "View card"}
+          </button>
+        </div>
+      </section>
     </section>
   );
+}
+
+const palettes = [
+  ["Salbei", "Sage", originalLook.light, originalLook.dark],
+  ["Walnuss", "Walnut", "#fff0d4", "#b5815b"],
+  ["Fjord", "Fjord", "#edf5fd", "#7494b5"],
+  ["Lavendel", "Lavender", "#f6f1ff", "#a697cd"],
+  ["Schiefer", "Slate", "#fafafa", "#686d78"],
+];
+function brightness(hex: string) {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  return 0.299 * r + 0.587 * g + 0.114 * b;
 }

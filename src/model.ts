@@ -111,6 +111,18 @@ const card = z.strictObject({
 });
 export type Card = z.infer<typeof card>;
 export const themes = ["Modern", "Club", "Fantasy"] as const;
+export const pieceStyles = ["classic", "solid", "facet"] as const;
+const appearance = z.strictObject({
+  pieces: z.enum(pieceStyles),
+  light: color,
+  dark: color,
+});
+export type Appearance = z.infer<typeof appearance>;
+export const originalLook: Appearance = {
+  pieces: "solid",
+  light: "#f1efe3",
+  dark: "#92ada3",
+};
 const project = z.strictObject({
   schemaVersion: z.literal(2),
   languages: z.array(id.regex(/^[a-zA-Z][\w-]{0,20}$/)).min(1),
@@ -123,6 +135,7 @@ const project = z.strictObject({
     safe: z.number().min(2).max(15),
     font: z.number().min(2.4).max(6),
     theme: z.enum(themes),
+    boardStyle: appearance.optional(),
     brand: color,
     palette: z.record(z.enum(roles), color),
     logo: image.optional(),

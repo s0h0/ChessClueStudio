@@ -11,6 +11,7 @@ export function face(
   deck: string,
   back = false,
   guides = false,
+  includeBleed = guides,
 ) {
   const {
     width: w,
@@ -71,8 +72,28 @@ export function face(
     x = left,
     width = span,
     title = false,
+    centered = false,
   ) {
     let pos = x;
+    let line: ReactNode[] = [];
+    let end = x;
+    function flush() {
+      if (line.length) {
+        const offset = centered ? Math.max(0, (width - (end - x)) / 2) : 0;
+        add(
+          <g
+            data-centered={centered || undefined}
+            transform={`translate(${offset} 0)`}
+          >
+            {line}
+          </g>,
+        );
+      }
+      line = [];
+      pos = x;
+      end = x;
+    }
+    const leading = centered ? 1.19 : 1.35;
     y += size;
     for (const part of value.split(/(\[[a-z]+\|[^\]]+\])/g)) {
       const match = part.match(/^\[([a-z]+)\|(.+)\]$/);
@@ -84,13 +105,15 @@ export function face(
         const length = (ctx.measureText(word).width * size) / 100;
         if (length > width) overflow = true;
         if (pos + length > x + width || word.includes("\n")) {
-          pos = x;
-          y += size * 1.35;
+          flush();
+          y += size * leading;
         }
         if (!word.trim() && pos === x) continue;
-        if (word.trim())
-          add(
+        if (word.trim()) {
+          end = pos + length;
+          line.push(
             <text
+              key={line.length}
               x={pos}
               y={y}
               fontSize={size}
@@ -101,10 +124,12 @@ export function face(
               {word}
             </text>,
           );
+        }
         pos += length;
       }
     }
-    y += size * 0.35 + 1;
+    flush();
+    y += size * (leading - 1) + 1;
   }
   const club = theme === "Club",
     fantasy = theme === "Fantasy";
@@ -136,13 +161,13 @@ export function face(
         : "QUESTION";
   const modern = theme === "Modern";
   if (modern) {
-    add(<Surface W={W} H={H} top={left + 6.6} accent={accent} back={back} />);
+    add(<Surface W={W} H={H} top={left + 5.55} accent={accent} back={back} />);
     // Keep brand scale identical on every card, including a five-bulb edition.
     const scoreWidth = 3 + 5 * 5;
     const wordWidth = (mascot ? 8 : 1) + (logo ? 18 : 23);
-    const ratio = Math.min(0.8, span / (wordWidth + scoreWidth + 1));
+    const ratio = Math.min(0.68, span / (wordWidth + scoreWidth + 1));
     add(
-      <g transform={`translate(${left} ${left + 3.4}) scale(${ratio})`}>
+      <g transform={`translate(${left} ${left + 2.88}) scale(${ratio})`}>
         <Wordmark x={mascot ? 0.8 : 0} y={0} mascot={mascot} logo={logo} />
         <Rewards
           right={span / ratio - 0.65}
@@ -152,7 +177,7 @@ export function face(
         />
       </g>,
     );
-    y = left + 8.5;
+    y = left + 7.25;
   } else {
     add(<rect width={W} height={H} fill={paper} />);
     if (club) {
@@ -292,6 +317,7 @@ export function face(
     left,
     span,
     true,
+    modern,
   );
   y += 1;
   const pic = back ? c.reverse : c.picture;
@@ -308,6 +334,7 @@ export function face(
     boards.forEach((board, i) =>
       add(
         <Diagram
+          style={p.layout.boardStyle}
           board={board}
           palette={palette}
           key={i}
@@ -413,12 +440,12 @@ export function face(
     }
   });
   if (modern) {
-    const footer = H - left - 5.8;
+    const footer = H - left - 4.25;
     if (boards.length) {
       const tail = elements.splice(tailStart);
       const tailHeight = y - boardY;
       const area = boardSpace(
-        span,
+        span - 1.2,
         footer - y - (tailHeight ? 2 : 1),
         boards.length,
       );
@@ -457,6 +484,7 @@ export function face(
               strokeWidth=".26"
             />
             <Diagram
+              style={p.layout.boardStyle}
               board={board}
               palette={palette}
               size={size}
@@ -475,7 +503,7 @@ export function face(
     const codeColor = d?.color || accent;
     add(
       <path
-        d={`M${left} ${footer + 0.4}h${span}`}
+        d={`M${left} ${footer}h${span - 6}`}
         stroke={accent}
         strokeOpacity=".22"
         strokeWidth=".2"
@@ -484,26 +512,26 @@ export function face(
     add(
       <rect
         x={left}
-        y={footer + 2}
-        width="2.7"
-        height="2.7"
+        y={footer + 1.18}
+        width="2.3"
+        height="2.3"
         rx=".7"
         fill={codeColor}
       />,
     );
-    y = footer + 1.45;
-    text(d?.name || "No deck", 2.4, ink, left + 4, span - 11, true);
-    if (y > H - left + 0.1) overflow = true;
+    y = footer + 0.72;
+    text(d?.name || "No deck", 2.25, ink, left + 3.15, span - 9, true);
+    if (y > H - left + 0.55) overflow = true;
     add(
       <g
-        transform={`translate(${right - 2.45} ${footer + 3.23})`}
+        transform={`translate(${right - 2} ${footer + 2.2})`}
         data-side={back ? "solution" : "question"}
         aria-label={side}
       >
-        <circle r="2.4" fill={accent} />
+        <circle r="2" fill={accent} />
         <text
-          y={back ? 1.18 : 1.22}
-          fontSize={back ? 3.9 : 3.55}
+          y={back ? 1.01 : 1.04}
+          fontSize={back ? 3.35 : 3.05}
           textAnchor="middle"
           fontFamily="StudioTitle"
           fill="white"
@@ -582,9 +610,9 @@ export function face(
           side,
           edition?.points ? edition.points + (de ? " Punkte" : " points") : "",
         ].join(" ")}
-        viewBox={`0 0 ${W} ${H}`}
-        width={W * 4}
-        height={H * 4}
+        viewBox={includeBleed ? `0 0 ${W} ${H}` : `${b} ${b} ${w} ${h}`}
+        width={(includeBleed ? W : w) * 4}
+        height={(includeBleed ? H : h) * 4}
         fontFamily="Studio"
         xmlns="http://www.w3.org/2000/svg"
       >

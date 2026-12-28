@@ -193,7 +193,12 @@ export function BoardTools({
           : "Dot erases · stage 0 always visible, 4 solution only"}
       </small>
       <svg viewBox="0 0 8 8">
-        <Diagram board={b} palette={p.layout.palette} select={click} />
+        <Diagram
+          style={p.layout.boardStyle}
+          board={b}
+          palette={p.layout.palette}
+          select={click}
+        />
       </svg>
       <div className="row">
         <button onClick={() => edit({ coordinates: !b.coordinates })}>

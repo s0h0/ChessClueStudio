@@ -1,20 +1,11 @@
 import {
-  faChessKing,
-  faChessQueen,
-  faChessRook,
-  faChessKnight,
-  faChessPawn,
-  faChessBishop,
-} from "@fortawesome/free-solid-svg-icons";
-import { squares, type Board, type Project } from "./model";
-const icons: Record<string, typeof faChessKing> = {
-  k: faChessKing,
-  q: faChessQueen,
-  r: faChessRook,
-  b: faChessBishop,
-  n: faChessKnight,
-  p: faChessPawn,
-};
+  squares,
+  originalLook,
+  type Board,
+  type Project,
+  type Appearance,
+} from "./model";
+import { Piece } from "./piece";
 export const files = "abcdefgh";
 export function square(i: number) {
   return files[i % 8] + (8 - Math.floor(i / 8));
@@ -48,6 +39,7 @@ export function line(from: string, to: string, black: boolean, bent: boolean) {
 export function Diagram({
   board: b,
   palette,
+  style = originalLook,
   stage = 4,
   x = 0,
   y = 0,
@@ -56,6 +48,7 @@ export function Diagram({
 }: {
   board: Board;
   palette: Project["layout"]["palette"];
+  style?: Appearance;
   stage?: number;
   x?: number;
   y?: number;
@@ -73,12 +66,10 @@ export function Diagram({
       {[...cells].map((p, i) => {
         const s = square(i),
           [u, v] = center(s, black),
-          dark = (i + Math.floor(i / 8)) % 2,
-          white = p === p.toUpperCase();
-        const icon = icons[p.toLowerCase()]?.icon;
+          dark = (i + Math.floor(i / 8)) % 2;
         return (
           <g key={s} transform={`translate(${u - 0.5} ${v - 0.5})`}>
-            <rect width="1" height="1" fill={dark ? "#92ada3" : "#f1efe3"} />
+            <rect width="1" height="1" fill={dark ? style.dark : style.light} />
             {margins > 0 && u === 0.5 && (
               <text
                 x="-.38"
@@ -106,23 +97,8 @@ export function Diagram({
                 {s}
               </text>
             )}
-            {icon && !select && (
-              <path
-                d={String(icon[4])}
-                transform={`translate(${0.5 - icon[0] * 0.00074 + 0.033} .195) scale(.00148)`}
-                fill="#201932"
-                fillOpacity=".22"
-              />
-            )}
-            {icon && (
-              <path
-                d={String(icon[4])}
-                transform={`translate(${0.5 - icon[0] * 0.00074} .14) scale(.00148)`}
-                strokeLinejoin="round"
-                fill={white ? "#fffef7" : "#202038"}
-                stroke={white ? "#252037" : "#ffffff"}
-                strokeWidth={white ? 20 : 7}
-              />
+            {p !== "." && (
+              <Piece piece={p} variant={style.pieces} editor={!!select} />
             )}
           </g>
         );

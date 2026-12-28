@@ -532,6 +532,33 @@
             "Fantasy"
           ]
         },
+        "boardStyle": {
+          "type": "object",
+          "properties": {
+            "pieces": {
+              "type": "string",
+              "enum": [
+                "classic",
+                "solid",
+                "facet"
+              ]
+            },
+            "light": {
+              "type": "string",
+              "pattern": "^#[0-9a-f]{6}$"
+            },
+            "dark": {
+              "type": "string",
+              "pattern": "^#[0-9a-f]{6}$"
+            }
+          },
+          "required": [
+            "pieces",
+            "light",
+            "dark"
+          ],
+          "additionalProperties": false
+        },
         "brand": {
           "type": "string",
           "pattern": "^#[0-9a-f]{6}$"

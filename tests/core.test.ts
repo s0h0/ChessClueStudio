@@ -125,3 +125,17 @@ it("checks legal replies, blocked rays and factual provenance", () => {
   c.move = "Rb1";
   expect(issues(c, p)).not.toContain("Illegal position or solution move");
 });
+it("preserves v2 layouts and validates optional board appearance", () => {
+  const p = empty();
+  expect(parse(p).layout.boardStyle).toBeUndefined();
+  p.layout.boardStyle = {
+    pieces: "classic",
+    light: "#ffffee",
+    dark: "#885544",
+  };
+  expect(fromRows(csvRows(Papa.unparse(table(p)))).layout.boardStyle).toEqual(
+    p.layout.boardStyle,
+  );
+  p.layout.boardStyle.dark = "url(external)";
+  expect(() => parse(p)).toThrow();
+});

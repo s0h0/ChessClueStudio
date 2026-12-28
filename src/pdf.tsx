@@ -58,7 +58,9 @@ export async function proof(
           const [col, row] = slot(index, cols, back);
           const x = sheet ? (210 - cols * (w + 4)) / 2 + 2 + col * (w + 4) : 0,
             y = sheet ? (297 - rows * (h + 4)) / 2 + 2 + row * (h + 4) : 0;
-          const markup = renderToStaticMarkup(face(c, p, lang, deck, back).svg);
+          const markup = renderToStaticMarkup(
+            face(c, p, lang, deck, back, false, true).svg,
+          );
           const svg = new DOMParser().parseFromString(
             markup,
             "image/svg+xml",

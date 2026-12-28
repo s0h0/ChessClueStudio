@@ -1,0 +1,10 @@
+# Release notes
+
+## Unreleased — 2026-12-28
+- Established product concept, phased roadmap, security requirements and implementation backlog.
+- Added repository-level agent guidance and release tracking.
+
+No application release, deployment, validated print export or confidential dataset publication has occurred yet.
+
+## Release policy
+Record version, date, user-visible changes, fixes, known limitations and verification status for each release. Keep unreleased changes separate from published versions.

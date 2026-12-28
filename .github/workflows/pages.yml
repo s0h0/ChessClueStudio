@@ -1,0 +1,53 @@
+name: Studio checks and Pages
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npm run e2e
+      - run: sudo apt-get install -y poppler-utils
+      - run: node scripts/check-proofs.mjs
+      - name: Check public artifact
+        run: |
+          test -f dist/journey/index.html
+          test -z "$(find dist -type f \( -iname '*.csv' -o -iname '*.xlsx' -o -iname '*.vault' -o -iname '*.pem' -o -iname '.env*' \) -print -quit)"
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: dist
+  deploy:
+    needs: verify
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency: studio-pages
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
+      - name: Verify live build
+        run: |
+          curl -fsSL --retry 5 --retry-all-errors "${{ steps.deploy.outputs.page_url }}" | grep -q 'ChessClue Studio'
+          curl -fsSL --retry 5 --retry-all-errors "${{ steps.deploy.outputs.page_url }}journey/" | grep -q 'Release Journey'

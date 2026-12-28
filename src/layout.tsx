@@ -376,25 +376,6 @@ export function face(
   const boards = back ? c.back : c.front;
   const boardY = y,
     tailStart = elements.length;
-  if (!modern) {
-    const cols = boards.length > 1 ? 2 : 1,
-      sz = Math.min(cols === 1 ? (back ? 32 : 38) : 25, (span - 2) / cols);
-    boards.forEach((board, i) =>
-      add(
-        <Diagram
-          style={p.layout.boardStyle}
-          board={board}
-          palette={palette}
-          key={i}
-          size={sz}
-          x={left + (span - cols * sz - cols + 1) / 2 + (i % cols) * (sz + 1)}
-          y={y + Math.floor(i / cols) * (sz + 1)}
-          stage={back ? 4 : c.visible}
-        />,
-      ),
-    );
-    y += Math.ceil(boards.length / cols) * (sz + 1);
-  }
   c.options.forEach((o, i) => {
     if (back && !o.correct) return;
     const start = y,
@@ -583,7 +564,38 @@ export function face(
       </g>,
     );
   } else {
-    if (y > H - left - 5.7) overflow = true;
+    if (boards.length) {
+      const tail = elements.splice(tailStart);
+      const cols = boards.length > 1 ? 2 : 1,
+        rows = Math.ceil(boards.length / cols);
+      const available = H - left - 5.7 - y;
+      const sz = Math.max(
+        15,
+        Math.min(
+          cols === 1 ? (back ? 32 : 38) : 25,
+          (span - 2) / cols,
+          available / rows - 1,
+        ),
+      );
+      boards.forEach((board, i) =>
+        add(
+          <Diagram
+            style={p.layout.boardStyle}
+            board={board}
+            palette={palette}
+            key={i}
+            size={sz}
+            x={left + (span - cols * sz - cols + 1) / 2 + (i % cols) * (sz + 1)}
+            y={boardY + Math.floor(i / cols) * (sz + 1)}
+            stage={back ? 4 : c.visible}
+          />,
+        ),
+      );
+      const offset = rows * (sz + 1);
+      if (tail.length) add(<g transform={`translate(0 ${offset})`}>{tail}</g>);
+      y += offset;
+    }
+    if (y > H - left - 5.7 + 0.001) overflow = true;
     add(
       <path
         d={`M${left} ${H - left - 5.7}h${span}`}

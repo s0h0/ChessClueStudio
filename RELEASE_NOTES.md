@@ -60,3 +60,4 @@ Record version, date, user-visible changes, fixes, known limitations and verific
 - CC-002 demonstrates a knight jumping over a blocked path. The private bilingual edition replaces eight image exercises with localized vector illustrations, including a separate English word search. The earlier vault is unchanged.
 - The Lernwelt statistics approach was reviewed. No tracking or shared consent was introduced.
 - Verified 17 unit tests, five targeted browser scenarios, and all 338 pages in each private language proof for numbering and alternating sides.
+- Club and Fantasy now size diagrams after reserving the measured space for choices, hints and explanations.

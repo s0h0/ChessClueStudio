@@ -63,15 +63,11 @@ test("spreadsheet", async ({ page }) => {
     const download = page.waitForEvent("download");
     await page.getByText(ext, { exact: true }).click();
     const f = await download;
-    await page
-      .getByLabel("Import project")
-      .setInputFiles({
-        name: f.suggestedFilename(),
-        mimeType: "application/octet-stream",
-        buffer: await (
-          await import("node:fs/promises")
-        ).readFile(await f.path()),
-      });
+    await page.getByLabel("Import project").setInputFiles({
+      name: f.suggestedFilename(),
+      mimeType: "application/octet-stream",
+      buffer: await (await import("node:fs/promises")).readFile(await f.path()),
+    });
     await expect(page.locator("article")).toHaveCount(11);
     await page.locator("nav").getByText("Workspace").click();
   }
@@ -97,4 +93,33 @@ test("duplex and screenshots", async ({ page }, info) => {
   const file = page.waitForEvent("download");
   await page.getByText("Export PDF proof").click();
   await (await file).saveAs(info.outputPath("duplex.pdf"));
+});
+test("review sign-off is cleared by edits", async ({ page }) => {
+  await page.locator("nav").getByText("Review").click();
+  await page.locator(".thumb").first().click();
+  for (const name of ["Language", "Chess", "Teaching", "Sources", "Layout"])
+    await page.getByLabel(name + " reviewed").check();
+  await page.getByText("Approve card", { exact: true }).click();
+  await expect(page.getByText("Reopen", { exact: true })).toBeVisible();
+  await page.getByText("Content · EN").click();
+  await page
+    .getByRole("textbox", { name: "Question", exact: true })
+    .fill("Updated synthetic question");
+  await expect(page.getByText("Approve card", { exact: true })).toBeDisabled();
+});
+test("German knowledge, action and rules proofs", async ({ page }) => {
+  await page.getByLabel("Content language").selectOption("de");
+  await page.getByText("Print Studio").click();
+  await page.getByLabel("Approved only").uncheck();
+  for (const deck of ["fun", "actions"]) {
+    await page
+      .getByRole("combobox", { name: "Deck", exact: true })
+      .selectOption(deck);
+    const download = page.waitForEvent("download", { timeout: 15000 });
+    await page.getByText("Export PDF proof").click();
+    expect((await download).suggestedFilename()).toContain("proof.pdf");
+  }
+  const rules = page.waitForEvent("download", { timeout: 15000 });
+  await page.getByText("Download rules", { exact: false }).click();
+  expect((await rules).suggestedFilename()).toContain("rules");
 });

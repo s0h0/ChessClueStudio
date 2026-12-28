@@ -34,3 +34,6 @@ The violet header and question mark identify the prompt. The deep teal header an
 Card design → Pieces & board shows the twelve pieces of each set. Classic and Facet use original vector paths. Silhouette uses the existing Font Awesome Free chess icons. Choose a preset or edit the two square colours individually. Compare changes on the cards before applying them. Leaving Card design discards unapplied changes. Applying a change reopens Layout review and approval on diagram cards. Save the project to keep the selection.
 
 The optional v2 layout.boardStyle stores pieces (classic, solid or facet), light and dark (#RRGGBB). Older projects use solid, #f1efe3 and #92ada3. These colours are independent of deck colours and semantic annotations. Inspect annotation contrast on both square colours, especially with custom palettes. The brightness warning is a visual aid only.
+
+## Numbered Foundations
+Use three-digit minimum deck numbers on both sides and keep stable source IDs separate. Short hints have a unicorn pictogram, an accessible localized label and 1.35 mm space below the panel. Modern uses the same small pictogram beside the lettering when neither a full logo nor a local mascot is supplied. Custom brand assets take priority.

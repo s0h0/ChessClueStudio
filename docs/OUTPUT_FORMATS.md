@@ -23,3 +23,6 @@ Supported card combinations must fit the active profile. Review the printed effe
 
 ## Trim preview and print reference
 Design previews show the trimmed card. Print Studio guides and PDF include bleed. The default 63 × 88 mm trim, 3 mm bleed on every side (69 × 94 mm page) and 4 mm internal safety margin (55 × 80 mm content) match the [MeinSpiel 63 × 88 mm design guide](https://www.meinspiel.de/gestaltungsleitfaden-spielkarten-format-63x88-mm/). The screen zoom is independent of physical size. For an A4 duplex proof, print at 100% on the long edge and measure between the trim marks. Confirm colour profile, fine strokes, typography, artwork resolution, alignment and the supplier's current delivery specifications before ordering a production run.
+
+## Localized illustrations
+Optional v2 visual and solutionVisual fields describe vector piece charts with localized captions, letter grids with localized answer cells, and move patterns. They are alternatives to picture and reverse respectively. Preview and PDF share these renderers. Image choices still support PNG and JPEG. Load the updated Studio before opening the new edition.

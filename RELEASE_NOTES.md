@@ -53,3 +53,10 @@ Record version, date, user-visible changes, fixes, known limitations and verific
 - Separate local edition with 169 bilingual drafts and 40 recorded moves. Three AI coaching passes and a browser geometry check over 676 sides completed. Neither private exercises nor keys are distributed with Studio.
 - German product and rules pages at spiel/ with three interactive samples. No checkout or public sale until a confirmed sales destination is available.
 - Local verification passed with 14 unit tests and 13 Chromium scenarios. Encrypted save, lock and reopen were also exercised locally on the full edition.
+
+## Studio 0.1 · Numbered lessons and bilingual artwork · 2026-12-28
+- Foundations begins at 001. Display the full deck position on both sides, including in filtered proofs. Deck edits that change a number reopen layout review.
+- Use the unicorn icon for hints with dedicated footer clearance. Local brand art still takes priority in the header.
+- CC-002 demonstrates a knight jumping over a blocked path. The private bilingual edition replaces eight image exercises with localized vector illustrations, including a separate English word search. The earlier vault is unchanged.
+- The Lernwelt statistics approach was reviewed. No tracking or shared consent was introduced.
+- Verified 17 unit tests, five targeted browser scenarios, and all 338 pages in each private language proof for numbering and alternating sides.

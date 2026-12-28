@@ -8,3 +8,6 @@ Read the [engineering review](REVIEW.md) before importing private data. The encr
 
 ## Large image projects
 Workspace saves large authenticated envelopes in IndexedDB and stores only an indexeddb-v1 pointer in localStorage. Existing small vaults remain readable. The encryption format is unchanged. Clearing browser data can remove local saves. Download an encrypted vault as a separate backup. Never attach a private vault or its passphrase to public releases.
+
+## Lernwelt analytics reuse assessment
+The Lernwelt adapter is specific to its production path, consent version, storage key, event names and Umami site. The parental opt-in pattern, withdrawal, cross-tab synchronisation, DNT/GPC and offline gates can be reused. Do not copy a consent record or reuse a site identifier across projects on the same origin. Keep Studio and all vault, editor, preview and print routes free of analytics. A future opt-in integration for the public game page alone would require a dedicated site ID, isolated consent, operator disclosures and a small explicit event list. Never send answers, scores, project data, free text, referrers or raw URLs. No tracker is installed.

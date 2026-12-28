@@ -60,3 +60,10 @@ Card dimensions, manufacturer, artwork rights, authoritative dataset, print colo
 - [x] Provide a public German game overview, rules and three interactive synthetic tasks.
 - [ ] Obtain human trainer and owner sign-off, localize embedded illustration copy and verify artwork permissions, supplier proof and sales destination.
 - [ ] Full digital multiplayer remains outside Studio.
+
+## Numbered Foundations and visual clues
+- [x] Number both sides in full deck order. Begin with 001 before shuffling for replay.
+- [x] Separate the unicorn hint strip from the footer and illustrate the second demo solution.
+- [x] Replace all eight legacy image exercises with bilingual or language-neutral vector graphics in a separate encrypted edition.
+- [x] Assess Lernwelt analytics reuse. No tracking enabled.
+- [ ] Verify artwork and fine text at physical size before production.

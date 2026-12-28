@@ -42,3 +42,8 @@ The German customer guide at ../spiel/#regeln covers the physical game. Draw one
 
 ## First play
 In Foundations, continue at the next number after each session. The small number is the position in the full deck and is the same on both sides. A filtered print run preserves the numbers. Bulbs alone indicate reward points. The small unicorn beside a clue indicates a visible hint. Use the balanced point piles for replay after the first ordered pass.
+
+## Approved web modes — 2026-12-28
+The separate German product page at ../spiel/#spielen now offers single-player and two-player games in addition to the three practice tasks. The Studio remains an authoring tool. The web game uses five synthetic exercises in order, from coordinates to a knight fork. Each can be mirrored independently. Select one square and confirm once. Correct answers earn the round number, up to 15 points. Solo hints are free. The result link lets a friend play the same sequence later and compare scores.
+
+In a live match the host keeps the invitation open. The first guest to connect joins. Both players confirm independently without hints. The interface reveals the explanation and opponent's selection after both answers. Highest score wins and equal scores draw. A disconnected player can finish solo. Action cards, mixed printed decks and cooperative rules remain tabletop modes.

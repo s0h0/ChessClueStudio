@@ -37,3 +37,6 @@ The optional v2 layout.boardStyle stores pieces (classic, solid or facet), light
 
 ## Numbered Foundations
 Use three-digit minimum deck numbers on both sides and keep stable source IDs separate. Short hints have a unicorn pictogram, an accessible localized label and 1.35 mm space below the panel. Modern uses the same small pictogram beside the lettering when neither a full logo nor a local mascot is supplied. Custom brand assets take priority.
+
+## Shared headers and mascot — 2026-12-28
+The owner requested an improved rendering of the original purple unicorn. The bundled transparent illustration was generated using the original as a reference. It replaces the generic header pictogram across Modern, Club and Fantasy. The original source asset stays private. Local artwork still takes precedence. All three designs align the mark, lettering and bulbs on a common horizontal axis and share the numbered footer, side indicator and hint spacing. Brettfreunde adds faces and Zauberhof adds decorative gold accents. Both use local SVG geometry.

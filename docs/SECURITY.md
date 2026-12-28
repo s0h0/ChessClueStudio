@@ -11,3 +11,14 @@ Workspace saves large authenticated envelopes in IndexedDB and stores only an in
 
 ## Lernwelt analytics reuse assessment
 The Lernwelt adapter is specific to its production path, consent version, storage key, event names and Umami site. The parental opt-in pattern, withdrawal, cross-tab synchronisation, DNT/GPC and offline gates can be reused. Do not copy a consent record or reuse a site identifier across projects on the same origin. Keep Studio and all vault, editor, preview and print routes free of analytics. A future opt-in integration for the public game page alone would require a dedicated site ID, isolated consent, operator disclosures and a small explicit event list. Never send answers, scores, project data, free text, referrers or raw URLs. No tracker is installed.
+
+## Optional two-player web game
+Only creating or joining a live match loads PeerJS and contacts its public signaling service. WebRTC uses ICE services and may relay traffic. The services and the opponent may learn network addresses. Anyone with the random room link can try to join. Share it privately. Messages carry the synthetic task seed, round, square and session status. The game has no vault integration. Shared result fragments contain a seed and five correctness bits. They are editable and live clients can inspect answers, so use these modes for friendly play only. There is no account, ranking, or durable game server. Network policies or service outages may prevent a connection.
+
+For local integration testing, run the following in three terminals with Playwright Chromium installed.
+
+```sh
+npx --yes --package=peer@1.0.2 peerjs --port 9000 --host 127.0.0.1
+VITE_LOCAL_PEER=1 npm run dev -- --host 127.0.0.1 --port 4176
+node scripts/check-duel.mjs
+```

@@ -61,3 +61,7 @@ Record version, date, user-visible changes, fixes, known limitations and verific
 - The Lernwelt statistics approach was reviewed. No tracking or shared consent was introduced.
 - Verified 17 unit tests, five targeted browser scenarios, and all 338 pages in each private language proof for numbering and alternating sides.
 - Club and Fantasy now size diagrams after reserving the measured space for choices, hints and explanations.
+
+## Card themes and web matches — 2026-12-28
+- Centered the refreshed unicorn, lettering and rewards vertically across Modern, Club and Fantasy. Added Brettfreunde and Zauberhof to board and print settings.
+- Linked Spielen and Regeln in Studio navigation. Added five-round solo play, result challenges and invitation-only two-player WebRTC matches on the German product page. Only public synthetic tasks are used.

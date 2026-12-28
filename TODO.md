@@ -59,7 +59,7 @@ Card dimensions, manufacturer, artwork rights, authoritative dataset, print colo
 - [x] Review terminology and chess solutions in three AI coaching passes. Test board coordinates, arrows, bilingual text, and private layout fit.
 - [x] Provide a public German game overview, rules and three interactive synthetic tasks.
 - [ ] Obtain human trainer and owner sign-off, localize embedded illustration copy and verify artwork permissions, supplier proof and sales destination.
-- [ ] Full digital multiplayer remains outside Studio.
+- [x] Add the approved solo and two-player modes to the separate product page. Studio remains an editor.
 
 ## Numbered Foundations and visual clues
 - [x] Number both sides in full deck order. Begin with 001 before shuffling for replay.
@@ -67,3 +67,8 @@ Card dimensions, manufacturer, artwork rights, authoritative dataset, print colo
 - [x] Replace all eight legacy image exercises with bilingual or language-neutral vector graphics in a separate encrypted edition.
 - [x] Assess Lernwelt analytics reuse. No tracking enabled.
 - [ ] Verify artwork and fine text at physical size before production.
+
+## Web game and shared design
+- [x] Align all three card headers, use a refreshed unicorn illustration and provide five piece styles.
+- [x] Link play and rules from the Studio menu. Test solo, link comparison and a local live match with two browsers.
+- [ ] Field-test live connections on independent mobile networks. PeerJS Cloud availability and NAT traversal vary by network.

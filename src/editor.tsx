@@ -16,12 +16,14 @@ export function Editor({
   c,
   lang,
   change,
+  blockers,
   review,
 }: {
   p: Project;
   c: Card;
   lang: string;
   change: (f: (card: Card) => void, preserve?: boolean) => void;
+  blockers?: string[];
   review: boolean;
 }) {
   const [zoom, set] = useState(100),
@@ -32,7 +34,7 @@ export function Editor({
     c.editions[0]?.deck ||
     "";
   const sides = [false, true].map((b) => face(c, p, lang, deck, b, guides));
-  const errors = issues(c, p);
+  const errors = [...(blockers ?? issues(c, p))];
   if (
     c.editions.some((e) =>
       p.languages.some((l) =>

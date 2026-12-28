@@ -1,4 +1,4 @@
-import type { Card, Project } from "./model";
+import type { Card, Project } from "./model.ts";
 export function deckCards(p: Project, id: string) {
   const rank = (c: Card) =>
     c.editions.find((e) => e.deck === id)?.order ?? Number.MAX_SAFE_INTEGER;

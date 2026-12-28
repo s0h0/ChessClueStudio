@@ -46,3 +46,10 @@ Record version, date, user-visible changes, fixes, known limitations and verific
 - Modern centres wrapped questions and answers. The shorter header and deck line increase the first German hint diagram from 46.87 to 50.85 mm including coordinates.
 - Design previews show the trimmed 63 × 88 mm default. The press sheet artwork includes 3 mm bleed on every edge. Verified 22 single-card pages across the synthetic decks and four A4 duplex pages for Foundations (five cards on two sheets). Physical and supplier checks remain open.
 - Local verification passed with 10 unit tests, 12 Chromium scenarios and single-card and duplex PDF checks.
+
+## Studio 0.1 · Private deck and public game trial · 2026-12-28
+- Stable numeric import ordering, legacy highlights and arrow conversion, clearer short and bent arrows, larger image options, playful Silhouette details and encrypted storage for large projects.
+- DE/EN terminology checks cover prompts, options, hints, answers and explanations. The move validator checks solution arrows. These checks are targeted safeguards, not automatic translation or a chess engine evaluation.
+- Separate local edition with 169 bilingual drafts and 40 recorded moves. Three AI coaching passes and a browser geometry check over 676 sides completed. Neither private exercises nor keys are distributed with Studio.
+- German product and rules pages at spiel/ with three interactive samples. No checkout or public sale until a confirmed sales destination is available.
+- Local verification passed with 14 unit tests and 13 Chromium scenarios. Encrypted save, lock and reopen were also exercised locally on the full edition.

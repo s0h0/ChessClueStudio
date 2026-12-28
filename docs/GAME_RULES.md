@@ -36,3 +36,6 @@ Together applies to a single team question, with shared hints and a single contr
 
 ## Reading Modern cards
 Each gold bulb is worth one point. Present the side with the question mark, including any visible hint. Keep the side marked with a check concealed until the answer is final. Action cards show ACT and have no intrinsic points.
+
+## Customer rules and trial
+The German customer guide at ../spiel/#regeln covers the physical game. Draw one optional action per player at the start of each five-round block. If the action deck is too small, skip actions for everyone that block. Passing also allows a predeclared challenge. Do not reveal the answer until both attempts finish. A double never applies to a challenge. The three online tasks demonstrate card interactions only.

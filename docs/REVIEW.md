@@ -20,3 +20,8 @@ Use trusted input files. Very large artwork, compressed workbooks and complex pr
 - The six bilingual exercise prototypes and five actions are drafts. Review all themes at actual size, especially small board labels, arrows, color contrast, glyph coverage and any user-supplied image. Image rights and effective resolution require human confirmation.
 - The layout checks overflow against the safe area. PDF page geometry includes bleed. A4 cut marks and duplex mirroring are proof aids. PDF/X, CMYK, printer tolerances, physical registration and manufacturer acceptance remain open.
 - Pages was configured to publish main at the repository root. The custom Actions workflow successfully publishes the compiled site. A branch build can temporarily expose an uncompiled page during updates. Set Pages source to GitHub Actions when repository settings access is available.
+
+## Repeating the private checks
+Use Node 24 locally. Run `node scripts/check-private.mjs /private/project.vault /private/passphrase.txt` with both inputs outside the repository. This tests schema, translations, chess vocabulary, annotations, stored moves and original edition order without printing card content. Reordering deliberately for a new edition can cause order findings. Never place either file in CI, repository history or the public site.
+
+The private review used three passes by an independent AI reviewer acting as a chess coach. It found additional legal replies, incorrect positions and ambiguous prompts. The corrected edition passed the final review. The checks included single-move legality, selected alternative replies, checkmate, stalemate, promotion and en passant. No human trainer or production sign-off is implied.

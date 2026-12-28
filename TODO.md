@@ -53,3 +53,10 @@ Card dimensions, manufacturer, artwork rights, authoritative dataset, print colo
 - [x] Show trimmed artwork and dimensions. Centre Modern titles, compact the deck line and enlarge the diagram on the hint card.
 - [x] Check the default sizing against the MeinSpiel 63 × 88 mm guide and inspect synthetic single and duplex exports.
 - [ ] Confirm preferred pieces, square colours, small strokes and duplex registration on paper before approving a supplier.
+
+## Bilingual edition and product preview
+- [x] Reconcile numeric MASTER order, raw fields and all four legacy formats in a private encrypted edition.
+- [x] Review terminology and chess solutions in three AI coaching passes. Test board coordinates, arrows, bilingual text, and private layout fit.
+- [x] Provide a public German game overview, rules and three interactive synthetic tasks.
+- [ ] Obtain human trainer and owner sign-off, localize embedded illustration copy and verify artwork permissions, supplier proof and sales destination.
+- [ ] Full digital multiplayer remains outside Studio.

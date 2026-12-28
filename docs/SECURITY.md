@@ -5,3 +5,6 @@ Public application, confidential quiz payload only as authenticated ciphertext. 
 ## 0.1 operational notes
 
 Read the [engineering review](REVIEW.md) before importing private data. The encrypted local snapshot uses the browser origin's storage quota. A save replaces one snapshot after confirmation. Use encrypted file backups to retain prior versions. Encryption and decryption require HTTPS or localhost. Uploaded artwork must be licensed local PNG or JPEG files. Import is a local file operation. Plaintext exports require a deliberate download and must be kept private. Do not copy exercise data into the Release Journey or bug reports.
+
+## Large image projects
+Workspace saves large authenticated envelopes in IndexedDB and stores only an indexeddb-v1 pointer in localStorage. Existing small vaults remain readable. The encryption format is unchanged. Clearing browser data can remove local saves. Download an encrypted vault as a separate backup. Never attach a private vault or its passphrase to public releases.

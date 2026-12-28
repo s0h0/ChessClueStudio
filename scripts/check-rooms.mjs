@@ -31,6 +31,16 @@ try {
   await host.getByLabel("Spielmodus").selectOption(mode);
   await fits(host);
   const guest = await mobile();
+  if (process.env.DROP)
+    await guest.addInitScript(() => {
+      const Base = window.WebSocket;
+      window.WebSocket = class extends Base {
+        constructor(...args) {
+          super(...args);
+          if (this.url.endsWith("/rooms")) window.roomSocket = this;
+        }
+      };
+    });
   await guest.goto(url + "#spielen/raum");
   await guest.getByLabel("Raumcode").fill(code.toLowerCase());
   await btn(guest, "Raum beitreten").click();
@@ -50,11 +60,34 @@ try {
   await btn(host, "Spiel starten").click();
   for (let i = 0; i < 5; i++) {
     for (const p of pages) {
+      if (!i && p === host) {
+        await p.locator(".match h2").waitFor();
+        await p.locator('[data-cell="63"]').focus();
+        await p.keyboard.press("ArrowRight");
+        assert.equal(
+          await p.evaluate(() =>
+            document.activeElement.getAttribute("data-cell"),
+          ),
+          "62",
+        );
+        await p.keyboard.press("Enter");
+        await p.keyboard.press("Tab");
+        assert.equal(
+          await p.evaluate(() => document.activeElement.innerText),
+          "g1 bestätigen",
+        );
+      }
       await p.locator('.online [aria-label^="a1 "]').click();
       await btn(p, "a1 bestätigen").click();
       if (p === host) {
         await btn(host, "Antwort gesendet").waitFor();
         assert.equal(await guest.getByText(/Lösung ·/).count(), 0);
+        if (i === 1 && process.env.DROP) {
+          await guest.evaluate(() => window.roomSocket.close());
+          await guest.getByText(/Verbindung unterbrochen/).waitFor();
+          await guest.getByText("Verbunden", { exact: true }).waitFor();
+          await btn(host, "Antwort gesendet").waitFor();
+        }
         if (!i && process.env.RELOAD) {
           await guest.reload();
           await guest.locator(".match").waitFor();

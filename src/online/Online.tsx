@@ -24,6 +24,11 @@ import "./online.css";
 const palette = empty().layout.palette;
 const title = (p: { icon: number; name: number }) =>
   icons[p.icon] + " " + names[p.name];
+function outcome(r: { square: string; points: number }) {
+  return r.square
+    ? r.square + " · " + (r.points ? "Richtig +" + r.points : "Falsch")
+    : "Zeit abgelaufen · Keine Antwort";
+}
 const storage = (code: string) => "chessclue-room-" + code;
 function recover(code: string): Hello | null {
   try {
@@ -331,6 +336,16 @@ function Room({ hello, exit }: { hello: Hello; exit: () => void }) {
     lobby = s.phase === "lobby",
     playing = s.phase === "play";
   function leave() {
+    if (
+      !lobby &&
+      !result &&
+      !window.confirm(
+        host
+          ? "Raum für alle schließen? Die Partie endet."
+          : "Wirklich gehen? Die Partie endet für alle.",
+      )
+    )
+      return;
     send({ type: "leave" });
     exit();
   }
@@ -419,10 +434,7 @@ function Room({ hello, exit }: { hello: Hello; exit: () => void }) {
       <fieldset disabled={!!status || s.paused}>
         {lobby && (
           <>
-            <div className="setup">
-              <Options s={s} host={host} send={send} />
-              <Invite code={hello.code} />
-            </div>
+            <Options s={s} host={host} send={send} />
             <div className="controls">
               <button
                 className={me.ready ? "" : "cta"}
@@ -442,6 +454,19 @@ function Room({ hello, exit }: { hello: Hello; exit: () => void }) {
                 <span>Die Spielleitung startet die Partie.</span>
               )}
             </div>
+            {host ? (
+              <Invite code={hello.code} />
+            ) : (
+              <details>
+                <summary>Einladung anzeigen</summary>
+                <Invite code={hello.code} />
+              </details>
+            )}
+            <p className="fine">
+              Wer die laufende Partie verlässt, beendet sie für alle. Bei zehn
+              Aufgaben oder einem einzelnen Thema wiederholen sich Übungsbilder,
+              teils gespiegelt.
+            </p>
           </>
         )}
         {s.phase === "countdown" && (
@@ -462,10 +487,7 @@ function Room({ hello, exit }: { hello: Hello; exit: () => void }) {
                   </b>
                   <ol>
                     {p.history.map((r, i) => (
-                      <li key={i}>
-                        {r.square || "Zeit abgelaufen"} ·{" "}
-                        {r.points ? "Richtig +" + r.points : "Falsch"}
-                      </li>
+                      <li key={i}>{outcome(r)}</li>
                     ))}
                   </ol>
                 </div>
@@ -501,6 +523,11 @@ function Round({
   const t = task(s.current),
     review = s.phase === "review",
     locked = review || me.answered;
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    heading.current?.focus({ preventScroll: true });
+  }, [review]);
+  const [cell, focus] = useState(t.board.orientation === "black" ? 63 : 0);
   const board = {
     ...t.board,
     marks: review
@@ -523,9 +550,23 @@ function Round({
           Runde {s.round + 1}/{s.settings.count} · {s.current.index + 1} P.{" "}
           {s.remaining > 0 && " · " + s.remaining + " s"}
         </p>
-        <h2>{t.q}</h2>
+        <h2
+          tabIndex={-1}
+          ref={heading}
+          aria-label={
+            review
+              ? "Lösung " + t.target + ". " + t.why
+              : "Runde " + (s.round + 1) + ". " + t.q
+          }
+        >
+          {t.q}
+        </h2>
         <p className="fine">
           {board.kind === "teaching" ? "Übungsbild" : "Weiß am Zug"}
+          <span className="keyhint">
+            {" "}
+            · Pfeiltasten zum Bewegen, Enter zum Wählen, Tab zum Bestätigen
+          </span>
         </p>
         {review ? (
           <>
@@ -536,8 +577,7 @@ function Round({
               const r = p.history[s.round];
               return (
                 <div key={p.id}>
-                  {title(p)} · {r.square || "Zeit abgelaufen"} ·{" "}
-                  {r.points ? "Richtig +" + r.points : "Falsch"}
+                  {title(p)} · {outcome(r)}
                 </div>
               );
             })}
@@ -560,6 +600,7 @@ function Round({
           board={board}
           style={{ ...originalLook, pieces: "pals" }}
           palette={palette}
+          keyboardBoard={{ cell, focus }}
           select={locked ? undefined : pick}
           externalCoordinates
         />

@@ -173,3 +173,11 @@
     max-width: 138px;
   }
 }
+.online .match h2:focus {
+  outline: none;
+}
+@media (pointer: coarse) {
+  .online .keyhint {
+    display: none;
+  }
+}

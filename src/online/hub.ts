@@ -35,6 +35,7 @@ export class Hub {
     }
     const old = existing?.[1].wire;
     this.seats.set(id, { wire: w, token: h.token });
+    old?.send({ error: "Dein Platz ist jetzt in einem anderen Tab geöffnet." });
     old?.close();
     this.flush(true);
     return {

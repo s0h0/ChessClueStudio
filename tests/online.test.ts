@@ -137,3 +137,48 @@ describe("Online quiz", () => {
     expect(JSON.stringify(messages)).not.toContain(h.token);
   });
 });
+
+it("tracks the grace period independently for each disconnected player", () => {
+  const { game } = fixture("Turnier");
+  game.offline("g", 4000);
+  game.offline("third", 93000);
+  game.tick(94000);
+  expect(game.players.map((p) => p.id)).toEqual(["h", "third"]);
+  expect(game.view(94000).paused).toBe(true);
+  game.join("third", profile, 95000);
+  expect(game.view(95000).paused).toBe(false);
+});
+it("tells a displaced browser to stop reconnecting", () => {
+  const hub = new Hub(),
+    messages: Message[] = [];
+  const h = {
+    code: newCode(),
+    profile,
+    token: crypto.randomUUID(),
+    create: true,
+  };
+  hub.attach(h, { send: (m) => messages.push(m), close: () => {} });
+  hub.attach(h, { send: () => {}, close: () => {} });
+  expect(messages.at(-1)).toMatchObject({
+    error: expect.stringContaining("anderen Tab"),
+  });
+});
+it("rejects incomplete or malformed snapshots", async () => {
+  const { incoming } = await import("../src/online/protocol");
+  const { game } = fixture();
+  const id = crypto.randomUUID();
+  const state = game.view(3000);
+  state.players.forEach((p) => (p.id = crypto.randomUUID()));
+  state.players[0].id = id;
+  expect(incoming.safeParse({ id, state }).success).toBe(true);
+  expect(incoming.safeParse({ id: crypto.randomUUID(), state }).success).toBe(
+    false,
+  );
+  expect(
+    incoming.safeParse({ id, state: { ...state, phase: "review" } }).success,
+  ).toBe(false);
+  expect(
+    incoming.safeParse({ id, state: { ...state, current: { index: 99 } } })
+      .success,
+  ).toBe(false);
+});

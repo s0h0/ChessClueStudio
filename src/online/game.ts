@@ -108,6 +108,7 @@ export class Game {
   tasks = deck(this.settings);
   round = 0;
   deadline = 0;
+  private offlineSince = new Map<string, number>();
   pausedAt: number | null = null;
   notice = "";
   revision = 0;
@@ -126,6 +127,7 @@ export class Game {
     if (this.phase === "closed") return "Dieser Raum ist geschlossen.";
     const old = this.players.find((x) => x.id === id);
     if (old) {
+      this.offlineSince.delete(id);
       old.online = true;
       this.resume(now);
       return;
@@ -152,6 +154,7 @@ export class Game {
   offline(id: string, now: number) {
     const p = this.players.find((x) => x.id === id);
     if (!p || !p.online) return;
+    this.offlineSince.set(id, now);
     p.online = false;
     if (this.phase === "lobby") p.ready = false;
     this.pausedAt ??= now;
@@ -163,9 +166,11 @@ export class Game {
     }
   }
   private remove(id: string, now: number) {
+    this.offlineSince.delete(id);
     const wasHost = this.players[0]?.id === id;
     this.players = this.players.filter((p) => p.id !== id);
     if (wasHost) {
+      this.offlineSince.clear();
       this.phase = "closed";
       this.revision++;
       return;
@@ -221,9 +226,9 @@ export class Game {
   tick(now: number) {
     if (this.phase === "closed") return;
     if (this.pausedAt !== null) {
-      if (now - this.pausedAt >= 90000)
-        for (const p of [...this.players])
-          if (!p.online) this.remove(p.id, now);
+      for (const [id, since] of this.offlineSince) {
+        if (now - since >= 90000) this.remove(id, now);
+      }
       return;
     }
     if (this.deadline && now >= this.deadline) {

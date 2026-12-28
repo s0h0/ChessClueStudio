@@ -1,3 +1,4 @@
+import { incoming } from "./protocol";
 import type { DataConnection, PeerOptions, Peer as Client } from "peerjs";
 import { Hub, type Hello, type Message, type Command } from "./hub";
 export const service = import.meta.env.VITE_ROOM_SERVER as string | undefined;
@@ -33,6 +34,14 @@ export function connectRoom(
     send = (_m: Command) => {};
   let retry: ReturnType<typeof setTimeout>,
     timeout: ReturnType<typeof setTimeout>;
+  let expiry: ReturnType<typeof setTimeout> | undefined;
+  function restored() {
+    clearTimeout(expiry);
+    expiry = undefined;
+    joined = true;
+    clearTimeout(timeout);
+    status("");
+  }
   const hosting = !service && hello.create;
   const hub = hosting ? new Hub() : undefined;
   const local = hub?.attach(hello, { send: update, close: () => {} });
@@ -42,6 +51,7 @@ export function connectRoom(
     generation++;
     clearTimeout(timeout);
     clearTimeout(retry);
+    clearTimeout(expiry);
     clearInterval(clock);
     release();
   }
@@ -65,23 +75,45 @@ export function connectRoom(
         );
         return;
       }
+      if (joined)
+        expiry ??= setTimeout(
+          () =>
+            fail(
+              "Die Verbindung ist abgelaufen. Bitte um eine neue Einladung.",
+            ),
+          90000,
+        );
       status("Verbindung unterbrochen. Wir verbinden dich wieder …");
       retry = setTimeout(open, 1500);
     }
     function receive(m: Message) {
       if (!current() || !m || typeof m !== "object") return;
       if ("error" in m) {
-        fail(m.error);
+        const permitted = [
+          "Dein Platz ist jetzt in einem anderen Tab geöffnet.",
+          "Dieser Raum ist geschlossen.",
+          "Die Partie läuft schon. Warte auf die nächste Einladung.",
+          "Der Raum ist voll.",
+        ];
+        fail(
+          typeof m.error === "string" &&
+            (service || permitted.includes(m.error))
+            ? m.error
+            : "Dieser Raum ist nicht verfügbar.",
+        );
         return;
       }
       if (!m.state || m.state.phase === "closed") {
         fail("Der Raum wurde geschlossen. Bitte um eine neue Einladung.");
         return;
       }
-      joined = true;
-      clearTimeout(timeout);
-      status("");
-      update(m);
+      const parsed = incoming.safeParse(m);
+      if (!parsed.success) {
+        fail("Ungültige Spieldaten. Bitte um eine neue Einladung.");
+        return;
+      }
+      restored();
+      update(parsed.data);
     }
     timeout = setTimeout(lost, 14000);
     try {
@@ -95,7 +127,13 @@ export function connectRoom(
             );
         };
         ws.onmessage = (e) => {
-          if (current()) receive(JSON.parse(e.data));
+          if (current()) {
+            try {
+              receive(JSON.parse(e.data));
+            } catch {
+              lost();
+            }
+          }
         };
         ws.onclose = lost;
         ws.onerror = lost;
@@ -140,9 +178,7 @@ export function connectRoom(
       peer.on("open", () => {
         if (!current()) return;
         if (hub) {
-          joined = true;
-          status("");
-          clearTimeout(timeout);
+          restored();
           send = (m) => local?.receive(m);
           return;
         }

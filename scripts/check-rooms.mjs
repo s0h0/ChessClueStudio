@@ -90,7 +90,7 @@ try {
     for (const p of pages) {
       if (!i && p === host) {
         await p.locator(".match h2").waitFor();
-        await p.locator('[data-square="h1"]').focus();
+        await p.locator('.online [data-square="h1"]').focus();
         await p.keyboard.press("ArrowRight");
         assert.equal(
           await p.evaluate(() =>

@@ -1040,7 +1040,7 @@ function App() {
               </button>
             );
           })}
-          <a href="./spiel/#learn">Academy</a>
+          <a href="./spiel/#learn">Academy · Beta</a>
           <a href="./spiel/#spielen" target="_blank" rel="noopener">
             <Gamepad2 />
             Spielen

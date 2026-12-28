@@ -201,3 +201,22 @@ test("old approvals cannot be re-stamped by reopening", async ({ page }) => {
     page.getByRole("button", { name: "Approve card", exact: true }),
   ).toBeEnabled();
 });
+
+test("Academy beta is visible on the map, in lessons and training", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.goto(path);
+  const badge = page.locator(".beta-badge");
+  await expect(badge).toHaveText("Beta");
+  await expect(page.locator(".beta-note")).toContainText("Freigabe");
+  await mission(page, 0).click();
+  await expect(badge).toBeInViewport();
+  await page.getByLabel("Sprache / Language").selectOption("en");
+  await page.getByRole("link", { name: "Train", exact: true }).click();
+  await expect(page.locator(".sky")).toContainText("ChessClue Academy · Beta");
+  await expect(page.locator(".beta-note")).toContainText("human chess coach");
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(320);
+});

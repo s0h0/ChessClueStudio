@@ -314,3 +314,18 @@ header > a {
     margin: 6px 0;
   }
 }
+
+.academy .logo .beta-badge {
+  margin-left: 8px;
+  padding: 4px 8px;
+  border-radius: 12px;
+  color: #482184;
+  background: #e8ddff;
+  font: 700 14px/1.2 Inter, sans-serif;
+  letter-spacing: normal;
+}
+.academy .beta-note {
+  max-width: none;
+  color: #504265;
+  font-size: 15px;
+}

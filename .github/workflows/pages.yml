@@ -32,14 +32,15 @@ jobs:
       - name: Check public artifact
         run: |
           test -f dist/journey/index.html
+          test -f dist/spiel/index.html
           test -z "$(find dist -type f \( -iname '*.csv' -o -iname '*.xlsx' -o -iname '*.vault' -o -iname '*.pem' -o -iname '.env*' \) -print -quit)"
       - uses: actions/upload-pages-artifact@v3
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.ACADEMY_RELEASE_SHA == github.sha
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
           path: dist
   deploy:
     needs: verify
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.ACADEMY_RELEASE_SHA == github.sha
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       contents: read

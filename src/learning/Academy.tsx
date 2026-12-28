@@ -388,6 +388,7 @@ export function Academy({ train }: { train: boolean }) {
         <a className="logo" href="#start">
           <img src={unicorn} alt="" />
           <span>Chess</span>Clue
+          <span className="beta-badge">Beta</span>
         </a>
         <nav>
           <a
@@ -437,7 +438,7 @@ export function Academy({ train }: { train: boolean }) {
           <>
             <section className="sky">
               <div>
-                <small>ChessClue Academy · {t("Testversion", "Preview")}</small>
+                <small>ChessClue Academy · Beta</small>
                 <h1>
                   {train
                     ? t("Dein Trainingsplatz", "Your training ground")
@@ -525,6 +526,12 @@ export function Academy({ train }: { train: boolean }) {
                 );
               })}
             </div>
+            <p className="beta-note">
+              {t(
+                "Die Academy ist in der Beta. Die Freigabe durch eine Schachtrainerin oder einen Schachtrainer steht noch aus.",
+                "The Academy is in beta. Approval by a human chess coach is pending.",
+              )}
+            </p>
             {!train && (
               <section className="future">
                 <h2>

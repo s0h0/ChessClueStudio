@@ -91,9 +91,13 @@ Card dimensions, manufacturer, artwork rights, authoritative dataset, print colo
 ## Academy verification and release
 - [x] Four independent AI reviews and verification of remediation. See [disposition](docs/reviews/academy.md).
 - [ ] Product owner and trainer to assess both languages, calibrate checkpoints and observe first-time learners and screen-reader users on physical devices.
-- [ ] Repository owner to approve the initial technical baseline and enforce review of changes. Switch legacy Pages to Actions only before merge. Approve an exact release SHA only after production authorization.
+- [ ] Repository owner to approve the initial technical baseline and enforce review of changes.
 - [ ] Engineering to assess atomic multi-tab storage before shared school use.
 
 ## Card feedback
 - [x] Add per-card ratings and comments with explicit copy and no automatic data transfer.
 - [ ] A shared inbox would require an approved destination, retention policy and child privacy review. It is outside this change.
+
+## Academy beta
+- [x] Restore automatic verified deployment from main and label Learn and Train as beta in both languages.
+- [ ] Keep the beta label until a human chess trainer has reviewed and approved the course.

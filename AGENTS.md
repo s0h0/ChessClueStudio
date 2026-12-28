@@ -15,3 +15,5 @@
 - Follow docs/DATA_FORMAT_DECISION.md: JSON is canonical; CSV/XLSX are adapters. Inventory and validate legacy mappings before migration.
 
 - Follow docs/SCORING_AND_GAMEPLAY.md; preserve legacy points and separate reward, difficulty and instructional stage.
+
+- Follow docs/CORPORATE_DESIGN.md before changing brand assets, card layouts or visual identity. Preserve existing logo and purple unicorn; obtain owner approval before full rollout.

@@ -20,3 +20,6 @@ Digital-only engine play and path challenges require an explicitly authored prin
 | action | Localized title and action label | Localized effect and optional rule text, no reward |
 
 Supported card combinations must fit the active profile. Review the printed effect text against trigger, target, duration and mode metadata. Multiple correct choices print together. Move legality is checked against the first playable question scene. The solution text must explain accepted answers. No digital response engine runs in the Studio.
+
+## Trim preview and print reference
+Design previews show the trimmed card. Print Studio guides and PDF include bleed. The default 63 × 88 mm trim, 3 mm bleed on every side (69 × 94 mm page) and 4 mm internal safety margin (55 × 80 mm content) match the [MeinSpiel 63 × 88 mm design guide](https://www.meinspiel.de/gestaltungsleitfaden-spielkarten-format-63x88-mm/). The screen zoom is independent of physical size. For an A4 duplex proof, print at 100% on the long edge and measure between the trim marks. Confirm colour profile, fine strokes, typography, artwork resolution, alignment and the supplier's current delivery specifications before ordering a production run.

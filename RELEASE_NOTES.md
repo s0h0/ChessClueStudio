@@ -39,3 +39,10 @@ Record version, date, user-visible changes, fixes, known limitations and verific
 
 - The shorter header uses a freestanding mascot when supplied, with one gold bulb per point. Violet question marks and teal check marks distinguish the two sides.
 - The first synthetic card demonstrates an optional front hint. Choose Hints on front in the content editor. Modern prints remaining hints on the reverse.
+
+## Studio 0.1 · Board comparison · 2026-12-28
+
+- Card design → Pieces & board previews three sets, five palettes and custom square colours. Apply to update the editor and exports. Save the project to retain the change. Older v2 projects keep the Silhouette set.
+- Modern centres wrapped questions and answers. The shorter header and deck line increase the first German hint diagram from 46.87 to 50.85 mm including coordinates.
+- Design previews show the trimmed 63 × 88 mm default. The press sheet artwork includes 3 mm bleed on every edge. Verified 22 single-card pages across the synthetic decks and four A4 duplex pages for Foundations (five cards on two sheets). Physical and supplier checks remain open.
+- Local verification passed with 10 unit tests, 12 Chromium scenarios and single-card and duplex PDF checks.

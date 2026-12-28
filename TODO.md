@@ -47,3 +47,9 @@ Card dimensions, manufacturer, artwork rights, authoritative dataset, print colo
 - [x] Slim the header, remove the mascot disc and use bulbs alone for points.
 - [x] Distinguish the two sides with shape and color. Measure optional front hints and leave the remaining space to the diagram.
 - [ ] Check the small symbols and mascot on the physical proof.
+
+## Board and trim review
+- [x] Compare twelve pieces per set, five square palettes and custom colours in Card design.
+- [x] Show trimmed artwork and dimensions. Centre Modern titles, compact the deck line and enlarge the diagram on the hint card.
+- [x] Check the default sizing against the MeinSpiel 63 × 88 mm guide and inspect synthetic single and duplex exports.
+- [ ] Confirm preferred pieces, square colours, small strokes and duplex registration on paper before approving a supplier.

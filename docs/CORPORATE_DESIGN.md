@@ -29,3 +29,8 @@ Use the Modern composition as the primary review view. The optional original vio
 
 ## Compact Modern proof
 The violet header and question mark identify the prompt. The deep teal header and check mark identify the reverse, including in grayscale through the shape. The original transparent mascot sits directly beside the wordmark. Keep original artwork local pending redistribution approval. A visible front hint occupies a measured amber row below the diagram. Only additional hints appear on the reverse in Modern. Inspect all languages at final size.
+
+## Board comparison
+Card design → Pieces & board shows the twelve pieces of each set. Classic and Facet use original vector paths. Silhouette uses the existing Font Awesome Free chess icons. Choose a preset or edit the two square colours individually. Compare changes on the cards before applying them. Leaving Card design discards unapplied changes. Applying a change reopens Layout review and approval on diagram cards. Save the project to keep the selection.
+
+The optional v2 layout.boardStyle stores pieces (classic, solid or facet), light and dark (#RRGGBB). Older projects use solid, #f1efe3 and #92ada3. These colours are independent of deck colours and semantic annotations. Inspect annotation contrast on both square colours, especially with custom palettes. The brightness warning is a visual aid only.

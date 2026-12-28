@@ -239,3 +239,37 @@ test("Modern gives diagrams the available area and repeats rewards on both sides
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(360);
 });
+test("piece and colour comparison previews trim and applies to print", async ({
+  page,
+}) => {
+  await page.goto("/#modern");
+  await page.evaluate(() => document.fonts.ready);
+  const front = page.locator(".modern-pair svg").first();
+  await expect(front).toHaveAttribute("viewBox", "3 3 63 88");
+  await expect(page.locator(".sets [data-piece]")).toHaveCount(36);
+  const title = front.locator("[data-centered]").first();
+  await expect(title).toBeVisible();
+  const delta = await title.evaluate((el) => {
+    const a = el.getBoundingClientRect(),
+      b = el.closest("svg")!.getBoundingClientRect();
+    return Math.abs(a.left + a.width / 2 - b.left - b.width / 2);
+  });
+  expect(delta).toBeLessThan(4);
+  await page.locator('[data-set="classic"]').click();
+  await page.getByText("Fjord", { exact: true }).click();
+  await expect(front.locator('[fill="#7494b5"]').first()).toBeAttached();
+  await page.locator("#board-design .primary").click();
+  await page.locator("nav").getByText("Print Studio").click();
+  await expect(
+    page.locator('svg[viewBox="0 0 69 94"] [fill="#7494b5"]').first(),
+  ).toBeAttached();
+  await page.locator("nav").getByText("Card design").click();
+  await expect(page.locator('[data-set="classic"]')).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await page.setViewportSize({ width: 320, height: 740 });
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(320);
+});

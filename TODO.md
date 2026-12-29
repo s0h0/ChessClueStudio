@@ -13,7 +13,7 @@
 - [ ] **UI-05** · P1 · 0,5 PT · benötigt UI-04 · **Fehler erklären** — Eigene Wahl, Lösung, Punkte und kurze Begründung erscheinen zusammen. Testperson erklärt den Fehler ohne Hilfe.
 - [ ] **UI-06** · P1 · 1 PT · benötigt UI-03 · **Lobby und Rückkehr absichern** — Doppeltippen zählt einmal. Warteziel, Timeout und nächste Aktion sind sichtbar. Mit #22 und #24 Abbruch und Rückkehr vor und nach Frist testen.
 - [ ] **UI-07** · P1 · 0,5 PT · benötigt UI-05, UI-06 · **Ergebnis und Revanche** — Weiter verdeckt weder Karte noch Brett. Rangliste, Revanche und gezielte Wiederholung funktionieren nach Spielende.
-- [ ] **UI-08** · P1 · 0,5 PT · benötigt UI-07 · **Mobile und barrierefreie Runde** — Komplette Runde besteht das Prüfprogramm M8 inklusive Tastatur und Screenreader.
+- [ ] **UI-08** · P1 · 0,5 PT · benötigt UI-07 · **Mobile und barrierefreie Runde** — Komplette Runde besteht die Bedienprüfungen aus M8 inklusive Tastatur und Screenreader.
 
 ## M2 · Diagramme und Markierungen · 4–6 PT
 

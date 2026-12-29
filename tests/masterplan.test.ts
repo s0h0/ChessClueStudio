@@ -39,7 +39,8 @@ test("prerequisites exist and have no cycles", () => {
     for (const dep of deps.get(id)!) visit(dep, [...path, id]);
     done.add(id);
   }
-  ids.forEach((id) => visit(id, []));
+  visit("PAY-12", []);
+  expect(done).toEqual(new Set(ids));
 });
 
 test("milestone estimates match the roadmap and minimum effort", () => {

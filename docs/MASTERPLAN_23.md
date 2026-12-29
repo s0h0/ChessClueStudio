@@ -35,7 +35,7 @@ Vorschlag für das [Farbkonzept](COLOR_AND_HINT_CONCEPT.md). Feldflächen unter 
 
 - Chromium, Firefox und WebKit auf 320 und 390 px sowie Desktop prüfen. Tastatur, Screenreader, reduzierte Bewegung, deaktivierten Ton und WCAG 2.2 AA prüfen, insbesondere 4,5 zu 1 für normalen und 3 zu 1 für großen Text.
 - Alten Raumlink in zweitem Profil öffnen, Verbindung trennen und zurückkehren. Spielstand vergleichen. Gasttraining fortsetzen, lokalen Studio-Entwurf neu öffnen und Regel-PDF herunterladen. Suite, Lernen, Üben, Spielen, Coach, Regeln und Shop prüfen.
-- In der Testumgebung Bestellung bis Erstattung verfolgen, Bestätigung wiederholt und verspätet zustellen, Bestellung und E-Mail zählen. Kauf deaktivieren und auch serverseitige Ablehnung prüfen. Auf Pages nur öffentliche Funktionen prüfen.
+- Nur für Handel, Bestellmails und M8 gilt zusätzlich der Kaufablauf. In der Testumgebung Bestellung bis Erstattung verfolgen, Bestätigung wiederholt und verspätet zustellen, Bestellung und E-Mail zählen. Kauf deaktivieren und auch serverseitige Ablehnung prüfen. Auf Pages nur öffentliche Funktionen prüfen.
 - Moderierte Tests vor und nach der Änderung mit gleichem Ablauf und anonymen Ergebnissen. Median der Sekunden vom Seitenaufruf bis zur bedienbaren Aufgabe und Anzahl Aktionen erfassen. Anteil der Personen messen, die die Auflösung ohne Hilfe erklären und nach Neustart die passende Mission fortsetzen. Jeweils Stichprobengröße angeben. Erfolgreiche Testkäufe mit genau einer Bestellung und Bestätigung pro Versuch zählen. Ausgangswerte noch offen.
 
 ## Entscheidungen vor dem Pilot

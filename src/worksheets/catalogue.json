@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "deckId": "mini-01",
-  "revision": 1,
+  "revision": 2,
   "title": "Entdecke das Schachbrett",
   "objective": "Ich richte das Brett aus und finde Felder nach ihrem Namen.",
   "status": "Unterrichtsentwurf · Erprobung mit Kindern offen",
@@ -13,7 +13,7 @@
       "title": "5 Arbeitsblätter",
       "pages": 5,
       "format": "A4 Hochformat",
-      "sha256": "9b1ac964d5b39237c6d27d4f42cd3494e28270e202cb7b1cfdee00817377c9f5"
+      "sha256": "82c37322ebcac1611d40502a740e46c10a77e4c79881b70c2f2a14c5753344cf"
     },
     {
       "id": "solutions",
@@ -21,15 +21,15 @@
       "title": "Lösungen & Hilfen",
       "pages": 5,
       "format": "A4 Hochformat",
-      "sha256": "878f6ce468b041c97695b49c50c2b199ca265ee13f9839777fe0e5a3145a3f82"
+      "sha256": "fbc6ab7d4501a7fc4599d02bf6298436219ebefe90b227bf43bd84e04061815b"
     },
     {
       "id": "presentation",
       "file": "presentation.pdf",
       "title": "Präsentationshilfe",
-      "pages": 8,
-      "format": "16:9 Querformat",
-      "sha256": "9e800b6eb346d142f51772d4fc3d486e4e337099872c0d9633d25010c09b86e7"
+      "pages": 1,
+      "format": "A4 Hochformat",
+      "sha256": "7461ceefc3794ab9b2dfb290d3fa2110dd4321575eb9b4bb3a12924ba90040a1"
     }
   ],
   "sheets": [
@@ -55,8 +55,8 @@
       "transfer": "Lege ein echtes Brett richtig hin. Zeige zwei waagerecht oder senkrecht benachbarte Felder. Erkläre, was sich bei der Farbe ändert.",
       "file": "sheet-01.pdf",
       "preview": "preview-01.png",
-      "previewSha256": "4d2fb519bae5c44347c7a00ed97f9de132f7707f7d968a2a7ad87e2d13af55a8",
-      "pdfSha256": "fda3ebfad80d8a4c7208cb5e15a8c19d1fdd3f185137ddc633cd5aba9530112b"
+      "previewSha256": "3a84c82271298283600c1d12ce1f8fd608e5c87e42142886b80e1ad6995cb890",
+      "pdfSha256": "8dc950419848620bb06dbff54c3ad4fef26abfcb607ba8d1ceb6ace6f2abcf42"
     },
     {
       "id": "WS-mini-01-02",
@@ -80,33 +80,33 @@
       "transfer": "Starte im Kreis. Erfinde einen Weg aus genau 3 Einzelschritten: jeweils rechts, links, oben oder unten. Bleibe auf dem Brett. Sage den Weg einer zweiten Person an.",
       "file": "sheet-02.pdf",
       "preview": "preview-02.png",
-      "previewSha256": "e28b5ba7753d766578bd685ff0e55f812b324979851b422e0bc731f7e327bfdc",
-      "pdfSha256": "6284f97feeca639556eebde0d10bd16bbb9e17a4567a27b242cfb66ea7d918b7"
+      "previewSha256": "41c231bdc41466934ba133443419191161ba18fbc8ba78ae5be62dc90c383436",
+      "pdfSha256": "3f16c3c9d1b10e63f7eccd8c5639a4795c1d408651a97d0ac96d4698fdd49560"
     },
     {
       "id": "WS-mini-01-03",
-      "title": "Gerade, quer und schräg!",
-      "subtitle": "Sortieren · Linien und Reihen / Diagonalen",
+      "title": "Das Brett wird bunt!",
+      "subtitle": "Ausmalen · Linien, Reihen und Diagonalen",
       "goal": "Ich unterscheide Linie, Reihe und Diagonale.",
       "example": "Auf unseren Bildern sitzt Weiß unten: Eine Linie verläuft senkrecht, eine Reihe waagerecht und eine Diagonale schräg.",
-      "remember": "Linie: auf und ab. Reihe: quer. Diagonale: schräg, immer über gleichfarbige Felder.",
+      "remember": "Linie hoch, die Reihe quer – schräg geht’s diagonal daher!",
       "tasks": [
         {
-          "title": "Spuren sortieren",
-          "prompt": "Welche Spur ist eine Linie? Welche eine Reihe? Nutze die Strichart als Hinweis.",
-          "response": "Durchgezogen: ______________\nGestrichelt: _________________"
+          "title": "Linien-Maler",
+          "prompt": "Male die ganze Linie durch den Kreis blau aus. Die Linie geht nach oben und unten. Alle 8 Felder gehören dazu.",
+          "response": "Meine Linie hat 8 Felder."
         },
         {
-          "title": "Schräger Weg",
-          "prompt": "Welche Marke liegt auf derselben Diagonale wie der Kreis: das Dreieck oder das Quadrat? Verbinde die passenden Felder.",
-          "response": "Meine Wahl: _________________"
+          "title": "Reihen-Regenbogen",
+          "prompt": "Male die ganze Reihe durch den Kreis grün aus. Die Reihe läuft quer. Alle 8 Felder gehören dazu.",
+          "response": "Meine Reihe hat 8 Felder."
         }
       ],
-      "transfer": "Zeichne eine gerade schräge Spur durch mindestens 3 Felder. Verbinde die Feldmitten. Wie heißt der Weg? Was fällt an den Feldfarben auf?",
+      "transfer": "Male eine ganze Diagonale orange aus: von einem Brettrand zum anderen, durch mindestens 3 Felder. Was fällt an den Feldfarben auf?",
       "file": "sheet-03.pdf",
       "preview": "preview-03.png",
-      "previewSha256": "8a9c1e8ab2d3464d3761de905a91394200d851c20b15cee179bb7cdd7667dcec",
-      "pdfSha256": "26ef715a9b36c84939fd342cd4d9acde15b4de62982a37100a451a7f4f459199"
+      "previewSha256": "41f7203b58d42370aecf0963c110a6579486b86ec03dad0ac931dab169c5e07a",
+      "pdfSha256": "75fc3b68ea9747f2f41cc9c8d466ffd1e9ca8ecf9cc6b088e9f678bccb6ef685"
     },
     {
       "id": "WS-mini-01-04",
@@ -130,8 +130,8 @@
       "transfer": "Wähle zwei verschiedene Felder. Schreibe ihre Namen auf. Eine zweite Person zeigt die Felder auf einem echten Brett. Tauscht die Rollen.",
       "file": "sheet-04.pdf",
       "preview": "preview-04.png",
-      "previewSha256": "3a50ce8664373e026360ce0247f512d95728f95d3df12158917a4b30ccb100c2",
-      "pdfSha256": "1eb4c1939b9b9175e6dc76852813db868a5a77e1aa2dbca5d4d25e2e241dc389"
+      "previewSha256": "3477a3080e72cf583eb398ebae645f5b678539b47a6041d18b54bd8de9ffea7e",
+      "pdfSha256": "d17fe877beffd009c26e173e5110105f4ca185f01d455400e3236e933026a0cb"
     },
     {
       "id": "WS-mini-01-05",
@@ -147,17 +147,180 @@
           "response": "Der Schatz liegt auf: __________"
         },
         {
-          "title": "Letzter Kontrollblick",
-          "prompt": "Wie heißt das Feld im Kreis? Ist es hell oder dunkel? Begründe, wie du den Namen gefunden hast.",
-          "response": "Name: ______  Farbe: ________"
+          "title": "Diagonalen-Zauber",
+          "prompt": "Male die ganze Diagonale von a1 bis h8 violett aus. Verbinde die Feldmitten. Bleibst du auf hellen oder dunklen Feldern?",
+          "response": "Die Felder sind: ______________"
         }
       ],
       "transfer": "Lege ein echtes Brett richtig hin. Zeige a6 und ein weiteres Feld auf derselben Reihe. Zeige dann zwei Felder auf einer Diagonale. Erkläre deine Wahl.",
       "file": "sheet-05.pdf",
       "preview": "preview-05.png",
-      "previewSha256": "aff34c007a26d5f66a41bec95e4328c9af41203dc4de83269fb6fe9ab4b3e844",
-      "pdfSha256": "bad9842946bcf052f4778b7773267202400667255b6ddf07b5e1dc2b56b408ec"
+      "previewSha256": "2f5a09cae1b28c80356fb44d3073c7b9e6a57b37136d9878a7c11382821d75e1",
+      "pdfSha256": "2468e778996112a9087e52a06813a951d7aa67394df4fee61fb754928ffab233"
     }
   ],
-  "sourceFingerprint": "c48189d9fb6ed7fd9a0df965663a124766d4ea7f54a8bb88e2510c918f9f7095"
+  "sourceFingerprint": "f6d0ab07bc53e9b29bfdfb853315b453a925d3f1378cc3b5b031084158cc51ae",
+  "interactive": [
+    {
+      "id": "line",
+      "title": "Eine Linie",
+      "instruction": "Male die ganze Linie durch den Kreis an: nach oben und unten.",
+      "axis": "file",
+      "seed": "c3",
+      "targetSquares": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6",
+        "c7",
+        "c8"
+      ]
+    },
+    {
+      "id": "rank",
+      "title": "Eine Reihe",
+      "instruction": "Male die ganze Reihe durch den Kreis an: quer über das Brett.",
+      "axis": "rank",
+      "seed": "f5",
+      "targetSquares": [
+        "a5",
+        "b5",
+        "c5",
+        "d5",
+        "e5",
+        "f5",
+        "g5",
+        "h5"
+      ]
+    },
+    {
+      "id": "diagonal",
+      "title": "Eine Diagonale",
+      "instruction": "Male vom Kreis schräg nach links unten und rechts oben bis zum Rand.",
+      "axis": "diagonal",
+      "seed": "c3",
+      "targetSquares": [
+        "a1",
+        "b2",
+        "c3",
+        "d4",
+        "e5",
+        "f6",
+        "g7",
+        "h8"
+      ]
+    }
+  ],
+  "rhyme": "Rechts unten hell, das merk ich schnell.\nLinie hoch, die Reihe quer,\nschräg geht’s diagonal daher.\nErst der Buchstabe, dann die Zahl –\nso find ich Felder jedes Mal!",
+  "craft": {
+    "title": "Mein Falt-Schachbrett",
+    "materials": "Quadratisches Papier, Buntstifte und zwei Papiersterne. Beim Falten kann ein Erwachsener helfen.",
+    "steps": [
+      "Falte ein quadratisches Blatt dreimal jeweils zur Hälfte, immer in derselben Richtung. Alle Faltkanten sind parallel. Öffne es wieder: 8 Streifen!",
+      "Drehe das offene Blatt um eine Vierteldrehung. Falte wieder dreimal in derselben Richtung zur Hälfte und öffne es: 8 mal 8 Felder!",
+      "Male die Felder abwechselnd dunkel und hell an. Rechts unten bleibt es hell.",
+      "Nutze zwei Papiersterne als Weg-Marker. Sage einen Weg an und tausche danach die Rollen."
+    ]
+  },
+  "topicGuide": {
+    "title": "Schachbrett: zeigen, malen, staunen!",
+    "cards": [
+      {
+        "title": "Hell & dunkel",
+        "text": "Zeige zwei Nachbarfelder waagerecht. Frage: Was ändert sich an der Farbe?",
+        "board": {
+          "marks": [
+            {
+              "square": "c3",
+              "shape": "ring"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Richtig hinlegen",
+        "text": "Zeige die Ecke rechts unten: hell. Lass ein falsch gedrehtes Brett richtig hinlegen.",
+        "board": {
+          "marks": [
+            {
+              "square": "h1",
+              "shape": "ring"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Kleine Wege",
+        "text": "Ein Stein startet im Kreis. Start zählt nicht. Sage: 2 rechts, 1 hoch. Dann Rollen tauschen.",
+        "board": {
+          "arrows": [
+            {
+              "from": "c3",
+              "to": "e3"
+            },
+            {
+              "from": "e3",
+              "to": "e4"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Linie & Reihe",
+        "text": "Zeige: Linie hoch und runter, Reihe quer. Lass ganze Spuren ausmalen.",
+        "board": {
+          "arrows": [
+            {
+              "from": "b2",
+              "to": "b7"
+            },
+            {
+              "from": "c3",
+              "to": "g3",
+              "style": "dash"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Diagonale",
+        "text": "Zeige eine gerade schräge Spur. Frage: Welche Feldfarbe bleibt auf dem ganzen Weg gleich?",
+        "board": {
+          "arrows": [
+            {
+              "from": "b2",
+              "to": "g7"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Feldnamen",
+        "text": "Erst Buchstabe, dann Zahl. Zeige c5 und frage anschließend nach einem anderen Feld.",
+        "board": {
+          "coordinates": true,
+          "marks": [
+            {
+              "square": "c5",
+              "shape": "ring"
+            }
+          ]
+        }
+      }
+    ],
+    "routine": "Brett zeigen → gemeinsam ausprobieren → ein Blatt wählen → erklären lassen. Etwa 10–15 Minuten, mit Pausen. Vorlesen und Zeigen sind erlaubt. Hilfe notieren; später mit neuen Feldern wiederholen.",
+    "craftSummary": "Quadratisches Papier: dreimal halbieren, immer in derselben Richtung. Öffnen: 8 Streifen. Eine Vierteldrehung drehen, wieder dreimal gleichgerichtet halbieren, öffnen: 8 × 8 Felder! Abwechselnd ausmalen, rechts unten hell. Papiersterne als Weg-Marker nutzen."
+  },
+  "certificate": {
+    "title": "ChessClue Zertifikat",
+    "exam": "Schach-Grundprüfung",
+    "statement": "hat die ChessClue Schach-Grundprüfung bestanden.",
+    "instruction": "Nach bestandener Prüfung: Name, Datum und Unterschrift ergänzen.",
+    "file": "../grundpruefung-zertifikat.pdf",
+    "pages": 1,
+    "format": "A4 Querformat",
+    "sha256": "82048fd46b3512086537945879e7ce252140c33dbf7d7a4064ffa1874903e075"
+  }
 }

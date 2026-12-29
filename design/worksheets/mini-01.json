@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 1,
+  "revision": 2,
   "deckId": "mini-01",
   "curriculumModule": "M01",
   "title": "Entdecke das Schachbrett",
@@ -11,7 +11,7 @@
   "orientation": "white",
   "boardMode": "teaching-empty",
   "prerequisites": "Keine Schachkenntnisse. Aufträge dürfen vorgelesen, Antworten gezeigt oder diktiert werden.",
-  "materials": "Bleistift, Radiergummi; möglichst ein echtes Schachbrett und zwei Spielsteine.",
+  "materials": "Bleistift, Buntstifte, Radiergummi; Brett und zwei Spielsteine, wenn vorhanden.",
   "sheets": [
     {
       "id": "WS-mini-01-01",
@@ -20,73 +20,612 @@
       "goal": "Ich erkenne helle und dunkle Felder und lege das Brett richtig hin.",
       "remember": "Die Felder wechseln sich ab. Rechts unten liegt ein helles Feld.",
       "example": "Schau auf die Ecke rechts unten: Der Ring zeigt ein helles Feld. So liegt das Brett richtig vor dir.",
-      "exampleBoard": {"marks": [{"square":"h1","label":"","shape":"ring"}]},
+      "exampleBoard": {
+        "marks": [
+          {
+            "square": "h1",
+            "label": "",
+            "shape": "ring"
+          }
+        ]
+      },
       "tasks": [
-        {"id":"WS-mini-01-01-A","type":"square-colors","title":"Feld-Detektiv","prompt":"Schreibe zu jeder Marke: hell oder dunkel. A, B und C sind hier nur Aufgabenmarken.","board":{"marks":[{"square":"c6","label":"A","shape":"ring"},{"square":"f6","label":"B","shape":"ring"},{"square":"g3","label":"C","shape":"ring"}]},"response":"A: __________  B: __________\nC: __________","answer":["hell","dunkel","dunkel"],"why":"Waagerecht oder senkrecht benachbarte Felder haben verschiedene Farben. Die Marken ändern die Feldfarbe nicht."},
-        {"id":"WS-mini-01-01-B","type":"orientation","title":"Brett-Prüfer","prompt":"Welches Brett liegt richtig? Kreuze A oder B an. Kreise dort die Ecke rechts unten ein.","answer":"B","response":"[ ] Brett A     [ ] Brett B","why":"Bei Brett B ist die Ecke rechts unten hell. Eine Vierteldrehung korrigiert Brett A; eine halbe Drehung nicht."}
+        {
+          "id": "WS-mini-01-01-A",
+          "type": "square-colors",
+          "title": "Feld-Detektiv",
+          "prompt": "Schreibe zu jeder Marke: hell oder dunkel. A, B und C sind hier nur Aufgabenmarken.",
+          "board": {
+            "marks": [
+              {
+                "square": "c6",
+                "label": "A",
+                "shape": "ring"
+              },
+              {
+                "square": "f6",
+                "label": "B",
+                "shape": "ring"
+              },
+              {
+                "square": "g3",
+                "label": "C",
+                "shape": "ring"
+              }
+            ]
+          },
+          "response": "A: __________  B: __________\nC: __________",
+          "answer": [
+            "hell",
+            "dunkel",
+            "dunkel"
+          ],
+          "why": "Waagerecht oder senkrecht benachbarte Felder haben verschiedene Farben. Die Marken ändern die Feldfarbe nicht."
+        },
+        {
+          "id": "WS-mini-01-01-B",
+          "type": "orientation",
+          "title": "Brett-Prüfer",
+          "prompt": "Welches Brett liegt richtig? Kreuze A oder B an. Kreise dort die Ecke rechts unten ein.",
+          "answer": "B",
+          "response": "[ ] Brett A     [ ] Brett B",
+          "why": "Bei Brett B ist die Ecke rechts unten hell. Eine Vierteldrehung korrigiert Brett A; eine halbe Drehung nicht."
+        }
       ],
-      "transfer":{"title":"Zeigen & erzählen","prompt":"Lege ein echtes Brett richtig hin. Zeige zwei waagerecht oder senkrecht benachbarte Felder. Erkläre, was sich bei der Farbe ändert.","rubric":"Rechts unten hell; waagerecht oder senkrecht benachbarte Felder haben verschiedene Farben.","support":"Zeige die rechte Hand. Prüfe nur die Ecke rechts unten; dann die Nachbarfelder."},
-      "teaching":{"show":"Lege das Brett absichtlich falsch hin und drehe es um eine Vierteldrehung.","ask":"Welche Ecke prüfen wir? Was verändert sich bei einem Schritt zur Seite?","misconception":"Eine halbe Drehung vertauscht die Eckfarben nicht. Rechts und links beziehen sich auf das Kind vor dem Brett.","parent":"Gemeinsam eine Minute die rechte untere Ecke und drei Nachbarfelder suchen."}
+      "transfer": {
+        "title": "Zeigen & erzählen",
+        "prompt": "Lege ein echtes Brett richtig hin. Zeige zwei waagerecht oder senkrecht benachbarte Felder. Erkläre, was sich bei der Farbe ändert.",
+        "rubric": "Rechts unten hell; waagerecht oder senkrecht benachbarte Felder haben verschiedene Farben.",
+        "support": "Zeige die rechte Hand. Prüfe nur die Ecke rechts unten; dann die Nachbarfelder."
+      },
+      "teaching": {
+        "show": "Lege das Brett absichtlich falsch hin und drehe es um eine Vierteldrehung.",
+        "ask": "Welche Ecke prüfen wir? Was verändert sich bei einem Schritt zur Seite?",
+        "misconception": "Eine halbe Drehung vertauscht die Eckfarben nicht. Rechts und links beziehen sich auf das Kind vor dem Brett.",
+        "parent": "Gemeinsam eine Minute die rechte untere Ecke und drei Nachbarfelder suchen."
+      }
     },
     {
-      "id":"WS-mini-01-02",
-      "title":"Schritt für Schritt!",
-      "subtitle":"Ausprobieren · Kleine Wege",
-      "goal":"Ich folge einem Weg nach rechts, links, oben und unten.",
-      "remember":"Der Kreis ist der Start. Er zählt nicht als Schritt. Ein Schritt führt ins nächste Feld.",
-      "example":"Vom Kreis ein Feld nach oben: Der Pfeil führt in das Feld direkt darüber. Hier geht es um Wege, nicht um Schachzüge.",
-      "exampleBoard":{"marks":[{"square":"c3","label":"","shape":"ring"}],"arrows":[{"from":"c3","to":"c4","style":"solid"}]},
-      "tasks":[
-        {"id":"WS-mini-01-02-A","type":"path","title":"Lieferweg","prompt":"Starte im Kreis. Gehe 2 Felder nach rechts, dann 1 Feld nach oben. Zeichne den Weg und ein X ins Zielfeld.","board":{"marks":[{"square":"c2","label":"","shape":"ring"}]},"path":[{"dx":1,"dy":0,"steps":2},{"dx":0,"dy":1,"steps":1}],"answer":"e3","response":"Mein X zeigt das Ziel.","why":"c2 → d2 → e2 → e3. Erst nach dem zweiten Schritt wechselt die Richtung."},
-        {"id":"WS-mini-01-02-B","type":"path","title":"Rückweg","prompt":"Starte im Kreis. Gehe 3 Felder nach links, dann 2 Felder nach unten. Zeichne den Weg und ein X ins Zielfeld.","board":{"marks":[{"square":"f6","label":"","shape":"ring"}]},"path":[{"dx":-1,"dy":0,"steps":3},{"dx":0,"dy":-1,"steps":2}],"answer":"c4","response":"Mein X zeigt das Ziel.","why":"f6 → e6 → d6 → c6 → c5 → c4. Der Start wird nicht mitgezählt."}
+      "id": "WS-mini-01-02",
+      "title": "Schritt für Schritt!",
+      "subtitle": "Ausprobieren · Kleine Wege",
+      "goal": "Ich folge einem Weg nach rechts, links, oben und unten.",
+      "remember": "Der Kreis ist der Start. Er zählt nicht als Schritt. Ein Schritt führt ins nächste Feld.",
+      "example": "Vom Kreis ein Feld nach oben: Der Pfeil führt in das Feld direkt darüber. Hier geht es um Wege, nicht um Schachzüge.",
+      "exampleBoard": {
+        "marks": [
+          {
+            "square": "c3",
+            "label": "",
+            "shape": "ring"
+          }
+        ],
+        "arrows": [
+          {
+            "from": "c3",
+            "to": "c4",
+            "style": "solid"
+          }
+        ]
+      },
+      "tasks": [
+        {
+          "id": "WS-mini-01-02-A",
+          "type": "path",
+          "title": "Lieferweg",
+          "prompt": "Starte im Kreis. Gehe 2 Felder nach rechts, dann 1 Feld nach oben. Zeichne den Weg und ein X ins Zielfeld.",
+          "board": {
+            "marks": [
+              {
+                "square": "c2",
+                "label": "",
+                "shape": "ring"
+              }
+            ]
+          },
+          "path": [
+            {
+              "dx": 1,
+              "dy": 0,
+              "steps": 2
+            },
+            {
+              "dx": 0,
+              "dy": 1,
+              "steps": 1
+            }
+          ],
+          "answer": "e3",
+          "response": "Mein X zeigt das Ziel.",
+          "why": "c2 → d2 → e2 → e3. Erst nach dem zweiten Schritt wechselt die Richtung."
+        },
+        {
+          "id": "WS-mini-01-02-B",
+          "type": "path",
+          "title": "Rückweg",
+          "prompt": "Starte im Kreis. Gehe 3 Felder nach links, dann 2 Felder nach unten. Zeichne den Weg und ein X ins Zielfeld.",
+          "board": {
+            "marks": [
+              {
+                "square": "f6",
+                "label": "",
+                "shape": "ring"
+              }
+            ]
+          },
+          "path": [
+            {
+              "dx": -1,
+              "dy": 0,
+              "steps": 3
+            },
+            {
+              "dx": 0,
+              "dy": -1,
+              "steps": 2
+            }
+          ],
+          "answer": "c4",
+          "response": "Mein X zeigt das Ziel.",
+          "why": "f6 → e6 → d6 → c6 → c5 → c4. Der Start wird nicht mitgezählt."
+        }
       ],
-      "transfer":{"title":"Zeigen & erzählen","prompt":"Starte im Kreis. Erfinde einen Weg aus genau 3 Einzelschritten: jeweils rechts, links, oben oder unten. Bleibe auf dem Brett. Sage den Weg einer zweiten Person an.","board":{"marks":[{"square":"d4","label":"","shape":"ring"}]},"rubric":"Drei waagerechte oder senkrechte Nachbarschritte ab d4; alle Felder bleiben auf dem Brett. Rückwege sind erlaubt. Zeichnung und Ansage stimmen überein.","support":"Schiebe einen Stein und sage jeden Schritt laut. Beispiel erst zeigen, dann wieder vom Start beginnen."},
-      "teaching":{"show":"Schiebe einen Spielstein vom Start ein Feld weiter. Sprich den ersten Schritt erst beim Ankommen aus.","ask":"Zählt das Startfeld schon? Wann wechseln wir die Richtung?","misconception":"Start und erster Schritt werden oft verwechselt. Die Wege sind keine Zugregeln einer bestimmten Figur.","parent":"Drei kurze Lieferwege legen und anschließend die Rollen tauschen."}
+      "transfer": {
+        "title": "Zeigen & erzählen",
+        "prompt": "Starte im Kreis. Erfinde einen Weg aus genau 3 Einzelschritten: jeweils rechts, links, oben oder unten. Bleibe auf dem Brett. Sage den Weg einer zweiten Person an.",
+        "board": {
+          "marks": [
+            {
+              "square": "d4",
+              "label": "",
+              "shape": "ring"
+            }
+          ]
+        },
+        "rubric": "Drei waagerechte oder senkrechte Nachbarschritte ab d4; alle Felder bleiben auf dem Brett. Rückwege sind erlaubt. Zeichnung und Ansage stimmen überein.",
+        "support": "Schiebe einen Stein und sage jeden Schritt laut. Beispiel erst zeigen, dann wieder vom Start beginnen."
+      },
+      "teaching": {
+        "show": "Schiebe einen Spielstein vom Start ein Feld weiter. Sprich den ersten Schritt erst beim Ankommen aus.",
+        "ask": "Zählt das Startfeld schon? Wann wechseln wir die Richtung?",
+        "misconception": "Start und erster Schritt werden oft verwechselt. Die Wege sind keine Zugregeln einer bestimmten Figur.",
+        "parent": "Drei kurze Lieferwege legen und anschließend die Rollen tauschen."
+      }
     },
     {
-      "id":"WS-mini-01-03",
-      "title":"Gerade, quer und schräg!",
-      "subtitle":"Sortieren · Linien und Reihen / Diagonalen",
-      "goal":"Ich unterscheide Linie, Reihe und Diagonale.",
-      "remember":"Linie: auf und ab. Reihe: quer. Diagonale: schräg, immer über gleichfarbige Felder.",
-      "example":"Auf unseren Bildern sitzt Weiß unten: Eine Linie verläuft senkrecht, eine Reihe waagerecht und eine Diagonale schräg.",
-      "exampleBoard":{"arrows":[{"from":"b2","to":"b7","style":"solid"},{"from":"c2","to":"g2","style":"dash"},{"from":"d4","to":"g7","style":"dot"}]},
-      "tasks":[
-        {"id":"WS-mini-01-03-A","type":"line-types","title":"Spuren sortieren","prompt":"Welche Spur ist eine Linie? Welche eine Reihe? Nutze die Strichart als Hinweis.","board":{"arrows":[{"from":"b2","to":"b7","style":"solid"},{"from":"c5","to":"g5","style":"dash"}]},"answer":["Linie","Reihe"],"response":"Durchgezogen: ______________\nGestrichelt: _________________","why":"Die senkrechte Spur bleibt auf einer Linie; die waagerechte Spur bleibt in einer Reihe."},
-        {"id":"WS-mini-01-03-B","type":"diagonal-choice","title":"Schräger Weg","prompt":"Welche Marke liegt auf derselben Diagonale wie der Kreis: das Dreieck oder das Quadrat? Verbinde die passenden Felder.","board":{"marks":[{"square":"c3","label":"","shape":"ring"},{"square":"f6","label":"","shape":"triangle"},{"square":"f3","label":"","shape":"square"}]},"answer":"f6","response":"Meine Wahl: _________________","why":"c3 und f6 liegen auf einer Diagonale. Auf dem Weg d4, e5, f6 ändern sich beide Richtungen zugleich."}
+      "id": "WS-mini-01-03",
+      "title": "Das Brett wird bunt!",
+      "subtitle": "Ausmalen · Linien, Reihen und Diagonalen",
+      "goal": "Ich unterscheide Linie, Reihe und Diagonale.",
+      "remember": "Linie hoch, die Reihe quer – schräg geht’s diagonal daher!",
+      "example": "Auf unseren Bildern sitzt Weiß unten: Eine Linie verläuft senkrecht, eine Reihe waagerecht und eine Diagonale schräg.",
+      "exampleBoard": {
+        "arrows": [
+          {
+            "from": "b2",
+            "to": "b7",
+            "style": "solid"
+          },
+          {
+            "from": "c2",
+            "to": "g2",
+            "style": "dash"
+          },
+          {
+            "from": "d4",
+            "to": "g7",
+            "style": "dot"
+          }
+        ]
+      },
+      "tasks": [
+        {
+          "id": "WS-mini-01-03-A",
+          "type": "paint-line",
+          "axis": "file",
+          "title": "Linien-Maler",
+          "prompt": "Male die ganze Linie durch den Kreis blau aus. Die Linie geht nach oben und unten. Alle 8 Felder gehören dazu.",
+          "board": {
+            "marks": [
+              {
+                "square": "c3",
+                "shape": "ring"
+              }
+            ]
+          },
+          "answer": [
+            "c1",
+            "c2",
+            "c3",
+            "c4",
+            "c5",
+            "c6",
+            "c7",
+            "c8"
+          ],
+          "response": "Meine Linie hat 8 Felder.",
+          "why": "Auf einer Linie liegen die Felder übereinander. Die ganze c-Linie reicht von c1 bis c8.",
+          "paintColor": "blue"
+        },
+        {
+          "id": "WS-mini-01-03-B",
+          "type": "paint-line",
+          "axis": "rank",
+          "title": "Reihen-Regenbogen",
+          "prompt": "Male die ganze Reihe durch den Kreis grün aus. Die Reihe läuft quer. Alle 8 Felder gehören dazu.",
+          "board": {
+            "marks": [
+              {
+                "square": "f5",
+                "shape": "ring"
+              }
+            ]
+          },
+          "answer": [
+            "a5",
+            "b5",
+            "c5",
+            "d5",
+            "e5",
+            "f5",
+            "g5",
+            "h5"
+          ],
+          "response": "Meine Reihe hat 8 Felder.",
+          "why": "In einer Reihe liegen die Felder nebeneinander. Zur fünften Reihe gehören a5 bis h5.",
+          "paintColor": "green"
+        }
       ],
-      "transfer":{"title":"Zeigen & erzählen","prompt":"Zeichne eine gerade schräge Spur durch mindestens 3 Felder. Verbinde die Feldmitten. Wie heißt der Weg? Was fällt an den Feldfarben auf?","board":{},"rubric":"Jede gerade Diagonale mit mindestens drei Feldern ist richtig. Die verbundenen Feldmitten liegen auf einer schrägen Geraden; alle Felder haben dieselbe Farbe.","support":"Zeige einen einzelnen schrägen Nachbarschritt. Danach denselben Schritt wiederholen."},
-      "teaching":{"show":"Zeige drei Wege mit dem Finger: auf und ab, quer und schräg. Benenne anschließend Linie, Reihe und Diagonale.","ask":"Was bleibt gleich: die Linie, die Reihe oder die Feldfarbe?","misconception":"Schräg bedeutet nicht eine Treppe aus waagerechten und senkrechten Schritten. Auf einer geraden Diagonale bleibt die Farbe gleich.","parent":"Auf dem echten Brett mit drei Knöpfen eine Diagonale legen und erklären lassen."}
+      "transfer": {
+        "title": "Zeigen & erzählen",
+        "prompt": "Male eine ganze Diagonale orange aus: von einem Brettrand zum anderen, durch mindestens 3 Felder. Was fällt an den Feldfarben auf?",
+        "board": {},
+        "rubric": "Jede vollständige gerade Diagonale von Rand zu Rand mit mindestens drei Feldern ist richtig. Die Feldmitten liegen auf einer schrägen Geraden und alle Felder haben dieselbe Farbe.",
+        "support": "Zeige einen einzelnen schrägen Nachbarschritt. Danach denselben Schritt wiederholen."
+      },
+      "teaching": {
+        "show": "Zeige eine Linie auf und ab, eine Reihe quer und eine Diagonale schräg. Male jedes Beispiel auf einem anderen Brett.",
+        "ask": "Was bleibt gleich: die Linie, die Reihe oder die Feldfarbe?",
+        "misconception": "Schräg bedeutet nicht eine Treppe aus waagerechten und senkrechten Schritten. Auf einer geraden Diagonale bleibt die Farbe gleich.",
+        "parent": "Auf dem echten Brett mit drei Knöpfen eine Diagonale legen und erklären lassen."
+      }
     },
     {
-      "id":"WS-mini-01-04",
-      "title":"Jedes Feld hat eine Adresse!",
-      "subtitle":"Benennen · Buchstaben und Zahlen",
-      "goal":"Ich lese Feldnamen und finde das passende Feld.",
-      "remember":"Zuerst der Buchstabe der Linie, dann die Zahl der Reihe: zum Beispiel c5.",
-      "example":"c5 liegt auf der c-Linie und in der 5. Reihe. Gehe vom Buchstaben c nach oben und von der Zahl 5 zur Seite.",
-      "exampleBoard":{"coordinates":true,"marks":[{"square":"c5","label":"","shape":"ring"}],"arrows":[{"from":"c1","to":"c5","style":"solid"},{"from":"a5","to":"c5","style":"dash"}]},
-      "tasks":[
-        {"id":"WS-mini-01-04-A","type":"read-square","title":"Adresse gesucht","prompt":"Wie heißt das Feld im Kreis? Schreibe zuerst den Buchstaben und dann die Zahl.","board":{"coordinates":true,"marks":[{"square":"f2","label":"","shape":"ring"}]},"answer":"f2","response":"Feldname: ___________________","why":"Das Feld liegt auf der f-Linie und in der 2. Reihe. Der Name lautet f2, nicht 2f."},
-        {"id":"WS-mini-01-04-B","type":"place-squares","title":"Zwei Verstecke","prompt":"Zeichne ein X auf b6. Zeichne einen Kreis auf g3. Prüfe beide Adressen am Brettrand.","board":{"coordinates":true},"answer":{"X":"b6","Kreis":"g3"},"response":"[ ] Beide Adressen geprüft","why":"b6: zweite Linie von links und sechste Reihe von unten. g3: siebte Linie von links und dritte Reihe von unten."}
+      "id": "WS-mini-01-04",
+      "title": "Jedes Feld hat eine Adresse!",
+      "subtitle": "Benennen · Buchstaben und Zahlen",
+      "goal": "Ich lese Feldnamen und finde das passende Feld.",
+      "remember": "Zuerst der Buchstabe der Linie, dann die Zahl der Reihe: zum Beispiel c5.",
+      "example": "c5 liegt auf der c-Linie und in der 5. Reihe. Gehe vom Buchstaben c nach oben und von der Zahl 5 zur Seite.",
+      "exampleBoard": {
+        "coordinates": true,
+        "marks": [
+          {
+            "square": "c5",
+            "label": "",
+            "shape": "ring"
+          }
+        ],
+        "arrows": [
+          {
+            "from": "c1",
+            "to": "c5",
+            "style": "solid"
+          },
+          {
+            "from": "a5",
+            "to": "c5",
+            "style": "dash"
+          }
+        ]
+      },
+      "tasks": [
+        {
+          "id": "WS-mini-01-04-A",
+          "type": "read-square",
+          "title": "Adresse gesucht",
+          "prompt": "Wie heißt das Feld im Kreis? Schreibe zuerst den Buchstaben und dann die Zahl.",
+          "board": {
+            "coordinates": true,
+            "marks": [
+              {
+                "square": "f2",
+                "label": "",
+                "shape": "ring"
+              }
+            ]
+          },
+          "answer": "f2",
+          "response": "Feldname: ___________________",
+          "why": "Das Feld liegt auf der f-Linie und in der 2. Reihe. Der Name lautet f2, nicht 2f."
+        },
+        {
+          "id": "WS-mini-01-04-B",
+          "type": "place-squares",
+          "title": "Zwei Verstecke",
+          "prompt": "Zeichne ein X auf b6. Zeichne einen Kreis auf g3. Prüfe beide Adressen am Brettrand.",
+          "board": {
+            "coordinates": true
+          },
+          "answer": {
+            "X": "b6",
+            "Kreis": "g3"
+          },
+          "response": "[ ] Beide Adressen geprüft",
+          "why": "b6: zweite Linie von links und sechste Reihe von unten. g3: siebte Linie von links und dritte Reihe von unten."
+        }
       ],
-      "transfer":{"title":"Zeigen & erzählen","prompt":"Wähle zwei verschiedene Felder. Schreibe ihre Namen auf. Eine zweite Person zeigt die Felder auf einem echten Brett. Tauscht die Rollen.","board":{"coordinates":true},"rubric":"Jedes Paar verschiedener gültiger Felder von a1 bis h8 ist erlaubt. Namen und gezeigte Felder stimmen überein. Buchstabe steht vor Zahl.","support":"Decke die Zahl kurz ab: Suche zuerst die Linie. Suche danach die Reihe."},
-      "teaching":{"show":"Zeige auf c und auf 5. Führe die Finger zum Schnittpunkt und sage c5.","ask":"Welcher Buchstabe gehört zur Linie? Welche Zahl gehört zur Reihe?","misconception":"Die Feldadresse wird nicht vertauscht. Perspektivwechsel zu Schwarz gehört erst in eine spätere Erweiterung.","parent":"Zwei Felder ansagen, zeigen lassen und das Kind den Lösungsweg erklären lassen."}
+      "transfer": {
+        "title": "Zeigen & erzählen",
+        "prompt": "Wähle zwei verschiedene Felder. Schreibe ihre Namen auf. Eine zweite Person zeigt die Felder auf einem echten Brett. Tauscht die Rollen.",
+        "board": {
+          "coordinates": true
+        },
+        "rubric": "Jedes Paar verschiedener gültiger Felder von a1 bis h8 ist erlaubt. Namen und gezeigte Felder stimmen überein. Buchstabe steht vor Zahl.",
+        "support": "Decke die Zahl kurz ab: Suche zuerst die Linie. Suche danach die Reihe."
+      },
+      "teaching": {
+        "show": "Zeige auf c und auf 5. Führe die Finger zum Schnittpunkt und sage c5.",
+        "ask": "Welcher Buchstabe gehört zur Linie? Welche Zahl gehört zur Reihe?",
+        "misconception": "Die Feldadresse wird nicht vertauscht. Perspektivwechsel zu Schwarz gehört erst in eine spätere Erweiterung.",
+        "parent": "Zwei Felder ansagen, zeigen lassen und das Kind den Lösungsweg erklären lassen."
+      }
     },
     {
-      "id":"WS-mini-01-05",
-      "title":"Die große Brett-Schatzsuche!",
-      "subtitle":"Anwenden · Spaß und Wissen / Abschluss",
-      "goal":"Ich richte das Brett aus, finde Wege und benenne Felder selbstständig.",
-      "remember":"Rechts unten hell. Der Start zählt nicht. Feldname = Buchstabe + Zahl.",
-      "example":"Heute zeigst du, was du kannst. Lies die Aufträge oder lass sie vorlesen. Die Lösungen bleiben bis zum Schluss verdeckt. Das Bild zeigt nur den Start.",
-      "exampleBoard":{"coordinates":true,"marks":[{"square":"b2","label":"","shape":"ring"}]},
-      "tasks":[
-        {"id":"WS-mini-01-05-A","type":"path","title":"Der Schatzweg","prompt":"Starte auf b2. Gehe 2 Felder nach rechts, 3 nach oben und 1 nach links. Zeichne den Weg. Wie heißt das Zielfeld?","board":{"coordinates":true,"marks":[{"square":"b2","label":"","shape":"ring"}]},"path":[{"dx":1,"dy":0,"steps":2},{"dx":0,"dy":1,"steps":3},{"dx":-1,"dy":0,"steps":1}],"answer":"c5","response":"Der Schatz liegt auf: __________","why":"b2 → c2 → d2 → d3 → d4 → d5 → c5. Das Zielfeld heißt c5."},
-        {"id":"WS-mini-01-05-B","type":"read-and-color","title":"Letzter Kontrollblick","prompt":"Wie heißt das Feld im Kreis? Ist es hell oder dunkel? Begründe, wie du den Namen gefunden hast.","board":{"coordinates":true,"marks":[{"square":"h3","label":"","shape":"ring"}]},"answer":{"square":"h3","color":"hell"},"response":"Name: ______  Farbe: ________","why":"h-Linie und 3. Reihe ergeben h3. Das Feld ist hell. Die Farbe wechselt bei jedem waagerechten oder senkrechten Nachbarschritt."}
+      "id": "WS-mini-01-05",
+      "title": "Die große Brett-Schatzsuche!",
+      "subtitle": "Anwenden · Spaß und Wissen / Abschluss",
+      "goal": "Ich richte das Brett aus, finde Wege und benenne Felder selbstständig.",
+      "remember": "Rechts unten hell. Der Start zählt nicht. Feldname = Buchstabe + Zahl.",
+      "example": "Heute zeigst du, was du kannst. Lies die Aufträge oder lass sie vorlesen. Die Lösungen bleiben bis zum Schluss verdeckt. Das Bild zeigt nur den Start.",
+      "exampleBoard": {
+        "coordinates": true,
+        "marks": [
+          {
+            "square": "b2",
+            "label": "",
+            "shape": "ring"
+          }
+        ]
+      },
+      "tasks": [
+        {
+          "id": "WS-mini-01-05-A",
+          "type": "path",
+          "title": "Der Schatzweg",
+          "prompt": "Starte auf b2. Gehe 2 Felder nach rechts, 3 nach oben und 1 nach links. Zeichne den Weg. Wie heißt das Zielfeld?",
+          "board": {
+            "coordinates": true,
+            "marks": [
+              {
+                "square": "b2",
+                "label": "",
+                "shape": "ring"
+              }
+            ]
+          },
+          "path": [
+            {
+              "dx": 1,
+              "dy": 0,
+              "steps": 2
+            },
+            {
+              "dx": 0,
+              "dy": 1,
+              "steps": 3
+            },
+            {
+              "dx": -1,
+              "dy": 0,
+              "steps": 1
+            }
+          ],
+          "answer": "c5",
+          "response": "Der Schatz liegt auf: __________",
+          "why": "b2 → c2 → d2 → d3 → d4 → d5 → c5. Das Zielfeld heißt c5."
+        },
+        {
+          "id": "WS-mini-01-05-B",
+          "type": "paint-line",
+          "axis": "diagonal",
+          "title": "Diagonalen-Zauber",
+          "prompt": "Male die ganze Diagonale von a1 bis h8 violett aus. Verbinde die Feldmitten. Bleibst du auf hellen oder dunklen Feldern?",
+          "board": {
+            "coordinates": true,
+            "marks": [
+              {
+                "square": "a1",
+                "shape": "ring"
+              }
+            ]
+          },
+          "answer": [
+            "a1",
+            "b2",
+            "c3",
+            "d4",
+            "e5",
+            "f6",
+            "g7",
+            "h8"
+          ],
+          "response": "Die Felder sind: ______________",
+          "why": "a1, b2, c3, d4, e5, f6, g7 und h8 gehören dazu. Alle acht Felder sind dunkel.",
+          "paintColor": "violet"
+        }
       ],
-      "transfer":{"title":"Zeigen & erzählen","prompt":"Lege ein echtes Brett richtig hin. Zeige a6 und ein weiteres Feld auf derselben Reihe. Zeige dann zwei Felder auf einer Diagonale. Erkläre deine Wahl.","rubric":"Rechts unten hell. a6 und eines aus b6 bis h6 gehören zur 6. Reihe. Zwei verschiedene Felder mit gleichem Betrag der Linien- und Reihendifferenz bilden eine Diagonale.","support":"Bei Bedarf einzeln vorlesen. Fachliche Hinweise gesondert notieren; mit Hilfe gelöst ist kein unabhängiger Nachweis."},
-      "teaching":{"show":"Lass die Aufgaben zunächst ohne fachliche Hinweise bearbeiten. Vorlesen und Zeigen statt Schreiben sind erlaubt.","ask":"Wie hast du das geprüft? Kannst du die Regel an einem neuen Feld zeigen?","misconception":"Eine gelöste Seite oder viele Punkte beweisen noch keine sichere Beherrschung. Fehler einem Unterthema zuordnen und später mit anderen Feldern wiederholen.","parent":"Am nächsten Tag mit zwei neuen Feldnamen kurz wiederholen. Keine Zeitmessung und kein Wettkampf nötig."}
+      "transfer": {
+        "title": "Zeigen & erzählen",
+        "prompt": "Lege ein echtes Brett richtig hin. Zeige a6 und ein weiteres Feld auf derselben Reihe. Zeige dann zwei Felder auf einer Diagonale. Erkläre deine Wahl.",
+        "rubric": "Rechts unten hell. a6 und eines aus b6 bis h6 gehören zur 6. Reihe. Zwei verschiedene Felder mit gleichem Betrag der Linien- und Reihendifferenz bilden eine Diagonale.",
+        "support": "Bei Bedarf einzeln vorlesen. Fachliche Hinweise gesondert notieren; mit Hilfe gelöst ist kein unabhängiger Nachweis."
+      },
+      "teaching": {
+        "show": "Lass die Aufgaben zunächst ohne fachliche Hinweise bearbeiten. Vorlesen und Zeigen statt Schreiben sind erlaubt.",
+        "ask": "Wie hast du das geprüft? Kannst du die Regel an einem neuen Feld zeigen?",
+        "misconception": "Eine gelöste Seite oder viele Punkte beweisen noch keine sichere Beherrschung. Fehler einem Unterthema zuordnen und später mit anderen Feldern wiederholen.",
+        "parent": "Am nächsten Tag mit zwei neuen Feldnamen kurz wiederholen. Keine Zeitmessung und kein Wettkampf nötig."
+      }
     }
-  ]
+  ],
+  "rhyme": "Rechts unten hell, das merk ich schnell.\nLinie hoch, die Reihe quer,\nschräg geht’s diagonal daher.\nErst der Buchstabe, dann die Zahl –\nso find ich Felder jedes Mal!",
+  "craft": {
+    "title": "Mein Falt-Schachbrett",
+    "materials": "Quadratisches Papier, Buntstifte und zwei Papiersterne. Beim Falten kann ein Erwachsener helfen.",
+    "steps": [
+      "Falte ein quadratisches Blatt dreimal jeweils zur Hälfte, immer in derselben Richtung. Alle Faltkanten sind parallel. Öffne es wieder: 8 Streifen!",
+      "Drehe das offene Blatt um eine Vierteldrehung. Falte wieder dreimal in derselben Richtung zur Hälfte und öffne es: 8 mal 8 Felder!",
+      "Male die Felder abwechselnd dunkel und hell an. Rechts unten bleibt es hell.",
+      "Nutze zwei Papiersterne als Weg-Marker. Sage einen Weg an und tausche danach die Rollen."
+    ]
+  },
+  "interactive": [
+    {
+      "id": "line",
+      "title": "Eine Linie",
+      "instruction": "Male die ganze Linie durch den Kreis an: nach oben und unten.",
+      "axis": "file",
+      "seed": "c3",
+      "targetSquares": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6",
+        "c7",
+        "c8"
+      ]
+    },
+    {
+      "id": "rank",
+      "title": "Eine Reihe",
+      "instruction": "Male die ganze Reihe durch den Kreis an: quer über das Brett.",
+      "axis": "rank",
+      "seed": "f5",
+      "targetSquares": [
+        "a5",
+        "b5",
+        "c5",
+        "d5",
+        "e5",
+        "f5",
+        "g5",
+        "h5"
+      ]
+    },
+    {
+      "id": "diagonal",
+      "title": "Eine Diagonale",
+      "instruction": "Male vom Kreis schräg nach links unten und rechts oben bis zum Rand.",
+      "axis": "diagonal",
+      "seed": "c3",
+      "targetSquares": [
+        "a1",
+        "b2",
+        "c3",
+        "d4",
+        "e5",
+        "f6",
+        "g7",
+        "h8"
+      ]
+    }
+  ],
+  "topicGuide": {
+    "title": "Schachbrett: zeigen, malen, staunen!",
+    "cards": [
+      {
+        "title": "Hell & dunkel",
+        "text": "Zeige zwei Nachbarfelder waagerecht. Frage: Was ändert sich an der Farbe?",
+        "board": {
+          "marks": [
+            {
+              "square": "c3",
+              "shape": "ring"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Richtig hinlegen",
+        "text": "Zeige die Ecke rechts unten: hell. Lass ein falsch gedrehtes Brett richtig hinlegen.",
+        "board": {
+          "marks": [
+            {
+              "square": "h1",
+              "shape": "ring"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Kleine Wege",
+        "text": "Ein Stein startet im Kreis. Start zählt nicht. Sage: 2 rechts, 1 hoch. Dann Rollen tauschen.",
+        "board": {
+          "arrows": [
+            {
+              "from": "c3",
+              "to": "e3"
+            },
+            {
+              "from": "e3",
+              "to": "e4"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Linie & Reihe",
+        "text": "Zeige: Linie hoch und runter, Reihe quer. Lass ganze Spuren ausmalen.",
+        "board": {
+          "arrows": [
+            {
+              "from": "b2",
+              "to": "b7"
+            },
+            {
+              "from": "c3",
+              "to": "g3",
+              "style": "dash"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Diagonale",
+        "text": "Zeige eine gerade schräge Spur. Frage: Welche Feldfarbe bleibt auf dem ganzen Weg gleich?",
+        "board": {
+          "arrows": [
+            {
+              "from": "b2",
+              "to": "g7"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Feldnamen",
+        "text": "Erst Buchstabe, dann Zahl. Zeige c5 und frage anschließend nach einem anderen Feld.",
+        "board": {
+          "coordinates": true,
+          "marks": [
+            {
+              "square": "c5",
+              "shape": "ring"
+            }
+          ]
+        }
+      }
+    ],
+    "routine": "Brett zeigen → gemeinsam ausprobieren → ein Blatt wählen → erklären lassen. Etwa 10–15 Minuten, mit Pausen. Vorlesen und Zeigen sind erlaubt. Hilfe notieren; später mit neuen Feldern wiederholen.",
+    "craftSummary": "Quadratisches Papier: dreimal halbieren, immer in derselben Richtung. Öffnen: 8 Streifen. Eine Vierteldrehung drehen, wieder dreimal gleichgerichtet halbieren, öffnen: 8 × 8 Felder! Abwechselnd ausmalen, rechts unten hell. Papiersterne als Weg-Marker nutzen."
+  },
+  "certificate": {
+    "title": "ChessClue Zertifikat",
+    "exam": "Schach-Grundprüfung",
+    "statement": "hat die ChessClue Schach-Grundprüfung bestanden.",
+    "instruction": "Nach bestandener Prüfung: Name, Datum und Unterschrift ergänzen."
+  }
 }

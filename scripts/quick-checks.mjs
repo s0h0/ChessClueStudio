@@ -42,7 +42,10 @@ export function plan(files, present = () => true) {
     browser.add("suite\\.spec\\.ts .*Suite and Lernen share");
   if (has(/^journey\//)) browser.add("journey\\.spec\\.ts ");
   if (has(/^coach\//)) browser.add("coach\\.spec\\.ts ");
-  if (has(/^src\/(PrototypeVault|vault|storage)\./))
+  if (
+    has(/^src\/(Master|vault|storage)\./) ||
+    files.includes("public/ChessClueMaster.json")
+  )
     browser.add("prototype\\.spec\\.ts ");
   if (pdf) {
     unit.add("tests/annotations.test.tsx");
@@ -78,7 +81,7 @@ function changes() {
     "server/commerce/index.ts",
     "src/layout.tsx",
     "src/learning/Welcome.tsx",
-    "src/PrototypeVault.tsx",
+    "src/Master.tsx",
     "src/Shop.tsx",
     "coach/index.html",
   ];

@@ -81,10 +81,12 @@ Open Lernen → Matt & Diagramme for the bilingual exercise board. The Studio Wo
 
 To reproduce the selection from a local copy of the [CC0 puzzle database](https://database.lichess.org/#puzzles), run `zstd -dc lichess_db_puzzle.csv.zst | node scripts/import-mates.mjs` with Node 24. A newer dump can change the selection. Review the diff, rerun the tests and retain the prior data until reviewed. The checked-in subset preserves IDs, source positions, setup moves and solutions. No live Lichess connection is required to play.
 
-### Prototype vault distribution
+### Öffentliche Kartensammlung
 
-[Studio](https://s0h0.github.io/ChessClueStudio/#studio) automatically loads the newest encrypted snapshot from the current Pages deployment. The public 209-card demo opens automatically. Other snapshots require their own passphrase and **Unlock prototype**. Saved browser projects stay separate. Save edits locally or download a new vault. They are never uploaded automatically.
+[Studio](https://s0h0.github.io/ChessClueStudio/#studio) lädt bei jedem Start [ChessClueMaster.json](public/ChessClueMaster.json) ohne Passwort. Die Datei enthält auch die Bilder, Lösungen und historischen Importfelder. Alle Inhalte und ihre Git-Historie sind öffentlich. Private Projekte bleiben im lokalen Tresor.
 
-During prototyping, each Pages deployment reads only the designated GitHub release tagged `studio-prototype`. Publish only encrypted files cleared for public download. Upload a uniquely named .vault to that release, then run **Studio checks and Pages** on main. The newest upload wins. Without a published release Studio keeps its normal local workflow. See [security and rollback](docs/SECURITY.md#prototype-distribution).
+1. Wähle im Studio eine Karte und die Bearbeitungssprache. Exportiere das geänderte Projekt im Arbeitsbereich als JSON.
+2. Ersetze in einem eigenen Branch nur `public/ChessClueMaster.json` durch den geprüften Export. Bei direkter Bearbeitung der Datei gehören deutsche Fragen in `question.de` und Antworten in `answer.de`. Behalte IDs und Zuordnungen bei. Die alten Felder unter `legacy` dienen der Herkunftsdokumentation.
+3. Prüfe den Vergleich und die Lerninhalte. Nach dem Merge in `main` veröffentlicht GitHub Pages die Datei und prüft ihre SHA-256-Prüfsumme. Lade Studio neu. Lokales Speichern allein ändert die öffentliche Fassung nicht.
 
-During the prototype phase refresh the designated development source before publishing. See [the refresh procedure](docs/SECURITY.md#development-refresh). Studio imports legacy Text cards as knowledge drafts and preserves zero values on those records. The encrypted snapshot unlocks locally. No edits are uploaded from the browser.
+Bei einem Ladefehler zeigt Studio einen Hinweis mit einer Wiederholungsfunktion. Der vorherige verschlüsselte Release bleibt als Archiv erhalten. [Rollback](docs/ROLLBACK.md).

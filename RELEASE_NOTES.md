@@ -1,5 +1,9 @@
 # Release notes
 
+## Public Studio master
+
+Studio loads the 300-card public JSON project on startup. Changes to the repository master ship with Pages. Local encrypted saves remain separate. The starting collection includes German wording changes on 125 cards and remains a draft.
+
 ## Planning · Dedicated KDP book export · 2026-12-29
 
 Added the [export specification](docs/KDP_EXPORT.md) and [Codex implementation prompt](docs/prompts/IMPLEMENT_KDP_BOOK_EXPORT.md). The module remains planned; current card export, KDP cost assumptions and learning/game behavior are unchanged. Documentation-only validation uses diff/link checks.

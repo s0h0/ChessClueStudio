@@ -22336,88 +22336,103 @@
       "module": "M06",
       "objective": "Zwei Ziele auf einmal",
       "prerequisites": "",
-      "difficulty": 3,
-      "stage": "P3",
+      "difficulty": 1,
+      "stage": "P1",
       "editions": [
         {
           "deck": "mini-06",
-          "level": 3,
+          "level": 1,
           "points": 1,
           "order": 2,
           "practiceStars": 1
         }
       ],
       "question": {
-        "de": "Schau vom weißen Bauern aus nach links und rechts vorn. Welche zwei Figuren greift er an?"
+        "de": "Für jedes Ziel läutet eine Glocke. Wie viele hört Clue beim Bauern?"
       },
       "answer": {
-        "de": "Er bedroht [correct|Läufer und Turm]."
+        "de": "Clue hört [correct|zwei Glocken]."
       },
       "explanation": {
-        "de": "Zwei Ziele zugleich anzugreifen heißt Doppelangriff. Greift eine Figur beide an, heißt das auch Gabel."
+        "de": "Ein Bauer, zwei Ziele! Das ist eine Gabel. Beide Türme bleiben erst einmal stehen."
       },
       "hints": [
         {
-          "de": "Weiß schlägt ein Feld schräg nach oben. Was der Bauer schlagen könnte, greift er an."
+          "de": "Der weiße Bauer schlägt schräg nach oben. Was er schlagen kann, greift er an. Folge erst dem Pfeil."
         }
       ],
       "visible": 1,
       "options": [],
       "front": [
         {
-          "fen": "8/8/8/2b1r3/3P4/8/8/8 w - - 0 1",
+          "fen": "8/8/8/8/1r1r4/2P5/8/8 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
-          "coordinates": true,
+          "coordinates": false,
           "rule": "Zwei Ziele auf einmal",
           "marks": [
             {
               "stage": 0,
               "role": "focus",
               "shape": "square",
-              "from": "d4"
+              "from": "c3"
+            },
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "arrow",
+              "from": "c3",
+              "to": "b4"
+            },
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "b4"
             }
-          ]
+          ],
+          "cutout": 5
         }
       ],
       "back": [
         {
-          "fen": "8/8/8/2b1r3/3P4/8/8/8 w - - 0 1",
+          "fen": "8/8/8/8/1r1r4/2P5/8/8 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
-          "coordinates": true,
+          "coordinates": false,
           "rule": "Zwei Ziele auf einmal",
           "marks": [
             {
               "stage": 0,
               "role": "solution",
               "shape": "arrow",
-              "from": "d4",
-              "to": "c5"
+              "from": "c3",
+              "to": "b4"
             },
             {
               "stage": 0,
               "role": "solution",
               "shape": "arrow",
-              "from": "d4",
-              "to": "e5"
+              "from": "c3",
+              "to": "d4"
             },
             {
               "stage": 0,
               "role": "correct",
               "shape": "square",
-              "from": "c5"
+              "from": "b4"
             },
             {
               "stage": 0,
               "role": "correct",
               "shape": "square",
-              "from": "e5"
+              "from": "d4"
             }
-          ]
+          ],
+          "cutout": 5
         }
       ],
-      "source": "ChessClue · M06 · Paar",
+      "source": "ChessClue · M06 · Zeige",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -22430,95 +22445,91 @@
       "module": "M06",
       "objective": "Zwei Ziele auf einmal",
       "prerequisites": "",
-      "difficulty": 3,
-      "stage": "P3",
+      "difficulty": 2,
+      "stage": "P2",
       "editions": [
         {
           "deck": "mini-06",
-          "level": 3,
+          "level": 2,
           "points": 1,
           "order": 3,
           "practiceStars": 3
         }
       ],
       "question": {
-        "de": "Wo kann der weiße Bauer beide Figuren zugleich angreifen?"
+        "de": "Der Bauer will beide Türme angreifen. Wohin zieht er?"
       },
       "answer": {
-        "de": "Schiebe ihn nach [correct|d4]."
+        "de": "Er geht [correct|ein Feld vor]."
       },
       "explanation": {
-        "de": "Lies unten den Buchstaben und links die Zahl. Von d4 aus kann der Bauer auf c5 und e5 schlagen."
+        "de": "Jetzt greift er beide Türme auf einmal an. Das nennt man einen Doppelangriff."
       },
       "hints": [
         {
-          "de": "Zieh den Bauern ein Feld gerade nach oben. Was erreicht er jetzt schräg vor sich?"
+          "de": "Der weiße Bauer geht gerade nach oben. Wo hat er die Türme schräg vor sich?"
         }
       ],
       "visible": 1,
       "options": [],
       "front": [
         {
-          "fen": "8/8/8/2n1q3/8/3P4/8/8 w - - 0 1",
+          "fen": "8/8/8/8/1r1r4/8/2P5/8 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
-          "coordinates": true,
+          "coordinates": false,
           "rule": "Zwei Ziele auf einmal",
           "marks": [
             {
               "stage": 0,
               "role": "focus",
               "shape": "square",
-              "from": "d3"
+              "from": "c2"
             }
-          ]
+          ],
+          "cutout": 5
         }
       ],
       "back": [
         {
-          "fen": "8/8/8/2n1q3/3P4/8/8/8 b - - 0 1",
+          "fen": "8/8/8/8/1r1r4/2P5/8/8 b - - 0 1",
           "kind": "teaching",
           "orientation": "white",
-          "coordinates": true,
+          "coordinates": false,
           "rule": "Zwei Ziele auf einmal",
           "marks": [
             {
               "stage": 0,
-              "role": "focus",
-              "shape": "square",
-              "from": "d3"
-            },
-            {
-              "stage": 0,
               "role": "solution",
               "shape": "arrow",
-              "from": "d3",
-              "to": "d4"
+              "from": "c2",
+              "to": "c3"
             },
             {
               "stage": 0,
               "role": "correct",
               "shape": "square",
-              "from": "d4"
+              "from": "c3"
             },
             {
               "stage": 0,
               "role": "solution",
               "shape": "arrow",
-              "from": "d4",
-              "to": "c5"
+              "from": "c3",
+              "to": "b4"
             },
             {
               "stage": 0,
               "role": "solution",
               "shape": "arrow",
-              "from": "d4",
-              "to": "e5"
+              "from": "c3",
+              "to": "d4"
             }
-          ]
+          ],
+          "cutout": 5
         }
       ],
-      "source": "ChessClue · M06 · Zeige",
+      "source": "ChessClue · M06 · Ziehe",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -22531,25 +22542,25 @@
       "module": "M06",
       "objective": "Zwei Ziele auf einmal",
       "prerequisites": "",
-      "difficulty": 3,
-      "stage": "P3",
+      "difficulty": 1,
+      "stage": "P1",
       "editions": [
         {
           "deck": "mini-06",
-          "level": 3,
+          "level": 1,
           "points": 1,
           "order": 4,
           "practiceStars": 2
         }
       ],
       "question": {
-        "de": "Warum ist eine Gabel so knifflig?"
+        "de": "Warum muss Schwarz bei einer Gabel gut aufpassen?"
       },
       "answer": {
-        "de": "B · Du musst [correct|zwei Drohungen] beachten."
+        "de": "B · [correct|Zwei Ziele] sind in Gefahr."
       },
       "explanation": {
-        "de": "Manchmal lassen sich trotzdem beide abwehren."
+        "de": "Eine Figur greift beide an. Schwarz darf jetzt antworten."
       },
       "hints": [],
       "visible": 0,
@@ -22578,7 +22589,7 @@
       ],
       "front": [],
       "back": [],
-      "source": "https://handbook.fide.com/chapter/E012023",
+      "source": "ChessClue · M06 · Quiz",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -22591,28 +22602,32 @@
       "module": "M06",
       "objective": "Zwei Ziele auf einmal",
       "prerequisites": "",
-      "difficulty": 3,
-      "stage": "P3",
+      "difficulty": 2,
+      "stage": "P2",
       "editions": [
         {
           "deck": "mini-06",
-          "level": 3,
+          "level": 2,
           "points": 1,
           "order": 5,
           "practiceStars": 4
         }
       ],
       "question": {
-        "de": "Baue eine Bauerngabel. Wo müssen die zwei schwarzen Türme stehen?"
+        "de": "Baue selbst eine Gabel. Wohin stellst du die beiden schwarzen Türme?"
       },
       "answer": {
-        "de": "Setze sie auf [correct|e5 und g5]."
+        "de": "Stell sie auf [correct|e5 und g5]."
       },
       "explanation": {
-        "de": "Der Bauer auf f4 bedroht beide Türme zugleich."
+        "de": "Ein Bauer, zwei Ziele! Beide Türme stehen schräg vor dem Bauern."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Zeig die beiden Felder. Für ihre Namen lies unten den Buchstaben und links die Zahl."
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -22681,88 +22696,103 @@
       "module": "M06",
       "objective": "Springergabel",
       "prerequisites": "",
-      "difficulty": 3,
-      "stage": "P3",
+      "difficulty": 1,
+      "stage": "P1",
       "editions": [
         {
           "deck": "mini-06",
-          "level": 3,
+          "level": 1,
           "points": 1,
           "order": 6,
           "practiceStars": 5
         }
       ],
       "question": {
-        "de": "Der Springer greift zwei Figuren an. Zeige beide Wege dieser Springergabel."
+        "de": "Kling! Einen Turm hat Clue entdeckt. Zeig das zweite L."
       },
       "answer": {
-        "de": "Sie führen zu [correct|c7 und f6]."
+        "de": "Es führt zum Turm [correct|rechts oben]."
       },
       "explanation": {
-        "de": "Zum ersten Turm geht es zwei Felder hoch, zum zweiten zwei nach rechts."
+        "de": "Beide Wege beginnen beim Springer. So sieht eine Springergabel aus."
       },
       "hints": [
         {
-          "de": "Zwei Felder gerade und eins zur Seite ergeben ein L. Der Springer darf über Figuren springen."
+          "de": "Der Springer hüpft zwei Felder gerade und eins zur Seite. Er darf über Figuren springen."
         }
       ],
       "visible": 1,
       "options": [],
       "front": [
         {
-          "fen": "8/2r5/5r2/3N4/8/8/8/8 w - - 0 1",
+          "fen": "8/8/8/1r6/4r3/2N5/8/8 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
-          "coordinates": true,
+          "coordinates": false,
           "rule": "Springergabel",
           "marks": [
             {
               "stage": 0,
               "role": "focus",
               "shape": "square",
-              "from": "d5"
+              "from": "c3"
+            },
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "bent",
+              "from": "c3",
+              "to": "b5"
+            },
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "b5"
             }
-          ]
+          ],
+          "cutout": 5
         }
       ],
       "back": [
         {
-          "fen": "8/2r5/5r2/3N4/8/8/8/8 w - - 0 1",
+          "fen": "8/8/8/1r6/4r3/2N5/8/8 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
-          "coordinates": true,
+          "coordinates": false,
           "rule": "Springergabel",
           "marks": [
             {
               "stage": 0,
               "role": "solution",
               "shape": "bent",
-              "from": "d5",
-              "to": "c7"
+              "from": "c3",
+              "to": "b5"
             },
             {
               "stage": 0,
               "role": "solution",
               "shape": "bent",
-              "from": "d5",
-              "to": "f6"
+              "from": "c3",
+              "to": "e4"
             },
             {
               "stage": 0,
               "role": "correct",
               "shape": "square",
-              "from": "c7"
+              "from": "b5"
             },
             {
               "stage": 0,
               "role": "correct",
               "shape": "square",
-              "from": "f6"
+              "from": "e4"
             }
-          ]
+          ],
+          "cutout": 5
         }
       ],
-      "source": "ChessClue · M06 · Paar",
+      "source": "ChessClue · M06 · Spur",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -22775,107 +22805,77 @@
       "module": "M06",
       "objective": "Springergabel",
       "prerequisites": "",
-      "difficulty": 3,
-      "stage": "P3",
+      "difficulty": 2,
+      "stage": "P2",
       "editions": [
         {
           "deck": "mini-06",
-          "level": 3,
+          "level": 2,
           "points": 1,
           "order": 7,
           "practiceStars": 1
         }
       ],
       "question": {
-        "de": "Springe nach e5. Wen bedrohst du jetzt?"
+        "de": "Ein schwarzer Bauer ist dazugekommen. Wie rettet er beide Türme?"
       },
       "answer": {
-        "de": "Es sind [correct|Dame und Turm]."
+        "de": "Er schlägt [correct|den Springer]."
       },
       "explanation": {
-        "de": "Beide Ziele liegen einen Sprung von e5 entfernt."
+        "de": "Beide Türme bleiben stehen. Der Springer ist weg und die Gabel auch."
       },
       "hints": [
         {
-          "de": "Beginne beide neuen Sprünge auf e5."
+          "de": "Schwarze Bauern schlagen hier ein Feld schräg nach unten."
         }
       ],
       "visible": 1,
       "options": [],
       "front": [
         {
-          "fen": "8/3q4/6r1/8/8/5N2/8/8 w - - 0 1",
+          "fen": "8/8/8/1r6/3pr3/2N5/8/8 b - - 0 1",
           "kind": "teaching",
           "orientation": "white",
-          "coordinates": true,
+          "coordinates": false,
           "rule": "Springergabel",
           "marks": [
             {
               "stage": 0,
               "role": "focus",
               "shape": "square",
-              "from": "f3"
-            },
-            {
-              "stage": 0,
-              "role": "candidate",
-              "shape": "square",
-              "from": "e5"
+              "from": "d4"
             }
-          ]
+          ],
+          "cutout": 5
         }
       ],
       "back": [
         {
-          "fen": "8/3q4/6r1/4N3/8/8/8/8 b - - 0 1",
+          "fen": "8/8/8/1r6/4r3/2p5/8/8 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
-          "coordinates": true,
+          "coordinates": false,
           "rule": "Springergabel",
           "marks": [
             {
               "stage": 0,
-              "role": "focus",
-              "shape": "square",
-              "from": "f3"
-            },
-            {
-              "stage": 0,
               "role": "solution",
-              "shape": "bent",
-              "from": "f3",
-              "to": "e5"
-            },
-            {
-              "stage": 0,
-              "role": "solution",
-              "shape": "bent",
-              "from": "e5",
-              "to": "d7"
-            },
-            {
-              "stage": 0,
-              "role": "solution",
-              "shape": "bent",
-              "from": "e5",
-              "to": "g6"
+              "shape": "arrow",
+              "from": "d4",
+              "to": "c3"
             },
             {
               "stage": 0,
               "role": "correct",
               "shape": "square",
-              "from": "d7"
-            },
-            {
-              "stage": 0,
-              "role": "correct",
-              "shape": "square",
-              "from": "g6"
+              "from": "c3"
             }
-          ]
+          ],
+          "cutout": 5
         }
       ],
-      "source": "ChessClue · M06 · Spur",
+      "source": "ChessClue · M06 · Rette",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -22900,7 +22900,7 @@
         }
       ],
       "question": {
-        "de": "Welcher Sprung gabelt die Türme? Nenne den Pfeil und das Feld."
+        "de": "Welcher Pfeil führt zur Gabel?"
       },
       "answer": {
         "de": "Nimm Pfeil [correct|B nach e4]."
@@ -22908,8 +22908,12 @@
       "explanation": {
         "de": "Von e4 aus führen die beiden Sprünge nach d6 und g5. Von a4 und b5 aus erreichst du nicht beide Türme."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Stell den Springer ans Pfeilende. Erreichst du von dort beide Türme?"
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -23009,78 +23013,94 @@
       "module": "M06",
       "objective": "Springergabel",
       "prerequisites": "",
-      "difficulty": 3,
-      "stage": "P3",
+      "difficulty": 1,
+      "stage": "P1",
       "editions": [
         {
           "deck": "mini-06",
-          "level": 3,
+          "level": 1,
           "points": 1,
           "order": 9,
           "practiceStars": 2
         }
       ],
       "question": {
-        "de": "Der Springer gibt Schach und greift den Turm an. Wer kann ihn schlagen?"
+        "de": "Eine Glocke gehört dem König! Gibt der Springer Schach?"
       },
       "answer": {
-        "de": "Das schafft der [correct|Bauer auf e7]."
+        "de": "Ja, der Springer gibt [correct|Schach]."
       },
       "explanation": {
-        "de": "Der Bauer rettet König und Turm zugleich. Die Gabel gewinnt hier nichts."
+        "de": "Schwarz muss den König sofort retten. Der König wird nie geschlagen."
       },
       "hints": [
         {
-          "de": "Ein Angriff auf den König heißt Schach. Schwarz muss ihn abwehren. Bauern schlagen schräg abwärts."
+          "de": "Ein Angriff auf den König heißt Schach. Fahr das L vom Springer aus nach."
         }
       ],
       "visible": 1,
       "options": [],
       "front": [
         {
-          "fen": "6k1/3rp3/5N2/8/8/8/8/K7 b - - 0 1",
+          "fen": "8/8/8/1r6/4k3/2N5/8/8 b - - 0 1",
           "kind": "teaching",
           "orientation": "white",
-          "coordinates": true,
+          "coordinates": false,
           "rule": "Springergabel",
           "marks": [
             {
               "stage": 0,
               "role": "focus",
               "shape": "square",
-              "from": "f6"
+              "from": "c3"
+            },
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "bent",
+              "from": "c3",
+              "to": "e4"
+            },
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "e4"
             }
-          ]
+          ],
+          "cutout": 5
         }
       ],
       "back": [
         {
-          "fen": "6k1/3r4/5p2/8/8/8/8/K7 w - - 0 1",
+          "fen": "8/8/8/1r6/4k3/2N5/8/8 b - - 0 1",
           "kind": "teaching",
           "orientation": "white",
-          "coordinates": true,
+          "coordinates": false,
           "rule": "Springergabel",
           "marks": [
             {
               "stage": 0,
-              "role": "focus",
-              "shape": "square",
-              "from": "e7"
-            },
-            {
-              "stage": 0,
               "role": "solution",
-              "shape": "arrow",
-              "from": "e7",
-              "to": "f6"
+              "shape": "bent",
+              "from": "c3",
+              "to": "e4"
             },
             {
               "stage": 0,
               "role": "correct",
               "shape": "square",
-              "from": "f6"
+              "from": "e4"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "bent",
+              "from": "c3",
+              "to": "b5"
             }
-          ]
+          ],
+          "cutout": 5
         }
       ],
       "source": "ChessClue · M06 · Zeige",
@@ -23096,88 +23116,97 @@
       "module": "M06",
       "objective": "Gabeln mit anderen Figuren",
       "prerequisites": "",
-      "difficulty": 3,
-      "stage": "P3",
+      "difficulty": 1,
+      "stage": "P1",
       "editions": [
         {
           "deck": "mini-06",
-          "level": 3,
+          "level": 1,
           "points": 1,
           "order": 10,
           "practiceStars": 4
         }
       ],
       "question": {
-        "de": "Verfolge den geraden und den schrägen Angriff der Dame. Wo enden sie?"
+        "de": "Die Dame erreicht beide Türme. Zu welchem führt der schräge Weg?"
       },
       "answer": {
-        "de": "Sie enden auf [correct|d8 und g7]."
+        "de": "Zum Turm [correct|rechts oben]."
       },
       "explanation": {
-        "de": "Ein Turm steht auf ihrer Linie, der andere auf ihrer Diagonale."
+        "de": "Ein schräger Weg heißt Diagonale. Gerade nach oben geht es auf einer Linie."
       },
       "hints": [
         {
-          "de": "Von unten nach oben verläuft eine Linie, schräg von Ecke zu Ecke eine Diagonale."
+          "de": "Die Dame zieht gerade oder schräg, bis etwas im Weg steht. Der Pfeil zeigt den geraden Weg."
         }
       ],
       "visible": 1,
       "options": [],
       "front": [
         {
-          "fen": "3r4/6r1/8/8/3Q4/8/8/8 w - - 0 1",
+          "fen": "8/8/8/2r1r3/8/2Q5/8/8 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
-          "coordinates": true,
+          "coordinates": false,
           "rule": "Gabeln mit anderen Figuren",
           "marks": [
             {
               "stage": 0,
               "role": "focus",
               "shape": "square",
-              "from": "d4"
+              "from": "c3"
+            },
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "arrow",
+              "from": "c3",
+              "to": "c5"
+            },
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "c5"
             }
-          ]
+          ],
+          "cutout": 5
         }
       ],
       "back": [
         {
-          "fen": "3r4/6r1/8/8/3Q4/8/8/8 w - - 0 1",
+          "fen": "8/8/8/2r1r3/8/2Q5/8/8 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
-          "coordinates": true,
+          "coordinates": false,
           "rule": "Gabeln mit anderen Figuren",
           "marks": [
             {
               "stage": 0,
               "role": "solution",
               "shape": "arrow",
-              "from": "d4",
-              "to": "d8"
+              "from": "c3",
+              "to": "e5"
+            },
+            {
+              "stage": 0,
+              "role": "correct",
+              "shape": "square",
+              "from": "e5"
             },
             {
               "stage": 0,
               "role": "solution",
               "shape": "arrow",
-              "from": "d4",
-              "to": "g7"
-            },
-            {
-              "stage": 0,
-              "role": "correct",
-              "shape": "square",
-              "from": "d8"
-            },
-            {
-              "stage": 0,
-              "role": "correct",
-              "shape": "square",
-              "from": "g7"
+              "from": "c3",
+              "to": "c5"
             }
-          ]
+          ],
+          "cutout": 5
         }
       ],
-      "source": "ChessClue · M06 · Paar",
+      "source": "ChessClue · M06 · Spur",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -23190,39 +23219,39 @@
       "module": "M06",
       "objective": "Gabeln mit anderen Figuren",
       "prerequisites": "",
-      "difficulty": 3,
-      "stage": "P3",
+      "difficulty": 2,
+      "stage": "P2",
       "editions": [
         {
           "deck": "mini-06",
-          "level": 3,
+          "level": 2,
           "points": 1,
           "order": 11,
           "practiceStars": 5
         }
       ],
       "question": {
-        "de": "Setze einen weißen Turm auf die erste Reihe. Von wo greift er beide Figuren an?"
+        "de": "Wohin muss der Turm unten in der ersten Reihe, um beide Figuren anzugreifen?"
       },
       "answer": {
-        "de": "Er gehört nach [correct|f1]."
+        "de": "Er gehört [correct|unter den Läufer]."
       },
       "explanation": {
-        "de": "Der Turm greift nach links und nach oben an. Auch die Dame greift ihn an."
+        "de": "Dort greift er auch die Dame an. Aber die Dame kann ihn ebenfalls schlagen!"
       },
       "hints": [
         {
-          "de": "Der Turm zieht gerade. Suche unter dem Läufer in der untersten Reihe, den Feldern neben der 1."
+          "de": "Der Turm zieht gerade. Fahr den Pfeil entlang. Wo kannst du auch nach oben zum Läufer zeigen?"
         }
       ],
       "visible": 1,
       "options": [],
       "front": [
         {
-          "fen": "8/8/8/5b2/8/8/8/1q6 w - - 0 1",
+          "fen": "8/8/8/8/3b4/8/8/qR6 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
-          "coordinates": true,
+          "coordinates": false,
           "rule": "Gabeln mit anderen Figuren",
           "marks": [
             {
@@ -23234,44 +23263,54 @@
             {
               "stage": 0,
               "role": "focus",
-              "shape": "square",
-              "from": "f5"
+              "shape": "arrow",
+              "from": "b1",
+              "to": "e1"
             }
-          ]
+          ],
+          "cutout": 5
         }
       ],
       "back": [
         {
-          "fen": "8/8/8/5b2/8/8/8/1q3R2 w - - 0 1",
+          "fen": "8/8/8/8/3b4/8/8/q2R4 b - - 0 1",
           "kind": "teaching",
           "orientation": "white",
-          "coordinates": true,
+          "coordinates": false,
           "rule": "Gabeln mit anderen Figuren",
           "marks": [
             {
               "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "b1",
+              "to": "d1"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "d1",
+              "to": "a1"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "d1",
+              "to": "d4"
+            },
+            {
+              "stage": 0,
               "role": "correct",
               "shape": "square",
-              "from": "f1"
-            },
-            {
-              "stage": 0,
-              "role": "solution",
-              "shape": "arrow",
-              "from": "f1",
-              "to": "b1"
-            },
-            {
-              "stage": 0,
-              "role": "solution",
-              "shape": "arrow",
-              "from": "f1",
-              "to": "f5"
+              "from": "d1"
             }
-          ]
+          ],
+          "cutout": 5
         }
       ],
-      "source": "ChessClue · M06 · Lege",
+      "source": "ChessClue · M06 · Ziehe",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -23284,85 +23323,100 @@
       "module": "M06",
       "objective": "Gabeln mit anderen Figuren",
       "prerequisites": "",
-      "difficulty": 3,
-      "stage": "P3",
+      "difficulty": 1,
+      "stage": "P1",
       "editions": [
         {
           "deck": "mini-06",
-          "level": 3,
+          "level": 1,
           "points": 1,
           "order": 12,
           "practiceStars": 1
         }
       ],
       "question": {
-        "de": "Ein Läufer gabelt zwei Figuren. Fahre beide Wege mit dem Finger nach."
+        "de": "Der Läufer hat einen Turm im Blick. Wen greift er noch an?"
       },
       "answer": {
-        "de": "Er trifft [correct|b7 und g6]."
+        "de": "Auch [correct|den Springer]."
       },
       "explanation": {
-        "de": "Beide Figuren stehen auf Diagonalen des Läufers."
+        "de": "Auf jedem Weg trifft der Läufer zuerst eine schwarze Figur. Er darf über keine springen."
       },
       "hints": [
         {
-          "de": "Der Läufer zieht schräg. Wo trifft er in jeder Richtung auf die erste Figur?"
+          "de": "Der Läufer zieht schräg. Fahr vom Läufer aus auch nach rechts oben."
         }
       ],
       "visible": 1,
       "options": [],
       "front": [
         {
-          "fen": "8/1r6/6n1/8/4B3/8/8/8 w - - 0 1",
+          "fen": "8/8/8/r3n3/8/2B5/8/8 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
-          "coordinates": true,
+          "coordinates": false,
           "rule": "Gabeln mit anderen Figuren",
           "marks": [
             {
               "stage": 0,
               "role": "focus",
               "shape": "square",
-              "from": "e4"
+              "from": "c3"
+            },
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "arrow",
+              "from": "c3",
+              "to": "a5"
+            },
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "a5"
             }
-          ]
+          ],
+          "cutout": 5
         }
       ],
       "back": [
         {
-          "fen": "8/1r6/6n1/8/4B3/8/8/8 w - - 0 1",
+          "fen": "8/8/8/r3n3/8/2B5/8/8 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
-          "coordinates": true,
+          "coordinates": false,
           "rule": "Gabeln mit anderen Figuren",
           "marks": [
             {
               "stage": 0,
               "role": "solution",
               "shape": "arrow",
-              "from": "e4",
-              "to": "b7"
+              "from": "c3",
+              "to": "a5"
             },
             {
               "stage": 0,
               "role": "solution",
               "shape": "arrow",
-              "from": "e4",
-              "to": "g6"
+              "from": "c3",
+              "to": "e5"
             },
             {
               "stage": 0,
               "role": "correct",
               "shape": "square",
-              "from": "b7"
+              "from": "a5"
             },
             {
               "stage": 0,
               "role": "correct",
               "shape": "square",
-              "from": "g6"
+              "from": "e5"
             }
-          ]
+          ],
+          "cutout": 5
         }
       ],
       "source": "ChessClue · M06 · Spur",
@@ -23378,12 +23432,12 @@
       "module": "M06",
       "objective": "Gabeln mit anderen Figuren",
       "prerequisites": "",
-      "difficulty": 3,
+      "difficulty": 2,
       "stage": "P3",
       "editions": [
         {
           "deck": "mini-06",
-          "level": 3,
+          "level": 2,
           "points": 1,
           "order": 13,
           "practiceStars": 3
@@ -23396,7 +23450,7 @@
         "de": "Zusammen gehören [correct|1B, 2C, 3A]."
       },
       "explanation": {
-        "de": "Der Bauer greift nur nach vorn an. Der Turm braucht freie Wege, der Springer nicht."
+        "de": "Der Bauer greift schräg nach vorn an. Der Turm braucht freie Wege, der Springer nicht."
       },
       "hints": [],
       "visible": 0,
@@ -23445,29 +23499,29 @@
       "module": "M06",
       "objective": "Fesselung an den König",
       "prerequisites": "",
-      "difficulty": 3,
-      "stage": "P3",
+      "difficulty": 1,
+      "stage": "P1",
       "editions": [
         {
           "deck": "mini-06",
-          "level": 3,
+          "level": 1,
           "points": 1,
           "order": 14,
           "practiceStars": 2
         }
       ],
       "question": {
-        "de": "Wer verhindert, dass der Turm dem schwarzen König Schach gibt?"
+        "de": "Wer schützt den König vor dem Turm?"
       },
       "answer": {
         "de": "Das ist der [correct|Springer auf e6]."
       },
       "explanation": {
-        "de": "Springt er weg, steht sein König im Schach. Deshalb muss er bleiben. Das nennt man eine Fesselung."
+        "de": "Springt er weg, steht sein König im Schach. Er muss bleiben. Das ist eine Fesselung."
       },
       "hints": [
         {
-          "de": "Verfolge die e-Linie vom Turm aus. Wo endet sein Angriff?"
+          "de": "Such unten das e. Die acht Felder darüber bilden die e-Linie. Fahr vom Turm nach oben."
         }
       ],
       "visible": 1,
@@ -23532,29 +23586,29 @@
       "module": "M06",
       "objective": "Fesselung an den König",
       "prerequisites": "",
-      "difficulty": 3,
-      "stage": "P3",
+      "difficulty": 2,
+      "stage": "P2",
       "editions": [
         {
           "deck": "mini-06",
-          "level": 3,
+          "level": 2,
           "points": 1,
           "order": 15,
           "practiceStars": 4
         }
       ],
       "question": {
-        "de": "Schwarz möchte nach c5 springen. Weshalb geht das nicht?"
+        "de": "Was passiert, wenn der Springer nach c5 hüpft?"
       },
       "answer": {
         "de": "Der König stünde [correct|im Schach]."
       },
       "explanation": {
-        "de": "Der Turm würde den König angreifen. Deshalb ist der Springer an seinen König gefesselt."
+        "de": "Der Sprung ist verboten. Der Springer sagt „Ich bleibe vor meinem König.“"
       },
       "hints": [
         {
-          "de": "Dein Zug darf deinen König nie ins Schach bringen. Nimm den Springer probeweise weg."
+          "de": "Nimm den Springer probeweise weg. Dein Zug darf den eigenen König nie ins Schach bringen."
         }
       ],
       "visible": 1,
@@ -23584,7 +23638,7 @@
       ],
       "back": [
         {
-          "fen": "4k3/8/4n3/8/8/8/K7/4R3 b - - 0 1",
+          "fen": "4k3/8/8/2n5/8/8/K7/4R3 b - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -23595,13 +23649,19 @@
               "role": "solution",
               "shape": "arrow",
               "from": "e1",
-              "to": "e6"
+              "to": "e8"
             },
             {
               "stage": 0,
               "role": "incorrect",
               "shape": "square",
               "from": "c5"
+            },
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "e6"
             }
           ]
         }
@@ -23639,8 +23699,12 @@
       "explanation": {
         "de": "Die Diagonale läuft über c6 und d7 bis zum König."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Ein Läufer kann auch schräg zum König zielen. Wer steht hinter dem Springer?"
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -23711,10 +23775,10 @@
         "de": "Der schwarze Turm ist gefesselt. Darf er trotzdem nach e5 ziehen?"
       },
       "answer": {
-        "de": "Er darf [correct|auf der Linie bleiben]."
+        "de": "Ja, der Turm darf [correct|nach e5]."
       },
       "explanation": {
-        "de": "Der Turm bleibt zwischen Angreifer und König. Seitlich darf er nicht ausweichen."
+        "de": "Er bleibt zwischen dem weißen Turm und seinem König. Seitlich darf er nicht ausweichen."
       },
       "hints": [
         {
@@ -23789,29 +23853,29 @@
       "module": "M06",
       "objective": "Fesselung an die Dame",
       "prerequisites": "",
-      "difficulty": 3,
-      "stage": "P3",
+      "difficulty": 2,
+      "stage": "P2",
       "editions": [
         {
           "deck": "mini-06",
-          "level": 3,
+          "level": 2,
           "points": 1,
           "order": 18,
           "practiceStars": 3
         }
       ],
       "question": {
-        "de": "Wer gerät in Gefahr, wenn der Läufer wegzieht?"
+        "de": "Wen könnte der Turm schlagen, wenn der schwarze Läufer wegzieht?"
       },
       "answer": {
-        "de": "Es trifft die [correct|Dame auf d8]."
+        "de": "Die [correct|Dame auf d8]."
       },
       "explanation": {
-        "de": "Zieht der Läufer weg, kann der Turm die Dame schlagen. Der Läufer ist an die Dame gefesselt."
+        "de": "Der Läufer darf wegziehen. Dann ist die Dame in Gefahr. Auch das ist eine Fesselung."
       },
       "hints": [
         {
-          "de": "Schau hinter dem Läufer weiter geradeaus."
+          "de": "Schau vom Turm aus gerade über den Läufer hinaus."
         }
       ],
       "visible": 1,
@@ -23870,12 +23934,12 @@
       "module": "M06",
       "objective": "Fesselung an die Dame",
       "prerequisites": "",
-      "difficulty": 3,
-      "stage": "P3",
+      "difficulty": 2,
+      "stage": "P2",
       "editions": [
         {
           "deck": "mini-06",
-          "level": 3,
+          "level": 2,
           "points": 1,
           "order": 19,
           "practiceStars": 2
@@ -23885,7 +23949,7 @@
         "de": "Auf welchem Brett darf Schwarz den Springer wegziehen?"
       },
       "answer": {
-        "de": "Er darf auf Brett [candidate|B] springen."
+        "de": "Der Springer darf auf Brett [candidate|B] weg."
       },
       "explanation": {
         "de": "Auf A käme der König ins Schach. Auf B wäre nur die Dame bedroht. Der Sprung wäre erlaubt, aber riskant."
@@ -23978,22 +24042,22 @@
       "module": "M06",
       "objective": "Fesselung an die Dame",
       "prerequisites": "",
-      "difficulty": 3,
+      "difficulty": 2,
       "stage": "P3",
       "editions": [
         {
           "deck": "mini-06",
-          "level": 3,
+          "level": 2,
           "points": 1,
           "order": 20,
           "practiceStars": 4
         }
       ],
       "question": {
-        "de": "Halte den Finger auf den Springer auf f6. Wen könnte der Läufer ohne ihn schlagen?"
+        "de": "Verdecke den Springer mit dem Finger. Wen könnte der Läufer jetzt schlagen?"
       },
       "answer": {
-        "de": "Er sieht die [correct|Dame auf d8]."
+        "de": "Er könnte [correct|die Dame] schlagen."
       },
       "explanation": {
         "de": "Der Springer steht auf der Diagonale zwischen Läufer und Dame."
@@ -24067,7 +24131,7 @@
         }
       ],
       "question": {
-        "de": "Ergänzt die Fesselung an die Dame. Stellt einen schwarzen Springer dazwischen."
+        "de": "Stellt einen schwarzen Springer so auf, dass er an die Dame gefesselt ist."
       },
       "answer": {
         "de": "Ein Beispiel ist [correct|d4]."
@@ -24075,8 +24139,12 @@
       "explanation": {
         "de": "Jedes Feld von b4 bis g4 passt. Springt der Springer weg, ist die Dame angegriffen."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Er soll zwischen Turm und Dame stehen. Probiert mehrere Plätze aus."
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -24138,29 +24206,29 @@
       "module": "M06",
       "objective": "Spieß",
       "prerequisites": "",
-      "difficulty": 3,
-      "stage": "P3",
+      "difficulty": 1,
+      "stage": "P1",
       "editions": [
         {
           "deck": "mini-06",
-          "level": 3,
+          "level": 1,
           "points": 1,
           "order": 22,
           "practiceStars": 1
         }
       ],
       "question": {
-        "de": "Wer steht im Angriff des Turms ganz vorn?"
+        "de": "Die Glocke schlägt Alarm! Wen trifft der Turm zuerst?"
       },
       "answer": {
-        "de": "Zuerst trifft es den [correct|König auf e5]."
+        "de": "Vorn steht [correct|der König]."
       },
       "explanation": {
-        "de": "Der Turm gibt dem König Schach. Weicht der König aus, gerät die Dame dahinter in Gefahr."
+        "de": "„Ich weiche aus. Hinter mir steht die Dame.“ Das ist ein Spieß. Der König steht im Schach."
       },
       "hints": [
         {
-          "de": "Beim Spieß steht die wichtigere Figur vorn. Der König muss sich vor dem Schach retten."
+          "de": "Fahr vom Turm gerade nach oben. Stopp bei der ersten Figur."
         }
       ],
       "visible": 1,
@@ -24225,19 +24293,19 @@
       "module": "M06",
       "objective": "Spieß",
       "prerequisites": "",
-      "difficulty": 3,
-      "stage": "P3",
+      "difficulty": 2,
+      "stage": "P2",
       "editions": [
         {
           "deck": "mini-06",
-          "level": 3,
+          "level": 2,
           "points": 1,
           "order": 23,
           "practiceStars": 3
         }
       ],
       "question": {
-        "de": "Schwarz zieht den König nach f5. Zeige den nächsten Schlag von Weiß."
+        "de": "Schwarz zieht den König nach f5. Was kann Weiß jetzt schlagen?"
       },
       "answer": {
         "de": "Der Turm nimmt die [correct|Dame auf e8]."
@@ -24247,7 +24315,7 @@
       },
       "hints": [
         {
-          "de": "Gehe die e-Linie nach dem Königszug noch einmal entlang."
+          "de": "Der König darf ein Feld zur Seite gehen, wenn er dort sicher ist. Folge dann dem Turm."
         }
       ],
       "visible": 1,
@@ -24308,7 +24376,7 @@
     },
     {
       "id": "M06-mini-023",
-      "kind": "choice",
+      "kind": "diagram",
       "module": "M06",
       "objective": "Spieß",
       "prerequisites": "",
@@ -24324,42 +24392,69 @@
         }
       ],
       "question": {
-        "de": "Woran erkennst du einen Spieß gegen König und Dame?"
+        "de": "Baut einen Spieß. Wohin stellt ihr den schwarzen Turm hinter den König?"
       },
       "answer": {
-        "de": "C · Vorn steht der [correct|König]."
+        "de": "Zum Beispiel nach [correct|h8]."
       },
       "explanation": {
-        "de": "Er muss das Schach abwehren. Beim Ausweichen kann er den Weg zur Dame freigeben."
+        "de": "Auch f6 und g7 passen. Alle drei Felder liegen hinter dem König."
       },
-      "hints": [],
-      "visible": 0,
-      "options": [
+      "hints": [
         {
-          "id": "A",
-          "text": {
-            "de": "Die Dame steht vorn"
-          },
-          "correct": false
-        },
-        {
-          "id": "B",
-          "text": {
-            "de": "Der König steht abseits"
-          },
-          "correct": false
-        },
-        {
-          "id": "C",
-          "text": {
-            "de": "Der König steht vorn"
-          },
-          "correct": true
+          "de": "Geh vom Läufer aus schräg am König vorbei. Zeig einen möglichen Platz."
         }
       ],
-      "front": [],
-      "back": [],
-      "source": "https://handbook.fide.com/chapter/E012023",
+      "visible": 1,
+      "options": [],
+      "front": [
+        {
+          "fen": "8/8/8/4k3/8/8/1B6/K7 b - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Spieß",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "b2"
+            },
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "e5"
+            }
+          ]
+        }
+      ],
+      "back": [
+        {
+          "fen": "7r/8/8/4k3/8/8/1B6/K7 b - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Spieß",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "b2",
+              "to": "e5"
+            },
+            {
+              "stage": 0,
+              "role": "correct",
+              "shape": "square",
+              "from": "h8"
+            }
+          ]
+        }
+      ],
+      "source": "ChessClue · M06 · Baue",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -24517,29 +24612,29 @@
       "module": "M06",
       "objective": "Abzugsangriff",
       "prerequisites": "",
-      "difficulty": 3,
-      "stage": "P3",
+      "difficulty": 1,
+      "stage": "P1",
       "editions": [
         {
           "deck": "mini-06",
-          "level": 3,
+          "level": 1,
           "points": 1,
           "order": 27,
           "practiceStars": 5
         }
       ],
       "question": {
-        "de": "Welcher weiße Stein blockiert den Weg des Turms zur Dame?"
+        "de": "Wer steht dem weißen Turm im Weg zur Dame?"
       },
       "answer": {
-        "de": "Es ist der [correct|Läufer auf d3]."
+        "de": "Es ist [correct|der Läufer]."
       },
       "explanation": {
-        "de": "Zieht der Läufer zur Seite, hat der Turm freie Bahn."
+        "de": "Zieht er weg, öffnet er dem Turm den Weg zur Dame. So entsteht ein Abzugsangriff."
       },
       "hints": [
         {
-          "de": "Zieht ein eigener Stein weg und öffnet so einen Angriff für einen anderen, heißt das Abzug."
+          "de": "Decke die weiße Figur zwischen Turm und Dame mit dem Finger ab."
         }
       ],
       "visible": 1,
@@ -24597,28 +24692,32 @@
       "module": "M06",
       "objective": "Abzugsangriff",
       "prerequisites": "",
-      "difficulty": 3,
-      "stage": "P3",
+      "difficulty": 2,
+      "stage": "P2",
       "editions": [
         {
           "deck": "mini-06",
-          "level": 3,
+          "level": 2,
           "points": 1,
           "order": 28,
           "practiceStars": 1
         }
       ],
       "question": {
-        "de": "Ziehe den Läufer nach g6. Wer greift nun die Dame an?"
+        "de": "Der Läufer zieht nach e2. Wer greift nun die Dame an?"
       },
       "answer": {
-        "de": "Jetzt greift der [correct|Turm auf d1] an."
+        "de": "Der [correct|Turm auf d1] greift an."
       },
       "explanation": {
-        "de": "Der Läufer öffnet dem Turm die d-Linie. Das ist ein Abzugsangriff."
+        "de": "Nimmt die Dame den Turm, kann der Läufer die Dame schlagen. Das heißt zurückschlagen."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Fahr den frei gewordenen Weg entlang."
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -24633,13 +24732,19 @@
               "role": "focus",
               "shape": "square",
               "from": "d3"
+            },
+            {
+              "stage": 0,
+              "role": "candidate",
+              "shape": "square",
+              "from": "e2"
             }
           ]
         }
       ],
       "back": [
         {
-          "fen": "3q4/8/6B1/8/8/8/8/3R4 b - - 0 1",
+          "fen": "3q4/8/8/8/8/8/4B3/3R4 b - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -24647,16 +24752,10 @@
           "marks": [
             {
               "stage": 0,
-              "role": "focus",
-              "shape": "square",
-              "from": "d3"
-            },
-            {
-              "stage": 0,
               "role": "solution",
               "shape": "arrow",
               "from": "d3",
-              "to": "g6"
+              "to": "e2"
             },
             {
               "stage": 0,
@@ -24674,7 +24773,7 @@
           ]
         }
       ],
-      "source": "ChessClue · M06 · Spur",
+      "source": "ChessClue · M06 · Ziehe",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -24687,12 +24786,12 @@
       "module": "M06",
       "objective": "Abzugsangriff",
       "prerequisites": "",
-      "difficulty": 3,
+      "difficulty": 2,
       "stage": "P3",
       "editions": [
         {
           "deck": "mini-06",
-          "level": 3,
+          "level": 2,
           "points": 1,
           "order": 29,
           "practiceStars": 3
@@ -24707,8 +24806,12 @@
       "explanation": {
         "de": "Der Springer räumt die Linie. So entsteht ein Abzugsschach."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Der Springer zieht weg. Schau danach vom König aus gerade nach unten."
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -24789,13 +24892,13 @@
         }
       ],
       "question": {
-        "de": "Was ist das Besondere am Abzug?"
+        "de": "Was macht einen Abzugsangriff aus?"
       },
       "answer": {
-        "de": "B · Beim Abzug wird ein [correct|Weg frei]."
+        "de": "A · Eine Figur öffnet [correct|den Weg]."
       },
       "explanation": {
-        "de": "Bei der Gabel greift ein Stein mehrere Ziele an."
+        "de": "Eine eigene Figur zieht weg. Jetzt greift eine andere eigene Figur an."
       },
       "hints": [],
       "visible": 0,
@@ -24803,28 +24906,28 @@
         {
           "id": "A",
           "text": {
-            "de": "Ein Springer gabelt zwei Türme"
-          },
-          "correct": false
-        },
-        {
-          "id": "B",
-          "text": {
-            "de": "Ein Stein macht Platz für einen anderen"
+            "de": "Ein Zug macht den Weg zum Angriff frei"
           },
           "correct": true
         },
         {
+          "id": "B",
+          "text": {
+            "de": "Ein Bauer greift zwei Türme an"
+          },
+          "correct": false
+        },
+        {
           "id": "C",
           "text": {
-            "de": "Zwei Steine tauschen die Plätze"
+            "de": "Zwei Figuren tauschen Plätze"
           },
           "correct": false
         }
       ],
       "front": [],
       "back": [],
-      "source": "https://handbook.fide.com/chapter/E012023",
+      "source": "ChessClue · M06 · Quiz",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -24837,29 +24940,29 @@
       "module": "M06",
       "objective": "Verteidiger ausschalten",
       "prerequisites": "",
-      "difficulty": 3,
-      "stage": "P3",
+      "difficulty": 1,
+      "stage": "P1",
       "editions": [
         {
           "deck": "mini-06",
-          "level": 3,
+          "level": 1,
           "points": 1,
           "order": 31,
           "practiceStars": 4
         }
       ],
       "question": {
-        "de": "Wer verteidigt den schwarzen Springer?"
+        "de": "Die weiße Dame nimmt den Springer. Wer kann sie gleich darauf schlagen?"
       },
       "answer": {
-        "de": "Das ist der [correct|Bauer auf e6]."
+        "de": "Das kann [correct|der Bauer auf e6]."
       },
       "explanation": {
-        "de": "Der Bauer schützt den Springer. Das heißt decken. Ohne den Bauern wäre der Springer hier ungedeckt."
+        "de": "Der Bauer könnte die Dame auf d5 schlagen. Er deckt den Springer und ist sein Verteidiger."
       },
       "hints": [
         {
-          "de": "Wer könnte die Dame sofort zurückschlagen, wenn sie den Springer nimmt?"
+          "de": "Stell die Dame auf den Platz des Springers. Wer erreicht sie dort?"
         }
       ],
       "visible": 1,
@@ -24883,7 +24986,7 @@
       ],
       "back": [
         {
-          "fen": "8/8/4p3/3n4/8/8/8/3Q4 w - - 0 1",
+          "fen": "8/8/4p3/3Q4/8/8/8/8 b - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -24905,7 +25008,7 @@
           ]
         }
       ],
-      "source": "ChessClue · M06 · Zeige",
+      "source": "ChessClue · M06 · Partner",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -24930,24 +25033,24 @@
         }
       ],
       "question": {
-        "de": "Schalte mit dem Läufer den Helfer des Springers aus."
+        "de": "Der Bauer hilft dem Springer. Wie kann der Läufer den Helfer wegnehmen?"
       },
       "answer": {
-        "de": "Der Läufer schlägt auf [correct|e6]."
+        "de": "Der Läufer schlägt [correct|den Bauern]."
       },
       "explanation": {
-        "de": "Ohne den Bauern steht der Springer ungedeckt. Prüfe immer auch seinen nächsten Sprung."
+        "de": "Jetzt greift der Turm den ungedeckten Springer an. Schwarz ist am Zug und kann ihn wegziehen."
       },
       "hints": [
         {
-          "de": "Der Helfer deckt den Springer schräg von hinten."
+          "de": "Folge dem Läufer schräg nach oben. Wer deckt den Springer?"
         }
       ],
       "visible": 1,
       "options": [],
       "front": [
         {
-          "fen": "8/8/4p3/5n2/8/1B6/8/8 w - - 0 1",
+          "fen": "8/8/4p3/5n2/8/1B6/8/5R2 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -24970,18 +25073,12 @@
       ],
       "back": [
         {
-          "fen": "8/8/4B3/5n2/8/8/8/8 b - - 0 1",
+          "fen": "8/8/4B3/5n2/8/8/8/5R2 b - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
           "rule": "Verteidiger ausschalten",
           "marks": [
-            {
-              "stage": 0,
-              "role": "focus",
-              "shape": "square",
-              "from": "b3"
-            },
             {
               "stage": 0,
               "role": "solution",
@@ -24994,11 +25091,18 @@
               "role": "correct",
               "shape": "square",
               "from": "e6"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "f1",
+              "to": "f5"
             }
           ]
         }
       ],
-      "source": "ChessClue · M06 · Spur",
+      "source": "ChessClue · M06 · Ziehe",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -25007,62 +25111,104 @@
     },
     {
       "id": "M06-mini-031",
-      "kind": "choice",
+      "kind": "diagram",
       "module": "M06",
       "objective": "Verteidiger ausschalten",
       "prerequisites": "",
-      "difficulty": 3,
-      "stage": "P3",
+      "difficulty": 2,
+      "stage": "P2",
       "editions": [
         {
           "deck": "mini-06",
-          "level": 3,
+          "level": 2,
           "points": 1,
           "order": 33,
           "practiceStars": 1
         }
       ],
       "question": {
-        "de": "Wann ist eine Figur mit zwei Aufgaben überlastet?"
+        "de": "Beide weißen Läufer wollen zuschlagen. Welchen Springern kann der Turm helfen?"
       },
       "answer": {
-        "de": "C · Er kann [correct|nicht beide Aufgaben erfüllen]."
+        "de": "Er deckt [correct|beide Springer]."
       },
       "explanation": {
-        "de": "Muss er zu einer Figur eilen, lässt er die andere im Stich."
+        "de": "Der Turm erreicht d1 und g4. Auf beiden Feldern hilft er, solange er auf d4 steht."
       },
       "hints": [
         {
-          "de": "Ein Verteidiger schützt andere Figuren. Stell dir vor, er soll zwei weit voneinander entfernte Figuren retten."
+          "de": "Fahr vom schwarzen Turm nach unten und nach rechts. Wo könnte er zurückschlagen?"
         }
       ],
       "visible": 1,
-      "options": [
+      "options": [],
+      "front": [
         {
-          "id": "A",
-          "text": {
-            "de": "Wenn er zweimal gedeckt ist"
-          },
-          "correct": false
-        },
-        {
-          "id": "B",
-          "text": {
-            "de": "Wenn er in der Mitte steht"
-          },
-          "correct": false
-        },
-        {
-          "id": "C",
-          "text": {
-            "de": "Wenn er nur eine von zwei Aufgaben schafft"
-          },
-          "correct": true
+          "fen": "8/8/8/8/3r2n1/7B/2B5/3n4 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Verteidiger ausschalten",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "d4"
+            },
+            {
+              "stage": 0,
+              "role": "candidate",
+              "shape": "square",
+              "from": "d1"
+            },
+            {
+              "stage": 0,
+              "role": "candidate",
+              "shape": "square",
+              "from": "g4"
+            }
+          ]
         }
       ],
-      "front": [],
-      "back": [],
-      "source": "https://handbook.fide.com/chapter/E012023",
+      "back": [
+        {
+          "fen": "8/8/8/8/3r2n1/7B/2B5/3n4 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Verteidiger ausschalten",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "d4",
+              "to": "d1"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "d4",
+              "to": "g4"
+            },
+            {
+              "stage": 0,
+              "role": "correct",
+              "shape": "square",
+              "from": "d1"
+            },
+            {
+              "stage": 0,
+              "role": "correct",
+              "shape": "square",
+              "from": "g4"
+            }
+          ]
+        }
+      ],
+      "source": "ChessClue · M06 · Partner",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -25075,32 +25221,36 @@
       "module": "M06",
       "objective": "Verteidiger ausschalten",
       "prerequisites": "",
-      "difficulty": 3,
+      "difficulty": 4,
       "stage": "P3",
       "editions": [
         {
           "deck": "mini-06",
-          "level": 3,
+          "level": 4,
           "points": 1,
           "order": 34,
           "practiceStars": 3
         }
       ],
       "question": {
-        "de": "Ziehe den Turm nach d7. Welches gelbe Feld deckt er dann nicht mehr?"
+        "de": "Ein Läufer hat auf d1 geschlagen. Wen lässt der Turm beim Zurückschlagen im Stich?"
       },
       "answer": {
-        "de": "Er verliert die Deckung von [correct|g4]."
+        "de": "Jetzt fehlt [correct|dem Springer] der Schutz."
       },
       "explanation": {
-        "de": "Von d7 aus erreicht der Turm d1 immer noch. g4 liegt nun weder auf seiner Linie noch auf seiner Reihe."
+        "de": "Der Turm ist überlastet. Er kann auf d1 zurückschlagen oder g4 schützen. Beides geht hier nicht."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Zieh den Turm nach d1. Kann er von dort aus noch auf g4 helfen?"
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
-          "fen": "8/8/8/8/3R4/8/8/8 w - - 0 1",
+          "fen": "8/8/8/8/3r2n1/7B/8/3B4 b - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -25114,13 +25264,7 @@
             },
             {
               "stage": 0,
-              "role": "candidate",
-              "shape": "square",
-              "from": "g4"
-            },
-            {
-              "stage": 0,
-              "role": "candidate",
+              "role": "focus",
               "shape": "square",
               "from": "d1"
             }
@@ -25129,7 +25273,7 @@
       ],
       "back": [
         {
-          "fen": "8/3R4/8/8/8/8/8/8 b - - 0 1",
+          "fen": "8/8/8/8/6n1/7B/8/3r4 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -25137,16 +25281,17 @@
           "marks": [
             {
               "stage": 0,
-              "role": "focus",
-              "shape": "square",
-              "from": "d4"
+              "role": "solution",
+              "shape": "arrow",
+              "from": "d4",
+              "to": "d1"
             },
             {
               "stage": 0,
               "role": "solution",
               "shape": "arrow",
-              "from": "d4",
-              "to": "d7"
+              "from": "h3",
+              "to": "g4"
             },
             {
               "stage": 0,
@@ -25166,117 +25311,40 @@
     },
     {
       "id": "M06-mini-033",
-      "kind": "choice",
+      "kind": "diagram",
       "module": "M06",
       "objective": "Züge vorausdenken",
       "prerequisites": "",
-      "difficulty": 3,
-      "stage": "P3",
+      "difficulty": 4,
+      "stage": "P4",
       "editions": [
         {
           "deck": "mini-06",
-          "level": 3,
+          "level": 4,
           "points": 1,
           "order": 35,
           "practiceStars": 2
         }
       ],
       "question": {
-        "de": "Was prüfst du vor einer verlockenden Gabel zuerst?"
+        "de": "Auf c5 winkt eine Gabel. Darf der schwarze Springer dorthin?"
       },
       "answer": {
-        "de": "A · Prüfe die [correct|Sicherheit deines Königs]."
+        "de": "Nein, der Springer ist [correct|gefesselt]."
       },
       "explanation": {
-        "de": "Ein Zug ins Schach scheidet aus."
+        "de": "Auf c5 würde er Turm und Dame angreifen. Doch sein König stünde im Schach."
       },
       "hints": [
         {
-          "de": "Stelle dir den Zug vor. Welche Linie wird dabei frei?"
+          "de": "Was passiert mit dem eigenen König, wenn der Springer seinen Platz verlässt?"
         }
       ],
       "visible": 1,
-      "options": [
-        {
-          "id": "A",
-          "text": {
-            "de": "Ist mein König sicher?"
-          },
-          "correct": true
-        },
-        {
-          "id": "B",
-          "text": {
-            "de": "Wie viel ist der Turm wert?"
-          },
-          "correct": false
-        },
-        {
-          "id": "C",
-          "text": {
-            "de": "Kann ich die Dame angreifen?"
-          },
-          "correct": false
-        }
-      ],
-      "front": [],
-      "back": [],
-      "source": "https://handbook.fide.com/chapter/E012023",
-      "asOf": "",
-      "move": "",
-      "checks": [],
-      "approved": false,
-      "mapped": true
-    },
-    {
-      "id": "M06-mini-034",
-      "kind": "diagram",
-      "module": "M06",
-      "objective": "Züge vorausdenken",
-      "prerequisites": "",
-      "difficulty": 3,
-      "stage": "P3",
-      "editions": [
-        {
-          "deck": "mini-06",
-          "level": 3,
-          "points": 1,
-          "order": 36,
-          "practiceStars": 4
-        }
-      ],
-      "question": {
-        "de": "Schwarz ist dran. Rette beide Türme vor der Gabel mit nur einem Zug."
-      },
-      "answer": {
-        "de": "Der Bauer [correct|schlägt auf d5]."
-      },
-      "explanation": {
-        "de": "Die Gabel verschwindet. Beide Türme bleiben auf dem Brett."
-      },
-      "hints": [],
-      "visible": 0,
       "options": [],
       "front": [
         {
-          "fen": "8/2r5/4pr2/3N4/8/8/8/8 b - - 0 1",
-          "kind": "teaching",
-          "orientation": "white",
-          "coordinates": true,
-          "rule": "Züge vorausdenken",
-          "marks": [
-            {
-              "stage": 0,
-              "role": "focus",
-              "shape": "square",
-              "from": "d5"
-            }
-          ]
-        }
-      ],
-      "back": [
-        {
-          "fen": "8/2r5/5r2/3p4/8/8/8/8 w - - 0 1",
+          "fen": "4k3/8/4n3/8/8/1R1Q4/K7/4R3 b - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -25290,16 +25358,126 @@
             },
             {
               "stage": 0,
+              "role": "candidate",
+              "shape": "square",
+              "from": "c5"
+            }
+          ]
+        }
+      ],
+      "back": [
+        {
+          "fen": "4k3/8/4n3/8/8/1R1Q4/K7/4R3 b - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Züge vorausdenken",
+          "marks": [
+            {
+              "stage": 0,
               "role": "solution",
               "shape": "arrow",
-              "from": "e6",
-              "to": "d5"
+              "from": "e1",
+              "to": "e6"
             },
             {
               "stage": 0,
               "role": "correct",
               "shape": "square",
-              "from": "d5"
+              "from": "e6"
+            },
+            {
+              "stage": 0,
+              "role": "incorrect",
+              "shape": "square",
+              "from": "c5"
+            }
+          ]
+        }
+      ],
+      "source": "ChessClue · M06 · Fehlerjagd",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
+      "id": "M06-mini-034",
+      "kind": "diagram",
+      "module": "M06",
+      "objective": "Züge vorausdenken",
+      "prerequisites": "",
+      "difficulty": 3,
+      "stage": "P4",
+      "editions": [
+        {
+          "deck": "mini-06",
+          "level": 3,
+          "points": 1,
+          "order": 36,
+          "practiceStars": 4
+        }
+      ],
+      "question": {
+        "de": "Der Springer gibt Schach. Welche schwarze Figur kann ihn schlagen?"
+      },
+      "answer": {
+        "de": "Der [correct|Bauer auf e7] schlägt ihn."
+      },
+      "explanation": {
+        "de": "Das Schach ist vorbei und der Turm ist gerettet. Eine Gabel gewinnt also nicht immer etwas."
+      },
+      "hints": [
+        {
+          "de": "Schau nach einem schwarzen Bauern. Er schlägt schräg nach unten."
+        }
+      ],
+      "visible": 1,
+      "options": [],
+      "front": [
+        {
+          "fen": "6k1/3rp3/5N2/8/8/8/8/K7 b - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Züge vorausdenken",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "f6"
+            }
+          ]
+        }
+      ],
+      "back": [
+        {
+          "fen": "6k1/3r4/5p2/8/8/8/8/K7 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Züge vorausdenken",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "e7"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "e7",
+              "to": "f6"
+            },
+            {
+              "stage": 0,
+              "role": "correct",
+              "shape": "square",
+              "from": "f6"
             }
           ]
         }
@@ -25313,7 +25491,7 @@
     },
     {
       "id": "M06-mini-035",
-      "kind": "choice",
+      "kind": "diagram",
       "module": "M06",
       "objective": "Züge vorausdenken",
       "prerequisites": "",
@@ -25329,46 +25507,76 @@
         }
       ],
       "question": {
-        "de": "Du schlägst nicht sofort zurück, sondern machst erst einen Zwischenzug. Was könnte das sein?"
+        "de": "Der Läufer zieht nach g4. Kann die schwarze Dame jetzt den Turm schlagen?"
       },
       "answer": {
-        "de": "B · Du spielst zuerst eine [correct|andere Drohung]."
+        "de": "Ja, sie kann [correct|den Turm schlagen]."
       },
       "explanation": {
-        "de": "Ein Schach kann so ein Zwischenzug sein. Prüfe danach, ob der Rückschlag noch klappt."
+        "de": "Die Linie ist in beiden Richtungen frei. Auf g4 steht der Läufer zu weit weg, um auf f1 zu helfen."
       },
       "hints": [
         {
-          "de": "Suche einen Zug, auf den die andere Seite sofort antworten muss."
+          "de": "Folge der Dame gerade nach unten. Kann der Läufer auf g4 seinem Turm helfen?"
         }
       ],
       "visible": 1,
-      "options": [
+      "options": [],
+      "front": [
         {
-          "id": "A",
-          "text": {
-            "de": "Ein sofortiger Rückschlag"
-          },
-          "correct": false
-        },
-        {
-          "id": "B",
-          "text": {
-            "de": "Eine neue Drohung vor dem Rückschlag"
-          },
-          "correct": true
-        },
-        {
-          "id": "C",
-          "text": {
-            "de": "Ein zweiter Zug ohne Antwort"
-          },
-          "correct": false
+          "fen": "5q2/8/8/8/8/5B2/8/5R2 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Züge vorausdenken",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "f3"
+            },
+            {
+              "stage": 0,
+              "role": "candidate",
+              "shape": "square",
+              "from": "g4"
+            }
+          ]
         }
       ],
-      "front": [],
-      "back": [],
-      "source": "https://handbook.fide.com/chapter/E012023",
+      "back": [
+        {
+          "fen": "5q2/8/8/8/6B1/8/8/5R2 b - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Züge vorausdenken",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "f3",
+              "to": "g4"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "f8",
+              "to": "f1"
+            },
+            {
+              "stage": 0,
+              "role": "correct",
+              "shape": "square",
+              "from": "f1"
+            }
+          ]
+        }
+      ],
+      "source": "ChessClue · M06 · Entdecke",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -25377,62 +25585,113 @@
     },
     {
       "id": "M06-mini-036",
-      "kind": "choice",
+      "kind": "diagram",
       "module": "M06",
       "objective": "Züge vorausdenken",
       "prerequisites": "",
-      "difficulty": 3,
-      "stage": "P3",
+      "difficulty": 4,
+      "stage": "P4",
       "editions": [
         {
           "deck": "mini-06",
-          "level": 3,
+          "level": 4,
           "points": 1,
           "order": 38,
           "practiceStars": 1
         }
       ],
       "question": {
-        "de": "Wann lohnt sich ein Damenopfer ganz sicher?"
+        "de": "Der Springer ist zur Seite gehüpft. Wo deckt er jetzt den Turm?"
       },
       "answer": {
-        "de": "C · Du erzwingst damit ein [correct|Matt]."
+        "de": "Auf Brett [candidate|B] hilft er."
       },
       "explanation": {
-        "de": "Ein einzelnes Schach reicht nicht. Keine Antwort darf das Matt verhindern."
+        "de": "Beide Male ist der Weg frei. Nur auf B kommt der Springer mit einem L zum Turm."
       },
       "hints": [
         {
-          "de": "Beim Opfer gibst du absichtlich eine Figur her. Schach ohne Rettung heißt Matt."
+          "de": "Stell dir vor, die Dame nimmt den Turm. Auf welchem Brett könnte der Springer sie schlagen?"
         }
       ],
       "visible": 1,
-      "options": [
+      "options": [],
+      "front": [
         {
-          "id": "A",
-          "text": {
-            "de": "Wenn ein Schach möglich ist"
-          },
-          "correct": false
+          "fen": "q7/8/8/1N6/8/8/8/R7 b - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Züge vorausdenken",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "a1"
+            }
+          ],
+          "label": "A"
         },
         {
-          "id": "B",
-          "text": {
-            "de": "Wenn ein Bauer fällt"
-          },
-          "correct": false
-        },
-        {
-          "id": "C",
-          "text": {
-            "de": "Wenn du danach sicher mattsetzt"
-          },
-          "correct": true
+          "fen": "q7/8/8/8/8/8/2N5/R7 b - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Züge vorausdenken",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "a1"
+            }
+          ],
+          "label": "B"
         }
       ],
-      "front": [],
-      "back": [],
-      "source": "https://handbook.fide.com/chapter/E012023",
+      "back": [
+        {
+          "fen": "q7/8/8/1N6/8/8/8/R7 b - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Züge vorausdenken",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "a1"
+            }
+          ],
+          "label": "A"
+        },
+        {
+          "fen": "q7/8/8/8/8/8/2N5/R7 b - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Züge vorausdenken",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "bent",
+              "from": "c2",
+              "to": "a1"
+            },
+            {
+              "stage": 0,
+              "role": "correct",
+              "shape": "square",
+              "from": "a1"
+            }
+          ],
+          "label": "B"
+        }
+      ],
+      "source": "ChessClue · M06 · Vergleiche",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -25445,36 +25704,36 @@
       "module": "M06",
       "objective": "Kombinationen",
       "prerequisites": "",
-      "difficulty": 3,
-      "stage": "P3",
+      "difficulty": 2,
+      "stage": "P2",
       "editions": [
         {
           "deck": "mini-06",
-          "level": 3,
+          "level": 2,
           "points": 1,
           "order": 39,
           "practiceStars": 3
         }
       ],
       "question": {
-        "de": "Springe von c3 nach d5. Zeige beide neuen Angriffe."
+        "de": "Clue und die zwei Glocken! Wohin muss der Springer, um König und Turm anzugreifen?"
       },
       "answer": {
-        "de": "Der Springer gabelt [correct|Turm und Dame]."
+        "de": "Er springt nach [correct|d6]."
       },
       "explanation": {
-        "de": "Beide Figuren sind nur einen Sprung entfernt. Als Nächstes muss Schwarz auf die Gabel reagieren."
+        "de": "Kling, kling! Der Springer gibt Schach und greift den Turm an. Jetzt zieht Schwarz."
       },
       "hints": [
         {
-          "de": "Bei einer Kombination passen mehrere Züge zusammen. Was kannst du nach dem Sprung schlagen?"
+          "de": "Suche vom gelben Feld aus zwei Wege im L. Leg die Stellung auf dem Brett nach."
         }
       ],
       "visible": 1,
       "options": [],
       "front": [
         {
-          "fen": "8/8/1r3q2/8/8/2N5/8/8 w - - 0 1",
+          "fen": "4k3/1r6/8/8/2N5/8/7P/K7 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -25484,14 +25743,20 @@
               "stage": 0,
               "role": "focus",
               "shape": "square",
-              "from": "c3"
+              "from": "c4"
+            },
+            {
+              "stage": 0,
+              "role": "candidate",
+              "shape": "square",
+              "from": "d6"
             }
           ]
         }
       ],
       "back": [
         {
-          "fen": "8/8/1r3q2/3N4/8/8/8/8 b - - 0 1",
+          "fen": "4k3/1r6/3N4/8/8/8/7P/K7 b - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -25499,47 +25764,35 @@
           "marks": [
             {
               "stage": 0,
-              "role": "focus",
-              "shape": "square",
-              "from": "c3"
-            },
-            {
-              "stage": 0,
               "role": "solution",
               "shape": "bent",
-              "from": "c3",
-              "to": "d5"
-            },
-            {
-              "stage": 0,
-              "role": "solution",
-              "shape": "bent",
-              "from": "d5",
-              "to": "b6"
-            },
-            {
-              "stage": 0,
-              "role": "solution",
-              "shape": "bent",
-              "from": "d5",
-              "to": "f6"
+              "from": "c4",
+              "to": "d6"
             },
             {
               "stage": 0,
               "role": "correct",
               "shape": "square",
-              "from": "b6"
+              "from": "d6"
             },
             {
               "stage": 0,
-              "role": "correct",
-              "shape": "square",
-              "from": "f6"
+              "role": "solution",
+              "shape": "bent",
+              "from": "d6",
+              "to": "e8"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "bent",
+              "from": "d6",
+              "to": "b7"
             }
           ]
         }
       ],
-      "source": "ChessClue · M06 · Spur",
+      "source": "ChessClue · M06 · Lege",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -25552,32 +25805,36 @@
       "module": "M06",
       "objective": "Kombinationen",
       "prerequisites": "",
-      "difficulty": 3,
-      "stage": "P3",
+      "difficulty": 2,
+      "stage": "P2",
       "editions": [
         {
           "deck": "mini-06",
-          "level": 3,
+          "level": 2,
           "points": 1,
           "order": 40,
           "practiceStars": 2
         }
       ],
       "question": {
-        "de": "Öffne dem Turm die a-Linie. Zeige einen Zug und das neue Angriffsziel."
+        "de": "Der König will aus dem Schach. Darf er nach d8?"
       },
       "answer": {
-        "de": "Nach [correct|Springer b5] greift der Turm die Dame an."
+        "de": "Ja, auf [correct|d8] ist er sicher."
       },
       "explanation": {
-        "de": "Jeder Sprung von a3 räumt die Linie zur Dame auf a8."
+        "de": "Der Springer kommt mit einem L nicht nach d8. Stell den König dorthin. Nun ist Weiß am Zug."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Der König geht nur ein Feld. Prüfe, ob der Springer das gelbe Feld angreift."
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
-          "fen": "q7/8/8/8/8/N7/8/R7 w - - 0 1",
+          "fen": "4k3/1r6/3N4/8/8/8/7P/K7 b - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -25587,14 +25844,20 @@
               "stage": 0,
               "role": "focus",
               "shape": "square",
-              "from": "a1"
+              "from": "e8"
+            },
+            {
+              "stage": 0,
+              "role": "candidate",
+              "shape": "square",
+              "from": "d8"
             }
           ]
         }
       ],
       "back": [
         {
-          "fen": "q7/8/8/1N6/8/8/8/R7 b - - 0 1",
+          "fen": "3k4/1r6/3N4/8/8/8/7P/K7 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -25602,34 +25865,21 @@
           "marks": [
             {
               "stage": 0,
-              "role": "focus",
-              "shape": "square",
-              "from": "a3"
-            },
-            {
-              "stage": 0,
-              "role": "solution",
-              "shape": "bent",
-              "from": "a3",
-              "to": "b5"
-            },
-            {
-              "stage": 0,
               "role": "solution",
               "shape": "arrow",
-              "from": "a1",
-              "to": "a8"
+              "from": "e8",
+              "to": "d8"
             },
             {
               "stage": 0,
               "role": "correct",
               "shape": "square",
-              "from": "a8"
+              "from": "d8"
             }
           ]
         }
       ],
-      "source": "ChessClue · M06 · Zeige",
+      "source": "ChessClue · M06 · Entscheide",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -25642,25 +25892,95 @@
       "module": "M06",
       "objective": "Kombinationen",
       "prerequisites": "",
-      "difficulty": 3,
-      "stage": "P3",
+      "difficulty": 2,
+      "stage": "P2",
       "editions": [
         {
           "deck": "mini-06",
-          "level": 3,
+          "level": 2,
           "points": 1,
           "order": 41,
           "practiceStars": 4
         }
       ],
       "question": {
-        "de": "Schwarz steht im Schach. Wie kann die bedrohte Dame das Schach abwehren?"
+        "de": "Die zweite Glocke klingelt noch. Was kann der Springer jetzt schlagen?"
       },
       "answer": {
-        "de": "Sie [correct|schlägt den Läufer]."
+        "de": "Er schlägt [correct|den Turm auf b7]."
       },
       "explanation": {
-        "de": "Die Dame nimmt den Läufer, der sie und den König zugleich angreift."
+        "de": "Wieder Schach! Die Züge bilden eine Kombination. „Ich ziehe. Du ziehst. Was kann ich jetzt?“"
+      },
+      "hints": [],
+      "visible": 0,
+      "options": [],
+      "front": [
+        {
+          "fen": "3k4/1r6/3N4/8/8/8/7P/K7 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Kombinationen",
+          "marks": []
+        }
+      ],
+      "back": [
+        {
+          "fen": "3k4/1N6/8/8/8/8/7P/K7 b - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Kombinationen",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "bent",
+              "from": "d6",
+              "to": "b7"
+            },
+            {
+              "stage": 0,
+              "role": "correct",
+              "shape": "square",
+              "from": "b7"
+            }
+          ]
+        }
+      ],
+      "source": "ChessClue · M06 · Ziehe",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
+      "id": "M06-mini-040",
+      "kind": "diagram",
+      "module": "M06",
+      "objective": "Kombinationen",
+      "prerequisites": "",
+      "difficulty": 4,
+      "stage": "P4",
+      "editions": [
+        {
+          "deck": "mini-06",
+          "level": 4,
+          "points": 1,
+          "order": 42,
+          "practiceStars": 5
+        }
+      ],
+      "question": {
+        "de": "Schwarz steht im Schach. Wie kann die Dame sich und den König retten?"
+      },
+      "answer": {
+        "de": "Sie schlägt [correct|den Läufer]."
+      },
+      "explanation": {
+        "de": "Beide sind gerettet. Denk an Clues Spruch „Ich ziehe. Du ziehst. Was kann ich jetzt?“"
       },
       "hints": [],
       "visible": 0,
@@ -25720,142 +26040,125 @@
       "mapped": true
     },
     {
-      "id": "M06-mini-040",
+      "id": "M06-mini-041",
       "kind": "diagram",
       "module": "M06",
-      "objective": "Kombinationen",
+      "objective": "Clues Rätselrunde",
       "prerequisites": "",
-      "difficulty": 3,
-      "stage": "P3",
+      "difficulty": 2,
+      "stage": "P5",
       "editions": [
         {
           "deck": "mini-06",
-          "level": 3,
-          "points": 1,
-          "order": 42,
-          "practiceStars": 5
-        }
-      ],
-      "question": {
-        "de": "Baut einen Spieß. Wo kann der schwarze Turm hinter dem König stehen?"
-      },
-      "answer": {
-        "de": "Ein Beispiel ist [correct|h8]."
-      },
-      "explanation": {
-        "de": "Auch f6 oder g7 liegen hinter dem König auf derselben Diagonale."
-      },
-      "hints": [],
-      "visible": 0,
-      "options": [],
-      "front": [
-        {
-          "fen": "8/8/8/4k3/8/8/1B6/K7 b - - 0 1",
-          "kind": "teaching",
-          "orientation": "white",
-          "coordinates": true,
-          "rule": "Kombinationen",
-          "marks": [
-            {
-              "stage": 0,
-              "role": "focus",
-              "shape": "square",
-              "from": "b2"
-            },
-            {
-              "stage": 0,
-              "role": "focus",
-              "shape": "square",
-              "from": "e5"
-            }
-          ]
-        }
-      ],
-      "back": [
-        {
-          "fen": "7r/8/8/4k3/8/8/1B6/K7 b - - 0 1",
-          "kind": "teaching",
-          "orientation": "white",
-          "coordinates": true,
-          "rule": "Kombinationen",
-          "marks": [
-            {
-              "stage": 0,
-              "role": "solution",
-              "shape": "arrow",
-              "from": "b2",
-              "to": "e5"
-            },
-            {
-              "stage": 0,
-              "role": "correct",
-              "shape": "square",
-              "from": "h8"
-            }
-          ]
-        }
-      ],
-      "source": "ChessClue · M06 · Baue",
-      "asOf": "",
-      "move": "",
-      "checks": [],
-      "approved": false,
-      "mapped": true
-    },
-    {
-      "id": "M06-mini-041",
-      "kind": "choice",
-      "module": "M06",
-      "objective": "Spaß und Wissen",
-      "prerequisites": "",
-      "difficulty": 3,
-      "stage": "P3",
-      "editions": [
-        {
-          "deck": "mini-06",
-          "level": 3,
+          "level": 2,
           "points": 1,
           "order": 43,
           "practiceStars": 1
         }
       ],
       "question": {
-        "de": "Ein Bauer bedroht zwei Türme zugleich. Was siehst du?"
+        "de": "Auf welchem Brett greift der Bauer beide Türme an?"
       },
       "answer": {
-        "de": "B · Das ist eine [correct|Gabel]."
+        "de": "Auf Brett [focus|A] klappt die Gabel."
       },
       "explanation": {
-        "de": "Beide Angriffe gehen vom selben Bauern aus."
+        "de": "Ein Bauer, zwei Ziele! Auf B steht ein Turm gerade vor dem Bauern."
       },
-      "hints": [],
-      "visible": 0,
-      "options": [
+      "hints": [
         {
-          "id": "A",
-          "text": {
-            "de": "Eine Fesselung"
-          },
-          "correct": false
-        },
-        {
-          "id": "B",
-          "text": {
-            "de": "Eine Gabel"
-          },
-          "correct": true
-        },
-        {
-          "id": "C",
-          "text": {
-            "de": "Einen Spieß"
-          },
-          "correct": false
+          "de": "Ein Turm ist verrutscht. Vergleiche die beiden Felder schräg vor dem Bauern."
         }
       ],
-      "front": [],
-      "back": [],
-      "source": "ChessClue · M06 · Quiz",
+      "visible": 1,
+      "options": [],
+      "front": [
+        {
+          "fen": "8/8/8/8/8/r1r5/1P6/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Clues Rätselrunde",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "b2"
+            }
+          ],
+          "cutout": 5,
+          "label": "A"
+        },
+        {
+          "fen": "8/8/8/8/8/rr6/1P6/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Clues Rätselrunde",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "b2"
+            }
+          ],
+          "cutout": 5,
+          "label": "B"
+        }
+      ],
+      "back": [
+        {
+          "fen": "8/8/8/8/8/r1r5/1P6/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Clues Rätselrunde",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "b2",
+              "to": "a3"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "b2",
+              "to": "c3"
+            },
+            {
+              "stage": 0,
+              "role": "correct",
+              "shape": "square",
+              "from": "b2"
+            }
+          ],
+          "cutout": 5,
+          "label": "A"
+        },
+        {
+          "fen": "8/8/8/8/8/rr6/1P6/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Clues Rätselrunde",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "b2"
+            }
+          ],
+          "cutout": 5,
+          "label": "B"
+        }
+      ],
+      "source": "ChessClue · M06 · Vergleiche",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -25864,72 +26167,79 @@
     },
     {
       "id": "M06-mini-042",
-      "kind": "choice",
+      "kind": "image",
       "module": "M06",
-      "objective": "Spaß und Wissen",
+      "objective": "Clues Rätselrunde",
       "prerequisites": "",
-      "difficulty": 3,
-      "stage": "P3",
+      "difficulty": 2,
+      "stage": "P5",
       "editions": [
         {
           "deck": "mini-06",
-          "level": 3,
+          "level": 2,
           "points": 1,
           "order": 44,
           "practiceStars": 3
         }
       ],
       "question": {
-        "de": "Was gilt für einen Springer, der an den eigenen König gefesselt ist?"
+        "de": "Wer sagt was in Clues Geschichte? Ordne die drei Sprüche zu."
       },
       "answer": {
-        "de": "C · Er muss [correct|stehen bleiben]."
+        "de": "Es passen [correct|1C, 2A, 3B]."
       },
       "explanation": {
-        "de": "Jeder Sprung öffnet den Angriff auf den eigenen König."
+        "de": "Der Bauer gabelt zwei Türme. Der Springer ist gefesselt. Beim Spieß weicht der König aus."
       },
       "hints": [],
       "visible": 0,
-      "options": [
-        {
-          "id": "A",
-          "text": {
-            "de": "Er darf Schach geben"
-          },
-          "correct": false
-        },
-        {
-          "id": "B",
-          "text": {
-            "de": "Er darf nur schlagen"
-          },
-          "correct": false
-        },
-        {
-          "id": "C",
-          "text": {
-            "de": "Er darf nicht springen"
-          },
-          "correct": true
-        }
-      ],
+      "options": [],
       "front": [],
       "back": [],
-      "source": "ChessClue · M06 · Quiz",
+      "source": "ChessClue · M06 · Zuordnen",
       "asOf": "",
       "move": "",
       "checks": [],
       "approved": false,
-      "mapped": true
+      "mapped": true,
+      "visual": {
+        "type": "matching",
+        "mode": "rules",
+        "items": [
+          {
+            "piece": "P",
+            "caption": {
+              "de": "Ein Bauer,\nzwei Ziele!"
+            }
+          },
+          {
+            "piece": "N",
+            "caption": {
+              "de": "Ich bleibe vor\nmeinem König."
+            }
+          },
+          {
+            "piece": "K",
+            "caption": {
+              "de": "Ich weiche aus.\nHinter mir steht\ndie Dame."
+            }
+          }
+        ],
+        "order": [
+          1,
+          2,
+          0
+        ]
+      }
     },
     {
       "id": "M06-mini-043",
-      "kind": "choice",
+      "kind": "diagram",
       "module": "M06",
-      "objective": "Spaß und Wissen",
+      "objective": "Clues Rätselrunde",
       "prerequisites": "",
       "difficulty": 3,
-      "stage": "P3",
+      "stage": "P5",
       "editions": [
         {
           "deck": "mini-06",
@@ -25940,46 +26250,86 @@
         }
       ],
       "question": {
-        "de": "Wie heißt eine Schachgabel auf Englisch?"
+        "de": "Clue sagt „Der Springer muss auf beiden Brettern bleiben.“ Wo irrt sich Clue?"
       },
       "answer": {
-        "de": "A · Das Wort ist [correct|fork]."
+        "de": "Clue irrt sich auf Brett [focus|A]."
       },
       "explanation": {
-        "de": "„Fork“ heißt auch die Gabel beim Essen. „Pin“ bedeutet Fesselung und „check“ heißt Schach."
+        "de": "Auf A darf der Springer die Dame in Gefahr bringen. Auf B muss er vor dem König bleiben."
       },
-      "hints": [
+      "hints": [],
+      "visible": 0,
+      "options": [],
+      "front": [
         {
-          "de": "Auch beim Essen brauchst du eine Gabel. Auf Englisch beginnt das Wort mit F."
-        }
-      ],
-      "visible": 1,
-      "options": [
-        {
-          "id": "A",
-          "text": {
-            "de": "Fork"
-          },
-          "correct": true
+          "fen": "4q2k/8/2n5/1B6/8/8/8/K7 b - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Clues Rätselrunde",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "c6"
+            }
+          ],
+          "label": "A"
         },
         {
-          "id": "B",
-          "text": {
-            "de": "Pin"
-          },
-          "correct": false
-        },
-        {
-          "id": "C",
-          "text": {
-            "de": "Check"
-          },
-          "correct": false
+          "fen": "4k3/8/2n5/1B6/8/8/8/K7 b - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Clues Rätselrunde",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "c6"
+            }
+          ],
+          "label": "B"
         }
       ],
-      "front": [],
-      "back": [],
-      "source": "https://www.chess.com/terms/fork-chess",
+      "back": [
+        {
+          "fen": "4q2k/8/2n5/1B6/8/8/8/K7 b - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Clues Rätselrunde",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "correct",
+              "shape": "square",
+              "from": "c6"
+            }
+          ],
+          "label": "A"
+        },
+        {
+          "fen": "4k3/8/2n5/1B6/8/8/8/K7 b - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Clues Rätselrunde",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "c6"
+            }
+          ],
+          "label": "B"
+        }
+      ],
+      "source": "ChessClue · M06 · Vergleiche",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -25988,62 +26338,82 @@
     },
     {
       "id": "M06-mini-044",
-      "kind": "choice",
+      "kind": "diagram",
       "module": "M06",
-      "objective": "Spaß und Wissen",
+      "objective": "Clues Rätselrunde",
       "prerequisites": "",
-      "difficulty": 3,
-      "stage": "P3",
+      "difficulty": 4,
+      "stage": "P5",
       "editions": [
         {
           "deck": "mini-06",
-          "level": 3,
+          "level": 4,
           "points": 1,
           "order": 46,
           "practiceStars": 4
         }
       ],
       "question": {
-        "de": "Welcher Schachweltmeister kommt aus Norwegen?"
+        "de": "Finde einen Sprung, der den König und die Dame zugleich angreift."
       },
       "answer": {
-        "de": "B · Es ist [correct|Magnus Carlsen]."
+        "de": "Der Springer hüpft nach [correct|e6]."
       },
       "explanation": {
-        "de": "Carlsen wurde 2013 erstmals Weltmeister im klassischen Schach."
+        "de": "Von e6 aus erreicht er d8 und g7. Schwarz muss zuerst das Schach abwehren."
       },
-      "hints": [
+      "hints": [],
+      "visible": 0,
+      "options": [],
+      "front": [
         {
-          "de": "Sein Vorname beginnt mit M. 2013 gewann er den Titel gegen Viswanathan Anand."
+          "fen": "3k4/6q1/8/8/5N2/8/8/7K w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Clues Rätselrunde",
+          "marks": []
         }
       ],
-      "visible": 1,
-      "options": [
+      "back": [
         {
-          "id": "A",
-          "text": {
-            "de": "Garry Kasparov"
-          },
-          "correct": false
-        },
-        {
-          "id": "B",
-          "text": {
-            "de": "Magnus Carlsen"
-          },
-          "correct": true
-        },
-        {
-          "id": "C",
-          "text": {
-            "de": "Bobby Fischer"
-          },
-          "correct": false
+          "fen": "3k4/6q1/4N3/8/8/8/8/7K b - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Clues Rätselrunde",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "bent",
+              "from": "f4",
+              "to": "e6"
+            },
+            {
+              "stage": 0,
+              "role": "correct",
+              "shape": "square",
+              "from": "e6"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "bent",
+              "from": "e6",
+              "to": "d8"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "bent",
+              "from": "e6",
+              "to": "g7"
+            }
+          ]
         }
       ],
-      "front": [],
-      "back": [],
-      "source": "https://www.britannica.com/biography/Magnus-Carlsen",
+      "source": "ChessClue · M06 · Entdecke",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -26057,7 +26427,7 @@
       "objective": "Abschluss",
       "prerequisites": "",
       "difficulty": 3,
-      "stage": "P3",
+      "stage": "P5",
       "editions": [
         {
           "deck": "mini-06",
@@ -26159,7 +26529,7 @@
       "objective": "Abschluss",
       "prerequisites": "",
       "difficulty": 3,
-      "stage": "P3",
+      "stage": "P5",
       "editions": [
         {
           "deck": "mini-06",
@@ -26169,13 +26539,13 @@
         }
       ],
       "question": {
-        "de": "Was siehst du auf der Diagonale von a4 nach e8? Begründe."
+        "de": "Darf der schwarze Springer wegziehen? Erkläre, warum."
       },
       "answer": {
-        "de": "Das ist eine [correct|Fesselung]."
+        "de": "Nein, er ist [correct|gefesselt]."
       },
       "explanation": {
-        "de": "Der Springer c6 darf den Weg zum König nicht öffnen."
+        "de": "Jeder Sprung bringt den eigenen König ins Schach. Wer das erklärt, hat die Aufgabe gelöst."
       },
       "hints": [],
       "visible": 0,
@@ -26227,31 +26597,31 @@
       "module": "M06",
       "objective": "Abschluss",
       "prerequisites": "",
-      "difficulty": 3,
-      "stage": "P3",
+      "difficulty": 4,
+      "stage": "P5",
       "editions": [
         {
           "deck": "mini-06",
-          "level": 3,
+          "level": 4,
           "points": 1,
           "order": 49
         }
       ],
       "question": {
-        "de": "Schwarz zieht den König nach d5. Zeige den Schlag für Weiß und nenne das Motiv."
+        "de": "Schwarz zieht den König nach d5. Was schlägt Weiß? Wie heißt der Trick?"
       },
       "answer": {
         "de": "Der [correct|Spieß] gewinnt den Turm."
       },
       "explanation": {
-        "de": "Der König räumt die Diagonale. Der Läufer nimmt den Turm auf h8."
+        "de": "Der weiße Turm nimmt den Turm auf h4. Zeig den Schlag und nenne den Trick. Beides zusammen zählt."
       },
       "hints": [],
       "visible": 0,
       "options": [],
       "front": [
         {
-          "fen": "7r/8/8/4k3/8/8/1B6/K7 b - - 0 1",
+          "fen": "8/8/8/8/R3k2r/8/8/1K6 b - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -26261,7 +26631,7 @@
       ],
       "back": [
         {
-          "fen": "7B/8/8/3k4/8/8/8/K7 b - - 0 1",
+          "fen": "8/8/8/3k4/7R/8/8/1K6 b - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -26269,27 +26639,21 @@
           "marks": [
             {
               "stage": 0,
-              "role": "focus",
-              "shape": "square",
-              "from": "b2"
-            },
-            {
-              "stage": 0,
               "role": "solution",
               "shape": "arrow",
-              "from": "b2",
-              "to": "h8"
+              "from": "a4",
+              "to": "h4"
             },
             {
               "stage": 0,
               "role": "correct",
               "shape": "square",
-              "from": "h8"
+              "from": "h4"
             }
           ]
         }
       ],
-      "source": "ChessClue · M06 · Zeige",
+      "source": "ChessClue · M06 · Partner",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -26302,31 +26666,31 @@
       "module": "M06",
       "objective": "Abschluss",
       "prerequisites": "",
-      "difficulty": 3,
-      "stage": "P3",
+      "difficulty": 4,
+      "stage": "P5",
       "editions": [
         {
           "deck": "mini-06",
-          "level": 3,
+          "level": 4,
           "points": 1,
           "order": 50
         }
       ],
       "question": {
-        "de": "Der Läufer zieht nach g4. Wer greift jetzt wen an?"
+        "de": "Gib mit Weiß Schach. Zeig deinen Zug.\nDer König geht dann nach d5. Was schlägst du jetzt?"
       },
       "answer": {
-        "de": "Der Turm greift die [correct|Dame auf f8] an."
+        "de": "Der Turm schlägt [correct|die Dame]."
       },
       "explanation": {
-        "de": "Der Läufer öffnet dem Turm die f-Linie."
+        "de": "Jeder Läuferzug gibt den Weg frei, etwa nach d4. Danach nimmt der Turm die Dame auf e8. Beide Züge zählen zusammen."
       },
       "hints": [],
       "visible": 0,
       "options": [],
       "front": [
         {
-          "fen": "5q2/8/8/8/8/5B2/8/5R2 w - - 0 1",
+          "fen": "4q3/8/4k3/8/8/4B3/8/K3R3 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -26336,7 +26700,7 @@
       ],
       "back": [
         {
-          "fen": "5q2/8/8/8/6B1/8/8/5R2 b - - 0 1",
+          "fen": "4R3/8/8/3k4/3B4/8/8/K7 b - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -26344,34 +26708,35 @@
           "marks": [
             {
               "stage": 0,
-              "role": "focus",
-              "shape": "square",
-              "from": "f3"
+              "role": "solution",
+              "shape": "arrow",
+              "from": "e3",
+              "to": "d4"
             },
             {
               "stage": 0,
               "role": "solution",
               "shape": "arrow",
-              "from": "f3",
-              "to": "g4"
+              "from": "e6",
+              "to": "d5"
             },
             {
               "stage": 0,
               "role": "solution",
               "shape": "arrow",
-              "from": "f1",
-              "to": "f8"
+              "from": "e1",
+              "to": "e8"
             },
             {
               "stage": 0,
               "role": "correct",
               "shape": "square",
-              "from": "f8"
+              "from": "e8"
             }
           ]
         }
       ],
-      "source": "ChessClue · M06 · Spur",
+      "source": "ChessClue · M06 · Partner",
       "asOf": "",
       "move": "",
       "checks": [],

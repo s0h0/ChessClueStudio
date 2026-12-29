@@ -147,7 +147,7 @@ it("loads ten complete German mini-decks with equivalent XML", async () => {
     project.decks.map((d) => {
       const deck = project.cards.filter((c) => c.editions[0].deck === d.id);
       expect(deck.filter((c) => c.kind === "choice")).toHaveLength(
-        [8, 8, 8, 8, 1, 11, 4, 6, 6, 7][Number(d.id.slice(-2)) - 1],
+        [8, 8, 8, 8, 1, 2, 4, 6, 6, 7][Number(d.id.slice(-2)) - 1],
       );
       expect(deck.filter((c) => c.objective === "Abschluss")).toEqual(
         deck.slice(-4),
@@ -820,7 +820,7 @@ it("introduces chess vocabulary in playing order before using it independently",
     [/greift.*an/i, "M06-mini-001", /schlagen.*greift/],
     [/Schach/, "M06-mini-008", /Angriff auf den König heißt Schach/],
     [/fessel/i, "M06-mini-013", /Linie/],
-    [/\bOpfer|opfer\b/i, "M06-mini-036", /absichtlich/],
+    [/Springer/i, "M06-mini-005", /zwei Felder.*eins zur Seite/],
     [/Schach/, "M07-mini-001", /bis zum König.*Schach/],
     [/Patt/, "M07-mini-002", /Ohne Schach.*Patt/],
     [/Grundreihenmatt/i, "M07-mini-010", /x bedeutet/],
@@ -1100,4 +1100,72 @@ it("initializes practice stars on new mini-deck memberships only", async () => {
     level: 1,
     points: 1,
   });
+});
+
+it("plays Deck 06 from two targets to a combination with an independent reply", async () => {
+  const { deckCards } = await import("../src/order");
+  const project = parse(JSON.parse(readFileSync("public/ChessClueMaster.json", "utf8")));
+  const stack = deckCards(project, "mini-06");
+  expect(stack[26].kind).toBe("creative");
+  const tasks = stack.filter(c => !["creative", "rules"].includes(c.kind));
+  const card = (n: number) => tasks[n - 1];
+  const board = (n: number, back = false, i = 0) =>
+    new Chess((back ? card(n).back : card(n).front)[i].fen, { skipValidation: true });
+  for (const n of [1, 5, 8, 9, 10, 11]) {
+    const b = card(n).front[0];
+    expect(b.cutout).toBe(5);
+    expect(b.coordinates).toBe(false);
+    expect(b.marks.some(m => m.role === "focus" && m.to)).toBe(true);
+  }
+  expect(board(5).attackers("c3", "b")).toEqual([]);
+  expect(board(6).attackers("c3", "b")).toEqual(["d4"]);
+  expect(board(6, true).get("c3")).toMatchObject({ type: "p", color: "b" });
+  expect(board(14).moves()).not.toContain("Nc5");
+  expect(board(16).moves()).toContain("Re5");
+  expect(board(26, true).attackers("d1", "w")).toEqual(["e2"]);
+  expect(board(30, true).attackers("f5", "w")).toContain("f1");
+  expect(board(31).attackers("d1", "b")).toContain("d4");
+  expect(board(31).attackers("g4", "b")).toContain("d4");
+  expect(board(31).attackers("d1", "w")).toContain("c2");
+  expect(board(31).attackers("g4", "w")).toContain("h3");
+  expect(board(32).attackers("g4", "b")).toContain("d4");
+  expect(board(32, true).attackers("g4", "b")).toEqual([]);
+  expect(board(35, true).attackers("f1", "b")).toEqual(["f8"]);
+  expect(board(35, true).attackers("f1", "w")).toEqual([]);
+  for (const i of [0, 1]) {
+    const position = board(36, true, i);
+    expect(position.attackers("a8", "w")).toContain("a1");
+    expect(position.attackers("a1", "w")).toEqual(i ? ["c2"] : []);
+  }
+
+  const play = (n: number, ...moves: string[]) => {
+    const game = new Chess(card(n).front[0].fen);
+    for (const move of moves) game.move(move);
+    expect(game.fen().split(" ").slice(0, 2), String(n)).toEqual(
+      card(n).back[0].fen.split(" ").slice(0, 2),
+    );
+  };
+  play(37, "Nd6+");
+  play(38, "Kd8");
+  play(39, "Nxb7+");
+  expect(board(39, true).isInsufficientMaterial()).toBe(false);
+  for (const n of [37, 38])
+    expect(card(n).back[0].fen).toBe(card(n + 1).front[0].fen);
+  for (const n of [39, 40])
+    expect(card(n).explanation.de).toContain("Ich ziehe. Du ziehst. Was kann ich jetzt?");
+  expect(card(42).visual?.type).toBe("matching");
+  play(44, "Ne6+");
+  expect(board(44, true).attackers("g7", "w")).toContain("e6");
+  play(47, "Kd5", "Rxh4");
+  play(48, "Bd4+", "Kd5", "Rxe8");
+  const final = new Chess(card(48).front[0].fen);
+  const checks = final.moves({ verbose: true }).filter(m => m.san.endsWith("+"));
+  expect(checks.length).toBeGreaterThan(1);
+  for (const move of checks) {
+    expect(move.from).toBe("e3");
+    const game = new Chess(final.fen());
+    game.move(move.san);
+    game.move("Kd5");
+    expect(game.move("Rxe8").captured).toBe("q");
+  }
 });

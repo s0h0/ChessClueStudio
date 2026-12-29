@@ -1,5 +1,9 @@
 # Release notes
 
+## Deck 06 · Clue und die zwei Glocken
+
+In [48 Aufgaben](public/Deck-06.pdf#page=5) entdeckt ihr Gabel, Fesselung und Spieß. Spielt die [drei Züge](public/Deck-06.pdf#page=23) abwechselnd am Brett. In Clues Rätselrunde ordnet ihr Sprüche zu, entlarvt einen Irrtum und findet eine eigene Gabel. Beim [Abschlusstest](public/Deck-06.pdf#page=27) sucht ihr zum Schluss beide weißen Züge einer Kombination.
+
 ## Wettkampf und Üben
 
 [Ein Punkt pro richtiger Antwort](public/ChessClue-Regelkarte-A6.pdf) gilt in allen zehn Mini-Decks. Glühbirnen zeigen Übungssterne. In Deck 05 erinnern drei Bildzeichen an die Wachen. [Aufgabe 44](public/Deck-05.pdf#page=27) lässt euch ohne Tipp eine Rettung finden und begründen.

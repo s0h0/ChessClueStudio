@@ -40,7 +40,7 @@ Beim Angriff in [Deck 03, Aufgabe 60](../../public/Deck-03.pdf#page=35) stehen T
 
 ### Vom Entdecken zum Anwenden
 
-Ein Unterthema beginnt in der Regel mit vier Aufgaben. Deck 03 enthält sechs Bildzuordnungen, Deck 05 zwei, Deck 04 und 06 bis 10 jeweils eine. In den sieben Decks wechseln sich Zuordnen, Vergleichen, Nachspielen und gemischte Wiederholungen ab. Verbindet die Zahlen und Buchstaben durch Zeigen oder nennt die Paare. Wenn alle Paare stimmen, zählt die Karte einmal. Kinder zeigen Felder, bauen Stellungen nach, merken sich Figuren, suchen Fehler, verfolgen Wege oder spielen im Wechsel. Wissensfragen können zwischen den Brettaufgaben stehen. Zum Schluss folgen vier Testaufgaben. Jede geschlossene Frage ohne Diagramm hat Antwortmöglichkeiten, auch außerhalb des Quiz. Bei Bildfragen können Kinder zwischen zwei Brettern oder drei unterschiedlich gefärbten und gezeichneten Pfeilen wählen. In der Mitte liegt eine eigene Fantasiekarte zum Deckthema. Wer eine eigene Idee erzählt oder zeichnet, erhält dafür einmalig 1 Punkt. Jede Idee zählt. Es gibt keine Musterlösung und keine Antwortvorgaben. Das Bild auf der Rückseite dient als Anregung. Siehe [Redaktionsvorgaben](../CONCEPT.md#redaktion-der-mini-decks). Spaß und Wissen zählen zur Übung.
+Ein Unterthema beginnt in der Regel mit vier Aufgaben. Deck 03 enthält sechs Bildzuordnungen, Deck 05 und 06 jeweils zwei, Deck 04 und 07 bis 10 jeweils eine. In den sieben Decks wechseln sich Zuordnen, Vergleichen, Nachspielen und gemischte Wiederholungen ab. Verbindet die Zahlen und Buchstaben durch Zeigen oder nennt die Paare. Wenn alle Paare stimmen, zählt die Karte einmal. Kinder zeigen Felder, bauen Stellungen nach, merken sich Figuren, suchen Fehler, verfolgen Wege oder spielen im Wechsel. Wissensfragen können zwischen den Brettaufgaben stehen. Zum Schluss folgen vier Testaufgaben. Jede geschlossene Frage ohne Diagramm hat Antwortmöglichkeiten, auch außerhalb des Quiz. Bei Bildfragen können Kinder zwischen zwei Brettern oder drei unterschiedlich gefärbten und gezeichneten Pfeilen wählen. In der Mitte liegt eine eigene Fantasiekarte zum Deckthema. Wer eine eigene Idee erzählt oder zeichnet, erhält dafür einmalig 1 Punkt. Jede Idee zählt. Es gibt keine Musterlösung und keine Antwortvorgaben. Das Bild auf der Rückseite dient als Anregung. Siehe [Redaktionsvorgaben](../CONCEPT.md#redaktion-der-mini-decks). Spaß und Wissen zählen zur Übung.
 
 ### Druckmuster
 
@@ -191,7 +191,7 @@ Ich entdecke Doppelangriffe, Fesselungen und kurze Kombinationen.
 
 [Druckmuster Deck 06](../../public/Deck-06.pdf)
 
-48 Aufgaben + 1 Fantasiekarte · 54 Karten · 131 Übungssterne
+48 Aufgaben + 1 Fantasiekarte · 51 Karten im Studio · 54 Karten mit den drei geplanten Beilagen · 131 Übungssterne
 
 Einstieg · Zeig die beiden Felder schräg vor dem weißen Bauern.
 
@@ -208,10 +208,14 @@ Material · Brett und Figuren. Auf Übungsbildern geht es nur um das gezeigte Mo
 - Verteidiger ausschalten
 - Züge vorausdenken
 - Kombinationen
-- Spaß und Wissen
+- Clues Rätselrunde
 - Abschluss
 
-Formen · Paar, Zeige, Erkläre, Baue, Spur, Entscheide, Lege, Partner, Schau, Fehlerjagd, Vergleiche, Sortiere, Entdecke, Quiz, Wissen
+[Clue und die zwei Glocken](../../public/Deck-06.pdf#page=5) beginnt mit zwei Türmen. Zeigt beide Ziele und lasst für jedes eine Glocke läuten. Auf 5 und 6 rettet ein einziger Bauer die Türme vor dem Springer. Nach 24 Aufgaben folgt die [Zaubergabel](../../public/Deck-06.pdf#page=17).
+
+**Ich ziehe. Du ziehst. Was kann ich jetzt?**
+
+Spielt [37 bis 39](../../public/Deck-06.pdf#page=23) nacheinander. Lasst alle Figuren stehen und wechselt euch nach jedem Zug ab. Ordnet nach der Geschichte drei Sprüche zu und findet Clues Irrtum. Im [Abschluss](../../public/Deck-06.pdf#page=27) sucht ihr auf 48 zwei eigene Züge. Führt dazwischen die angegebene Antwort von Schwarz aus. Beide weißen Züge zusammen ergeben einen Treffer. [Lernweg und Lösungen](../reviews/deck-06.md)
 
 ### 07 · Schachmatt!
 

@@ -1,5 +1,11 @@
 # Implementation backlog
 
+## Deck 06 · Kurze Kombinationen
+
+- [x] [48 Aufgaben](docs/reviews/deck-06.md) vom kleinen Brett bis zu zwei eigenen Zügen entwickeln und Druckmuster sowie Katalog aktualisieren.
+- [ ] Mit Kindern und Schachlehrkraft beobachten, ob nach einer Pause beide weißen Züge auf 48 gelingen. Auch einzeln festhalten, ob das Kind den ersten Zug findet. Buchstaben und Zugwege im beidseitigen Papierausdruck prüfen.
+- [ ] Zwischenzug und Damenopfer für eine spätere Vertiefung mit eigenen Brettfolgen vormerken.
+
 ## Wettkampf und Üben
 
 - [x] In allen zehn Mini-Decks die Spielpunkte von den Übungssternen trennen und die 48 Aufgaben von Deck 05 überarbeiten.

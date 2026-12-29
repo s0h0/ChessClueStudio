@@ -2,7 +2,13 @@
 
 ## ChessClue Starter Set · 49,95 €
 
-Der [Shop](https://s0h0.github.io/ChessClueStudio/#kaufen) zeigt das Starter Set mit dem neuen geschlossenen Kartonbild. Enthalten sind die Lernpfade 01–05 mit 242 Karten und zehn zusätzliche Aktionskarten: insgesamt 252 Karten, für 1–8 Spieler ab 5 Jahren. Der Shop bleibt eine Produktvorschau; Bestellungen sind weiterhin nicht freigeschaltet.
+Der [Shop](https://s0h0.github.io/ChessClueStudio/#kaufen) zeigt das Starter Set mit dem neuen geschlossenen Kartonbild. Enthalten sind die Lernpfade 01–05 mit 247 Karten und zehn zusätzliche Aktionskarten: insgesamt 257 Karten, für 1–8 Spieler ab 5 Jahren. Der Shop bleibt eine Produktvorschau; Bestellungen sind weiterhin nicht freigeschaltet.
+
+## Wo ist die Krone?
+
+In allen zehn Decks findet ihr direkt hinter der Regelkarte eine [Geschichte zum Vorlesen](public/ChessClue-Geschichtenkarte-A6.pdf). Jede Figur verrät ihren Merkspruch. Beim Sammeldruck erscheint jede A6-Beilage einmal. Die Fantasiekarte bleibt in der Mitte der Spielkarten.
+
+In [Deck 03](public/Deck-03.pdf#page=5) übt ihr das erste Schlagen mit nur zwei Figuren. Auf [Aufgabe 33 und 34](public/Deck-03.pdf#page=21) verschwindet ein Turm. Warum ist derselbe Schritt jetzt sicher? Legt die Geschichte vor den [Merkspruchaufgaben](public/Deck-03.pdf#page=41) weg.
 
 ## Print Studio · Decks gemeinsam drucken
 
@@ -38,15 +44,15 @@ Die [Analysepartie](https://s0h0.github.io/ChessClueStudio/#analysepartie) steht
 
 ## Deck 03 · Sechs Lerngeschichten auf 80 Aufgaben
 
-Der Turm bewacht das Burgtor, die Dame sammelt Bonbons und der Springer hüpft über Hürden. Jede Figur startet mit einem gezeigten Zug auf 5 × 5 Feldern ohne Koordinaten. Zum Schluss ordnet ihr die sechs Merksprüche zu und spielt vier Aufgaben ohne Hilfe. [Deck 03](public/Deck-03.pdf#page=3) · [Zwölf Aufgabenformen im Konzept](public/Mini-Decks.pdf#page=10)
+Der Turm bewacht das Burgtor, die Dame sammelt Bonbons und der Springer hüpft über Hürden. Jede Figur startet mit einem gezeigten Zug auf 5 × 5 Feldern ohne Koordinaten. Zum Schluss ordnet ihr die sechs Merksprüche zu und spielt vier Aufgaben ohne Hilfe. [Deck 03](public/Deck-03.pdf#page=5) · [Zwölf Aufgabenformen im Konzept](public/Mini-Decks.pdf#page=10)
 
 ## Deck 03 · So ziehen die Figuren
 
-Im [Druckmuster](public/Deck-03.pdf#page=3) startet jede Figur mit einer Zugregel und einer Frage zu einem blau umrandeten Feld. Die erste Karte zeigt, warum der Turm vor dem eigenen Bauern anhalten muss. Kinder prüfen auch sichere Königsfelder, schlagen mit dem Springer und unterscheiden beim Bauern Ziehen und Schlagen. Die vier Abschlussaufgaben bleiben ohne Tipp. [Didaktischer Review](docs/reviews/deck-03.md)
+Im [Druckmuster](public/Deck-03.pdf#page=5) startet jede Figur mit einer Zugregel und einer Frage zu einem blau umrandeten Feld. Die erste Karte zeigt, warum der Turm vor dem eigenen Bauern anhalten muss. Kinder prüfen auch sichere Königsfelder, schlagen mit dem Springer und unterscheiden beim Bauern Ziehen und Schlagen. Die vier Abschlussaufgaben bleiben ohne Tipp. [Didaktischer Review](docs/reviews/deck-03.md)
 
 ## Schachbegriffe in allen zehn Decks
 
-[Deck 03](public/Deck-03.pdf#page=33) zeigt den Unterschied zwischen Angreifen und Schlagen. [Deck 04](public/Deck-04.pdf#page=3) erklärt das Schach am Beispiel eines Turms. Insgesamt wurden 112 Aufgaben überarbeitet. Die Regelkarte empfiehlt für jedes neue Deck die gedruckte Reihenfolge. Mischt erst zum Wiederholen. [Begriffe und Lernschritte je Deck](docs/reviews/begriffe-01-10.md).
+[Deck 03](public/Deck-03.pdf#page=35) zeigt den Unterschied zwischen Angreifen und Schlagen. [Deck 04](public/Deck-04.pdf#page=5) erklärt das Schach am Beispiel eines Turms. Insgesamt wurden 112 Aufgaben überarbeitet. Die Regelkarte empfiehlt für jedes neue Deck die gedruckte Reihenfolge. Mischt erst zum Wiederholen. [Begriffe und Lernschritte je Deck](docs/reviews/begriffe-01-10.md).
 
 ## KI-Coach · Analysepartie und XP
 
@@ -79,7 +85,7 @@ Im [Druckmuster](public/Deck-03.pdf#page=3) startet jede Figur mit einer Zugrege
 
 ## Deck 02 · Schritt für Schritt aufbauen
 
-23 Karten geben einen Tipp. Die Texte sind zum Vorlesen überarbeitet. Bei [Karte 19 von 34](public/Deck-02.pdf#page=12) kommen die weißen Türme zu den beiden Bauernreihen hinzu. Die vier Testkarten bleiben ohne Hilfe.
+23 Karten geben einen Tipp. Die Texte sind zum Vorlesen überarbeitet. Bei [Karte 20 von 35](public/Deck-02.pdf#page=14) kommen die weißen Türme zu den beiden Bauernreihen hinzu. Die vier Testkarten bleiben ohne Hilfe.
 
 ## Deck 02 · Meine Schachfiguren
 

@@ -8,11 +8,13 @@ Ein Mini-Deck vermittelt genau ein Lernziel. Jedes Deck kann einzeln oder als Te
 
 ### Ausstattung
 
-Zu den 32, 40, 48 oder 80 Aufgaben eines Decks kommen eine Fantasiekarte und vier Zusatzkarten für Lernziel, Regelkarte, Lernpass und Urkunde. Eine Farblegende liegt jeder Schachtel bei. Der öffentliche Stand enthält 440 Aufgaben, zehn Fantasiekarten und zehn Regelkarten. Das ergibt 460 Karten im Studio. Lernzielkarte, Lernpass und Urkunde sind in den Schachtelzahlen zusätzlich mitgerechnet.
+Zu den 32, 40, 48 oder 80 Aufgaben eines Decks kommen eine Fantasiekarte und fünf Zusatzkarten für Lernziel, Regelkarte, Geschichtenkarte, Lernpass und Urkunde. Eine Farblegende liegt jeder Schachtel bei. Der öffentliche Stand enthält 440 Aufgaben, zehn Fantasiekarten, zehn Regelkarten und zehn Geschichtenkarten. Das ergibt 470 Karten im Studio. Lernzielkarte, Lernpass und Urkunde sind in den Schachtelzahlen zusätzlich mitgerechnet.
 
-Die [Regelkarte im Format A6](../../public/ChessClue-Regelkarte-A6.pdf) ist die gemeinsame Anleitung für alle zehn Decks. Druckt sie beidseitig in Originalgröße und wendet an der langen Kante. Sie liegt obenauf und bleibt ohne Punkte. Legt sie neben den Stapel. Wählt auf der Rückseite einen Spielmodus aus Wettkampf, Teamspiel, Gemeinsam, Solo und Lernmodus. Die sechs Schritte der [Regelkarte](../CONCEPT.md) beginnen mit der Deckwahl. Legt die letzten vier Karten vor dem Mischen für den Test beiseite. Spielt neue Decks der Reihe nach. Mischt jedes Deck erst zum Wiederholen. Zählt für die Mitte alle Aufgaben einschließlich der vier Abschlussaufgaben. Die Fantasiekarte steht bei 32, 40, 48 oder 80 Aufgaben an Spielposition 17, 21, 25 oder 41. Im Studio liegt davor noch die Regelkarte.
+Die [Regelkarte im Format A6](../../public/ChessClue-Regelkarte-A6.pdf) ist die gemeinsame Anleitung für alle zehn Decks. Druckt sie beidseitig in Originalgröße und wendet an der langen Kante. Sie liegt obenauf und bleibt ohne Punkte. Legt sie neben den Stapel. Wählt auf der Rückseite einen Spielmodus aus Wettkampf, Teamspiel, Gemeinsam, Solo und Lernmodus. Die sechs Schritte der [Regelkarte](../CONCEPT.md) beginnen mit der Deckwahl. Legt die letzten vier Karten vor dem Mischen für den Test beiseite. Spielt neue Decks der Reihe nach. Mischt jedes Deck erst zum Wiederholen. Zählt für die Mitte alle Aufgaben einschließlich der vier Abschlussaufgaben. Die Fantasiekarte steht bei 32, 40, 48 oder 80 Aufgaben an Spielposition 17, 21, 25 oder 41. Im Studio stehen beide Beilagen davor.
 
-Actioncards liegen ausschließlich dem Komplettset als eigener Stapel bei. Die vier Zusatzkarten jedes Einzeldecks bleiben davon unberührt.
+Gleich hinter der Regelkarte findet ihr [„Wo ist die Krone?“](../../public/ChessClue-Geschichtenkarte-A6.pdf). Lest die beiden Seiten gemeinsam. Zeigt auf die Figur, die gerade spricht. Beim Üben dürft ihr die Sprüche nachschauen. Legt die Geschichte vor der Zuordnung und vor jedem Abschlusstest weg. Sie bringt keine Punkte.
+
+Actioncards liegen ausschließlich dem Komplettset als eigener Stapel bei. Die fünf Zusatzkarten jedes Einzeldecks bleiben davon unberührt.
 
 ### Gestaltung
 
@@ -26,7 +28,7 @@ Vorne stehen Kennung, Thema, Aktionswort, Punkte oder Testzeichen und ein kurzer
 
 Spielt ein neues Thema zuerst in Reihenfolge. Eine Karte zeigt, was passiert, und erklärt das passende Wort. Bei der ersten Aufgabe hilft ein sichtbarer Tipp. Zum Wiederholen könnt ihr mischen. Die vier Testkarten bleiben bis zum Schluss beiseite.
 
-Beim Angriff in [Deck 03, Aufgabe 60](../../public/Deck-03.pdf#page=33) stehen Turm und Läufer noch auf dem Brett. Erst beim Schlagen wird der Läufer weggenommen. In [Deck 04, Aufgabe 1](../../public/Deck-04.pdf#page=3) greift der Turm den König an. Das ist Schach. Den König darf niemand schlagen.
+Beim Angriff in [Deck 03, Aufgabe 60](../../public/Deck-03.pdf#page=35) stehen Turm und Läufer noch auf dem Brett. Erst beim Schlagen wird der Läufer weggenommen. In [Deck 04, Aufgabe 1](../../public/Deck-04.pdf#page=5) greift der Turm den König an. Das ist Schach. Den König darf niemand schlagen.
 
 [Begriffe und Lernschritte in allen zehn Decks](../reviews/begriffe-01-10.md)
 
@@ -44,7 +46,7 @@ Der [gemeinsame Druckbogen](../../public/Regel-und-Fantasiekarten.pdf) enthält 
 
 Ich richte das Brett aus und finde Felder nach ihrem Namen.
 
-32 Aufgaben + 1 Fantasiekarte · 37 Karten · 82 Übungssterne
+32 Aufgaben + 1 Fantasiekarte · 38 Karten · 82 Übungssterne
 
 Vorkenntnisse · Keine　/　Material · Ein Brett mit Buchstaben und Zahlen, zwei Spielsteine
 
@@ -64,9 +66,9 @@ Formen · Schau, Zeige, Zähle, Lege, Mach vor, Fehlerjagd, Partner, Spur, Vergl
 
 Ich erkenne alle sechs Figurenarten und baue die Startstellung auf.
 
-[Druckmuster mit A6-Regelkarte](../../public/Deck-02.pdf) · Bei Aufgabe 10 stehen sechs Figurenpaare übereinander. Aufgabe 11 zeigt die zwei Springer und zwei Türme von Weiß. Bei Aufgabe 23 vergleichst du zwei Bretter. Alle 32 Lösungen sind bebildert. 23 Übungen geben einen sichtbaren Tipp. Beim ersten Abfragen eines Merkmals oder Startplatzes lenkt er den Blick auf die entscheidende Stelle. Auf Karte 19 von 34 stehen beide Bauernreihen. Auf der Rückseite kommen die weißen Türme hinzu. Die fünf Wiederholungen und die vier Testaufgaben bleiben ohne Tipp.
+[Druckmuster mit A6-Regelkarte](../../public/Deck-02.pdf) · Bei Aufgabe 10 stehen sechs Figurenpaare übereinander. Aufgabe 11 zeigt die zwei Springer und zwei Türme von Weiß. Bei Aufgabe 23 vergleichst du zwei Bretter. Alle 32 Lösungen sind bebildert. 23 Übungen geben einen sichtbaren Tipp. Beim ersten Abfragen eines Merkmals oder Startplatzes lenkt er den Blick auf die entscheidende Stelle. Auf Karte 20 von 35 stehen beide Bauernreihen. Auf der Rückseite kommen die weißen Türme hinzu. Die fünf Wiederholungen und die vier Testaufgaben bleiben ohne Tipp.
 
-32 Aufgaben + 1 Fantasiekarte · 37 Karten · 82 Übungssterne
+32 Aufgaben + 1 Fantasiekarte · 38 Karten · 82 Übungssterne
 
 Vorkenntnisse · Keine　/　Material · Ein Brett und ein vollständiger Figurensatz
 
@@ -88,7 +90,7 @@ Ich zeige Wege, finde Hindernisse und unterscheide Ziehen und Schlagen.
 
 [Redaktionelle Durchsicht](../reviews/deck-03.md) · Bei einem ausgeführten Zug steht die Figur auf der Rückseite am Ziel. Nach einem Schlag verschwindet die geschlagene Figur. Bei mehreren Pfeilen vom selben Feld bleibt die Figur am Start. Zwei Ergebnisbilder zeigen dagegen je einen ausgeführten Zug.
 
-80 Aufgaben + 1 Fantasiekarte + 1 Regelkarte · 82 Karten im Studio und im [Druckmuster](../../public/Deck-03.pdf) · 207 Übungssterne. Mit Lernzielkarte, Lernpass und Urkunde sind für die Schachtel 85 Karten vorgesehen.
+80 Aufgaben + 1 Fantasiekarte + 2 A6-Beilagen · 83 Karten im Studio und im [Druckmuster](../../public/Deck-03.pdf) · 207 Übungssterne. Mit Lernzielkarte, Lernpass und Urkunde sind für die Schachtel 86 Karten vorgesehen.
 
 Vorkenntnisse · Figuren erkennen　/　Material · Brett, Figuren und Plättchen
 
@@ -103,9 +105,9 @@ Spielt der Reihe nach. Lest die Geschichten vor. Die ersten drei Aufgaben jeder 
 | 36–45 | Der Springer auf dem Reitplatz | Zwei gerade, eins zur Seite. Hüpf! |
 | 47–58 | Das Bauernrennen | Gerade gehen, schräg schlagen. Immer vorwärts. |
 
-Die Fantasiekarte mit Raketenstiefeln folgt nach Aufgabe 40. Sie ist Spielkarte 41 und mit der Regelkarte Karte 42 von 82 im Studio. Eine eigene Idee zählt einmalig einen Punkt.
+Die Fantasiekarte mit Raketenstiefeln folgt nach Aufgabe 40. Sie ist Spielkarte 41 und mit beiden Beilagen Karte 43 von 83 im Studio. Eine eigene Idee zählt einmalig einen Punkt.
 
-Die Aufgaben 9, 26, 35, 46, 59 und 66 vergleichen Figuren. 60–65 vertiefen Hindernisse, Angriff und Schlag. 67–69 und 71 behandeln Figurenwerte. 70 und 72–74 verbinden Wissen, Rechnen, Rätsel und Wege. Auf [75 und 76](../../public/Deck-03.pdf#page=39) ordnet ihr je drei Merksprüche zu. Das sind zusammen acht Vergleichsaufgaben. Danach folgen [vier Aufgaben ohne Hilfe](../../public/Deck-03.pdf#page=41). Für einen Treffer müssen alle Teile einer Karte stimmen.
+Die Aufgaben 9, 26, 35, 46, 59 und 66 vergleichen Figuren. 60–65 vertiefen Hindernisse, Angriff und Schlag. 67–69 und 71 behandeln Figurenwerte. 70 und 72–74 verbinden Wissen, Rechnen, Rätsel und Wege. Auf [75 und 76](../../public/Deck-03.pdf#page=41) ordnet ihr je drei Merksprüche zu. Das sind zusammen acht Vergleichsaufgaben. Danach folgen [vier Aufgaben ohne Hilfe](../../public/Deck-03.pdf#page=43). Für einen Treffer müssen alle Teile einer Karte stimmen.
 
 ### 04 · Schütze deinen König
 
@@ -113,7 +115,7 @@ Ich erkenne Schach, wähle eine sichere Antwort und kenne die Sonderzüge.
 
 [Druckmuster Deck 04](../../public/Deck-04.pdf)
 
-48 Aufgaben + 1 Fantasiekarte · 53 Karten · 131 Übungssterne
+48 Aufgaben + 1 Fantasiekarte · 54 Karten · 131 Übungssterne
 
 Vorkenntnisse · Zugregeln　/　Material · Brett und Figuren. Für die Beispiele mit Schach gilt die angegebene Zugfarbe.
 
@@ -139,7 +141,7 @@ Ich finde bedrohte Figuren und zeige, wie ich sie retten kann.
 
 [Druckmuster Deck 05](../../public/Deck-05.pdf)
 
-40 Aufgaben + 1 Fantasiekarte · 45 Karten · 107 Übungssterne
+40 Aufgaben + 1 Fantasiekarte · 46 Karten · 107 Übungssterne
 
 Vorkenntnisse · Zugregeln und Schach　/　Material · Brett, Figuren und zwei verschiedenfarbige Plättchen
 
@@ -163,7 +165,7 @@ Ich entdecke Doppelangriffe, Fesselungen und kurze Kombinationen.
 
 [Druckmuster Deck 06](../../public/Deck-06.pdf)
 
-48 Aufgaben + 1 Fantasiekarte · 53 Karten · 131 Übungssterne
+48 Aufgaben + 1 Fantasiekarte · 54 Karten · 131 Übungssterne
 
 Vorkenntnisse · Angriff und Deckung　/　Material · Brett und Figuren. Auf Übungsbildern geht es nur um das gezeigte Motiv.
 
@@ -189,7 +191,7 @@ Ich erkenne Mattbilder und löse Matt in einem oder zwei eigenen Zügen.
 
 [Druckmuster Deck 07](../../public/Deck-07.pdf)
 
-48 Aufgaben + 1 Fantasiekarte · 53 Karten · 131 Übungssterne
+48 Aufgaben + 1 Fantasiekarte · 54 Karten · 131 Übungssterne
 
 Vorkenntnisse · Schach und Matt　/　Material · Brett und Figuren. Spiele die Züge aus Sicht der angegebenen Farbe.
 
@@ -215,7 +217,7 @@ Ich entwickle meine Figuren, kämpfe um die Mitte und bringe den König in Siche
 
 [Druckmuster Deck 08](../../public/Deck-08.pdf)
 
-32 Aufgaben + 1 Fantasiekarte · 37 Karten · 82 Übungssterne
+32 Aufgaben + 1 Fantasiekarte · 38 Karten · 82 Übungssterne
 
 Vorkenntnisse · Zugregeln und Rochade　/　Material · Brett und Figuren in der Grundstellung
 
@@ -237,7 +239,7 @@ Ich aktiviere den König, begleite Freibauern und unterscheide Gewinn, Patt und 
 
 [Druckmuster Deck 09](../../public/Deck-09.pdf)
 
-40 Aufgaben + 1 Fantasiekarte · 45 Karten · 107 Übungssterne
+40 Aufgaben + 1 Fantasiekarte · 46 Karten · 107 Übungssterne
 
 Vorkenntnisse · Schach, Patt und Umwandlung　/　Material · Brett, Figuren und vier Plättchen für das Bauernquadrat
 
@@ -261,7 +263,7 @@ Ich vergleiche Pläne, beachte die Antwort der Gegenseite und begründe meine Wa
 
 [Druckmuster Deck 10](../../public/Deck-10.pdf)
 
-40 Aufgaben + 1 Fantasiekarte · 45 Karten · 107 Übungssterne
+40 Aufgaben + 1 Fantasiekarte · 46 Karten · 107 Übungssterne
 
 Vorkenntnisse · Zugregeln, Angriff und Deckung　/　Material · Brett, Figuren und Papier für eine kurze Plan-Skizze
 

@@ -10,8 +10,8 @@ Die Nummern in der Tabelle sind Aufgaben ohne Regel- und Fantasiekarte. Die [Red
 |---|---:|---|
 | [01](../../public/Deck-01.pdf) | 10 | Feld und Startfeld am Bild erkennen. Erst nebeneinander zählen, dann die Reihe benennen. Auf 17 erklärt der Tipp die Diagonale, auf 18 suchen die Kinder ein Nachbarfeld. Auf 21–24 lesen sie Buchstaben und Zahlen zusammen. |
 | [02](../../public/Deck-02.pdf) | 7 | Weiß und Schwarz als Seiten, Partie, Reihe und Grundreihe am Aufbau erläutern. Nach der letzten Figur auf 24 hat die Startstellung einen Namen. Auf 28 zählen die Kinder alle Figuren vor dem ersten Zug. |
-| [03](../../public/Deck-03.pdf#page=33) | 9 | Im aktuellen Deck schlägt der Bauer auf 55 den Springer. Auf 60 greift der Turm den Läufer an. Die eigene Figur im Weg ist schon auf 6 zu sehen. Figurenwert und Tausch werden vor dem Rechnen eingeführt. Die Königskarte setzt Matt und Endspiel nicht mehr voraus. |
-| [04](../../public/Deck-04.pdf#page=3) | 24 | Auf 1 wird der Angriff auf den König zum Schach. Auf 2 stoppt der Läufer den Angriff. Es folgen Fluchtfeld, Deckung und Blockieren, dann Matt, Patt und Remis. Die Kinder führen Rochade, Umwandlung und den Schlag im Vorbeigehen am Brett aus. |
+| [03](../../public/Deck-03.pdf#page=35) | 9 | Im aktuellen Deck schlägt der Bauer auf 55 den Springer. Auf 60 greift der Turm den Läufer an. Die eigene Figur im Weg ist schon auf 6 zu sehen. Figurenwert und Tausch werden vor dem Rechnen eingeführt. Die Königskarte setzt Matt und Endspiel nicht mehr voraus. |
+| [04](../../public/Deck-04.pdf#page=5) | 24 | Auf 1 wird der Angriff auf den König zum Schach. Auf 2 stoppt der Läufer den Angriff. Es folgen Fluchtfeld, Deckung und Blockieren, dann Matt, Patt und Remis. Die Kinder führen Rochade, Umwandlung und den Schlag im Vorbeigehen am Brett aus. |
 | [05](../../public/Deck-05.pdf) | 11 | Beim ersten Angriff steht die bedrohte Figur noch da. Auf 5 erklärt der Rückschlag die Deckung. Ab 7 geht es um fehlenden Schutz, später um Material, Verteidiger und die Redewendung „Die Dame hängt“. |
 | [06](../../public/Deck-06.pdf) | 14 | Doppelangriff und Gabel zuerst am Bauern zeigen. Auf 13–18 lernen die Kinder die Fesselung an König oder Dame kennen, bevor sie auf 24 den Spieß davon unterscheiden. Abzug, Zwischenzug und Opfer mit einer Handlung verbinden. |
 | [07](../../public/Deck-07.pdf) | 10 | Zuerst Schach abwehren und Matt von Patt unterscheiden. Ab 9 erläutert die Zugschrift Figur, Ziel und Zeichen. Ab 25 spielen die Kinder bei Matt in zwei auch die Antwort der Gegenseite. |
@@ -21,7 +21,7 @@ Die Nummern in der Tabelle sind Aufgaben ohne Regel- und Fantasiekarte. Die [Red
 
 ### Der Unterschied zwischen Angriff und Schlag
 
-Auf [Aufgabe 60 in Deck 03](../../public/Deck-03.pdf#page=33) steht der weiße Turm auf a1. Sein Weg zum schwarzen Läufer auf a5 ist frei. Die Dame auf a7 steht dahinter. Solange der Turm nur angreift, bleiben alle drei Figuren stehen. Erst bei einem Schlag verschwindet der Läufer. Diese Karte hat die beständige ID M03-mini-034 und ist mit beiden Beilagen Karte 62 von 82 im Studio. Auf [Aufgabe 1 in Deck 04](../../public/Deck-04.pdf#page=3) greift der Turm den König an. Der König darf nie geschlagen werden.
+Auf [Aufgabe 60 in Deck 03](../../public/Deck-03.pdf#page=35) steht der weiße Turm auf a1. Sein Weg zum schwarzen Läufer auf a5 ist frei. Die Dame auf a7 steht dahinter. Solange der Turm nur angreift, bleiben alle drei Figuren stehen. Erst bei einem Schlag verschwindet der Läufer. Diese Karte hat die beständige ID M03-mini-034 und ist mit beiden Beilagen Karte 62 von 82 im Studio. Auf [Aufgabe 1 in Deck 04](../../public/Deck-04.pdf#page=5) greift der Turm den König an. Der König darf nie geschlagen werden.
 
 ## Prüfung und Grenzen
 

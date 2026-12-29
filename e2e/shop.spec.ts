@@ -16,7 +16,7 @@ test("Suite Shop and demo catalogue work without opening management", async ({
     }),
   });
   await expect(starter).toContainText("49,95 €");
-  await expect(starter).toContainText("252 Karten für 1–8 Spieler ab 5 Jahren");
+  await expect(starter).toContainText("257 Karten für 1–8 Spieler ab 5 Jahren");
   const starterImage = starter.getByRole("img");
   await expect(starterImage).toHaveAttribute(
     "alt",

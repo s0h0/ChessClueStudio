@@ -17,6 +17,10 @@ Die [Redaktionsregeln](CONCEPT.md#redaktion-der-mini-decks) und die [Farblegende
 4. Greift den Begriff in einer anderen Stellung wieder auf. Trennt ähnliche Wörter wie Angriff und Schlag oder Schach und Matt. Erklärt auch Zeichen und Abkürzungen vor der ersten Anwendung. Führt im Test keine neuen Wörter ein.
 5. Haltet die erste Begegnung und die spätere Anwendung im Review fest. Nach einer Umstellung auch die betroffenen Folgekarten prüfen. Ein Glossar oder ein späterer Treffer in der Suche ersetzt die Erklärung auf der Karte nicht.
 
+### Mit einer Bildergeschichte beginnen
+
+Legt die doppelseitige [Geschichtenkarte](../public/ChessClue-Geschichtenkarte-A6.pdf) in jedem Deck direkt hinter die Regelkarte. Drei Szenen pro Seite verbinden Figur, Handlung und wörtlichen Merkspruch. Nutzt die Karte zum Vorlesen und Zeigen, ohne Abfrage oder Punkte. Erklärt neue Wörter wie „schlagen“ auch hier. Die erste Übung jeder Figur muss ohne die Geschichte verständlich sein. Legt die Karte vor dem Zuordnen der Sprüche und vor dem Abschlusstest weg.
+
 ### Zugregeln vor der ersten Anwendung
 
 1. Spielt aus Sicht eines Kindes mit genau den genannten Vorkenntnissen. Lasst die Lösung verdeckt. Schreibt für jede Aufgabe auf, was das Kind entscheiden muss. Welche frühere Erklärung oder welche Stelle auf der Vorderseite hilft dabei? Ein Tipp zum Ablesen der Koordinaten erklärt keine Zugregel.

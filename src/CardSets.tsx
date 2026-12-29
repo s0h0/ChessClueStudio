@@ -18,13 +18,14 @@ export default function CardSets({ actions }: { actions: string[][] }) {
       <p>
         <a href="./Mini-Decks.pdf">Konzept der Mini-Decks (PDF)</a> ·{" "}
         <a href="./ChessClue-Regelkarte-A6.pdf">Regelkarte A6 (PDF)</a> ·{" "}
+        <a href="./ChessClue-Geschichtenkarte-A6.pdf">Geschichtenkarte A6 (PDF)</a> ·{" "}
         <a href="./Regel-und-Fantasiekarten.pdf">
           Alle Regel- und Fantasiekarten (PDF)
         </a>{" "}
         · <a href="./Mini-Decks.pdf#page=9">Lernpass zum Zeichnen</a>
       </p>
       <p>
-        Jedes Deck enthält die gleiche A6-Regelkarte. Druckt beidseitig in
+        Auf die Regelkarte folgt in jedem Deck die Geschichte „Wo ist die Krone?“. Beide Karten haben das Format A6. Druckt beidseitig in
         Originalgröße und wendet an der langen Kante. Die Fantasiekarte liegt
         mitten im Spielstapel. Erzähle oder zeichne deine Idee für einen Punkt.
       </p>
@@ -56,8 +57,8 @@ export default function CardSets({ actions }: { actions: string[][] }) {
       </section>
       <h2>Einzeldecks</h2>
       <p>
-        Die Regelkarte ist die Anleitung. Legt sie neben den Stapel. Die letzten
-        vier Aufgaben bilden den Abschlusstest.
+        Lest die Geschichte gemeinsam und legt beide Karten neben den Stapel.
+        Die Geschichte bringt keine Punkte. Legt sie vor der Zuordnung der Merksprüche und dem Abschlusstest weg.
       </p>
       <div className="sets-grid">
         {sets.map((set) => {
@@ -67,7 +68,7 @@ export default function CardSets({ actions }: { actions: string[][] }) {
               <DeckProduct set={set} />
               <div className="sets-band" style={{ background: set.color }}>
                 <Layers size={19} /> Deck {number}
-                <span>{set.count - 1} Spielkarten + Regelkarte</span>
+                <span>{set.count - 2} Spielkarten + 2 Beilagen</span>
               </div>
               <div className="sets-info">
                 <h3>{title}</h3>

@@ -6,11 +6,13 @@ approved closed-carton image. Scope is one catalogue item, its responsive assets
 and existing inquiry compatibility. No learning data, progress, points, invitations
 or order/payment permissions change.
 
+Integrated upstream `fc4134abbaacfa15ce25deb4a806347eb89d5d98` without dropping changes. Each deck now adds one A6 story card. The existing closed-box image received only the matching 252-to-257 count correction; price and composition are unchanged.
+
 ## Acceptance
 
 - Stable product ID 7, price 4995 cents, alongside the original six offers.
-- Decks 01–05 contain 34 + 34 + 82 + 50 + 42 = 242 cards at this revision;
-  ten additional action cards bring the proposed set to 252 cards.
+- Decks 01–05 contain 35 + 35 + 83 + 51 + 43 = 247 cards at this revision;
+  ten additional action cards bring the proposed set to 257 cards.
 - Describe the larger box, 1–8 players and 5+ marking requested by the owner.
 - Use only the approved single closed-carton visualization, with a visible
   packaging-concept caption and German alt text. No open box or loose contents.
@@ -56,5 +58,5 @@ files and physical fulfilment remain separate work.
 
 | Asset | Bytes | SHA-256 |
 |---|---:|---|
-| starter-set-1536.webp | 117872 | `b96d104b8b0a95bcb0713e7073a533fa3d395d05860ce1b3c3dd59ed144671d1` |
-| starter-set-768.webp | 30282 | `ac8d4934b7ce590a840b72e650d811b3a8c8e578874a4398a970dc8b890ac2be` |
+| starter-set-1536.webp | 98156 | `a852a1d1ec56e6c02bd1236c5ac2075296feb04a31c2ade0f925ee6cff04b9c7` |
+| starter-set-768.webp | 30010 | `29412061b207e9a767701ea46efd3d812e06dae743e7901cc4ca09c39d44997b` |

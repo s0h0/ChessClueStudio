@@ -877,7 +877,7 @@ function App() {
       </section>
     );
   } else if (tab === 4) {
-    const { rows, counts, hasInsert } = printBatch(
+    const { rows, counts, insertCount } = printBatch(
       p,
       printIds ?? [active.id],
       lang,
@@ -917,8 +917,8 @@ function App() {
               <legend>
                 Print order · {counts.length} of {p.decks.length} decks
               </legend>
-              {hasInsert && counts.length > 1 && (
-                <p>Deck counts include matching rules cards. The shared A6 card prints once at the start.</p>
+              {insertCount > 0 && counts.length > 1 && (
+                <p>Deck counts include matching inserts. Each shared A6 card prints once at the start.</p>
               )}
               {p.decks.map(({ id, name }) => {
                 const match = counts.find((d) => d.id === id);
@@ -967,10 +967,10 @@ function App() {
                 ? "Entire deck"
                 : "Selected decks"}{" "}
             · {lang}
-            {hasInsert && (
+            {insertCount > 0 && (
               <>
                 <br />
-                Includes one shared A6 rules card at the start.
+                Shared A6 inserts at the start · {insertCount}
               </>
             )}
           </p>
@@ -998,6 +998,9 @@ function App() {
           <p>
             <a href="./ChessClue-Regelkarte-A6.pdf">
               Mini-Decks · Regelkarte A6 (DE)
+            </a> ·{" "}
+            <a href="./ChessClue-Geschichtenkarte-A6.pdf">
+              Geschichtenkarte A6 (DE)
             </a>
           </p>
           <h2>Layout · millimetres</h2>

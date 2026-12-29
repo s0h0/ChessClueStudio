@@ -10,6 +10,10 @@ Status: proposed design baseline; final visual approval pending.
 
 Use the [approved two-sided A6 artwork](../public/ChessClue-Regelkarte-A6.pdf) for all ten decks. Keep the violet checkerboard header, ChessClue unicorn, six steps and five illustrated modes. The numbered PNGs reproduce the two PDF pages for Studio. The fixed artwork is bound to the text in src/a6Rules.json. Custom text uses the editable typeset layout. The earlier blue layout remains available for legacy projects. The mode and reward icons are from [Font Awesome Free by Fonticons](https://fontawesome.com/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), recoloured for this design.
 
+## Illustrated story insert
+
+The second A6 insert is [Wo ist die Krone?](../public/ChessClue-Geschichtenkarte-A6.pdf). It uses the project unicorn, six illustrations adapted from the approved design with ImageGen, Open Sans and the six sayings from Deck 03. The two 300 dpi JPEGs reproduce the PDF pages. Keep the text in src/a6Story.json and both master formats aligned with the printed artwork. The story is read aloud in picture order.
+
 ## Brand identity
 - Preserve the existing ChessClue logo and purple unicorn mascot as the starting identity. Inventory original assets, exact colors, typography, provenance and usage rights before adopting or modifying them. Do not invent a replacement logo or claim exact brand colors before inspection.
 - Brand character: friendly, intelligent, modern, premium and accessible to children and adults.

@@ -7,7 +7,7 @@
 | Produkt | Zielgruppe | Umfang | Preis |
 |---|---|---|---|
 | **Card Game Basics** | Zu Hause, Schule, Verein | 164 Quizkarten und Regelblatt für die erste gemeinsame Partie. | 29.00 € |
-| **ChessClue Starter Set** | Zu Hause, Schule, Verein | Alle fünf Lernpfade (Decks 01–05) und 10 Aktionskarten in einer großen Aufbewahrungsbox. 252 Karten für 1–8 Spieler ab 5 Jahren. | 49.95 € |
+| **ChessClue Starter Set** | Zu Hause, Schule, Verein | Alle fünf Lernpfade (Decks 01–05) und 10 Aktionskarten in einer großen Aufbewahrungsbox. 257 Karten für 1–8 Spieler ab 5 Jahren. | 49.95 € |
 | **Card Game Advanced** | Zu Hause, Schule, Verein | 100 Karten mit Matt in 1 und Regelblatt für Taktikfans. | 19.00 € |
 | **Card Game Book** | Zu Hause, Schule, Verein | Schachaufgaben in Buchform für gemeinsames Lernen. | 199.00 € |
 | **Onlinezugang** | Zu Hause, Schule, Verein | Monatlicher Zugang zum digitalen Training für Einzelpersonen. | 0.99 € monatlich |

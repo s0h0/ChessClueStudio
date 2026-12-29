@@ -26,7 +26,7 @@ export const shopImages: Record<
   7: {
     src: starter,
     small: starterSmall,
-    alt: "ChessClue Starter Set: geschlossener violetter Karton mit Einhorn für alle fünf Lernpfade, 10 Aktionskarten und insgesamt 252 Karten; 1–8 Spieler, ab 5 Jahren.",
+    alt: "ChessClue Starter Set: geschlossener violetter Karton mit Einhorn für alle fünf Lernpfade, 10 Aktionskarten und insgesamt 257 Karten; 1–8 Spieler, ab 5 Jahren.",
     caption:
       "Produktvisualisierung · Verpackungsentwurf. Gezeigt wird nur der geschlossene Karton.",
   },

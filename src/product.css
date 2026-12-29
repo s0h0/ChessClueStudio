@@ -736,7 +736,7 @@ header .logo {
   flex-basis: 100%;
 }
 .pool-panel .retry-cards{margin-bottom:16px}
-#regeln #proberunde{display:grid;grid-template-columns:42% 1fr;align-items:center;margin:32px 0;padding:0;background:#f0ecfb;border:0;border-radius:28px;overflow:hidden}
+#regeln #proberunde,.card-game #proberunde{display:grid;grid-template-columns:42% 1fr;align-items:center;margin:32px 0;padding:0;background:#f0ecfb;border:0;border-radius:28px;overflow:hidden}
 .practice-table{display:grid;place-items:center;align-self:stretch;background:radial-gradient(ellipse at center,#287e71,#124942);padding:36px 0}
 .practice-face{width:min(72%,265px);border-radius:5%;overflow:hidden;box-shadow:0 3px #d5cced,0 6px white,0 19px 30px #002b29a8;animation:turn-card .32s ease-out}
 .practice-face svg{display:block;width:100%;height:auto}
@@ -753,7 +753,7 @@ header .logo {
 .practice-pass{grid-column:1/-1}
 #proberunde [role=status]:not(:empty){margin-top:12px;font-weight:bold;color:#77350e}
 @media(max-width:750px){
- #regeln #proberunde{grid-template-columns:1fr;scroll-margin:4px}
+ #regeln #proberunde,.card-game #proberunde{grid-template-columns:1fr;scroll-margin:4px}
  .practice-table{padding:15px 0 21px}
  .practice-face{width:clamp(158px,23vh,195px)}
  .practice-copy{padding:18px 5%;font-size:15px}
@@ -1134,3 +1134,294 @@ header .logo {
 .shop-info .steps{grid-template-columns:1fr}
 .shop-info fieldset{min-width:0;padding:0;border:0}
 .online .pool-match>.controls .sent{flex-wrap:wrap;min-width:0;overflow-wrap:anywhere}
+/* Physical card games */
+.card-game {
+  padding: clamp(22px, 4vw, 56px) 0 64px;
+  container-type: inline-size;
+}
+.card-game > section {
+  margin-top: 54px;
+  outline: none;
+}
+.card-game small,
+.cg-facts,
+.cg-link,
+.cg-check,
+.cg-buttons,
+.cg-gallery > div,
+.cg-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cg-hero,
+.cg-decks,
+.cg-map,
+.cg-mate {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 42% 54%;
+  gap: 4%;
+}
+.cg-hero h1 {
+  font-size: clamp(46px, 7.3cqw, 82px);
+  letter-spacing: -0.065em;
+  line-height: 0.98;
+  margin: 24px 0;
+}
+.cg-hero h1 span,
+.cg-link,
+.cg-check svg,
+.cg-facts svg,
+.cg-note a {
+  color: #6439ab;
+}
+.cg-hero p {
+  color: #544f62;
+  font-size: clamp(16px, 1.8cqw, 20px);
+}
+.cg-facts {
+  font-size: 14px;
+  font-weight: bold;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin: 24px 0;
+}
+.cg-facts svg:nth-child(2) {
+  margin-left: 10px;
+}
+.cg-buttons,
+.cg-nav {
+  flex-wrap: wrap;
+}
+.cg-buttons button {
+  gap: 8px;
+  padding: 11px 17px;
+}
+.cg-gallery {
+  position: relative;
+  background: #e6dcef;
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: 0 16px 36px #34224514;
+}
+.cg-gallery img,
+.cg-decks img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.5;
+}
+.cg-gallery > div {
+  padding: 12px 18px;
+  background: white;
+  font-size: 14px;
+  font-weight: bold;
+}
+.cg-gallery span {
+  margin-right: auto;
+}
+.cg-gallery button {
+  padding: 7px;
+  min-height: 40px;
+}
+.cg-nav {
+  margin-top: 38px;
+  border-block: 1px solid #ded9e4;
+  justify-content: center;
+  gap: 3vw;
+  padding: 9px 0;
+}
+.cg-nav button {
+  background: none;
+  border: none;
+  color: #593099;
+}
+.cg-nav svg {
+  width: 17px;
+}
+.cg-decks,
+.cg-map {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+  margin-top: 28px;
+}
+.cg-decks > div,
+.cg-map > div {
+  border-radius: 22px;
+  overflow: hidden;
+  background: white;
+  border: 1px solid #e6e1ea;
+}
+.cg-decks > div > div,
+.cg-map > div {
+  padding: clamp(18px, 3cqw, 32px);
+}
+.cg-decks h3,
+.cg-map h3 {
+  margin: 14px 0;
+  font-size: clamp(22px, 3cqw, 32px);
+}
+.cg-check {
+  margin: 8px 0;
+}
+.cg-check svg {
+  flex: none;
+}
+.cg-decks button {
+  display: inline-flex;
+  margin: 18px 14px 0 0;
+  vertical-align: middle;
+}
+.cg-decks strong {
+  display: inline-block;
+  margin-top: 18px;
+  vertical-align: middle;
+}
+.cg-note {
+  font-size: 14px;
+  max-width: none;
+  color: #595467;
+}
+.cg-mate,
+.cg-rules {
+  background: #f0ecfb;
+  border-radius: 24px;
+  margin-top: 24px;
+  padding: 4%;
+}
+.cg-mate {
+  grid-template-columns: 48% 48%;
+}
+.cg-mate h3 {
+  margin-top: 16px;
+}
+.cg-rules p {
+  font-size: 18px;
+  max-width: 76ch;
+  min-height: 5em;
+}
+.cg-buttons button[aria-pressed="true"] {
+  color: white;
+  background: #58309b;
+}
+.card-game details {
+  border-bottom: 1px solid #ded9e4;
+  padding: 18px 0;
+}
+.cg-link {
+  margin-top: 22px;
+  width: fit-content;
+}
+.cg-map {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+.cg-map > div {
+  --tone: #6334aa;
+  --wash: #efe7ff;
+  padding: 22px;
+}
+.cg-map > div:nth-child(3n + 2) {
+  --tone: #106557;
+  --wash: #dcf6ef;
+}
+.cg-map > div:nth-child(3n) {
+  --tone: #913f17;
+  --wash: #ffe8ce;
+}
+.cg-map svg {
+  padding: 10px;
+  box-sizing: content-box;
+  border-radius: 14px;
+  background: var(--wash);
+  color: var(--tone);
+}
+.cg-map small {
+  float: right;
+  color: var(--tone);
+}
+.cg-map h3 {
+  font-size: 22px;
+}
+.cg-map p {
+  margin-bottom: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cg-gallery img,
+  .cg-rules p,
+  .cg-mate {
+    animation: cg-enter 0.38s ease-out;
+  }
+  @keyframes cg-enter {
+    from {
+      opacity: 0.35;
+      transform: translateY(8px);
+    }
+  }
+}
+@container (max-width:850px) {
+  .cg-hero,
+  .cg-mate {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .cg-hero h1 br {
+    display: none;
+  }
+  .cg-hero h1 span:before {
+    content: " ";
+  }
+  .cg-map {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (max-width:600px) {
+  .cg-map,
+  .cg-decks {
+    grid-template-columns: 1fr;
+  }
+  .cg-hero h1 br {
+    display: block;
+  }
+  .cg-hero h1 span:before {
+    content: "";
+  }
+  .cg-hero h1 {
+    font-size: clamp(45px, 13cqw, 64px);
+    margin: 16px 0;
+  }
+  .cg-buttons button,
+  .cg-nav button {
+    padding: 9px 12px;
+    font-size: 14px;
+  }
+  .cg-gallery > div {
+    padding: 10px;
+    font-size: 12px;
+    gap: 5px;
+  }
+  .cg-nav,
+  .cg-buttons {
+    gap: 6px;
+  }
+  .cg-nav button {
+    padding: 5px;
+    gap: 4px;
+    font-size: 13px;
+  }
+  .cg-facts {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .card-game > section {
+    margin-top: 36px;
+  }
+  .cg-mate,
+  .cg-rules {
+    padding: 16px;
+  }
+}
+.game-app:not(.embedded) > header {
+  flex-wrap: wrap;
+}

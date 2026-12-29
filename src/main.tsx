@@ -1201,9 +1201,14 @@ function App() {
           className={expanded ? "expanded" : ""}
         >
           {menu.map(([href, label], i) => {
-            const Icon = [GraduationCap, Gamepad2, Bot, BookOpen, ShoppingBag][
-              i
-            ];
+            const Icon = [
+              GraduationCap,
+              Gamepad2,
+              Bot,
+              Layers,
+              BookOpen,
+              ShoppingBag,
+            ][i];
             return (
               <a
                 key={href}

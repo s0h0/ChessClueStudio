@@ -1,5 +1,9 @@
 # Release notes
 
+## Card Game
+
+The German Card Game page at `#kartenspiele` compares the two shop drafts and offers two practice formats, a rules walkthrough and an overview of M01–M08 plus knowledge. Local preview pending trainer review.
+
 ## M01 · Einstieg
 
 The first 32 bilingual exercises now teach one beginner skill at a time. Select M01 · Start for 24 cards with the same rewards. Each fourth Foundations card is a checkpoint. Existing book projects referencing revised IDs need a selection review. The previous edition remains a separate [archive](docs/archive/M01-original.json).

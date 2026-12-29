@@ -1,4 +1,6 @@
 # Scoring and mixed-skill gameplay
+A mini-deck creative card earns exactly one point for sharing an idea by speaking or drawing. It has no answer key and does not count towards the final test.
+
 Status: owner requirement; proposed rules pending playtest.
 Legacy evidence: CardController.cs maps CSV Difficulty directly to CardData.Points; home.component.html renders 1–5 bulb icons using points thresholds. MASTER distribution 1:50, 2:51, 3:40, 4:18, 5:10 (394 total points). Preserve these values on migration. No separate points column. Legacy gameplay rules not fully verified.
 Canonical JSON separates difficulty (1–5), instructionalStage, and rewardPoints (positive integer; default legacy value equals difficulty). Preserve original source difficulty and scoring provenance; allow explicit reviewed reward overrides. Print points prominently as numeral plus optional icons, consistently on both sides, distinct from semantic hint colors. 

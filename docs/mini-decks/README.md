@@ -8,7 +8,7 @@ Ein Mini-Deck vermittelt genau ein Lernziel. Jedes Deck kann einzeln oder als Te
 
 ### Ausstattung
 
-Jede Schachtel enthält 32, 40 oder 48 Aufgaben und vier Zusatzkarten. Zwei erklären Ziel, Material und Spiel. Dazu kommen Lernpass und Urkunde. Insgesamt sind es 408 Aufgaben, 40 Zusatzkarten und 896 gestaltete Seiten. Eine gemeinsame Farblegende gehört als Beileger in jede Schachtel.
+Zu den 32, 40 oder 48 Aufgaben eines Decks kommen eine Fantasiekarte und vier Zusatzkarten für Lernziel, Anleitung, Lernpass und Urkunde. Eine Farblegende liegt jeder Schachtel bei. Der öffentliche Stand enthält 408 Aufgaben und die Fantasiekarte für Deck 01. Die weiteren neun Fantasiekarten sind geplant.
 
 Actioncards liegen ausschließlich dem Komplettset als eigener Stapel bei. Die vier Zusatzkarten jedes Einzeldecks bleiben davon unberührt.
 
@@ -22,7 +22,7 @@ Vorne stehen Kennung, Thema, Aktionswort, Punkte oder Testzeichen und ein kurzer
 
 ### Vom Entdecken zum Anwenden
 
-Jedes Unterthema hat vier Aufgaben. Kinder zeigen Felder, bauen Stellungen nach, merken sich Figuren, suchen Fehler, verfolgen Wege oder spielen im Wechsel. Es folgen zwei Quizfragen mit je drei Möglichkeiten, zwei Fragen zum Schachwissen und vier Testaufgaben. Jede Frage ohne Diagramm hat Antwortmöglichkeiten, auch außerhalb des Quiz. Bei Bildfragen können Kinder zwischen zwei Brettern oder drei unterschiedlich gefärbten und gezeichneten Pfeilen wählen. Jedes Deck bekommt eine offene Fantasiefrage mit passendem Diagramm, etwa auf dem Lernpass. Sie bleibt ohne Wertung. Siehe [Redaktionsvorgaben](../CONCEPT.md#redaktion-der-mini-decks). Spaß und Wissen zählen zur Übung.
+Jedes Unterthema hat vier Aufgaben. Kinder zeigen Felder, bauen Stellungen nach, merken sich Figuren, suchen Fehler, verfolgen Wege oder spielen im Wechsel. Es folgen zwei Quizfragen mit je drei Möglichkeiten, zwei Fragen zum Schachwissen und vier Testaufgaben. Jede geschlossene Frage ohne Diagramm hat Antwortmöglichkeiten, auch außerhalb des Quiz. Bei Bildfragen können Kinder zwischen zwei Brettern oder drei unterschiedlich gefärbten und gezeichneten Pfeilen wählen. Vor den vier Testkarten kommt eine eigene Fantasiekarte zum Deckthema. Wer eine eigene Idee erzählt oder zeichnet, erhält dafür einmalig 1 Punkt. Jede Idee zählt. Es gibt keine Musterlösung und keine Antwortvorgaben. Das Bild auf der Rückseite dient als Anregung. Siehe [Redaktionsvorgaben](../CONCEPT.md#redaktion-der-mini-decks). Spaß und Wissen zählen zur Übung.
 
 ### Druckmuster
 
@@ -34,7 +34,7 @@ Das [Druckmuster für Deck 01](../../public/Deck-01.pdf) und der [Lernpass auf S
 
 Ich richte das Brett aus und finde Felder nach ihrem Namen.
 
-32 Aufgaben · 36 Karten · 81 Übungssterne
+32 Aufgaben + 1 Fantasiekarte · 37 Karten · 82 Übungssterne
 
 Vorkenntnisse · Keine　/　Material · Ein Brett mit Buchstaben und Zahlen, zwei Spielsteine
 
@@ -45,6 +45,7 @@ Vorkenntnisse · Keine　/　Material · Ein Brett mit Buchstaben und Zahlen, zw
 - Diagonalen
 - Buchstaben und Zahlen
 - Spaß und Wissen
+- Fantasiekarte · Mein Traumschachbrett
 - Abschluss
 
 Formen · Schau, Zeige, Zähle, Lege, Mach vor, Fehlerjagd, Partner, Spur, Vergleiche, Lies, Entdecke, Schatzsuche, Quiz, Wissen
@@ -250,7 +251,7 @@ Vier Karten desselben Themas genügen für eine Runde. Erst zeigen, sagen, zeich
 
 ### Lernpass
 
-Pro selbstständig gelöster Übung gibt es einmalig 1 bis 5 Sterne. Die Sterne sind eine Belohnung und kein Schwierigkeitsgrad. Wer Hilfe brauchte, legt die Karte auf den Wiederholungsstapel. Bereits verdiente Sterne bleiben erhalten. Im Lernpass werden bearbeitete Themen abgehakt.
+Pro selbstständig gelöster Übung gibt es einmalig 1 bis 5 Sterne. Die Sterne sind eine Belohnung und kein Schwierigkeitsgrad. Wer Hilfe brauchte, legt die Karte auf den Wiederholungsstapel. Bereits verdiente Sterne bleiben erhalten. Im Lernpass werden bearbeitete Themen abgehakt. Die Zeichnung zur Fantasiekarte bringt keinen zweiten Punkt.
 
 ### Vier Aufgaben ohne Hilfe
 

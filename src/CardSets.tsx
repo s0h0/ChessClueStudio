@@ -18,7 +18,11 @@ export default function CardSets({ actions }: { actions: string[][] }) {
       <p>
         <a href="./Mini-Decks.pdf">Konzept der Mini-Decks (PDF)</a> ·{" "}
         <a href="./Deck-01.pdf">Deck 01 als Druckmuster (PDF)</a> ·{" "}
-        <a href="./Mini-Decks.pdf#page=9">Lernpass für Deck 01 mit Fantasiefrage</a>
+        <a href="./Mini-Decks.pdf#page=9">Lernpass zum Zeichnen</a>
+      </p>
+      <p>
+        Deck 01 enthält eine Fantasiekarte. Wer sein Traumschachbrett beschreibt
+        oder zeichnet, bekommt einen Punkt.
       </p>
       <section className="sets-package">
         <DeckProduct />

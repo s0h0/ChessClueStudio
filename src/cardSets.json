@@ -5,7 +5,7 @@
     "color": "#006e68",
     "target": "Ich richte das Brett aus und finde Felder nach ihrem Namen.",
     "required": "Keine",
-    "count": 32,
+    "count": 33,
     "topics": [
       "Hell und dunkel",
       "Brett ausrichten",
@@ -14,6 +14,7 @@
       "Diagonalen",
       "Buchstaben und Zahlen",
       "Spaß und Wissen",
+      "Fantasiekarte",
       "Abschluss"
     ]
   },

@@ -1,6 +1,6 @@
 # Deck 01 · Entdecke das Schachbrett
 
-Redaktionsstand der 32 Aufgaben im [öffentlichen Master](../../public/ChessClueMaster.json). Die [Gestaltungsregeln](../CONCEPT.md#redaktion-der-mini-decks) gelten für die Serie. Das [Duplexmuster](../../public/Deck-01.pdf) enthält die 32 Aufgaben. Die Legende und die offene Fantasiefrage stehen im [Konzept mit Lernpass](../../public/Mini-Decks.pdf) auf Seite 8 und 9.
+Redaktionsstand der 32 Aufgaben im [öffentlichen Master](../../public/ChessClueMaster.json). Die [Gestaltungsregeln](../CONCEPT.md#redaktion-der-mini-decks) gelten für die Serie. Das [Duplexmuster](../../public/Deck-01.pdf) enthält 32 Aufgaben und eine Fantasiekarte. Die Legende und die Zeichenfläche stehen im [Konzept mit Lernpass](../../public/Mini-Decks.pdf) auf Seite 8 und 9.
 
 ## Lernfolge und Änderungen
 
@@ -8,7 +8,7 @@ Die ersten vier Aufgaben führen die Feldfarben ohne Koordinaten ein. Die blau g
 
 Die Wege auf 009 bis 020 bleiben ohne Koordinaten lösbar. Gelbe Rahmen markieren mögliche Ziele bei 011, 015 und 018. Auf 017 lassen sich die Pfeile über Buchstaben, Farben und Linienarten unterscheiden. 021 zeigt, wo man den Buchstaben einer Linie abliest. Danach folgen Reihe, Schnittpunkt und Feldname. Die zwei Wissensfragen gehören zur Übung. Für 028 bleibt der [Geschichtsbeleg](https://www.britannica.com/topic/chess/History) im Master erhalten.
 
-Bei 029 ist die richtige Seite gegenüber 005 vertauscht. Hier fehlt der Tipp absichtlich. 030 prüft die Richtung, 031 und 032 prüfen die Zuordnung zwischen Feld und Namen in beiden Richtungen. Der Test bleibt eine Stichprobe. Punkte, Lernziele, Reihenfolge und die übrigen 376 Datensätze bleiben unverändert.
+Bei 029 ist die richtige Seite gegenüber 005 vertauscht. Hier fehlt der Tipp absichtlich. 030 prüft die Richtung, 031 und 032 prüfen die Zuordnung zwischen Feld und Namen in beiden Richtungen. Der Test bleibt eine Stichprobe. Die 32 Aufgaben behalten ihre Wertung und relative Reihenfolge. Die übrigen 376 Datensätze bleiben unverändert.
 
 ### Hell und dunkel
 
@@ -73,6 +73,10 @@ Bei 029 ist die richtige Seite gegenüber 005 vertauscht. Hier fehlt der Tipp ab
 | 027 | Wie viele Felder hat ein Schachbrett? · A 16 Felder · B 32 Felder · C 64 Felder | C · Das Schachbrett hat **64** Felder. Acht Reihen mit je acht Feldern ergeben 64. |
 | 028 | Wo spielte man vermutlich Chaturanga, einen Vorläufer des Schachs? · A Im heutigen Indien · B Im heutigen Italien · C Im heutigen Schweden | A · Man spielte es im heutigen **Indien**. Auf dem Weg in andere Länder veränderten sich die Spielregeln. |
 
+### Fantasiekarte · Position 29
+
+„Wie sieht dein Traumschachbrett aus? Woraus würdest du die hellen und die dunklen Felder machen?“ Eine eigene Idee in Worten oder als Zeichnung bringt einmalig einen Punkt. Das Bonbonbrett auf der Rückseite ist ein Beispiel. Es hat acht Reihen mit abwechselnd hellen und roten Bonbons und ein helles Feld rechts unten. Die offene Aufgabe greift die bekannten Feldfarben auf. Sie setzt keine weiteren Regeln voraus und verändert die vier Testaufgaben nicht. Die folgenden Nummern sind die stabilen Kartenkennungen.
+
 ### Abschluss
 
 | Nr. | Vorne | Hinten |
@@ -84,4 +88,8 @@ Bei 029 ist die richtige Seite gegenüber 005 vertauscht. Hier fehlt der Tipp ab
 
 ## Prüfung
 
-Vier unabhängige KI-Prüfungen deckten Schach, Architektur, Bedienbarkeit und Qualitätssicherung ab. Die Prüfung der PDF-Ausgabe zeigte einen Schriftfehler im neuen Absatz auf Seite 1. Der Text verwendet jetzt eine eigene Schriftressource. Die unabhängige Nachprüfung bestätigte die Korrektur. Ein Regressionstest prüft die Textextraktion auf Seite 1, 8 und 9. Die Kartenansicht wurde in Chromium auf Überlauf, Hervorhebungen, Bildwahl und Tipps geprüft. Der Duplexexport umfasst 16 A4-Seiten. Die technische Referenz für den öffentlichen Didaktikcheck wurde nach Prüfung der geänderten Rahmen und Legendentexte aktualisiert. Die sonstigen Fingerabdrücke blieben gleich. Der Check bewertet den Lernpool. Er ersetzt keine Trainerprüfung der Mini-Decks. Erprobung mit Kindern, Screenreader-Praxistest und physische Druckabnahme bleiben offen.
+Vier unabhängige KI-Prüfungen deckten Schach, Architektur, Bedienbarkeit und Qualitätssicherung ab. Die Prüfung der PDF-Ausgabe zeigte einen Schriftfehler im neuen Absatz auf Seite 1. Der Text verwendet jetzt eine eigene Schriftressource. Die unabhängige Nachprüfung bestätigte die Korrektur. Ein Regressionstest prüft die Textextraktion auf Seite 1, 8 und 9. Die Kartenansicht wurde in Chromium auf Überlauf, Hervorhebungen, Bildwahl und Tipps geprüft. Der Duplexexport umfasst 18 A4-Seiten. Die technische Referenz für den öffentlichen Didaktikcheck wurde nach Prüfung der geänderten Rahmen und Legendentexte aktualisiert. Die sonstigen Fingerabdrücke blieben gleich. Der Check bewertet den Lernpool. Er ersetzt keine Trainerprüfung der Mini-Decks. Erprobung mit Kindern, Screenreader-Praxistest und physische Druckabnahme bleiben offen.
+
+## Nachprüfung der Fantasiekarte
+
+Vier unabhängige KI-Prüfungen ergaben keine blockierenden Befunde. Die Felder des Bonbonbretts, die Bildpaarung auf den Seiten 15 und 16, der Punktwert, die fehlende Musterlösung und die Position vor dem Abschlusstest wurden geprüft. JSON und XML enthalten dasselbe eingebettete JPEG. 29 gezielte Unit-Tests, Chromium und der Didaktikcheck bestanden. Die technische Referenz wurde für die Erweiterung des Kartenmodells um `creative` aktualisiert. Die Lerninhalte der Academy blieben unverändert. Die Freigabe betrifft die Kartenansicht und den Kartenexport. Der separate Buchexport unterstützt diese Bildkarte nicht.

@@ -8,16 +8,17 @@ Die [Kartenansicht](https://s0h0.github.io/ChessClueStudio/#admin) zeigt beide S
 
 ### Redaktion der Mini-Decks
 
-Der [Review von Deck 01](reviews/deck-01.md) ist in den [32 Karten](../public/Deck-01.pdf) und im [Konzept mit Lernpass](../public/Mini-Decks.pdf) umgesetzt. Die folgenden Vorgaben gelten für die Serie.
+Der [Review von Deck 01](reviews/deck-01.md) ist in den [33 Karten](../public/Deck-01.pdf) und im [Konzept mit Lernpass](../public/Mini-Decks.pdf) umgesetzt. Die folgenden Vorgaben gelten für die Serie.
 
 - Kurze Fragen in gesprochener Sprache stellen. Fachbegriffe am Brett einführen. Eine Linie verläuft senkrecht, eine Reihe waagerecht. Auf einer Diagonale berühren sich aufeinanderfolgende Felder nur an einer Ecke. Die Rückseite nennt zuerst die Lösung und erklärt dann, woran man sie erkennt.
-- Jede Frage ohne Diagramm bekommt eine Auswahl mit genau einer richtigen Antwort. Falsche Antworten greifen typische Verwechslungen auf. Mit Diagramm dürfen die Kinder auch zeigen, legen, vergleichen oder einen Weg verfolgen.
+- Jede geschlossene Frage ohne Diagramm bekommt eine Auswahl mit genau einer richtigen Antwort. Falsche Antworten greifen typische Verwechslungen auf. Mit Diagramm dürfen die Kinder auch zeigen, legen, vergleichen oder einen Weg verfolgen.
 - Bei einer Bildauswahl stehen zwei Bretter A und B nebeneinander. Für den Vergleich von Linie, Reihe und Diagonale zeigt ein Brett drei verschiedenfarbige Pfeile mit unterschiedlichen Stricharten. Beispiel für Deck 01 ist die Frage „Welcher Pfeil verläuft auf einer Diagonale?“
 - Startfelder und Felder zum Betrachten bekommen einen eckigen, blau gestrichelten Rahmen. Zur Wahl stehende Felder sind durchgehend gelb mit dunkler Kontur umrandet. Die ursprüngliche Feldfarbe bleibt sichtbar. Keine Kreise oder Ringe als Feldmarkierung verwenden.
 - Die Antwort ist ein kurzer Satz in normaler Schrift ohne Unterstreichung. Nur das Lösungswort oder die kürzeste notwendige Wortgruppe ist fett und grün (`correct`, #087044). Violette Pfeile zeigen den Lösungsweg.
 - Bei der Brettwahl bleibt A auf beiden Seiten blau und B orange, auch im Antwortsatz. Ein grüner Rahmen kennzeichnet das gesamte richtige Brett. Der grüne Haken zeigt das entscheidende Feld.
 - Bei neuen Aufgaben erklärt ein sichtbarer Tipp, worauf Kinder achten sollen, etwa auf die helle Ecke rechts unten oder den Buchstaben unter der Linie. Im Abschlusstest entfällt der Tipp. Räumliche Antworten mit einem Diagramm veranschaulichen. Pro Aufgabe nur einen neuen Denkschritt verlangen.
-- Jedes Deck erhält eine offene Fantasiefrage zum eigenen Thema mit einem passenden Diagramm. Auf dem Lernpass von Deck 01 steht neben dem leeren Brett die Frage „Wie sieht dein Traumschachbrett aus? Woraus würdest du die hellen und die dunklen Felder machen?“ Die Frage zählt weder für die Sterne noch für den Abschlusstest.
+- **Eine Fantasiekarte pro Deck.** Sie gehört als eigene Karte zum Thema direkt vor die vier Abschlussaufgaben. Wer eine eigene Idee erzählt oder zeichnet, erhält einmalig **1 Punkt**. Es gibt keine richtige oder falsche Antwort und keine Auswahlmöglichkeiten. Die Rückseite zeigt eine mögliche Idee als Bild, ohne Lösungshaken. Die Karte zählt zur Übung und bleibt außerhalb des Tests. Der Lernpass bietet Platz zum Zeichnen und bringt keinen zweiten Punkt.
+- Deck 01 fragt „Wie sieht dein Traumschachbrett aus? Woraus würdest du die hellen und die dunklen Felder machen?“ Die Rückseite zeigt ein Brett aus 64 Bonbons. Für Deck 02 bis 10 ist jeweils ein eigenes Motiv vorgesehen.
 - **Actioncards sind ausschließlich im Komplettset enthalten.** Sie liegen als eigener Stapel bei. Jedes Einzeldeck ist ohne sie spielbar.
 
 [Business Case · Produkte und Dienstleistungen für Endkunden, Schulen und Vereine](BUSINESS_CASE.md)

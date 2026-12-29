@@ -53,6 +53,7 @@ export const kinds = [
   "image",
   "multi",
   "knowledge",
+  "creative",
   "action",
 ] as const;
 export const effects = [
@@ -445,6 +446,20 @@ export function issues(c: Card, p: Project) {
     fail("Complete action rules");
   if (c.kind === "knowledge" && !/^https?:\/\/[^\s.]+\.\S+/.test(c.source))
     fail("Add a verifiable source URL");
+  if (c.kind === "creative") {
+    if (c.editions.some((e) => e.points !== 1))
+      fail("Creative cards award one point");
+    if (
+      Object.values(c.answer).some((a) => a.trim()) ||
+      c.options.length ||
+      c.move ||
+      c.learning ||
+      c.back.length ||
+      c.solutionVisual
+    )
+      fail("Creative cards have no correct answer");
+    if (!c.reverse) fail("Add an example image on the back");
+  }
   if (c.kind === "image" && !c.picture && !c.visual)
     fail("Attach a front image");
   if (
@@ -477,7 +492,7 @@ export function issues(c: Card, p: Project) {
   for (const l of p.languages) {
     const fields = [
       c.question,
-      c.answer,
+      ...(c.kind === "creative" ? [] : [c.answer]),
       ...(c.action || (c.legacy?.QuestionType && !c.explanation[l])
         ? []
         : [c.explanation]),

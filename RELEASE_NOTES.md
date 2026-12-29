@@ -1,5 +1,9 @@
 # Release notes
 
+## Deck 01 · Mein Traumschachbrett
+
+Karte 29 lädt zum Erzählen oder Zeichnen ein. Eine eigene Idee bringt einen Punkt. Die Rückseite zeigt ein Schachbrett aus Bonbons. Die vier Testkarten folgen unverändert. Der [Lernpass](public/Mini-Decks.pdf#page=9) bietet Platz für dieselbe Idee.
+
 ## Worksheets · 2026-12-29
 
 The new **Arbeitsblätter** menu previews and downloads five A4 pages for “Entdecke das Schachbrett”, plus separate solutions and an eight-slide teacher/parent presentation. The monochrome-first worksheets share a reusable discover/practise/explain structure. [Concept and authoring guidelines](docs/WORKSHEET_GUIDELINES.md) document future topic packs; topics 02–10 are explicitly in preparation. This teaching preview does not write learning progress or game points. Child trials and physical print approval remain pending.

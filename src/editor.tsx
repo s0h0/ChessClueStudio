@@ -61,19 +61,25 @@ export function Editor({
         </h2>
         <details open={!review}>
           <summary>Content · {lang.toUpperCase()}</summary>
-          {(["question", "answer", "explanation"] as const).map((k, i) => (
-            <Field
-              key={k}
-              label={
-                (c.action
-                  ? ["Title", "Effect", "Additional rules"]
-                  : ["Question", "Answer", "Explanation"])[i]
-              }
-              area
-              value={c[k][lang] || ""}
-              edit={(v) => change((d) => (d[k][lang] = v))}
-            />
-          ))}
+          {(["question", "answer", "explanation"] as const)
+            .filter((k) => c.kind !== "creative" || k !== "answer")
+            .map((k, i) => (
+              <Field
+                key={k}
+                label={
+                  c.kind === "creative"
+                    ? k === "question"
+                      ? "Creative prompt"
+                      : "Example caption"
+                    : (c.action
+                        ? ["Title", "Effect", "Additional rules"]
+                        : ["Question", "Answer", "Explanation"])[i]
+                }
+                area
+                value={c[k][lang] || ""}
+                edit={(v) => change((d) => (d[k][lang] = v))}
+              />
+            ))}
           <small>
             Style spans with [focus|text]. Use the same roles across
             translations.
@@ -119,15 +125,22 @@ export function Editor({
                   </button>
                 </div>
               ))}
-              <button
-                onClick={() =>
-                  change((d) =>
-                    d.options.push({ id: uid(), text: {}, correct: false }),
-                  )
-                }
-              >
-                + Choice
-              </button>
+              {c.kind === "creative" ? (
+                <p>
+                  One point for sharing an idea. Add a back image as
+                  inspiration.
+                </p>
+              ) : (
+                <button
+                  onClick={() =>
+                    change((d) =>
+                      d.options.push({ id: uid(), text: {}, correct: false }),
+                    )
+                  }
+                >
+                  + Choice
+                </button>
+              )}
               {c.hints.map((h, i) => (
                 <div className="row" key={i}>
                   <Field
@@ -317,7 +330,11 @@ export function Editor({
                       <Field
                         key={k}
                         label={"Deck " + k}
-                        options={ratings}
+                        options={
+                          c.kind === "creative" && k === "points"
+                            ? [1]
+                            : ratings
+                        }
                         value={c.editions[i][k]!}
                         edit={(v) => change((a) => (a.editions[i][k] = +v))}
                       />

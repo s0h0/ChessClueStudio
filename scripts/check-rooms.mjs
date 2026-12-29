@@ -52,7 +52,7 @@ try {
   }
   async function dropDirectory() {
     await host.evaluate(() => window.directory.close());
-    await host.getByText(/Einladungen kurz pausiert/).waitFor();
+    await host.getByText(/Einladungen pausiert/).waitFor();
     console.log(
       "Host signaling interrupted",
       (await host.locator(".match").count()) ? "during round" : "before join",
@@ -115,6 +115,8 @@ try {
   if (process.env.SIGNAL_DROP) {
     await dropDirectory();
     assert.equal(await host.locator(".lobby-step").count(), 0);
+    await host.locator(".lobby-step").waitFor({ timeout: 30000 });
+    assert.equal(await host.locator(".invite strong").innerText(), code);
   }
   await btn(guest, "Raum beitreten").click();
   if (mode === "Turnier") {

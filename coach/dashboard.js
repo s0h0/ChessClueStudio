@@ -1,5 +1,5 @@
 import { renderGame, showTrend } from "./cockpit.js";
-import { ownMoves, renderOverview } from "./report.js";
+import { ownMoves, renderOverview, suggestions } from "./report.js";
 import { coachXp } from "../src/learning/coachXp.ts";
 import {
   data,
@@ -226,30 +226,24 @@ export function dashboard({
       }),
     );
     $("profile").replaceChildren();
-    $("profile").hidden = !data.summary.length;
-    for (const s of data.summary) {
+    for (const s of suggestions(data.summary)) {
       const { add } = panel(
         $("profile"),
         title(s.kind) + " · " + s.advice,
-        s.total +
-          (s.total === 1 ? " Chance · " : " Chancen · ") +
-          s.independent +
-          " selbstständig · " +
-          s.assisted +
-          " mit Hilfe · " +
-          s.misses +
-          " verpasst",
+        s.tip ??
+          s.total +
+            (s.total === 1 ? " Chance · " : " Chancen · ") +
+            s.independent +
+            " selbstständig · " +
+            s.assisted +
+            " mit Hilfe · " +
+            s.misses +
+            " verpasst",
       );
-      add("Trainieren", () => exercise(s.kind, "1"));
+      add("Üben · " + title(s.kind), () => exercise(s.kind, "1"));
     }
     renderOverview(data);
     showTrend(data, choose);
-    const next = data.summary[0];
-    $("recommend").hidden = !next;
-    if (next) {
-      $("recommend").textContent = "Jetzt üben · " + title(next.kind) + " →";
-      $("recommend").onclick = () => exercise(next.kind, "1");
-    }
     const sorted = [...data.reports].sort((a, b) => b.date - a.date);
     $("latest").hidden = data.jobs.length > 0;
     $("pickLabel").hidden = !sorted.length || data.jobs.length > 0;

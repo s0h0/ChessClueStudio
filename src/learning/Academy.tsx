@@ -3,7 +3,7 @@ import { pool } from "../pool/catalogue";
 import { FirstMove } from "./FirstMove";
 import { Welcome } from "./Welcome";
 import { Lab } from "./Lab";
-import { selectedCoachXp } from "./coachXp";
+import { selectedCoachStats } from "./coachXp";
 import { getSetting, storeSetting, learningStats, cue, today } from "./profile";
 import { CardText } from "../pool/CardText";
 import { CardFeedback, useClearFeedback } from "../feedback";
@@ -373,12 +373,14 @@ export function Academy({
     [serial, bump] = useState(0);
   const status = states(history);
   const completed = status.filter((s) => s.unlocked && s.complete).length;
-  const [bonus, setBonus] = useState(0);
+  const [bonus, setBonus] = useState<
+    Awaited<ReturnType<typeof selectedCoachStats>>
+  >({ xp: 0, reports: undefined });
   useEffect(() => {
     let seq = 0;
     const refresh = async () => {
       const request = ++seq;
-      const value = await selectedCoachXp();
+      const value = await selectedCoachStats();
       if (request === seq) setBonus(value);
     };
     void refresh();
@@ -391,13 +393,14 @@ export function Academy({
     };
   }, []);
   const base = learningStats(history, status);
-  const xp = base.xp + bonus;
+  const xp = base.xp + bonus.xp;
   const stats = { ...base, xp };
   const [sound, toggle] = useState(getSetting("sound") === "on");
   const [quiet, reduce] = useState(getSetting("quiet") === "on");
   const [day, changeDay] = useState(today);
   const [skipped, hide] = useState(getSetting("skip"));
-  const skip = skipped === day;
+  const [answered, setAnswered] = useState(getSetting("dailyAnswered"));
+  const skip = skipped === day || answered === day;
   useEffect(() => {
     const refresh = () => changeDay(today());
     const timer = window.setInterval(refresh, 30000);
@@ -465,7 +468,24 @@ export function Academy({
     t("Kronenkenner", "Crown spotter"),
     t("Figurenprofi", "Piece expert"),
   ];
+  const daily = useRef("");
+  function skipDaily() {
+    storeSetting("skip", day);
+    hide(day);
+  }
+  function playDaily() {
+    const choices = missions[stats.next].items.filter(
+      (id) => byId.get(id)?.learning?.activity === "practice",
+    );
+    daily.current = day;
+    extra(
+      choices[
+        day.split("-").reduce((v, n) => v * 31 + Number(n), 0) % choices.length
+      ],
+    );
+  }
   function map() {
+    daily.current = "";
     openPool(false);
     choosePath(-1);
     show(undefined);
@@ -479,6 +499,9 @@ export function Academy({
       set(local.read());
       ready(true);
       const sync = (e: StorageEvent) => {
+        if (e.key === "clue.skip" || e.key === null) hide(getSetting("skip"));
+        if (e.key === "clue.dailyAnswered" || e.key === null)
+          setAnswered(getSetting("dailyAnswered"));
         if (e.key === pathKey) {
           map();
           bump((x) => x + 1);
@@ -518,6 +541,11 @@ export function Academy({
           return;
         }
         local.save(h);
+        if (daily.current === day && a.kind === "training") {
+          storeSetting("dailyAnswered", day);
+          setAnswered(day);
+          daily.current = "";
+        }
         window.postMessage("chessclue:xp", location.origin);
       } catch {
         warn(true);
@@ -581,7 +609,10 @@ export function Academy({
             {t("Mehrspieler", "Multiplayer")}
           </a>
         </nav>
-        <strong className="learning-xp"><Star size={16} fill="#ffcc58" aria-hidden="true" />{xp} XP</strong>
+        <strong className="learning-xp">
+          <Star size={16} fill="#ffcc58" aria-hidden="true" />
+          {xp} XP
+        </strong>
         <select
           aria-label="Sprache / Language"
           value={lang}
@@ -656,6 +687,9 @@ export function Academy({
           <>
             {!train ? (
               <Welcome
+                reports={bonus.reports}
+                daily={skip ? undefined : playDaily}
+                skipDaily={skipDaily}
                 history={history}
                 stats={stats}
                 next={next}
@@ -735,32 +769,12 @@ export function Academy({
                   )}{" "}
                   {getSetting("soloScore") || "–"}
                 </p>
-                {!skip && (
+                {train && !skip && (
                   <div className="controls">
-                    <button
-                      onClick={() => {
-                        const choices = missions[stats.next].items.filter(
-                          (id) =>
-                            byId.get(id)?.learning?.activity === "practice",
-                        );
-                        extra(
-                          choices[
-                            day
-                              .split("-")
-                              .reduce((v, n) => v * 31 + Number(n), 0) %
-                              choices.length
-                          ],
-                        );
-                      }}
-                    >
+                    <button onClick={playDaily}>
                       {t("Tagesaufgabe", "Daily puzzle")}
                     </button>
-                    <button
-                      onClick={() => {
-                        storeSetting("skip", today());
-                        hide(today());
-                      }}
-                    >
+                    <button onClick={skipDaily}>
                       {t("Heute überspringen", "Skip today")}
                     </button>
                   </div>
@@ -957,6 +971,8 @@ export function Academy({
                 )
                   try {
                     local.clear();
+                    storeSetting("dailyAnswered", "");
+                    setAnswered("");
                     window.postMessage("chessclue:xp", location.origin);
                     forgetStep();
                     clearPaths();

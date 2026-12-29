@@ -74,3 +74,17 @@ Shared evidence
 - git diff --check and six focused Vitest cases passed covering thresholds, earlier game results, backup acceptance and rejection, per-side statistics, verified fork explanations and profile counts.
 - Chromium played through eleven learner moves in guided play and checked the cockpit. The revised deterministic case also passed with pause, resume, manual finish and replay. The mobile profile case passed with an earlier mate, cancellation of a replacement, a profile switch and metric containment at 360 and 1040 px. Screenshots reviewed. The initial scripted repertoire case could pause during a pending move and now waits for each committed move.
 - The initial audit flagged only the learning entry text in Welcome. The audited technical logic entry changed from 6b940e72 to 846ce5df after review. Content, objectives, sequence, move validators and mastery are unchanged. npm run qa:didactics passed, with trainer approval pending for 5c918c2b. Human usability and long-session device trials remain open.
+
+## Coach home, daily tasks and rank
+
+Baseline 9d43b3e. Review b38159c with targeted fixes in f6ec4a9. Criteria were separate coach and analysis entry, a usable local report with actionable recommendations, access to saved profiles below setup, contextual rules and a learning page reflecting actual progress.
+
+- R1 chess and learning reviewed the existing daily practice policy, observed topics, optional starter cards and XP-only collection rank. No new chess material or changes to mastery. A pending first report may still show the invitation until saved.
+- R2 architecture found no blocking incompatibility. The standalone rules link moved to the footer. Embedded Studio retains the Academy destinations and footer links and the registered rules route.
+- R3 UX flagged accidental session replacement on Enter. Added confirmation before a new coach start. R3 verified the correction including dismissal and resume.
+- R4 QA and privacy found a stale daily task in another tab. Separate day preferences now sync and Academy reset clears answered state. R4 rechecked the fix. Removing the last report intentionally restores the invitation at zero.
+- No Critical or High findings in four independent AI reviews. Human trainer review and usability testing with children remain pending.
+
+Focused verification passed. Git diff whitespace check, Vitest navigation registry and collection rank plus distinct suggestions, Chromium coach profiles and queued practice, analysis shortcut and XP, dashboard from learning and toolbar, stale tabs, daily practice with reload, two tabs and reset. Reviewed mobile and desktop screenshots including 320 px learning and 360 and 1040 px report views. Superseded evidence was replaced only for affected cases.
+
+The deterministic public audit flagged only the technical logic entry. Reviewed the Welcome presentation, Academy daily launch and preference handling, selected coach profile read and product rules link. Daily practice still selects from the current mission and saves as training. No changes to content fingerprints, objective prerequisites, checkpoint criteria, move validation or awarded points. Technical logic updated from 846ce5df to b8cf4780 after review. The final audit passed without changing trainer status. Release contingent on CI.

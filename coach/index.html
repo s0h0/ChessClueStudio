@@ -15,22 +15,63 @@
     </div>
     <section id="setup" inert>
       <div class="quick">
-        <div class="hero-art" aria-hidden="true">
+        <div class="hero-art coach-only" aria-hidden="true">
+          <img src="../src/assets/unicorn.png" alt="" /><span>✦</span>
+        </div>
+        <div class="hero-art analysis-only" aria-hidden="true">
           <img src="../src/assets/analysis-board.svg" alt="" />
           <span>10+</span>
         </div>
         <div class="hero-copy">
           <small>MIT CLUE SPIELEN</small>
-          <strong>Deine Analysepartie</strong>
-          <span
-            >Mindestens 10 eigene Züge. Danach kannst du weiterspielen oder die
-            Partie auswerten lassen. Bei Matt oder Remis bekommst du auch früher
-            einen Bericht.</span
+          <div class="coach-only">
+            <strong>Dein KI-Coach</strong>
+            <span
+              >Spiele eine Partie oder übe einen Trick. Clue zeigt dir direkt
+              auf dem Brett, worauf es ankommt.</span
+            >
+          </div>
+          <div class="analysis-only">
+            <strong>Deine Analysepartie</strong>
+            <span
+              >Mindestens 10 eigene Züge. Danach kannst du weiterspielen oder
+              die Partie auswerten lassen. Bei Matt oder Remis bekommst du auch
+              früher einen Bericht.</span
+            >
+          </div>
+          <span id="slot" hidden
+            >Eine Partie ist gespeichert. Ein neues Spiel oder eine Übung
+            ersetzt sie.</span
           >
           <div class="actions">
-            <button id="diagnostic">Analysepartie starten</button>
+            <button id="start">Start Coach →</button
+            ><button class="analysis-only" id="diagnostic">
+              Analysepartie starten
+            </button>
             <button id="showReports">Meine Berichte</button>
           </div>
+        </div>
+      </div>
+      <div class="coach-only guide">
+        <div>
+          <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h6v6h-6z"
+            /></svg
+          ><span
+            ><b>Modus</b> Wähle eine ganze Partie oder eine Übung, etwa im
+            Mattlabor.</span
+          >
+        </div>
+        <div>
+          <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M21 12a9 9 0 1 1-9-9 M16 12a4 4 0 1 1-4-4 M12 12 22 2m-5 1v4h4"
+            /></svg
+          ><span
+            ><b>Lernziel</b> Wähle, was du üben möchtest, etwa eine Gabel oder
+            die Rochade.</span
+          >
         </div>
       </div>
       <p class="reward">
@@ -205,34 +246,70 @@
         </div>
       </details>
       <div class="actions">
-        <span id="slot" hidden
-          >Eine Partie ist gespeichert. Ein neues Spiel oder eine Übung ersetzt
-          sie.</span
-        ><button id="start">Los geht’s →</button
-        ><button id="resume" hidden>Fortsetzen</button
+        <button id="resume" hidden>Fortsetzen</button
         ><button id="retry" hidden>Fällige Aufgaben</button>
       </div>
-      <details>
-        <summary>Mein Training · <span id="who"></span></summary>
-        <div class="settings">
-          <label>Profil auf diesem Gerät<select id="learner"></select></label
-          ><button id="newLearner">Profil anlegen</button>
-        </div>
-        <p>
-          Profile trennen Übungsdaten auf diesem Gerät. Sie sind nicht
-          passwortgeschützt.
-        </p>
+      <details id="training">
+        <summary>Meine Berichte und Aufgaben</summary>
         <section class="report-panel" aria-labelledby="reportHeading">
           <small>MEINE BERICHTE</small>
           <div class="cockpit-head">
             <h2 id="reportHeading" tabindex="-1">Spieleranalyse</h2>
             <button id="toGame">Zur Partieanalyse ↓</button>
           </div>
+          <div class="rank">
+            <img src="../src/assets/unicorn.png" alt="" />
+            <div>
+              <small id="rankName"></small><strong id="rankTitle"></strong
+              ><progress
+                id="rankBar"
+                aria-label="Fortschritt zum nächsten Sammelrang"
+              ></progress
+              ><span id="rankNext"></span>
+            </div>
+            <a id="newAnalysis" href="../#analysepartie" target="_top"
+              ><img src="../src/assets/analysis-board.svg" alt="" />Weitere
+              Analysepartie →</a
+            >
+          </div>
           <p id="scope"></p>
           <div class="metrics">
-            <div><b id="count-games">0</b><span>Partien</span></div>
-            <div><b id="count-moves">0</b><span>Eigene Züge</span></div>
-            <div><b id="count-total">0</b><span>Lernchancen</span></div>
+            <div>
+              <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M5 21h14M8 18l1-8H6V4h3v2h2V4h2v2h2V4h3v6h-3l1 8z"
+                /></svg
+              ><b id="count-games">0</b><span>Partien</span>
+            </div>
+            <div>
+              <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M4 19h11a4 4 0 0 0 0-8H9a3 3 0 0 1 0-6h10m-4-3 4 3-4 3"
+                /></svg
+              ><b id="count-moves">0</b><span>Eigene Züge</span>
+            </div>
+            <div>
+              <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9z M10 21h4"
+                /></svg
+              ><b id="count-total">0</b><span>Lernchancen</span>
+            </div>
+            <div>
+              <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 20V4m0 16h17M8 15l4-6 4 3 5-8" /></svg
+              ><b id="count-average">0</b><span>Ø eigene Züge pro Partie</span>
+            </div>
+            <div>
+              <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 11l5 5L20 5 M4 21h16" /></svg
+              ><b id="count-solved">0</b><span>Ohne Hilfe gelöst</span>
+            </div>
+            <div>
+              <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 19V5l9-2 9 2v14l-9-2z M12 3v14" /></svg
+              ><b id="count-topics">0</b><span>Themen erkannt</span>
+            </div>
           </div>
           <div class="insights">
             <div class="distribution">
@@ -249,16 +326,21 @@
                 </div>
               </div>
               <p id="emptyChart"></p>
-              <button id="recommend" hidden></button>
             </div>
             <div id="trend" hidden></div>
           </div>
+          <h3 id="recommend">Deine nächsten Übungen</h3>
           <div id="profile"></div>
         </section>
         <section class="single-report" aria-labelledby="gameHeading">
           <small>ZUG FÜR ZUG</small>
           <div class="cockpit-head">
-            <h2 id="gameHeading" tabindex="-1">Partieanalyse</h2>
+            <h2 id="gameHeading" tabindex="-1">
+              <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 20V4m0 16h17M8 15l4-6 4 3 5-8" />
+              </svg>
+              Partieanalyse
+            </h2>
             <button id="toProfile">Zum Gesamtprofil ↑</button>
           </div>
           <label id="pickLabel" hidden
@@ -282,26 +364,6 @@
         </div>
         <div id="items"></div>
 
-        <details>
-          <summary>Sicherung und Wiederherstellung</summary>
-          <p>
-            Die JSON-Datei enthält persönliche Trainingsdaten und eigene
-            Eröffnungen. Bewahre sie privat auf.
-          </p>
-          <button id="backup">Profil sichern</button>
-          <label
-            >Importziel<select id="merge">
-              <option value="new">Neues Profil</option>
-              <option value="merge">Dieses Profil ergänzen</option>
-            </select></label
-          >
-          <label
-            >Sicherung öffnen · bis 25 MiB<input
-              id="restoreFile"
-              type="file"
-              accept=".json"
-          /></label>
-        </details>
         <h2>Versuche</h2>
         <ol id="history"></ol>
       </details>
@@ -421,6 +483,37 @@
       </div>
     </dialog>
     <footer>
+      <details id="profiles" hidden>
+        <summary>Profilverwaltung · <span id="who"></span></summary>
+        <div class="settings">
+          <label>Profil auf diesem Gerät<select id="learner"></select></label
+          ><button id="newLearner">Profil anlegen</button>
+        </div>
+        <p>
+          Profile trennen Übungsdaten auf diesem Gerät. Sie sind nicht
+          passwortgeschützt.
+        </p>
+        <details>
+          <summary>Sicherung und Wiederherstellung</summary>
+          <p>
+            Die JSON-Datei enthält persönliche Trainingsdaten und eigene
+            Eröffnungen. Bewahre sie privat auf.
+          </p>
+          <button id="backup">Profil sichern</button>
+          <label
+            >Importziel<select id="merge">
+              <option value="new">Neues Profil</option>
+              <option value="merge">Dieses Profil ergänzen</option>
+            </select></label
+          >
+          <label
+            >Sicherung öffnen · bis 25 MiB<input
+              id="restoreFile"
+              type="file"
+              accept=".json"
+          /></label>
+        </details>
+      </details>
       Lokale Schach-KI ·
       <details>
         <summary>So funktioniert Clue</summary>

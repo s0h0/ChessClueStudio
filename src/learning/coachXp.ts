@@ -30,33 +30,49 @@ export function coachXp(attempts: Result[]) {
 }
 
 // Only the selected profile contributes to the display. Never write Academy evidence.
-export async function selectedCoachXp() {
+export async function selectedCoachStats() {
   try {
     const key = coachDb + ".current";
     const id = localStorage.getItem(key);
-    if (!id) return 0;
-    const attempts = await new Promise<Result[]>((resolve, reject) => {
-      const open = indexedDB.open(coachDb, 1);
-      open.onupgradeneeded = () => open.transaction?.abort();
-      open.onerror = open.onblocked = () => reject();
-      open.onsuccess = () => {
-        const db = open.result;
-        try {
-          const req = db
-            .transaction("learners")
-            .objectStore("learners")
-            .get(id);
-          req.onsuccess = () => resolve(req.result?.attempts ?? []);
-          req.onerror = () => reject();
-        } catch {
-          reject();
-        } finally {
-          db.close();
-        }
-      };
-    });
-    return localStorage.getItem(key) === id ? coachXp(attempts) : 0;
+    if (!id) return { xp: 0, reports: 0 };
+    const result = await new Promise<{ xp: number; reports: number }>(
+      (resolve, reject) => {
+        const open = indexedDB.open(coachDb, 1);
+        open.onupgradeneeded = () => open.transaction?.abort();
+        open.onerror = open.onblocked = () => reject();
+        open.onsuccess = () => {
+          const db = open.result;
+          try {
+            const req = db
+              .transaction("learners")
+              .objectStore("learners")
+              .get(id);
+            req.onsuccess = () =>
+              resolve({
+                xp: coachXp(
+                  Array.isArray(req.result?.attempts)
+                    ? req.result.attempts
+                    : [],
+                ),
+                reports: Array.isArray(req.result?.reports)
+                  ? req.result.reports.length
+                  : 0,
+              });
+            req.onerror = () => reject();
+          } catch {
+            reject();
+          } finally {
+            db.close();
+          }
+        };
+      },
+    );
+    if (localStorage.getItem(key) === id) return result;
   } catch {
-    return 0;
+    // When storage is unavailable, do not claim a first game is due.
   }
+  return { xp: 0, reports: undefined };
+}
+export async function selectedCoachXp() {
+  return (await selectedCoachStats()).xp;
 }

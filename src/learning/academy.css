@@ -842,26 +842,15 @@ header > a {
   padding:6px 12px; color:#4e2a72; background:#fff0c1; border-radius:22px;
   font-size:14px; white-space:nowrap;
 }
-.learning-home .analysis-invite {
-  display:flex; align-items:center; gap:clamp(10px,2cqw,26px);
-  background:linear-gradient(110deg,#ede5ff,#f8f6ff 55%,#e0f6f1);
-  border:1px solid #d6c6ef; border-radius:20px; margin-top:14px;
-  padding:10px clamp(14px,2.4cqw,32px); text-decoration:none; color:#30204e;
-}
-.analysis-invite img { width:clamp(66px,13cqw,130px); }
-.analysis-invite b { display:block; font-size:clamp(18px,2.4cqw,26px); letter-spacing:-.03em; }
-.analysis-invite span span { display:block; font-size:15px; line-height:1.35; }
-.analysis-invite strong {
-  margin-left:auto; display:flex; align-items:center; gap:8px;
-  color:white; background:#5b329a; border-radius:28px; padding:12px 18px; white-space:nowrap;
-}
-.analysis-invite:hover { box-shadow:0 4px 16px #583ead26; }
-@container (max-width:570px) {
-  .learning-home .analysis-invite { margin-top:8px; padding:8px 10px; gap:6px; }
-  .analysis-invite span span { font-size:13px; }
-  .analysis-invite img { width:18%; }
-  .analysis-invite strong { padding:6px; font-size:0; gap:0; }
-}
+ .due-title {margin:20px 0 0}
+.trail-actions.due-list {grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr)); margin-top:10px}
+.trail-go progress {display:block;width:90%;height:9px;accent-color:#542486;margin:8px 0 0}
+.due-list .analysis-invite {background:linear-gradient(120deg,#ede5ff,#f9f6ff);border-color:#d6c6ef}
+.due-list img {width:54px}
+.day-card {display:flex;flex-direction:column;background:#e4f8f2;border-radius:20px}
+.day-card button:first-child {background:transparent;box-shadow:none;border-color:transparent;padding-bottom:0}
+.day-card button:first-child svg:first-child {background:#bbecde;color:#116054}
+.day-card button+button {display:block;text-align:center;padding:8px;min-height:44px;background:transparent;height:auto;font-size:14px;text-decoration:underline;border-color:transparent;box-shadow:none}
 @media(max-width:1000px) { .embedded .academy .learning-xp { display:none; } }
 @container (min-width:601px) {
   .trail-actions.learning-rounds { grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:-4px; }

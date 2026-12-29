@@ -1,5 +1,11 @@
 # Release notes
 
+## Dein Training mit Clue
+
+- Im [Lernpfad](https://s0h0.github.io/ChessClueStudio/#learn) findest du deine Tagesaufgabe, deinen Abenteuerfortschritt und die erste Analysepartie. Sobald du einen Bericht gespeichert hast, kannst du dort direkt deine Berichte öffnen.
+- [Start Coach](https://s0h0.github.io/ChessClueStudio/#coach) startet dein gewähltes Training. Die Analysepartie hat ihren eigenen Menüpunkt. Profile und Sicherungen findest du unten im Coach. Die Regeln bleiben über die Lernseite erreichbar.
+- [Meine Berichte](https://s0h0.github.io/ChessClueStudio/#coach/berichte) zeigt deinen Sammelrang, sechs Kennzahlen, Übungen und einen direkten Weg zur nächsten Analysepartie.
+
 ## Schach einfach lernen
 
 Die [Buchcover-Galerie](https://s0h0.github.io/ChessClueStudio/kdp/#schach-einfach-lernen) zeigt die Vorder- und Rückseite des Rätsel- und Spielhefts. Beide KI-Nachbildungen lassen sich einzeln als PNG herunterladen.

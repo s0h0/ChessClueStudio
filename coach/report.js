@@ -1,3 +1,4 @@
+import { coachXp } from "../src/learning/coachXp.ts";
 import { current } from "./evidence.js";
 
 export function ownMoves(row) {
@@ -18,9 +19,54 @@ export function overview(reports, summary) {
   };
 }
 
+export function suggestions(summary) {
+  const result = [...summary];
+  for (const [kind, tip] of [
+    ["centre", "Besetze die Brettmitte und schaffe Platz für deine Figuren."],
+    ["loose", "Suche eine Figur, die du sicher schlagen kannst."],
+    ["mate", "Finde ein Schach, aus dem der König nicht entkommt."],
+  ]) {
+    if (result.length >= 3) break;
+    if (!result.some((s) => s.kind === kind))
+      result.push({ kind, tip, advice: "Zum Ausprobieren" });
+  }
+  return result;
+}
+
+export function rank(xp) {
+  const levels = [
+    [0, "Brettentdecker"],
+    [15, "Zugfinder"],
+    [40, "Taktikspürnase"],
+    [80, "Schachforscher"],
+  ];
+  const index = levels.findLastIndex(([min]) => xp >= min);
+  return { title: levels[index][1], next: levels[index + 1] };
+}
+
 export function renderOverview(data) {
   const stats = overview(data.reports, data.summary);
   const el = (id) => document.getElementById(id);
+  const xp = coachXp(data.attempts);
+  const { title, next } = rank(xp);
+  el("rankName").textContent = data.name + " · Sammelrang";
+  el("rankTitle").textContent = title;
+  el("rankBar").hidden = !next;
+  el("rankBar").max = next?.[0] ?? 1;
+  el("rankBar").value = xp;
+  el("rankNext").textContent =
+    xp +
+    " Coach-XP · " +
+    (next
+      ? "Noch " + (next[0] - xp) + " XP bis „" + next[1] + "“"
+      : "Höchster Sammelrang");
+  el("count-average").textContent = stats.games
+    ? (stats.moves / stats.games).toLocaleString("de", {
+        maximumFractionDigits: 1,
+      })
+    : "–";
+  el("count-solved").textContent = stats.outcomes[0];
+  el("count-topics").textContent = data.summary.length;
   for (const key of ["games", "moves", "total"])
     el("count-" + key).textContent = stats[key].toLocaleString("de");
   for (const [key, one, many] of [

@@ -359,7 +359,7 @@ test("Coach XP reward independent challenges once per objective and position", (
   ).toBe(10);
 });
 
-import { overview, ownMoves } from "../coach/report.js";
+import { overview, ownMoves, rank, suggestions } from "../coach/report.js";
 test("Report dashboard counts the learner's moves, current games and verified outcomes", () => {
   const row = {
     ...activity("mate", "w"),
@@ -454,4 +454,12 @@ test("Cockpit describes the verified fork with its moving piece and target", () 
   });
   const o = sample.observations.find((x) => x.kind === "fork");
   expect(describeMoment(o)).toMatch(/Springer von b5 nach c7.*a8/);
+});
+test("collection ranks and distinct practice suggestions preserve evidence", () => {
+  expect([0,10,15,40,80,95].map(x => rank(x).title)).toEqual(["Brettentdecker","Brettentdecker","Zugfinder","Taktikspürnase","Schachforscher","Schachforscher"]);
+  const evidence = [{kind:"mate",total:1}];
+  const cards = suggestions(evidence);
+  expect(cards.map(x=>x.kind)).toEqual(["mate","centre","loose"]);
+  expect(evidence).toHaveLength(1);
+  expect(cards.slice(1).every(x=>x.tip && !x.total)).toBe(true);
 });

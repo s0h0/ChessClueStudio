@@ -130,13 +130,13 @@ function setup() {
   state = original = null;
   input.value = "";
   $("#session").hidden = $("#reset").hidden = true;
-  $("#setup").hidden = false;
+  $("#profiles").hidden = $("#setup").hidden = false;
   $("#level").value = "1";
   mode.onchange();
   $("#slot").hidden = !data.active;
   $("#resume").hidden = !data.active || !current(data.active);
   dash.render();
-  $("#diagnostic").focus();
+  $(location.hash === "#analyse" ? "#diagnostic" : "#start").focus();
 }
 function fresh(options, player, game, task = null) {
   return {
@@ -244,7 +244,7 @@ function start(saved, branch = null) {
     if (id === "book") $("#book").onchange();
   }
   sync();
-  $("#setup").hidden = true;
+  $("#profiles").hidden = $("#setup").hidden = true;
   $("#session").hidden = $("#reset").hidden = false;
   reading = !!synth && state.options.speech === "1";
   $("#sound").disabled = !synth || state.options.speech === "0";
@@ -270,7 +270,10 @@ function goal() {
     ? "Achte auf Angriffe und sichere deine Figuren."
     : "Bringe deinen König in Sicherheit.";
 }
-$("#start").onclick = () => start();
+$("#start").onclick = () => {
+  if (!data.active || confirm("Das neue Training ersetzt deine gespeicherte Partie. Starten?"))
+    start();
+};
 $("#diagnostic").onclick = () => {
   if (
     data.active &&
@@ -1163,7 +1166,12 @@ if (location.hash === "#analyse") {
   document.body.classList.add("analysis-page");
   $("h1").textContent = "Analysepartie";
   $("#setup > .settings").append($("#side").closest("label"));
-  $("#who").closest("details").open = true;
+  $("#training").open = true;
+  $("#newAnalysis").onclick = (event) => {
+    event.preventDefault();
+    $("#diagnostic").focus();
+    $(".quick").scrollIntoView();
+  };
 }
 initialize()
   .then(() => {

@@ -1252,7 +1252,6 @@ function App() {
               Gamepad2,
               Bot,
               Layers,
-              BookOpen,
               Printer,
               ShoppingBag,
             ][i];

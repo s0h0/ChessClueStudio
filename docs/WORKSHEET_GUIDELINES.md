@@ -6,6 +6,10 @@ One learning topic receives one coherent pack: **five A4 learner sheets, a separ
 
 Worksheets are a separate colourful, illustrated output profile (owner revision 2). They do not change the full-colour specification of the premium card decks. New exercises are original public teaching material, not extracts from a private vault. Completing a PDF never writes digital mastery, learning progress, rewards or game points.
 
+## Introducing chess terms
+
+Apply the [shared vocabulary guidelines](COLOR_AND_HINT_CONCEPT.md#schachbegriffe-einführen). Explain each new term through a familiar action or board example before learners need it. Provide a visible cue on first use. Check choices, captions and notation as well as questions. Introduce no new terminology in a final assessment.
+
 ## Shared structure for every topic
 
 | Deliverable | Required content |

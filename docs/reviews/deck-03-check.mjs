@@ -72,7 +72,8 @@ targets(32, "b3", ["b4", "c4"]); targets(32, "b3", ["c4"], "w", true);
 expectMove(33, "a1", "a4");
 for (const to of ["a5", "a6"]) expectMove(33, "a1", to, false);
 expectMove(34, "a1", "a5"); expectMove(34, "a1", "a7", false);
-assert.equal(moves(board(34), "a1").find((m) => m.to === "a5").captured, "p");
+assert.equal(moves(board(34), "a1").find((m) => m.to === "a5").captured, "b");
+assert.equal(card(34).front[0].fen, card(34).back[0].fen, "An attack leaves both pieces in place");
 for (const to of ["d2", "e3"]) expectMove(35, "c1", to, false);
 assert.ok(can(board(36), "d1", "d6"));
 for (const square of ["d2", "d3", "d4", "d5"]) {

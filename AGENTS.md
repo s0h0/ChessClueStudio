@@ -22,6 +22,7 @@
 
 - Read docs/COLOR_AND_HINT_CONCEPT.md before changing annotations, text styling, hints or layouts; preserve legacy semantics until inventoried and approved.
 
+- For mini-decks, apply the [vocabulary guidelines](docs/COLOR_AND_HINT_CONCEPT.md#schachbegriffe-einführen). Review the first use of new chess terms, symbols and distractors in playing order, including the actual diagrams and feedback. Explain terms before learners need them and show a first-use hint. Keep tests free of new terms.
 - Follow docs/DATA_FORMAT_DECISION.md: JSON is canonical; CSV/XLSX are adapters. Inventory and validate legacy mappings before migration.
 
 - Follow docs/SCORING_AND_GAMEPLAY.md; preserve legacy points and separate reward, difficulty and instructional stage.

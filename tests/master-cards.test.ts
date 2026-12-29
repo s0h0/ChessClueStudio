@@ -431,7 +431,6 @@ it("teaches new moves before testing them in Deck 03", () => {
   }
   for (const [n, from, to, piece] of [
     [29, "e4", "d5", "P"],
-    [34, "a1", "a5", "R"],
     [47, "f4", "g3", "p"],
   ] as const) {
     const cells = squares(card(n).back[0].fen)!;
@@ -590,4 +589,74 @@ it("keeps arrow choices distinct and the forced block separate from the mating a
   expect(mate.attackers("f7", "w")).toContain("f1");
   expect(mate.attackers("e7", "w")).toContain("f7");
   expect(task.explanation.de).toMatch(/d5 .*e7.*f7.*Turm.*f1/);
+});
+
+it("introduces chess vocabulary in playing order before using it independently", async () => {
+  const { deckCards } = await import("../src/order");
+  const project = parse(
+    JSON.parse(readFileSync("public/ChessClueMaster.json", "utf8")),
+  );
+  const lessons = project.decks
+    .flatMap(({ id }) => deckCards(project, id))
+    .filter((c) => c.kind !== "rules")
+    .map((c) => {
+      const captions = [c.visual, c.solutionVisual].flatMap((v) =>
+        v?.type === "matching" || v?.type === "pieces"
+          ? v.items.map((i) => i.caption.de)
+          : [],
+      );
+      const hint = c.hints
+        .slice(0, c.visible)
+        .map((h) => h.de)
+        .join(" ");
+      const text = [
+        c.question.de,
+        hint,
+        ...c.options.map((o) => o.text.de),
+        ...captions,
+        c.answer.de,
+        c.explanation.de,
+      ].join(" ");
+      return { c, text, hint };
+    });
+  // Include distractors and the reverse. New vocabulary must not slip in there first.
+  const introductions: [RegExp, string, RegExp][] = [
+    [/diagonal/i, "M01-mini-017", /schräg.*Ecken/],
+    [/Partie/, "M02-mini-009", /Partie ist ein Spiel/],
+    [/schlagen|schlägt/i, "M03-mini-029", /vom Brett/],
+    [/angriff|greif\w* .*\ban\b/i, "M03-mini-034", /schlagen.*greifst/],
+    [
+      /\bim Schach\b|\bSchach gibt|gibt Schach\b/,
+      "M04-mini-001",
+      /Feld des Königs.*Schach/,
+    ],
+    [/\b(?:schach)?matt\b/i, "M04-mini-013", /fliehen.*schlagen/],
+    [/\bMaterial\b/i, "M05-mini-031", /Figuren.*Wert/],
+    [/fessel/i, "M06-mini-013", /Linie/],
+    [/\bOpfer|opfer\b/i, "M06-mini-036", /absichtlich/],
+    [/Grundreihenmatt/i, "M07-mini-010", /x bedeutet/],
+    [/\bEröffnung\b/i, "M08-mini-001", /ersten Züge/],
+    [/\bEndspiel\b/i, "M09-mini-001", /wenige Figuren/],
+    [/\bBauernkette\b/i, "M10-mini-013", /erste Bauer.*Basis/],
+  ];
+  for (const [pattern, id, clue] of introductions) {
+    const first = lessons.find((l) => pattern.test(l.text));
+    expect(first?.c.id, pattern.source).toBe(id);
+    expect(first?.hint, id).toMatch(clue);
+  }
+  for (const deck of project.decks) {
+    const rules = deckCards(project, deck.id)[0];
+    expect(rules.question.de, deck.id).toContain(
+      "Spielt neue Decks der Reihe nach. Mischt jedes Deck erst zum Wiederholen.",
+    );
+  }
+  const attack = lessons.find((l) => l.c.id === "M03-mini-034")!.c;
+  expect(attack.back[0].fen).toBe(attack.front[0].fen);
+  expect(attack.back[0].marks).toContainEqual(
+    expect.objectContaining({ role: "solution", from: "a1", to: "a5" }),
+  );
+  const game = new Chess(attack.front[0].fen, { skipValidation: true });
+  expect(game.get("a5")).toMatchObject({ type: "b", color: "b" });
+  expect(game.isAttacked("a5", "w")).toBe(true);
+  expect(game.isAttacked("a7", "w")).toBe(false);
 });

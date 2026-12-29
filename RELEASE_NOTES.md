@@ -1,5 +1,9 @@
 # Release notes
 
+## Schachbegriffe in allen zehn Decks
+
+[Deck 03](public/Deck-03.pdf#page=23) zeigt den Unterschied zwischen Angreifen und Schlagen. [Deck 04](public/Deck-04.pdf#page=3) erklärt das Schach am Beispiel eines Turms. Insgesamt wurden 112 Aufgaben überarbeitet. Die Regelkarte empfiehlt für jedes neue Deck die gedruckte Reihenfolge. Mischt erst zum Wiederholen. [Begriffe und Lernschritte je Deck](docs/reviews/begriffe-01-10.md).
+
 ## Decks 04 bis 10
 
 296 Aufgaben führen von der ersten Schachabwehr bis zum eigenen Plan. 164 sichtbare Tipps helfen beim Einstieg. Kinder vergleichen Stellungen, ordnen Figuren zu, prüfen Gegenzüge und spielen Mattfolgen zu zweit. Die vier letzten Karten jedes Decks bleiben ohne Hilfe. [Alle sieben Druckmuster und Lernziele](docs/reviews/decks-04-10.md).

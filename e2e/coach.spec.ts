@@ -164,7 +164,7 @@ test("Coach profiles, opening warning, analysis and queued practice", async ({
   await page.click("#anyway");
   await expect(page.locator("#caption")).toContainText("Mit Hilfe");
   await page.click("#openResult");
-  await expect(page.locator("#reportHeading")).toBeFocused();
+  await expect(page.locator("#gameHeading")).toBeFocused();
   await expect(page.locator("#processing")).toContainText("fertig", {
     timeout: 12000,
   });
@@ -308,4 +308,57 @@ test("Dashboard from learning and toolbar XP", async ({ page }, info) => {
   await expect(el("xp")).toContainText("5 Coach-XP");
   await expect(page.locator(".toolbar-xp")).toContainText("5 XP");
   await other.close();
+});
+
+import { Chess } from "chess.js";
+test("Analysis game continues beyond ten and the cockpit replays the saved game", async ({
+  page,
+}, info) => {
+  test.setTimeout(90000);
+  await page.goto("./coach/");
+  await expect(page.locator(".quick")).toContainText("Mindestens 10");
+  await page.locator("#setup summary").first().click();
+  await page.selectOption("#pace", "100");
+  await page.click("#diagnostic");
+  await expect(page.locator("#finish")).toContainText("pausieren");
+  const g = new Chess();
+  for (let i = 0; i < 11; i++) {
+    await expect(page.locator("#status")).toHaveText(/Du bist am Zug|Schach!/, {
+      timeout: 12000,
+    });
+    if (i === 10)
+      await expect(page.locator("#finish")).toContainText("auswerten");
+    const timeline = await page.locator("#timeline button").allTextContents();
+    for (const t of timeline.slice(g.history().length))
+      g.move(t.split(" · ")[2]);
+    const legal = g.moves({ verbose: true }).filter((m) => !m.promotion);
+    const pick =
+      ["e4", "Nf3", "Bc4", "O-O", "d3", "Nc3", "Re1", "Be3", "h3", "a3", "b3"]
+        .map((s) => legal.find((m) => m.san === s))
+        .find(Boolean) || legal[0];
+    for (const square of [pick.from, pick.to])
+      await page.locator('[data-square="' + square + '"]').click();
+    if (i === 0) {
+      await page.click("#finish");
+      await expect(page.locator("#count-games")).toHaveText("0");
+      await page.click("#resume");
+    }
+  }
+  await page.click("#finish");
+  await page.click("#openResult");
+  await expect(page.locator("#count-moves")).toHaveText("11", {
+    timeout: 30000,
+  });
+  await expect(page.locator("#latest .mini-board > span")).toHaveCount(64);
+  await expect(page.locator("#latest")).toContainText("kein Spielergebnis");
+  await page
+    .locator(".single-report")
+    .screenshot({ path: info.outputPath("game.png") });
+  await page.getByRole("button", { name: "Vorherige Stellung" }).click();
+  const value = Number(await page.locator(".scrub input").inputValue());
+  expect(value).toBeGreaterThanOrEqual(20);
+  await page.click("#toProfile");
+  await page.locator(".columns button").first().click();
+  await expect(page.locator("#gameHeading")).toBeFocused();
+  await expect(page.locator("#count-games")).toHaveText("1");
 });

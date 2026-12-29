@@ -1,3 +1,4 @@
+import { renderGame, showTrend } from "./cockpit.js";
 import { ownMoves, renderOverview } from "./report.js";
 import { coachXp } from "../src/learning/coachXp.ts";
 import {
@@ -137,6 +138,24 @@ export function dashboard({ setup, exercise, inspect, refreshBooks }) {
       });
     }
   }
+  function jump(id) {
+    $(id).focus({ preventScroll: true });
+    $(id).scrollIntoView({ block: "start" });
+  }
+  $("toGame").onclick = () => jump("gameHeading");
+  $("toProfile").onclick = () => jump("reportHeading");
+  function choose(row, focus = true) {
+    if (!row) return;
+    $("latest").hidden = false;
+    $("pickLabel").hidden = false;
+    $("pickGame").value = row.id;
+    $("latest").replaceChildren();
+    if (current(row)) renderGame(row, inspect, title);
+    else
+      $("latest").textContent =
+        "Diese Analyse ist veraltet. Unter „Alle Partieberichte“ kannst du sie neu prüfen.";
+    if (focus) jump("gameHeading");
+  }
   function report(parent, r) {
     const { card, add } = panel(
       parent,
@@ -157,22 +176,7 @@ export function dashboard({ setup, exercise, inspect, refreshBooks }) {
         persist();
         process();
       });
-    for (const o of r.observations) {
-      const row = panel(
-        card,
-        title(o.kind) + " · " + o.move,
-        (o.outcome === "success"
-          ? "Geschafft"
-          : o.outcome === "miss"
-            ? "Verpasst"
-            : "Offen") +
-          " · " +
-          (o.assistance.length ? "mit Hilfe" : "ohne Hilfe") +
-          " · " +
-          o.proof,
-      );
-      row.add("Stellung", () => inspect(o.fen));
-    }
+    if (current(r)) add("Analyse öffnen", () => choose(r));
     add("Partie ansehen", () => inspect(r.root, r.moves));
     add("Bericht löschen", () => {
       if (confirm("Bericht löschen und Lernprofil neu berechnen?")) {
@@ -209,15 +213,14 @@ export function dashboard({ setup, exercise, inspect, refreshBooks }) {
         return el;
       }),
     );
-    $("profile").textContent = data.summary.length
-      ? "Gelegenheiten aus geprüften Partien"
-      : "Noch keine geprüften Gelegenheiten.";
+    $("profile").replaceChildren();
+    $("profile").hidden = !data.summary.length;
     for (const s of data.summary) {
       const { add } = panel(
         $("profile"),
         title(s.kind) + " · " + s.advice,
         s.total +
-          " Chancen · " +
+          (s.total === 1 ? " Chance · " : " Chancen · ") +
           s.independent +
           " selbstständig · " +
           s.assisted +
@@ -228,6 +231,7 @@ export function dashboard({ setup, exercise, inspect, refreshBooks }) {
       add("Trainieren", () => exercise(s.kind, "1"));
     }
     renderOverview(data);
+    showTrend(data, choose);
     const next = data.summary[0];
     $("recommend").hidden = !next;
     if (next) {
@@ -242,11 +246,34 @@ export function dashboard({ setup, exercise, inspect, refreshBooks }) {
     }
     const sorted = [...data.reports].sort((a, b) => b.date - a.date);
     $("latest").hidden = data.jobs.length > 0;
+    $("pickLabel").hidden = !sorted.length || data.jobs.length > 0;
+    $("pickGame").replaceChildren(
+      ...sorted.map(
+        (r, i) =>
+          new Option(
+            "#" +
+              (sorted.length - i) +
+              " · " +
+              new Date(r.date).toLocaleString("de", {
+                dateStyle: "short",
+                timeStyle: "short",
+              }) +
+              " · " +
+              (r.player === "w" ? "Weiß" : "Schwarz") +
+              " · " +
+              ownMoves(r) +
+              " eigene Züge",
+            r.id,
+          ),
+      ),
+    );
+    $("pickGame").onchange = () =>
+      choose(sorted[$("pickGame").selectedIndex], false);
     $("latest").textContent = sorted.length
       ? ""
-      : "Noch keine ausgewertete Partie. Starte oben eine Analysepartie und spiele bis zum Zugziel oder Partieende.";
+      : "Noch keine ausgewertete Partie. Spiele mindestens 10 eigene Züge und wähle „Abschließen & auswerten“. Bei Matt oder Remis startet die Analyse automatisch.";
     $("reports").replaceChildren();
-    if (sorted.length) report($("latest"), sorted[0]);
+    if (sorted.length && !data.jobs.length) choose(sorted[0], false);
     for (const row of sorted) report($("reports"), row);
     refreshBooks();
   }

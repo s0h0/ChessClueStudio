@@ -1,10 +1,14 @@
 import { test, expect } from "@playwright/test";
+import { samples } from "../src/samples";
 test("card feedback follows card and language and clears on lock", async ({
   page,
 }, info) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.addInitScript(() =>
     Object.defineProperty(navigator, "clipboard", { value: undefined }),
+  );
+  await page.route("**/ChessClueMaster.json", (route) =>
+    route.fulfill({ json: samples() }),
   );
   await page.goto("/#modern");
   const box = page.getByRole("group", { name: "Karte bewerten" });

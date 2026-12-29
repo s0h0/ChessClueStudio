@@ -4,6 +4,10 @@ import { publicSamples, quiz } from "../src/quality/content.ts";
 import { audit, hash } from "../src/quality/audit.ts";
 import { checkPool } from "./check-pool.mjs";
 import { pool } from "../src/pool/catalogue.ts";
+import { adventures, validatePaths } from "../src/learning/adventures.ts";
+const missing = validatePaths();
+if (missing.length) throw Error("Invalid adventure(s): " + missing);
+const scopeRevision = hash(adventures.map((p) => p.revision));
 const poolCoverage = checkPool();
 const reports = [
   audit(academy, "academy", missions),
@@ -16,6 +20,8 @@ const reports = [
 }));
 const baseline = JSON.parse(readFileSync("docs/quality-baseline.json", "utf8"));
 const files = [
+  "src/learning/Adventure.tsx",
+  "src/learning/adventures.ts",
   "src/pool/engine.ts",
   "src/pool/Player.tsx",
   "src/pool/CardText.tsx",
@@ -60,11 +66,26 @@ const regressions = changed.map((id) => ({
   evidence: "Changed or missing from technical snapshot",
   recommendation: "Review diff and update snapshot only after review.",
 }));
-const ready = reports.every((r) => r.ready) && !changed.length;
+import { approved, revision } from "./verify-learning.mjs";
+const trainer = approved(
+  JSON.parse(process.env.TRAINER_REVIEW || "null"),
+  current,
+);
+const ready =
+  (!process.argv.includes("--release") || trainer) &&
+  reports.every((r) => r.ready) &&
+  !changed.length;
 const data = {
   poolCoverage,
+  adventures: adventures.map((p) => ({
+    number: p.number,
+    objectives: [...new Set(p.tasks.map((e) => e.card.objective))],
+    revision: p.revision,
+  })),
+  scopeRevision,
   ready,
-  semanticApproval: "pending",
+  semanticApproval: trainer ? "approved" : "pending",
+  reviewRevision: revision(current),
   current,
   changed,
   regressions,
@@ -75,7 +96,11 @@ writeFileSync("reports/didactics.json", JSON.stringify(data, null, 2));
 const lines = [
   "# Public deterministic audit",
   ready ? "PASS" : "BLOCKED",
-  "Human trainer and content approval pending. Academy scope covers the first five M01 objectives. Later groups are excluded. Quiz and Studio samples are demonstrations.",
+  "Trainer review " +
+    (trainer ? "approved" : "pending") +
+    " for " +
+    revision(current) +
+    ". Academy scope covers the first five M01 objectives. Adventures 3–9 use the checked public pool. Independent review pending. Quiz and Studio samples are demonstrations.",
   "Public practice pool · " + JSON.stringify(poolCoverage),
   ...regressions.map((f) => f.id + " " + f.evidence),
   ...reports.flatMap((r) => [

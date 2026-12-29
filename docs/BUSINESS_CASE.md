@@ -2,10 +2,25 @@
 
 [KDP-Vergleich für Quizkartenheft und Arbeitsblättermappe](KDP.md) · Vier Ausstattungen, Druckkosten und Gewinnschwellen für Amazon.de.
 
+## Anfragekatalog #43 · Pilot Deutschland
+
+| Produkt | Zielgruppe | Umfang | Preis |
+|---|---|---|---|
+| **Card Game Basics** | Zu Hause, Schule, Verein | 164 Quizkarten und Regelblatt für die erste gemeinsame Partie. | 29.00 € |
+| **Card Game Advanced** | Zu Hause, Schule, Verein | 100 Karten mit Matt in 1 und Regelblatt für Taktikfans. | 19.00 € |
+| **Card Game Book** | Zu Hause, Schule, Verein | Schachaufgaben in Buchform für gemeinsames Lernen. | 199.00 € |
+| **Onlinezugang** | Zu Hause, Schule, Verein | Monatlicher Zugang zum digitalen Training für Einzelpersonen. | 0.99 € monatlich |
+| **Schulverwaltung** | Schule | Digitale Klassenübersicht für Lehrkräfte. | 9.99 € |
+| **Vereinsverwaltung** | Verein | Digitale Gruppenverwaltung für Schachtrainer. | 1.99 € |
+
+Nur Basics ist für den ersten Testkauf vorgesehen. Alle sechs Motive sind eigene SVG-Entwürfe mit Schachzeichen aus der Systemschrift.
+
+## Historischer Entwurf vor #43
+
 **Empfehlung für den ersten Test**  
 Mit dem Grundspiel, einem Schulset und einem Vereinsset starten. Alle drei nutzen dieselben Aufgabentypen. Familien können das Spiel selbst ausprobieren, Schulen und Vereine können eine fertige Stunde testen. Erst nach diesem Vergleich lohnt die Entscheidung über Druckauflage, Lizenzen und Personal.
 
-Der [öffentliche Demo-Shop](https://s0h0.github.io/ChessClueStudio/#kaufen) zeigt 36 mögliche Angebote. Er nimmt keine Bestellungen an. Die Produktnamen sind Arbeitstitel. Umfang, Stückzahlen, Erlöse und Kosten sind Planungsannahmen. Es liegen weder bestätigte Absatzdaten noch Lieferantenangebote oder Preisfreigaben vor.
+Der [öffentliche Demo-Shop](https://s0h0.github.io/ChessClueStudio/#kaufen) zeigte ursprünglich 36 mögliche Angebote. Er nimmt keine Bestellungen an. Die Produktnamen sind Arbeitstitel. Umfang, Stückzahlen, Erlöse und Kosten sind Planungsannahmen. Es liegen weder bestätigte Absatzdaten noch Lieferantenangebote oder Preisfreigaben vor.
 
 ## Wer kauft und warum?
 

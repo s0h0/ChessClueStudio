@@ -1,106 +1,87 @@
 # Deck 01 · Entdecke das Schachbrett
 
-Redaktionelles Review der 32 Karten M01-mini-001 bis 032 im [öffentlichen Master](../../public/ChessClueMaster.json), Stand 9720ef0. Geprüft wurden Text, Auswahl, Brettkoordinaten und Markierungen beider Seiten. Die folgenden Fassungen sind Vorschläge für die Redaktion. Die Nummern bleiben erhalten.
+Redaktionsstand der 32 Aufgaben im [öffentlichen Master](../../public/ChessClueMaster.json). Die [Gestaltungsregeln](../CONCEPT.md#redaktion-der-mini-decks) gelten für die Serie. Das [Duplexmuster](../../public/Deck-01.pdf) enthält die 32 Aufgaben. Die Legende und die offene Fantasiefrage stehen im [Konzept mit Lernpass](../../public/Mini-Decks.pdf) auf Seite 8 und 9.
 
-## Was zuerst geändert werden sollte
+## Lernfolge und Änderungen
 
-- 004, 006–008, 027 und 028 haben weder Diagramm noch Antwortmöglichkeiten. Bei 025 und 026 kann man die Lösung allein an den Scherzantworten erkennen. Alle acht bekommen plausible Alternativen.
-- 009–012 und 024 verlangen ein Ziel. Die Rückseite wiederholt oft nur den Auftrag. Vor Einführung der Koordinaten helfen ein grüner Zielrahmen und eine Ortsangabe. Ab 021 können Kinder den Feldnamen selbst überprüfen.
-- 013 prüft „oben“, 017 „schräg“. Fachlich entscheidend ist, welche Felder zusammen eine Linie, Reihe oder Diagonale bilden. Erst zeigen und benennen, dann selbst unterscheiden.
-- Alle 32 Lösungstexte verwenden die Rolle `solution` (Violett). Für richtige Antworten gilt künftig `correct` (Grün). Bei der Umsetzung Text und Lösungsweg getrennt prüfen.
+Die ersten vier Aufgaben führen die Feldfarben ohne Koordinaten ein. Die blau gestrichelte Umrandung lässt die Feldfarbe sichtbar. 004 zeigt auf der Rückseite den Farbwechsel von c4 nach d4. Auf 005 lenkt ein Tipp den Blick auf die Ecke rechts unten. Das richtige Brett B behält seine orange Kennung und bekommt einen grünen Rahmen. 006 markiert a1. 007 prüft nur noch die Ausrichtung. Die frühere Frage nach dem Drehwinkel verlangte zusätzlich räumliches Vorstellungsvermögen. Bei 008 zeigen a8 und h1 die rechte Ecke aus beiden Blickrichtungen.
 
-## Vorschläge für Vorder- und Rückseiten
+Die Wege auf 009 bis 020 bleiben ohne Koordinaten lösbar. Gelbe Rahmen markieren mögliche Ziele bei 011, 015 und 018. Auf 017 lassen sich die Pfeile über Buchstaben, Farben und Linienarten unterscheiden. 021 zeigt, wo man den Buchstaben einer Linie abliest. Danach folgen Reihe, Schnittpunkt und Feldname. Die zwei Wissensfragen gehören zur Übung. Für 028 bleibt der [Geschichtsbeleg](https://www.britannica.com/topic/chess/History) im Master erhalten.
+
+Bei 029 ist die richtige Seite gegenüber 005 vertauscht. Hier fehlt der Tipp absichtlich. 030 prüft die Richtung, 031 und 032 prüfen die Zuordnung zwischen Feld und Namen in beiden Richtungen. Der Test bleibt eine Stichprobe. Punkte, Lernziele, Reihenfolge und die übrigen 376 Datensätze bleiben unverändert.
 
 ### Hell und dunkel
 
 | Nr. | Vorne | Hinten |
 |---|---|---|
-| 001 | Schau in den blauen Kreis. Ist das Feld hell oder dunkel? | Hell. Links, rechts, darüber und darunter siehst du dunkle Felder. |
-| 002 | Zeig auf das Feld gleich rechts neben dem Kreis. | Dein Finger liegt auf einem dunklen Feld, direkt neben dem hellen. |
-| 003 | Wie viele Felder haben einen blauen Rand? | Acht. Du hast eine ganze Reihe gezählt! |
-| 004 | Leg einen Stein auf ein helles Feld. Schieb ihn ein Feld nach links oder rechts. Wo steht er jetzt? A Auf einem hellen Feld · B Auf einem dunklen Feld | B · Auf einem dunklen Feld. Bei jedem Schritt zur Seite wechselt die Farbe. |
+| 001 | Schau auf das Feld mit dem blauen Rahmen. Ist es hell oder dunkel? | Das Feld ist **hell**. Links, rechts, darüber und darunter siehst du dunkle Felder. |
+| 002 | Zeig auf das Feld direkt rechts neben dem blau umrandeten Feld. | Rechts daneben liegt ein **dunkles** Feld. Das Startfeld ist hell. Einen Schritt weiter ist das Feld dunkel. |
+| 003 | Wie viele Felder sind blau umrandet? | Es sind **acht** Felder. Du hast eine ganze Reihe gezählt! |
+| 004 | Leg einen Stein auf ein helles Feld. Schieb ihn ein Feld zur Seite. Wo steht er jetzt? · A Auf einem hellen Feld · B Auf einem dunklen Feld | B · Dein Stein steht auf einem **dunklen** Feld. Der Pfeil zeigt einen Schritt zur Seite. Dabei wechselt die Farbe. |
 
-### Das Brett ausrichten
+### Brett ausrichten
 
 | Nr. | Vorne | Hinten |
 |---|---|---|
-| 005 | An welchem Brett kannst du gleich losspielen, A oder B? | B · Rechts unten ist das Eckfeld hell. Schau zum Vergleich bei A nach. Dort ist es dunkel. |
-| 006 | Richte dein Brett aus. Welche Farbe muss die Ecke links unten haben? A Dunkel · B Hell | A · Dunkel. Schau auch rechts unten nach. Dort muss das Feld hell sein. |
-| 007 | Rechts unten ist es dunkel. Wie weit musst du das Brett drehen? A Eine halbe Runde · B Eine ganze Runde · C Eine Viertelrunde | C · Eine Viertelrunde. Bei einer halben Runde landet wieder eine dunkle Ecke rechts unten. |
-| 008 | Setzt euch gegenüber. Das Brett liegt richtig. Wer sieht rechts unten ein helles Feld? A Nur du · B Ihr beide · C Nur dein Gegenüber | B · Ihr beide. Die beiden hellen Ecken liegen einander gegenüber. |
-
-**Bildpaar für 005.** Zwei gleich große leere Bretter ohne Randbeschriftung. A ist um 90° gedreht, B liegt richtig. A und B stehen unter den Bildern. Hinten erhält B einen grünen Haken und das Feld rechts unten einen grünen Rahmen. Eine Drehung um 180° wäre als Gegenbeispiel ungeeignet.
+| 005 | Welches Brett liegt richtig, **A** oder **B**? *Schau rechts unten nach. Dort muss das Eckfeld hell sein.* | Brett **B** liegt richtig. Schau auf die Ecke rechts unten. Bei B ist sie hell, bei A dunkel. |
+| 006 | Richte dein Brett aus. Welche Farbe muss die Ecke links unten haben? · A Dunkel · B Hell | A · Links unten ist das Feld **dunkel**. Die andere Ecke unten ist hell. So liegt das Brett richtig. |
+| 007 | Rechts unten ist das Eckfeld dunkel. Liegt das Brett richtig? · A Ja · B Nein | B · **Nein**, das Brett liegt falsch. So liegt es richtig. Das helle Eckfeld ist rechts unten. |
+| 008 | Setzt euch gegenüber. Das Brett liegt richtig. Wer sieht rechts unten ein helles Feld? · A Nur du · B Ihr beide · C Nur dein Gegenüber | B · Ihr seht **beide** rechts unten ein helles Feld. Die beiden hellen Ecken liegen sich gegenüber. Jede ist für einen von euch rechts unten. |
 
 ### Kleine Wege
 
 | Nr. | Vorne | Hinten |
 |---|---|---|
-| 009 | Zeig auf das Feld direkt über dem Kreis. | Es ist das helle Feld direkt darüber. Zwischen deinem Feld und dem Kreis ist keine Lücke. |
-| 010 | Starte im Kreis und geh zwei Felder nach unten. Zeig, wo du ankommst. | Auf dem hellen Feld im grünen Rahmen. Ein dunkles Feld liegt zwischen Start und Ziel. |
-| 011 | Berühre den Ring links vom Kreis. Bleib dabei auf derselben Höhe. | Der linke Ring stimmt. Du brauchst nur einen Schritt nach links. |
-| 012 | Lies den Weg vor. Dein Gegenüber startet im Kreis und geht zweimal nach rechts und einmal nach oben. Wo endet der Weg? | Auf dem dunklen Feld im grünen Rahmen. Tauscht die Rollen und findet den Rückweg! |
+| 009 | Zeig auf das Feld direkt über dem blau umrandeten Feld. | Direkt darüber liegt ein **helles** Feld. Es berührt den oberen Rand des Startfelds. |
+| 010 | Geh vom blauen Startfeld zwei Felder nach unten. Wo landest du? | Du landest auf einem **hellen** Feld. Zwischen Start und Ziel liegt ein dunkles Feld. |
+| 011 | Welches der beiden gelb umrandeten Felder liegt links vom blauen Startfeld? | Das gesuchte Feld liegt **links** vom Startfeld. Geh ein Feld nach links. Bleib auf derselben Höhe. |
+| 012 | Schaut von derselben Seite aufs Brett. Starte am blauen Rahmen. Dein Partner sagt „rechts, rechts, hoch“. Wo landest du? | Du landest auf einem **dunklen** Feld. Der grüne Haken zeigt das Ziel. Tauscht die Rollen und findet den Rückweg! |
 
 ### Linien und Reihen
 
 | Nr. | Vorne | Hinten |
 |---|---|---|
-| 013 | Auf einer Linie liegen die Felder übereinander. Welcher Pfeil folgt einer Linie? | Der blaue. Er führt von unten bis ganz nach oben. |
-| 014 | Auf einer Reihe liegen die Felder nebeneinander. Welcher Pfeil folgt einer Reihe? | Der orangefarbene. Er führt von links nach rechts. |
-| 015 | Welcher Ring liegt mit dem blauen Kreis auf einer Linie? | Der obere. Zum anderen Ring kommst du auf derselben Reihe. |
-| 016 | Such dir eine Reihe aus. Fahr mit dem Finger von einem Brettrand zum anderen. | Deine Reihe verbindet den linken und den rechten Rand. Im Bild siehst du eine von acht möglichen Reihen. |
+| 013 | Auf einer Linie liegen die Felder übereinander. Welcher Pfeil folgt einer Linie? | Der **blaue** Pfeil folgt einer Linie. Er führt von unten bis ganz nach oben. |
+| 014 | Auf einer Reihe liegen die Felder nebeneinander. Welcher Pfeil folgt einer Reihe? | Der **orangefarbene** Pfeil folgt einer Reihe. Er führt von links nach rechts. |
+| 015 | Welches gelb umrandete Feld liegt auf derselben Linie wie das blau umrandete Feld? | Das **obere** Feld liegt auf derselben Linie. Zum anderen Feld kommst du auf derselben Reihe. |
+| 016 | Such dir eine Reihe aus. Fahr mit dem Finger von einem Brettrand zum anderen. | Eine Reihe verläuft **waagerecht**. Fahr von links nach rechts oder umgekehrt. Das Bild zeigt eine der acht Reihen. |
 
 ### Diagonalen
 
 | Nr. | Vorne | Hinten |
 |---|---|---|
-| 017 | Auf einer Diagonale berühren sich die Felder nur an den Ecken. Welcher Pfeil folgt einer Diagonale? | C · Der graue Pfeil. Er führt schräg nach rechts oben. Alle Felder auf seinem Weg sind dunkel. |
-| 018 | Welcher Ring liegt diagonal direkt neben dem Kreis? | Der Ring rechts oben. Die beiden Felder berühren sich nur an einer Ecke. |
-| 019 | Schau dir die umrandeten Felder an. Welche Farbe hat das nächste Feld auf derselben Diagonale nach rechts oben? | Dunkel. Auf einer Diagonale bleibt die Farbe gleich. |
-| 020 | Folge der Diagonale vom Kreis nach rechts unten bis zum Rand. Wie viele Schritte brauchst du? | Drei. Beim dritten Schritt erreichst du die unterste Reihe. |
-
-**Bild für 017.** Ein Brett aus weißer Sicht ohne Koordinaten. A führt blau und durchgezogen von b2 nach b7 (Linie), B orange und gestrichelt von d2 nach h2 (Reihe), C grau und gepunktet von c3 nach g7 (Diagonale). Die Pfeile kreuzen sich nicht. Buchstaben in einer kleinen Legende mit Strichproben unter dem Brett. Hinten bleibt der Pfeil grau, „C · Der graue Pfeil“ und der Haken sind grün. Die Koordinaten dienen hier nur der Illustration. Bei 019 hinten zusätzlich e5 markieren.
+| 017 | Welcher Pfeil verläuft auf einer Diagonale? | C · Der **graue** Pfeil folgt einer Diagonale. Er läuft schräg nach rechts oben. Die Felder berühren sich nur an den Ecken. |
+| 018 | Welches gelb umrandete Feld liegt diagonal neben dem blauen Startfeld? | Das Feld **rechts oben** liegt diagonal daneben. Es berührt das Startfeld nur an einer Ecke. |
+| 019 | Schau dir die umrandeten Felder an. Welche Farbe hat das nächste Feld auf derselben Diagonale nach rechts oben? | Auch das nächste Feld ist **dunkel**. Auf einer Diagonale bleibt die Farbe gleich. |
+| 020 | Geh vom blauen Startfeld schräg nach rechts unten bis zum Rand. Wie viele Schritte brauchst du? | Du brauchst **drei** Schritte. Dann erreichst du die unterste Reihe. |
 
 ### Buchstaben und Zahlen
 
 | Nr. | Vorne | Hinten |
 |---|---|---|
-| 021 | Wie heißt die blau markierte Linie? | Die c-Linie. Unten am Rand findest du das c. |
-| 022 | Welche Reihe zeigt der Pfeil? | Die fünfte Reihe. Links am Rand steht die 5. |
-| 023 | Wo treffen sich die Pfeile? Nenn das Feld. | Auf c5. Lies zuerst den Buchstaben der Linie, dann die Zahl der Reihe. |
-| 024 | Dein Schatz liegt auf der e-Linie in der vierten Reihe. Wie heißt sein Versteck? | e4. Dort treffen sich die e-Linie und die vierte Reihe. |
+| 021 | Wie heißt die blau markierte Linie? *Schau ans untere Ende der Linie. Dort steht ihr Buchstabe.* | Das ist die **c-Linie**. Unter dem Pfeil steht der Buchstabe c. |
+| 022 | Welche Reihe zeigt der Pfeil? | Der Pfeil zeigt die **fünfte** Reihe. Links am Rand steht die 5. |
+| 023 | Wo treffen sich die Pfeile? Nenn das Feld. | Die Pfeile treffen sich auf **c5**. Lies zuerst den Buchstaben der Linie, dann die Zahl der Reihe. |
+| 024 | Dein Schatz liegt auf der e-Linie in der vierten Reihe. Wie heißt sein Versteck? | Dein Schatz liegt auf **e4**. Dort treffen sich die e-Linie und die vierte Reihe. |
 
 ### Spaß und Wissen
 
 | Nr. | Vorne | Hinten |
 |---|---|---|
-| 025 | Welche beiden Ecken sind auf einem richtig ausgerichteten Brett hell? A Beide unteren · B Rechts unten und links oben · C Links unten und rechts oben | B · Rechts unten und links oben. Die beiden Ecken verbindet eine helle Diagonale. |
-| 026 | Du gehst von b2 über c3 nach d4. Welchem Weg folgst du? A Einer Diagonale · B Einer Reihe · C Einer Linie | A · Einer Diagonale. Bei jedem Schritt gehst du ein Feld nach rechts und eins nach oben. |
-| 027 | Wie viele Felder hat ein Schachbrett? A 16 · B 32 · C 64 | C · 64 Felder. Acht Reihen mit je acht Feldern ergeben 64. |
-| 028 | Wo wurde vermutlich Chaturanga gespielt, ein früher Vorläufer des Schachs? A Im heutigen Indien · B Im heutigen Italien · C Im heutigen Schweden | A · Im heutigen Indien. Auf dem Weg in andere Länder veränderten sich die Spielregeln. |
-
-Für 028 vor Freigabe den historischen Beleg ergänzen. Die Karte prüft Zusatzwissen und bleibt außerhalb des Abschlusstests.
-
-**Fantasiefrage auf dem Lernpass mit leerem Brett zum Gestalten.** „Wie sieht dein Traumschachbrett aus? Woraus würdest du die hellen und die dunklen Felder machen?“ Als Gesprächsimpuls auf der Rückseite eignet sich „Wie erkennst du auf deinem Brett die helle Ecke rechts unten?“ Jede Idee zählt. Keine Punkte oder Musterlösung.
+| 025 | Welche beiden Ecken sind auf einem richtig ausgerichteten Brett hell? · A Beide unteren · B Rechts unten und links oben · C Links unten und rechts oben | B · Die hellen Ecken liegen **rechts unten und links oben**. Eine helle Diagonale verbindet die beiden Ecken. |
+| 026 | Du gehst von b2 über c3 nach d4. Welchem Weg folgst du? · A Einer Diagonale · B Einer Reihe · C Einer Linie | A · Du folgst einer **Diagonale**. Bei jedem Schritt gehst du ein Feld nach rechts und eins nach oben. |
+| 027 | Wie viele Felder hat ein Schachbrett? · A 16 Felder · B 32 Felder · C 64 Felder | C · Das Schachbrett hat **64** Felder. Acht Reihen mit je acht Feldern ergeben 64. |
+| 028 | Wo spielte man vermutlich Chaturanga, einen Vorläufer des Schachs? · A Im heutigen Indien · B Im heutigen Italien · C Im heutigen Schweden | A · Man spielte es im heutigen **Indien**. Auf dem Weg in andere Länder veränderten sich die Spielregeln. |
 
 ### Abschluss
 
 | Nr. | Vorne | Hinten |
 |---|---|---|
-| 029 | Welches Brett liegt richtig, A oder B? | A · Das Eckfeld rechts unten ist hell. |
-| 030 | Bilden die markierten Felder eine Reihe oder eine Linie? | Eine Linie. Alle acht Felder liegen übereinander. |
-| 031 | Wie heißt das Feld im Kreis? | b6. Es liegt auf der b-Linie in der sechsten Reihe. |
-| 032 | Versteck einen Spielstein auf g3. | Auf der g-Linie in der dritten Reihe steht dein Stein richtig. Vergleiche mit dem grünen Rahmen. |
+| 029 | Welches Brett liegt richtig, **A** oder **B**? | Brett **A** liegt richtig. Rechts unten ist das Eckfeld hell. |
+| 030 | Bilden die markierten Felder eine Reihe oder eine Linie? | Die Felder bilden eine **Linie**. Alle acht Felder liegen übereinander. |
+| 031 | Wie heißt das blau umrandete Feld? | Das Feld heißt **b6**. Es liegt auf der b-Linie in der sechsten Reihe. |
+| 032 | Versteck einen Spielstein auf g3. | Dein Stein gehört auf **g3**. Folge der g-Linie bis zur dritten Reihe. Dort siehst du den grünen Rahmen. |
 
-**Testbild für 029.** Zwei Bretter wie bei 005 in vertauschter Reihenfolge zeigen. So müssen die Kinder die Regel selbst abrufen.
+## Prüfung
 
-## Ursprünglicher Prüfplan
-
-Die vier Testplätze bleiben erhalten. 031 prüft das Lesen, 032 die umgekehrte Richtung vom Namen zum Feld. Die vorgeschlagenen Bildwechsel bei 005, 017, 019 und 029 erfordern neue Vorder- oder Rückseiten. Die Auswahl ohne Diagramm und die grüne Lösung sind in Druck und Bildschirmansicht zu prüfen. Ausstehend sind Umsetzung, Prüfung mit Kindern und Druckprobe.
-
-## Umsetzung und Prüfung
-
-Die 32 öffentlichen Karten verwenden die überarbeiteten Texte mit redaktionellen Kürzungen. Bei 012 schauen beide Kinder von derselben Seite auf das Brett. 017 trägt die Buchstaben direkt am Pfeilanfang, damit der Blick auf dem Brett bleibt. Für 028 bleibt der vorhandene [Geschichtsbeleg](https://www.britannica.com/topic/chess/History) im Master erhalten. Die Fantasiefrage steht auf dem Lernpass im [Konzept](../../public/Mini-Decks.pdf). Das [Duplexmuster](../../public/Deck-01.pdf) enthält nur die 32 Aufgaben.
-
-Die Lernfolge führt vom Erkennen über das Vergleichen zum eigenständigen Benennen und Finden von Feldern. 005 und 029 tauschen die Position der richtigen Auswahl. Die Richtungsaufgaben setzen keine Koordinaten voraus. Die acht Auswahlfragen lassen sich direkt anhand der Erklärungen auflösen. Die vier Abschlussaufgaben bleiben eine Stichprobe. Die neue Auswahl erleichtert das Raten, deshalb sollten Kinder ihren Lösungsweg beim Erproben kurz erklären. Lernziele, Reihenfolge, Punkte und die übrigen 376 Datensätze bleiben unverändert.
-
-Vier unabhängige KI-Prüfungen zu Schach, Architektur, Bedienbarkeit und Qualität/Sicherheit meldeten keine kritischen oder hohen Befunde. Die PDF-Buchstaben der Pfeile wurden nachzentriert, Beschreibungen für die Brett- und Pfeilvergleiche ergänzt und Platz für Beschriftungen pro Brettzeile reserviert. Chromium prüfte alle 64 Seiten auf Überlauf und grüne Antworten. A4-Export mit 16 Seiten, Stichproben zu Bildpaaren und Pfeilen. Die gemeinsame technische Referenz ändert sich nur für die geprüfte Modell- und Diagrammlogik. Der separate Didaktikcheck deckt den öffentlichen Lernpool ab. Er ersetzt keine Trainerprüfung der Mini-Decks. Erprobung mit Kindern, Screenreader-Praxistest und physische Druckabnahme bleiben offen.
+Vier unabhängige KI-Prüfungen deckten Schach, Architektur, Bedienbarkeit und Qualitätssicherung ab. Die Prüfung der PDF-Ausgabe zeigte einen Schriftfehler im neuen Absatz auf Seite 1. Der Text verwendet jetzt eine eigene Schriftressource. Die unabhängige Nachprüfung bestätigte die Korrektur. Ein Regressionstest prüft die Textextraktion auf Seite 1, 8 und 9. Die Kartenansicht wurde in Chromium auf Überlauf, Hervorhebungen, Bildwahl und Tipps geprüft. Der Duplexexport umfasst 16 A4-Seiten. Die technische Referenz für den öffentlichen Didaktikcheck wurde nach Prüfung der geänderten Rahmen und Legendentexte aktualisiert. Die sonstigen Fingerabdrücke blieben gleich. Der Check bewertet den Lernpool. Er ersetzt keine Trainerprüfung der Mini-Decks. Erprobung mit Kindern, Screenreader-Praxistest und physische Druckabnahme bleiben offen.

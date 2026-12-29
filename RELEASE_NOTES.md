@@ -1,5 +1,9 @@
 # Release notes
 
+## Deck 01 · Feldrahmen und Tipps
+
+Blau gestrichelte Rahmen zeigen Startfelder, gelbe Rahmen die Auswahl. Im Antwortsatz ist nur die Lösung fett und grün. Bei der Brettwahl bleibt A blau und B orange. Das richtige Brett erhält einen grünen Rahmen. Die Karten 005 und 021 geben Tipps, 007 fragt nach der Brettlage. Neue Rückseitenbilder erklären 004, 006, 007, 008, 025 und 026. Die [Legende](public/Mini-Decks.pdf#page=8) und das [Druckmuster](public/Deck-01.pdf) zeigen die Änderungen.
+
 ## Deck 01 · Entdecke das Schachbrett
 
 Alle 32 Aufgaben haben neue Texte. Zwei Brettvergleiche und drei beschriftete Pfeile helfen beim Erkennen von Ausrichtung und Diagonalen. Alle acht Fragen ohne Brett bieten eine Auswahl. Die Kartenansicht zeigt richtige Antworten der Mini-Decks in Grün. Unter Kartensets stehen das [Druckmuster](public/Deck-01.pdf) und das [Konzept mit Lernpass](public/Mini-Decks.pdf) bereit. Actioncards gehören ausschließlich zum Komplettset.

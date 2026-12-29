@@ -3,6 +3,10 @@ Status: proposed; legacy semantics not yet fully inventoried.
 Legacy evidence: ChessClueCards/ChessQuizCardGenerator/ClientApp/src/js/chessCustom.js implements highlightSquare(square,colorbg,colorBorder) and draw_arrow(squareStart,squareEnd,color,sizeArrow,sizeLine). This confirms configurable backgrounds, borders and arrows, not their pedagogical meanings.
 ## Inventory gate
 Read original master CSV, text markup, templates, styles and rendering code privately. Map actual color values, text spans, squares, arrows, question/answer rows, hint stages and exceptions to semantic roles. Preserve original behavior until reviewed; flag ambiguous mappings. Do not publish confidential examples or data.
+## Verbindliche Regeln für Mini-Decks
+
+Die [Redaktionsregeln](CONCEPT.md#redaktion-der-mini-decks) und die [Farblegende](mini-decks/README.md) gelten für Entwurf, Vorschau und Druck. Für Felder die Form `square` wählen. `focus` zeichnet einen blau gestrichelten Rahmen, `candidate` eine durchgehend gelbe Kontur mit dunklem Rand. Für Brettvergleiche gilt A blau, B orange. Auf der Rückseite das richtige Brett ganz grün einrahmen. Im Antwortsatz nur den Lösungskern grün und fett setzen, bei der Brettwahl den farbigen Buchstaben. Keine Unterstreichung. Ältere Diagramme behalten ihre explizit gespeicherten Formen bis zur jeweiligen redaktionellen Überarbeitung.
+
 ## Shared visual language
 Use semantic tokens rather than hard-coded colors: focus, candidate, legal, threat, defense, correct, incorrect, solution, neutral, plus separate difficulty tokens. Exact palette and legacy mapping require approval. Illustrative candidates only: blue focus, amber hint, green correct, red danger/error, violet defense. Distinguish threat from incorrect and hint from solution by labels, icons, borders or patterns; never rely on color alone. Same role across text, board, arrows, answer rows and explanation. Allow explicit overrides with documented rationale.
 ## Progressive disclosure
@@ -20,8 +24,8 @@ Das Labor zeigt eine Textfassung mit Feldnamen und Pfeilrichtung. Bei Mattaufgab
 
 Rolle | Bedeutung | Standardfarbe | Merkmal | Übernahme
 ---|---|---|---|---
-focus | Fokus | #1266ab | Innenrahmen | Blau → Fokus
-candidate | Hinweis | #a45b00 | gestrichelter Ring | Orange → Hinweis
+focus | Fokus | #1266ab | Blau gestrichelter Feldrahmen | Blau → Fokus
+candidate | Hinweis | #a45b00 | Gelber Feldrahmen oder orangefarbener Pfeil | Orange → Hinweis
 legal | Erlaubtes Feld | #00685b | Punkt | Grün → erlaubtes Feld
 threat | Gefahr | #ba2042 | Striche und ! | Rot oder Pink → Gefahr
 defense | Verteidigung | #7232ad | Punktlinie und Schild | Rolle beibehalten

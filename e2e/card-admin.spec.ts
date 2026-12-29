@@ -16,7 +16,7 @@ test("admin pairs both sides, filters and navigates within the deck", async ({
   ]);
   const faces = page.locator(".proof-card");
   await expect(faces.first()).toContainText("blauen");
-  await expect(faces.last()).toContainText("Hell.");
+  await expect(faces.last()).toContainText("hell.");
   await deck.selectOption("mini-02");
   await expect(count).toHaveText("1 von 32");
   await goal.selectOption("Abschluss");
@@ -64,11 +64,37 @@ test("Deck 01 shows comparisons and green answers on all 32 cards", async ({
     await expect(page.locator(".review-pager b")).toHaveText(i + " von 32");
     await expect(page.locator(".review-pair .warn")).toHaveCount(0);
     await expect(
-      faces.last().locator('text[fill="#087044"]').first(),
+      faces.last().locator('text[text-decoration="underline"]'),
+    ).toHaveCount(0);
+    const color = i === 5 ? "#c45100" : i === 29 ? "#1465dc" : "#087044";
+    await expect(
+      faces
+        .last()
+        .locator(
+          `[data-centered] text[fill="${color}"][font-family="StudioTitle"]`,
+        )
+        .first(),
     ).toBeVisible();
+    if (i === 5 || i === 21)
+      await expect(faces.first().locator("[data-print-hint]")).toHaveCount(1);
+    if (i === 11)
+      await expect(faces.first().locator('rect[stroke="#ffda38"]')).toHaveCount(
+        2,
+      );
+    if (i === 1)
+      await expect(
+        faces.first().locator('rect[stroke="#1465dc"][stroke-dasharray]'),
+      ).toHaveCount(1);
     if (i === 5 || i === 29) {
       const boards = faces.first().locator("[data-board-mm]");
       await expect(boards).toHaveCount(2);
+      await expect(
+        faces
+          .last()
+          .locator("[data-board-mm]")
+          .nth(i === 5 ? 1 : 0)
+          .locator(':scope > rect[stroke="#087044"]'),
+      ).toHaveCount(1);
       const colours = await boards.evaluateAll((nodes) =>
         nodes.map((n) =>
           n.querySelector("rect[width='1']")?.getAttribute("fill"),

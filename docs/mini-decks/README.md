@@ -270,16 +270,16 @@ Weiß ist unten. Teilbilder ohne beide Könige zeigen nur die dargestellte Aufga
 
 ## Legende
 
-- **◯ Blauer Kreis** (#1465dc) · Hier geht es los. Ohne Weg zeigt er das Feld zum Anschauen.
-- **┈ □ ┈ Blau gepunkteter Rahmen** (#1465dc) · Untersuche diese Felder. Auf dem Brett stehen keine Zählziffern.
-- **◌ Goldener Ring** (#985900) · Eine Möglichkeit. Prüfe alle Ringe.
+- **Blau gestrichelter Feldrahmen** (#1465dc) · Hier geht es los. Schau dir alle so markierten Felder an. Die Feldfarbe bleibt sichtbar.
+- **Gelber Feldrahmen** (#ffda38) · Diese Felder stehen zur Wahl. Die durchgezogene Linie hat eine dunkle Kontur.
+- **Brett A und Brett B** · A bleibt blau, B bleibt orange. Auf der Rückseite bekommt das richtige Brett einen grünen Rahmen.
 - **→ Blau, durchgezogen** (#1465dc) · Folge dieser Richtung oder vergleiche Weg A.
 - **⇢ Orange, gestrichelt** (#c45100) · Vergleiche Weg B mit dem blauen Weg.
 - **→ ↱ Violetter Pfeil** (#7833bf) · So verläuft der Lösungsweg. Ein Knick zeigt einen Springersprung.
 - **⇢ Roter Strichpfeil** (#bf2746) · Diese Figur greift an oder droht.
 - **→ Türkiser Pfeil** (#007775) · Diese Figur deckt oder schützt.
 - **→ Grauer Pfeil** · Ein Vorschlag zum Prüfen. Beim Vergleich dreier Wege ist C grau und gepunktet.
-- **☑ Grüner Rahmen mit Haken** (#087044) · Gesuchtes Feld oder richtige Auswahl. Bei Fehlerjagd ist hier der Fehler. Die richtige Antwort steht auf der Rückseite immer in Grün.
+- **☑ Grüner Rahmen mit Haken** (#087044) · Gesuchtes Feld oder richtige Auswahl. Bei Fehlerjagd ist hier der Fehler. Im Antwortsatz steht nur das Lösungswort fett und grün. Bei der Brettwahl behält der Buchstabe seine Farbe. Kein Antworttext wird unterstrichen.
 - **★ Sterne** (#815400) · Übungspunkte für eine selbst gelöste Karte. Die Zahl sagt nichts über die Schwierigkeit.
 - **◆ Abschluss** (#39226b) · Eine Testkarte. Vier Karten ergeben einen Test.
 - **♚ ♛ ♜ ♝ ♞ ♟ Figuren** (#201639) · König, Dame, Turm, Läufer, Springer, Bauer. Helle Figuren spielen Weiß.

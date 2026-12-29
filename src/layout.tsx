@@ -103,10 +103,12 @@ export function face(
     for (const part of value.split(/(\[[a-z]+\|[^\]]+\])/g)) {
       const match = part.match(/^\[([a-z]+)\|(.+)\]$/);
       const role = match?.[1] as (typeof roles)[number];
+      const font =
+        title && (!back || !centered || match) ? "StudioTitle" : "Studio";
       for (const word of (match ? match[2] : part).split(/(\s+)/)) {
         if (!word) continue;
         ctx ??= document.createElement("canvas").getContext("2d")!;
-        ctx.font = title ? "100px StudioTitle" : "100px Studio";
+        ctx.font = "100px " + font;
         const length = (ctx.measureText(word).width * size) / 100;
         if (length > width) overflow = true;
         if (pos + length > x + width || word.includes("\n")) {
@@ -122,13 +124,15 @@ export function face(
               x={pos}
               y={y}
               fontSize={size}
-              fontFamily={title ? "StudioTitle" : "Studio"}
+              fontFamily={font}
               fill={
                 back && title && role === "solution" && deck.startsWith("mini-")
                   ? palette.correct
                   : palette[role] || color
               }
-              textDecoration={match ? "underline" : undefined}
+              textDecoration={
+                match && !back && !centered ? "underline" : undefined
+              }
             >
               {word}
             </text>,
@@ -343,8 +347,9 @@ export function face(
         back &&
         (!o.correct ||
           (!o.image &&
-            c.answer[lang] ===
-              "[correct|" + o.id + " · " + o.text[lang] + ".]"))
+            (c.answer[lang]?.startsWith(o.id + " · ") ||
+              c.answer[lang] ===
+                "[correct|" + o.id + " · " + o.text[lang] + ".]")))
       )
         return;
       const start = y,
@@ -520,6 +525,8 @@ export function face(
           boardY + pad + Math.floor(i / columns) * (size + gap + labelRow);
         const margin = board.coordinates ? (size * 0.65) / 8.65 : 0;
         const grid = size - margin;
+        const chosen =
+          back && board.label && board.marks.some((m) => m.role === "correct");
         add(
           <g data-board-mm={size.toFixed(2)}>
             {board.label && (
@@ -527,7 +534,7 @@ export function face(
                 x={x + size / 2}
                 y={top + size + 4}
                 textAnchor="middle"
-                fill={ink}
+                fill={board.label === "A" ? palette.focus : palette.candidate}
                 fontFamily="StudioTitle"
                 fontSize="3.2"
               >
@@ -550,8 +557,8 @@ export function face(
               height={grid + 0.84}
               rx=".56"
               fill="white"
-              stroke="#483968"
-              strokeWidth=".26"
+              stroke={chosen ? palette.correct : "#483968"}
+              strokeWidth={chosen ? ".95" : ".26"}
             />
             <Diagram
               style={p.layout.boardStyle}
@@ -674,6 +681,7 @@ export function face(
             /\[[a-z]+\|([^\]]+)\]/g,
             "$1",
           ),
+          ...(!back ? c.hints.slice(0, c.visible).map((h) => h[lang]) : []),
           ...(back
             ? [c.explanation[lang]]
             : c.options.map((o) => o.id + " " + o.text[lang])),

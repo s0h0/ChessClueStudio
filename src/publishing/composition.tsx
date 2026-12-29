@@ -275,8 +275,8 @@ export function interior(
     for (const line of de
       ? [
           "Linie a–h, dann Reihe 1–8. Beachte die Brettdrehung.",
-          "Rahmen · Fokus oder Markierung",
-          "Gestrichelter Ring · Hinweis",
+          "Gestrichelter Feldrahmen · Fokus",
+          "Auswahlrahmen · Hinweis",
           "Punkt · Erlaubtes Feld",
           "! · Gefahr     Schild · Verteidigung",
           "✓ · Richtig oder Lösung     × · Falsch",
@@ -284,8 +284,8 @@ export function interior(
         ]
       : [
           "Read file a–h then rank 1–8. Check board orientation.",
-          "Frame · Focus or marking",
-          "Dashed ring · Hint",
+          "Dashed square outline · Focus",
+          "Choice outline · Hint",
           "Dot · Legal square",
           "! · Threat     Shield · Defence",
           "✓ · Correct or solution     × · Incorrect",

@@ -1,7 +1,7 @@
 import { menu, navTarget, publicRoute } from "./routes";
 import { addMates, diagrams } from "./learning/decks";
 
-import { PrototypeVault } from "./PrototypeVault";
+import { usePrototype } from "./PrototypeVault";
 import SalesPlan from "./SalesPlan";
 import { Flag } from "lucide-react";
 import { FeedbackSession, useClearFeedback } from "./feedback";
@@ -266,12 +266,28 @@ function App() {
       }
     });
   }
-  const startupProject = useRef<Project | null>(p);
+  const [startupProject, cancelStartup] = useState<Project | null>(p);
   const [loadedDigest, setDigest] = useState("");
-  function load(d: Project, digest = "") {
+  const autoStart =
+    p === startupProject &&
+    !dirty &&
+    !pass &&
+    !id &&
+    !text &&
+    !selected.length &&
+    !deck;
+  const prototype = usePrototype({
+    // Fetch on every entry. Only parse and audit the collection when Studio is visible.
+    autoStart: autoStart && !play,
+    loadedDigest,
+    project: p,
+    disabled: busy,
+    load: (next, digest) => load(next, digest, autoStart),
+  });
+  function load(d: Project, digest = "", startup = false) {
     if (dirty && !confirm("Discard unsaved changes and replace this project?"))
       return false;
-    clearFeedback();
+    if (!startup) clearFeedback();
     resetAudit();
     setDigest(digest);
     set(d);
@@ -282,7 +298,11 @@ function App() {
     password("");
     mark(false);
     clear();
-    nav(0);
+    if (!startup) nav(0);
+    else if (["#design", "#modern"].includes(location.hash)) {
+      go(6);
+      if (d.languages.includes("de")) choose("de");
+    } else if (tab === 5) go(0);
     return true;
   }
   async function run(f: () => Promise<void>) {
@@ -472,7 +492,8 @@ function App() {
     </div>
   );
   let body: ReactNode;
-  if (card)
+  if (play || prototype.loading) body = null;
+  else if (card)
     body = (
       <Editor
         key={id}
@@ -1212,7 +1233,7 @@ function App() {
                     }
                     className={!play && tab === i ? "active" : ""}
                     onClick={() => {
-                      if (i !== 0) startupProject.current = null;
+                      if (i === 5) cancelStartup(null);
                       nav(i);
                     }}
                   >
@@ -1291,23 +1312,13 @@ function App() {
             </div>
             {tools}
           </header>
-          {(tab === 0 || tab === 5) && !card && (
-            <PrototypeVault
-              key={tab}
-              autoStart={
-                p === startupProject.current &&
-                !dirty &&
-                !pass &&
-                !text &&
-                !selected.length &&
-                !deck
-              }
-              loadedDigest={loadedDigest}
-              load={load}
-              project={p}
-              disabled={busy}
-            />
-          )}
+          {!card &&
+            (tab === 0 ||
+              tab === 5 ||
+              tab === 6 ||
+              prototype.failed ||
+              prototype.loading) &&
+            prototype.controls}
           {dirty && (
             <button className="unsaved" onClick={() => nav(5)}>
               Unsaved changes · Save in Workspace

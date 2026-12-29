@@ -50,3 +50,9 @@ npm run prototype:refresh -- "$SOURCE_REPO" "$SOURCE_BRANCH" "$NEW_VAULT" < "$PR
 ```
 
 The command fetches only the requested branch and reads source blobs without executing the private project. It restores image references using the original images folder first, then the asset root. It checks row preservation, points, media, review state and authenticated local unlock before writing an encrypted file. Recheck the digest and import in Studio. Keep the prior snapshot if verification fails. Use the existing approved encrypted asset if the source and importer are unchanged. Only publish approved ciphertext to the designated release. Keep all keys private. A private refresh needs an authorized workstation, while the public build only retrieves the approved envelope.
+
+## Future public Studio collections
+
+Use a dedicated public release copy with a fresh salt, IV and unique key. To authorise automatic opening for a future public dataset, publish its intentionally public AES-256 demo key as an asset named `<full SHA-256 of the .vault>.public-key` in the same release. The contents must be canonical standard base64, exactly 44 bytes without a newline. This makes the complete dataset readable by anyone. Never publish private project keys or passwords. Upload both approved assets before deploying Pages. Only the key named for the newest vault is considered. The current public 9f1df103a624 copy retains its bundled digest-specific key.
+
+Packaging checks size and checksums, authenticates the public copy in memory and checks its basic structure. It writes the public key to the Pages manifest. The browser verifies the vault digest, authenticates it and validates the full Studio schema before opening. If the matching public key is absent, other encrypted projects retain manual unlocking in Studio. No private file or local passphrase is used for automatic opening.

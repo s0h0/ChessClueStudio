@@ -29,11 +29,14 @@ Punkte sammeln – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 
 Gewinnen – Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg.</string>
       </map>
       <map key="answer">
-        <string key="de">Einigt euch auf 5 oder 10 Runden und auf Hilfen. Legt die Karten mit der Frage nach oben.
-Falsch oder gepasst? Leg die Karte zum Üben beiseite. Geht ein Deck aus, zählen nur vollständige Runden.</string>
+        <string key="de">Wettkampf – Spielt 5 oder 10 Runden wie auf der Vorderseite. Nur volle Runden zählen.
+Teamspiel – Jedes Team hat gleich viele Züge. Beratet euch. Das Team mit den meisten Punkten gewinnt.
+Gemeinsam – Setzt euch ein Punkteziel für 5 oder 10 Runden. Erreicht ihr es zusammen, gewinnt ihr alle.
+Solo – Antworte zuerst, dann dreh die Karte um. Zähle deine Punkte und übe knifflige Karten erneut.
+Lernmodus – Nutzt so viele Tipps, wie ihr möchtet. Erklärt euch die Lösungen. Es gibt keine Rangliste.</string>
       </map>
       <map key="explanation">
-        <string key="de">Löst die vier Testkarten ohne Hilfe. Prüft erst danach. Mit drei Treffern ist das Deck geschafft, mit vier gibt es einen Meisterstern.</string>
+        <string key="de">Löse alle vier Testkarten ohne Hilfe. Prüfe erst danach. Drei Richtige reichen, vier bringen dir den Meisterstern.</string>
       </map>
       <array key="hints">
       </array>
@@ -2975,11 +2978,14 @@ Punkte sammeln – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 
 Gewinnen – Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg.</string>
       </map>
       <map key="answer">
-        <string key="de">Einigt euch auf 5 oder 10 Runden und auf Hilfen. Legt die Karten mit der Frage nach oben.
-Falsch oder gepasst? Leg die Karte zum Üben beiseite. Geht ein Deck aus, zählen nur vollständige Runden.</string>
+        <string key="de">Wettkampf – Spielt 5 oder 10 Runden wie auf der Vorderseite. Nur volle Runden zählen.
+Teamspiel – Jedes Team hat gleich viele Züge. Beratet euch. Das Team mit den meisten Punkten gewinnt.
+Gemeinsam – Setzt euch ein Punkteziel für 5 oder 10 Runden. Erreicht ihr es zusammen, gewinnt ihr alle.
+Solo – Antworte zuerst, dann dreh die Karte um. Zähle deine Punkte und übe knifflige Karten erneut.
+Lernmodus – Nutzt so viele Tipps, wie ihr möchtet. Erklärt euch die Lösungen. Es gibt keine Rangliste.</string>
       </map>
       <map key="explanation">
-        <string key="de">Löst die vier Testkarten ohne Hilfe. Prüft erst danach. Mit drei Treffern ist das Deck geschafft, mit vier gibt es einen Meisterstern.</string>
+        <string key="de">Löse alle vier Testkarten ohne Hilfe. Prüfe erst danach. Drei Richtige reichen, vier bringen dir den Meisterstern.</string>
       </map>
       <array key="hints">
       </array>
@@ -5038,11 +5044,14 @@ Punkte sammeln – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 
 Gewinnen – Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg.</string>
       </map>
       <map key="answer">
-        <string key="de">Einigt euch auf 5 oder 10 Runden und auf Hilfen. Legt die Karten mit der Frage nach oben.
-Falsch oder gepasst? Leg die Karte zum Üben beiseite. Geht ein Deck aus, zählen nur vollständige Runden.</string>
+        <string key="de">Wettkampf – Spielt 5 oder 10 Runden wie auf der Vorderseite. Nur volle Runden zählen.
+Teamspiel – Jedes Team hat gleich viele Züge. Beratet euch. Das Team mit den meisten Punkten gewinnt.
+Gemeinsam – Setzt euch ein Punkteziel für 5 oder 10 Runden. Erreicht ihr es zusammen, gewinnt ihr alle.
+Solo – Antworte zuerst, dann dreh die Karte um. Zähle deine Punkte und übe knifflige Karten erneut.
+Lernmodus – Nutzt so viele Tipps, wie ihr möchtet. Erklärt euch die Lösungen. Es gibt keine Rangliste.</string>
       </map>
       <map key="explanation">
-        <string key="de">Löst die vier Testkarten ohne Hilfe. Prüft erst danach. Mit drei Treffern ist das Deck geschafft, mit vier gibt es einen Meisterstern.</string>
+        <string key="de">Löse alle vier Testkarten ohne Hilfe. Prüfe erst danach. Drei Richtige reichen, vier bringen dir den Meisterstern.</string>
       </map>
       <array key="hints">
       </array>
@@ -8575,11 +8584,14 @@ Punkte sammeln – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 
 Gewinnen – Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg.</string>
       </map>
       <map key="answer">
-        <string key="de">Einigt euch auf 5 oder 10 Runden und auf Hilfen. Legt die Karten mit der Frage nach oben.
-Falsch oder gepasst? Leg die Karte zum Üben beiseite. Geht ein Deck aus, zählen nur vollständige Runden.</string>
+        <string key="de">Wettkampf – Spielt 5 oder 10 Runden wie auf der Vorderseite. Nur volle Runden zählen.
+Teamspiel – Jedes Team hat gleich viele Züge. Beratet euch. Das Team mit den meisten Punkten gewinnt.
+Gemeinsam – Setzt euch ein Punkteziel für 5 oder 10 Runden. Erreicht ihr es zusammen, gewinnt ihr alle.
+Solo – Antworte zuerst, dann dreh die Karte um. Zähle deine Punkte und übe knifflige Karten erneut.
+Lernmodus – Nutzt so viele Tipps, wie ihr möchtet. Erklärt euch die Lösungen. Es gibt keine Rangliste.</string>
       </map>
       <map key="explanation">
-        <string key="de">Löst die vier Testkarten ohne Hilfe. Prüft erst danach. Mit drei Treffern ist das Deck geschafft, mit vier gibt es einen Meisterstern.</string>
+        <string key="de">Löse alle vier Testkarten ohne Hilfe. Prüfe erst danach. Drei Richtige reichen, vier bringen dir den Meisterstern.</string>
       </map>
       <array key="hints">
       </array>
@@ -11605,11 +11617,14 @@ Punkte sammeln – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 
 Gewinnen – Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg.</string>
       </map>
       <map key="answer">
-        <string key="de">Einigt euch auf 5 oder 10 Runden und auf Hilfen. Legt die Karten mit der Frage nach oben.
-Falsch oder gepasst? Leg die Karte zum Üben beiseite. Geht ein Deck aus, zählen nur vollständige Runden.</string>
+        <string key="de">Wettkampf – Spielt 5 oder 10 Runden wie auf der Vorderseite. Nur volle Runden zählen.
+Teamspiel – Jedes Team hat gleich viele Züge. Beratet euch. Das Team mit den meisten Punkten gewinnt.
+Gemeinsam – Setzt euch ein Punkteziel für 5 oder 10 Runden. Erreicht ihr es zusammen, gewinnt ihr alle.
+Solo – Antworte zuerst, dann dreh die Karte um. Zähle deine Punkte und übe knifflige Karten erneut.
+Lernmodus – Nutzt so viele Tipps, wie ihr möchtet. Erklärt euch die Lösungen. Es gibt keine Rangliste.</string>
       </map>
       <map key="explanation">
-        <string key="de">Löst die vier Testkarten ohne Hilfe. Prüft erst danach. Mit drei Treffern ist das Deck geschafft, mit vier gibt es einen Meisterstern.</string>
+        <string key="de">Löse alle vier Testkarten ohne Hilfe. Prüfe erst danach. Drei Richtige reichen, vier bringen dir den Meisterstern.</string>
       </map>
       <array key="hints">
       </array>
@@ -14405,11 +14420,14 @@ Punkte sammeln – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 
 Gewinnen – Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg.</string>
       </map>
       <map key="answer">
-        <string key="de">Einigt euch auf 5 oder 10 Runden und auf Hilfen. Legt die Karten mit der Frage nach oben.
-Falsch oder gepasst? Leg die Karte zum Üben beiseite. Geht ein Deck aus, zählen nur vollständige Runden.</string>
+        <string key="de">Wettkampf – Spielt 5 oder 10 Runden wie auf der Vorderseite. Nur volle Runden zählen.
+Teamspiel – Jedes Team hat gleich viele Züge. Beratet euch. Das Team mit den meisten Punkten gewinnt.
+Gemeinsam – Setzt euch ein Punkteziel für 5 oder 10 Runden. Erreicht ihr es zusammen, gewinnt ihr alle.
+Solo – Antworte zuerst, dann dreh die Karte um. Zähle deine Punkte und übe knifflige Karten erneut.
+Lernmodus – Nutzt so viele Tipps, wie ihr möchtet. Erklärt euch die Lösungen. Es gibt keine Rangliste.</string>
       </map>
       <map key="explanation">
-        <string key="de">Löst die vier Testkarten ohne Hilfe. Prüft erst danach. Mit drei Treffern ist das Deck geschafft, mit vier gibt es einen Meisterstern.</string>
+        <string key="de">Löse alle vier Testkarten ohne Hilfe. Prüfe erst danach. Drei Richtige reichen, vier bringen dir den Meisterstern.</string>
       </map>
       <array key="hints">
       </array>
@@ -17585,11 +17603,14 @@ Punkte sammeln – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 
 Gewinnen – Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg.</string>
       </map>
       <map key="answer">
-        <string key="de">Einigt euch auf 5 oder 10 Runden und auf Hilfen. Legt die Karten mit der Frage nach oben.
-Falsch oder gepasst? Leg die Karte zum Üben beiseite. Geht ein Deck aus, zählen nur vollständige Runden.</string>
+        <string key="de">Wettkampf – Spielt 5 oder 10 Runden wie auf der Vorderseite. Nur volle Runden zählen.
+Teamspiel – Jedes Team hat gleich viele Züge. Beratet euch. Das Team mit den meisten Punkten gewinnt.
+Gemeinsam – Setzt euch ein Punkteziel für 5 oder 10 Runden. Erreicht ihr es zusammen, gewinnt ihr alle.
+Solo – Antworte zuerst, dann dreh die Karte um. Zähle deine Punkte und übe knifflige Karten erneut.
+Lernmodus – Nutzt so viele Tipps, wie ihr möchtet. Erklärt euch die Lösungen. Es gibt keine Rangliste.</string>
       </map>
       <map key="explanation">
-        <string key="de">Löst die vier Testkarten ohne Hilfe. Prüft erst danach. Mit drei Treffern ist das Deck geschafft, mit vier gibt es einen Meisterstern.</string>
+        <string key="de">Löse alle vier Testkarten ohne Hilfe. Prüfe erst danach. Drei Richtige reichen, vier bringen dir den Meisterstern.</string>
       </map>
       <array key="hints">
       </array>
@@ -20800,11 +20821,14 @@ Punkte sammeln – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 
 Gewinnen – Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg.</string>
       </map>
       <map key="answer">
-        <string key="de">Einigt euch auf 5 oder 10 Runden und auf Hilfen. Legt die Karten mit der Frage nach oben.
-Falsch oder gepasst? Leg die Karte zum Üben beiseite. Geht ein Deck aus, zählen nur vollständige Runden.</string>
+        <string key="de">Wettkampf – Spielt 5 oder 10 Runden wie auf der Vorderseite. Nur volle Runden zählen.
+Teamspiel – Jedes Team hat gleich viele Züge. Beratet euch. Das Team mit den meisten Punkten gewinnt.
+Gemeinsam – Setzt euch ein Punkteziel für 5 oder 10 Runden. Erreicht ihr es zusammen, gewinnt ihr alle.
+Solo – Antworte zuerst, dann dreh die Karte um. Zähle deine Punkte und übe knifflige Karten erneut.
+Lernmodus – Nutzt so viele Tipps, wie ihr möchtet. Erklärt euch die Lösungen. Es gibt keine Rangliste.</string>
       </map>
       <map key="explanation">
-        <string key="de">Löst die vier Testkarten ohne Hilfe. Prüft erst danach. Mit drei Treffern ist das Deck geschafft, mit vier gibt es einen Meisterstern.</string>
+        <string key="de">Löse alle vier Testkarten ohne Hilfe. Prüfe erst danach. Drei Richtige reichen, vier bringen dir den Meisterstern.</string>
       </map>
       <array key="hints">
       </array>
@@ -23005,11 +23029,14 @@ Punkte sammeln – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 
 Gewinnen – Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg.</string>
       </map>
       <map key="answer">
-        <string key="de">Einigt euch auf 5 oder 10 Runden und auf Hilfen. Legt die Karten mit der Frage nach oben.
-Falsch oder gepasst? Leg die Karte zum Üben beiseite. Geht ein Deck aus, zählen nur vollständige Runden.</string>
+        <string key="de">Wettkampf – Spielt 5 oder 10 Runden wie auf der Vorderseite. Nur volle Runden zählen.
+Teamspiel – Jedes Team hat gleich viele Züge. Beratet euch. Das Team mit den meisten Punkten gewinnt.
+Gemeinsam – Setzt euch ein Punkteziel für 5 oder 10 Runden. Erreicht ihr es zusammen, gewinnt ihr alle.
+Solo – Antworte zuerst, dann dreh die Karte um. Zähle deine Punkte und übe knifflige Karten erneut.
+Lernmodus – Nutzt so viele Tipps, wie ihr möchtet. Erklärt euch die Lösungen. Es gibt keine Rangliste.</string>
       </map>
       <map key="explanation">
-        <string key="de">Löst die vier Testkarten ohne Hilfe. Prüft erst danach. Mit drei Treffern ist das Deck geschafft, mit vier gibt es einen Meisterstern.</string>
+        <string key="de">Löse alle vier Testkarten ohne Hilfe. Prüfe erst danach. Drei Richtige reichen, vier bringen dir den Meisterstern.</string>
       </map>
       <array key="hints">
       </array>
@@ -25609,11 +25636,14 @@ Punkte sammeln – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 
 Gewinnen – Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg.</string>
       </map>
       <map key="answer">
-        <string key="de">Einigt euch auf 5 oder 10 Runden und auf Hilfen. Legt die Karten mit der Frage nach oben.
-Falsch oder gepasst? Leg die Karte zum Üben beiseite. Geht ein Deck aus, zählen nur vollständige Runden.</string>
+        <string key="de">Wettkampf – Spielt 5 oder 10 Runden wie auf der Vorderseite. Nur volle Runden zählen.
+Teamspiel – Jedes Team hat gleich viele Züge. Beratet euch. Das Team mit den meisten Punkten gewinnt.
+Gemeinsam – Setzt euch ein Punkteziel für 5 oder 10 Runden. Erreicht ihr es zusammen, gewinnt ihr alle.
+Solo – Antworte zuerst, dann dreh die Karte um. Zähle deine Punkte und übe knifflige Karten erneut.
+Lernmodus – Nutzt so viele Tipps, wie ihr möchtet. Erklärt euch die Lösungen. Es gibt keine Rangliste.</string>
       </map>
       <map key="explanation">
-        <string key="de">Löst die vier Testkarten ohne Hilfe. Prüft erst danach. Mit drei Treffern ist das Deck geschafft, mit vier gibt es einen Meisterstern.</string>
+        <string key="de">Löse alle vier Testkarten ohne Hilfe. Prüfe erst danach. Drei Richtige reichen, vier bringen dir den Meisterstern.</string>
       </map>
       <array key="hints">
       </array>

@@ -1,5 +1,9 @@
 # Release notes
 
+## Spielmodi auf der Rückseite
+
+Auf jeder Regelkarte stehen jetzt fünf Spielmodi mit Decknummer, Fantasiepunkt und Abschlusstest. Die sechs Schritte vorn bleiben gleich. [Druckbogen mit allen zehn Decks](public/Regel-und-Fantasiekarten.pdf#page=2)
+
 ## Colourful worksheet workshop · 2026-12-29
 
 The worksheet page now uses an illustrated explorer layout, selectable worksheet cards and a keyboard/touch painting sandbox for lines, rows and diagonals. Five colourful A4 sheets use the original ChessClue logo and existing unicorn icon. A single illustrated A4 topic guide replaces the eight-slide presentation, with subtopics, a mnemonic rhyme and a folding craft. Solutions remain separate. Existing learning progress and game points are unchanged.

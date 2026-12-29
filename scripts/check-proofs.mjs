@@ -31,6 +31,16 @@ for (let i = 0; i < 10; i += 2) {
   ])
     assert.equal(pairs[i].split(step).length, 3);
   assert.equal(pairs[i].match(/Fantasiekarte/g)?.length, 2);
+  for (const heading of [
+    "Spielmodi · Deck",
+    "Wettkampf",
+    "Teamspiel",
+    "Gemeinsam",
+    "Solo",
+    "Lernmodus",
+    "Abschlusstest",
+  ])
+    assert.equal(pairs[i + 1].split(heading).length, 3);
   assert.equal(pairs[i + 1].match(/Eine Idee von vielen/g)?.length, 2);
 }
 assert.match(concept[8], /einmal 1 Punkt/);

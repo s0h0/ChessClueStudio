@@ -11,3 +11,6 @@ Primary mixed-skill mode uses different thematic/skill-tier decks, each with its
 
 ## Modern display update
 For Modern proofs the owner prefers one gold bulb per reward point on both sides, superseding the earlier visible numeral requirement for this theme. Numeric values remain available in the editor, accessible description and project data. Action cards have no reward. This visual change does not alter scoring.
+
+## Legacy Text exception during prototyping
+An explicit zero in the legacy Text source remains zero for difficulty, deck level and points. D0 means unrated. Other cards retain the 1–5 requirement. Keep raw values even after manual edits. Require review of all zero values and a verifiable source before approval. An unrated predecessor cannot establish a numerical difficulty jump.

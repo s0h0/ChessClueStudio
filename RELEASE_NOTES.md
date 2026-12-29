@@ -173,3 +173,6 @@ Der Beitritt nach einem längeren App-Wechsel wird automatisch getestet. Die Lob
 
 ## Studio prototype snapshot
 Studio automatically retrieves the latest deployed encrypted prototype when available. Unlocking locally imports it while keeping browser saves separate. Without a published snapshot Studio continues to support local projects.
+
+## Development prototype
+Studio can import legacy Text cards as bilingual knowledge drafts. D0 identifies unrated records. Review is required before approval. Prototype updates use the designated development source and keep the unlock key off the site.

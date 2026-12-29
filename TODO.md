@@ -285,3 +285,7 @@ Card dimensions, manufacturer, artwork rights, authoritative dataset, print colo
 ## Prototype snapshots
 - [x] Select the latest approved release vault during Pages deployments and load it in Studio for local unlock.
 - [ ] First approved public encrypted snapshot and owner verification with the real local passphrase.
+
+## Development prototype
+- [x] Support encrypted import of bilingual Text records, including ungraded drafts. Add a private refresh command and check the complete collection in Studio.
+- [ ] Resolve outstanding mapping and source issues, review zero ratings, check teaching quality and complete print proofs before approval.

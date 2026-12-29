@@ -23,3 +23,21 @@ it("keeps all previous exercises", () => {
   expect(missions.flatMap((m) => m.items)).toEqual(before.missions);
   expect(puzzles.map((p) => p.id)).toEqual(before.mates);
 });
+
+import sets from "../src/cardSets.json";
+import master from "../public/ChessClueMaster.json";
+it("keeps the Basics set overview aligned with the published mini-decks", () => {
+  expect(sets.map((set) => set.id)).toEqual(
+    master.decks.map((deck) => deck.id),
+  );
+  for (const set of sets) {
+    const cards = master.cards.filter((c) =>
+      c.editions.some((e) => e.deck === set.id),
+    );
+    expect(set).toMatchObject({
+      ...master.decks.find((d) => d.id === set.id),
+      count: cards.length,
+      topics: [...new Set(cards.map((c) => c.objective))],
+    });
+  }
+});

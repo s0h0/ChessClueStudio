@@ -1,5 +1,9 @@
 # ChessClue Studio
 
+## Kartenansicht
+
+Die [Kartenansicht](https://s0h0.github.io/ChessClueStudio/#admin) zeigt beide Seiten des aktuellen Studio-Projekts ohne Bearbeitungswerkzeuge. Deck und Lernziel begrenzen die Auswahl. Der Direktlink lädt die öffentliche Sammlung.
+
 [Premium-Mini-Decks · zehn Lernziele, Unterthemen, Legende und Abschlusstests](mini-decks/README.md)
 
 [Business Case · Produkte und Dienstleistungen für Endkunden, Schulen und Vereine](BUSINESS_CASE.md)

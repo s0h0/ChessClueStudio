@@ -331,7 +331,16 @@ export default function CardGame(props: GuideProps) {
         <div className="cg-gallery">
           <img key={image.src} src={image.src} alt={image.alt} />
           <div>
-            <span aria-live="polite">{decks[slide].name} · Entwurf</span>
+            <span aria-live="polite">
+              {decks[slide].id === 1 ? (
+                <a className="sets-link" href="#kartenspiele/basics">
+                  Card Game Basics <ArrowRight size={17} />
+                </a>
+              ) : (
+                decks[slide].name
+              )}{" "}
+              · Entwurf
+            </span>
             <button
               aria-label="Vorheriges Produktbild"
               onClick={() => show((slide + decks.length - 1) % decks.length)}
@@ -374,6 +383,11 @@ export default function CardGame(props: GuideProps) {
               <div>
                 <small>{i ? "Taktik" : "Einstieg"} · Entwurf</small>
                 <h3>{item.name}</h3>
+                {item.id === 1 && (
+                  <a className="sets-link" href="#kartenspiele/basics">
+                    Kartensets ansehen <ArrowRight size={17} />
+                  </a>
+                )}
                 <p>{item.description}</p>
                 <b>Das übst du</b>
                 {focusAreas[i].map((goal) => (

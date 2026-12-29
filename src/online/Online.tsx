@@ -22,6 +22,8 @@ import { validResponse, betaPool } from "../pool/engine";
 import { teamRole } from "./game";
 import { connectRoom, service } from "./transport";
 import {
+  roomSetupMs,
+  seatRecoveryMs,
   enough,
   generateName,
   nameLimit,
@@ -490,7 +492,7 @@ function Room({
         <p role="status">{status}</p>
         <p className="fine">
           Lasst beide Spielseiten im Vordergrund. Wir versuchen es bis zu{" "}
-          {!service && !hello.create ? 90 : 45} Sekunden lang automatisch.
+          {roomSetupMs / 60_000} Minuten lang automatisch.
         </p>
         <button onClick={edit}>Abbrechen</button>
       </div>
@@ -554,8 +556,8 @@ function Room({
       </div>
       {s.paused && (
         <p role="alert">
-          Wir warten bis zu 90 Sekunden auf die Verbindung. Lass diesen Tab
-          offen.
+          Wir warten bis zu {seatRecoveryMs / 60_000} Minuten auf die
+          Verbindung. Lass diesen Tab offen.
         </p>
       )}
       {lobby && (

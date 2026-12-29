@@ -125,7 +125,9 @@ describe("Online quiz", () => {
     expect(game.players.map((p) => p.score)).toEqual([1, 0]);
     expect(game.phase).toBe("review");
     game.offline("h", 71000);
-    game.tick(161000);
+    game.tick(370999);
+    expect(game.phase).toBe("review");
+    game.tick(371000);
     expect(game.phase).toBe("closed");
   });
   it("ends survival at zero hearts", () => {
@@ -195,11 +197,13 @@ it("tracks the grace period independently for each disconnected player", () => {
   const { game } = fixture("Turnier");
   game.offline("g", 4000);
   game.offline("third", 93000);
-  game.tick(94000);
+  game.tick(303999);
+  expect(game.players).toHaveLength(3);
+  game.tick(304000);
   expect(game.players.map((p) => p.id)).toEqual(["h", "third"]);
-  expect(game.view(94000).paused).toBe(true);
-  game.join("third", profile, 95000);
-  expect(game.view(95000).paused).toBe(false);
+  expect(game.view(304000).paused).toBe(true);
+  game.join("third", profile, 305000);
+  expect(game.view(305000).paused).toBe(false);
 });
 it("tells a displaced browser to stop reconnecting", () => {
   const hub = new Hub(),
@@ -263,4 +267,14 @@ it("ranks scores, shares ties and keeps the original seat order", () => {
   survival.players[0].score = 8;
   survival.players[0].hearts = 1;
   expect(leaderboard(survival.view(3000))[0].player.id).toBe("g");
+});
+
+it("keeps the same clock and seat after a four-minute network break", () => {
+  const { game } = fixture("Blitz");
+  game.offline("g", 4000);
+  game.tick(244000);
+  expect(game.view(244000).paused).toBe(true);
+  game.join("g", profile, 244000);
+  expect(game.view(244000)).toMatchObject({ paused: false, remaining: 29 });
+  expect(game.players.map((p) => p.id)).toEqual(["h", "g"]);
 });

@@ -53,6 +53,10 @@ export const defaults: Settings = {
   count: 5,
   seconds: 0,
 };
+// Shared by the room clock, connecting clients and the visible wait messages.
+export const roomSetupMs = 3 * 60_000;
+export const seatRecoveryMs = 5 * 60_000;
+
 export const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 export const validCode = (code: string) =>
   code.length === 6 && [...code].every((c) => alphabet.includes(c));
@@ -328,7 +332,7 @@ export class Game {
     if (this.phase === "closed") return;
     if (this.pausedAt !== null) {
       for (const [id, since] of this.offlineSince) {
-        if (now - since >= 90000) this.remove(id, now);
+        if (now - since >= seatRecoveryMs) this.remove(id, now);
       }
       return;
     }

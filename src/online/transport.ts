@@ -1,3 +1,4 @@
+import { roomSetupMs, seatRecoveryMs } from "./game";
 import { reportFailure } from "./report";
 import { heartbeat } from "./heartbeat";
 import { decoder, sendSnapshot } from "./frames";
@@ -134,26 +135,19 @@ export function connectRoom(
       clearTimeout(timeout);
       release();
       if (!hub) send = () => {};
-      if (mobileGuest && (missing || stage !== "signaling"))
+      if (missing || (mobileGuest && stage !== "signaling"))
         failure = missing
           ? "Raum nicht gefunden. Prüft den Code und lasst die Spielleitung den Raum im Vordergrund öffnen."
           : "Der Spielkanal antwortet nicht. Probiert dasselbe WLAN oder ein anderes Netz.";
-      if (!joined && ++attempt >= (mobileGuest ? 24 : 5)) {
-        connectionFailed(
-          failure ||
-            (missing
-              ? "Raum nicht gefunden. Prüfe den Code und ob der Raum noch offen ist."
-              : "Keine Verbindung. Prüft eure Internetverbindung und öffnet beide Spielseiten im Vordergrund."),
-        );
-        return;
-      }
+      // Fast failures must not exhaust the setup window before its deadline.
+      if (!joined) attempt++;
       if (joined && !hub)
         expiry ??= setTimeout(
           () =>
             connectionFailed(
               "Die Verbindung ist abgelaufen. Bitte um eine neue Einladung.",
             ),
-          90000,
+          seatRecoveryMs,
         );
       status(
         joined
@@ -162,8 +156,7 @@ export function connectRoom(
               ? "Raum wird eingerichtet"
               : "Wir suchen Raum " + hello.code) +
               " … Versuch " +
-              (attempt + 1) +
-              (mobileGuest ? " von 24" : " von 5"),
+              (attempt + 1),
       );
       const delay = joined
         ? hub
@@ -456,7 +449,7 @@ export function connectRoom(
         failure ||
           "Keine Verbindung. Prüft, ob der Raum offen ist und beide Geräte online sind.",
       ),
-    mobileGuest ? 90000 : 45000,
+    roomSetupMs,
   );
   const start = setTimeout(open, 0);
   return {

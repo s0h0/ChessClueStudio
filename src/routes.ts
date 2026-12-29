@@ -9,6 +9,7 @@ export const menu = [
 export const routes = [
   "#suite",
   ...menu.map(([href]) => href),
+  "#kartenspiele/basics",
   "#learn/start",
   "#train",
   "#start",

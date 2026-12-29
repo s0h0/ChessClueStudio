@@ -1,5 +1,10 @@
 # Implementation backlog
 
+## Card Game
+
+- [x] Add physical deck comparison, worked examples, interactive rules and curriculum map.
+- [ ] Review changed logic snapshot with trainer. Check physical deck coverage and final packaging before release. See [review](docs/reviews/card-game.md).
+
 ## Mini-Decks · Konzept
 
 - [x] Zehn Lernziele, Kartenumfang, Farblegende und Testverfahren dokumentiert.

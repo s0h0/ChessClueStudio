@@ -51,3 +51,5 @@ Official sources checked 2026-12-29: [Paperback cover](https://kdp.amazon.com/en
 ## Integration with concurrent main
 
 Integrated `6c97b0f` after the reviewed cover design was prepared. Retained the complete bilingual master and dedicated publication module from main; only overlapping documentation sections required reconciliation. Cover assets, geometry and the compositor remain identical to the independently reviewed design. Updated package descriptions distinguish the existing Studio vector-cover export from these separate raster-art cover designs. Current PR quick checks and live gallery verification apply to the integrated tree.
+
+Also retained concurrent main `60a2381` (print-card spacing) before making the PR mergeable. No cover asset, font file or compositor change was needed.

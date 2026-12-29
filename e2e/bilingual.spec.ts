@@ -61,3 +61,35 @@ test("German print selection also reports English overflow", async ({
     page.getByRole("region", { name: "Validation report" }),
   ).toContainText("Overflow · en · front");
 });
+
+test("print choices have inner padding on single and wrapped lines", async ({
+  page,
+}) => {
+  await page.goto("/#modern");
+  const front = page.locator(".modern-pair .proof-card").first();
+  await expect(front.locator("[data-option-panel]")).toHaveCount(4);
+  await page.evaluate(() => document.fonts.ready);
+  const rows = await front.evaluate((card) => {
+    const labels = card.querySelectorAll("[data-option-copy]");
+    return Array.from(
+      card.querySelectorAll("[data-option-panel]"),
+      (panel, i) => {
+        const box = panel.getBoundingClientRect();
+        const text = labels[i].getBoundingClientRect();
+        const mm = box.width / 55;
+        return {
+          top: (text.top - box.top) / mm,
+          bottom: (box.bottom - text.bottom) / mm,
+          right: (box.right - text.right) / mm,
+          height: box.height / mm,
+        };
+      },
+    );
+  });
+  expect(rows.some((row) => row.height > 9)).toBe(true);
+  for (const row of rows) {
+    expect(row.top).toBeGreaterThan(0.75);
+    expect(row.bottom).toBeGreaterThan(0.75);
+    expect(row.right).toBeGreaterThan(1.8);
+  }
+});

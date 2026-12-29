@@ -8,8 +8,8 @@ import {
 } from "./game.ts";
 import { version } from "../pool/engine.ts";
 // Separate the room wire format from the exercise fingerprint. Pre-12 clients
-// cannot validate a ninth seat or reassemble large snapshots.
-export const roomVersion = "rooms-3/" + version;
+// cannot reassemble large snapshots. Revision 4 requires heartbeat support.
+export const roomVersion = "rooms-4/" + version;
 export const mismatch = "Andere Aufgabenversion. Bitte aktualisiert das Spiel.";
 export type Hello = {
   version: string;

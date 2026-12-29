@@ -1,5 +1,9 @@
 # Release notes
 
+## Schach einfach lernen
+
+Die [Buchcover-Galerie](https://s0h0.github.io/ChessClueStudio/kdp/#schach-einfach-lernen) zeigt die Vorder- und Rückseite des Rätsel- und Spielhefts. Beide KI-Nachbildungen lassen sich einzeln als PNG herunterladen.
+
 ## Analysepartie ohne Abbruch nach zehn Zügen
 
 Spiele [mindestens 10 eigene Züge](https://s0h0.github.io/ChessClueStudio/#analysepartie). Danach spielst du weiter oder wählst „Abschließen & auswerten“. Matt und Remis werden auch früher ausgewertet. Das [Cockpit](https://s0h0.github.io/ChessClueStudio/#coach/berichte) zeigt dein Gesamtprofil, die einzelnen Partien zum Nachspielen und Schlüsselmomente zum Üben.

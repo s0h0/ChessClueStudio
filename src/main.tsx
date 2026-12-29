@@ -97,6 +97,7 @@ function historyURL(hash: string) {
 }
 const StudioPlay = lazy(() => import("./StudioPlay"));
 function playRoute() {
+  if (!location.hash || location.hash === "#suite") return "#suite";
   return /^#(spielen(?:\/.*)?|learn|train|coach|probieren|regeln|start|kaufen)$/.test(
     location.hash,
   )
@@ -105,6 +106,9 @@ function playRoute() {
 }
 function App() {
   const [play, openPlay] = useState(playRoute);
+  useEffect(() => {
+    document.documentElement.lang = play ? "de" : "en";
+  }, [play]);
   const [mapRequest, requestMap] = useState(0);
   useEffect(() => {
     function switchArea() {
@@ -176,7 +180,7 @@ function App() {
         password("");
         expand(false);
         if (tab !== 6 && p.languages.includes("de")) choose("de");
-      } else if (!location.hash && tab === 6) go(0);
+      } else if (location.hash === "#studio" && tab === 6) go(0);
     }
     window.addEventListener("hashchange", onRoute);
     return () => window.removeEventListener("hashchange", onRoute);
@@ -189,12 +193,12 @@ function App() {
   function nav(i: number) {
     if (play) {
       openPlay("");
-      historyURL("");
+      historyURL("#studio");
     }
     password("");
     if (expanded) closeMenu();
     if (i === 6 || ["#design", "#modern"].includes(location.hash))
-      historyURL(i === 6 ? "#modern" : "");
+      historyURL(i === 6 ? "#modern" : "#studio");
     go(i);
     pick("");
     tell("");
@@ -1056,7 +1060,9 @@ function App() {
               ChessClue
             </span>
           )}
-          <small>STUDIO</small>
+          <a className="suite-home" href="#suite" onClick={() => expand(false)}>
+            SUITE
+          </a>
         </div>
         <nav
           id="sections"
@@ -1089,20 +1095,27 @@ function App() {
               {label}
             </a>
           ))}
-          {tabs.map((t, i) => {
-            const Icon = icons[i];
-            return (
-              <button
-                key={t}
-                aria-current={!play && tab === i && !card ? "page" : undefined}
-                className={!play && tab === i ? "active" : ""}
-                onClick={() => nav(i)}
-              >
-                <Icon />
-                {t}
-              </button>
-            );
-          })}
+          <details className="management">
+            <summary>Management &amp; Admin</summary>
+            <div>
+              {tabs.map((t, i) => {
+                const Icon = icons[i];
+                return (
+                  <button
+                    key={t}
+                    aria-current={
+                      !play && tab === i && !card ? "page" : undefined
+                    }
+                    className={!play && tab === i ? "active" : ""}
+                    onClick={() => nav(i)}
+                  >
+                    <Icon />
+                    {t}
+                  </button>
+                );
+              })}
+            </div>
+          </details>
         </nav>
         <button
           className="lock"
@@ -1127,7 +1140,72 @@ function App() {
           <span>Lock</span>
         </button>
       </aside>
-      {play === "#coach" ? (
+      {play === "#suite" ? (
+        <main className="suite-start" lang="de">
+          <div className="welcome">
+            <div>
+              <small>SCHACH ENTDECKEN</small>
+              <h1>ChessClue Suite</h1>
+            </div>
+            <img src={unicorn} alt="" />
+          </div>
+          <div className="destinations">
+            {(
+              [
+                [
+                  "learn",
+                  "Lernen",
+                  "Entdecke das Brett und die Figuren Schritt für Schritt.",
+                  GraduationCap,
+                ],
+                [
+                  "train",
+                  "Üben",
+                  "Trainiere ein Thema oder wiederhole schwierige Aufgaben.",
+                  Dumbbell,
+                ],
+                [
+                  "coach",
+                  "KI-Coach",
+                  "Spiele gegen Clue und stelle Fragen zu deinen Zügen.",
+                  Bot,
+                ],
+                [
+                  "spielen",
+                  "Spielen",
+                  "Löse Schachrätsel allein oder mit anderen.",
+                  Gamepad2,
+                ],
+                [
+                  "regeln",
+                  "Regeln",
+                  "Probiere zwei Karten aus oder lade die Anleitung als PDF herunter.",
+                  BookOpen,
+                ],
+              ] as const
+            ).map(([route, label, description, Icon]) => (
+              <a key={route} href={"#" + route}>
+                <Icon />
+                <strong>{label}</strong>
+                <span>{description}</span>
+              </a>
+            ))}
+          </div>
+          <details className="suite-admin">
+            <summary>Management &amp; Admin</summary>
+            <div className="destinations">
+              <a href="#studio">
+                <LayoutGrid />
+                Card Studio
+              </a>
+              <a href="#modern">
+                <Palette />
+                Kartendesign
+              </a>
+            </div>
+          </details>
+        </main>
+      ) : play === "#coach" ? (
         <div className="studio-play">
           <iframe
             title="KI-Coach"

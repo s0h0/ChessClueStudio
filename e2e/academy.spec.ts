@@ -107,7 +107,8 @@ test("English path unlocks and persists independently of the quiz", async ({
 test("quality dashboard handles creation and direct navigation", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/#studio");
+  await page.locator(".management:not([open]) summary").click();
   await page.getByText("New card").click();
   await page.locator("nav").getByText("Curriculum").click();
   await page.locator(".qa summary").click();
@@ -136,7 +137,9 @@ test("two tabs respect new attempts and reset", async ({ page, context }) => {
 test("lock and replacement erase all old audit findings", async ({ page }) => {
   page.on("dialog", (d) => d.accept());
   for (const lock of [true, false]) {
-    await page.goto("/");
+    await page.goto("/#studio");
+    await page.reload();
+    await page.locator(".management:not([open]) summary").click();
     await page.getByText("New card").click();
     await page.getByText("Curriculum & difficulty").click();
     await page
@@ -177,7 +180,8 @@ test("old approvals cannot be re-stamped by reopening", async ({ page }) => {
   c.approved = true;
   c.reviewFingerprint = audit(p).fingerprints.get(c.id);
   p.cards[0].explanation.en += " Revised.";
-  await page.goto("/");
+  await page.goto("/#studio");
+  await page.locator(".management:not([open]) summary").click();
   await page.locator("nav").getByText("Workspace").click();
   await page.getByLabel("Import project").setInputFiles({
     name: "synthetic.json",

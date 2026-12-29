@@ -2,7 +2,8 @@ import { test, expect } from "@playwright/test";
 test.beforeEach(async ({ page }) => {
   page.on("pageerror", (e) => console.error(e.message));
   page.on("dialog", (d) => d.accept());
-  await page.goto("/");
+  await page.goto("/#studio");
+  await page.locator(".management:not([open]) summary").click();
   await expect(page.locator("article")).toHaveCount(11);
 });
 test("edit and lock", async ({ page }) => {
@@ -264,6 +265,12 @@ test("piece and colour comparison previews trim and applies to print", async ({
   await page.getByText("Fjord", { exact: true }).click();
   await expect(front.locator('[fill="#7494b5"]').first()).toBeAttached();
   await page.locator("#board-design .primary").click();
+  if (
+    !(await page
+      .locator(".management")
+      .evaluate((el) => el.hasAttribute("open")))
+  )
+    await page.locator(".management summary").click();
   await page.locator("nav").getByText("Print Studio").click();
   await expect(
     page.locator('svg[viewBox="0 0 69 94"] [fill="#7494b5"]').first(),

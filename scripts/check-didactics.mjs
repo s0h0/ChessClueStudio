@@ -36,6 +36,7 @@ const files = [
   "src/learning/Academy.tsx",
   "src/arena.tsx",
   "src/product.tsx",
+  "src/Practice.tsx",
 ];
 const current = {
   scope: hash([missions, policy]),

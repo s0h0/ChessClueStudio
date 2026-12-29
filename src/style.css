@@ -942,3 +942,23 @@ figcaption {
   .studio-play:has(.studio-coach) { min-height: 0; }
   .studio-coach { height: calc(100dvh - 76px); }
 }
+
+.suite-home{display:block;color:#d4beff;letter-spacing:4px;font-size:12px;text-decoration:none}
+.management summary,.suite-admin summary{cursor:pointer;min-height:44px;padding:12px 4px;font-weight:600}
+.management summary{color:#e2d6ff;font-size:14px}
+.suite-start{max-width:1080px}
+.welcome{display:flex;align-items:center;justify-content:space-between;border-radius:26px;padding:clamp(20px,5vw,52px);background:linear-gradient(120deg,#302051,#6836ad);color:white}
+.welcome img{width:24%;max-width:170px}
+.welcome h1{color:white;font-size:clamp(28px,5vw,54px);line-height:1.12;margin:10px 0}
+.welcome small{color:#ffdc88;letter-spacing:.1em}
+.destinations{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:16px;margin:20px 0}
+.destinations a{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;align-items:center;background:white;border-radius:18px;border:1px solid #e4dbf1;padding:22px;font-size:20px;color:#52288d;text-decoration:none}
+.destinations a:hover,.destinations a:focus-visible{background:#f2ecff;border-color:#753bc3}
+.destinations span{grid-column:1/-1;color:#514765;font-size:16px}
+.destinations a:nth-child(5){grid-column:1/-1}
+.suite-admin{border-top:1px solid #ded5ea;color:#52288d;font-size:16px}
+@media(max-width:1000px){
+  .management{grid-column:1/-1}
+  .management[open]>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:5px}
+}
+.management summary:hover,.management summary:focus-visible { background:#45375f; color:white }

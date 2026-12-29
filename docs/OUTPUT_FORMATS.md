@@ -7,11 +7,11 @@ An optional board field `cutout: 5` shows a1–e5 of a standard FEN in either or
 
 ## Print Studio card batches
 
-Under Proof settings choose Multiple decks or Select all decks. Clear decks disables export until at least one match remains. Approved only and catalogue selections filter each edition before the common rules insert is chosen. Clear catalogue selection removes the card filter. Per-deck counts include shared inserts. The export count reflects the final stack.
+Under Proof settings choose Multiple decks or Select all decks. Clear decks disables export until at least one match remains. Approved only and catalogue selections filter each edition before the shared inserts are chosen. Clear catalogue selection removes the card filter. Per-deck counts include shared inserts. The export count reflects the final stack.
 
-The print list follows project deck order and the existing sequence within each deck, including the creative midpoint and final tests. Each entry retains its own point value and deck label. Only German inserts using the fixed A6 artwork share one front and back at the beginning. Custom rules remain in their own editions. No rules are added to a filtered selection with no eligible insert.
+The print list follows project deck order and the existing sequence within each deck, including the creative midpoint and final tests. Each entry retains its own point value and deck label. The German A6 inserts use the existing unscored rules type. Each full deck starts with the rules and then the story. Combined batches keep one copy per artwork in that order. Only selected matching originals are included. Custom text stays with its edition.
 
-Alternating places both A6 faces before the card pairs. Separate starts the front and back files with the corresponding A6 face. A4 duplex uses a dedicated sheet for the insert before the long-edge mirrored playing sheets. Print at actual size. Check mixed paper sizes with the supplier. KDP book settings are independent.
+Alternating places both sides of each A6 insert before the playing cards. Separate starts each file with the corresponding sides. A4 duplex uses a dedicated sheet per insert before the long-edge mirrored playing sheets. Print at actual size. Check mixed paper sizes with the supplier. KDP book settings are independent.
 
 ## Authorized worksheet preview · 2026-12-29
 

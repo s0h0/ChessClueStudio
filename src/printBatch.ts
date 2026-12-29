@@ -1,4 +1,4 @@
-import { isA6 } from "./a6";
+import { insertKind, type Insert } from "./a6";
 import { reviews, type Card, type Project } from "./model";
 import { deckCards } from "./order";
 
@@ -20,17 +20,22 @@ export function printBatch(
   const decks = project.decks.filter((d) => ids.includes(d.id));
   const filter = new Set(selected);
   const rows: PrintEntry[] = [];
-  let insert: PrintEntry | undefined;
+  const shared = new Map<Insert, PrintEntry>();
   const counts = decks.map(({ id }) => {
     const cards = deckCards(project, id).filter(
       (c) => (!filter.size || filter.has(c.id)) && (!only || approved(c)),
     );
     for (const card of cards) {
-      if (isA6(card, lang)) insert ??= { card, deck: id };
-      else rows.push({ card, deck: id });
+      const kind = insertKind(card, lang);
+      if (!kind) rows.push({ card, deck: id });
+      else if (!shared.has(kind)) shared.set(kind, { card, deck: id });
     }
     return { id, count: cards.length };
   });
-  if (insert) rows.unshift(insert);
-  return { rows, counts, hasInsert: !!insert };
+  // A filtered earlier deck can supply the story before a later rules card.
+  for (const kind of ["story", "rules"] as const) {
+    const insert = shared.get(kind);
+    if (insert) rows.unshift(insert);
+  }
+  return { rows, counts, insertCount: shared.size };
 }

@@ -27,6 +27,7 @@ it("reserves expensive regressions for the night", () => {
   expect(plan(["server/index.ts"]).rooms).toBe(true);
   const pdf = plan(["src/layout.tsx"]);
   expect(pdf.pdf).toBe(true);
+  expect(plan(["public/ChessClue-Geschichtenkarte-A6.pdf"]).staticPdf).toBe(true);
   for (const name of ["proof", "duplex and screenshots"])
     expect("chromium studio.spec.ts " + name).toMatch(
       new RegExp(pdf.browser.join("|")),

@@ -56,6 +56,55 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
       <boolean key="mapped">true</boolean>
     </map>
     <map>
+      <string key="id">M01-mini-story</string>
+      <string key="kind">rules</string>
+      <string key="module">M01</string>
+      <string key="objective">Geschichtenkarte</string>
+      <string key="prerequisites"></string>
+      <number key="difficulty">1</number>
+      <string key="stage"></string>
+      <array key="editions">
+        <map>
+          <string key="deck">mini-01</string>
+          <number key="level">1</number>
+          <number key="order">1</number>
+        </map>
+      </array>
+      <map key="question">
+        <string key="de">Wo ist die Krone?
+Der Wind hat die Krone fortgeweht!
+Turm – Er flitzt zum Burgtor. Immer gerade, niemals schräg.
+Läufer – Er folgt der goldenen Spur. Immer schräg, immer meine Farbe.
+Dame – Sie entdeckt ein Funkeln am Bach. Ich kann, was Turm und Läufer können.</string>
+      </map>
+      <map key="answer">
+        <string key="de">Da glitzert etwas!
+König – Er prüft den nächsten Stein. Ein kleiner Schritt, aber nur in Sicherheit.
+Springer – Hinter dem Zaun liegt die Krone! Zwei gerade, eins zur Seite. Hüpf!
+Bauer – Er bringt die Krone zum König. Gerade gehen, schräg schlagen. Immer vorwärts.
+Jetzt kann das Fest beginnen!</string>
+      </map>
+      <map key="explanation">
+        <string key="de">Beim Schlagen nimmst du eine gegnerische Figur vom Brett und stellst deine auf ihren Platz.</string>
+      </map>
+      <array key="hints">
+      </array>
+      <number key="visible">0</number>
+      <array key="options">
+      </array>
+      <array key="front">
+      </array>
+      <array key="back">
+      </array>
+      <string key="source">ChessClue · Wo ist die Krone?</string>
+      <string key="asOf"></string>
+      <string key="move"></string>
+      <array key="checks">
+      </array>
+      <boolean key="approved">false</boolean>
+      <boolean key="mapped">true</boolean>
+    </map>
+    <map>
       <string key="id">M01-mini-001</string>
       <string key="kind">diagram</string>
       <string key="module">M01</string>
@@ -68,7 +117,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-01</string>
           <number key="level">1</number>
           <number key="points">1</number>
-          <number key="order">1</number>
+          <number key="order">2</number>
         </map>
       </array>
       <map key="question">
@@ -140,7 +189,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-01</string>
           <number key="level">1</number>
           <number key="points">3</number>
-          <number key="order">2</number>
+          <number key="order">3</number>
         </map>
       </array>
       <map key="question">
@@ -218,7 +267,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-01</string>
           <number key="level">1</number>
           <number key="points">2</number>
-          <number key="order">3</number>
+          <number key="order">4</number>
         </map>
       </array>
       <map key="question">
@@ -374,7 +423,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-01</string>
           <number key="level">1</number>
           <number key="points">4</number>
-          <number key="order">4</number>
+          <number key="order">5</number>
         </map>
       </array>
       <map key="question">
@@ -459,7 +508,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-01</string>
           <number key="level">1</number>
           <number key="points">5</number>
-          <number key="order">5</number>
+          <number key="order">6</number>
         </map>
       </array>
       <map key="question">
@@ -552,7 +601,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-01</string>
           <number key="level">1</number>
           <number key="points">1</number>
-          <number key="order">6</number>
+          <number key="order">7</number>
         </map>
       </array>
       <map key="question">
@@ -623,7 +672,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-01</string>
           <number key="level">1</number>
           <number key="points">3</number>
-          <number key="order">7</number>
+          <number key="order">8</number>
         </map>
       </array>
       <map key="question">
@@ -694,7 +743,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-01</string>
           <number key="level">1</number>
           <number key="points">2</number>
-          <number key="order">8</number>
+          <number key="order">9</number>
         </map>
       </array>
       <map key="question">
@@ -778,7 +827,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-01</string>
           <number key="level">1</number>
           <number key="points">4</number>
-          <number key="order">9</number>
+          <number key="order">10</number>
         </map>
       </array>
       <map key="question">
@@ -864,7 +913,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-01</string>
           <number key="level">1</number>
           <number key="points">5</number>
-          <number key="order">10</number>
+          <number key="order">11</number>
         </map>
       </array>
       <map key="question">
@@ -950,7 +999,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-01</string>
           <number key="level">1</number>
           <number key="points">1</number>
-          <number key="order">11</number>
+          <number key="order">12</number>
         </map>
       </array>
       <map key="question">
@@ -1054,7 +1103,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-01</string>
           <number key="level">1</number>
           <number key="points">3</number>
-          <number key="order">12</number>
+          <number key="order">13</number>
         </map>
       </array>
       <map key="question">
@@ -1147,7 +1196,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-01</string>
           <number key="level">1</number>
           <number key="points">2</number>
-          <number key="order">13</number>
+          <number key="order">14</number>
         </map>
       </array>
       <map key="question">
@@ -1238,7 +1287,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-01</string>
           <number key="level">1</number>
           <number key="points">4</number>
-          <number key="order">14</number>
+          <number key="order">15</number>
         </map>
       </array>
       <map key="question">
@@ -1329,7 +1378,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-01</string>
           <number key="level">1</number>
           <number key="points">5</number>
-          <number key="order">15</number>
+          <number key="order">16</number>
         </map>
       </array>
       <map key="question">
@@ -1433,7 +1482,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-01</string>
           <number key="level">1</number>
           <number key="points">1</number>
-          <number key="order">16</number>
+          <number key="order">17</number>
         </map>
       </array>
       <map key="question">
@@ -1501,7 +1550,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-01</string>
           <number key="level">1</number>
           <number key="points">1</number>
-          <number key="order">17</number>
+          <number key="order">18</number>
         </map>
       </array>
       <map key="question">
@@ -1543,7 +1592,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-01</string>
           <number key="level">1</number>
           <number key="points">3</number>
-          <number key="order">18</number>
+          <number key="order">19</number>
         </map>
       </array>
       <map key="question">
@@ -1654,7 +1703,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-01</string>
           <number key="level">1</number>
           <number key="points">2</number>
-          <number key="order">19</number>
+          <number key="order">20</number>
         </map>
       </array>
       <map key="question">
@@ -1758,7 +1807,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-01</string>
           <number key="level">1</number>
           <number key="points">4</number>
-          <number key="order">20</number>
+          <number key="order">21</number>
         </map>
       </array>
       <map key="question">
@@ -1872,7 +1921,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-01</string>
           <number key="level">1</number>
           <number key="points">5</number>
-          <number key="order">21</number>
+          <number key="order">22</number>
         </map>
       </array>
       <map key="question">
@@ -1958,7 +2007,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-01</string>
           <number key="level">1</number>
           <number key="points">1</number>
-          <number key="order">22</number>
+          <number key="order">23</number>
         </map>
       </array>
       <map key="question">
@@ -2035,7 +2084,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-01</string>
           <number key="level">1</number>
           <number key="points">3</number>
-          <number key="order">23</number>
+          <number key="order">24</number>
         </map>
       </array>
       <map key="question">
@@ -2112,7 +2161,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-01</string>
           <number key="level">1</number>
           <number key="points">2</number>
-          <number key="order">24</number>
+          <number key="order">25</number>
         </map>
       </array>
       <map key="question">
@@ -2209,7 +2258,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-01</string>
           <number key="level">1</number>
           <number key="points">4</number>
-          <number key="order">25</number>
+          <number key="order">26</number>
         </map>
       </array>
       <map key="question">
@@ -2289,7 +2338,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-01</string>
           <number key="level">1</number>
           <number key="points">5</number>
-          <number key="order">26</number>
+          <number key="order">27</number>
         </map>
       </array>
       <map key="question">
@@ -2373,7 +2422,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-01</string>
           <number key="level">1</number>
           <number key="points">1</number>
-          <number key="order">27</number>
+          <number key="order">28</number>
         </map>
       </array>
       <map key="question">
@@ -2458,7 +2507,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-01</string>
           <number key="level">1</number>
           <number key="points">3</number>
-          <number key="order">28</number>
+          <number key="order">29</number>
         </map>
       </array>
       <map key="question">
@@ -2524,7 +2573,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-01</string>
           <number key="level">1</number>
           <number key="points">2</number>
-          <number key="order">29</number>
+          <number key="order">30</number>
         </map>
       </array>
       <map key="question">
@@ -2590,7 +2639,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-01</string>
           <number key="level">1</number>
           <number key="points">1</number>
-          <number key="order">30</number>
+          <number key="order">31</number>
         </map>
       </array>
       <map key="question">
@@ -2680,7 +2729,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-01</string>
           <number key="level">1</number>
           <number key="points">1</number>
-          <number key="order">31</number>
+          <number key="order">32</number>
         </map>
       </array>
       <map key="question">
@@ -2836,7 +2885,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-01</string>
           <number key="level">1</number>
           <number key="points">1</number>
-          <number key="order">32</number>
+          <number key="order">33</number>
         </map>
       </array>
       <map key="question">
@@ -2908,7 +2957,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-01</string>
           <number key="level">1</number>
           <number key="points">1</number>
-          <number key="order">33</number>
+          <number key="order">34</number>
         </map>
       </array>
       <map key="question">
@@ -3026,6 +3075,55 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
       <boolean key="mapped">true</boolean>
     </map>
     <map>
+      <string key="id">M02-mini-story</string>
+      <string key="kind">rules</string>
+      <string key="module">M02</string>
+      <string key="objective">Geschichtenkarte</string>
+      <string key="prerequisites"></string>
+      <number key="difficulty">1</number>
+      <string key="stage"></string>
+      <array key="editions">
+        <map>
+          <string key="deck">mini-02</string>
+          <number key="level">1</number>
+          <number key="order">1</number>
+        </map>
+      </array>
+      <map key="question">
+        <string key="de">Wo ist die Krone?
+Der Wind hat die Krone fortgeweht!
+Turm – Er flitzt zum Burgtor. Immer gerade, niemals schräg.
+Läufer – Er folgt der goldenen Spur. Immer schräg, immer meine Farbe.
+Dame – Sie entdeckt ein Funkeln am Bach. Ich kann, was Turm und Läufer können.</string>
+      </map>
+      <map key="answer">
+        <string key="de">Da glitzert etwas!
+König – Er prüft den nächsten Stein. Ein kleiner Schritt, aber nur in Sicherheit.
+Springer – Hinter dem Zaun liegt die Krone! Zwei gerade, eins zur Seite. Hüpf!
+Bauer – Er bringt die Krone zum König. Gerade gehen, schräg schlagen. Immer vorwärts.
+Jetzt kann das Fest beginnen!</string>
+      </map>
+      <map key="explanation">
+        <string key="de">Beim Schlagen nimmst du eine gegnerische Figur vom Brett und stellst deine auf ihren Platz.</string>
+      </map>
+      <array key="hints">
+      </array>
+      <number key="visible">0</number>
+      <array key="options">
+      </array>
+      <array key="front">
+      </array>
+      <array key="back">
+      </array>
+      <string key="source">ChessClue · Wo ist die Krone?</string>
+      <string key="asOf"></string>
+      <string key="move"></string>
+      <array key="checks">
+      </array>
+      <boolean key="approved">false</boolean>
+      <boolean key="mapped">true</boolean>
+    </map>
+    <map>
       <string key="id">M02-mini-001</string>
       <string key="kind">diagram</string>
       <string key="module">M02</string>
@@ -3038,7 +3136,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-02</string>
           <number key="level">1</number>
           <number key="points">1</number>
-          <number key="order">1</number>
+          <number key="order">2</number>
         </map>
       </array>
       <map key="question">
@@ -3107,7 +3205,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-02</string>
           <number key="level">1</number>
           <number key="points">3</number>
-          <number key="order">2</number>
+          <number key="order">3</number>
         </map>
       </array>
       <map key="question">
@@ -3176,7 +3274,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-02</string>
           <number key="level">1</number>
           <number key="points">2</number>
-          <number key="order">3</number>
+          <number key="order">4</number>
         </map>
       </array>
       <map key="question">
@@ -3245,7 +3343,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-02</string>
           <number key="level">1</number>
           <number key="points">4</number>
-          <number key="order">4</number>
+          <number key="order">5</number>
         </map>
       </array>
       <map key="question">
@@ -3317,7 +3415,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-02</string>
           <number key="level">1</number>
           <number key="points">5</number>
-          <number key="order">5</number>
+          <number key="order">6</number>
         </map>
       </array>
       <map key="question">
@@ -3386,7 +3484,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-02</string>
           <number key="level">1</number>
           <number key="points">1</number>
-          <number key="order">6</number>
+          <number key="order">7</number>
         </map>
       </array>
       <map key="question">
@@ -3455,7 +3553,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-02</string>
           <number key="level">1</number>
           <number key="points">3</number>
-          <number key="order">7</number>
+          <number key="order">8</number>
         </map>
       </array>
       <map key="question">
@@ -3530,7 +3628,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-02</string>
           <number key="level">1</number>
           <number key="points">2</number>
-          <number key="order">8</number>
+          <number key="order">9</number>
         </map>
       </array>
       <map key="question">
@@ -3596,7 +3694,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-02</string>
           <number key="level">1</number>
           <number key="points">4</number>
-          <number key="order">9</number>
+          <number key="order">10</number>
         </map>
       </array>
       <map key="question">
@@ -3671,7 +3769,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-02</string>
           <number key="level">1</number>
           <number key="points">5</number>
-          <number key="order">10</number>
+          <number key="order">11</number>
         </map>
       </array>
       <map key="question">
@@ -3746,7 +3844,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-02</string>
           <number key="level">1</number>
           <number key="points">1</number>
-          <number key="order">11</number>
+          <number key="order">12</number>
         </map>
       </array>
       <map key="question">
@@ -3821,7 +3919,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-02</string>
           <number key="level">1</number>
           <number key="points">3</number>
-          <number key="order">12</number>
+          <number key="order">13</number>
         </map>
       </array>
       <map key="question">
@@ -3896,7 +3994,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-02</string>
           <number key="level">1</number>
           <number key="points">2</number>
-          <number key="order">13</number>
+          <number key="order">14</number>
         </map>
       </array>
       <map key="question">
@@ -3965,7 +4063,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-02</string>
           <number key="level">1</number>
           <number key="points">4</number>
-          <number key="order">14</number>
+          <number key="order">15</number>
         </map>
       </array>
       <map key="question">
@@ -4028,7 +4126,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-02</string>
           <number key="level">1</number>
           <number key="points">5</number>
-          <number key="order">15</number>
+          <number key="order">16</number>
         </map>
       </array>
       <map key="question">
@@ -4103,7 +4201,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-02</string>
           <number key="level">1</number>
           <number key="points">1</number>
-          <number key="order">16</number>
+          <number key="order">17</number>
         </map>
       </array>
       <map key="question">
@@ -4166,7 +4264,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-02</string>
           <number key="level">1</number>
           <number key="points">1</number>
-          <number key="order">17</number>
+          <number key="order">18</number>
         </map>
       </array>
       <map key="question">
@@ -4208,7 +4306,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-02</string>
           <number key="level">1</number>
           <number key="points">3</number>
-          <number key="order">18</number>
+          <number key="order">19</number>
         </map>
       </array>
       <map key="question">
@@ -4283,7 +4381,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-02</string>
           <number key="level">1</number>
           <number key="points">2</number>
-          <number key="order">19</number>
+          <number key="order">20</number>
         </map>
       </array>
       <map key="question">
@@ -4358,7 +4456,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-02</string>
           <number key="level">1</number>
           <number key="points">4</number>
-          <number key="order">20</number>
+          <number key="order">21</number>
         </map>
       </array>
       <map key="question">
@@ -4433,7 +4531,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-02</string>
           <number key="level">1</number>
           <number key="points">5</number>
-          <number key="order">21</number>
+          <number key="order">22</number>
         </map>
       </array>
       <map key="question">
@@ -4496,7 +4594,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-02</string>
           <number key="level">1</number>
           <number key="points">1</number>
-          <number key="order">22</number>
+          <number key="order">23</number>
         </map>
       </array>
       <map key="question">
@@ -4577,7 +4675,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-02</string>
           <number key="level">1</number>
           <number key="points">3</number>
-          <number key="order">23</number>
+          <number key="order">24</number>
         </map>
       </array>
       <map key="question">
@@ -4655,7 +4753,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-02</string>
           <number key="level">1</number>
           <number key="points">2</number>
-          <number key="order">24</number>
+          <number key="order">25</number>
         </map>
       </array>
       <map key="question">
@@ -4746,7 +4844,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-02</string>
           <number key="level">1</number>
           <number key="points">4</number>
-          <number key="order">25</number>
+          <number key="order">26</number>
         </map>
       </array>
       <map key="question">
@@ -4809,7 +4907,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-02</string>
           <number key="level">1</number>
           <number key="points">5</number>
-          <number key="order">26</number>
+          <number key="order">27</number>
         </map>
       </array>
       <map key="question">
@@ -4887,7 +4985,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-02</string>
           <number key="level">1</number>
           <number key="points">1</number>
-          <number key="order">27</number>
+          <number key="order">28</number>
         </map>
       </array>
       <map key="question">
@@ -4959,7 +5057,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-02</string>
           <number key="level">1</number>
           <number key="points">3</number>
-          <number key="order">28</number>
+          <number key="order">29</number>
         </map>
       </array>
       <map key="question">
@@ -5034,7 +5132,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-02</string>
           <number key="level">1</number>
           <number key="points">2</number>
-          <number key="order">29</number>
+          <number key="order">30</number>
         </map>
       </array>
       <map key="question">
@@ -5109,7 +5207,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-02</string>
           <number key="level">1</number>
           <number key="points">1</number>
-          <number key="order">30</number>
+          <number key="order">31</number>
         </map>
       </array>
       <map key="question">
@@ -5175,7 +5273,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-02</string>
           <number key="level">1</number>
           <number key="points">1</number>
-          <number key="order">31</number>
+          <number key="order">32</number>
         </map>
       </array>
       <map key="question">
@@ -5247,7 +5345,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-02</string>
           <number key="level">1</number>
           <number key="points">1</number>
-          <number key="order">32</number>
+          <number key="order">33</number>
         </map>
       </array>
       <map key="question">
@@ -5319,7 +5417,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-02</string>
           <number key="level">1</number>
           <number key="points">1</number>
-          <number key="order">33</number>
+          <number key="order">34</number>
         </map>
       </array>
       <map key="question">
@@ -5417,6 +5515,55 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
       <boolean key="mapped">true</boolean>
     </map>
     <map>
+      <string key="id">M03-mini-story</string>
+      <string key="kind">rules</string>
+      <string key="module">M03</string>
+      <string key="objective">Geschichtenkarte</string>
+      <string key="prerequisites"></string>
+      <number key="difficulty">1</number>
+      <string key="stage"></string>
+      <array key="editions">
+        <map>
+          <string key="deck">mini-03</string>
+          <number key="level">1</number>
+          <number key="order">1</number>
+        </map>
+      </array>
+      <map key="question">
+        <string key="de">Wo ist die Krone?
+Der Wind hat die Krone fortgeweht!
+Turm – Er flitzt zum Burgtor. Immer gerade, niemals schräg.
+Läufer – Er folgt der goldenen Spur. Immer schräg, immer meine Farbe.
+Dame – Sie entdeckt ein Funkeln am Bach. Ich kann, was Turm und Läufer können.</string>
+      </map>
+      <map key="answer">
+        <string key="de">Da glitzert etwas!
+König – Er prüft den nächsten Stein. Ein kleiner Schritt, aber nur in Sicherheit.
+Springer – Hinter dem Zaun liegt die Krone! Zwei gerade, eins zur Seite. Hüpf!
+Bauer – Er bringt die Krone zum König. Gerade gehen, schräg schlagen. Immer vorwärts.
+Jetzt kann das Fest beginnen!</string>
+      </map>
+      <map key="explanation">
+        <string key="de">Beim Schlagen nimmst du eine gegnerische Figur vom Brett und stellst deine auf ihren Platz.</string>
+      </map>
+      <array key="hints">
+      </array>
+      <number key="visible">0</number>
+      <array key="options">
+      </array>
+      <array key="front">
+      </array>
+      <array key="back">
+      </array>
+      <string key="source">ChessClue · Wo ist die Krone?</string>
+      <string key="asOf"></string>
+      <string key="move"></string>
+      <array key="checks">
+      </array>
+      <boolean key="approved">false</boolean>
+      <boolean key="mapped">true</boolean>
+    </map>
+    <map>
       <string key="id">M03-mini-001</string>
       <string key="kind">diagram</string>
       <string key="module">M03</string>
@@ -5429,7 +5576,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">1</number>
-          <number key="order">1</number>
+          <number key="order">2</number>
         </map>
       </array>
       <map key="question">
@@ -5526,7 +5673,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">2</number>
-          <number key="order">2</number>
+          <number key="order">3</number>
         </map>
       </array>
       <map key="question">
@@ -5616,7 +5763,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">2</number>
-          <number key="order">3</number>
+          <number key="order">4</number>
         </map>
       </array>
       <map key="question">
@@ -5706,7 +5853,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">3</number>
-          <number key="order">4</number>
+          <number key="order">5</number>
         </map>
       </array>
       <map key="question">
@@ -5816,7 +5963,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">2</number>
-          <number key="order">5</number>
+          <number key="order">6</number>
         </map>
       </array>
       <map key="question">
@@ -5947,7 +6094,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">2</number>
-          <number key="order">6</number>
+          <number key="order">7</number>
         </map>
       </array>
       <map key="question">
@@ -6041,7 +6188,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">2</number>
-          <number key="order">7</number>
+          <number key="order">8</number>
         </map>
       </array>
       <map key="question">
@@ -6051,7 +6198,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         <string key="de">[correct|Ja], er kann den Läufer schlagen.</string>
       </map>
       <map key="explanation">
-        <string key="de">Nimm den Läufer weg. Stell den Turm auf seinen Platz. Die Dame dahinter bleibt stehen.</string>
+        <string key="de">Nimm den Läufer weg und stell den Turm auf sein Feld.</string>
       </map>
       <array key="hints">
         <map>
@@ -6063,7 +6210,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
       </array>
       <array key="front">
         <map>
-          <string key="fen">8/q7/8/b7/8/8/8/R7 w - - 0 1</string>
+          <string key="fen">8/8/8/b7/8/8/8/R7 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
@@ -6086,7 +6233,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
       </array>
       <array key="back">
         <map>
-          <string key="fen">8/q7/8/R7/8/8/8/8 w - - 0 1</string>
+          <string key="fen">8/8/8/R7/8/8/8/8 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
@@ -6135,7 +6282,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">4</number>
-          <number key="order">8</number>
+          <number key="order">9</number>
         </map>
       </array>
       <map key="question">
@@ -6262,7 +6409,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">2</number>
-          <number key="order">9</number>
+          <number key="order">10</number>
         </map>
       </array>
       <map key="question">
@@ -6343,7 +6490,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">5</number>
-          <number key="order">10</number>
+          <number key="order">11</number>
         </map>
       </array>
       <map key="question">
@@ -6440,7 +6587,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">2</number>
-          <number key="order">11</number>
+          <number key="order">12</number>
         </map>
       </array>
       <map key="question">
@@ -6530,7 +6677,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">1</number>
-          <number key="order">12</number>
+          <number key="order">13</number>
         </map>
       </array>
       <map key="question">
@@ -6626,7 +6773,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">3</number>
-          <number key="order">13</number>
+          <number key="order">14</number>
         </map>
       </array>
       <map key="question">
@@ -6721,7 +6868,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">2</number>
-          <number key="order">14</number>
+          <number key="order">15</number>
         </map>
       </array>
       <map key="question">
@@ -6735,7 +6882,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
       </map>
       <array key="hints">
         <map>
-          <string key="de">Vergleiche die Farbe am Start mit der am Ziel.</string>
+          <string key="de">Fahr beide Pfeile nach. Wo berühren sich die Felder an den Ecken?</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -6849,7 +6996,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">5</number>
-          <number key="order">15</number>
+          <number key="order">16</number>
         </map>
       </array>
       <map key="question">
@@ -6936,7 +7083,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">2</number>
-          <number key="order">16</number>
+          <number key="order">17</number>
         </map>
       </array>
       <map key="question">
@@ -7030,7 +7177,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">2</number>
-          <number key="order">17</number>
+          <number key="order">18</number>
         </map>
       </array>
       <map key="question">
@@ -7154,7 +7301,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">4</number>
-          <number key="order">18</number>
+          <number key="order">19</number>
         </map>
       </array>
       <map key="question">
@@ -7251,7 +7398,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">2</number>
-          <number key="order">19</number>
+          <number key="order">20</number>
         </map>
       </array>
       <map key="question">
@@ -7341,7 +7488,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">5</number>
-          <number key="order">20</number>
+          <number key="order">21</number>
         </map>
       </array>
       <map key="question">
@@ -7465,7 +7612,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">2</number>
-          <number key="order">21</number>
+          <number key="order">22</number>
         </map>
       </array>
       <map key="question">
@@ -7577,7 +7724,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">3</number>
-          <number key="order">22</number>
+          <number key="order">23</number>
         </map>
       </array>
       <map key="question">
@@ -7714,7 +7861,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">2</number>
-          <number key="order">23</number>
+          <number key="order">24</number>
         </map>
       </array>
       <map key="question">
@@ -7803,7 +7950,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">2</number>
-          <number key="order">24</number>
+          <number key="order">25</number>
         </map>
       </array>
       <map key="question">
@@ -7817,7 +7964,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
       </map>
       <array key="hints">
         <map>
-          <string key="de">Vergleiche die beiden Bilder. Schau zuerst, wo die Dame steht.</string>
+          <string key="de">Wo die Figuren stehen, nennt man Stellung. Vergleiche die Stellungen. Schau zuerst auf die Dame.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -7906,7 +8053,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">1</number>
-          <number key="order">25</number>
+          <number key="order">26</number>
         </map>
       </array>
       <map key="question">
@@ -8082,7 +8229,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">3</number>
-          <number key="order">26</number>
+          <number key="order">27</number>
         </map>
       </array>
       <map key="question">
@@ -8156,7 +8303,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">2</number>
-          <number key="order">27</number>
+          <number key="order">28</number>
         </map>
       </array>
       <map key="question">
@@ -8253,7 +8400,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">2</number>
-          <number key="order">28</number>
+          <number key="order">29</number>
         </map>
       </array>
       <map key="question">
@@ -8343,7 +8490,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">2</number>
-          <number key="order">29</number>
+          <number key="order">30</number>
         </map>
       </array>
       <map key="question">
@@ -8439,7 +8586,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">4</number>
-          <number key="order">30</number>
+          <number key="order">31</number>
         </map>
       </array>
       <map key="question">
@@ -8532,7 +8679,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">1</number>
-          <number key="order">31</number>
+          <number key="order">32</number>
         </map>
       </array>
       <map key="question">
@@ -8669,7 +8816,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">5</number>
-          <number key="order">32</number>
+          <number key="order">33</number>
         </map>
       </array>
       <map key="question">
@@ -8683,7 +8830,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
       </map>
       <array key="hints">
         <map>
-          <string key="de">Der König darf nie auf ein Feld ziehen, das der Gegner bedroht. Folge dem Turm gerade nach unten.</string>
+          <string key="de">Wo der Turm hinziehen kann, ist es für den König gefährlich. Folge dem Turm gerade nach unten.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -8782,7 +8929,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">2</number>
-          <number key="order">33</number>
+          <number key="order">34</number>
         </map>
       </array>
       <map key="question">
@@ -8796,7 +8943,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
       </map>
       <array key="hints">
         <map>
-          <string key="de">Der König schlägt mit einem Schritt. Auch danach muss er sicher sein. Schau auf den Turm.</string>
+          <string key="de">Der König schlägt mit einem Schritt. Stell ihn probeweise auf das Feld des Bauern. Ist er dort sicher?</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -8804,7 +8951,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
       </array>
       <array key="front">
         <map>
-          <string key="fen">4r3/8/8/4p3/3K4/8/8/8 w - - 0 1</string>
+          <string key="fen">4r3/8/8/3Kp3/8/8/8/8 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
@@ -8821,7 +8968,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
       </array>
       <array key="back">
         <map>
-          <string key="fen">4r3/8/8/4p3/2K5/8/8/8 w - - 0 1</string>
+          <string key="fen">4r3/8/8/2K1p3/8/8/8/8 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
@@ -8831,20 +8978,20 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
               <number key="stage">0</number>
               <string key="shape">square</string>
               <string key="role">focus</string>
-              <string key="from">d4</string>
+              <string key="from">d5</string>
             </map>
             <map>
               <number key="stage">0</number>
               <string key="role">solution</string>
               <string key="shape">arrow</string>
-              <string key="to">c4</string>
-              <string key="from">d4</string>
+              <string key="to">c5</string>
+              <string key="from">d5</string>
             </map>
             <map>
               <number key="stage">0</number>
               <string key="shape">square</string>
               <string key="role">correct</string>
-              <string key="from">c4</string>
+              <string key="from">c5</string>
             </map>
             <map>
               <number key="stage">0</number>
@@ -8883,17 +9030,17 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">2</number>
-          <number key="order">34</number>
+          <number key="order">35</number>
         </map>
       </array>
       <map key="question">
-        <string key="de">Der Turm ist fort. Wie kommt der König jetzt auf den Stein des Bauern?</string>
+        <string key="de">Der Turm ist fort. Darf der König den Bauern jetzt schlagen?</string>
       </map>
       <map key="answer">
-        <string key="de">Er darf den Bauern [correct|schlagen].</string>
+        <string key="de">[correct|Ja], jetzt ist der Weg frei.</string>
       </map>
       <map key="explanation">
-        <string key="de">Nimm den Bauern weg. Der König geht einen Schritt schräg auf den freien Stein. Jetzt ist er dort sicher.</string>
+        <string key="de">Nimm den Bauern weg. Der König geht einen Schritt nach rechts. Dort ist er jetzt sicher.</string>
       </map>
       <array key="hints">
       </array>
@@ -8902,7 +9049,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
       </array>
       <array key="front">
         <map>
-          <string key="fen">8/8/8/4p3/3K4/8/8/8 w - - 0 1</string>
+          <string key="fen">8/8/8/3Kp3/8/8/8/8 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
@@ -8929,14 +9076,14 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
               <number key="stage">0</number>
               <string key="shape">square</string>
               <string key="role">focus</string>
-              <string key="from">d4</string>
+              <string key="from">d5</string>
             </map>
             <map>
               <number key="stage">0</number>
               <string key="role">solution</string>
               <string key="shape">arrow</string>
               <string key="to">e5</string>
-              <string key="from">d4</string>
+              <string key="from">d5</string>
             </map>
             <map>
               <number key="stage">0</number>
@@ -8968,7 +9115,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">3</number>
-          <number key="order">35</number>
+          <number key="order">36</number>
         </map>
       </array>
       <map key="question">
@@ -9139,7 +9286,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">3</number>
-          <number key="order">36</number>
+          <number key="order">37</number>
         </map>
       </array>
       <map key="question">
@@ -9236,7 +9383,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">2</number>
-          <number key="order">37</number>
+          <number key="order">38</number>
         </map>
       </array>
       <map key="question">
@@ -9326,7 +9473,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">2</number>
-          <number key="order">38</number>
+          <number key="order">39</number>
         </map>
       </array>
       <map key="question">
@@ -9428,7 +9575,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">2</number>
-          <number key="order">39</number>
+          <number key="order">40</number>
         </map>
       </array>
       <map key="question">
@@ -9540,7 +9687,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">4</number>
-          <number key="order">40</number>
+          <number key="order">41</number>
         </map>
       </array>
       <map key="question">
@@ -9628,7 +9775,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">1</number>
           <number key="points">1</number>
-          <number key="order">41</number>
+          <number key="order">42</number>
         </map>
       </array>
       <map key="question">
@@ -9670,7 +9817,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">2</number>
-          <number key="order">42</number>
+          <number key="order">43</number>
         </map>
       </array>
       <map key="question">
@@ -9684,7 +9831,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
       </map>
       <array key="hints">
         <map>
-          <string key="de">Eigene Figuren darfst du überspringen, aber nicht vom Brett nehmen.</string>
+          <string key="de">Fahr das L nach. Über eigene Figuren darfst du springen. Auf einer eigenen Figur darfst du nie landen.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -9764,7 +9911,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">1</number>
-          <number key="order">43</number>
+          <number key="order">44</number>
         </map>
       </array>
       <map key="question">
@@ -9852,7 +9999,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">5</number>
-          <number key="order">44</number>
+          <number key="order">45</number>
         </map>
       </array>
       <map key="question">
@@ -9950,7 +10097,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">3</number>
           <number key="points">4</number>
-          <number key="order">45</number>
+          <number key="order">46</number>
         </map>
       </array>
       <map key="question">
@@ -10084,7 +10231,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">2</number>
-          <number key="order">46</number>
+          <number key="order">47</number>
         </map>
       </array>
       <map key="question">
@@ -10170,7 +10317,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">3</number>
           <number key="points">4</number>
-          <number key="order">47</number>
+          <number key="order">48</number>
         </map>
       </array>
       <map key="question">
@@ -10244,7 +10391,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">1</number>
-          <number key="order">48</number>
+          <number key="order">49</number>
         </map>
       </array>
       <map key="question">
@@ -10258,7 +10405,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
       </map>
       <array key="hints">
         <map>
-          <string key="de">Ein weißer Bauer geht gerade nach oben auf ein freies Feld. Zeig den ersten Schritt.</string>
+          <string key="de">Ein weißer Bauer geht einen Schritt gerade nach oben auf ein freies Feld. Folge dem Pfeil.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -10341,7 +10488,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">3</number>
-          <number key="order">49</number>
+          <number key="order">50</number>
         </map>
       </array>
       <map key="question">
@@ -10431,7 +10578,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">2</number>
-          <number key="order">50</number>
+          <number key="order">51</number>
         </map>
       </array>
       <map key="question">
@@ -10527,7 +10674,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">4</number>
-          <number key="order">51</number>
+          <number key="order">52</number>
         </map>
       </array>
       <map key="question">
@@ -10619,7 +10766,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">5</number>
-          <number key="order">52</number>
+          <number key="order">53</number>
         </map>
       </array>
       <map key="question">
@@ -10633,7 +10780,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
       </map>
       <array key="hints">
         <map>
-          <string key="de">Nur beim ersten Zug darf ein Bauer auch zwei Felder vor. Beide Felder müssen frei sein.</string>
+          <string key="de">Weiße Bauern starten auf Reihe 2. Beim ersten Zug dürfen sie auch zwei Felder vor. Beide müssen frei sein.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -10706,7 +10853,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">1</number>
-          <number key="order">53</number>
+          <number key="order">54</number>
         </map>
       </array>
       <map key="question">
@@ -10793,7 +10940,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">3</number>
-          <number key="order">54</number>
+          <number key="order">55</number>
         </map>
       </array>
       <map key="question">
@@ -10878,7 +11025,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">2</number>
-          <number key="order">55</number>
+          <number key="order">56</number>
         </map>
       </array>
       <map key="question">
@@ -10966,7 +11113,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">4</number>
-          <number key="order">56</number>
+          <number key="order">57</number>
         </map>
       </array>
       <map key="question">
@@ -11066,7 +11213,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">5</number>
-          <number key="order">57</number>
+          <number key="order">58</number>
         </map>
       </array>
       <map key="question">
@@ -11184,7 +11331,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">1</number>
-          <number key="order">58</number>
+          <number key="order">59</number>
         </map>
       </array>
       <map key="question">
@@ -11262,17 +11409,17 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">3</number>
-          <number key="order">59</number>
+          <number key="order">60</number>
         </map>
       </array>
       <map key="question">
-        <string key="de">Zeig, wie der Bauer weiterlaufen kann. Zeig dann, wie er schlagen kann.</string>
+        <string key="de">Zeig beide Möglichkeiten. Wohin kann der Bauer ziehen, wo kann er schlagen?</string>
       </map>
       <map key="answer">
         <string key="de">Die Ziele sind [correct|b4 und c4].</string>
       </map>
       <map key="explanation">
-        <string key="de">Hier hast du die Wahl. Gerade gehen, schräg schlagen. Immer vorwärts.</string>
+        <string key="de">Nach b4 geht der Bauer gerade. Auf c4 schlägt er den Springer. Gerade gehen, schräg schlagen. Immer vorwärts.</string>
       </map>
       <array key="hints">
       </array>
@@ -11377,7 +11524,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">2</number>
-          <number key="order">60</number>
+          <number key="order">61</number>
         </map>
       </array>
       <map key="question">
@@ -11474,7 +11621,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">4</number>
-          <number key="order">61</number>
+          <number key="order">62</number>
         </map>
       </array>
       <map key="question">
@@ -11562,7 +11709,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">1</number>
-          <number key="order">62</number>
+          <number key="order">63</number>
         </map>
       </array>
       <map key="question">
@@ -11667,7 +11814,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">2</number>
-          <number key="order">63</number>
+          <number key="order">64</number>
         </map>
       </array>
       <map key="question">
@@ -11756,7 +11903,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">3</number>
-          <number key="order">64</number>
+          <number key="order">65</number>
         </map>
       </array>
       <map key="question">
@@ -11840,7 +11987,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">2</number>
-          <number key="order">65</number>
+          <number key="order">66</number>
         </map>
       </array>
       <map key="question">
@@ -11940,7 +12087,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">4</number>
-          <number key="order">66</number>
+          <number key="order">67</number>
         </map>
       </array>
       <map key="question">
@@ -12037,7 +12184,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">3</number>
-          <number key="order">67</number>
+          <number key="order">68</number>
         </map>
       </array>
       <map key="question">
@@ -12047,7 +12194,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         <string key="de">Der [correct|Springer] erreicht e6.</string>
       </map>
       <map key="explanation">
-        <string key="de">Von f4 hüpft er zwei Felder hoch und eins nach links. Der Läufer zieht an e6 vorbei.</string>
+        <string key="de">Der Springer hüpft zwei Felder hoch und eins nach links. Das Ziel liegt weder auf dem Turmweg noch auf dem Läuferweg.</string>
       </map>
       <array key="hints">
       </array>
@@ -12140,7 +12287,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">3</number>
-          <number key="order">68</number>
+          <number key="order">69</number>
         </map>
       </array>
       <map key="question">
@@ -12229,7 +12376,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">2</number>
-          <number key="order">69</number>
+          <number key="order">70</number>
         </map>
       </array>
       <map key="question">
@@ -12312,7 +12459,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">4</number>
-          <number key="order">70</number>
+          <number key="order">71</number>
         </map>
       </array>
       <map key="question">
@@ -12322,7 +12469,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         <string key="de">C · Du gewinnst etwa so viel wie [correct|vier Bauern].</string>
       </map>
       <map key="explanation">
-        <string key="de">Neun weniger fünf ergibt vier. Schau auch, wo die Figuren stehen. Das nennt man die Stellung.</string>
+        <string key="de">Neun minus fünf ergibt vier. Das ist ungefähr so viel wie vier Bauern.</string>
       </map>
       <array key="hints">
         <map>
@@ -12395,7 +12542,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">5</number>
-          <number key="order">71</number>
+          <number key="order">72</number>
         </map>
       </array>
       <map key="question">
@@ -12478,7 +12625,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">3</number>
           <number key="points">4</number>
-          <number key="order">72</number>
+          <number key="order">73</number>
         </map>
       </array>
       <map key="question">
@@ -12566,17 +12713,17 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">3</number>
-          <number key="order">73</number>
+          <number key="order">74</number>
         </map>
       </array>
       <map key="question">
         <string key="de">Welche Gruppe ist so viel wert wie eine Dame? Rechne mit neun Bauern.</string>
       </map>
       <map key="answer">
-        <string key="de">B · [correct|Drei Leichtfiguren] sind etwa eine Dame wert.</string>
+        <string key="de">B · [correct|Zwei Läufer und ein Springer] passen.</string>
       </map>
       <map key="explanation">
-        <string key="de">Zwei Läufer und ein Springer zählen zusammen neun Bauern. Die anderen Gruppen zählen acht und zehn.</string>
+        <string key="de">Jede der drei Figuren zählt etwa drei Bauern. Drei plus drei plus drei ergibt neun.</string>
       </map>
       <array key="hints">
         <map>
@@ -12658,7 +12805,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">2</number>
-          <number key="order">74</number>
+          <number key="order">75</number>
         </map>
       </array>
       <map key="question">
@@ -12754,7 +12901,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">2</number>
-          <number key="order">75</number>
+          <number key="order">76</number>
         </map>
       </array>
       <map key="question">
@@ -12860,7 +13007,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">3</number>
-          <number key="order">76</number>
+          <number key="order">77</number>
         </map>
       </array>
       <map key="question">
@@ -12936,7 +13083,7 @@ Farbe.</string>
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">3</number>
-          <number key="order">77</number>
+          <number key="order">78</number>
         </map>
       </array>
       <map key="question">
@@ -13013,7 +13160,7 @@ können.</string>
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">1</number>
-          <number key="order">78</number>
+          <number key="order">79</number>
         </map>
       </array>
       <map key="question">
@@ -13140,14 +13287,14 @@ können.</string>
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">1</number>
-          <number key="order">79</number>
+          <number key="order">80</number>
         </map>
       </array>
       <map key="question">
         <string key="de">Welches gelbe Feld erreicht der Springer? Welches erreicht ein König an seiner Stelle?</string>
       </map>
       <map key="answer">
-        <string key="de">Ihre Ziele sind [correct|c5 und f5].</string>
+        <string key="de">Springer und König erreichen [correct|c5 und f5].</string>
       </map>
       <map key="explanation">
         <string key="de">Der Springer hüpft zwei Felder nach links und eins nach oben bis c5. Der König geht einen Schritt schräg nach f5.</string>
@@ -13267,7 +13414,7 @@ können.</string>
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">1</number>
-          <number key="order">80</number>
+          <number key="order">81</number>
         </map>
       </array>
       <map key="question">
@@ -13388,7 +13535,7 @@ können.</string>
           <string key="deck">mini-03</string>
           <number key="level">2</number>
           <number key="points">1</number>
-          <number key="order">81</number>
+          <number key="order">82</number>
         </map>
       </array>
       <map key="question">
@@ -13517,6 +13664,55 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
       <boolean key="mapped">true</boolean>
     </map>
     <map>
+      <string key="id">M04-mini-story</string>
+      <string key="kind">rules</string>
+      <string key="module">M04</string>
+      <string key="objective">Geschichtenkarte</string>
+      <string key="prerequisites"></string>
+      <number key="difficulty">1</number>
+      <string key="stage"></string>
+      <array key="editions">
+        <map>
+          <string key="deck">mini-04</string>
+          <number key="level">1</number>
+          <number key="order">1</number>
+        </map>
+      </array>
+      <map key="question">
+        <string key="de">Wo ist die Krone?
+Der Wind hat die Krone fortgeweht!
+Turm – Er flitzt zum Burgtor. Immer gerade, niemals schräg.
+Läufer – Er folgt der goldenen Spur. Immer schräg, immer meine Farbe.
+Dame – Sie entdeckt ein Funkeln am Bach. Ich kann, was Turm und Läufer können.</string>
+      </map>
+      <map key="answer">
+        <string key="de">Da glitzert etwas!
+König – Er prüft den nächsten Stein. Ein kleiner Schritt, aber nur in Sicherheit.
+Springer – Hinter dem Zaun liegt die Krone! Zwei gerade, eins zur Seite. Hüpf!
+Bauer – Er bringt die Krone zum König. Gerade gehen, schräg schlagen. Immer vorwärts.
+Jetzt kann das Fest beginnen!</string>
+      </map>
+      <map key="explanation">
+        <string key="de">Beim Schlagen nimmst du eine gegnerische Figur vom Brett und stellst deine auf ihren Platz.</string>
+      </map>
+      <array key="hints">
+      </array>
+      <number key="visible">0</number>
+      <array key="options">
+      </array>
+      <array key="front">
+      </array>
+      <array key="back">
+      </array>
+      <string key="source">ChessClue · Wo ist die Krone?</string>
+      <string key="asOf"></string>
+      <string key="move"></string>
+      <array key="checks">
+      </array>
+      <boolean key="approved">false</boolean>
+      <boolean key="mapped">true</boolean>
+    </map>
+    <map>
       <string key="id">M04-mini-001</string>
       <string key="kind">diagram</string>
       <string key="module">M04</string>
@@ -13529,7 +13725,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-04</string>
           <number key="level">2</number>
           <number key="points">1</number>
-          <number key="order">1</number>
+          <number key="order">2</number>
         </map>
       </array>
       <map key="question">
@@ -13611,7 +13807,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-04</string>
           <number key="level">2</number>
           <number key="points">3</number>
-          <number key="order">2</number>
+          <number key="order">3</number>
         </map>
       </array>
       <map key="question">
@@ -13693,7 +13889,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-04</string>
           <number key="level">2</number>
           <number key="points">2</number>
-          <number key="order">3</number>
+          <number key="order">4</number>
         </map>
       </array>
       <map key="question">
@@ -13787,7 +13983,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-04</string>
           <number key="level">2</number>
           <number key="points">4</number>
-          <number key="order">4</number>
+          <number key="order">5</number>
         </map>
       </array>
       <map key="question">
@@ -13853,7 +14049,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-04</string>
           <number key="level">2</number>
           <number key="points">5</number>
-          <number key="order">5</number>
+          <number key="order">6</number>
         </map>
       </array>
       <map key="question">
@@ -13959,7 +14155,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-04</string>
           <number key="level">2</number>
           <number key="points">1</number>
-          <number key="order">6</number>
+          <number key="order">7</number>
         </map>
       </array>
       <map key="question">
@@ -14047,7 +14243,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-04</string>
           <number key="level">2</number>
           <number key="points">3</number>
-          <number key="order">7</number>
+          <number key="order">8</number>
         </map>
       </array>
       <map key="question">
@@ -14134,7 +14330,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-04</string>
           <number key="level">2</number>
           <number key="points">2</number>
-          <number key="order">8</number>
+          <number key="order">9</number>
         </map>
       </array>
       <map key="question">
@@ -14243,7 +14439,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-04</string>
           <number key="level">2</number>
           <number key="points">4</number>
-          <number key="order">9</number>
+          <number key="order">10</number>
         </map>
       </array>
       <map key="question">
@@ -14331,7 +14527,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-04</string>
           <number key="level">2</number>
           <number key="points">5</number>
-          <number key="order">10</number>
+          <number key="order">11</number>
         </map>
       </array>
       <map key="question">
@@ -14425,7 +14621,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-04</string>
           <number key="level">2</number>
           <number key="points">1</number>
-          <number key="order">11</number>
+          <number key="order">12</number>
         </map>
       </array>
       <map key="question">
@@ -14507,7 +14703,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-04</string>
           <number key="level">2</number>
           <number key="points">3</number>
-          <number key="order">12</number>
+          <number key="order">13</number>
         </map>
       </array>
       <map key="question">
@@ -14616,7 +14812,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-04</string>
           <number key="level">2</number>
           <number key="points">2</number>
-          <number key="order">13</number>
+          <number key="order">14</number>
         </map>
       </array>
       <map key="question">
@@ -14682,7 +14878,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-04</string>
           <number key="level">2</number>
           <number key="points">4</number>
-          <number key="order">14</number>
+          <number key="order">15</number>
         </map>
       </array>
       <map key="question">
@@ -14764,7 +14960,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-04</string>
           <number key="level">2</number>
           <number key="points">5</number>
-          <number key="order">15</number>
+          <number key="order">16</number>
         </map>
       </array>
       <map key="question">
@@ -14849,7 +15045,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-04</string>
           <number key="level">2</number>
           <number key="points">1</number>
-          <number key="order">16</number>
+          <number key="order">17</number>
         </map>
       </array>
       <map key="question">
@@ -14954,7 +15150,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-04</string>
           <number key="level">2</number>
           <number key="points">3</number>
-          <number key="order">17</number>
+          <number key="order">18</number>
         </map>
       </array>
       <map key="question">
@@ -15043,7 +15239,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-04</string>
           <number key="level">2</number>
           <number key="points">2</number>
-          <number key="order">18</number>
+          <number key="order">19</number>
         </map>
       </array>
       <map key="question">
@@ -15136,7 +15332,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-04</string>
           <number key="level">2</number>
           <number key="points">4</number>
-          <number key="order">19</number>
+          <number key="order">20</number>
         </map>
       </array>
       <map key="question">
@@ -15242,7 +15438,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-04</string>
           <number key="level">2</number>
           <number key="points">5</number>
-          <number key="order">20</number>
+          <number key="order">21</number>
         </map>
       </array>
       <map key="question">
@@ -15308,7 +15504,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-04</string>
           <number key="level">2</number>
           <number key="points">1</number>
-          <number key="order">21</number>
+          <number key="order">22</number>
         </map>
       </array>
       <map key="question">
@@ -15395,7 +15591,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-04</string>
           <number key="level">2</number>
           <number key="points">3</number>
-          <number key="order">22</number>
+          <number key="order">23</number>
         </map>
       </array>
       <map key="question">
@@ -15476,7 +15672,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-04</string>
           <number key="level">2</number>
           <number key="points">2</number>
-          <number key="order">23</number>
+          <number key="order">24</number>
         </map>
       </array>
       <map key="question">
@@ -15542,7 +15738,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-04</string>
           <number key="level">2</number>
           <number key="points">4</number>
-          <number key="order">24</number>
+          <number key="order">25</number>
         </map>
       </array>
       <map key="question">
@@ -15624,7 +15820,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-04</string>
           <number key="level">1</number>
           <number key="points">1</number>
-          <number key="order">25</number>
+          <number key="order">26</number>
         </map>
       </array>
       <map key="question">
@@ -15666,7 +15862,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-04</string>
           <number key="level">2</number>
           <number key="points">5</number>
-          <number key="order">26</number>
+          <number key="order">27</number>
         </map>
       </array>
       <map key="question">
@@ -15753,7 +15949,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-04</string>
           <number key="level">2</number>
           <number key="points">1</number>
-          <number key="order">27</number>
+          <number key="order">28</number>
         </map>
       </array>
       <map key="question">
@@ -15837,7 +16033,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-04</string>
           <number key="level">2</number>
           <number key="points">3</number>
-          <number key="order">28</number>
+          <number key="order">29</number>
         </map>
       </array>
       <map key="question">
@@ -15922,7 +16118,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-04</string>
           <number key="level">2</number>
           <number key="points">2</number>
-          <number key="order">29</number>
+          <number key="order">30</number>
         </map>
       </array>
       <map key="question">
@@ -16013,7 +16209,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-04</string>
           <number key="level">2</number>
           <number key="points">4</number>
-          <number key="order">30</number>
+          <number key="order">31</number>
         </map>
       </array>
       <map key="question">
@@ -16101,7 +16297,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-04</string>
           <number key="level">2</number>
           <number key="points">5</number>
-          <number key="order">31</number>
+          <number key="order">32</number>
         </map>
       </array>
       <map key="question">
@@ -16196,7 +16392,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-04</string>
           <number key="level">2</number>
           <number key="points">1</number>
-          <number key="order">32</number>
+          <number key="order">33</number>
         </map>
       </array>
       <map key="question">
@@ -16271,7 +16467,7 @@ und schräg</string>
           <string key="deck">mini-04</string>
           <number key="level">2</number>
           <number key="points">3</number>
-          <number key="order">33</number>
+          <number key="order">34</number>
         </map>
       </array>
       <map key="question">
@@ -16356,7 +16552,7 @@ und schräg</string>
           <string key="deck">mini-04</string>
           <number key="level">2</number>
           <number key="points">2</number>
-          <number key="order">34</number>
+          <number key="order">35</number>
         </map>
       </array>
       <map key="question">
@@ -16450,7 +16646,7 @@ und schräg</string>
           <string key="deck">mini-04</string>
           <number key="level">2</number>
           <number key="points">4</number>
-          <number key="order">35</number>
+          <number key="order">36</number>
         </map>
       </array>
       <map key="question">
@@ -16516,7 +16712,7 @@ und schräg</string>
           <string key="deck">mini-04</string>
           <number key="level">2</number>
           <number key="points">5</number>
-          <number key="order">36</number>
+          <number key="order">37</number>
         </map>
       </array>
       <map key="question">
@@ -16600,7 +16796,7 @@ und schräg</string>
           <string key="deck">mini-04</string>
           <number key="level">2</number>
           <number key="points">1</number>
-          <number key="order">37</number>
+          <number key="order">38</number>
         </map>
       </array>
       <map key="question">
@@ -16694,7 +16890,7 @@ und schräg</string>
           <string key="deck">mini-04</string>
           <number key="level">2</number>
           <number key="points">3</number>
-          <number key="order">38</number>
+          <number key="order">39</number>
         </map>
       </array>
       <map key="question">
@@ -16760,7 +16956,7 @@ und schräg</string>
           <string key="deck">mini-04</string>
           <number key="level">2</number>
           <number key="points">2</number>
-          <number key="order">39</number>
+          <number key="order">40</number>
         </map>
       </array>
       <map key="question">
@@ -16826,7 +17022,7 @@ und schräg</string>
           <string key="deck">mini-04</string>
           <number key="level">2</number>
           <number key="points">4</number>
-          <number key="order">40</number>
+          <number key="order">41</number>
         </map>
       </array>
       <map key="question">
@@ -16892,7 +17088,7 @@ und schräg</string>
           <string key="deck">mini-04</string>
           <number key="level">2</number>
           <number key="points">5</number>
-          <number key="order">41</number>
+          <number key="order">42</number>
         </map>
       </array>
       <map key="question">
@@ -16958,7 +17154,7 @@ und schräg</string>
           <string key="deck">mini-04</string>
           <number key="level">2</number>
           <number key="points">1</number>
-          <number key="order">42</number>
+          <number key="order">43</number>
         </map>
       </array>
       <map key="question">
@@ -17021,7 +17217,7 @@ und schräg</string>
           <string key="deck">mini-04</string>
           <number key="level">2</number>
           <number key="points">3</number>
-          <number key="order">43</number>
+          <number key="order">44</number>
         </map>
       </array>
       <map key="question">
@@ -17095,7 +17291,7 @@ und schräg</string>
           <string key="deck">mini-04</string>
           <number key="level">2</number>
           <number key="points">2</number>
-          <number key="order">44</number>
+          <number key="order">45</number>
         </map>
       </array>
       <map key="question">
@@ -17158,7 +17354,7 @@ und schräg</string>
           <string key="deck">mini-04</string>
           <number key="level">2</number>
           <number key="points">4</number>
-          <number key="order">45</number>
+          <number key="order">46</number>
         </map>
       </array>
       <map key="question">
@@ -17224,7 +17420,7 @@ und schräg</string>
           <string key="deck">mini-04</string>
           <number key="level">2</number>
           <number key="points">1</number>
-          <number key="order">46</number>
+          <number key="order">47</number>
         </map>
       </array>
       <map key="question">
@@ -17327,7 +17523,7 @@ und schräg</string>
           <string key="deck">mini-04</string>
           <number key="level">2</number>
           <number key="points">1</number>
-          <number key="order">47</number>
+          <number key="order">48</number>
         </map>
       </array>
       <map key="question">
@@ -17411,7 +17607,7 @@ und schräg</string>
           <string key="deck">mini-04</string>
           <number key="level">2</number>
           <number key="points">1</number>
-          <number key="order">48</number>
+          <number key="order">49</number>
         </map>
       </array>
       <map key="question">
@@ -17483,7 +17679,7 @@ und schräg</string>
           <string key="deck">mini-04</string>
           <number key="level">2</number>
           <number key="points">1</number>
-          <number key="order">49</number>
+          <number key="order">50</number>
         </map>
       </array>
       <map key="question">
@@ -17600,6 +17796,55 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
       <boolean key="mapped">true</boolean>
     </map>
     <map>
+      <string key="id">M05-mini-story</string>
+      <string key="kind">rules</string>
+      <string key="module">M05</string>
+      <string key="objective">Geschichtenkarte</string>
+      <string key="prerequisites"></string>
+      <number key="difficulty">1</number>
+      <string key="stage"></string>
+      <array key="editions">
+        <map>
+          <string key="deck">mini-05</string>
+          <number key="level">1</number>
+          <number key="order">1</number>
+        </map>
+      </array>
+      <map key="question">
+        <string key="de">Wo ist die Krone?
+Der Wind hat die Krone fortgeweht!
+Turm – Er flitzt zum Burgtor. Immer gerade, niemals schräg.
+Läufer – Er folgt der goldenen Spur. Immer schräg, immer meine Farbe.
+Dame – Sie entdeckt ein Funkeln am Bach. Ich kann, was Turm und Läufer können.</string>
+      </map>
+      <map key="answer">
+        <string key="de">Da glitzert etwas!
+König – Er prüft den nächsten Stein. Ein kleiner Schritt, aber nur in Sicherheit.
+Springer – Hinter dem Zaun liegt die Krone! Zwei gerade, eins zur Seite. Hüpf!
+Bauer – Er bringt die Krone zum König. Gerade gehen, schräg schlagen. Immer vorwärts.
+Jetzt kann das Fest beginnen!</string>
+      </map>
+      <map key="explanation">
+        <string key="de">Beim Schlagen nimmst du eine gegnerische Figur vom Brett und stellst deine auf ihren Platz.</string>
+      </map>
+      <array key="hints">
+      </array>
+      <number key="visible">0</number>
+      <array key="options">
+      </array>
+      <array key="front">
+      </array>
+      <array key="back">
+      </array>
+      <string key="source">ChessClue · Wo ist die Krone?</string>
+      <string key="asOf"></string>
+      <string key="move"></string>
+      <array key="checks">
+      </array>
+      <boolean key="approved">false</boolean>
+      <boolean key="mapped">true</boolean>
+    </map>
+    <map>
       <string key="id">M05-mini-001</string>
       <string key="kind">diagram</string>
       <string key="module">M05</string>
@@ -17612,7 +17857,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-05</string>
           <number key="level">3</number>
           <number key="points">1</number>
-          <number key="order">1</number>
+          <number key="order">2</number>
         </map>
       </array>
       <map key="question">
@@ -17694,7 +17939,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-05</string>
           <number key="level">3</number>
           <number key="points">3</number>
-          <number key="order">2</number>
+          <number key="order">3</number>
         </map>
       </array>
       <map key="question">
@@ -17776,7 +18021,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-05</string>
           <number key="level">3</number>
           <number key="points">2</number>
-          <number key="order">3</number>
+          <number key="order">4</number>
         </map>
       </array>
       <map key="question">
@@ -17871,7 +18116,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-05</string>
           <number key="level">3</number>
           <number key="points">4</number>
-          <number key="order">4</number>
+          <number key="order">5</number>
         </map>
       </array>
       <map key="question">
@@ -17956,7 +18201,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-05</string>
           <number key="level">3</number>
           <number key="points">5</number>
-          <number key="order">5</number>
+          <number key="order">6</number>
         </map>
       </array>
       <map key="question">
@@ -18038,7 +18283,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-05</string>
           <number key="level">3</number>
           <number key="points">1</number>
-          <number key="order">6</number>
+          <number key="order">7</number>
         </map>
       </array>
       <map key="question">
@@ -18113,7 +18358,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-05</string>
           <number key="level">3</number>
           <number key="points">3</number>
-          <number key="order">7</number>
+          <number key="order">8</number>
         </map>
       </array>
       <map key="question">
@@ -18205,7 +18450,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-05</string>
           <number key="level">3</number>
           <number key="points">2</number>
-          <number key="order">8</number>
+          <number key="order">9</number>
         </map>
       </array>
       <map key="question">
@@ -18300,7 +18545,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-05</string>
           <number key="level">3</number>
           <number key="points">4</number>
-          <number key="order">9</number>
+          <number key="order">10</number>
         </map>
       </array>
       <map key="question">
@@ -18388,7 +18633,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-05</string>
           <number key="level">3</number>
           <number key="points">5</number>
-          <number key="order">10</number>
+          <number key="order">11</number>
         </map>
       </array>
       <map key="question">
@@ -18494,7 +18739,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-05</string>
           <number key="level">3</number>
           <number key="points">1</number>
-          <number key="order">11</number>
+          <number key="order">12</number>
         </map>
       </array>
       <map key="question">
@@ -18573,7 +18818,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-05</string>
           <number key="level">3</number>
           <number key="points">3</number>
-          <number key="order">12</number>
+          <number key="order">13</number>
         </map>
       </array>
       <map key="question">
@@ -18639,7 +18884,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-05</string>
           <number key="level">3</number>
           <number key="points">2</number>
-          <number key="order">13</number>
+          <number key="order">14</number>
         </map>
       </array>
       <map key="question">
@@ -18746,7 +18991,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-05</string>
           <number key="level">3</number>
           <number key="points">4</number>
-          <number key="order">14</number>
+          <number key="order">15</number>
         </map>
       </array>
       <map key="question">
@@ -18844,7 +19089,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-05</string>
           <number key="level">3</number>
           <number key="points">5</number>
-          <number key="order">15</number>
+          <number key="order">16</number>
         </map>
       </array>
       <map key="question">
@@ -18927,7 +19172,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-05</string>
           <number key="level">3</number>
           <number key="points">1</number>
-          <number key="order">16</number>
+          <number key="order">17</number>
         </map>
       </array>
       <map key="question">
@@ -19012,7 +19257,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-05</string>
           <number key="level">3</number>
           <number key="points">3</number>
-          <number key="order">17</number>
+          <number key="order">18</number>
         </map>
       </array>
       <map key="question">
@@ -19136,7 +19381,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-05</string>
           <number key="level">3</number>
           <number key="points">2</number>
-          <number key="order">18</number>
+          <number key="order">19</number>
         </map>
       </array>
       <map key="question">
@@ -19221,7 +19466,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-05</string>
           <number key="level">3</number>
           <number key="points">4</number>
-          <number key="order">19</number>
+          <number key="order">20</number>
         </map>
       </array>
       <map key="question">
@@ -19309,7 +19554,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-05</string>
           <number key="level">3</number>
           <number key="points">5</number>
-          <number key="order">20</number>
+          <number key="order">21</number>
         </map>
       </array>
       <map key="question">
@@ -19424,7 +19669,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-05</string>
           <number key="level">1</number>
           <number key="points">1</number>
-          <number key="order">21</number>
+          <number key="order">22</number>
         </map>
       </array>
       <map key="question">
@@ -19466,7 +19711,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-05</string>
           <number key="level">3</number>
           <number key="points">1</number>
-          <number key="order">22</number>
+          <number key="order">23</number>
         </map>
       </array>
       <map key="question">
@@ -19560,7 +19805,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-05</string>
           <number key="level">3</number>
           <number key="points">3</number>
-          <number key="order">23</number>
+          <number key="order">24</number>
         </map>
       </array>
       <map key="question">
@@ -19645,7 +19890,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-05</string>
           <number key="level">3</number>
           <number key="points">2</number>
-          <number key="order">24</number>
+          <number key="order">25</number>
         </map>
       </array>
       <map key="question">
@@ -19740,7 +19985,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-05</string>
           <number key="level">3</number>
           <number key="points">4</number>
-          <number key="order">25</number>
+          <number key="order">26</number>
         </map>
       </array>
       <map key="question">
@@ -19832,7 +20077,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-05</string>
           <number key="level">3</number>
           <number key="points">5</number>
-          <number key="order">26</number>
+          <number key="order">27</number>
         </map>
       </array>
       <map key="question">
@@ -19926,7 +20171,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-05</string>
           <number key="level">3</number>
           <number key="points">1</number>
-          <number key="order">27</number>
+          <number key="order">28</number>
         </map>
       </array>
       <map key="question">
@@ -20029,7 +20274,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-05</string>
           <number key="level">3</number>
           <number key="points">3</number>
-          <number key="order">28</number>
+          <number key="order">29</number>
         </map>
       </array>
       <map key="question">
@@ -20105,7 +20350,7 @@ die Ecken</string>
           <string key="deck">mini-05</string>
           <number key="level">3</number>
           <number key="points">2</number>
-          <number key="order">29</number>
+          <number key="order">30</number>
         </map>
       </array>
       <map key="question">
@@ -20201,7 +20446,7 @@ die Ecken</string>
           <string key="deck">mini-05</string>
           <number key="level">3</number>
           <number key="points">4</number>
-          <number key="order">30</number>
+          <number key="order">31</number>
         </map>
       </array>
       <map key="question">
@@ -20296,7 +20541,7 @@ die Ecken</string>
           <string key="deck">mini-05</string>
           <number key="level">3</number>
           <number key="points">5</number>
-          <number key="order">31</number>
+          <number key="order">32</number>
         </map>
       </array>
       <map key="question">
@@ -20388,7 +20633,7 @@ die Ecken</string>
           <string key="deck">mini-05</string>
           <number key="level">3</number>
           <number key="points">1</number>
-          <number key="order">32</number>
+          <number key="order">33</number>
         </map>
       </array>
       <map key="question">
@@ -20483,7 +20728,7 @@ die Ecken</string>
           <string key="deck">mini-05</string>
           <number key="level">3</number>
           <number key="points">3</number>
-          <number key="order">33</number>
+          <number key="order">34</number>
         </map>
       </array>
       <map key="question">
@@ -20549,7 +20794,7 @@ die Ecken</string>
           <string key="deck">mini-05</string>
           <number key="level">3</number>
           <number key="points">2</number>
-          <number key="order">34</number>
+          <number key="order">35</number>
         </map>
       </array>
       <map key="question">
@@ -20615,7 +20860,7 @@ die Ecken</string>
           <string key="deck">mini-05</string>
           <number key="level">3</number>
           <number key="points">4</number>
-          <number key="order">35</number>
+          <number key="order">36</number>
         </map>
       </array>
       <map key="question">
@@ -20689,7 +20934,7 @@ die Ecken</string>
           <string key="deck">mini-05</string>
           <number key="level">3</number>
           <number key="points">5</number>
-          <number key="order">36</number>
+          <number key="order">37</number>
         </map>
       </array>
       <map key="question">
@@ -20752,7 +20997,7 @@ die Ecken</string>
           <string key="deck">mini-05</string>
           <number key="level">3</number>
           <number key="points">1</number>
-          <number key="order">37</number>
+          <number key="order">38</number>
         </map>
       </array>
       <map key="question">
@@ -20815,7 +21060,7 @@ die Ecken</string>
           <string key="deck">mini-05</string>
           <number key="level">3</number>
           <number key="points">1</number>
-          <number key="order">38</number>
+          <number key="order">39</number>
         </map>
       </array>
       <map key="question">
@@ -20888,7 +21133,7 @@ die Ecken</string>
           <string key="deck">mini-05</string>
           <number key="level">3</number>
           <number key="points">1</number>
-          <number key="order">39</number>
+          <number key="order">40</number>
         </map>
       </array>
       <map key="question">
@@ -20974,7 +21219,7 @@ die Ecken</string>
           <string key="deck">mini-05</string>
           <number key="level">3</number>
           <number key="points">1</number>
-          <number key="order">40</number>
+          <number key="order">41</number>
         </map>
       </array>
       <map key="question">
@@ -21053,7 +21298,7 @@ die Ecken</string>
           <string key="deck">mini-05</string>
           <number key="level">3</number>
           <number key="points">1</number>
-          <number key="order">41</number>
+          <number key="order">42</number>
         </map>
       </array>
       <map key="question">
@@ -21188,6 +21433,55 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
       <boolean key="mapped">true</boolean>
     </map>
     <map>
+      <string key="id">M06-mini-story</string>
+      <string key="kind">rules</string>
+      <string key="module">M06</string>
+      <string key="objective">Geschichtenkarte</string>
+      <string key="prerequisites"></string>
+      <number key="difficulty">1</number>
+      <string key="stage"></string>
+      <array key="editions">
+        <map>
+          <string key="deck">mini-06</string>
+          <number key="level">1</number>
+          <number key="order">1</number>
+        </map>
+      </array>
+      <map key="question">
+        <string key="de">Wo ist die Krone?
+Der Wind hat die Krone fortgeweht!
+Turm – Er flitzt zum Burgtor. Immer gerade, niemals schräg.
+Läufer – Er folgt der goldenen Spur. Immer schräg, immer meine Farbe.
+Dame – Sie entdeckt ein Funkeln am Bach. Ich kann, was Turm und Läufer können.</string>
+      </map>
+      <map key="answer">
+        <string key="de">Da glitzert etwas!
+König – Er prüft den nächsten Stein. Ein kleiner Schritt, aber nur in Sicherheit.
+Springer – Hinter dem Zaun liegt die Krone! Zwei gerade, eins zur Seite. Hüpf!
+Bauer – Er bringt die Krone zum König. Gerade gehen, schräg schlagen. Immer vorwärts.
+Jetzt kann das Fest beginnen!</string>
+      </map>
+      <map key="explanation">
+        <string key="de">Beim Schlagen nimmst du eine gegnerische Figur vom Brett und stellst deine auf ihren Platz.</string>
+      </map>
+      <array key="hints">
+      </array>
+      <number key="visible">0</number>
+      <array key="options">
+      </array>
+      <array key="front">
+      </array>
+      <array key="back">
+      </array>
+      <string key="source">ChessClue · Wo ist die Krone?</string>
+      <string key="asOf"></string>
+      <string key="move"></string>
+      <array key="checks">
+      </array>
+      <boolean key="approved">false</boolean>
+      <boolean key="mapped">true</boolean>
+    </map>
+    <map>
       <string key="id">M06-mini-001</string>
       <string key="kind">diagram</string>
       <string key="module">M06</string>
@@ -21200,7 +21494,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-06</string>
           <number key="level">3</number>
           <number key="points">1</number>
-          <number key="order">1</number>
+          <number key="order">2</number>
         </map>
       </array>
       <map key="question">
@@ -21295,7 +21589,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-06</string>
           <number key="level">3</number>
           <number key="points">3</number>
-          <number key="order">2</number>
+          <number key="order">3</number>
         </map>
       </array>
       <map key="question">
@@ -21397,7 +21691,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-06</string>
           <number key="level">3</number>
           <number key="points">2</number>
-          <number key="order">3</number>
+          <number key="order">4</number>
         </map>
       </array>
       <map key="question">
@@ -21460,7 +21754,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-06</string>
           <number key="level">3</number>
           <number key="points">4</number>
-          <number key="order">4</number>
+          <number key="order">5</number>
         </map>
       </array>
       <map key="question">
@@ -21552,7 +21846,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-06</string>
           <number key="level">3</number>
           <number key="points">5</number>
-          <number key="order">5</number>
+          <number key="order">6</number>
         </map>
       </array>
       <map key="question">
@@ -21647,7 +21941,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-06</string>
           <number key="level">3</number>
           <number key="points">1</number>
-          <number key="order">6</number>
+          <number key="order">7</number>
         </map>
       </array>
       <map key="question">
@@ -21761,7 +22055,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-06</string>
           <number key="level">3</number>
           <number key="points">3</number>
-          <number key="order">7</number>
+          <number key="order">8</number>
         </map>
       </array>
       <map key="question">
@@ -21884,7 +22178,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-06</string>
           <number key="level">3</number>
           <number key="points">2</number>
-          <number key="order">8</number>
+          <number key="order">9</number>
         </map>
       </array>
       <map key="question">
@@ -21972,7 +22266,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-06</string>
           <number key="level">3</number>
           <number key="points">4</number>
-          <number key="order">9</number>
+          <number key="order">10</number>
         </map>
       </array>
       <map key="question">
@@ -22067,7 +22361,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-06</string>
           <number key="level">3</number>
           <number key="points">5</number>
-          <number key="order">10</number>
+          <number key="order">11</number>
         </map>
       </array>
       <map key="question">
@@ -22162,7 +22456,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-06</string>
           <number key="level">3</number>
           <number key="points">1</number>
-          <number key="order">11</number>
+          <number key="order">12</number>
         </map>
       </array>
       <map key="question">
@@ -22254,7 +22548,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-06</string>
           <number key="level">3</number>
           <number key="points">3</number>
-          <number key="order">12</number>
+          <number key="order">13</number>
         </map>
       </array>
       <map key="question">
@@ -22328,7 +22622,7 @@ Sprünge im L</string>
           <string key="deck">mini-06</string>
           <number key="level">3</number>
           <number key="points">2</number>
-          <number key="order">13</number>
+          <number key="order">14</number>
         </map>
       </array>
       <map key="question">
@@ -22416,7 +22710,7 @@ Sprünge im L</string>
           <string key="deck">mini-06</string>
           <number key="level">3</number>
           <number key="points">4</number>
-          <number key="order">14</number>
+          <number key="order">15</number>
         </map>
       </array>
       <map key="question">
@@ -22504,7 +22798,7 @@ Sprünge im L</string>
           <string key="deck">mini-06</string>
           <number key="level">3</number>
           <number key="points">5</number>
-          <number key="order">15</number>
+          <number key="order">16</number>
         </map>
       </array>
       <map key="question">
@@ -22583,7 +22877,7 @@ Sprünge im L</string>
           <string key="deck">mini-06</string>
           <number key="level">3</number>
           <number key="points">1</number>
-          <number key="order">16</number>
+          <number key="order">17</number>
         </map>
       </array>
       <map key="question">
@@ -22677,7 +22971,7 @@ Sprünge im L</string>
           <string key="deck">mini-06</string>
           <number key="level">3</number>
           <number key="points">3</number>
-          <number key="order">17</number>
+          <number key="order">18</number>
         </map>
       </array>
       <map key="question">
@@ -22759,7 +23053,7 @@ Sprünge im L</string>
           <string key="deck">mini-06</string>
           <number key="level">3</number>
           <number key="points">2</number>
-          <number key="order">18</number>
+          <number key="order">19</number>
         </map>
       </array>
       <map key="question">
@@ -22868,7 +23162,7 @@ Sprünge im L</string>
           <string key="deck">mini-06</string>
           <number key="level">3</number>
           <number key="points">4</number>
-          <number key="order">19</number>
+          <number key="order">20</number>
         </map>
       </array>
       <map key="question">
@@ -22947,7 +23241,7 @@ Sprünge im L</string>
           <string key="deck">mini-06</string>
           <number key="level">3</number>
           <number key="points">5</number>
-          <number key="order">20</number>
+          <number key="order">21</number>
         </map>
       </array>
       <map key="question">
@@ -23032,7 +23326,7 @@ Sprünge im L</string>
           <string key="deck">mini-06</string>
           <number key="level">3</number>
           <number key="points">1</number>
-          <number key="order">21</number>
+          <number key="order">22</number>
         </map>
       </array>
       <map key="question">
@@ -23120,7 +23414,7 @@ Sprünge im L</string>
           <string key="deck">mini-06</string>
           <number key="level">3</number>
           <number key="points">3</number>
-          <number key="order">22</number>
+          <number key="order">23</number>
         </map>
       </array>
       <map key="question">
@@ -23208,7 +23502,7 @@ Sprünge im L</string>
           <string key="deck">mini-06</string>
           <number key="level">3</number>
           <number key="points">2</number>
-          <number key="order">23</number>
+          <number key="order">24</number>
         </map>
       </array>
       <map key="question">
@@ -23271,7 +23565,7 @@ Sprünge im L</string>
           <string key="deck">mini-06</string>
           <number key="level">3</number>
           <number key="points">4</number>
-          <number key="order">24</number>
+          <number key="order">25</number>
         </map>
       </array>
       <map key="question">
@@ -23380,7 +23674,7 @@ Sprünge im L</string>
           <string key="deck">mini-06</string>
           <number key="level">1</number>
           <number key="points">1</number>
-          <number key="order">25</number>
+          <number key="order">26</number>
         </map>
       </array>
       <map key="question">
@@ -23422,7 +23716,7 @@ Sprünge im L</string>
           <string key="deck">mini-06</string>
           <number key="level">3</number>
           <number key="points">5</number>
-          <number key="order">26</number>
+          <number key="order">27</number>
         </map>
       </array>
       <map key="question">
@@ -23503,7 +23797,7 @@ Sprünge im L</string>
           <string key="deck">mini-06</string>
           <number key="level">3</number>
           <number key="points">1</number>
-          <number key="order">27</number>
+          <number key="order">28</number>
         </map>
       </array>
       <map key="question">
@@ -23595,7 +23889,7 @@ Sprünge im L</string>
           <string key="deck">mini-06</string>
           <number key="level">3</number>
           <number key="points">3</number>
-          <number key="order">28</number>
+          <number key="order">29</number>
         </map>
       </array>
       <map key="question">
@@ -23687,7 +23981,7 @@ Sprünge im L</string>
           <string key="deck">mini-06</string>
           <number key="level">3</number>
           <number key="points">2</number>
-          <number key="order">29</number>
+          <number key="order">30</number>
         </map>
       </array>
       <map key="question">
@@ -23750,7 +24044,7 @@ Sprünge im L</string>
           <string key="deck">mini-06</string>
           <number key="level">3</number>
           <number key="points">4</number>
-          <number key="order">30</number>
+          <number key="order">31</number>
         </map>
       </array>
       <map key="question">
@@ -23832,7 +24126,7 @@ Sprünge im L</string>
           <string key="deck">mini-06</string>
           <number key="level">3</number>
           <number key="points">5</number>
-          <number key="order">31</number>
+          <number key="order">32</number>
         </map>
       </array>
       <map key="question">
@@ -23926,7 +24220,7 @@ Sprünge im L</string>
           <string key="deck">mini-06</string>
           <number key="level">3</number>
           <number key="points">1</number>
-          <number key="order">32</number>
+          <number key="order">33</number>
         </map>
       </array>
       <map key="question">
@@ -23992,7 +24286,7 @@ Sprünge im L</string>
           <string key="deck">mini-06</string>
           <number key="level">3</number>
           <number key="points">3</number>
-          <number key="order">33</number>
+          <number key="order">34</number>
         </map>
       </array>
       <map key="question">
@@ -24089,7 +24383,7 @@ Sprünge im L</string>
           <string key="deck">mini-06</string>
           <number key="level">3</number>
           <number key="points">2</number>
-          <number key="order">34</number>
+          <number key="order">35</number>
         </map>
       </array>
       <map key="question">
@@ -24155,7 +24449,7 @@ Sprünge im L</string>
           <string key="deck">mini-06</string>
           <number key="level">3</number>
           <number key="points">4</number>
-          <number key="order">35</number>
+          <number key="order">36</number>
         </map>
       </array>
       <map key="question">
@@ -24240,7 +24534,7 @@ Sprünge im L</string>
           <string key="deck">mini-06</string>
           <number key="level">3</number>
           <number key="points">5</number>
-          <number key="order">36</number>
+          <number key="order">37</number>
         </map>
       </array>
       <map key="question">
@@ -24306,7 +24600,7 @@ Sprünge im L</string>
           <string key="deck">mini-06</string>
           <number key="level">3</number>
           <number key="points">1</number>
-          <number key="order">37</number>
+          <number key="order">38</number>
         </map>
       </array>
       <map key="question">
@@ -24372,7 +24666,7 @@ Sprünge im L</string>
           <string key="deck">mini-06</string>
           <number key="level">3</number>
           <number key="points">3</number>
-          <number key="order">38</number>
+          <number key="order">39</number>
         </map>
       </array>
       <map key="question">
@@ -24480,7 +24774,7 @@ Sprünge im L</string>
           <string key="deck">mini-06</string>
           <number key="level">3</number>
           <number key="points">2</number>
-          <number key="order">39</number>
+          <number key="order">40</number>
         </map>
       </array>
       <map key="question">
@@ -24572,7 +24866,7 @@ Sprünge im L</string>
           <string key="deck">mini-06</string>
           <number key="level">3</number>
           <number key="points">4</number>
-          <number key="order">40</number>
+          <number key="order">41</number>
         </map>
       </array>
       <map key="question">
@@ -24657,7 +24951,7 @@ Sprünge im L</string>
           <string key="deck">mini-06</string>
           <number key="level">3</number>
           <number key="points">5</number>
-          <number key="order">41</number>
+          <number key="order">42</number>
         </map>
       </array>
       <map key="question">
@@ -24742,7 +25036,7 @@ Sprünge im L</string>
           <string key="deck">mini-06</string>
           <number key="level">3</number>
           <number key="points">1</number>
-          <number key="order">42</number>
+          <number key="order">43</number>
         </map>
       </array>
       <map key="question">
@@ -24805,7 +25099,7 @@ Sprünge im L</string>
           <string key="deck">mini-06</string>
           <number key="level">3</number>
           <number key="points">3</number>
-          <number key="order">43</number>
+          <number key="order">44</number>
         </map>
       </array>
       <map key="question">
@@ -24868,7 +25162,7 @@ Sprünge im L</string>
           <string key="deck">mini-06</string>
           <number key="level">3</number>
           <number key="points">2</number>
-          <number key="order">44</number>
+          <number key="order">45</number>
         </map>
       </array>
       <map key="question">
@@ -24934,7 +25228,7 @@ Sprünge im L</string>
           <string key="deck">mini-06</string>
           <number key="level">3</number>
           <number key="points">4</number>
-          <number key="order">45</number>
+          <number key="order">46</number>
         </map>
       </array>
       <map key="question">
@@ -25000,7 +25294,7 @@ Sprünge im L</string>
           <string key="deck">mini-06</string>
           <number key="level">3</number>
           <number key="points">1</number>
-          <number key="order">46</number>
+          <number key="order">47</number>
         </map>
       </array>
       <map key="question">
@@ -25105,7 +25399,7 @@ Sprünge im L</string>
           <string key="deck">mini-06</string>
           <number key="level">3</number>
           <number key="points">1</number>
-          <number key="order">47</number>
+          <number key="order">48</number>
         </map>
       </array>
       <map key="question">
@@ -25178,7 +25472,7 @@ Sprünge im L</string>
           <string key="deck">mini-06</string>
           <number key="level">3</number>
           <number key="points">1</number>
-          <number key="order">48</number>
+          <number key="order">49</number>
         </map>
       </array>
       <map key="question">
@@ -25257,7 +25551,7 @@ Sprünge im L</string>
           <string key="deck">mini-06</string>
           <number key="level">3</number>
           <number key="points">1</number>
-          <number key="order">49</number>
+          <number key="order">50</number>
         </map>
       </array>
       <map key="question">
@@ -25381,6 +25675,55 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
       <boolean key="mapped">true</boolean>
     </map>
     <map>
+      <string key="id">M07-mini-story</string>
+      <string key="kind">rules</string>
+      <string key="module">M07</string>
+      <string key="objective">Geschichtenkarte</string>
+      <string key="prerequisites"></string>
+      <number key="difficulty">1</number>
+      <string key="stage"></string>
+      <array key="editions">
+        <map>
+          <string key="deck">mini-07</string>
+          <number key="level">1</number>
+          <number key="order">1</number>
+        </map>
+      </array>
+      <map key="question">
+        <string key="de">Wo ist die Krone?
+Der Wind hat die Krone fortgeweht!
+Turm – Er flitzt zum Burgtor. Immer gerade, niemals schräg.
+Läufer – Er folgt der goldenen Spur. Immer schräg, immer meine Farbe.
+Dame – Sie entdeckt ein Funkeln am Bach. Ich kann, was Turm und Läufer können.</string>
+      </map>
+      <map key="answer">
+        <string key="de">Da glitzert etwas!
+König – Er prüft den nächsten Stein. Ein kleiner Schritt, aber nur in Sicherheit.
+Springer – Hinter dem Zaun liegt die Krone! Zwei gerade, eins zur Seite. Hüpf!
+Bauer – Er bringt die Krone zum König. Gerade gehen, schräg schlagen. Immer vorwärts.
+Jetzt kann das Fest beginnen!</string>
+      </map>
+      <map key="explanation">
+        <string key="de">Beim Schlagen nimmst du eine gegnerische Figur vom Brett und stellst deine auf ihren Platz.</string>
+      </map>
+      <array key="hints">
+      </array>
+      <number key="visible">0</number>
+      <array key="options">
+      </array>
+      <array key="front">
+      </array>
+      <array key="back">
+      </array>
+      <string key="source">ChessClue · Wo ist die Krone?</string>
+      <string key="asOf"></string>
+      <string key="move"></string>
+      <array key="checks">
+      </array>
+      <boolean key="approved">false</boolean>
+      <boolean key="mapped">true</boolean>
+    </map>
+    <map>
       <string key="id">M07-mini-001</string>
       <string key="kind">image</string>
       <string key="module">M07</string>
@@ -25393,7 +25736,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-07</string>
           <number key="level">4</number>
           <number key="points">1</number>
-          <number key="order">1</number>
+          <number key="order">2</number>
         </map>
       </array>
       <map key="question">
@@ -25469,7 +25812,7 @@ sperren</string>
           <string key="deck">mini-07</string>
           <number key="level">4</number>
           <number key="points">3</number>
-          <number key="order">2</number>
+          <number key="order">3</number>
         </map>
       </array>
       <map key="question">
@@ -25558,7 +25901,7 @@ sperren</string>
           <string key="deck">mini-07</string>
           <number key="level">4</number>
           <number key="points">2</number>
-          <number key="order">3</number>
+          <number key="order">4</number>
         </map>
       </array>
       <map key="question">
@@ -25646,7 +25989,7 @@ sperren</string>
           <string key="deck">mini-07</string>
           <number key="level">4</number>
           <number key="points">4</number>
-          <number key="order">4</number>
+          <number key="order">5</number>
         </map>
       </array>
       <map key="question">
@@ -25734,7 +26077,7 @@ sperren</string>
           <string key="deck">mini-07</string>
           <number key="level">4</number>
           <number key="points">5</number>
-          <number key="order">5</number>
+          <number key="order">6</number>
         </map>
       </array>
       <map key="question">
@@ -25823,7 +26166,7 @@ sperren</string>
           <string key="deck">mini-07</string>
           <number key="level">4</number>
           <number key="points">1</number>
-          <number key="order">6</number>
+          <number key="order">7</number>
         </map>
       </array>
       <map key="question">
@@ -25916,7 +26259,7 @@ sperren</string>
           <string key="deck">mini-07</string>
           <number key="level">4</number>
           <number key="points">3</number>
-          <number key="order">7</number>
+          <number key="order">8</number>
         </map>
       </array>
       <map key="question">
@@ -26004,7 +26347,7 @@ sperren</string>
           <string key="deck">mini-07</string>
           <number key="level">4</number>
           <number key="points">2</number>
-          <number key="order">8</number>
+          <number key="order">9</number>
         </map>
       </array>
       <map key="question">
@@ -26110,7 +26453,7 @@ sperren</string>
           <string key="deck">mini-07</string>
           <number key="level">4</number>
           <number key="points">4</number>
-          <number key="order">9</number>
+          <number key="order">10</number>
         </map>
       </array>
       <map key="question">
@@ -26185,7 +26528,7 @@ sperren</string>
           <string key="deck">mini-07</string>
           <number key="level">4</number>
           <number key="points">5</number>
-          <number key="order">10</number>
+          <number key="order">11</number>
         </map>
       </array>
       <map key="question">
@@ -26260,7 +26603,7 @@ sperren</string>
           <string key="deck">mini-07</string>
           <number key="level">4</number>
           <number key="points">1</number>
-          <number key="order">11</number>
+          <number key="order">12</number>
         </map>
       </array>
       <map key="question">
@@ -26329,7 +26672,7 @@ sperren</string>
           <string key="deck">mini-07</string>
           <number key="level">4</number>
           <number key="points">3</number>
-          <number key="order">12</number>
+          <number key="order">13</number>
         </map>
       </array>
       <map key="question">
@@ -26395,7 +26738,7 @@ sperren</string>
           <string key="deck">mini-07</string>
           <number key="level">4</number>
           <number key="points">2</number>
-          <number key="order">13</number>
+          <number key="order">14</number>
         </map>
       </array>
       <map key="question">
@@ -26470,7 +26813,7 @@ sperren</string>
           <string key="deck">mini-07</string>
           <number key="level">4</number>
           <number key="points">4</number>
-          <number key="order">14</number>
+          <number key="order">15</number>
         </map>
       </array>
       <map key="question">
@@ -26539,7 +26882,7 @@ sperren</string>
           <string key="deck">mini-07</string>
           <number key="level">4</number>
           <number key="points">5</number>
-          <number key="order">15</number>
+          <number key="order">16</number>
         </map>
       </array>
       <map key="question">
@@ -26611,7 +26954,7 @@ sperren</string>
           <string key="deck">mini-07</string>
           <number key="level">4</number>
           <number key="points">1</number>
-          <number key="order">16</number>
+          <number key="order">17</number>
         </map>
       </array>
       <map key="question">
@@ -26677,7 +27020,7 @@ sperren</string>
           <string key="deck">mini-07</string>
           <number key="level">4</number>
           <number key="points">3</number>
-          <number key="order">17</number>
+          <number key="order">18</number>
         </map>
       </array>
       <map key="question">
@@ -26752,7 +27095,7 @@ sperren</string>
           <string key="deck">mini-07</string>
           <number key="level">4</number>
           <number key="points">2</number>
-          <number key="order">18</number>
+          <number key="order">19</number>
         </map>
       </array>
       <map key="question">
@@ -26821,7 +27164,7 @@ sperren</string>
           <string key="deck">mini-07</string>
           <number key="level">4</number>
           <number key="points">4</number>
-          <number key="order">19</number>
+          <number key="order">20</number>
         </map>
       </array>
       <map key="question">
@@ -26887,7 +27230,7 @@ sperren</string>
           <string key="deck">mini-07</string>
           <number key="level">4</number>
           <number key="points">5</number>
-          <number key="order">20</number>
+          <number key="order">21</number>
         </map>
       </array>
       <map key="question">
@@ -26953,7 +27296,7 @@ sperren</string>
           <string key="deck">mini-07</string>
           <number key="level">4</number>
           <number key="points">1</number>
-          <number key="order">21</number>
+          <number key="order">22</number>
         </map>
       </array>
       <map key="question">
@@ -27028,7 +27371,7 @@ sperren</string>
           <string key="deck">mini-07</string>
           <number key="level">4</number>
           <number key="points">3</number>
-          <number key="order">22</number>
+          <number key="order">23</number>
         </map>
       </array>
       <map key="question">
@@ -27097,7 +27440,7 @@ sperren</string>
           <string key="deck">mini-07</string>
           <number key="level">4</number>
           <number key="points">2</number>
-          <number key="order">23</number>
+          <number key="order">24</number>
         </map>
       </array>
       <map key="question">
@@ -27163,7 +27506,7 @@ sperren</string>
           <string key="deck">mini-07</string>
           <number key="level">4</number>
           <number key="points">4</number>
-          <number key="order">24</number>
+          <number key="order">25</number>
         </map>
       </array>
       <map key="question">
@@ -27229,7 +27572,7 @@ sperren</string>
           <string key="deck">mini-07</string>
           <number key="level">1</number>
           <number key="points">1</number>
-          <number key="order">25</number>
+          <number key="order">26</number>
         </map>
       </array>
       <map key="question">
@@ -27271,7 +27614,7 @@ sperren</string>
           <string key="deck">mini-07</string>
           <number key="level">4</number>
           <number key="points">5</number>
-          <number key="order">26</number>
+          <number key="order">27</number>
         </map>
       </array>
       <map key="question">
@@ -27346,7 +27689,7 @@ sperren</string>
           <string key="deck">mini-07</string>
           <number key="level">4</number>
           <number key="points">1</number>
-          <number key="order">27</number>
+          <number key="order">28</number>
         </map>
       </array>
       <map key="question">
@@ -27421,7 +27764,7 @@ sperren</string>
           <string key="deck">mini-07</string>
           <number key="level">4</number>
           <number key="points">3</number>
-          <number key="order">28</number>
+          <number key="order">29</number>
         </map>
       </array>
       <map key="question">
@@ -27487,7 +27830,7 @@ sperren</string>
           <string key="deck">mini-07</string>
           <number key="level">4</number>
           <number key="points">2</number>
-          <number key="order">29</number>
+          <number key="order">30</number>
         </map>
       </array>
       <map key="question">
@@ -27553,7 +27896,7 @@ sperren</string>
           <string key="deck">mini-07</string>
           <number key="level">4</number>
           <number key="points">4</number>
-          <number key="order">30</number>
+          <number key="order">31</number>
         </map>
       </array>
       <map key="question">
@@ -27628,7 +27971,7 @@ sperren</string>
           <string key="deck">mini-07</string>
           <number key="level">4</number>
           <number key="points">5</number>
-          <number key="order">31</number>
+          <number key="order">32</number>
         </map>
       </array>
       <map key="question">
@@ -27697,7 +28040,7 @@ sperren</string>
           <string key="deck">mini-07</string>
           <number key="level">4</number>
           <number key="points">1</number>
-          <number key="order">32</number>
+          <number key="order">33</number>
         </map>
       </array>
       <map key="question">
@@ -27763,7 +28106,7 @@ sperren</string>
           <string key="deck">mini-07</string>
           <number key="level">4</number>
           <number key="points">3</number>
-          <number key="order">33</number>
+          <number key="order">34</number>
         </map>
       </array>
       <map key="question">
@@ -27829,7 +28172,7 @@ sperren</string>
           <string key="deck">mini-07</string>
           <number key="level">4</number>
           <number key="points">2</number>
-          <number key="order">34</number>
+          <number key="order">35</number>
         </map>
       </array>
       <map key="question">
@@ -27904,7 +28247,7 @@ sperren</string>
           <string key="deck">mini-07</string>
           <number key="level">4</number>
           <number key="points">4</number>
-          <number key="order">35</number>
+          <number key="order">36</number>
         </map>
       </array>
       <map key="question">
@@ -27970,7 +28313,7 @@ sperren</string>
           <string key="deck">mini-07</string>
           <number key="level">4</number>
           <number key="points">5</number>
-          <number key="order">36</number>
+          <number key="order">37</number>
         </map>
       </array>
       <map key="question">
@@ -28039,7 +28382,7 @@ sperren</string>
           <string key="deck">mini-07</string>
           <number key="level">4</number>
           <number key="points">1</number>
-          <number key="order">37</number>
+          <number key="order">38</number>
         </map>
       </array>
       <map key="question">
@@ -28105,7 +28448,7 @@ sperren</string>
           <string key="deck">mini-07</string>
           <number key="level">4</number>
           <number key="points">3</number>
-          <number key="order">38</number>
+          <number key="order">39</number>
         </map>
       </array>
       <map key="question">
@@ -28180,7 +28523,7 @@ sperren</string>
           <string key="deck">mini-07</string>
           <number key="level">4</number>
           <number key="points">2</number>
-          <number key="order">39</number>
+          <number key="order">40</number>
         </map>
       </array>
       <map key="question">
@@ -28249,7 +28592,7 @@ sperren</string>
           <string key="deck">mini-07</string>
           <number key="level">4</number>
           <number key="points">4</number>
-          <number key="order">40</number>
+          <number key="order">41</number>
         </map>
       </array>
       <map key="question">
@@ -28315,7 +28658,7 @@ sperren</string>
           <string key="deck">mini-07</string>
           <number key="level">4</number>
           <number key="points">5</number>
-          <number key="order">41</number>
+          <number key="order">42</number>
         </map>
       </array>
       <map key="question">
@@ -28381,7 +28724,7 @@ sperren</string>
           <string key="deck">mini-07</string>
           <number key="level">4</number>
           <number key="points">1</number>
-          <number key="order">42</number>
+          <number key="order">43</number>
         </map>
       </array>
       <map key="question">
@@ -28447,7 +28790,7 @@ sperren</string>
           <string key="deck">mini-07</string>
           <number key="level">4</number>
           <number key="points">3</number>
-          <number key="order">43</number>
+          <number key="order">44</number>
         </map>
       </array>
       <map key="question">
@@ -28510,7 +28853,7 @@ sperren</string>
           <string key="deck">mini-07</string>
           <number key="level">4</number>
           <number key="points">2</number>
-          <number key="order">44</number>
+          <number key="order">45</number>
         </map>
       </array>
       <map key="question">
@@ -28576,7 +28919,7 @@ sperren</string>
           <string key="deck">mini-07</string>
           <number key="level">4</number>
           <number key="points">4</number>
-          <number key="order">45</number>
+          <number key="order">46</number>
         </map>
       </array>
       <map key="question">
@@ -28639,7 +28982,7 @@ sperren</string>
           <string key="deck">mini-07</string>
           <number key="level">4</number>
           <number key="points">1</number>
-          <number key="order">46</number>
+          <number key="order">47</number>
         </map>
       </array>
       <map key="question">
@@ -28705,7 +29048,7 @@ sperren</string>
           <string key="deck">mini-07</string>
           <number key="level">4</number>
           <number key="points">1</number>
-          <number key="order">47</number>
+          <number key="order">48</number>
         </map>
       </array>
       <map key="question">
@@ -28771,7 +29114,7 @@ sperren</string>
           <string key="deck">mini-07</string>
           <number key="level">4</number>
           <number key="points">1</number>
-          <number key="order">48</number>
+          <number key="order">49</number>
         </map>
       </array>
       <map key="question">
@@ -28837,7 +29180,7 @@ sperren</string>
           <string key="deck">mini-07</string>
           <number key="level">4</number>
           <number key="points">1</number>
-          <number key="order">49</number>
+          <number key="order">50</number>
         </map>
       </array>
       <map key="question">
@@ -28941,6 +29284,55 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
       <boolean key="mapped">true</boolean>
     </map>
     <map>
+      <string key="id">M08-mini-story</string>
+      <string key="kind">rules</string>
+      <string key="module">M08</string>
+      <string key="objective">Geschichtenkarte</string>
+      <string key="prerequisites"></string>
+      <number key="difficulty">1</number>
+      <string key="stage"></string>
+      <array key="editions">
+        <map>
+          <string key="deck">mini-08</string>
+          <number key="level">1</number>
+          <number key="order">1</number>
+        </map>
+      </array>
+      <map key="question">
+        <string key="de">Wo ist die Krone?
+Der Wind hat die Krone fortgeweht!
+Turm – Er flitzt zum Burgtor. Immer gerade, niemals schräg.
+Läufer – Er folgt der goldenen Spur. Immer schräg, immer meine Farbe.
+Dame – Sie entdeckt ein Funkeln am Bach. Ich kann, was Turm und Läufer können.</string>
+      </map>
+      <map key="answer">
+        <string key="de">Da glitzert etwas!
+König – Er prüft den nächsten Stein. Ein kleiner Schritt, aber nur in Sicherheit.
+Springer – Hinter dem Zaun liegt die Krone! Zwei gerade, eins zur Seite. Hüpf!
+Bauer – Er bringt die Krone zum König. Gerade gehen, schräg schlagen. Immer vorwärts.
+Jetzt kann das Fest beginnen!</string>
+      </map>
+      <map key="explanation">
+        <string key="de">Beim Schlagen nimmst du eine gegnerische Figur vom Brett und stellst deine auf ihren Platz.</string>
+      </map>
+      <array key="hints">
+      </array>
+      <number key="visible">0</number>
+      <array key="options">
+      </array>
+      <array key="front">
+      </array>
+      <array key="back">
+      </array>
+      <string key="source">ChessClue · Wo ist die Krone?</string>
+      <string key="asOf"></string>
+      <string key="move"></string>
+      <array key="checks">
+      </array>
+      <boolean key="approved">false</boolean>
+      <boolean key="mapped">true</boolean>
+    </map>
+    <map>
       <string key="id">M08-mini-001</string>
       <string key="kind">diagram</string>
       <string key="module">M08</string>
@@ -28953,7 +29345,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-08</string>
           <number key="level">4</number>
           <number key="points">1</number>
-          <number key="order">1</number>
+          <number key="order">2</number>
         </map>
       </array>
       <map key="question">
@@ -29040,7 +29432,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-08</string>
           <number key="level">4</number>
           <number key="points">3</number>
-          <number key="order">2</number>
+          <number key="order">3</number>
         </map>
       </array>
       <map key="question">
@@ -29149,7 +29541,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-08</string>
           <number key="level">4</number>
           <number key="points">2</number>
-          <number key="order">3</number>
+          <number key="order">4</number>
         </map>
       </array>
       <map key="question">
@@ -29244,7 +29636,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-08</string>
           <number key="level">4</number>
           <number key="points">4</number>
-          <number key="order">4</number>
+          <number key="order">5</number>
         </map>
       </array>
       <map key="question">
@@ -29330,7 +29722,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-08</string>
           <number key="level">4</number>
           <number key="points">5</number>
-          <number key="order">5</number>
+          <number key="order">6</number>
         </map>
       </array>
       <map key="question">
@@ -29444,7 +29836,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-08</string>
           <number key="level">4</number>
           <number key="points">1</number>
-          <number key="order">6</number>
+          <number key="order">7</number>
         </map>
       </array>
       <map key="question">
@@ -29555,7 +29947,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-08</string>
           <number key="level">4</number>
           <number key="points">3</number>
-          <number key="order">7</number>
+          <number key="order">8</number>
         </map>
       </array>
       <map key="question">
@@ -29637,7 +30029,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-08</string>
           <number key="level">4</number>
           <number key="points">2</number>
-          <number key="order">8</number>
+          <number key="order">9</number>
         </map>
       </array>
       <map key="question">
@@ -29714,7 +30106,7 @@ rochieren</string>
           <string key="deck">mini-08</string>
           <number key="level">4</number>
           <number key="points">4</number>
-          <number key="order">9</number>
+          <number key="order">10</number>
         </map>
       </array>
       <map key="question">
@@ -29809,7 +30201,7 @@ rochieren</string>
           <string key="deck">mini-08</string>
           <number key="level">4</number>
           <number key="points">5</number>
-          <number key="order">10</number>
+          <number key="order">11</number>
         </map>
       </array>
       <map key="question">
@@ -29888,7 +30280,7 @@ rochieren</string>
           <string key="deck">mini-08</string>
           <number key="level">4</number>
           <number key="points">1</number>
-          <number key="order">11</number>
+          <number key="order">12</number>
         </map>
       </array>
       <map key="question">
@@ -29979,7 +30371,7 @@ rochieren</string>
           <string key="deck">mini-08</string>
           <number key="level">4</number>
           <number key="points">3</number>
-          <number key="order">12</number>
+          <number key="order">13</number>
         </map>
       </array>
       <map key="question">
@@ -30074,7 +30466,7 @@ rochieren</string>
           <string key="deck">mini-08</string>
           <number key="level">4</number>
           <number key="points">2</number>
-          <number key="order">13</number>
+          <number key="order">14</number>
         </map>
       </array>
       <map key="question">
@@ -30161,7 +30553,7 @@ rochieren</string>
           <string key="deck">mini-08</string>
           <number key="level">4</number>
           <number key="points">4</number>
-          <number key="order">14</number>
+          <number key="order">15</number>
         </map>
       </array>
       <map key="question">
@@ -30242,7 +30634,7 @@ rochieren</string>
           <string key="deck">mini-08</string>
           <number key="level">4</number>
           <number key="points">5</number>
-          <number key="order">15</number>
+          <number key="order">16</number>
         </map>
       </array>
       <map key="question">
@@ -30305,7 +30697,7 @@ rochieren</string>
           <string key="deck">mini-08</string>
           <number key="level">4</number>
           <number key="points">1</number>
-          <number key="order">16</number>
+          <number key="order">17</number>
         </map>
       </array>
       <map key="question">
@@ -30392,7 +30784,7 @@ rochieren</string>
           <string key="deck">mini-08</string>
           <number key="level">1</number>
           <number key="points">1</number>
-          <number key="order">17</number>
+          <number key="order">18</number>
         </map>
       </array>
       <map key="question">
@@ -30434,7 +30826,7 @@ rochieren</string>
           <string key="deck">mini-08</string>
           <number key="level">4</number>
           <number key="points">3</number>
-          <number key="order">18</number>
+          <number key="order">19</number>
         </map>
       </array>
       <map key="question">
@@ -30516,7 +30908,7 @@ rochieren</string>
           <string key="deck">mini-08</string>
           <number key="level">4</number>
           <number key="points">2</number>
-          <number key="order">19</number>
+          <number key="order">20</number>
         </map>
       </array>
       <map key="question">
@@ -30582,7 +30974,7 @@ rochieren</string>
           <string key="deck">mini-08</string>
           <number key="level">4</number>
           <number key="points">4</number>
-          <number key="order">20</number>
+          <number key="order">21</number>
         </map>
       </array>
       <map key="question">
@@ -30674,7 +31066,7 @@ rochieren</string>
           <string key="deck">mini-08</string>
           <number key="level">4</number>
           <number key="points">5</number>
-          <number key="order">21</number>
+          <number key="order">22</number>
         </map>
       </array>
       <map key="question">
@@ -30772,7 +31164,7 @@ rochieren</string>
           <string key="deck">mini-08</string>
           <number key="level">4</number>
           <number key="points">1</number>
-          <number key="order">22</number>
+          <number key="order">23</number>
         </map>
       </array>
       <map key="question">
@@ -30867,7 +31259,7 @@ rochieren</string>
           <string key="deck">mini-08</string>
           <number key="level">4</number>
           <number key="points">3</number>
-          <number key="order">23</number>
+          <number key="order">24</number>
         </map>
       </array>
       <map key="question">
@@ -30968,7 +31360,7 @@ rochieren</string>
           <string key="deck">mini-08</string>
           <number key="level">4</number>
           <number key="points">2</number>
-          <number key="order">24</number>
+          <number key="order">25</number>
         </map>
       </array>
       <map key="question">
@@ -31063,7 +31455,7 @@ rochieren</string>
           <string key="deck">mini-08</string>
           <number key="level">4</number>
           <number key="points">4</number>
-          <number key="order">25</number>
+          <number key="order">26</number>
         </map>
       </array>
       <map key="question">
@@ -31158,7 +31550,7 @@ rochieren</string>
           <string key="deck">mini-08</string>
           <number key="level">4</number>
           <number key="points">5</number>
-          <number key="order">26</number>
+          <number key="order">27</number>
         </map>
       </array>
       <map key="question">
@@ -31221,7 +31613,7 @@ rochieren</string>
           <string key="deck">mini-08</string>
           <number key="level">4</number>
           <number key="points">1</number>
-          <number key="order">27</number>
+          <number key="order">28</number>
         </map>
       </array>
       <map key="question">
@@ -31284,7 +31676,7 @@ rochieren</string>
           <string key="deck">mini-08</string>
           <number key="level">4</number>
           <number key="points">3</number>
-          <number key="order">28</number>
+          <number key="order">29</number>
         </map>
       </array>
       <map key="question">
@@ -31350,7 +31742,7 @@ rochieren</string>
           <string key="deck">mini-08</string>
           <number key="level">4</number>
           <number key="points">2</number>
-          <number key="order">29</number>
+          <number key="order">30</number>
         </map>
       </array>
       <map key="question">
@@ -31416,7 +31808,7 @@ rochieren</string>
           <string key="deck">mini-08</string>
           <number key="level">4</number>
           <number key="points">1</number>
-          <number key="order">30</number>
+          <number key="order">31</number>
         </map>
       </array>
       <map key="question">
@@ -31500,7 +31892,7 @@ rochieren</string>
           <string key="deck">mini-08</string>
           <number key="level">4</number>
           <number key="points">1</number>
-          <number key="order">31</number>
+          <number key="order">32</number>
         </map>
       </array>
       <map key="question">
@@ -31586,7 +31978,7 @@ rochieren</string>
           <string key="deck">mini-08</string>
           <number key="level">4</number>
           <number key="points">1</number>
-          <number key="order">32</number>
+          <number key="order">33</number>
         </map>
       </array>
       <map key="question">
@@ -31652,7 +32044,7 @@ rochieren</string>
           <string key="deck">mini-08</string>
           <number key="level">4</number>
           <number key="points">1</number>
-          <number key="order">33</number>
+          <number key="order">34</number>
         </map>
       </array>
       <map key="question">
@@ -31776,6 +32168,55 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
       <boolean key="mapped">true</boolean>
     </map>
     <map>
+      <string key="id">M09-mini-story</string>
+      <string key="kind">rules</string>
+      <string key="module">M09</string>
+      <string key="objective">Geschichtenkarte</string>
+      <string key="prerequisites"></string>
+      <number key="difficulty">1</number>
+      <string key="stage"></string>
+      <array key="editions">
+        <map>
+          <string key="deck">mini-09</string>
+          <number key="level">1</number>
+          <number key="order">1</number>
+        </map>
+      </array>
+      <map key="question">
+        <string key="de">Wo ist die Krone?
+Der Wind hat die Krone fortgeweht!
+Turm – Er flitzt zum Burgtor. Immer gerade, niemals schräg.
+Läufer – Er folgt der goldenen Spur. Immer schräg, immer meine Farbe.
+Dame – Sie entdeckt ein Funkeln am Bach. Ich kann, was Turm und Läufer können.</string>
+      </map>
+      <map key="answer">
+        <string key="de">Da glitzert etwas!
+König – Er prüft den nächsten Stein. Ein kleiner Schritt, aber nur in Sicherheit.
+Springer – Hinter dem Zaun liegt die Krone! Zwei gerade, eins zur Seite. Hüpf!
+Bauer – Er bringt die Krone zum König. Gerade gehen, schräg schlagen. Immer vorwärts.
+Jetzt kann das Fest beginnen!</string>
+      </map>
+      <map key="explanation">
+        <string key="de">Beim Schlagen nimmst du eine gegnerische Figur vom Brett und stellst deine auf ihren Platz.</string>
+      </map>
+      <array key="hints">
+      </array>
+      <number key="visible">0</number>
+      <array key="options">
+      </array>
+      <array key="front">
+      </array>
+      <array key="back">
+      </array>
+      <string key="source">ChessClue · Wo ist die Krone?</string>
+      <string key="asOf"></string>
+      <string key="move"></string>
+      <array key="checks">
+      </array>
+      <boolean key="approved">false</boolean>
+      <boolean key="mapped">true</boolean>
+    </map>
+    <map>
       <string key="id">M09-mini-001</string>
       <string key="kind">diagram</string>
       <string key="module">M09</string>
@@ -31788,7 +32229,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-09</string>
           <number key="level">5</number>
           <number key="points">1</number>
-          <number key="order">1</number>
+          <number key="order">2</number>
         </map>
       </array>
       <map key="question">
@@ -31905,7 +32346,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-09</string>
           <number key="level">5</number>
           <number key="points">3</number>
-          <number key="order">2</number>
+          <number key="order">3</number>
         </map>
       </array>
       <map key="question">
@@ -31999,7 +32440,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-09</string>
           <number key="level">5</number>
           <number key="points">2</number>
-          <number key="order">3</number>
+          <number key="order">4</number>
         </map>
       </array>
       <map key="question">
@@ -32100,7 +32541,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-09</string>
           <number key="level">5</number>
           <number key="points">4</number>
-          <number key="order">4</number>
+          <number key="order">5</number>
         </map>
       </array>
       <map key="question">
@@ -32203,7 +32644,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-09</string>
           <number key="level">5</number>
           <number key="points">5</number>
-          <number key="order">5</number>
+          <number key="order">6</number>
         </map>
       </array>
       <map key="question">
@@ -32284,7 +32725,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-09</string>
           <number key="level">5</number>
           <number key="points">1</number>
-          <number key="order">6</number>
+          <number key="order">7</number>
         </map>
       </array>
       <map key="question">
@@ -32372,7 +32813,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-09</string>
           <number key="level">5</number>
           <number key="points">3</number>
-          <number key="order">7</number>
+          <number key="order">8</number>
         </map>
       </array>
       <map key="question">
@@ -32450,7 +32891,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-09</string>
           <number key="level">5</number>
           <number key="points">2</number>
-          <number key="order">8</number>
+          <number key="order">9</number>
         </map>
       </array>
       <map key="question">
@@ -32534,7 +32975,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-09</string>
           <number key="level">5</number>
           <number key="points">4</number>
-          <number key="order">9</number>
+          <number key="order">10</number>
         </map>
       </array>
       <map key="question">
@@ -32628,7 +33069,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-09</string>
           <number key="level">5</number>
           <number key="points">5</number>
-          <number key="order">10</number>
+          <number key="order">11</number>
         </map>
       </array>
       <map key="question">
@@ -32749,7 +33190,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-09</string>
           <number key="level">5</number>
           <number key="points">1</number>
-          <number key="order">11</number>
+          <number key="order">12</number>
         </map>
       </array>
       <map key="question">
@@ -32861,7 +33302,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-09</string>
           <number key="level">5</number>
           <number key="points">3</number>
-          <number key="order">12</number>
+          <number key="order">13</number>
         </map>
       </array>
       <map key="question">
@@ -32973,7 +33414,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-09</string>
           <number key="level">5</number>
           <number key="points">2</number>
-          <number key="order">13</number>
+          <number key="order">14</number>
         </map>
       </array>
       <map key="question">
@@ -33054,7 +33495,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-09</string>
           <number key="level">5</number>
           <number key="points">4</number>
-          <number key="order">14</number>
+          <number key="order">15</number>
         </map>
       </array>
       <map key="question">
@@ -33135,7 +33576,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-09</string>
           <number key="level">5</number>
           <number key="points">5</number>
-          <number key="order">15</number>
+          <number key="order">16</number>
         </map>
       </array>
       <map key="question">
@@ -33232,7 +33673,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-09</string>
           <number key="level">5</number>
           <number key="points">1</number>
-          <number key="order">16</number>
+          <number key="order">17</number>
         </map>
       </array>
       <map key="question">
@@ -33338,7 +33779,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-09</string>
           <number key="level">5</number>
           <number key="points">3</number>
-          <number key="order">17</number>
+          <number key="order">18</number>
         </map>
       </array>
       <map key="question">
@@ -33426,7 +33867,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-09</string>
           <number key="level">5</number>
           <number key="points">2</number>
-          <number key="order">18</number>
+          <number key="order">19</number>
         </map>
       </array>
       <map key="question">
@@ -33527,7 +33968,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-09</string>
           <number key="level">5</number>
           <number key="points">4</number>
-          <number key="order">19</number>
+          <number key="order">20</number>
         </map>
       </array>
       <map key="question">
@@ -33590,7 +34031,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-09</string>
           <number key="level">5</number>
           <number key="points">5</number>
-          <number key="order">20</number>
+          <number key="order">21</number>
         </map>
       </array>
       <map key="question">
@@ -33666,7 +34107,7 @@ nicht e6</string>
           <string key="deck">mini-09</string>
           <number key="level">1</number>
           <number key="points">1</number>
-          <number key="order">21</number>
+          <number key="order">22</number>
         </map>
       </array>
       <map key="question">
@@ -33708,7 +34149,7 @@ nicht e6</string>
           <string key="deck">mini-09</string>
           <number key="level">5</number>
           <number key="points">1</number>
-          <number key="order">22</number>
+          <number key="order">23</number>
         </map>
       </array>
       <map key="question">
@@ -33802,7 +34243,7 @@ nicht e6</string>
           <string key="deck">mini-09</string>
           <number key="level">5</number>
           <number key="points">3</number>
-          <number key="order">23</number>
+          <number key="order">24</number>
         </map>
       </array>
       <map key="question">
@@ -33894,7 +34335,7 @@ nicht e6</string>
           <string key="deck">mini-09</string>
           <number key="level">5</number>
           <number key="points">2</number>
-          <number key="order">24</number>
+          <number key="order">25</number>
         </map>
       </array>
       <map key="question">
@@ -33979,7 +34420,7 @@ nicht e6</string>
           <string key="deck">mini-09</string>
           <number key="level">5</number>
           <number key="points">4</number>
-          <number key="order">25</number>
+          <number key="order">26</number>
         </map>
       </array>
       <map key="question">
@@ -34057,7 +34498,7 @@ nicht e6</string>
           <string key="deck">mini-09</string>
           <number key="level">5</number>
           <number key="points">5</number>
-          <number key="order">26</number>
+          <number key="order">27</number>
         </map>
       </array>
       <map key="question">
@@ -34152,7 +34593,7 @@ nicht e6</string>
           <string key="deck">mini-09</string>
           <number key="level">5</number>
           <number key="points">1</number>
-          <number key="order">27</number>
+          <number key="order">28</number>
         </map>
       </array>
       <map key="question">
@@ -34242,7 +34683,7 @@ nicht e6</string>
           <string key="deck">mini-09</string>
           <number key="level">5</number>
           <number key="points">3</number>
-          <number key="order">28</number>
+          <number key="order">29</number>
         </map>
       </array>
       <map key="question">
@@ -34327,7 +34768,7 @@ nicht e6</string>
           <string key="deck">mini-09</string>
           <number key="level">5</number>
           <number key="points">2</number>
-          <number key="order">29</number>
+          <number key="order">30</number>
         </map>
       </array>
       <map key="question">
@@ -34406,7 +34847,7 @@ nicht e6</string>
           <string key="deck">mini-09</string>
           <number key="level">5</number>
           <number key="points">4</number>
-          <number key="order">30</number>
+          <number key="order">31</number>
         </map>
       </array>
       <map key="question">
@@ -34507,7 +34948,7 @@ nicht e6</string>
           <string key="deck">mini-09</string>
           <number key="level">5</number>
           <number key="points">5</number>
-          <number key="order">31</number>
+          <number key="order">32</number>
         </map>
       </array>
       <map key="question">
@@ -34602,7 +35043,7 @@ nicht e6</string>
           <string key="deck">mini-09</string>
           <number key="level">5</number>
           <number key="points">1</number>
-          <number key="order">32</number>
+          <number key="order">33</number>
         </map>
       </array>
       <map key="question">
@@ -34665,7 +35106,7 @@ nicht e6</string>
           <string key="deck">mini-09</string>
           <number key="level">5</number>
           <number key="points">3</number>
-          <number key="order">33</number>
+          <number key="order">34</number>
         </map>
       </array>
       <map key="question">
@@ -34750,7 +35191,7 @@ nicht e6</string>
           <string key="deck">mini-09</string>
           <number key="level">5</number>
           <number key="points">2</number>
-          <number key="order">34</number>
+          <number key="order">35</number>
         </map>
       </array>
       <map key="question">
@@ -34813,7 +35254,7 @@ nicht e6</string>
           <string key="deck">mini-09</string>
           <number key="level">5</number>
           <number key="points">4</number>
-          <number key="order">35</number>
+          <number key="order">36</number>
         </map>
       </array>
       <map key="question">
@@ -34887,7 +35328,7 @@ nicht e6</string>
           <string key="deck">mini-09</string>
           <number key="level">5</number>
           <number key="points">5</number>
-          <number key="order">36</number>
+          <number key="order">37</number>
         </map>
       </array>
       <map key="question">
@@ -34953,7 +35394,7 @@ nicht e6</string>
           <string key="deck">mini-09</string>
           <number key="level">5</number>
           <number key="points">1</number>
-          <number key="order">37</number>
+          <number key="order">38</number>
         </map>
       </array>
       <map key="question">
@@ -35030,7 +35471,7 @@ nicht e6</string>
           <string key="deck">mini-09</string>
           <number key="level">5</number>
           <number key="points">1</number>
-          <number key="order">38</number>
+          <number key="order">39</number>
         </map>
       </array>
       <map key="question">
@@ -35096,7 +35537,7 @@ nicht e6</string>
           <string key="deck">mini-09</string>
           <number key="level">5</number>
           <number key="points">1</number>
-          <number key="order">39</number>
+          <number key="order">40</number>
         </map>
       </array>
       <map key="question">
@@ -35193,7 +35634,7 @@ nicht e6</string>
           <string key="deck">mini-09</string>
           <number key="level">5</number>
           <number key="points">1</number>
-          <number key="order">40</number>
+          <number key="order">41</number>
         </map>
       </array>
       <map key="question">
@@ -35279,7 +35720,7 @@ nicht e6</string>
           <string key="deck">mini-09</string>
           <number key="level">5</number>
           <number key="points">1</number>
-          <number key="order">41</number>
+          <number key="order">42</number>
         </map>
       </array>
       <map key="question">
@@ -35401,6 +35842,55 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
       <boolean key="mapped">true</boolean>
     </map>
     <map>
+      <string key="id">M10-mini-story</string>
+      <string key="kind">rules</string>
+      <string key="module">M10</string>
+      <string key="objective">Geschichtenkarte</string>
+      <string key="prerequisites"></string>
+      <number key="difficulty">1</number>
+      <string key="stage"></string>
+      <array key="editions">
+        <map>
+          <string key="deck">mini-10</string>
+          <number key="level">1</number>
+          <number key="order">1</number>
+        </map>
+      </array>
+      <map key="question">
+        <string key="de">Wo ist die Krone?
+Der Wind hat die Krone fortgeweht!
+Turm – Er flitzt zum Burgtor. Immer gerade, niemals schräg.
+Läufer – Er folgt der goldenen Spur. Immer schräg, immer meine Farbe.
+Dame – Sie entdeckt ein Funkeln am Bach. Ich kann, was Turm und Läufer können.</string>
+      </map>
+      <map key="answer">
+        <string key="de">Da glitzert etwas!
+König – Er prüft den nächsten Stein. Ein kleiner Schritt, aber nur in Sicherheit.
+Springer – Hinter dem Zaun liegt die Krone! Zwei gerade, eins zur Seite. Hüpf!
+Bauer – Er bringt die Krone zum König. Gerade gehen, schräg schlagen. Immer vorwärts.
+Jetzt kann das Fest beginnen!</string>
+      </map>
+      <map key="explanation">
+        <string key="de">Beim Schlagen nimmst du eine gegnerische Figur vom Brett und stellst deine auf ihren Platz.</string>
+      </map>
+      <array key="hints">
+      </array>
+      <number key="visible">0</number>
+      <array key="options">
+      </array>
+      <array key="front">
+      </array>
+      <array key="back">
+      </array>
+      <string key="source">ChessClue · Wo ist die Krone?</string>
+      <string key="asOf"></string>
+      <string key="move"></string>
+      <array key="checks">
+      </array>
+      <boolean key="approved">false</boolean>
+      <boolean key="mapped">true</boolean>
+    </map>
+    <map>
       <string key="id">M10-mini-001</string>
       <string key="kind">choice</string>
       <string key="module">M10</string>
@@ -35413,7 +35903,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-10</string>
           <number key="level">5</number>
           <number key="points">1</number>
-          <number key="order">1</number>
+          <number key="order">2</number>
         </map>
       </array>
       <map key="question">
@@ -35479,7 +35969,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-10</string>
           <number key="level">5</number>
           <number key="points">3</number>
-          <number key="order">2</number>
+          <number key="order">3</number>
         </map>
       </array>
       <map key="question">
@@ -35561,7 +36051,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-10</string>
           <number key="level">5</number>
           <number key="points">2</number>
-          <number key="order">3</number>
+          <number key="order">4</number>
         </map>
       </array>
       <map key="question">
@@ -35656,7 +36146,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-10</string>
           <number key="level">5</number>
           <number key="points">4</number>
-          <number key="order">4</number>
+          <number key="order">5</number>
         </map>
       </array>
       <map key="question">
@@ -35719,7 +36209,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-10</string>
           <number key="level">5</number>
           <number key="points">5</number>
-          <number key="order">5</number>
+          <number key="order">6</number>
         </map>
       </array>
       <map key="question">
@@ -35828,7 +36318,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-10</string>
           <number key="level">5</number>
           <number key="points">1</number>
-          <number key="order">6</number>
+          <number key="order">7</number>
         </map>
       </array>
       <map key="question">
@@ -35909,7 +36399,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-10</string>
           <number key="level">5</number>
           <number key="points">3</number>
-          <number key="order">7</number>
+          <number key="order">8</number>
         </map>
       </array>
       <map key="question">
@@ -36001,7 +36491,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="deck">mini-10</string>
           <number key="level">5</number>
           <number key="points">2</number>
-          <number key="order">8</number>
+          <number key="order">9</number>
         </map>
       </array>
       <map key="question">
@@ -36076,7 +36566,7 @@ hüpfen</string>
           <string key="deck">mini-10</string>
           <number key="level">5</number>
           <number key="points">4</number>
-          <number key="order">9</number>
+          <number key="order">10</number>
         </map>
       </array>
       <map key="question">
@@ -36170,7 +36660,7 @@ hüpfen</string>
           <string key="deck">mini-10</string>
           <number key="level">5</number>
           <number key="points">5</number>
-          <number key="order">10</number>
+          <number key="order">11</number>
         </map>
       </array>
       <map key="question">
@@ -36265,7 +36755,7 @@ hüpfen</string>
           <string key="deck">mini-10</string>
           <number key="level">5</number>
           <number key="points">1</number>
-          <number key="order">11</number>
+          <number key="order">12</number>
         </map>
       </array>
       <map key="question">
@@ -36346,7 +36836,7 @@ hüpfen</string>
           <string key="deck">mini-10</string>
           <number key="level">5</number>
           <number key="points">3</number>
-          <number key="order">12</number>
+          <number key="order">13</number>
         </map>
       </array>
       <map key="question">
@@ -36424,7 +36914,7 @@ hüpfen</string>
           <string key="deck">mini-10</string>
           <number key="level">5</number>
           <number key="points">2</number>
-          <number key="order">13</number>
+          <number key="order">14</number>
         </map>
       </array>
       <map key="question">
@@ -36513,7 +37003,7 @@ hüpfen</string>
           <string key="deck">mini-10</string>
           <number key="level">5</number>
           <number key="points">4</number>
-          <number key="order">14</number>
+          <number key="order">15</number>
         </map>
       </array>
       <map key="question">
@@ -36589,7 +37079,7 @@ hüpfen</string>
           <string key="deck">mini-10</string>
           <number key="level">5</number>
           <number key="points">5</number>
-          <number key="order">15</number>
+          <number key="order">16</number>
         </map>
       </array>
       <map key="question">
@@ -36664,7 +37154,7 @@ hüpfen</string>
           <string key="deck">mini-10</string>
           <number key="level">5</number>
           <number key="points">1</number>
-          <number key="order">16</number>
+          <number key="order">17</number>
         </map>
       </array>
       <map key="question">
@@ -36788,7 +37278,7 @@ hüpfen</string>
           <string key="deck">mini-10</string>
           <number key="level">5</number>
           <number key="points">3</number>
-          <number key="order">17</number>
+          <number key="order">18</number>
         </map>
       </array>
       <map key="question">
@@ -36870,7 +37360,7 @@ hüpfen</string>
           <string key="deck">mini-10</string>
           <number key="level">5</number>
           <number key="points">2</number>
-          <number key="order">18</number>
+          <number key="order">19</number>
         </map>
       </array>
       <map key="question">
@@ -36952,7 +37442,7 @@ hüpfen</string>
           <string key="deck">mini-10</string>
           <number key="level">5</number>
           <number key="points">4</number>
-          <number key="order">19</number>
+          <number key="order">20</number>
         </map>
       </array>
       <map key="question">
@@ -37053,7 +37543,7 @@ hüpfen</string>
           <string key="deck">mini-10</string>
           <number key="level">5</number>
           <number key="points">5</number>
-          <number key="order">20</number>
+          <number key="order">21</number>
         </map>
       </array>
       <map key="question">
@@ -37158,7 +37648,7 @@ hüpfen</string>
           <string key="deck">mini-10</string>
           <number key="level">1</number>
           <number key="points">1</number>
-          <number key="order">21</number>
+          <number key="order">22</number>
         </map>
       </array>
       <map key="question">
@@ -37200,7 +37690,7 @@ hüpfen</string>
           <string key="deck">mini-10</string>
           <number key="level">5</number>
           <number key="points">1</number>
-          <number key="order">22</number>
+          <number key="order">23</number>
         </map>
       </array>
       <map key="question">
@@ -37295,7 +37785,7 @@ hüpfen</string>
           <string key="deck">mini-10</string>
           <number key="level">5</number>
           <number key="points">3</number>
-          <number key="order">23</number>
+          <number key="order">24</number>
         </map>
       </array>
       <map key="question">
@@ -37374,7 +37864,7 @@ hüpfen</string>
           <string key="deck">mini-10</string>
           <number key="level">5</number>
           <number key="points">2</number>
-          <number key="order">24</number>
+          <number key="order">25</number>
         </map>
       </array>
       <map key="question">
@@ -37448,7 +37938,7 @@ hüpfen</string>
           <string key="deck">mini-10</string>
           <number key="level">5</number>
           <number key="points">4</number>
-          <number key="order">25</number>
+          <number key="order">26</number>
         </map>
       </array>
       <map key="question">
@@ -37552,7 +38042,7 @@ hüpfen</string>
           <string key="deck">mini-10</string>
           <number key="level">5</number>
           <number key="points">5</number>
-          <number key="order">26</number>
+          <number key="order">27</number>
         </map>
       </array>
       <map key="question">
@@ -37640,7 +38130,7 @@ hüpfen</string>
           <string key="deck">mini-10</string>
           <number key="level">5</number>
           <number key="points">1</number>
-          <number key="order">27</number>
+          <number key="order">28</number>
         </map>
       </array>
       <map key="question">
@@ -37778,7 +38268,7 @@ hüpfen</string>
           <string key="deck">mini-10</string>
           <number key="level">5</number>
           <number key="points">3</number>
-          <number key="order">28</number>
+          <number key="order">29</number>
         </map>
       </array>
       <map key="question">
@@ -37884,7 +38374,7 @@ hüpfen</string>
           <string key="deck">mini-10</string>
           <number key="level">5</number>
           <number key="points">2</number>
-          <number key="order">29</number>
+          <number key="order">30</number>
         </map>
       </array>
       <map key="question">
@@ -37978,7 +38468,7 @@ hüpfen</string>
           <string key="deck">mini-10</string>
           <number key="level">5</number>
           <number key="points">4</number>
-          <number key="order">30</number>
+          <number key="order">31</number>
         </map>
       </array>
       <map key="question">
@@ -38053,7 +38543,7 @@ hüpfen</string>
           <string key="deck">mini-10</string>
           <number key="level">5</number>
           <number key="points">5</number>
-          <number key="order">31</number>
+          <number key="order">32</number>
         </map>
       </array>
       <map key="question">
@@ -38140,7 +38630,7 @@ hüpfen</string>
           <string key="deck">mini-10</string>
           <number key="level">5</number>
           <number key="points">1</number>
-          <number key="order">32</number>
+          <number key="order">33</number>
         </map>
       </array>
       <map key="question">
@@ -38244,7 +38734,7 @@ hüpfen</string>
           <string key="deck">mini-10</string>
           <number key="level">5</number>
           <number key="points">3</number>
-          <number key="order">33</number>
+          <number key="order">34</number>
         </map>
       </array>
       <map key="question">
@@ -38330,7 +38820,7 @@ hüpfen</string>
           <string key="deck">mini-10</string>
           <number key="level">5</number>
           <number key="points">2</number>
-          <number key="order">34</number>
+          <number key="order">35</number>
         </map>
       </array>
       <map key="question">
@@ -38393,7 +38883,7 @@ hüpfen</string>
           <string key="deck">mini-10</string>
           <number key="level">5</number>
           <number key="points">4</number>
-          <number key="order">35</number>
+          <number key="order">36</number>
         </map>
       </array>
       <map key="question">
@@ -38456,7 +38946,7 @@ hüpfen</string>
           <string key="deck">mini-10</string>
           <number key="level">5</number>
           <number key="points">5</number>
-          <number key="order">36</number>
+          <number key="order">37</number>
         </map>
       </array>
       <map key="question">
@@ -38533,7 +39023,7 @@ hüpfen</string>
           <string key="deck">mini-10</string>
           <number key="level">5</number>
           <number key="points">1</number>
-          <number key="order">37</number>
+          <number key="order">38</number>
         </map>
       </array>
       <map key="question">
@@ -38599,7 +39089,7 @@ hüpfen</string>
           <string key="deck">mini-10</string>
           <number key="level">5</number>
           <number key="points">1</number>
-          <number key="order">38</number>
+          <number key="order">39</number>
         </map>
       </array>
       <map key="question">
@@ -38678,7 +39168,7 @@ hüpfen</string>
           <string key="deck">mini-10</string>
           <number key="level">5</number>
           <number key="points">1</number>
-          <number key="order">39</number>
+          <number key="order">40</number>
         </map>
       </array>
       <map key="question">
@@ -38782,7 +39272,7 @@ hüpfen</string>
           <string key="deck">mini-10</string>
           <number key="level">5</number>
           <number key="points">1</number>
-          <number key="order">40</number>
+          <number key="order">41</number>
         </map>
       </array>
       <map key="question">
@@ -38862,7 +39352,7 @@ hüpfen</string>
           <string key="deck">mini-10</string>
           <number key="level">5</number>
           <number key="points">1</number>
-          <number key="order">41</number>
+          <number key="order">42</number>
         </map>
       </array>
       <map key="question">

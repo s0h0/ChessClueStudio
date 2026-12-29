@@ -141,7 +141,7 @@ it("loads ten complete German mini-decks with equivalent XML", async () => {
   );
   const project = parse(raw);
   expect(project.languages).toEqual(["de"]);
-  expect(project.cards).toHaveLength(460);
+  expect(project.cards).toHaveLength(470);
   expect(project.cards.flatMap((c) => issues(c, project))).toEqual([]);
   expect(
     project.decks.map((d) => {
@@ -154,7 +154,7 @@ it("loads ten complete German mini-decks with equivalent XML", async () => {
       );
       return deck.length;
     }),
-  ).toEqual([34, 34, 82, 50, 42, 50, 50, 34, 42, 42]);
+  ).toEqual([35, 35, 83, 51, 43, 51, 51, 35, 43, 43]);
 });
 
 it("shows the final mating position on all mini-deck mate solutions", () => {
@@ -255,7 +255,11 @@ it("awards exactly one participation point before the four Deck 01 tests", async
   );
   const deck = deckCards(p, "mini-01");
   for (const d of p.decks) {
-    const [rules, ...play] = deckCards(p, d.id);
+    const [rules, story, ...play] = deckCards(p, d.id);
+    expect(story.kind).toBe("rules");
+    expect(story.objective).toBe("Geschichtenkarte");
+    expect(story.editions[0].points).toBeUndefined();
+    expect(story.explanation.de).toContain("vom Brett");
     expect(rules.kind).toBe("rules");
     expect(rules.editions[0].points).toBeUndefined();
     expect(play.some((c) => c.kind === "rules")).toBe(false);
@@ -263,16 +267,16 @@ it("awards exactly one participation point before the four Deck 01 tests", async
       play[(play.length - 1) / 2],
     ]);
     expect(play.at(-4)?.objective).toBe("Abschluss");
-    expect([rules, ...play].map((c) => c.editions[0].order)).toEqual(
-      Array.from({ length: play.length + 1 }, (_, i) => i),
+    expect([rules, story, ...play].map((c) => c.editions[0].order)).toEqual(
+      Array.from({ length: play.length + 2 }, (_, i) => i),
     );
   }
   const edited = structuredClone(p);
   edited.cards = edited.cards.filter(
     (c) => !["M01-mini-001", "M01-mini-002"].includes(c.id),
   );
-  expect(deckCards(edited, "mini-01")[16].kind).toBe("creative");
-  const prompt = deck[17];
+  expect(deckCards(edited, "mini-01")[17].kind).toBe("creative");
+  const prompt = deck[18];
   expect(deck.filter((c) => c.kind === "creative")).toEqual([prompt]);
   expect(prompt.editions[0].points).toBe(1);
   expect(prompt.answer).toEqual({});
@@ -282,7 +286,7 @@ it("awards exactly one participation point before the four Deck 01 tests", async
     Array(4).fill("Abschluss"),
   );
   expect(
-    deck.slice(1, -4).reduce((sum, c) => sum + c.editions[0].points!, 0),
+    deck.slice(2, -4).reduce((sum, c) => sum + c.editions[0].points!, 0),
   ).toBe(82);
   expect(issues({ ...prompt, answer: { de: "Bonbons" } }, p)).toContain(
     "Creative cards have no correct answer",
@@ -328,8 +332,8 @@ it("keeps all 32 Deck 02 exercises answerable and shows the solved position", ()
       card.id,
     ).toEqual([expect.stringMatching(/\S/)]);
   }
-  // 19 of 34 is exercise 17 after the rules and imagination inserts.
-  expect(deck[16].editions[0].order).toBe(18);
+  // 20 of 35 is exercise 17 after both inserts and the imagination card.
+  expect(deck[16].editions[0].order).toBe(19);
   expect(rows(17).join("/")).toBe("8/pppppppp/8/8/8/8/PPPPPPPP/R6R");
   for (const n of [14, 16, 17, 18, 19, 20, 21, 22, 24]) {
     const previous = n === 24 ? 22 : n - 1;
@@ -365,9 +369,14 @@ it("starts all six Deck 03 stories with one demonstrated move on a 5×5 board", 
   );
   const stack = deckCards(project, "mini-03");
   expect(stack[0].kind).toBe("rules");
-  expect(stack[41].kind).toBe("creative");
-  expect(stack[41].editions[0].points).toBe(1);
+  expect(stack[42].kind).toBe("creative");
+  expect(stack[42].editions[0].points).toBe(1);
   const tasks = stack.filter((c) => /^M03-mini-\d{3}$/.test(c.id));
+  // Only the guard changes. Do not rely on pawn attacks before task 55.
+  const guarded = tasks[32].front[0].fen;
+  expect(guarded.replace("4r3", "8")).toBe(tasks[33].front[0].fen);
+  expect(guarded).toContain("/3Kp3/");
+  expect(tasks[6].front[0].fen.split(" ")[0]).not.toMatch(/q/);
   const starts = [
     ["r", 1, /Burgtor/, /Turm zieht gerade/],
     ["b", 10, /Falter/, /Ecke|Feldecke/],
@@ -680,7 +689,7 @@ it("scaffolds each mini-deck from the first hint to four unaided transfers", () 
   for (const { id } of decks.slice(3)) {
     const stack = cards.filter((c) => c.editions[0].deck === id);
     expect(stack[0].kind).toBe("rules");
-    expect(stack[stack.length / 2].kind).toBe("creative");
+    expect(stack[2 + (stack.length - 3) / 2].kind).toBe("creative");
     const tasks = stack.filter((c) => !["creative", "rules"].includes(c.kind));
     expect(
       tasks.some((c) => c.visual?.type === "matching"),

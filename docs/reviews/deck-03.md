@@ -1,8 +1,25 @@
 # Deck 03 · So ziehen die Figuren
 
-## Aktueller Stand · 80 Aufgaben mit sechs Lerngeschichten
+## Wo ist die Krone? · Lernfolge gegenüber 066cd32
 
-Der Vergleich mit 5d1b8e3 umfasst die gesamte Spielreihenfolge aus [Deck 03](../../public/Deck-03.pdf#page=3), Vorder- und Rückseiten sowie den Übergang von Deck 02 zu Deck 04. Die Nummern in diesem Abschnitt zählen nur Aufgaben. Alle bisherigen IDs bleiben erhalten. Die IDs 061–080 sind neue Aufgaben, die zwischen die bisherigen Karten einsortiert wurden. Im Studio liegt vorne die Regelkarte. Die Fantasiekarte nach Aufgabe 40 ist dort Karte 42 von 82. 58 Aufgaben geben einen sichtbaren Tipp. Einschließlich einer eigenen Idee sind 207 Übungssterne möglich.
+Die [Geschichte](../../public/ChessClue-Geschichtenkarte-A6.pdf) stellt die sechs Figuren in derselben Reihenfolge wie die sechs Übungsblöcke vor. Zum Vorlesen genügen die Bilder. Das Kind muss weder alle Sprüche behalten noch die Züge aus den Bildern erschließen. Die Episoden am Tor, beim Falter, in der Küche, am Bach, auf dem Reitplatz und beim Rennen sind eigenständige Übungen. Im Studio folgen auf Regelkarte und Geschichte 80 Aufgaben und eine Fantasiekarte. Die Fantasiekarte steht nach Aufgabe 40 an Position 43 von 83.
+
+### Was lässt sich ohne Rückseite erkennen?
+
+- **1–17.** Die ersten drei Schritte des Turms variieren erst Entfernung, dann Richtung. Auf 6 blockiert eine eigene Figur. Auf 7 steht jetzt nur ein schwarzer Läufer vor dem Turm. Die zusätzliche Dame entfällt. Das Wort „schlagen“ wird auf der Beilage und beim ersten Einsatz erklärt. Auf 14 prüft das Kind den diagonalen Weg an den Feldecken. Die gleiche Farbe allein reicht für einen Läuferzug nicht aus.
+- **18–35.** Auf 24 bekommen die beiden Bilder den Namen „Stellung“. Auf 32 kann das Kind der Linie des Turms folgen. [33 und 34](../../public/Deck-03.pdf#page=21) beginnen beide mit dem König auf d5 neben dem Bauern auf e5. Auf d4 hätte der Bauer den König bereits bedroht, obwohl das schräge Schlagen erst auf 55 eingeführt wird. Nur der Turm auf e8 verschwindet. Der sichere Ausweichschritt auf 33 führt nach c5.
+- **36–59.** Vor der Pause springt der Springer über die Bauern. Danach hilft das vertraute L bei der Frage, wo er landen darf. Eigene und fremde Figur wechseln auf demselben Ziel. Bei den Bauern kommt erst der einzelne Schritt, dann der Doppelschritt ab Reihe 2 für Weiß oder Reihe 7 für Schwarz. Erst nach den Beispielen für beide Farben vergleicht Aufgabe 58 das freie Feld b4 mit dem Schlag auf c4.
+- **60–80.** Auf 60 bleiben beide Figuren beim Angriff stehen. Das bereitet Deck 04 vor. Bei den Werten bleiben Spielpunkte und Tauschwerte getrennt. Auf 72 erscheint in der Lösung dieselbe Figurengruppe wie in der Auswahl. Vor 75 die Geschichte weglegen. Das Zuordnen der Sprüche auf 75 und 76 bereitet die Anwendung ohne Hilfe auf 77–80 vor.
+
+### Prüfung und Grenzen
+
+- Kartenreihenfolge und beide Seiten der 80 Aufgaben gegen den 46-seitigen A4-Druck abgeglichen. Der [Zugtest](deck-03-check.mjs) prüft 66 Lehrdiagramme, die beiden sicheren Startfelder, die Beilagen und 207 Übungssterne. Die Stellungen sind Ausschnitte zum Üben. Es geht um die angegebenen Züge.
+- Git-Diff, Vitest für Master, XML, Filter, Doppeldruck und Prüfpfade, Chromium für alle zehn Einstiege, Deck 03 und getrennte sowie beidseitige Ausgabe. Statische PDF-Prüfung und npm run qa:didactics bestanden. Die betroffenen Fälle nach Änderungen gezielt nachgeprüft.
+- Vier unabhängige KI-Reviews. Die Schachprüfung fand veraltete Felder im Prüfskript. Auf d5 angepasst und erneut fachlich geprüft. Die Architekturprüfung führte zu eigenen Überschriften für selbst bearbeitete Geschichten. Aus dem UX-Review folgte die Textschicht im Studio-PDF, aus dem QA-Review die PDF-Prüfung bei Änderungen nur an der Beilage. Keine offenen hohen oder kritischen Befunde. Erprobung mit Kindern, Trainerprüfung, Screenreader und Papierprobe stehen aus.
+
+## Vorheriger Stand · 80 Aufgaben mit sechs Lerngeschichten
+
+Der Vergleich mit 5d1b8e3 umfasst die gesamte Spielreihenfolge aus [Deck 03](../../public/Deck-03.pdf#page=5), Vorder- und Rückseiten sowie den Übergang von Deck 02 zu Deck 04. Die Nummern in diesem Abschnitt zählen nur Aufgaben. Alle bisherigen IDs bleiben erhalten. Die IDs 061–080 sind neue Aufgaben, die zwischen die bisherigen Karten einsortiert wurden. Im Studio liegt vorne die Regelkarte. Die Fantasiekarte nach Aufgabe 40 ist dort Karte 42 von 82. 58 Aufgaben geben einen sichtbaren Tipp. Einschließlich einer eigenen Idee sind 207 Übungssterne möglich.
 
 ### Lernweg
 
@@ -33,7 +50,7 @@ Trainerprüfung, tatsächliche Screenreader-Nutzung, Papierprobe und Erprobung m
 
 ## Historischer Stand · Erst verstehen, dann ziehen
 
-Stand vor der Überarbeitung war e02a153. Die Nummern in diesem Abschnitt zählen die 60 Aufgaben ohne Regel- und Fantasiekarte. [Deck 03 zum Durchblättern](../../public/Deck-03.pdf#page=3) · [Leitfaden](../COLOR_AND_HINT_CONCEPT.md#zugregeln-vor-der-ersten-anwendung).
+Stand vor der Überarbeitung war e02a153. Die Nummern in diesem Abschnitt zählen die 60 Aufgaben ohne Regel- und Fantasiekarte. [Deck 03 zum Durchblättern](../../public/Deck-03.pdf#page=5) · [Leitfaden](../COLOR_AND_HINT_CONCEPT.md#zugregeln-vor-der-ersten-anwendung).
 
 ### Warum der erste Tipp nicht gereicht hat
 

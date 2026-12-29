@@ -16,7 +16,7 @@ export function plan(files, present = () => true) {
     /^(src\/(pdf|preflight|PrintCheck|layout|modern|annotations|piece|board|illustration|Matching|reaches|playful|order)\.|public\/.*\.ttf$|scripts\/check-proofs\.|e2e\/annotations\.)/,
   );
   const staticPdf = pdf || has(
-    /^(public\/(Mini-Decks|Regel-und-Fantasiekarten)\.pdf|scripts\/check-static-proofs\.mjs)$/,
+    /^(public\/((Mini-Decks|Regel-und-Fantasiekarten)\.pdf|ChessClue-(Regelkarte|Geschichtenkarte)-A6(\.pdf|-[12]\.(jpg|png)))|scripts\/check-static-proofs\.mjs)$/,
   );
   const unit = new Set(["tests/pages.test.js", "tests/prototype.test.ts"]);
   const browser = new Set();

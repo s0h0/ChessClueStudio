@@ -53,7 +53,15 @@ for (let i = 0; i < 20; i += 2) {
     assert.ok(pairs[i + 1].includes(heading), heading);
 }
 assert.match(concept[8], /einmal 1 Punkt/);
-assert.match(concept[2], /80 Aufgaben .*82 Karten im Studio/);
+assert.match(concept[2], /80 Aufgaben .*83 Karten im Studio/);
 assert.match(concept[2], /Nach Aufgabe 40 kommt die Fantasiekarte/);
 assert.match(concept[9], /Zwölf Aufgabenformen für alle Decks/);
 assert.match(concept[9], /Immer gerade, niemals schräg/);
+const story = execFileSync(
+  "pdftotext",
+  ["public/ChessClue-Geschichtenkarte-A6.pdf", "-"],
+  { encoding: "utf8" },
+).split("\f");
+assert.match(story[0], /Wo ist die Krone\?[\s\S]*Turm[\s\S]*Läufer[\s\S]*Dame/);
+assert.match(story[1], /König[\s\S]*Springer[\s\S]*Bauer[\s\S]*Fest beginnen/);
+assert.match(concept[0], /Hinter der Regelkarte liegt/);

@@ -1,3 +1,4 @@
+import { isStory } from "./a6";
 import { CardFeedback } from "./feedback";
 import { Field, BoardTools, ImageField } from "./controls";
 import {
@@ -67,19 +68,21 @@ export function Editor({
               <Field
                 key={k}
                 label={
-                  c.kind === "rules"
-                    ? [
-                        "How to play (6 lines, heading – text)",
-                        "Game modes (5 lines, heading – text)",
-                        "Final test",
-                      ][i]
-                    : c.kind === "creative"
-                      ? k === "question"
-                        ? "Creative prompt"
-                        : "Example caption"
-                      : (c.action
-                          ? ["Title", "Effect", "Additional rules"]
-                          : ["Question", "Answer", "Explanation"])[i]
+                  isStory(c)
+                    ? ["Story front", "Story back", "Story note"][i]
+                    : c.kind === "rules"
+                      ? [
+                          "How to play (6 lines, heading – text)",
+                          "Game modes (5 lines, heading – text)",
+                          "Final test",
+                        ][i]
+                      : c.kind === "creative"
+                        ? k === "question"
+                          ? "Creative prompt"
+                          : "Example caption"
+                        : (c.action
+                            ? ["Title", "Effect", "Additional rules"]
+                            : ["Question", "Answer", "Explanation"])[i]
                 }
                 area
                 value={c[k][lang] || ""}

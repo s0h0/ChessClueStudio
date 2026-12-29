@@ -1,6 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import { ArrowLeft, ChevronLeft, ChevronRight, ZoomIn, X } from "lucide-react";
-import { isA6 } from "./a6";
+import { insertKind, insertName } from "./a6";
 import { face } from "./layout";
 import type { Project } from "./model";
 import { deckCards, studyCards } from "./order";
@@ -27,6 +27,7 @@ export function CardAdmin({
     : collection;
   const last = cards.length - 1;
   const card = cards[index];
+  const insert = card && insertKind(card, lang);
   const edition = deck || card?.editions[0]?.deck || "";
   const current = project.decks.find((d) => d.id === edition);
 
@@ -93,8 +94,10 @@ export function CardAdmin({
       </div>
       {card ? (
         <>
-          {isA6(card, lang) && (
-            <a href="./ChessClue-Regelkarte-A6.pdf">Regelkarte A6 · PDF</a>
+          {insert && (
+            <a href={`./ChessClue-${insertName(insert)}-A6.pdf`}>
+              {insertName(insert)} A6 · PDF
+            </a>
           )}
           <div className="review-pair">
             {["Vorderseite", "Rückseite"].map((side, i) => {

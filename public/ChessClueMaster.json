@@ -41,6 +41,42 @@
       "mapped": true
     },
     {
+      "id": "M01-mini-story",
+      "kind": "rules",
+      "module": "M01",
+      "objective": "Geschichtenkarte",
+      "prerequisites": "",
+      "difficulty": 1,
+      "stage": "",
+      "editions": [
+        {
+          "deck": "mini-01",
+          "level": 1,
+          "order": 1
+        }
+      ],
+      "question": {
+        "de": "Wo ist die Krone?\nDer Wind hat die Krone fortgeweht!\nTurm – Er flitzt zum Burgtor. Immer gerade, niemals schräg.\nLäufer – Er folgt der goldenen Spur. Immer schräg, immer meine Farbe.\nDame – Sie entdeckt ein Funkeln am Bach. Ich kann, was Turm und Läufer können."
+      },
+      "answer": {
+        "de": "Da glitzert etwas!\nKönig – Er prüft den nächsten Stein. Ein kleiner Schritt, aber nur in Sicherheit.\nSpringer – Hinter dem Zaun liegt die Krone! Zwei gerade, eins zur Seite. Hüpf!\nBauer – Er bringt die Krone zum König. Gerade gehen, schräg schlagen. Immer vorwärts.\nJetzt kann das Fest beginnen!"
+      },
+      "explanation": {
+        "de": "Beim Schlagen nimmst du eine gegnerische Figur vom Brett und stellst deine auf ihren Platz."
+      },
+      "hints": [],
+      "visible": 0,
+      "options": [],
+      "front": [],
+      "back": [],
+      "source": "ChessClue · Wo ist die Krone?",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
       "id": "M01-mini-001",
       "kind": "diagram",
       "module": "M01",
@@ -53,7 +89,7 @@
           "deck": "mini-01",
           "level": 1,
           "points": 1,
-          "order": 1
+          "order": 2
         }
       ],
       "question": {
@@ -122,7 +158,7 @@
           "deck": "mini-01",
           "level": 1,
           "points": 3,
-          "order": 2
+          "order": 3
         }
       ],
       "question": {
@@ -197,7 +233,7 @@
           "deck": "mini-01",
           "level": 1,
           "points": 2,
-          "order": 3
+          "order": 4
         }
       ],
       "question": {
@@ -350,7 +386,7 @@
           "deck": "mini-01",
           "level": 1,
           "points": 4,
-          "order": 4
+          "order": 5
         }
       ],
       "question": {
@@ -432,7 +468,7 @@
           "deck": "mini-01",
           "level": 1,
           "points": 5,
-          "order": 5
+          "order": 6
         }
       ],
       "question": {
@@ -520,7 +556,7 @@
           "deck": "mini-01",
           "level": 1,
           "points": 1,
-          "order": 6
+          "order": 7
         }
       ],
       "question": {
@@ -588,7 +624,7 @@
           "deck": "mini-01",
           "level": 1,
           "points": 3,
-          "order": 7
+          "order": 8
         }
       ],
       "question": {
@@ -656,7 +692,7 @@
           "deck": "mini-01",
           "level": 1,
           "points": 2,
-          "order": 8
+          "order": 9
         }
       ],
       "question": {
@@ -737,7 +773,7 @@
           "deck": "mini-01",
           "level": 1,
           "points": 4,
-          "order": 9
+          "order": 10
         }
       ],
       "question": {
@@ -820,7 +856,7 @@
           "deck": "mini-01",
           "level": 1,
           "points": 5,
-          "order": 10
+          "order": 11
         }
       ],
       "question": {
@@ -903,7 +939,7 @@
           "deck": "mini-01",
           "level": 1,
           "points": 1,
-          "order": 11
+          "order": 12
         }
       ],
       "question": {
@@ -1004,7 +1040,7 @@
           "deck": "mini-01",
           "level": 1,
           "points": 3,
-          "order": 12
+          "order": 13
         }
       ],
       "question": {
@@ -1094,7 +1130,7 @@
           "deck": "mini-01",
           "level": 1,
           "points": 2,
-          "order": 13
+          "order": 14
         }
       ],
       "question": {
@@ -1183,7 +1219,7 @@
           "deck": "mini-01",
           "level": 1,
           "points": 4,
-          "order": 14
+          "order": 15
         }
       ],
       "question": {
@@ -1272,7 +1308,7 @@
           "deck": "mini-01",
           "level": 1,
           "points": 5,
-          "order": 15
+          "order": 16
         }
       ],
       "question": {
@@ -1373,7 +1409,7 @@
           "deck": "mini-01",
           "level": 1,
           "points": 1,
-          "order": 16
+          "order": 17
         }
       ],
       "question": {
@@ -1437,7 +1473,7 @@
           "deck": "mini-01",
           "level": 1,
           "points": 1,
-          "order": 17
+          "order": 18
         }
       ],
       "question": {
@@ -1473,7 +1509,7 @@
           "deck": "mini-01",
           "level": 1,
           "points": 3,
-          "order": 18
+          "order": 19
         }
       ],
       "question": {
@@ -1582,7 +1618,7 @@
           "deck": "mini-01",
           "level": 1,
           "points": 2,
-          "order": 19
+          "order": 20
         }
       ],
       "question": {
@@ -1683,7 +1719,7 @@
           "deck": "mini-01",
           "level": 1,
           "points": 4,
-          "order": 20
+          "order": 21
         }
       ],
       "question": {
@@ -1794,7 +1830,7 @@
           "deck": "mini-01",
           "level": 1,
           "points": 5,
-          "order": 21
+          "order": 22
         }
       ],
       "question": {
@@ -1877,7 +1913,7 @@
           "deck": "mini-01",
           "level": 1,
           "points": 1,
-          "order": 22
+          "order": 23
         }
       ],
       "question": {
@@ -1952,7 +1988,7 @@
           "deck": "mini-01",
           "level": 1,
           "points": 3,
-          "order": 23
+          "order": 24
         }
       ],
       "question": {
@@ -2027,7 +2063,7 @@
           "deck": "mini-01",
           "level": 1,
           "points": 2,
-          "order": 24
+          "order": 25
         }
       ],
       "question": {
@@ -2122,7 +2158,7 @@
           "deck": "mini-01",
           "level": 1,
           "points": 4,
-          "order": 25
+          "order": 26
         }
       ],
       "question": {
@@ -2198,7 +2234,7 @@
           "deck": "mini-01",
           "level": 1,
           "points": 5,
-          "order": 26
+          "order": 27
         }
       ],
       "question": {
@@ -2279,7 +2315,7 @@
           "deck": "mini-01",
           "level": 1,
           "points": 1,
-          "order": 27
+          "order": 28
         }
       ],
       "question": {
@@ -2361,7 +2397,7 @@
           "deck": "mini-01",
           "level": 1,
           "points": 3,
-          "order": 28
+          "order": 29
         }
       ],
       "question": {
@@ -2424,7 +2460,7 @@
           "deck": "mini-01",
           "level": 1,
           "points": 2,
-          "order": 29
+          "order": 30
         }
       ],
       "question": {
@@ -2487,7 +2523,7 @@
           "deck": "mini-01",
           "level": 1,
           "points": 1,
-          "order": 30
+          "order": 31
         }
       ],
       "question": {
@@ -2571,7 +2607,7 @@
           "deck": "mini-01",
           "level": 1,
           "points": 1,
-          "order": 31
+          "order": 32
         }
       ],
       "question": {
@@ -2724,7 +2760,7 @@
           "deck": "mini-01",
           "level": 1,
           "points": 1,
-          "order": 32
+          "order": 33
         }
       ],
       "question": {
@@ -2793,7 +2829,7 @@
           "deck": "mini-01",
           "level": 1,
           "points": 1,
-          "order": 33
+          "order": 34
         }
       ],
       "question": {
@@ -2893,6 +2929,42 @@
       "mapped": true
     },
     {
+      "id": "M02-mini-story",
+      "kind": "rules",
+      "module": "M02",
+      "objective": "Geschichtenkarte",
+      "prerequisites": "",
+      "difficulty": 1,
+      "stage": "",
+      "editions": [
+        {
+          "deck": "mini-02",
+          "level": 1,
+          "order": 1
+        }
+      ],
+      "question": {
+        "de": "Wo ist die Krone?\nDer Wind hat die Krone fortgeweht!\nTurm – Er flitzt zum Burgtor. Immer gerade, niemals schräg.\nLäufer – Er folgt der goldenen Spur. Immer schräg, immer meine Farbe.\nDame – Sie entdeckt ein Funkeln am Bach. Ich kann, was Turm und Läufer können."
+      },
+      "answer": {
+        "de": "Da glitzert etwas!\nKönig – Er prüft den nächsten Stein. Ein kleiner Schritt, aber nur in Sicherheit.\nSpringer – Hinter dem Zaun liegt die Krone! Zwei gerade, eins zur Seite. Hüpf!\nBauer – Er bringt die Krone zum König. Gerade gehen, schräg schlagen. Immer vorwärts.\nJetzt kann das Fest beginnen!"
+      },
+      "explanation": {
+        "de": "Beim Schlagen nimmst du eine gegnerische Figur vom Brett und stellst deine auf ihren Platz."
+      },
+      "hints": [],
+      "visible": 0,
+      "options": [],
+      "front": [],
+      "back": [],
+      "source": "ChessClue · Wo ist die Krone?",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
       "id": "M02-mini-001",
       "kind": "diagram",
       "module": "M02",
@@ -2905,7 +2977,7 @@
           "deck": "mini-02",
           "level": 1,
           "points": 1,
-          "order": 1
+          "order": 2
         }
       ],
       "question": {
@@ -2971,7 +3043,7 @@
           "deck": "mini-02",
           "level": 1,
           "points": 3,
-          "order": 2
+          "order": 3
         }
       ],
       "question": {
@@ -3037,7 +3109,7 @@
           "deck": "mini-02",
           "level": 1,
           "points": 2,
-          "order": 3
+          "order": 4
         }
       ],
       "question": {
@@ -3103,7 +3175,7 @@
           "deck": "mini-02",
           "level": 1,
           "points": 4,
-          "order": 4
+          "order": 5
         }
       ],
       "question": {
@@ -3171,7 +3243,7 @@
           "deck": "mini-02",
           "level": 1,
           "points": 5,
-          "order": 5
+          "order": 6
         }
       ],
       "question": {
@@ -3237,7 +3309,7 @@
           "deck": "mini-02",
           "level": 1,
           "points": 1,
-          "order": 6
+          "order": 7
         }
       ],
       "question": {
@@ -3303,7 +3375,7 @@
           "deck": "mini-02",
           "level": 1,
           "points": 3,
-          "order": 7
+          "order": 8
         }
       ],
       "question": {
@@ -3375,7 +3447,7 @@
           "deck": "mini-02",
           "level": 1,
           "points": 2,
-          "order": 8
+          "order": 9
         }
       ],
       "question": {
@@ -3437,7 +3509,7 @@
           "deck": "mini-02",
           "level": 1,
           "points": 4,
-          "order": 9
+          "order": 10
         }
       ],
       "question": {
@@ -3509,7 +3581,7 @@
           "deck": "mini-02",
           "level": 1,
           "points": 5,
-          "order": 10
+          "order": 11
         }
       ],
       "question": {
@@ -3581,7 +3653,7 @@
           "deck": "mini-02",
           "level": 1,
           "points": 1,
-          "order": 11
+          "order": 12
         }
       ],
       "question": {
@@ -3653,7 +3725,7 @@
           "deck": "mini-02",
           "level": 1,
           "points": 3,
-          "order": 12
+          "order": 13
         }
       ],
       "question": {
@@ -3725,7 +3797,7 @@
           "deck": "mini-02",
           "level": 1,
           "points": 2,
-          "order": 13
+          "order": 14
         }
       ],
       "question": {
@@ -3791,7 +3863,7 @@
           "deck": "mini-02",
           "level": 1,
           "points": 4,
-          "order": 14
+          "order": 15
         }
       ],
       "question": {
@@ -3850,7 +3922,7 @@
           "deck": "mini-02",
           "level": 1,
           "points": 5,
-          "order": 15
+          "order": 16
         }
       ],
       "question": {
@@ -3923,7 +3995,7 @@
           "deck": "mini-02",
           "level": 1,
           "points": 1,
-          "order": 16
+          "order": 17
         }
       ],
       "question": {
@@ -3982,7 +4054,7 @@
           "deck": "mini-02",
           "level": 1,
           "points": 1,
-          "order": 17
+          "order": 18
         }
       ],
       "question": {
@@ -4018,7 +4090,7 @@
           "deck": "mini-02",
           "level": 1,
           "points": 3,
-          "order": 18
+          "order": 19
         }
       ],
       "question": {
@@ -4090,7 +4162,7 @@
           "deck": "mini-02",
           "level": 1,
           "points": 2,
-          "order": 19
+          "order": 20
         }
       ],
       "question": {
@@ -4162,7 +4234,7 @@
           "deck": "mini-02",
           "level": 1,
           "points": 4,
-          "order": 20
+          "order": 21
         }
       ],
       "question": {
@@ -4234,7 +4306,7 @@
           "deck": "mini-02",
           "level": 1,
           "points": 5,
-          "order": 21
+          "order": 22
         }
       ],
       "question": {
@@ -4293,7 +4365,7 @@
           "deck": "mini-02",
           "level": 1,
           "points": 1,
-          "order": 22
+          "order": 23
         }
       ],
       "question": {
@@ -4372,7 +4444,7 @@
           "deck": "mini-02",
           "level": 1,
           "points": 3,
-          "order": 23
+          "order": 24
         }
       ],
       "question": {
@@ -4447,7 +4519,7 @@
           "deck": "mini-02",
           "level": 1,
           "points": 2,
-          "order": 24
+          "order": 25
         }
       ],
       "question": {
@@ -4533,7 +4605,7 @@
           "deck": "mini-02",
           "level": 1,
           "points": 4,
-          "order": 25
+          "order": 26
         }
       ],
       "question": {
@@ -4592,7 +4664,7 @@
           "deck": "mini-02",
           "level": 1,
           "points": 5,
-          "order": 26
+          "order": 27
         }
       ],
       "question": {
@@ -4667,7 +4739,7 @@
           "deck": "mini-02",
           "level": 1,
           "points": 1,
-          "order": 27
+          "order": 28
         }
       ],
       "question": {
@@ -4735,7 +4807,7 @@
           "deck": "mini-02",
           "level": 1,
           "points": 3,
-          "order": 28
+          "order": 29
         }
       ],
       "question": {
@@ -4807,7 +4879,7 @@
           "deck": "mini-02",
           "level": 1,
           "points": 2,
-          "order": 29
+          "order": 30
         }
       ],
       "question": {
@@ -4879,7 +4951,7 @@
           "deck": "mini-02",
           "level": 1,
           "points": 1,
-          "order": 30
+          "order": 31
         }
       ],
       "question": {
@@ -4941,7 +5013,7 @@
           "deck": "mini-02",
           "level": 1,
           "points": 1,
-          "order": 31
+          "order": 32
         }
       ],
       "question": {
@@ -5009,7 +5081,7 @@
           "deck": "mini-02",
           "level": 1,
           "points": 1,
-          "order": 32
+          "order": 33
         }
       ],
       "question": {
@@ -5077,7 +5149,7 @@
           "deck": "mini-02",
           "level": 1,
           "points": 1,
-          "order": 33
+          "order": 34
         }
       ],
       "question": {
@@ -5156,6 +5228,42 @@
       "mapped": true
     },
     {
+      "id": "M03-mini-story",
+      "kind": "rules",
+      "module": "M03",
+      "objective": "Geschichtenkarte",
+      "prerequisites": "",
+      "difficulty": 1,
+      "stage": "",
+      "editions": [
+        {
+          "deck": "mini-03",
+          "level": 1,
+          "order": 1
+        }
+      ],
+      "question": {
+        "de": "Wo ist die Krone?\nDer Wind hat die Krone fortgeweht!\nTurm – Er flitzt zum Burgtor. Immer gerade, niemals schräg.\nLäufer – Er folgt der goldenen Spur. Immer schräg, immer meine Farbe.\nDame – Sie entdeckt ein Funkeln am Bach. Ich kann, was Turm und Läufer können."
+      },
+      "answer": {
+        "de": "Da glitzert etwas!\nKönig – Er prüft den nächsten Stein. Ein kleiner Schritt, aber nur in Sicherheit.\nSpringer – Hinter dem Zaun liegt die Krone! Zwei gerade, eins zur Seite. Hüpf!\nBauer – Er bringt die Krone zum König. Gerade gehen, schräg schlagen. Immer vorwärts.\nJetzt kann das Fest beginnen!"
+      },
+      "explanation": {
+        "de": "Beim Schlagen nimmst du eine gegnerische Figur vom Brett und stellst deine auf ihren Platz."
+      },
+      "hints": [],
+      "visible": 0,
+      "options": [],
+      "front": [],
+      "back": [],
+      "source": "ChessClue · Wo ist die Krone?",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
       "id": "M03-mini-001",
       "kind": "diagram",
       "module": "M03",
@@ -5168,7 +5276,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 1,
-          "order": 1
+          "order": 2
         }
       ],
       "question": {
@@ -5263,7 +5371,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 2,
-          "order": 2
+          "order": 3
         }
       ],
       "question": {
@@ -5351,7 +5459,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 2,
-          "order": 3
+          "order": 4
         }
       ],
       "question": {
@@ -5439,7 +5547,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 3,
-          "order": 4
+          "order": 5
         }
       ],
       "question": {
@@ -5547,7 +5655,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 2,
-          "order": 5
+          "order": 6
         }
       ],
       "question": {
@@ -5676,7 +5784,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 2,
-          "order": 6
+          "order": 7
         }
       ],
       "question": {
@@ -5768,7 +5876,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 2,
-          "order": 7
+          "order": 8
         }
       ],
       "question": {
@@ -5778,7 +5886,7 @@
         "de": "[correct|Ja], er kann den Läufer schlagen."
       },
       "explanation": {
-        "de": "Nimm den Läufer weg. Stell den Turm auf seinen Platz. Die Dame dahinter bleibt stehen."
+        "de": "Nimm den Läufer weg und stell den Turm auf sein Feld."
       },
       "hints": [
         {
@@ -5789,7 +5897,7 @@
       "options": [],
       "front": [
         {
-          "fen": "8/q7/8/b7/8/8/8/R7 w - - 0 1",
+          "fen": "8/8/8/b7/8/8/8/R7 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -5812,7 +5920,7 @@
       ],
       "back": [
         {
-          "fen": "8/q7/8/R7/8/8/8/8 w - - 0 1",
+          "fen": "8/8/8/R7/8/8/8/8 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -5860,7 +5968,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 4,
-          "order": 8
+          "order": 9
         }
       ],
       "question": {
@@ -5985,7 +6093,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 2,
-          "order": 9
+          "order": 10
         }
       ],
       "question": {
@@ -6062,7 +6170,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 5,
-          "order": 10
+          "order": 11
         }
       ],
       "question": {
@@ -6157,7 +6265,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 2,
-          "order": 11
+          "order": 12
         }
       ],
       "question": {
@@ -6245,7 +6353,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 1,
-          "order": 12
+          "order": 13
         }
       ],
       "question": {
@@ -6339,7 +6447,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 3,
-          "order": 13
+          "order": 14
         }
       ],
       "question": {
@@ -6432,7 +6540,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 2,
-          "order": 14
+          "order": 15
         }
       ],
       "question": {
@@ -6446,7 +6554,7 @@
       },
       "hints": [
         {
-          "de": "Vergleiche die Farbe am Start mit der am Ziel."
+          "de": "Fahr beide Pfeile nach. Wo berühren sich die Felder an den Ecken?"
         }
       ],
       "visible": 1,
@@ -6558,7 +6666,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 5,
-          "order": 15
+          "order": 16
         }
       ],
       "question": {
@@ -6643,7 +6751,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 2,
-          "order": 16
+          "order": 17
         }
       ],
       "question": {
@@ -6735,7 +6843,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 2,
-          "order": 17
+          "order": 18
         }
       ],
       "question": {
@@ -6856,7 +6964,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 4,
-          "order": 18
+          "order": 19
         }
       ],
       "question": {
@@ -6951,7 +7059,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 2,
-          "order": 19
+          "order": 20
         }
       ],
       "question": {
@@ -7039,7 +7147,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 5,
-          "order": 20
+          "order": 21
         }
       ],
       "question": {
@@ -7161,7 +7269,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 2,
-          "order": 21
+          "order": 22
         }
       ],
       "question": {
@@ -7271,7 +7379,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 3,
-          "order": 22
+          "order": 23
         }
       ],
       "question": {
@@ -7405,7 +7513,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 2,
-          "order": 23
+          "order": 24
         }
       ],
       "question": {
@@ -7492,7 +7600,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 2,
-          "order": 24
+          "order": 25
         }
       ],
       "question": {
@@ -7506,7 +7614,7 @@
       },
       "hints": [
         {
-          "de": "Vergleiche die beiden Bilder. Schau zuerst, wo die Dame steht."
+          "de": "Wo die Figuren stehen, nennt man Stellung. Vergleiche die Stellungen. Schau zuerst auf die Dame."
         }
       ],
       "visible": 1,
@@ -7592,7 +7700,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 1,
-          "order": 25
+          "order": 26
         }
       ],
       "question": {
@@ -7765,7 +7873,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 3,
-          "order": 26
+          "order": 27
         }
       ],
       "question": {
@@ -7835,7 +7943,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 2,
-          "order": 27
+          "order": 28
         }
       ],
       "question": {
@@ -7930,7 +8038,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 2,
-          "order": 28
+          "order": 29
         }
       ],
       "question": {
@@ -8018,7 +8126,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 2,
-          "order": 29
+          "order": 30
         }
       ],
       "question": {
@@ -8112,7 +8220,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 4,
-          "order": 30
+          "order": 31
         }
       ],
       "question": {
@@ -8203,7 +8311,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 1,
-          "order": 31
+          "order": 32
         }
       ],
       "question": {
@@ -8337,7 +8445,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 5,
-          "order": 32
+          "order": 33
         }
       ],
       "question": {
@@ -8351,7 +8459,7 @@
       },
       "hints": [
         {
-          "de": "Der König darf nie auf ein Feld ziehen, das der Gegner bedroht. Folge dem Turm gerade nach unten."
+          "de": "Wo der Turm hinziehen kann, ist es für den König gefährlich. Folge dem Turm gerade nach unten."
         }
       ],
       "visible": 1,
@@ -8448,7 +8556,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 2,
-          "order": 33
+          "order": 34
         }
       ],
       "question": {
@@ -8462,14 +8570,14 @@
       },
       "hints": [
         {
-          "de": "Der König schlägt mit einem Schritt. Auch danach muss er sicher sein. Schau auf den Turm."
+          "de": "Der König schlägt mit einem Schritt. Stell ihn probeweise auf das Feld des Bauern. Ist er dort sicher?"
         }
       ],
       "visible": 1,
       "options": [],
       "front": [
         {
-          "fen": "4r3/8/8/4p3/3K4/8/8/8 w - - 0 1",
+          "fen": "4r3/8/8/3Kp3/8/8/8/8 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -8486,7 +8594,7 @@
       ],
       "back": [
         {
-          "fen": "4r3/8/8/4p3/2K5/8/8/8 w - - 0 1",
+          "fen": "4r3/8/8/2K1p3/8/8/8/8 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -8496,20 +8604,20 @@
               "stage": 0,
               "shape": "square",
               "role": "focus",
-              "from": "d4"
+              "from": "d5"
             },
             {
               "stage": 0,
               "role": "solution",
               "shape": "arrow",
-              "to": "c4",
-              "from": "d4"
+              "to": "c5",
+              "from": "d5"
             },
             {
               "stage": 0,
               "shape": "square",
               "role": "correct",
-              "from": "c4"
+              "from": "c5"
             },
             {
               "stage": 0,
@@ -8547,24 +8655,24 @@
           "deck": "mini-03",
           "level": 2,
           "points": 2,
-          "order": 34
+          "order": 35
         }
       ],
       "question": {
-        "de": "Der Turm ist fort. Wie kommt der König jetzt auf den Stein des Bauern?"
+        "de": "Der Turm ist fort. Darf der König den Bauern jetzt schlagen?"
       },
       "answer": {
-        "de": "Er darf den Bauern [correct|schlagen]."
+        "de": "[correct|Ja], jetzt ist der Weg frei."
       },
       "explanation": {
-        "de": "Nimm den Bauern weg. Der König geht einen Schritt schräg auf den freien Stein. Jetzt ist er dort sicher."
+        "de": "Nimm den Bauern weg. Der König geht einen Schritt nach rechts. Dort ist er jetzt sicher."
       },
       "hints": [],
       "visible": 0,
       "options": [],
       "front": [
         {
-          "fen": "8/8/8/4p3/3K4/8/8/8 w - - 0 1",
+          "fen": "8/8/8/3Kp3/8/8/8/8 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -8591,14 +8699,14 @@
               "stage": 0,
               "shape": "square",
               "role": "focus",
-              "from": "d4"
+              "from": "d5"
             },
             {
               "stage": 0,
               "role": "solution",
               "shape": "arrow",
               "to": "e5",
-              "from": "d4"
+              "from": "d5"
             },
             {
               "stage": 0,
@@ -8629,7 +8737,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 3,
-          "order": 35
+          "order": 36
         }
       ],
       "question": {
@@ -8798,7 +8906,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 3,
-          "order": 36
+          "order": 37
         }
       ],
       "question": {
@@ -8893,7 +9001,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 2,
-          "order": 37
+          "order": 38
         }
       ],
       "question": {
@@ -8981,7 +9089,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 2,
-          "order": 38
+          "order": 39
         }
       ],
       "question": {
@@ -9081,7 +9189,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 2,
-          "order": 39
+          "order": 40
         }
       ],
       "question": {
@@ -9191,7 +9299,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 4,
-          "order": 40
+          "order": 41
         }
       ],
       "question": {
@@ -9277,7 +9385,7 @@
           "deck": "mini-03",
           "level": 1,
           "points": 1,
-          "order": 41
+          "order": 42
         }
       ],
       "question": {
@@ -9313,7 +9421,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 2,
-          "order": 42
+          "order": 43
         }
       ],
       "question": {
@@ -9327,7 +9435,7 @@
       },
       "hints": [
         {
-          "de": "Eigene Figuren darfst du überspringen, aber nicht vom Brett nehmen."
+          "de": "Fahr das L nach. Über eigene Figuren darfst du springen. Auf einer eigenen Figur darfst du nie landen."
         }
       ],
       "visible": 1,
@@ -9405,7 +9513,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 1,
-          "order": 43
+          "order": 44
         }
       ],
       "question": {
@@ -9491,7 +9599,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 5,
-          "order": 44
+          "order": 45
         }
       ],
       "question": {
@@ -9586,7 +9694,7 @@
           "deck": "mini-03",
           "level": 3,
           "points": 4,
-          "order": 45
+          "order": 46
         }
       ],
       "question": {
@@ -9718,7 +9826,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 2,
-          "order": 46
+          "order": 47
         }
       ],
       "question": {
@@ -9801,7 +9909,7 @@
           "deck": "mini-03",
           "level": 3,
           "points": 4,
-          "order": 47
+          "order": 48
         }
       ],
       "question": {
@@ -9871,7 +9979,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 1,
-          "order": 48
+          "order": 49
         }
       ],
       "question": {
@@ -9885,7 +9993,7 @@
       },
       "hints": [
         {
-          "de": "Ein weißer Bauer geht gerade nach oben auf ein freies Feld. Zeig den ersten Schritt."
+          "de": "Ein weißer Bauer geht einen Schritt gerade nach oben auf ein freies Feld. Folge dem Pfeil."
         }
       ],
       "visible": 1,
@@ -9966,7 +10074,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 3,
-          "order": 49
+          "order": 50
         }
       ],
       "question": {
@@ -10054,7 +10162,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 2,
-          "order": 50
+          "order": 51
         }
       ],
       "question": {
@@ -10148,7 +10256,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 4,
-          "order": 51
+          "order": 52
         }
       ],
       "question": {
@@ -10237,7 +10345,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 5,
-          "order": 52
+          "order": 53
         }
       ],
       "question": {
@@ -10251,7 +10359,7 @@
       },
       "hints": [
         {
-          "de": "Nur beim ersten Zug darf ein Bauer auch zwei Felder vor. Beide Felder müssen frei sein."
+          "de": "Weiße Bauern starten auf Reihe 2. Beim ersten Zug dürfen sie auch zwei Felder vor. Beide müssen frei sein."
         }
       ],
       "visible": 1,
@@ -10322,7 +10430,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 1,
-          "order": 53
+          "order": 54
         }
       ],
       "question": {
@@ -10407,7 +10515,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 3,
-          "order": 54
+          "order": 55
         }
       ],
       "question": {
@@ -10489,7 +10597,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 2,
-          "order": 55
+          "order": 56
         }
       ],
       "question": {
@@ -10575,7 +10683,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 4,
-          "order": 56
+          "order": 57
         }
       ],
       "question": {
@@ -10673,7 +10781,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 5,
-          "order": 57
+          "order": 58
         }
       ],
       "question": {
@@ -10789,7 +10897,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 1,
-          "order": 58
+          "order": 59
         }
       ],
       "question": {
@@ -10864,17 +10972,17 @@
           "deck": "mini-03",
           "level": 2,
           "points": 3,
-          "order": 59
+          "order": 60
         }
       ],
       "question": {
-        "de": "Zeig, wie der Bauer weiterlaufen kann. Zeig dann, wie er schlagen kann."
+        "de": "Zeig beide Möglichkeiten. Wohin kann der Bauer ziehen, wo kann er schlagen?"
       },
       "answer": {
         "de": "Die Ziele sind [correct|b4 und c4]."
       },
       "explanation": {
-        "de": "Hier hast du die Wahl. Gerade gehen, schräg schlagen. Immer vorwärts."
+        "de": "Nach b4 geht der Bauer gerade. Auf c4 schlägt er den Springer. Gerade gehen, schräg schlagen. Immer vorwärts."
       },
       "hints": [],
       "visible": 0,
@@ -10976,7 +11084,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 2,
-          "order": 60
+          "order": 61
         }
       ],
       "question": {
@@ -11070,7 +11178,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 4,
-          "order": 61
+          "order": 62
         }
       ],
       "question": {
@@ -11156,7 +11264,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 1,
-          "order": 62
+          "order": 63
         }
       ],
       "question": {
@@ -11259,7 +11367,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 2,
-          "order": 63
+          "order": 64
         }
       ],
       "question": {
@@ -11346,7 +11454,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 3,
-          "order": 64
+          "order": 65
         }
       ],
       "question": {
@@ -11427,7 +11535,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 2,
-          "order": 65
+          "order": 66
         }
       ],
       "question": {
@@ -11525,7 +11633,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 4,
-          "order": 66
+          "order": 67
         }
       ],
       "question": {
@@ -11619,7 +11727,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 3,
-          "order": 67
+          "order": 68
         }
       ],
       "question": {
@@ -11629,7 +11737,7 @@
         "de": "Der [correct|Springer] erreicht e6."
       },
       "explanation": {
-        "de": "Von f4 hüpft er zwei Felder hoch und eins nach links. Der Läufer zieht an e6 vorbei."
+        "de": "Der Springer hüpft zwei Felder hoch und eins nach links. Das Ziel liegt weder auf dem Turmweg noch auf dem Läuferweg."
       },
       "hints": [],
       "visible": 0,
@@ -11719,7 +11827,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 3,
-          "order": 68
+          "order": 69
         }
       ],
       "question": {
@@ -11805,7 +11913,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 2,
-          "order": 69
+          "order": 70
         }
       ],
       "question": {
@@ -11885,7 +11993,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 4,
-          "order": 70
+          "order": 71
         }
       ],
       "question": {
@@ -11895,7 +12003,7 @@
         "de": "C · Du gewinnst etwa so viel wie [correct|vier Bauern]."
       },
       "explanation": {
-        "de": "Neun weniger fünf ergibt vier. Schau auch, wo die Figuren stehen. Das nennt man die Stellung."
+        "de": "Neun minus fünf ergibt vier. Das ist ungefähr so viel wie vier Bauern."
       },
       "hints": [
         {
@@ -11965,7 +12073,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 5,
-          "order": 71
+          "order": 72
         }
       ],
       "question": {
@@ -12045,7 +12153,7 @@
           "deck": "mini-03",
           "level": 3,
           "points": 4,
-          "order": 72
+          "order": 73
         }
       ],
       "question": {
@@ -12129,17 +12237,17 @@
           "deck": "mini-03",
           "level": 2,
           "points": 3,
-          "order": 73
+          "order": 74
         }
       ],
       "question": {
         "de": "Welche Gruppe ist so viel wert wie eine Dame? Rechne mit neun Bauern."
       },
       "answer": {
-        "de": "B · [correct|Drei Leichtfiguren] sind etwa eine Dame wert."
+        "de": "B · [correct|Zwei Läufer und ein Springer] passen."
       },
       "explanation": {
-        "de": "Zwei Läufer und ein Springer zählen zusammen neun Bauern. Die anderen Gruppen zählen acht und zehn."
+        "de": "Jede der drei Figuren zählt etwa drei Bauern. Drei plus drei plus drei ergibt neun."
       },
       "hints": [
         {
@@ -12218,7 +12326,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 2,
-          "order": 74
+          "order": 75
         }
       ],
       "question": {
@@ -12312,7 +12420,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 2,
-          "order": 75
+          "order": 76
         }
       ],
       "question": {
@@ -12415,7 +12523,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 3,
-          "order": 76
+          "order": 77
         }
       ],
       "question": {
@@ -12481,7 +12589,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 3,
-          "order": 77
+          "order": 78
         }
       ],
       "question": {
@@ -12547,7 +12655,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 1,
-          "order": 78
+          "order": 79
         }
       ],
       "question": {
@@ -12671,14 +12779,14 @@
           "deck": "mini-03",
           "level": 2,
           "points": 1,
-          "order": 79
+          "order": 80
         }
       ],
       "question": {
         "de": "Welches gelbe Feld erreicht der Springer? Welches erreicht ein König an seiner Stelle?"
       },
       "answer": {
-        "de": "Ihre Ziele sind [correct|c5 und f5]."
+        "de": "Springer und König erreichen [correct|c5 und f5]."
       },
       "explanation": {
         "de": "Der Springer hüpft zwei Felder nach links und eins nach oben bis c5. Der König geht einen Schritt schräg nach f5."
@@ -12795,7 +12903,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 1,
-          "order": 80
+          "order": 81
         }
       ],
       "question": {
@@ -12913,7 +13021,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 1,
-          "order": 81
+          "order": 82
         }
       ],
       "question": {
@@ -13025,6 +13133,42 @@
       "mapped": true
     },
     {
+      "id": "M04-mini-story",
+      "kind": "rules",
+      "module": "M04",
+      "objective": "Geschichtenkarte",
+      "prerequisites": "",
+      "difficulty": 1,
+      "stage": "",
+      "editions": [
+        {
+          "deck": "mini-04",
+          "level": 1,
+          "order": 1
+        }
+      ],
+      "question": {
+        "de": "Wo ist die Krone?\nDer Wind hat die Krone fortgeweht!\nTurm – Er flitzt zum Burgtor. Immer gerade, niemals schräg.\nLäufer – Er folgt der goldenen Spur. Immer schräg, immer meine Farbe.\nDame – Sie entdeckt ein Funkeln am Bach. Ich kann, was Turm und Läufer können."
+      },
+      "answer": {
+        "de": "Da glitzert etwas!\nKönig – Er prüft den nächsten Stein. Ein kleiner Schritt, aber nur in Sicherheit.\nSpringer – Hinter dem Zaun liegt die Krone! Zwei gerade, eins zur Seite. Hüpf!\nBauer – Er bringt die Krone zum König. Gerade gehen, schräg schlagen. Immer vorwärts.\nJetzt kann das Fest beginnen!"
+      },
+      "explanation": {
+        "de": "Beim Schlagen nimmst du eine gegnerische Figur vom Brett und stellst deine auf ihren Platz."
+      },
+      "hints": [],
+      "visible": 0,
+      "options": [],
+      "front": [],
+      "back": [],
+      "source": "ChessClue · Wo ist die Krone?",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
       "id": "M04-mini-001",
       "kind": "diagram",
       "module": "M04",
@@ -13037,7 +13181,7 @@
           "deck": "mini-04",
           "level": 2,
           "points": 1,
-          "order": 1
+          "order": 2
         }
       ],
       "question": {
@@ -13117,7 +13261,7 @@
           "deck": "mini-04",
           "level": 2,
           "points": 3,
-          "order": 2
+          "order": 3
         }
       ],
       "question": {
@@ -13197,7 +13341,7 @@
           "deck": "mini-04",
           "level": 2,
           "points": 2,
-          "order": 3
+          "order": 4
         }
       ],
       "question": {
@@ -13289,7 +13433,7 @@
           "deck": "mini-04",
           "level": 2,
           "points": 4,
-          "order": 4
+          "order": 5
         }
       ],
       "question": {
@@ -13352,7 +13496,7 @@
           "deck": "mini-04",
           "level": 2,
           "points": 5,
-          "order": 5
+          "order": 6
         }
       ],
       "question": {
@@ -13456,7 +13600,7 @@
           "deck": "mini-04",
           "level": 2,
           "points": 1,
-          "order": 6
+          "order": 7
         }
       ],
       "question": {
@@ -13542,7 +13686,7 @@
           "deck": "mini-04",
           "level": 2,
           "points": 3,
-          "order": 7
+          "order": 8
         }
       ],
       "question": {
@@ -13627,7 +13771,7 @@
           "deck": "mini-04",
           "level": 2,
           "points": 2,
-          "order": 8
+          "order": 9
         }
       ],
       "question": {
@@ -13733,7 +13877,7 @@
           "deck": "mini-04",
           "level": 2,
           "points": 4,
-          "order": 9
+          "order": 10
         }
       ],
       "question": {
@@ -13819,7 +13963,7 @@
           "deck": "mini-04",
           "level": 2,
           "points": 5,
-          "order": 10
+          "order": 11
         }
       ],
       "question": {
@@ -13911,7 +14055,7 @@
           "deck": "mini-04",
           "level": 2,
           "points": 1,
-          "order": 11
+          "order": 12
         }
       ],
       "question": {
@@ -13991,7 +14135,7 @@
           "deck": "mini-04",
           "level": 2,
           "points": 3,
-          "order": 12
+          "order": 13
         }
       ],
       "question": {
@@ -14098,7 +14242,7 @@
           "deck": "mini-04",
           "level": 2,
           "points": 2,
-          "order": 13
+          "order": 14
         }
       ],
       "question": {
@@ -14161,7 +14305,7 @@
           "deck": "mini-04",
           "level": 2,
           "points": 4,
-          "order": 14
+          "order": 15
         }
       ],
       "question": {
@@ -14241,7 +14385,7 @@
           "deck": "mini-04",
           "level": 2,
           "points": 5,
-          "order": 15
+          "order": 16
         }
       ],
       "question": {
@@ -14323,7 +14467,7 @@
           "deck": "mini-04",
           "level": 2,
           "points": 1,
-          "order": 16
+          "order": 17
         }
       ],
       "question": {
@@ -14425,7 +14569,7 @@
           "deck": "mini-04",
           "level": 2,
           "points": 3,
-          "order": 17
+          "order": 18
         }
       ],
       "question": {
@@ -14512,7 +14656,7 @@
           "deck": "mini-04",
           "level": 2,
           "points": 2,
-          "order": 18
+          "order": 19
         }
       ],
       "question": {
@@ -14603,7 +14747,7 @@
           "deck": "mini-04",
           "level": 2,
           "points": 4,
-          "order": 19
+          "order": 20
         }
       ],
       "question": {
@@ -14706,7 +14850,7 @@
           "deck": "mini-04",
           "level": 2,
           "points": 5,
-          "order": 20
+          "order": 21
         }
       ],
       "question": {
@@ -14769,7 +14913,7 @@
           "deck": "mini-04",
           "level": 2,
           "points": 1,
-          "order": 21
+          "order": 22
         }
       ],
       "question": {
@@ -14854,7 +14998,7 @@
           "deck": "mini-04",
           "level": 2,
           "points": 3,
-          "order": 22
+          "order": 23
         }
       ],
       "question": {
@@ -14933,7 +15077,7 @@
           "deck": "mini-04",
           "level": 2,
           "points": 2,
-          "order": 23
+          "order": 24
         }
       ],
       "question": {
@@ -14996,7 +15140,7 @@
           "deck": "mini-04",
           "level": 2,
           "points": 4,
-          "order": 24
+          "order": 25
         }
       ],
       "question": {
@@ -15076,7 +15220,7 @@
           "deck": "mini-04",
           "level": 1,
           "points": 1,
-          "order": 25
+          "order": 26
         }
       ],
       "question": {
@@ -15112,7 +15256,7 @@
           "deck": "mini-04",
           "level": 2,
           "points": 5,
-          "order": 26
+          "order": 27
         }
       ],
       "question": {
@@ -15197,7 +15341,7 @@
           "deck": "mini-04",
           "level": 2,
           "points": 1,
-          "order": 27
+          "order": 28
         }
       ],
       "question": {
@@ -15278,7 +15422,7 @@
           "deck": "mini-04",
           "level": 2,
           "points": 3,
-          "order": 28
+          "order": 29
         }
       ],
       "question": {
@@ -15360,7 +15504,7 @@
           "deck": "mini-04",
           "level": 2,
           "points": 2,
-          "order": 29
+          "order": 30
         }
       ],
       "question": {
@@ -15448,7 +15592,7 @@
           "deck": "mini-04",
           "level": 2,
           "points": 4,
-          "order": 30
+          "order": 31
         }
       ],
       "question": {
@@ -15534,7 +15678,7 @@
           "deck": "mini-04",
           "level": 2,
           "points": 5,
-          "order": 31
+          "order": 32
         }
       ],
       "question": {
@@ -15626,7 +15770,7 @@
           "deck": "mini-04",
           "level": 2,
           "points": 1,
-          "order": 32
+          "order": 33
         }
       ],
       "question": {
@@ -15696,7 +15840,7 @@
           "deck": "mini-04",
           "level": 2,
           "points": 3,
-          "order": 33
+          "order": 34
         }
       ],
       "question": {
@@ -15778,7 +15922,7 @@
           "deck": "mini-04",
           "level": 2,
           "points": 2,
-          "order": 34
+          "order": 35
         }
       ],
       "question": {
@@ -15870,7 +16014,7 @@
           "deck": "mini-04",
           "level": 2,
           "points": 4,
-          "order": 35
+          "order": 36
         }
       ],
       "question": {
@@ -15933,7 +16077,7 @@
           "deck": "mini-04",
           "level": 2,
           "points": 5,
-          "order": 36
+          "order": 37
         }
       ],
       "question": {
@@ -16014,7 +16158,7 @@
           "deck": "mini-04",
           "level": 2,
           "points": 1,
-          "order": 37
+          "order": 38
         }
       ],
       "question": {
@@ -16106,7 +16250,7 @@
           "deck": "mini-04",
           "level": 2,
           "points": 3,
-          "order": 38
+          "order": 39
         }
       ],
       "question": {
@@ -16169,7 +16313,7 @@
           "deck": "mini-04",
           "level": 2,
           "points": 2,
-          "order": 39
+          "order": 40
         }
       ],
       "question": {
@@ -16232,7 +16376,7 @@
           "deck": "mini-04",
           "level": 2,
           "points": 4,
-          "order": 40
+          "order": 41
         }
       ],
       "question": {
@@ -16295,7 +16439,7 @@
           "deck": "mini-04",
           "level": 2,
           "points": 5,
-          "order": 41
+          "order": 42
         }
       ],
       "question": {
@@ -16358,7 +16502,7 @@
           "deck": "mini-04",
           "level": 2,
           "points": 1,
-          "order": 42
+          "order": 43
         }
       ],
       "question": {
@@ -16417,7 +16561,7 @@
           "deck": "mini-04",
           "level": 2,
           "points": 3,
-          "order": 43
+          "order": 44
         }
       ],
       "question": {
@@ -16487,7 +16631,7 @@
           "deck": "mini-04",
           "level": 2,
           "points": 2,
-          "order": 44
+          "order": 45
         }
       ],
       "question": {
@@ -16546,7 +16690,7 @@
           "deck": "mini-04",
           "level": 2,
           "points": 4,
-          "order": 45
+          "order": 46
         }
       ],
       "question": {
@@ -16609,7 +16753,7 @@
           "deck": "mini-04",
           "level": 2,
           "points": 1,
-          "order": 46
+          "order": 47
         }
       ],
       "question": {
@@ -16709,7 +16853,7 @@
           "deck": "mini-04",
           "level": 2,
           "points": 1,
-          "order": 47
+          "order": 48
         }
       ],
       "question": {
@@ -16789,7 +16933,7 @@
           "deck": "mini-04",
           "level": 2,
           "points": 1,
-          "order": 48
+          "order": 49
         }
       ],
       "question": {
@@ -16857,7 +17001,7 @@
           "deck": "mini-04",
           "level": 2,
           "points": 1,
-          "order": 49
+          "order": 50
         }
       ],
       "question": {
@@ -16956,6 +17100,42 @@
       "mapped": true
     },
     {
+      "id": "M05-mini-story",
+      "kind": "rules",
+      "module": "M05",
+      "objective": "Geschichtenkarte",
+      "prerequisites": "",
+      "difficulty": 1,
+      "stage": "",
+      "editions": [
+        {
+          "deck": "mini-05",
+          "level": 1,
+          "order": 1
+        }
+      ],
+      "question": {
+        "de": "Wo ist die Krone?\nDer Wind hat die Krone fortgeweht!\nTurm – Er flitzt zum Burgtor. Immer gerade, niemals schräg.\nLäufer – Er folgt der goldenen Spur. Immer schräg, immer meine Farbe.\nDame – Sie entdeckt ein Funkeln am Bach. Ich kann, was Turm und Läufer können."
+      },
+      "answer": {
+        "de": "Da glitzert etwas!\nKönig – Er prüft den nächsten Stein. Ein kleiner Schritt, aber nur in Sicherheit.\nSpringer – Hinter dem Zaun liegt die Krone! Zwei gerade, eins zur Seite. Hüpf!\nBauer – Er bringt die Krone zum König. Gerade gehen, schräg schlagen. Immer vorwärts.\nJetzt kann das Fest beginnen!"
+      },
+      "explanation": {
+        "de": "Beim Schlagen nimmst du eine gegnerische Figur vom Brett und stellst deine auf ihren Platz."
+      },
+      "hints": [],
+      "visible": 0,
+      "options": [],
+      "front": [],
+      "back": [],
+      "source": "ChessClue · Wo ist die Krone?",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
       "id": "M05-mini-001",
       "kind": "diagram",
       "module": "M05",
@@ -16968,7 +17148,7 @@
           "deck": "mini-05",
           "level": 3,
           "points": 1,
-          "order": 1
+          "order": 2
         }
       ],
       "question": {
@@ -17048,7 +17228,7 @@
           "deck": "mini-05",
           "level": 3,
           "points": 3,
-          "order": 2
+          "order": 3
         }
       ],
       "question": {
@@ -17128,7 +17308,7 @@
           "deck": "mini-05",
           "level": 3,
           "points": 2,
-          "order": 3
+          "order": 4
         }
       ],
       "question": {
@@ -17221,7 +17401,7 @@
           "deck": "mini-05",
           "level": 3,
           "points": 4,
-          "order": 4
+          "order": 5
         }
       ],
       "question": {
@@ -17303,7 +17483,7 @@
           "deck": "mini-05",
           "level": 3,
           "points": 5,
-          "order": 5
+          "order": 6
         }
       ],
       "question": {
@@ -17383,7 +17563,7 @@
           "deck": "mini-05",
           "level": 3,
           "points": 1,
-          "order": 6
+          "order": 7
         }
       ],
       "question": {
@@ -17455,7 +17635,7 @@
           "deck": "mini-05",
           "level": 3,
           "points": 3,
-          "order": 7
+          "order": 8
         }
       ],
       "question": {
@@ -17544,7 +17724,7 @@
           "deck": "mini-05",
           "level": 3,
           "points": 2,
-          "order": 8
+          "order": 9
         }
       ],
       "question": {
@@ -17637,7 +17817,7 @@
           "deck": "mini-05",
           "level": 3,
           "points": 4,
-          "order": 9
+          "order": 10
         }
       ],
       "question": {
@@ -17723,7 +17903,7 @@
           "deck": "mini-05",
           "level": 3,
           "points": 5,
-          "order": 10
+          "order": 11
         }
       ],
       "question": {
@@ -17826,7 +18006,7 @@
           "deck": "mini-05",
           "level": 3,
           "points": 1,
-          "order": 11
+          "order": 12
         }
       ],
       "question": {
@@ -17902,7 +18082,7 @@
           "deck": "mini-05",
           "level": 3,
           "points": 3,
-          "order": 12
+          "order": 13
         }
       ],
       "question": {
@@ -17965,7 +18145,7 @@
           "deck": "mini-05",
           "level": 3,
           "points": 2,
-          "order": 13
+          "order": 14
         }
       ],
       "question": {
@@ -18070,7 +18250,7 @@
           "deck": "mini-05",
           "level": 3,
           "points": 4,
-          "order": 14
+          "order": 15
         }
       ],
       "question": {
@@ -18165,7 +18345,7 @@
           "deck": "mini-05",
           "level": 3,
           "points": 5,
-          "order": 15
+          "order": 16
         }
       ],
       "question": {
@@ -18245,7 +18425,7 @@
           "deck": "mini-05",
           "level": 3,
           "points": 1,
-          "order": 16
+          "order": 17
         }
       ],
       "question": {
@@ -18327,7 +18507,7 @@
           "deck": "mini-05",
           "level": 3,
           "points": 3,
-          "order": 17
+          "order": 18
         }
       ],
       "question": {
@@ -18449,7 +18629,7 @@
           "deck": "mini-05",
           "level": 3,
           "points": 2,
-          "order": 18
+          "order": 19
         }
       ],
       "question": {
@@ -18531,7 +18711,7 @@
           "deck": "mini-05",
           "level": 3,
           "points": 4,
-          "order": 19
+          "order": 20
         }
       ],
       "question": {
@@ -18617,7 +18797,7 @@
           "deck": "mini-05",
           "level": 3,
           "points": 5,
-          "order": 20
+          "order": 21
         }
       ],
       "question": {
@@ -18729,7 +18909,7 @@
           "deck": "mini-05",
           "level": 1,
           "points": 1,
-          "order": 21
+          "order": 22
         }
       ],
       "question": {
@@ -18765,7 +18945,7 @@
           "deck": "mini-05",
           "level": 3,
           "points": 1,
-          "order": 22
+          "order": 23
         }
       ],
       "question": {
@@ -18857,7 +19037,7 @@
           "deck": "mini-05",
           "level": 3,
           "points": 3,
-          "order": 23
+          "order": 24
         }
       ],
       "question": {
@@ -18939,7 +19119,7 @@
           "deck": "mini-05",
           "level": 3,
           "points": 2,
-          "order": 24
+          "order": 25
         }
       ],
       "question": {
@@ -19032,7 +19212,7 @@
           "deck": "mini-05",
           "level": 3,
           "points": 4,
-          "order": 25
+          "order": 26
         }
       ],
       "question": {
@@ -19121,7 +19301,7 @@
           "deck": "mini-05",
           "level": 3,
           "points": 5,
-          "order": 26
+          "order": 27
         }
       ],
       "question": {
@@ -19213,7 +19393,7 @@
           "deck": "mini-05",
           "level": 3,
           "points": 1,
-          "order": 27
+          "order": 28
         }
       ],
       "question": {
@@ -19313,7 +19493,7 @@
           "deck": "mini-05",
           "level": 3,
           "points": 3,
-          "order": 28
+          "order": 29
         }
       ],
       "question": {
@@ -19383,7 +19563,7 @@
           "deck": "mini-05",
           "level": 3,
           "points": 2,
-          "order": 29
+          "order": 30
         }
       ],
       "question": {
@@ -19476,7 +19656,7 @@
           "deck": "mini-05",
           "level": 3,
           "points": 4,
-          "order": 30
+          "order": 31
         }
       ],
       "question": {
@@ -19569,7 +19749,7 @@
           "deck": "mini-05",
           "level": 3,
           "points": 5,
-          "order": 31
+          "order": 32
         }
       ],
       "question": {
@@ -19658,7 +19838,7 @@
           "deck": "mini-05",
           "level": 3,
           "points": 1,
-          "order": 32
+          "order": 33
         }
       ],
       "question": {
@@ -19751,7 +19931,7 @@
           "deck": "mini-05",
           "level": 3,
           "points": 3,
-          "order": 33
+          "order": 34
         }
       ],
       "question": {
@@ -19814,7 +19994,7 @@
           "deck": "mini-05",
           "level": 3,
           "points": 2,
-          "order": 34
+          "order": 35
         }
       ],
       "question": {
@@ -19877,7 +20057,7 @@
           "deck": "mini-05",
           "level": 3,
           "points": 4,
-          "order": 35
+          "order": 36
         }
       ],
       "question": {
@@ -19947,7 +20127,7 @@
           "deck": "mini-05",
           "level": 3,
           "points": 5,
-          "order": 36
+          "order": 37
         }
       ],
       "question": {
@@ -20006,7 +20186,7 @@
           "deck": "mini-05",
           "level": 3,
           "points": 1,
-          "order": 37
+          "order": 38
         }
       ],
       "question": {
@@ -20065,7 +20245,7 @@
           "deck": "mini-05",
           "level": 3,
           "points": 1,
-          "order": 38
+          "order": 39
         }
       ],
       "question": {
@@ -20134,7 +20314,7 @@
           "deck": "mini-05",
           "level": 3,
           "points": 1,
-          "order": 39
+          "order": 40
         }
       ],
       "question": {
@@ -20216,7 +20396,7 @@
           "deck": "mini-05",
           "level": 3,
           "points": 1,
-          "order": 40
+          "order": 41
         }
       ],
       "question": {
@@ -20291,7 +20471,7 @@
           "deck": "mini-05",
           "level": 3,
           "points": 1,
-          "order": 41
+          "order": 42
         }
       ],
       "question": {
@@ -20409,6 +20589,42 @@
       "mapped": true
     },
     {
+      "id": "M06-mini-story",
+      "kind": "rules",
+      "module": "M06",
+      "objective": "Geschichtenkarte",
+      "prerequisites": "",
+      "difficulty": 1,
+      "stage": "",
+      "editions": [
+        {
+          "deck": "mini-06",
+          "level": 1,
+          "order": 1
+        }
+      ],
+      "question": {
+        "de": "Wo ist die Krone?\nDer Wind hat die Krone fortgeweht!\nTurm – Er flitzt zum Burgtor. Immer gerade, niemals schräg.\nLäufer – Er folgt der goldenen Spur. Immer schräg, immer meine Farbe.\nDame – Sie entdeckt ein Funkeln am Bach. Ich kann, was Turm und Läufer können."
+      },
+      "answer": {
+        "de": "Da glitzert etwas!\nKönig – Er prüft den nächsten Stein. Ein kleiner Schritt, aber nur in Sicherheit.\nSpringer – Hinter dem Zaun liegt die Krone! Zwei gerade, eins zur Seite. Hüpf!\nBauer – Er bringt die Krone zum König. Gerade gehen, schräg schlagen. Immer vorwärts.\nJetzt kann das Fest beginnen!"
+      },
+      "explanation": {
+        "de": "Beim Schlagen nimmst du eine gegnerische Figur vom Brett und stellst deine auf ihren Platz."
+      },
+      "hints": [],
+      "visible": 0,
+      "options": [],
+      "front": [],
+      "back": [],
+      "source": "ChessClue · Wo ist die Krone?",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
       "id": "M06-mini-001",
       "kind": "diagram",
       "module": "M06",
@@ -20421,7 +20637,7 @@
           "deck": "mini-06",
           "level": 3,
           "points": 1,
-          "order": 1
+          "order": 2
         }
       ],
       "question": {
@@ -20514,7 +20730,7 @@
           "deck": "mini-06",
           "level": 3,
           "points": 3,
-          "order": 2
+          "order": 3
         }
       ],
       "question": {
@@ -20614,7 +20830,7 @@
           "deck": "mini-06",
           "level": 3,
           "points": 2,
-          "order": 3
+          "order": 4
         }
       ],
       "question": {
@@ -20673,7 +20889,7 @@
           "deck": "mini-06",
           "level": 3,
           "points": 4,
-          "order": 4
+          "order": 5
         }
       ],
       "question": {
@@ -20762,7 +20978,7 @@
           "deck": "mini-06",
           "level": 3,
           "points": 5,
-          "order": 5
+          "order": 6
         }
       ],
       "question": {
@@ -20855,7 +21071,7 @@
           "deck": "mini-06",
           "level": 3,
           "points": 1,
-          "order": 6
+          "order": 7
         }
       ],
       "question": {
@@ -20967,7 +21183,7 @@
           "deck": "mini-06",
           "level": 3,
           "points": 3,
-          "order": 7
+          "order": 8
         }
       ],
       "question": {
@@ -21087,7 +21303,7 @@
           "deck": "mini-06",
           "level": 3,
           "points": 2,
-          "order": 8
+          "order": 9
         }
       ],
       "question": {
@@ -21173,7 +21389,7 @@
           "deck": "mini-06",
           "level": 3,
           "points": 4,
-          "order": 9
+          "order": 10
         }
       ],
       "question": {
@@ -21266,7 +21482,7 @@
           "deck": "mini-06",
           "level": 3,
           "points": 5,
-          "order": 10
+          "order": 11
         }
       ],
       "question": {
@@ -21359,7 +21575,7 @@
           "deck": "mini-06",
           "level": 3,
           "points": 1,
-          "order": 11
+          "order": 12
         }
       ],
       "question": {
@@ -21448,7 +21664,7 @@
           "deck": "mini-06",
           "level": 3,
           "points": 3,
-          "order": 12
+          "order": 13
         }
       ],
       "question": {
@@ -21514,7 +21730,7 @@
           "deck": "mini-06",
           "level": 3,
           "points": 2,
-          "order": 13
+          "order": 14
         }
       ],
       "question": {
@@ -21600,7 +21816,7 @@
           "deck": "mini-06",
           "level": 3,
           "points": 4,
-          "order": 14
+          "order": 15
         }
       ],
       "question": {
@@ -21686,7 +21902,7 @@
           "deck": "mini-06",
           "level": 3,
           "points": 5,
-          "order": 15
+          "order": 16
         }
       ],
       "question": {
@@ -21762,7 +21978,7 @@
           "deck": "mini-06",
           "level": 3,
           "points": 1,
-          "order": 16
+          "order": 17
         }
       ],
       "question": {
@@ -21854,7 +22070,7 @@
           "deck": "mini-06",
           "level": 3,
           "points": 3,
-          "order": 17
+          "order": 18
         }
       ],
       "question": {
@@ -21934,7 +22150,7 @@
           "deck": "mini-06",
           "level": 3,
           "points": 2,
-          "order": 18
+          "order": 19
         }
       ],
       "question": {
@@ -22041,7 +22257,7 @@
           "deck": "mini-06",
           "level": 3,
           "points": 4,
-          "order": 19
+          "order": 20
         }
       ],
       "question": {
@@ -22117,7 +22333,7 @@
           "deck": "mini-06",
           "level": 3,
           "points": 5,
-          "order": 20
+          "order": 21
         }
       ],
       "question": {
@@ -22199,7 +22415,7 @@
           "deck": "mini-06",
           "level": 3,
           "points": 1,
-          "order": 21
+          "order": 22
         }
       ],
       "question": {
@@ -22285,7 +22501,7 @@
           "deck": "mini-06",
           "level": 3,
           "points": 3,
-          "order": 22
+          "order": 23
         }
       ],
       "question": {
@@ -22371,7 +22587,7 @@
           "deck": "mini-06",
           "level": 3,
           "points": 2,
-          "order": 23
+          "order": 24
         }
       ],
       "question": {
@@ -22430,7 +22646,7 @@
           "deck": "mini-06",
           "level": 3,
           "points": 4,
-          "order": 24
+          "order": 25
         }
       ],
       "question": {
@@ -22537,7 +22753,7 @@
           "deck": "mini-06",
           "level": 1,
           "points": 1,
-          "order": 25
+          "order": 26
         }
       ],
       "question": {
@@ -22573,7 +22789,7 @@
           "deck": "mini-06",
           "level": 3,
           "points": 5,
-          "order": 26
+          "order": 27
         }
       ],
       "question": {
@@ -22652,7 +22868,7 @@
           "deck": "mini-06",
           "level": 3,
           "points": 1,
-          "order": 27
+          "order": 28
         }
       ],
       "question": {
@@ -22741,7 +22957,7 @@
           "deck": "mini-06",
           "level": 3,
           "points": 3,
-          "order": 28
+          "order": 29
         }
       ],
       "question": {
@@ -22830,7 +23046,7 @@
           "deck": "mini-06",
           "level": 3,
           "points": 2,
-          "order": 29
+          "order": 30
         }
       ],
       "question": {
@@ -22889,7 +23105,7 @@
           "deck": "mini-06",
           "level": 3,
           "points": 4,
-          "order": 30
+          "order": 31
         }
       ],
       "question": {
@@ -22969,7 +23185,7 @@
           "deck": "mini-06",
           "level": 3,
           "points": 5,
-          "order": 31
+          "order": 32
         }
       ],
       "question": {
@@ -23061,7 +23277,7 @@
           "deck": "mini-06",
           "level": 3,
           "points": 1,
-          "order": 32
+          "order": 33
         }
       ],
       "question": {
@@ -23124,7 +23340,7 @@
           "deck": "mini-06",
           "level": 3,
           "points": 3,
-          "order": 33
+          "order": 34
         }
       ],
       "question": {
@@ -23218,7 +23434,7 @@
           "deck": "mini-06",
           "level": 3,
           "points": 2,
-          "order": 34
+          "order": 35
         }
       ],
       "question": {
@@ -23281,7 +23497,7 @@
           "deck": "mini-06",
           "level": 3,
           "points": 4,
-          "order": 35
+          "order": 36
         }
       ],
       "question": {
@@ -23363,7 +23579,7 @@
           "deck": "mini-06",
           "level": 3,
           "points": 5,
-          "order": 36
+          "order": 37
         }
       ],
       "question": {
@@ -23426,7 +23642,7 @@
           "deck": "mini-06",
           "level": 3,
           "points": 1,
-          "order": 37
+          "order": 38
         }
       ],
       "question": {
@@ -23489,7 +23705,7 @@
           "deck": "mini-06",
           "level": 3,
           "points": 3,
-          "order": 38
+          "order": 39
         }
       ],
       "question": {
@@ -23595,7 +23811,7 @@
           "deck": "mini-06",
           "level": 3,
           "points": 2,
-          "order": 39
+          "order": 40
         }
       ],
       "question": {
@@ -23684,7 +23900,7 @@
           "deck": "mini-06",
           "level": 3,
           "points": 4,
-          "order": 40
+          "order": 41
         }
       ],
       "question": {
@@ -23766,7 +23982,7 @@
           "deck": "mini-06",
           "level": 3,
           "points": 5,
-          "order": 41
+          "order": 42
         }
       ],
       "question": {
@@ -23848,7 +24064,7 @@
           "deck": "mini-06",
           "level": 3,
           "points": 1,
-          "order": 42
+          "order": 43
         }
       ],
       "question": {
@@ -23907,7 +24123,7 @@
           "deck": "mini-06",
           "level": 3,
           "points": 3,
-          "order": 43
+          "order": 44
         }
       ],
       "question": {
@@ -23966,7 +24182,7 @@
           "deck": "mini-06",
           "level": 3,
           "points": 2,
-          "order": 44
+          "order": 45
         }
       ],
       "question": {
@@ -24029,7 +24245,7 @@
           "deck": "mini-06",
           "level": 3,
           "points": 4,
-          "order": 45
+          "order": 46
         }
       ],
       "question": {
@@ -24092,7 +24308,7 @@
           "deck": "mini-06",
           "level": 3,
           "points": 1,
-          "order": 46
+          "order": 47
         }
       ],
       "question": {
@@ -24194,7 +24410,7 @@
           "deck": "mini-06",
           "level": 3,
           "points": 1,
-          "order": 47
+          "order": 48
         }
       ],
       "question": {
@@ -24263,7 +24479,7 @@
           "deck": "mini-06",
           "level": 3,
           "points": 1,
-          "order": 48
+          "order": 49
         }
       ],
       "question": {
@@ -24338,7 +24554,7 @@
           "deck": "mini-06",
           "level": 3,
           "points": 1,
-          "order": 49
+          "order": 50
         }
       ],
       "question": {
@@ -24444,6 +24660,42 @@
       "mapped": true
     },
     {
+      "id": "M07-mini-story",
+      "kind": "rules",
+      "module": "M07",
+      "objective": "Geschichtenkarte",
+      "prerequisites": "",
+      "difficulty": 1,
+      "stage": "",
+      "editions": [
+        {
+          "deck": "mini-07",
+          "level": 1,
+          "order": 1
+        }
+      ],
+      "question": {
+        "de": "Wo ist die Krone?\nDer Wind hat die Krone fortgeweht!\nTurm – Er flitzt zum Burgtor. Immer gerade, niemals schräg.\nLäufer – Er folgt der goldenen Spur. Immer schräg, immer meine Farbe.\nDame – Sie entdeckt ein Funkeln am Bach. Ich kann, was Turm und Läufer können."
+      },
+      "answer": {
+        "de": "Da glitzert etwas!\nKönig – Er prüft den nächsten Stein. Ein kleiner Schritt, aber nur in Sicherheit.\nSpringer – Hinter dem Zaun liegt die Krone! Zwei gerade, eins zur Seite. Hüpf!\nBauer – Er bringt die Krone zum König. Gerade gehen, schräg schlagen. Immer vorwärts.\nJetzt kann das Fest beginnen!"
+      },
+      "explanation": {
+        "de": "Beim Schlagen nimmst du eine gegnerische Figur vom Brett und stellst deine auf ihren Platz."
+      },
+      "hints": [],
+      "visible": 0,
+      "options": [],
+      "front": [],
+      "back": [],
+      "source": "ChessClue · Wo ist die Krone?",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
       "id": "M07-mini-001",
       "kind": "image",
       "module": "M07",
@@ -24456,7 +24708,7 @@
           "deck": "mini-07",
           "level": 4,
           "points": 1,
-          "order": 1
+          "order": 2
         }
       ],
       "question": {
@@ -24526,7 +24778,7 @@
           "deck": "mini-07",
           "level": 4,
           "points": 3,
-          "order": 2
+          "order": 3
         }
       ],
       "question": {
@@ -24613,7 +24865,7 @@
           "deck": "mini-07",
           "level": 4,
           "points": 2,
-          "order": 3
+          "order": 4
         }
       ],
       "question": {
@@ -24699,7 +24951,7 @@
           "deck": "mini-07",
           "level": 4,
           "points": 4,
-          "order": 4
+          "order": 5
         }
       ],
       "question": {
@@ -24785,7 +25037,7 @@
           "deck": "mini-07",
           "level": 4,
           "points": 5,
-          "order": 5
+          "order": 6
         }
       ],
       "question": {
@@ -24872,7 +25124,7 @@
           "deck": "mini-07",
           "level": 4,
           "points": 1,
-          "order": 6
+          "order": 7
         }
       ],
       "question": {
@@ -24963,7 +25215,7 @@
           "deck": "mini-07",
           "level": 4,
           "points": 3,
-          "order": 7
+          "order": 8
         }
       ],
       "question": {
@@ -25049,7 +25301,7 @@
           "deck": "mini-07",
           "level": 4,
           "points": 2,
-          "order": 8
+          "order": 9
         }
       ],
       "question": {
@@ -25152,7 +25404,7 @@
           "deck": "mini-07",
           "level": 4,
           "points": 4,
-          "order": 9
+          "order": 10
         }
       ],
       "question": {
@@ -25225,7 +25477,7 @@
           "deck": "mini-07",
           "level": 4,
           "points": 5,
-          "order": 10
+          "order": 11
         }
       ],
       "question": {
@@ -25298,7 +25550,7 @@
           "deck": "mini-07",
           "level": 4,
           "points": 1,
-          "order": 11
+          "order": 12
         }
       ],
       "question": {
@@ -25364,7 +25616,7 @@
           "deck": "mini-07",
           "level": 4,
           "points": 3,
-          "order": 12
+          "order": 13
         }
       ],
       "question": {
@@ -25426,7 +25678,7 @@
           "deck": "mini-07",
           "level": 4,
           "points": 2,
-          "order": 13
+          "order": 14
         }
       ],
       "question": {
@@ -25499,7 +25751,7 @@
           "deck": "mini-07",
           "level": 4,
           "points": 4,
-          "order": 14
+          "order": 15
         }
       ],
       "question": {
@@ -25565,7 +25817,7 @@
           "deck": "mini-07",
           "level": 4,
           "points": 5,
-          "order": 15
+          "order": 16
         }
       ],
       "question": {
@@ -25634,7 +25886,7 @@
           "deck": "mini-07",
           "level": 4,
           "points": 1,
-          "order": 16
+          "order": 17
         }
       ],
       "question": {
@@ -25696,7 +25948,7 @@
           "deck": "mini-07",
           "level": 4,
           "points": 3,
-          "order": 17
+          "order": 18
         }
       ],
       "question": {
@@ -25769,7 +26021,7 @@
           "deck": "mini-07",
           "level": 4,
           "points": 2,
-          "order": 18
+          "order": 19
         }
       ],
       "question": {
@@ -25835,7 +26087,7 @@
           "deck": "mini-07",
           "level": 4,
           "points": 4,
-          "order": 19
+          "order": 20
         }
       ],
       "question": {
@@ -25897,7 +26149,7 @@
           "deck": "mini-07",
           "level": 4,
           "points": 5,
-          "order": 20
+          "order": 21
         }
       ],
       "question": {
@@ -25959,7 +26211,7 @@
           "deck": "mini-07",
           "level": 4,
           "points": 1,
-          "order": 21
+          "order": 22
         }
       ],
       "question": {
@@ -26032,7 +26284,7 @@
           "deck": "mini-07",
           "level": 4,
           "points": 3,
-          "order": 22
+          "order": 23
         }
       ],
       "question": {
@@ -26098,7 +26350,7 @@
           "deck": "mini-07",
           "level": 4,
           "points": 2,
-          "order": 23
+          "order": 24
         }
       ],
       "question": {
@@ -26160,7 +26412,7 @@
           "deck": "mini-07",
           "level": 4,
           "points": 4,
-          "order": 24
+          "order": 25
         }
       ],
       "question": {
@@ -26222,7 +26474,7 @@
           "deck": "mini-07",
           "level": 1,
           "points": 1,
-          "order": 25
+          "order": 26
         }
       ],
       "question": {
@@ -26258,7 +26510,7 @@
           "deck": "mini-07",
           "level": 4,
           "points": 5,
-          "order": 26
+          "order": 27
         }
       ],
       "question": {
@@ -26331,7 +26583,7 @@
           "deck": "mini-07",
           "level": 4,
           "points": 1,
-          "order": 27
+          "order": 28
         }
       ],
       "question": {
@@ -26404,7 +26656,7 @@
           "deck": "mini-07",
           "level": 4,
           "points": 3,
-          "order": 28
+          "order": 29
         }
       ],
       "question": {
@@ -26466,7 +26718,7 @@
           "deck": "mini-07",
           "level": 4,
           "points": 2,
-          "order": 29
+          "order": 30
         }
       ],
       "question": {
@@ -26528,7 +26780,7 @@
           "deck": "mini-07",
           "level": 4,
           "points": 4,
-          "order": 30
+          "order": 31
         }
       ],
       "question": {
@@ -26601,7 +26853,7 @@
           "deck": "mini-07",
           "level": 4,
           "points": 5,
-          "order": 31
+          "order": 32
         }
       ],
       "question": {
@@ -26667,7 +26919,7 @@
           "deck": "mini-07",
           "level": 4,
           "points": 1,
-          "order": 32
+          "order": 33
         }
       ],
       "question": {
@@ -26729,7 +26981,7 @@
           "deck": "mini-07",
           "level": 4,
           "points": 3,
-          "order": 33
+          "order": 34
         }
       ],
       "question": {
@@ -26791,7 +27043,7 @@
           "deck": "mini-07",
           "level": 4,
           "points": 2,
-          "order": 34
+          "order": 35
         }
       ],
       "question": {
@@ -26864,7 +27116,7 @@
           "deck": "mini-07",
           "level": 4,
           "points": 4,
-          "order": 35
+          "order": 36
         }
       ],
       "question": {
@@ -26926,7 +27178,7 @@
           "deck": "mini-07",
           "level": 4,
           "points": 5,
-          "order": 36
+          "order": 37
         }
       ],
       "question": {
@@ -26992,7 +27244,7 @@
           "deck": "mini-07",
           "level": 4,
           "points": 1,
-          "order": 37
+          "order": 38
         }
       ],
       "question": {
@@ -27054,7 +27306,7 @@
           "deck": "mini-07",
           "level": 4,
           "points": 3,
-          "order": 38
+          "order": 39
         }
       ],
       "question": {
@@ -27127,7 +27379,7 @@
           "deck": "mini-07",
           "level": 4,
           "points": 2,
-          "order": 39
+          "order": 40
         }
       ],
       "question": {
@@ -27193,7 +27445,7 @@
           "deck": "mini-07",
           "level": 4,
           "points": 4,
-          "order": 40
+          "order": 41
         }
       ],
       "question": {
@@ -27255,7 +27507,7 @@
           "deck": "mini-07",
           "level": 4,
           "points": 5,
-          "order": 41
+          "order": 42
         }
       ],
       "question": {
@@ -27317,7 +27569,7 @@
           "deck": "mini-07",
           "level": 4,
           "points": 1,
-          "order": 42
+          "order": 43
         }
       ],
       "question": {
@@ -27380,7 +27632,7 @@
           "deck": "mini-07",
           "level": 4,
           "points": 3,
-          "order": 43
+          "order": 44
         }
       ],
       "question": {
@@ -27439,7 +27691,7 @@
           "deck": "mini-07",
           "level": 4,
           "points": 2,
-          "order": 44
+          "order": 45
         }
       ],
       "question": {
@@ -27502,7 +27754,7 @@
           "deck": "mini-07",
           "level": 4,
           "points": 4,
-          "order": 45
+          "order": 46
         }
       ],
       "question": {
@@ -27561,7 +27813,7 @@
           "deck": "mini-07",
           "level": 4,
           "points": 1,
-          "order": 46
+          "order": 47
         }
       ],
       "question": {
@@ -27623,7 +27875,7 @@
           "deck": "mini-07",
           "level": 4,
           "points": 1,
-          "order": 47
+          "order": 48
         }
       ],
       "question": {
@@ -27685,7 +27937,7 @@
           "deck": "mini-07",
           "level": 4,
           "points": 1,
-          "order": 48
+          "order": 49
         }
       ],
       "question": {
@@ -27747,7 +27999,7 @@
           "deck": "mini-07",
           "level": 4,
           "points": 1,
-          "order": 49
+          "order": 50
         }
       ],
       "question": {
@@ -27833,6 +28085,42 @@
       "mapped": true
     },
     {
+      "id": "M08-mini-story",
+      "kind": "rules",
+      "module": "M08",
+      "objective": "Geschichtenkarte",
+      "prerequisites": "",
+      "difficulty": 1,
+      "stage": "",
+      "editions": [
+        {
+          "deck": "mini-08",
+          "level": 1,
+          "order": 1
+        }
+      ],
+      "question": {
+        "de": "Wo ist die Krone?\nDer Wind hat die Krone fortgeweht!\nTurm – Er flitzt zum Burgtor. Immer gerade, niemals schräg.\nLäufer – Er folgt der goldenen Spur. Immer schräg, immer meine Farbe.\nDame – Sie entdeckt ein Funkeln am Bach. Ich kann, was Turm und Läufer können."
+      },
+      "answer": {
+        "de": "Da glitzert etwas!\nKönig – Er prüft den nächsten Stein. Ein kleiner Schritt, aber nur in Sicherheit.\nSpringer – Hinter dem Zaun liegt die Krone! Zwei gerade, eins zur Seite. Hüpf!\nBauer – Er bringt die Krone zum König. Gerade gehen, schräg schlagen. Immer vorwärts.\nJetzt kann das Fest beginnen!"
+      },
+      "explanation": {
+        "de": "Beim Schlagen nimmst du eine gegnerische Figur vom Brett und stellst deine auf ihren Platz."
+      },
+      "hints": [],
+      "visible": 0,
+      "options": [],
+      "front": [],
+      "back": [],
+      "source": "ChessClue · Wo ist die Krone?",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
       "id": "M08-mini-001",
       "kind": "diagram",
       "module": "M08",
@@ -27845,7 +28133,7 @@
           "deck": "mini-08",
           "level": 4,
           "points": 1,
-          "order": 1
+          "order": 2
         }
       ],
       "question": {
@@ -27929,7 +28217,7 @@
           "deck": "mini-08",
           "level": 4,
           "points": 3,
-          "order": 2
+          "order": 3
         }
       ],
       "question": {
@@ -28036,7 +28324,7 @@
           "deck": "mini-08",
           "level": 4,
           "points": 2,
-          "order": 3
+          "order": 4
         }
       ],
       "question": {
@@ -28129,7 +28417,7 @@
           "deck": "mini-08",
           "level": 4,
           "points": 4,
-          "order": 4
+          "order": 5
         }
       ],
       "question": {
@@ -28211,7 +28499,7 @@
           "deck": "mini-08",
           "level": 4,
           "points": 5,
-          "order": 5
+          "order": 6
         }
       ],
       "question": {
@@ -28323,7 +28611,7 @@
           "deck": "mini-08",
           "level": 4,
           "points": 1,
-          "order": 6
+          "order": 7
         }
       ],
       "question": {
@@ -28431,7 +28719,7 @@
           "deck": "mini-08",
           "level": 4,
           "points": 3,
-          "order": 7
+          "order": 8
         }
       ],
       "question": {
@@ -28511,7 +28799,7 @@
           "deck": "mini-08",
           "level": 4,
           "points": 2,
-          "order": 8
+          "order": 9
         }
       ],
       "question": {
@@ -28581,7 +28869,7 @@
           "deck": "mini-08",
           "level": 4,
           "points": 4,
-          "order": 9
+          "order": 10
         }
       ],
       "question": {
@@ -28674,7 +28962,7 @@
           "deck": "mini-08",
           "level": 4,
           "points": 5,
-          "order": 10
+          "order": 11
         }
       ],
       "question": {
@@ -28750,7 +29038,7 @@
           "deck": "mini-08",
           "level": 4,
           "points": 1,
-          "order": 11
+          "order": 12
         }
       ],
       "question": {
@@ -28838,7 +29126,7 @@
           "deck": "mini-08",
           "level": 4,
           "points": 3,
-          "order": 12
+          "order": 13
         }
       ],
       "question": {
@@ -28931,7 +29219,7 @@
           "deck": "mini-08",
           "level": 4,
           "points": 2,
-          "order": 13
+          "order": 14
         }
       ],
       "question": {
@@ -29016,7 +29304,7 @@
           "deck": "mini-08",
           "level": 4,
           "points": 4,
-          "order": 14
+          "order": 15
         }
       ],
       "question": {
@@ -29095,7 +29383,7 @@
           "deck": "mini-08",
           "level": 4,
           "points": 5,
-          "order": 15
+          "order": 16
         }
       ],
       "question": {
@@ -29154,7 +29442,7 @@
           "deck": "mini-08",
           "level": 4,
           "points": 1,
-          "order": 16
+          "order": 17
         }
       ],
       "question": {
@@ -29239,7 +29527,7 @@
           "deck": "mini-08",
           "level": 1,
           "points": 1,
-          "order": 17
+          "order": 18
         }
       ],
       "question": {
@@ -29275,7 +29563,7 @@
           "deck": "mini-08",
           "level": 4,
           "points": 3,
-          "order": 18
+          "order": 19
         }
       ],
       "question": {
@@ -29355,7 +29643,7 @@
           "deck": "mini-08",
           "level": 4,
           "points": 2,
-          "order": 19
+          "order": 20
         }
       ],
       "question": {
@@ -29418,7 +29706,7 @@
           "deck": "mini-08",
           "level": 4,
           "points": 4,
-          "order": 20
+          "order": 21
         }
       ],
       "question": {
@@ -29507,7 +29795,7 @@
           "deck": "mini-08",
           "level": 4,
           "points": 5,
-          "order": 21
+          "order": 22
         }
       ],
       "question": {
@@ -29602,7 +29890,7 @@
           "deck": "mini-08",
           "level": 4,
           "points": 1,
-          "order": 22
+          "order": 23
         }
       ],
       "question": {
@@ -29695,7 +29983,7 @@
           "deck": "mini-08",
           "level": 4,
           "points": 3,
-          "order": 23
+          "order": 24
         }
       ],
       "question": {
@@ -29794,7 +30082,7 @@
           "deck": "mini-08",
           "level": 4,
           "points": 2,
-          "order": 24
+          "order": 25
         }
       ],
       "question": {
@@ -29887,7 +30175,7 @@
           "deck": "mini-08",
           "level": 4,
           "points": 4,
-          "order": 25
+          "order": 26
         }
       ],
       "question": {
@@ -29980,7 +30268,7 @@
           "deck": "mini-08",
           "level": 4,
           "points": 5,
-          "order": 26
+          "order": 27
         }
       ],
       "question": {
@@ -30039,7 +30327,7 @@
           "deck": "mini-08",
           "level": 4,
           "points": 1,
-          "order": 27
+          "order": 28
         }
       ],
       "question": {
@@ -30098,7 +30386,7 @@
           "deck": "mini-08",
           "level": 4,
           "points": 3,
-          "order": 28
+          "order": 29
         }
       ],
       "question": {
@@ -30161,7 +30449,7 @@
           "deck": "mini-08",
           "level": 4,
           "points": 2,
-          "order": 29
+          "order": 30
         }
       ],
       "question": {
@@ -30224,7 +30512,7 @@
           "deck": "mini-08",
           "level": 4,
           "points": 1,
-          "order": 30
+          "order": 31
         }
       ],
       "question": {
@@ -30304,7 +30592,7 @@
           "deck": "mini-08",
           "level": 4,
           "points": 1,
-          "order": 31
+          "order": 32
         }
       ],
       "question": {
@@ -30386,7 +30674,7 @@
           "deck": "mini-08",
           "level": 4,
           "points": 1,
-          "order": 32
+          "order": 33
         }
       ],
       "question": {
@@ -30448,7 +30736,7 @@
           "deck": "mini-08",
           "level": 4,
           "points": 1,
-          "order": 33
+          "order": 34
         }
       ],
       "question": {
@@ -30554,6 +30842,42 @@
       "mapped": true
     },
     {
+      "id": "M09-mini-story",
+      "kind": "rules",
+      "module": "M09",
+      "objective": "Geschichtenkarte",
+      "prerequisites": "",
+      "difficulty": 1,
+      "stage": "",
+      "editions": [
+        {
+          "deck": "mini-09",
+          "level": 1,
+          "order": 1
+        }
+      ],
+      "question": {
+        "de": "Wo ist die Krone?\nDer Wind hat die Krone fortgeweht!\nTurm – Er flitzt zum Burgtor. Immer gerade, niemals schräg.\nLäufer – Er folgt der goldenen Spur. Immer schräg, immer meine Farbe.\nDame – Sie entdeckt ein Funkeln am Bach. Ich kann, was Turm und Läufer können."
+      },
+      "answer": {
+        "de": "Da glitzert etwas!\nKönig – Er prüft den nächsten Stein. Ein kleiner Schritt, aber nur in Sicherheit.\nSpringer – Hinter dem Zaun liegt die Krone! Zwei gerade, eins zur Seite. Hüpf!\nBauer – Er bringt die Krone zum König. Gerade gehen, schräg schlagen. Immer vorwärts.\nJetzt kann das Fest beginnen!"
+      },
+      "explanation": {
+        "de": "Beim Schlagen nimmst du eine gegnerische Figur vom Brett und stellst deine auf ihren Platz."
+      },
+      "hints": [],
+      "visible": 0,
+      "options": [],
+      "front": [],
+      "back": [],
+      "source": "ChessClue · Wo ist die Krone?",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
       "id": "M09-mini-001",
       "kind": "diagram",
       "module": "M09",
@@ -30566,7 +30890,7 @@
           "deck": "mini-09",
           "level": 5,
           "points": 1,
-          "order": 1
+          "order": 2
         }
       ],
       "question": {
@@ -30681,7 +31005,7 @@
           "deck": "mini-09",
           "level": 5,
           "points": 3,
-          "order": 2
+          "order": 3
         }
       ],
       "question": {
@@ -30773,7 +31097,7 @@
           "deck": "mini-09",
           "level": 5,
           "points": 2,
-          "order": 3
+          "order": 4
         }
       ],
       "question": {
@@ -30872,7 +31196,7 @@
           "deck": "mini-09",
           "level": 5,
           "points": 4,
-          "order": 4
+          "order": 5
         }
       ],
       "question": {
@@ -30972,7 +31296,7 @@
           "deck": "mini-09",
           "level": 5,
           "points": 5,
-          "order": 5
+          "order": 6
         }
       ],
       "question": {
@@ -31051,7 +31375,7 @@
           "deck": "mini-09",
           "level": 5,
           "points": 1,
-          "order": 6
+          "order": 7
         }
       ],
       "question": {
@@ -31137,7 +31461,7 @@
           "deck": "mini-09",
           "level": 5,
           "points": 3,
-          "order": 7
+          "order": 8
         }
       ],
       "question": {
@@ -31212,7 +31536,7 @@
           "deck": "mini-09",
           "level": 5,
           "points": 2,
-          "order": 8
+          "order": 9
         }
       ],
       "question": {
@@ -31293,7 +31617,7 @@
           "deck": "mini-09",
           "level": 5,
           "points": 4,
-          "order": 9
+          "order": 10
         }
       ],
       "question": {
@@ -31385,7 +31709,7 @@
           "deck": "mini-09",
           "level": 5,
           "points": 5,
-          "order": 10
+          "order": 11
         }
       ],
       "question": {
@@ -31504,7 +31828,7 @@
           "deck": "mini-09",
           "level": 5,
           "points": 1,
-          "order": 11
+          "order": 12
         }
       ],
       "question": {
@@ -31614,7 +31938,7 @@
           "deck": "mini-09",
           "level": 5,
           "points": 3,
-          "order": 12
+          "order": 13
         }
       ],
       "question": {
@@ -31724,7 +32048,7 @@
           "deck": "mini-09",
           "level": 5,
           "points": 2,
-          "order": 13
+          "order": 14
         }
       ],
       "question": {
@@ -31803,7 +32127,7 @@
           "deck": "mini-09",
           "level": 5,
           "points": 4,
-          "order": 14
+          "order": 15
         }
       ],
       "question": {
@@ -31882,7 +32206,7 @@
           "deck": "mini-09",
           "level": 5,
           "points": 5,
-          "order": 15
+          "order": 16
         }
       ],
       "question": {
@@ -31976,7 +32300,7 @@
           "deck": "mini-09",
           "level": 5,
           "points": 1,
-          "order": 16
+          "order": 17
         }
       ],
       "question": {
@@ -32079,7 +32403,7 @@
           "deck": "mini-09",
           "level": 5,
           "points": 3,
-          "order": 17
+          "order": 18
         }
       ],
       "question": {
@@ -32165,7 +32489,7 @@
           "deck": "mini-09",
           "level": 5,
           "points": 2,
-          "order": 18
+          "order": 19
         }
       ],
       "question": {
@@ -32264,7 +32588,7 @@
           "deck": "mini-09",
           "level": 5,
           "points": 4,
-          "order": 19
+          "order": 20
         }
       ],
       "question": {
@@ -32323,7 +32647,7 @@
           "deck": "mini-09",
           "level": 5,
           "points": 5,
-          "order": 20
+          "order": 21
         }
       ],
       "question": {
@@ -32393,7 +32717,7 @@
           "deck": "mini-09",
           "level": 1,
           "points": 1,
-          "order": 21
+          "order": 22
         }
       ],
       "question": {
@@ -32429,7 +32753,7 @@
           "deck": "mini-09",
           "level": 5,
           "points": 1,
-          "order": 22
+          "order": 23
         }
       ],
       "question": {
@@ -32521,7 +32845,7 @@
           "deck": "mini-09",
           "level": 5,
           "points": 3,
-          "order": 23
+          "order": 24
         }
       ],
       "question": {
@@ -32610,7 +32934,7 @@
           "deck": "mini-09",
           "level": 5,
           "points": 2,
-          "order": 24
+          "order": 25
         }
       ],
       "question": {
@@ -32692,7 +33016,7 @@
           "deck": "mini-09",
           "level": 5,
           "points": 4,
-          "order": 25
+          "order": 26
         }
       ],
       "question": {
@@ -32766,7 +33090,7 @@
           "deck": "mini-09",
           "level": 5,
           "points": 5,
-          "order": 26
+          "order": 27
         }
       ],
       "question": {
@@ -32859,7 +33183,7 @@
           "deck": "mini-09",
           "level": 5,
           "points": 1,
-          "order": 27
+          "order": 28
         }
       ],
       "question": {
@@ -32946,7 +33270,7 @@
           "deck": "mini-09",
           "level": 5,
           "points": 3,
-          "order": 28
+          "order": 29
         }
       ],
       "question": {
@@ -33028,7 +33352,7 @@
           "deck": "mini-09",
           "level": 5,
           "points": 2,
-          "order": 29
+          "order": 30
         }
       ],
       "question": {
@@ -33104,7 +33428,7 @@
           "deck": "mini-09",
           "level": 5,
           "points": 4,
-          "order": 30
+          "order": 31
         }
       ],
       "question": {
@@ -33203,7 +33527,7 @@
           "deck": "mini-09",
           "level": 5,
           "points": 5,
-          "order": 31
+          "order": 32
         }
       ],
       "question": {
@@ -33296,7 +33620,7 @@
           "deck": "mini-09",
           "level": 5,
           "points": 1,
-          "order": 32
+          "order": 33
         }
       ],
       "question": {
@@ -33355,7 +33679,7 @@
           "deck": "mini-09",
           "level": 5,
           "points": 3,
-          "order": 33
+          "order": 34
         }
       ],
       "question": {
@@ -33437,7 +33761,7 @@
           "deck": "mini-09",
           "level": 5,
           "points": 2,
-          "order": 34
+          "order": 35
         }
       ],
       "question": {
@@ -33496,7 +33820,7 @@
           "deck": "mini-09",
           "level": 5,
           "points": 4,
-          "order": 35
+          "order": 36
         }
       ],
       "question": {
@@ -33566,7 +33890,7 @@
           "deck": "mini-09",
           "level": 5,
           "points": 5,
-          "order": 36
+          "order": 37
         }
       ],
       "question": {
@@ -33629,7 +33953,7 @@
           "deck": "mini-09",
           "level": 5,
           "points": 1,
-          "order": 37
+          "order": 38
         }
       ],
       "question": {
@@ -33703,7 +34027,7 @@
           "deck": "mini-09",
           "level": 5,
           "points": 1,
-          "order": 38
+          "order": 39
         }
       ],
       "question": {
@@ -33765,7 +34089,7 @@
           "deck": "mini-09",
           "level": 5,
           "points": 1,
-          "order": 39
+          "order": 40
         }
       ],
       "question": {
@@ -33858,7 +34182,7 @@
           "deck": "mini-09",
           "level": 5,
           "points": 1,
-          "order": 40
+          "order": 41
         }
       ],
       "question": {
@@ -33940,7 +34264,7 @@
           "deck": "mini-09",
           "level": 5,
           "points": 1,
-          "order": 41
+          "order": 42
         }
       ],
       "question": {
@@ -34044,6 +34368,42 @@
       "mapped": true
     },
     {
+      "id": "M10-mini-story",
+      "kind": "rules",
+      "module": "M10",
+      "objective": "Geschichtenkarte",
+      "prerequisites": "",
+      "difficulty": 1,
+      "stage": "",
+      "editions": [
+        {
+          "deck": "mini-10",
+          "level": 1,
+          "order": 1
+        }
+      ],
+      "question": {
+        "de": "Wo ist die Krone?\nDer Wind hat die Krone fortgeweht!\nTurm – Er flitzt zum Burgtor. Immer gerade, niemals schräg.\nLäufer – Er folgt der goldenen Spur. Immer schräg, immer meine Farbe.\nDame – Sie entdeckt ein Funkeln am Bach. Ich kann, was Turm und Läufer können."
+      },
+      "answer": {
+        "de": "Da glitzert etwas!\nKönig – Er prüft den nächsten Stein. Ein kleiner Schritt, aber nur in Sicherheit.\nSpringer – Hinter dem Zaun liegt die Krone! Zwei gerade, eins zur Seite. Hüpf!\nBauer – Er bringt die Krone zum König. Gerade gehen, schräg schlagen. Immer vorwärts.\nJetzt kann das Fest beginnen!"
+      },
+      "explanation": {
+        "de": "Beim Schlagen nimmst du eine gegnerische Figur vom Brett und stellst deine auf ihren Platz."
+      },
+      "hints": [],
+      "visible": 0,
+      "options": [],
+      "front": [],
+      "back": [],
+      "source": "ChessClue · Wo ist die Krone?",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
       "id": "M10-mini-001",
       "kind": "choice",
       "module": "M10",
@@ -34056,7 +34416,7 @@
           "deck": "mini-10",
           "level": 5,
           "points": 1,
-          "order": 1
+          "order": 2
         }
       ],
       "question": {
@@ -34119,7 +34479,7 @@
           "deck": "mini-10",
           "level": 5,
           "points": 3,
-          "order": 2
+          "order": 3
         }
       ],
       "question": {
@@ -34199,7 +34559,7 @@
           "deck": "mini-10",
           "level": 5,
           "points": 2,
-          "order": 3
+          "order": 4
         }
       ],
       "question": {
@@ -34292,7 +34652,7 @@
           "deck": "mini-10",
           "level": 5,
           "points": 4,
-          "order": 4
+          "order": 5
         }
       ],
       "question": {
@@ -34351,7 +34711,7 @@
           "deck": "mini-10",
           "level": 5,
           "points": 5,
-          "order": 5
+          "order": 6
         }
       ],
       "question": {
@@ -34458,7 +34818,7 @@
           "deck": "mini-10",
           "level": 5,
           "points": 1,
-          "order": 6
+          "order": 7
         }
       ],
       "question": {
@@ -34536,7 +34896,7 @@
           "deck": "mini-10",
           "level": 5,
           "points": 3,
-          "order": 7
+          "order": 8
         }
       ],
       "question": {
@@ -34625,7 +34985,7 @@
           "deck": "mini-10",
           "level": 5,
           "points": 2,
-          "order": 8
+          "order": 9
         }
       ],
       "question": {
@@ -34695,7 +35055,7 @@
           "deck": "mini-10",
           "level": 5,
           "points": 4,
-          "order": 9
+          "order": 10
         }
       ],
       "question": {
@@ -34787,7 +35147,7 @@
           "deck": "mini-10",
           "level": 5,
           "points": 5,
-          "order": 10
+          "order": 11
         }
       ],
       "question": {
@@ -34880,7 +35240,7 @@
           "deck": "mini-10",
           "level": 5,
           "points": 1,
-          "order": 11
+          "order": 12
         }
       ],
       "question": {
@@ -34959,7 +35319,7 @@
           "deck": "mini-10",
           "level": 5,
           "points": 3,
-          "order": 12
+          "order": 13
         }
       ],
       "question": {
@@ -35034,7 +35394,7 @@
           "deck": "mini-10",
           "level": 5,
           "points": 2,
-          "order": 13
+          "order": 14
         }
       ],
       "question": {
@@ -35121,7 +35481,7 @@
           "deck": "mini-10",
           "level": 5,
           "points": 4,
-          "order": 14
+          "order": 15
         }
       ],
       "question": {
@@ -35194,7 +35554,7 @@
           "deck": "mini-10",
           "level": 5,
           "points": 5,
-          "order": 15
+          "order": 16
         }
       ],
       "question": {
@@ -35266,7 +35626,7 @@
           "deck": "mini-10",
           "level": 5,
           "points": 1,
-          "order": 16
+          "order": 17
         }
       ],
       "question": {
@@ -35387,7 +35747,7 @@
           "deck": "mini-10",
           "level": 5,
           "points": 3,
-          "order": 17
+          "order": 18
         }
       ],
       "question": {
@@ -35467,7 +35827,7 @@
           "deck": "mini-10",
           "level": 5,
           "points": 2,
-          "order": 18
+          "order": 19
         }
       ],
       "question": {
@@ -35547,7 +35907,7 @@
           "deck": "mini-10",
           "level": 5,
           "points": 4,
-          "order": 19
+          "order": 20
         }
       ],
       "question": {
@@ -35646,7 +36006,7 @@
           "deck": "mini-10",
           "level": 5,
           "points": 5,
-          "order": 20
+          "order": 21
         }
       ],
       "question": {
@@ -35748,7 +36108,7 @@
           "deck": "mini-10",
           "level": 1,
           "points": 1,
-          "order": 21
+          "order": 22
         }
       ],
       "question": {
@@ -35784,7 +36144,7 @@
           "deck": "mini-10",
           "level": 5,
           "points": 1,
-          "order": 22
+          "order": 23
         }
       ],
       "question": {
@@ -35877,7 +36237,7 @@
           "deck": "mini-10",
           "level": 5,
           "points": 3,
-          "order": 23
+          "order": 24
         }
       ],
       "question": {
@@ -35953,7 +36313,7 @@
           "deck": "mini-10",
           "level": 5,
           "points": 2,
-          "order": 24
+          "order": 25
         }
       ],
       "question": {
@@ -36023,7 +36383,7 @@
           "deck": "mini-10",
           "level": 5,
           "points": 4,
-          "order": 25
+          "order": 26
         }
       ],
       "question": {
@@ -36124,7 +36484,7 @@
           "deck": "mini-10",
           "level": 5,
           "points": 5,
-          "order": 26
+          "order": 27
         }
       ],
       "question": {
@@ -36210,7 +36570,7 @@
           "deck": "mini-10",
           "level": 5,
           "points": 1,
-          "order": 27
+          "order": 28
         }
       ],
       "question": {
@@ -36346,7 +36706,7 @@
           "deck": "mini-10",
           "level": 5,
           "points": 3,
-          "order": 28
+          "order": 29
         }
       ],
       "question": {
@@ -36450,7 +36810,7 @@
           "deck": "mini-10",
           "level": 5,
           "points": 2,
-          "order": 29
+          "order": 30
         }
       ],
       "question": {
@@ -36542,7 +36902,7 @@
           "deck": "mini-10",
           "level": 5,
           "points": 4,
-          "order": 30
+          "order": 31
         }
       ],
       "question": {
@@ -36614,7 +36974,7 @@
           "deck": "mini-10",
           "level": 5,
           "points": 5,
-          "order": 31
+          "order": 32
         }
       ],
       "question": {
@@ -36698,7 +37058,7 @@
           "deck": "mini-10",
           "level": 5,
           "points": 1,
-          "order": 32
+          "order": 33
         }
       ],
       "question": {
@@ -36799,7 +37159,7 @@
           "deck": "mini-10",
           "level": 5,
           "points": 3,
-          "order": 33
+          "order": 34
         }
       ],
       "question": {
@@ -36881,7 +37241,7 @@
           "deck": "mini-10",
           "level": 5,
           "points": 2,
-          "order": 34
+          "order": 35
         }
       ],
       "question": {
@@ -36940,7 +37300,7 @@
           "deck": "mini-10",
           "level": 5,
           "points": 4,
-          "order": 35
+          "order": 36
         }
       ],
       "question": {
@@ -36999,7 +37359,7 @@
           "deck": "mini-10",
           "level": 5,
           "points": 5,
-          "order": 36
+          "order": 37
         }
       ],
       "question": {
@@ -37073,7 +37433,7 @@
           "deck": "mini-10",
           "level": 5,
           "points": 1,
-          "order": 37
+          "order": 38
         }
       ],
       "question": {
@@ -37136,7 +37496,7 @@
           "deck": "mini-10",
           "level": 5,
           "points": 1,
-          "order": 38
+          "order": 39
         }
       ],
       "question": {
@@ -37211,7 +37571,7 @@
           "deck": "mini-10",
           "level": 5,
           "points": 1,
-          "order": 39
+          "order": 40
         }
       ],
       "question": {
@@ -37312,7 +37672,7 @@
           "deck": "mini-10",
           "level": 5,
           "points": 1,
-          "order": 40
+          "order": 41
         }
       ],
       "question": {
@@ -37388,7 +37748,7 @@
           "deck": "mini-10",
           "level": 5,
           "points": 1,
-          "order": 41
+          "order": 42
         }
       ],
       "question": {

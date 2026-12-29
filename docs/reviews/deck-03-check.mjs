@@ -122,9 +122,11 @@ result(13, "c3", "c4");
 result(71, "c3", "d4");
 expectMove(72, "c3", "c5", false);
 result(72, "c3", "c4");
-expectMove(43, "d4", "e5", false);
-result(43, "d4", "c4");
-result(73, "d4", "e5");
+assert.ok(!board(43).isAttacked("d5", "b"));
+assert.ok(!board(73).isAttacked("d5", "b"));
+expectMove(43, "d5", "e5", false);
+result(43, "d5", "c5");
+result(73, "d5", "e5");
 targets(14, "a1", ["a2", "b1", "b2"]);
 expectMove(15, "d4", "c5", false);
 expectMove(15, "d4", "e5");
@@ -273,7 +275,8 @@ assert.deepEqual(
     .sort((a, b) => a - b),
 );
 assert.equal(exercises.length, 80);
-assert.equal(deck.filter((c) => c.kind === "rules").length, 1);
+assert.equal(deck.filter((c) => c.kind === "rules").length, 2);
+assert.deepEqual(deck.slice(0, 2).map((c) => c.objective), ["Regelkarte", "Geschichtenkarte"]);
 assert.equal(deck.filter((c) => c.kind === "creative").length, 1);
 assert.deepEqual(
   exercises.slice(-4).map((c) => c.id),

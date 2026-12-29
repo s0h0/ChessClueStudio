@@ -21,3 +21,7 @@ Die optionalen Werte `counting: fields` und `counting: steps` kennzeichnen Zähl
 Vier unabhängige KI-Prüfungen ohne kritische oder hohe Befunde. Nach Rückmeldung wurden die Zielziffern von den Pfeilspitzen weggerückt, die Farbzählung präzisiert, die Ausnahme für grüne Summen an tatsächlich vorhandene Zählfelder gebunden und die Zugnummerierung für andere Mehrfachpfeile und nicht orthogonale Wege erhalten. Die sechs Schrittreihen und die Sicht von Schwarz sind durch Regressionstests abgedeckt.
 
 34 gezielte Tests, 384 M01-Ansichten, deutsche PDF-Sichtprüfung und Vergleich mit 91f0db6. Neun Aufgaben geändert. Wegen der Abhängigkeiten ändern sich alle 32 M01-Prüffingerabdrücke. Keine neuen Studio-Befunde, keine Änderung der bisherigen Freigaben. Der separate Prüfstand für Academy, Muster und Quiz änderte sich nur im technischen Fingerabdruck für Modell, Sprachprüfung und SVG. Nach Sichtung wurde nur dieser Wert aktualisiert. Trainerfreigabe und Papierprobe bleiben offen.
+
+## Nachtrag zu 013 und den Zählfeldern
+
+Die Ziffern entfallen auf beiden Seiten der Lehrdiagramme. Brettkoordinaten und Zugfolgen in spielbaren Stellungen bleiben erhalten. Auf 013 bleibt der senkrechte Pfeil durchgehend blau und der waagerechte gestrichelt orange. Beide Sprachfassungen verwenden die zugehörigen Textfarben. Acht gezielte Tests prüfen unter anderem alle 32 Lehrdiagramme auf unerwünschte Beschriftungen. Beim Abgleich der technischen Referenz änderte sich nur die geprüfte SVG-Logik.

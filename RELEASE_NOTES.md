@@ -2,7 +2,7 @@
 
 ## M01 · Zählfelder
 
-Counting cards show dotted blue squares and plain numbers. Route diagrams skip the start, use a single green check and keep short arrows visible. Card 012 distinguishes working backward from checking the forward path.
+Teaching diagrams omit all count labels. Card 013 pairs blue and orange arrows with matching words. Route diagrams skip the start, use a single green check and keep short arrows visible. Card 012 distinguishes working backward from checking the forward path.
 
 ## M01 · Brett und Orientierung
 

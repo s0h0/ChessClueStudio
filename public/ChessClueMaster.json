@@ -1173,16 +1173,16 @@
         }
       ],
       "question": {
-        "de": "Eine Linie verläuft senkrecht. Welcher Pfeil zeigt eine Linie?",
-        "en": "A file runs vertically. Which arrow shows a file?"
+        "de": "Welcher Pfeil zeigt eine senkrechte Linie – der [focus|blaue] oder der [candidate|orangefarbene]?",
+        "en": "Which arrow shows a vertical file – the [focus|blue] one or the [candidate|orange] one?"
       },
       "answer": {
-        "de": "[solution|Der Pfeil links].",
-        "en": "[solution|The arrow on the left]."
+        "de": "Der [focus|blaue Pfeil] zeigt die Linie.",
+        "en": "The [focus|blue arrow] shows the file."
       },
       "explanation": {
-        "de": "Auf einer Linie liegen die Felder direkt übereinander.",
-        "en": "The squares of a file are directly above one another."
+        "de": "Der [focus|blaue Pfeil] zeigt nach oben. Der [candidate|orangefarbene Pfeil] zeigt nach rechts und markiert eine Reihe.",
+        "en": "The [focus|blue arrow] points up. The [candidate|orange arrow] points right along a rank."
       },
       "hints": [],
       "visible": 0,
@@ -1206,7 +1206,7 @@
               "from": "d3",
               "to": "h3",
               "shape": "arrow",
-              "role": "focus",
+              "role": "candidate",
               "stage": 0
             }
           ]
@@ -1224,7 +1224,14 @@
               "from": "b1",
               "to": "b8",
               "shape": "arrow",
-              "role": "solution",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "d3",
+              "to": "h3",
+              "shape": "arrow",
+              "role": "candidate",
               "stage": 4
             }
           ]

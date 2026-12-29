@@ -1,6 +1,6 @@
 # Brett und Orientierung · Karten 001–032
 
-Die Vorderseite zeigt nur die Aufgabe (Stufe 0). Die Rückseite zeigt die Auflösung (Stufe 4). Pfeile auf der Vorderseite sind ausschließlich Vergleichsbeispiele. Auf der Rückseite zählen die Ziffern die besuchten Felder. Bei Wegen zählt der Start nicht mit. Die Pfeile auf 012 zeigen den Hinweg.
+Die Vorderseite zeigt nur die Aufgabe (Stufe 0). Die Rückseite zeigt die Auflösung (Stufe 4). Pfeile auf der Vorderseite sind ausschließlich Vergleichsbeispiele. Auf beiden Seiten bleiben Felder und Pfeile ohne Zählziffern. Bei Wegen zählt der Start nicht mit. Die Pfeile auf 012 zeigen den Hinweg.
 
 | Darstellung | Farbe im Standarddesign | Bedeutung |
 |---|---|---|
@@ -44,7 +44,7 @@ Die Feldnamen in dieser Übersicht dienen der Redaktion. Auf den Karten erschein
 
 | Nr. | Aufgabe | Vorderseite | Rückseite |
 |---|---|---|---|
-| 013 | Eine Linie verläuft senkrecht. Welcher Pfeil zeigt eine Linie? | Blau · Pfeil b1→b8, d3→h3 | Violett · Pfeil b1→b8 |
+| 013 | Welcher Pfeil zeigt eine senkrechte Linie – der blaue oder der orangefarbene? | Blau · b1→b8, Orange · d3→h3 (gestrichelt) | Beide Pfeile bleiben sichtbar. Die Antwort greift ihre Farben auf. |
 | 014 | Welcher Pfeil zeigt eine waagerechte Reihe? | Blau · Pfeil a7→h7, f1→f5 | Violett · Pfeil a7→h7 |
 | 015 | Welcher gestrichelte Ring liegt auf derselben Linie wie der durchgezogene Kreis? | Blau · Kreis d3<br>Gelb · Ring d7, g3, b5, f6 | Blau · Kreis d3<br>Violett · Pfeil d3→d7<br>Grün · Rahmen d7 |
 | 016 | Zeige das Feld auf der Linie des Kreises und der Reihe des Rahmens. | Blau · Kreis c2<br>Anthrazit · Rahmen g6 | Blau · Kreis c2<br>Anthrazit · Rahmen g6<br>Blau · Pfeil c2→c6<br>Anthrazit · Pfeil g6→c6<br>Grün · Rahmen c6 |

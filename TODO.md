@@ -3,7 +3,7 @@
 ## M01 · Zählfelder
 
 - [x] Separate counting from move numbering on M01 diagrams.
-- [ ] Check the plain numerals and dotted borders on paper.
+- [ ] Check the two arrow colors and dotted borders on paper.
 
 ## M01 · Brett und Orientierung
 

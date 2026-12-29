@@ -19,7 +19,7 @@ function show(n: number, back = true, stage = 4) {
     />,
   );
 }
-it("keeps the eight dotted borders unnumbered until reveal", () => {
+it("keeps the eight dotted borders unnumbered on both sides", () => {
   for (const n of [1, 2]) {
     expect(card(n).answer.de).toBe("[correct|Acht] Felder.");
     for (const stage of [0, 4]) {
@@ -27,7 +27,7 @@ it("keeps the eight dotted borders unnumbered until reveal", () => {
       expect(front.match(/stroke-dasharray="\.01 \.145"/g)).toHaveLength(8);
       expect(front).not.toMatch(/<circle|<text/);
     }
-    expect(show(n).match(/<text/g)).toHaveLength(8);
+    expect(show(n)).not.toMatch(/<circle|<text/);
   }
 });
 it("counts visited squares only and draws one start circle and one check", () => {
@@ -50,7 +50,7 @@ it("counts visited squares only and draws one start circle and one check", () =>
     expect(svg).toContain('data-count-check="' + path.slice(-2) + '"');
     expect(card(n).back[0].marks[0].from).toBe(card(n).back[0].marks[1].from);
   }
-  expect(show(10)).toMatch(/>1<.*>2<.*>3</);
+  expect(show(10)).not.toContain("<text");
   expect(show(12, false)).not.toContain('data-from="e5"');
 });
 it("extends the single step shaft without changing chess arrow geometry", () => {
@@ -60,6 +60,7 @@ it("extends the single step shaft without changing chess arrow geometry", () => 
 it("retains move numbers on unrelated multi-arrow diagrams", () => {
   const board = structuredClone(card(11).back[0]);
   delete board.counting;
+  board.kind = "playable";
   const svg = renderToStaticMarkup(
     <Diagram board={board} palette={p.layout.palette} />,
   );
@@ -77,4 +78,28 @@ it("places the check away from the incoming vertical arrowhead", () => {
   expect(show(12)).toContain(
     'data-count-check="c4" transform="translate(2.74 4.74)"',
   );
+});
+
+it("never labels fields or arrows with counts on M01 diagrams", () => {
+  for (let n = 1; n <= 32; n++) {
+    for (const board of [...card(n).front, ...card(n).back]) {
+      const svg = renderToStaticMarkup(
+        <Diagram
+          board={{ ...board, coordinates: false }}
+          palette={p.layout.palette}
+        />,
+      );
+      expect(svg, String(n)).not.toContain("<text");
+    }
+  }
+});
+it("matches the two arrow colors on card 013 with both languages", () => {
+  for (const back of [false, true]) {
+    const svg = show(13, back);
+    expect(svg).toContain(p.layout.palette.focus);
+    expect(svg).toContain(p.layout.palette.candidate);
+    expect(svg).toContain('stroke-dasharray=".18 .09"');
+  }
+  expect(card(13).question.de).toContain("[focus|blaue]");
+  expect(card(13).question.en).toContain("[candidate|orange]");
 });

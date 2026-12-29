@@ -176,10 +176,6 @@ export function Diagram({
         const [x, y] = center(s, black);
         const target =
           steps && marks.some((m) => m.from === s && m.role === "correct");
-        // Keep the destination numeral out of the incoming arrowhead.
-        const [fromX, fromY] = target
-          ? center(arrows[arrows.length - 1].from, black)
-          : [x, y];
         return (
           <g key={i} data-count-square={s} transform={`translate(${x} ${y})`}>
             {!target && (
@@ -196,19 +192,6 @@ export function Diagram({
                 strokeDasharray=".01 .145"
               />
             )}
-            {stage === 4 &&
-              (steps || marks.some((m) => m.from === s && m.stage === 4)) && (
-                <text
-                  x={steps ? (fromX < x ? 0.235 : -0.235) : 0}
-                  y={steps ? (fromY < y ? 0.335 : -0.1) : 0.19}
-                  fontFamily="StudioTitle"
-                  fontSize={steps ? 0.34 : 0.52}
-                  textAnchor="middle"
-                  fill="#211f37"
-                >
-                  {i + 1}
-                </text>
-              )}
           </g>
         );
       })}
@@ -347,7 +330,7 @@ export function Diagram({
         if (steps && m.role === "correct") {
           const [x, y] = center(m.from, black);
           const [fromX, fromY] = center(arrows[arrows.length - 1].from, black);
-          // Keep the check clear of the incoming tip and the step numeral.
+          // Keep the check clear of the incoming tip.
           const checkX = x + (fromX > x ? -0.24 : 0.24);
           const checkY = y + (fromY > y ? -0.24 : 0.24);
           return (
@@ -363,16 +346,8 @@ export function Diagram({
             />
           );
         }
-        if (
-          m.role === "solution" &&
-          m.to &&
-          (steps ||
-            (b.kind === "teaching" &&
-              !counting &&
-              arrows.length === 1 &&
-              marks.some((t) => t.role === "correct" && t.from === m.to)))
-        )
-          return null;
+        // Only playable moves have sequence numbers. Teaching diagrams stay unnumbered.
+        if (b.kind === "teaching" && m.role === "solution" && m.to) return null;
         const arrow = !!m.to;
         const order = marks
           .slice(0, i + 1)

@@ -1,5 +1,9 @@
 # Release notes
 
+## Schach einfach lernen
+
+Die [Buchcover-Galerie](https://s0h0.github.io/ChessClueStudio/kdp/#schach-einfach-lernen) zeigt die Vorder- und Rückseite des Rätsel- und Spielhefts. Beide KI-Nachbildungen lassen sich einzeln als PNG herunterladen.
+
 ## Spielarten unter Lernen
 
 [Lernen](https://s0h0.github.io/ChessClueStudio/#learn) öffnet jetzt auch die [Entdeckerrunde](https://s0h0.github.io/ChessClueStudio/#learn/entdeckerrunde) und den [Einzelspieler](https://s0h0.github.io/ChessClueStudio/#learn/einzelspieler). „Card Battle online“ heißt jetzt [Mehrspieler](https://s0h0.github.io/ChessClueStudio/#spielen). Alle bestehenden Spiel- und Einladungslinks bleiben gültig.

@@ -4,6 +4,12 @@ Coordinated German cover drafts for the two presets already specified in [KDP_EX
 
 [Online cover gallery](https://s0h0.github.io/ChessClueStudio/kdp/) · [Files](../../public/kdp/) · [Review](../../docs/reviews/kdp-covers.md)
 
+## Schach einfach lernen
+
+The [gallery entry](https://s0h0.github.io/ChessClueStudio/kdp/#schach-einfach-lernen) uses two AI reproductions of the supplied cover references from the preview ZIP. [Front](../../public/kdp/spielheft/cover-front.png) and [back](../../public/kdp/spielheft/cover-back.png) are 1103 × 1426 px each. These standalone screen previews are independent of the Q1/A1 generator, its manifest and print specifications.
+
+## Q1 and A1
+
 | Edition | Title / subtitle | Trim | Assumed pages | Spine | Wrap including bleed |
 | --- | --- | --- | ---: | ---: | --- |
 | Q1 | Schach entdecken / Das Rätselbuch | 152.4 × 228.6 mm | 100 | 5.72008 mm | 316.87008 × 234.95 mm |

@@ -135,6 +135,8 @@
 
 ## KDP cover designs
 
+- [x] Add both preview images for [Schach einfach lernen](public/kdp/index.html#schach-einfach-lernen) to the gallery. Local tests omitted at the owner’s request.
+
 - [x] Design coordinated Q1 puzzle-book and A1 workbook fronts, backs and full paperback wraps; add editable inputs, 300 DPI artwork, source PDFs and a public [gallery](https://s0h0.github.io/ChessClueStudio/kdp/).
 - [x] Complete scoped geometry/artifact checks and independent product, production/architecture, UX and QA reviews. See [review record](docs/reviews/kdp-covers.md).
 - [ ] Confirm final interiors/page counts, author/ISBN, copy/rights and AI disclosure; regenerate against the final KDP template, complete colour approval, Previewer and physical proof.

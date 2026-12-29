@@ -1,3 +1,5 @@
+import { displayedMarks } from "../annotations";
+import { splitCopy } from "../legacyCopy";
 import { useEffect, useRef, useState } from "react";
 import { place, square } from "../board";
 import { Chess, type Square } from "chess.js";
@@ -195,12 +197,13 @@ export function Question({
     many = sets.includes(f);
   const first = card.front[0],
     second = card.front[1];
+  const copy = splitCopy(card.question[lang], lang);
   const prompt =
     role === "attack"
       ? "Deine Rolle · Wer gibt Schach?"
       : role === "defence"
         ? "Deine Rolle · Wehre das Schach ohne Königszug ab. Wähle Start und Ziel."
-        : card.question[lang];
+        : copy.question;
   const responses =
     f === "fact"
       ? card.options.map((o) => o.id)
@@ -272,6 +275,7 @@ export function Question({
     if (a.length >= (f === "team" && !role ? 3 : 2)) submit(v);
   }
   function render(b: Board, onSelect?: (s: string) => void, caption?: string) {
+    b = { ...b, marks: displayedMarks(b, done ? 4 : hint ? 1 : 0) };
     const description = [
       caption || t("Spielbrett", "Board"),
       b.orientation === "black"
@@ -357,7 +361,7 @@ export function Question({
         </div>
         <h2 tabIndex={-1} ref={heading}>
           <CardText
-            text={done ? card.question[lang] : prompt}
+            text={done ? copy.question : prompt}
             answers={solvedTerms}
           />
         </h2>
@@ -464,7 +468,7 @@ export function Question({
             )}
             {hint && (
               <p className="card-hint">
-                <CardText text={card.hints[0][lang]} />
+                <CardText text={copy.hints[0] ?? card.hints[0]?.[lang] ?? ""} />
               </p>
             )}
             {memory && !hidden && (

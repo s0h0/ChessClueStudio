@@ -1,5 +1,7 @@
 # Implementation backlog
 
+#38 · [Zeichenschlüssel und lokale Prüfung](docs/reviews/semantic-annotations.md). Offene Übersetzung vor Druck prüfen.
+
 #35 · [Navigation und Lernübersicht](docs/reviews/navigation.md). Referenzfreigabe offen.
 
 #51 · [Referenzprüfung](docs/reviews/reference.md) mit 40 Ansichten. Bildfreigabe im PR offen.

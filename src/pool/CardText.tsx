@@ -1,10 +1,10 @@
+import { splitCopy } from "../legacyCopy";
 import { label, sets, type Exercise, type Lang } from "./catalogue";
 
 const references =
   /\b(?:[a-h][1-8]|König|Dame|Turm|Läufer|Springer|Bauer|Bauern|Matt|Patt|Könige|king|queen|rook|bishop|knight|pawn|pawns|checkmate|stalemate)\b/giu;
 
-// Highlight only references already present in the copy. Never infer the
-// truth of a statement from its words (especially on true/false cards).
+// Answers are supplied only in the revealed state. Longest whole phrase wins.
 export function CardText({
   text,
   answers = [],
@@ -12,29 +12,39 @@ export function CardText({
   text: string;
   answers?: string[];
 }) {
-  const correct = new Set(answers.map((s) => s.toLowerCase()));
-  const parts = [];
+  const source = splitCopy(text).question;
+  const tokens = [
+    ...new Set(answers.map((x) => x.trim()).filter(Boolean)),
+  ].sort((a, b) => b.length - a.length);
+  const escaped = tokens.map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  const pattern = escaped.length
+    ? new RegExp(
+        "(?<![\\p{L}\\p{N}_])(" +
+          escaped.join("|") +
+          ")(?![\\p{L}\\p{N}_])|" +
+          references.source,
+        "giu",
+      )
+    : references;
   let at = 0;
-  for (const match of text.matchAll(references)) {
-    const word = match[0],
-      i = match.index;
-    parts.push(text.slice(at, i));
+  const parts = [];
+  for (const match of source.matchAll(pattern)) {
+    const i = match.index;
     parts.push(
+      source.slice(at, i),
       <span
         key={i}
-        className={
-          correct.has(word.toLowerCase()) ? "card-term right" : "card-term"
-        }
+        className={escaped.length && match[1] ? "card-term right" : "card-term"}
       >
-        {word}
+        {match[0]}
       </span>,
     );
-    at = i + word.length;
+    at = i + match[0].length;
   }
   return (
     <>
       {parts}
-      {text.slice(at)}
+      {source.slice(at)}
     </>
   );
 }

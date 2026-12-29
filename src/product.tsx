@@ -130,6 +130,7 @@ function Try() {
         <PlayBoard
           key={index}
           board={board}
+          stage={done ? 4 : 0}
           palette={palette}
           select={done ? undefined : choose}
         />

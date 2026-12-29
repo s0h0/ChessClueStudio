@@ -97,8 +97,8 @@ jobs:
           ENGINE: ${{ matrix.browser }}
         run: |
           node scripts/ci-pages.mjs check "$SITE"
+          command -v pdftoppm >/dev/null || sudo apt-get install -y poppler-utils
           npm run e2e -- --project="$ENGINE"
-          command -v pdfinfo >/dev/null || sudo apt-get install -y poppler-utils
           node scripts/check-proofs.mjs
 
       - uses: actions/upload-artifact@v5

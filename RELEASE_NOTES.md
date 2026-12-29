@@ -1,5 +1,7 @@
 # Release notes
 
+#38 · Getrennte Tippanzeige, mehrteilige Lösungswörter und Zeichenschlüssel für Brett und PDF.
+
 #35 · Lernen bündelt freie Übungen und Lernpfad. Card Battle online behält bestehende Raumlinks.
 
 #51 · Automatisierte Prüfungen für mobile Ansichten, Barrierefreiheit und Bildabweichungen.

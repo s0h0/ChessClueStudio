@@ -1,3 +1,4 @@
+import { displayedMarks, legend } from "./annotations";
 import {
   squares,
   originalLook,
@@ -61,6 +62,7 @@ export function Diagram({
   palette,
   style = originalLook,
   stage = 4,
+  opacity = {},
   x = 0,
   y = 0,
   size = 8,
@@ -72,6 +74,7 @@ export function Diagram({
   palette: Project["layout"]["palette"];
   style?: Appearance;
   stage?: number;
+  opacity?: Record<string, number>;
   x?: number;
   y?: number;
   size?: number;
@@ -86,7 +89,7 @@ export function Diagram({
   const black = b.orientation === "black",
     cells = squares(b.fen) || ".".repeat(64);
   const margins = b.coordinates && !select ? 0.65 : 0;
-  const marks = b.marks.filter((m) => m.stage <= stage);
+  const marks = displayedMarks(b, stage);
   return (
     <g
       transform={`translate(${x} ${y}) scale(${size / (8 + margins)}) translate(${margins} 0)`}
@@ -182,15 +185,7 @@ export function Diagram({
                   stroke={c}
                   strokeWidth=".1"
                   strokeLinejoin="round"
-                  strokeDasharray={
-                    m.role === "defense"
-                      ? ".08 .065"
-                      : m.role === "threat"
-                        ? ".24 .08"
-                        : m.role === "candidate"
-                          ? ".18 .09"
-                          : undefined
-                  }
+                  strokeDasharray={legend[m.role].dash}
                 />
                 <path
                   d="M0 0 L-.32 -.19 L-.32 .19Z"
@@ -228,7 +223,7 @@ export function Diagram({
                 r=".43"
                 stroke={c}
                 strokeWidth=".09"
-                strokeDasharray={m.role === "threat" ? ".14 .06" : undefined}
+                strokeDasharray={legend[m.role].dash}
                 fill={c}
                 fillOpacity=".1"
               />
@@ -240,7 +235,7 @@ export function Diagram({
                 height={m.role === "focus" ? ".83" : ".92"}
                 stroke={c}
                 strokeWidth=".08"
-                strokeDasharray={m.role === "threat" ? ".14 .06" : undefined}
+                strokeDasharray={legend[m.role].dash}
                 fill={c}
                 fillOpacity=".1"
               />
@@ -252,7 +247,11 @@ export function Diagram({
         if (p === ".") return null;
         const [u, v] = center(square(i), black);
         return (
-          <g key={"piece" + i} transform={`translate(${u - 0.5} ${v - 0.5})`}>
+          <g
+            key={"piece" + i}
+            opacity={opacity[square(i)]}
+            transform={`translate(${u - 0.5} ${v - 0.5})`}
+          >
             <Piece piece={p} variant={style.pieces} editor={!!select} />
           </g>
         );
@@ -263,17 +262,11 @@ export function Diagram({
           .slice(0, i + 1)
           .filter((x) => x.to && x.role === "solution").length;
         const symbol =
-          m.role === "correct"
-            ? "✓"
-            : m.role === "incorrect"
-              ? "×"
-              : m.role === "threat"
-                ? "!"
-                : m.role === "defense"
-                  ? "shield"
-                  : m.role === "solution" && arrow
-                    ? String(order)
-                    : "";
+          m.role === "solution"
+            ? arrow
+              ? String(order)
+              : "✓"
+            : legend[m.role].badge;
         if (!symbol) return null;
         const [u, v] = center(m.to || m.from, black);
         const slot = marks
@@ -291,7 +284,9 @@ export function Diagram({
               stroke="white"
               strokeWidth=".034"
             />
-            {symbol === "shield" ? (
+            {symbol === "dot" ? (
+              <circle r=".08" fill="white" />
+            ) : symbol === "shield" ? (
               <path
                 fill="white"
                 d="M-.11 -.1 L0 -.14 L.11 -.1 V0 Q.1 .08 0 .14 Q-.1 .08 -.11 0Z"

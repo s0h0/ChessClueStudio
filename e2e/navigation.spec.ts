@@ -116,3 +116,28 @@ test("legacy practice link cannot start a graded checkpoint", async ({
     )
     .toBeNull();
 });
+
+test("Lernen opens both existing rounds and returns to the learning page", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto("/#learn");
+  await page.locator(".learning-rounds").getByText("Entdeckerrunde").click();
+  await expect(page.locator(".pool-panel")).toContainText("Entdeckerrunde");
+  await page.getByRole("button", { name: "Runde starten" }).click();
+  await expect(page.locator(".pool-question")).toBeVisible();
+  await page.getByRole("button", { name: /Schließen/ }).click();
+  await expect(page).toHaveURL(/#learn$/);
+  await page.locator(".learning-rounds").getByText("Einzelspieler").click();
+  await expect(page.locator(".matchbar")).toContainText("Runde 1/5");
+  await page.getByRole("button", { name: "Beenden", exact: true }).click();
+  await expect(page).toHaveURL(/#learn$/);
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page
+    .locator("#sections")
+    .getByRole("link", { name: "Mehrspieler" })
+    .click();
+  await expect(
+    page.getByRole("button", { name: "Online spielen", exact: true }),
+  ).toBeVisible();
+});

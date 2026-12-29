@@ -578,7 +578,7 @@ export function Academy({
           </a>
           <a href="#spielen">
             <Gamepad2 />
-            {t("Card Battle online", "Card Battle online")}
+            {t("Mehrspieler", "Multiplayer")}
           </a>
         </nav>
         <strong className="learning-xp"><Star size={16} fill="#ffcc58" aria-hidden="true" />{xp} XP</strong>
@@ -810,7 +810,7 @@ export function Academy({
                 {" "}
                 <div className="destinations">
                   <a href="#spielen">
-                    <Gamepad2 /> Card Battle online
+                    <Gamepad2 /> {t("Mehrspieler", "Multiplayer")}
                   </a>
                   <a href="#regeln">
                     <BookOpen /> {t("Regeln", "Rules")}

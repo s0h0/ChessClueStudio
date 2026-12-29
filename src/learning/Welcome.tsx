@@ -7,6 +7,8 @@ import {
   Lock,
   MapPinned,
   Shapes,
+  Puzzle,
+  UserRound,
   Star,
   Flag,
   Trophy,
@@ -189,6 +191,24 @@ export function Welcome({
           </span>
           <ArrowRight />
         </button>
+      </div>
+      <div className="trail-actions learning-rounds">
+        <a href="#learn/entdeckerrunde">
+          <Puzzle />
+          <span>
+            <b>{t("Entdeckerrunde", "Discovery round")}</b>
+            <span>{t("Wähle ein Thema und sammle Punkte mit 5 oder 10 Aufgaben.", "Pick a topic and score points on 5 or 10 puzzles.")}</span>
+          </span>
+          <ArrowRight />
+        </a>
+        <a href="#learn/einzelspieler">
+          <UserRound />
+          <span>
+            <b>{t("Einzelspieler", "Single player")}</b>
+            <span>{t("Löse fünf Brettaufgaben. Jede Runde ist einen Punkt mehr wert.", "Solve five board puzzles. Each round is worth one more point.")}</span>
+          </span>
+          <ArrowRight />
+        </a>
       </div>
       <section
         className="trail-map"

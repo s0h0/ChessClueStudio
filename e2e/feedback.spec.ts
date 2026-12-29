@@ -1,10 +1,14 @@
 import { test, expect } from "@playwright/test";
+import { samples } from "../src/samples";
 test("card feedback follows card and language and clears on lock", async ({
   page,
 }, info) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.addInitScript(() =>
     Object.defineProperty(navigator, "clipboard", { value: undefined }),
+  );
+  await page.route("**/ChessClueMaster.json", (route) =>
+    route.fulfill({ json: samples() }),
   );
   await page.goto("/#modern");
   const box = page.getByRole("group", { name: "Karte bewerten" });
@@ -83,7 +87,7 @@ test("quiz and trial have separate feedback and explicit copy", async ({
     .locator("#probieren")
     .getByRole("button", { name: "Daumen hoch" })
     .click();
-  await page.getByRole("link", { name: "Card Battle online", exact: true }).click();
+  await page.getByRole("link", { name: "Mehrspieler", exact: true }).click();
   await page.getByText("Einzelspieler", { exact: true }).click();
   const arena = page.locator("#spielen");
   await arena.locator('[aria-label^="a1 "]').click();
@@ -115,7 +119,7 @@ test("Academy reset erases only Academy notes, not trial feedback", async ({
   await page.getByText("Fortschritt zurücksetzen").click();
   await page.locator("[data-mission]").first().click();
   await expect(down).toHaveAttribute("aria-pressed", "false");
-  await page.getByRole("link", { name: "Card Battle online", exact: true }).click();
+  await page.getByRole("link", { name: "Mehrspieler", exact: true }).click();
   await page.getByRole("link", { name: "Probekarten" }).click();
   await expect(up).toHaveAttribute("aria-pressed", "true");
   await trial.getByRole("button", { name: "Kommentar" }).click();

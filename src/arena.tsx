@@ -61,10 +61,15 @@ type Mode =
   | "live"
   | "finished"
   | "failed";
+const randomSeed = () => crypto.getRandomValues(new Uint8Array(1))[0] % 32;
+
 export function Arena({ welcome }: { welcome: ReactNode }) {
   const [hash, setHash] = useState(location.hash),
-    [mode, change] = useState<Mode>("menu"),
-    [seed, deal] = useState(0),
+    [mode, change] = useState<Mode>(() =>
+      hash === "#learn/entdeckerrunde" ? "discovery" :
+      hash === "#learn/einzelspieler" ? "solo" : "menu",
+    ),
+    [seed, deal] = useState(() => mode === "solo" ? soloSeed(randomSeed()) : 0),
     [index, next] = useState(0),
     [answers, setAnswers] = useState<string[]>([]),
     [other, remote] = useState<string[]>([]),
@@ -110,7 +115,12 @@ export function Arena({ welcome }: { welcome: ReactNode }) {
     show(false);
     disconnect(false);
   }
+  const fromLearning = hash === "#learn/entdeckerrunde" || hash === "#learn/einzelspieler";
   function exit() {
+    if (fromLearning) {
+      location.replace("#learn");
+      return;
+    }
     reset();
     change("menu");
     setHash("#spielen");
@@ -121,7 +131,7 @@ export function Arena({ welcome }: { welcome: ReactNode }) {
     const number =
       compare && rival
         ? rival.seed
-        : crypto.getRandomValues(new Uint8Array(1))[0] % 32;
+        : randomSeed();
     deal(live || compare ? number : soloSeed(number));
     if (!live) {
       change(compare ? "challenge" : "solo");
@@ -530,7 +540,8 @@ export function Arena({ welcome }: { welcome: ReactNode }) {
               deine Rundenergebnisse.
             </p>
             <LinkBox url={url} />
-            <button onClick={exit}>Neue Partie</button>
+            <button onClick={fromLearning ? () => start(false) : exit}>Neue Partie</button>
+            {fromLearning && <button onClick={exit}>Zurück zum Lernen</button>}
           </>
         )}
       </section>

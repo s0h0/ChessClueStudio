@@ -354,7 +354,7 @@ test("numbered lessons, hint clearance and illustrated choice explanation", asyn
 });
 test("menu, illustrated title bars and five piece sets", async ({ page }) => {
   await expect(
-    page.getByRole("link", { name: "Card Battle online", exact: true }),
+    page.getByRole("link", { name: "Mehrspieler", exact: true }),
   ).toHaveAttribute("href", "#spielen");
   await expect(
     page.getByRole("link", { name: "Regeln", exact: true }),
@@ -416,7 +416,7 @@ test("Studio switches between play and Academy with the editor intact", async ({
   const question = page.getByRole("textbox", { name: "Question", exact: true });
   await question.fill("Keep my unsaved question");
   const nav = page.locator("#sections");
-  await nav.getByText("Card Battle online", { exact: true }).click();
+  await nav.getByText("Mehrspieler", { exact: true }).click();
   await expect(page.locator(".hero")).toBeVisible();
   await page.getByText("Einzelspieler", { exact: true }).click();
   await expect(page.locator(".hero")).toHaveCount(0);

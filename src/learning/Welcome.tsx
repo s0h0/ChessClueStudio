@@ -49,7 +49,7 @@ export function Welcome() {
         </p>
       )}
       <a href="#learn/start">
-        {active !== undefined
+        {next >= 0 || active !== undefined
           ? "Weiterlernen"
           : stats.retry
             ? "Fehler wiederholen"

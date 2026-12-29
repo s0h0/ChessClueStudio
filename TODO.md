@@ -152,3 +152,7 @@ Card dimensions, manufacturer, artwork rights, authoritative dataset, print colo
 ## Betrieb der Online-Räume
 - [x] Synthetische Partie, Wiederholungsversuch, gemeinsamer Vorfall, freiwilliger Fehlerzähler und separate Reparaturaufgabe implementiert.
 - [ ] Cloudflare-Zugang, Datenschutzprüfung, Empfänger und Test auf zwei echten Mobilfunknetzen. Ersten echten Störungsfall bis zum Reparatur-PR nachverfolgen.
+
+## Public Suite
+- [x] Add a Suite landing page, collapsed management navigation, illustrated two-card walkthrough and German PDF.
+- [ ] Check the two sample cards with families and physical assistive devices. Revisit the walkthrough choices if the public sample positions change.

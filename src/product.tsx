@@ -1,3 +1,5 @@
+import { Practice } from "./Practice";
+import guide from "./ChessClue-Spielanleitung.pdf?url";
 import { FeedbackSession, CardFeedback } from "./feedback";
 import { lazy, Suspense } from "react";
 const Academy = lazy(() =>
@@ -173,6 +175,10 @@ function Rules() {
     <article id="regeln">
       <small>Spielanleitung · Testfassung</small>
       <h2>So spielt ihr ChessClue</h2>
+      <a className="cta" href={guide} download="ChessClue-Spielanleitung.pdf">
+        Anleitung herunterladen (PDF)
+      </a>
+      <Practice />
       <h3>Online spielen</h3>
       <p>
         „Online-Duell erstellen“ öffnet direkt die Lobby für bis zu zwölf

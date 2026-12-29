@@ -700,3 +700,28 @@ header .logo {
   flex-basis: 100%;
 }
 .pool-panel .retry-cards{margin-bottom:16px}
+#regeln #proberunde{display:grid;grid-template-columns:42% 1fr;align-items:center;margin:32px 0;padding:0;background:#f0ecfb;border:0;border-radius:28px;overflow:hidden}
+.practice-table{display:grid;place-items:center;align-self:stretch;background:radial-gradient(ellipse at center,#287e71,#124942);padding:36px 0}
+.practice-face{width:min(72%,265px);border-radius:5%;overflow:hidden;box-shadow:0 3px #d5cced,0 6px white,0 19px 30px #002b29a8;animation:turn-card .32s ease-out}
+.practice-face svg{display:block;width:100%;height:auto}
+@keyframes turn-card{from{transform:perspective(850px) rotateY(-80deg)}}
+@media(prefers-reduced-motion:reduce){.practice-face{animation:none}}
+.practice-copy{padding:7%;min-width:0}
+.practice-meta{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;color:#52318f}
+#proberunde h3{margin:18px 0;font-size:clamp(24px,3vw,34px);outline:none}
+.practice-note{border-left:3px solid #8463c3;padding-left:14px}
+.practice-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.practice-options button{width:100%;justify-content:center;padding:10px 6px}
+.practice-values{grid-template-columns:repeat(3,1fr)}
+.practice-reset,.practice-pass{padding:8px 0;background:none;color:#52318f;border:none;text-decoration:underline}
+.practice-pass{grid-column:1/-1}
+#proberunde [role=status]:not(:empty){margin-top:12px;font-weight:bold;color:#77350e}
+@media(max-width:750px){
+ #regeln #proberunde{grid-template-columns:1fr;scroll-margin:4px}
+ .practice-table{padding:15px 0 21px}
+ .practice-face{width:clamp(158px,23vh,195px)}
+ .practice-copy{padding:18px 5%;font-size:15px}
+ .practice-copy small{font-size:11px;letter-spacing:.06em}
+ #proberunde h3,.practice-copy p{margin:10px 0}
+ .practice-values button{font-size:13px}
+}

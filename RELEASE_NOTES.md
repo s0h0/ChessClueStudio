@@ -129,3 +129,6 @@ Record version, date, user-visible changes, fixes, known limitations and verific
 
 ## Online-Räume · Betriebsüberwachung
 Geplanter Live-Test über den Einladungslink bis zur Revanche. Automatischer Vorfall nach zwei Fehlern und getrennte Reparaturprüfung. Die freiwillige Meldung echter Geräte bleibt ohne konfigurierten Dienst ausgeschaltet. Siehe [Betrieb](docs/MONITORING.md).
+
+## ChessClue Suite
+The project URL opens the Suite. Expand Management & Admin to open Card Studio, or bookmark `#studio`. The German rules at `#regeln` include a printable PDF and a two-card walkthrough with scoring practice. Collapsing the menu is a navigation preference and grants no additional access control.

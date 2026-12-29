@@ -1,6 +1,40 @@
 # Deck 03 · So ziehen die Figuren
 
-## Erweiterung auf 60 Aufgaben
+## Erst verstehen, dann ziehen
+
+Stand vor der Überarbeitung war e02a153. Die Nummern in diesem Abschnitt zählen die 60 Aufgaben ohne Regel- und Fantasiekarte. [Deck 03 zum Durchblättern](../../public/Deck-03.pdf#page=3) · [Leitfaden](../COLOR_AND_HINT_CONCEPT.md#zugregeln-vor-der-ersten-anwendung).
+
+### Warum der erste Tipp nicht gereicht hat
+
+Der vorige Review prüfte Wortschatz, sichtbare Tipps und richtige Züge. Das Kind konnte auf der ersten Karte einfach dem Auftrag „gerade nach oben bis zum Rand“ folgen und d8 nennen. Dazu musste es nur Koordinaten lesen. Es konnte richtig antworten, ohne zu wissen, ob ein Turm auch schräg ziehen oder über einen Bauern springen darf. Auch der alte Test für die Zugregeln akzeptierte einen beliebigen nicht leeren Tipp. Beim König blieb offen, woran man ein unsicheres Feld erkennt. Vor dem Vergleich mit dem Springer fehlte die Sprungregel des Läufers.
+
+Für diesen Durchgang gelten Figuren und Felder aus Deck 01 und 02 als bekannt. Die Rückseite bleibt beim Prüfen der Voraussetzungen verdeckt. Für jede Figur gibt es zuerst eine Regel, eine einfache Entscheidung über ein einziges blau umrandetes Zielfeld und einen sichtbaren Tipp. Die Lösung zeigt den Weg. Bei einem Nein sieht man einen erlaubten Zug oder mehrere mögliche Wege. Die Punktzahl bleibt unabhängig von der Lernstufe.
+
+### Lernweg in tatsächlicher Reihenfolge
+
+| Figur | Erstes Ziel | Was sich danach ändert | Ohne Hilfe |
+|---|---|---|---|
+| Turm | 1 · d3 nach d8? Nein. Der eigene Bauer auf d6 stoppt den Turm vor ihm auf d5. | 2–4 · freier Weg, Abbiegen und alle Richtungen. 41–42 · eigener Bauer oder gegnerischer Läufer vor der Dame. | 57 · gerades Ziel vom schrägen unterscheiden |
+| Läufer | 6 · c1 nach h6? Ja, die Diagonale ist frei. | 7–9 · gerade oder schräg, Feldfarbe, Brettkante. 43 · eigener Springer vor gegnerischem Turm. | 57 · vom selben Start wie der Turm ein anderes Ziel finden |
+| Dame | 10 · d4 nach f5? Nein, das Ziel liegt neben der Diagonale. | 11–14 · acht Richtungen und Vergleich mit Turm und Läufer. 44 und 55 · selbst blockieren und Hindernisse erklären. | 60 · den versperrten Schlag begründen |
+| König | 15 · d4 nach e5? Ja, ein sicherer Schritt. | 16–19 · Ecke, Gefahr auf der c-Linie und Unterschied zur Dame. 36 · Figur an Nachbarfeldern erkennen. 54 · wann ein Schlag sicher ist. | 58 · einen Schritt vom Springersprung unterscheiden |
+| Springer | 20 · b1 nach c3? Ja, zwei Felder hoch und eins zur Seite. | 21–26 · L drehen, Pfeile vergleichen, über Bauern springen, Rand und Fußspuren, zwei Sprünge. 33, 45 und 52 · Hindernisse, Figurenvergleich und Schlagen am Ziel. | 58 · ein anders gedrehtes L finden |
+| Bauer | 27 · e3 nach e5? Nein, nur ein Schritt bis e4. | 28–30 · Schwarz, Rückweg und zwei einzelne Züge. 31–35 · Start, Weg und Zielfeld. 37–40 und 53 · ziehen, schlagen oder stehen bleiben. | 59 · schwarzer Bauernschlag und Doppelschritt |
+
+5 wiederholt nur die Figurennamen aus Deck 02. Die Fantasiekarte nach 30 hat keine vorgegebene Lösung. Auf 37 wird Schlagen als Wegnehmen und Ersetzen gezeigt. Auf 42 bleiben beim Angriff beide Figuren stehen. Das bereitet den Angriff auf den König in Deck 04 vor. 46–51 trennen die ungefähren Tauschwerte von den Spielpunkten. 52–55 greifen in den Quiz- und Wissensfragen konkrete Züge auf. 56 verbindet die drei bekannten Regeln für Bauer, Springer und Dame. Die Aufgaben 57–60 verlangen alle Teilantworten ohne Tipps. Sonderzüge, Schachabwehr und vollständige Partien gehören in spätere Lernschritte.
+
+### Nachweise und Grenzen
+
+47 Aufgaben wurden an Text, Stellung oder Lernstufe überarbeitet. Sechs Einstiege sind als Entdecken (P1) gekennzeichnet. Es folgen angeleitete Aufgaben, wechselnde Beispiele (P3), gemischte Aufgaben und vier Testkarten (P5). Insgesamt sind 40 Tipps sichtbar. IDs, Reihenfolge, 167 Übungssterne und beide Beilagen bleiben erhalten. Die übrigen neun Decks sind unverändert.
+
+- Sechs gezielte Fälle in tests/master-cards.test.ts bestanden. Der neue Test liest die tatsächliche Spielreihenfolge, prüft die Regel auf der Vorderseite, das einzelne Ziel, die Antwort und die erlaubten Wege mit chess.js. Zusätzliche Abhängigkeiten sichern die Reihenfolge von gemischten Aufgaben. Wortmuster ersetzen keine fachliche Prüfung.
+- Der [Zugtest](deck-03-check.mjs) prüfte die Bewegungsbedingungen auf 45 Ausgangsdiagrammen und ergänzend die beschriebenen Schlagbeispiele. Unterrichtsbretter sind Ausschnitte mit vereinfachten Stellungen. Die Prüfung umfasst keine vollständige Partierekonstruktion.
+- JSON und XML, öffentlicher Didaktiklauf und statische PDF-Prüfung bestanden. Im 34-seitigen A4-Druckmuster stimmen die Fragen, sichtbaren Tipps und Antworten mit den zugehörigen Rückseiten überein. Alle sechs Einstiegspaare wurden visuell durchgesehen. Der allgemeine Didaktiklauf allein belegt keine Zugkompetenz.
+- Vier unabhängige KI-Reviews zu Schach und Didaktik, Architektur, Bedienbarkeit und Qualität fanden keine kritischen oder hohen Risiken. Die Befunde zur Diagonale auf 10, zum ersten Pfeil auf 26, zu den Zwischenfeldern auf 44 und zur Reihenfolge gemischter Aufgaben wurden behoben. Die betroffenen Daten-, Reihenfolge- und Druckprüfungen liefen auf der Endfassung.
+
+**Mit Kindern noch zu erproben.** Nach einer Pause je Figur eine neue Stellung aufbauen. Das Kind zeigt einen erlaubten Zug, begründet ein verbotenes Ziel und probiert es nach dem Entfernen oder Versetzen einer Figur noch einmal. Für den Turm etwa den Bauern von d6 wegnehmen und erneut nach d8 fragen. Getrennt festhalten, was allein und was erst nach einem Tipp gelang. Der Vier-Karten-Test überprüft eine Auswahl. Trainerprüfung, Erprobung mit Kindern und Papierprobe stehen aus.
+
+## Frühere Fassung mit 60 Aufgaben
 
 Ausgangspunkt ist 57e9acc. Die 48 bisherigen Aufgaben behalten ihre IDs. Die neuen IDs 049–060 sind über das Deck verteilt. Die Nummern in der folgenden Tabelle zählen nur Aufgaben. Den 60 Aufgaben sind eine Regelkarte und die Fantasiekarte „Raketenstiefel“ beigefügt. Sie folgt nach 30 Aufgaben an Spielposition 31 und ist Karte 32 von 62 in der Studio-Ansicht. 39 Aufgaben haben einen sichtbaren Tipp. Mit der eigenen Idee sind 167 Übungssterne möglich.
 

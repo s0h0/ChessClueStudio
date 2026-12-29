@@ -17,6 +17,13 @@ Die [Redaktionsregeln](CONCEPT.md#redaktion-der-mini-decks) und die [Farblegende
 4. Greift den Begriff in einer anderen Stellung wieder auf. Trennt ähnliche Wörter wie Angriff und Schlag oder Schach und Matt. Erklärt auch Zeichen und Abkürzungen vor der ersten Anwendung. Führt im Test keine neuen Wörter ein.
 5. Haltet die erste Begegnung und die spätere Anwendung im Review fest. Nach einer Umstellung auch die betroffenen Folgekarten prüfen. Ein Glossar oder ein späterer Treffer in der Suche ersetzt die Erklärung auf der Karte nicht.
 
+### Zugregeln vor der ersten Anwendung
+
+1. Spielt aus Sicht eines Kindes mit genau den genannten Vorkenntnissen. Lasst die Lösung verdeckt. Schreibt für jede Aufgabe auf, was das Kind entscheiden muss. Welche frühere Erklärung oder welche Stelle auf der Vorderseite hilft dabei? Ein Tipp zum Ablesen der Koordinaten erklärt keine Zugregel.
+2. Beginnt jede Figur mit einer kurzen Regel und einer einfachen Frage zu einem Ziel. Das leere Zielfeld erhält als einziges Feld den blau gestrichelten Rahmen. Die Figur ist am Bild zu erkennen. Wechselt zwischen erlaubten und verbotenen Zielen. Bei mehreren Alternativen bekommen die Wahlfelder gelbe Rahmen.
+3. Zeigt bei einem Nein das Hindernis oder den Fehler und mindestens einen erlaubten Weg, sofern es einen gibt. Zeichnet keinen Lösungspfeil durch ein Hindernis. Stellt bei einem Schlag die schlagende Figur auf das Ziel und entfernt die geschlagene. Beim bloßen Angriff bleiben beide stehen.
+4. Ändert danach eine Bedingung, etwa die Richtung oder die Farbe der Figur auf dem Ziel. Fragt nach dem Grund. Prüft vor jeder gemischten Aufgabe auch die Regeln der anderen Figuren. Haltet im Review den Einstieg, das Gegenbeispiel und eine Aufgabe ohne Hilfe fest. Trennt dabei die Prüfung der Karten vom beobachteten Lernerfolg.
+
 ### Zuordnungen und gemischte Wiederholungen
 
 Plant für jedes Deck zum Lernziel passende Bildzuordnungen und Übungen ein, die mehrere bekannte Themen verbinden. Linke Bilder oder kleine Bretter tragen Zahlen, die Auswahl trägt Buchstaben. Jedes Paar muss ohne Farberkennung eindeutig sein. Auf der Rückseite bleiben Zahlen und Buchstaben erhalten. Die Paare stehen zusammen und die Lösung ist grün. Bei gleichem Wert werden Läufer und Springer zusammen gezeigt. Der Wert gilt für jede Figur einzeln. Der König ist unbezahlbar.

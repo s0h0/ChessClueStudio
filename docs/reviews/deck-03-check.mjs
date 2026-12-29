@@ -33,7 +33,12 @@ const sequence = (n, path) => {
   }
 };
 
-expectMove(1, "d3", "d8");
+expectMove(1, "d3", "d8", false);
+expectMove(1, "d3", "d6", false);
+expectMove(1, "d3", "d5");
+const free = board(1);
+assert.equal(free.remove("d6").type, "p");
+assert.ok(can(free, "d3", "d8"));
 expectMove(2, "c4", "g4"); expectMove(2, "c4", "f7", false);
 expectMove(3, "a1", "d4", false); sequence(3, [["a1", "a4"], ["a4", "d4"]]);
 for (const to of ["e8", "e1", "a5", "h5"]) expectMove(4, "e5", to);
@@ -42,6 +47,7 @@ expectMove(6, "d4", "b6"); expectMove(6, "d4", "d7", false);
 for (const m of moves(board(7), "a1")) assert.equal(new Chess().squareColor(m.to), "dark");
 for (const to of ["a8", "h7", "b1", "h1"]) expectMove(8, "e4", to);
 for (const to of ["d8", "g7"]) expectMove(9, "d4", to);
+expectMove(9, "d4", "f5", false);
 expectMove(10, "d4", "f5", false);
 expectMove(10, "d4", "f7", false); expectMove(10, "d4", "g7");
 const directions = new Set(moves(board(11), "d4").map((m) =>
@@ -51,14 +57,17 @@ expectMove(12, "a1", "h8", false);
 assert.equal(can(board(12, "w", card(12).front[1].fen), "a1", "h8"), true);
 expectMove(13, "d4", "e5"); expectMove(13, "d4", "f4", false);
 targets(14, "a1", ["a2", "b1", "b2"]);
-for (const to of ["c3", "c5", "e3", "e5"]) expectMove(15, "d4", to);
+expectMove(15, "d4", "c5", false);
+expectMove(15, "d4", "e5");
+assert.ok(board(15).isAttacked("c5", "b"));
+assert.ok(!board(15).isAttacked("e5", "b"));
 expectMove(16, "d4", "d7");
 assert.equal(can(board(16, "w", card(16).front[1].fen), "d4", "d7"), false);
 expectMove(17, "b1", "c3");
 expectMove(18, "d4", "f5"); expectMove(18, "d4", "f6", false);
 expectMove(19, "g1", "f3");
 targets(20, "a1", ["b3", "c2"]);
-expectMove(21, "e3", "e4"); expectMove(22, "c6", "c5", true, "b");
+expectMove(21, "e3", "e5", false); expectMove(21, "e3", "e4"); expectMove(22, "c6", "c5", true, "b");
 expectMove(23, "b4", "b3", false);
 sequence(24, [["g4", "g5"], ["g5", "g6"]]);
 targets(25, "d2", ["d3", "d4"]);
@@ -75,6 +84,22 @@ expectMove(34, "a1", "a5"); expectMove(34, "a1", "a7", false);
 assert.equal(moves(board(34), "a1").find((m) => m.to === "a5").captured, "b");
 assert.equal(card(34).front[0].fen, card(34).back[0].fen, "An attack leaves both pieces in place");
 for (const to of ["d2", "e3"]) expectMove(35, "c1", to, false);
+const diagonal = board(35);
+diagonal.remove("d2");
+assert.equal(moves(diagonal,"c1").find((m) => m.to === "e3").captured, "r");
+for (const [n, fen, from, to] of [
+  [41, "8/8/8/8/8/5p2/PPPPPPPP/6N1", "g1", "f3"],
+  [43, "8/8/8/4p3/3K4/8/8/8", "d4", "e5"],
+]) {
+  const b = new Chess(fen + " w - - 0 1", { skipValidation: true });
+  assert.equal(b.move({ from, to }).captured, "p");
+  assert.equal(b.fen().split(" ")[0], card(n).back[0].fen.split(" ")[0]);
+  b.undo();
+  if (n === 43) {
+    b.put({ type: "r", color: "b" }, "e8");
+    assert.ok(!can(b, from, to));
+  }
+}
 assert.ok(can(board(36), "d1", "d6"));
 for (const square of ["d2", "d3", "d4", "d5"]) {
   for (const colour of ["w", "b"]) {

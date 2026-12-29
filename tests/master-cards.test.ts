@@ -358,16 +358,100 @@ it("keeps all 32 Deck 02 exercises answerable and shows the solved position", ()
   expect(rows(32).join("/")).toBe(new Chess().fen().split(" ")[0]);
 });
 
-it("teaches new moves before testing them in Deck 03", () => {
-  const deck = parse(
+it("gives each new piece a visible rule and one reachable or blocked target in Deck 03", async () => {
+  const { deckCards } = await import("../src/order");
+  const project = parse(
     JSON.parse(readFileSync("public/ChessClueMaster.json", "utf8")),
-  ).cards.filter((c) => /^M03-mini-\d{3}$/.test(c.id));
+  );
+  const tasks = deckCards(project, "mini-03").filter((c) =>
+    /^M03-mini-\d{3}$/.test(c.id),
+  );
+  // Read only what a child can see before turning the card over.
+  const starts = [
+    ["r", "d3", /gerade/, /oben.*unten.*links.*rechts.*freie Felder/],
+    ["b", "c1", /schräg/, /Diagonale.*frei.*nicht springen/],
+    ["q", "d4", /gerade oder schräg/, /Turm.*Läufer.*frei.*springen/],
+    ["k", "d4", /einen Schritt/, /ein Feld gerade oder schräg.*sicher/],
+    ["n", "b1", /im L/, /zwei Felder.*eins zur Seite/],
+    ["p", "e3", /gerade vor/, /oben.*ein Feld.*frei/],
+  ] as const;
+  const intros = tasks.filter((c) => c.stage === "P1");
+  expect(intros).toHaveLength(starts.length);
+  for (const [i, [piece, from, rule, clue]] of starts.entries()) {
+    const c = intros[i];
+    expect(tasks.find((t) => t.objective === c.objective)?.id).toBe(c.id);
+    expect(c.question.de, c.id).toMatch(rule);
+    expect(c.question.de, c.id).toMatch(/blau.*\?$/);
+    expect(c.hints.slice(0, c.visible).map((h) => h.de).join(" "), c.id).toMatch(clue);
+    const [board] = c.front;
+    expect(board.marks).toEqual([
+      expect.objectContaining({ shape: "square", role: "focus" }),
+    ]);
+    const chess = new Chess(board.fen, { skipValidation: true });
+    const target = board.marks[0].from;
+    expect(chess.get(from)?.type).toBe(piece);
+    const legal = chess.moves({ square: from, verbose: true });
+    const reaches = legal.some((m) => m.to === target);
+    expect(c.answer.de).toContain(reaches ? "[correct|Ja]" : "[correct|Nein]");
+    const paths = c.back[0].marks.filter((m) => m.to);
+    expect(paths.length).toBeGreaterThan(0);
+    for (const m of paths) {
+      expect(legal.some((move) => move.from === m.from && move.to === m.to)).toBe(true);
+    }
+    if (reaches) expect(paths.map((m) => m.to)).toContain(target);
+  }
+  // Tasks can also require moves from another topic. Matching names (053)
+  // needs only Deck 02, while a footprint or an arrow already tests a move.
+  const requires = new Map<number, number[]>([
+    [9, [1, 5]], // queen combines rook and bishop
+    [50, [1, 5, 9]],
+    [15, [1, 13]], // unsafe square on rook file
+    [16, [9, 13]],
+    [52, [1, 5, 13]],
+    [49, [5, 13, 17]],
+    [51, [18]],
+    [59, [1, 5, 19]], // only the knight can jump
+    [56, [9, 13, 17]],
+    [26, [25]], // both squares must be clear
+    [30, [22, 29]],
+    [34, [29, 33]], // capture versus attack
+    [35, [5, 34]],
+    [57, [1, 5, 17]],
+    [41, [19, 29]],
+    [43, [15, 29]],
+    [60, [9, 17, 29]],
+    [45, [1, 5]],
+    [46, [13, 17]],
+    [47, [28, 30]],
+    [48, [35, 36, 44]],
+  ]);
+  const seen = new Set<number>();
+  for (const c of tasks) {
+    const id = Number(c.id.slice(-3));
+    for (const prior of requires.get(id) ?? [])
+      expect(seen.has(prior), c.id + " requires " + prior).toBe(true);
+    seen.add(id);
+  }
+  for (const id of requires.keys()) expect(seen.has(id)).toBe(true);
+  // The first pawn is an obstacle, not a lesson in pawn movement.
+  expect(intros[0].answer.de).toContain("[correct|Nein]");
+  expect(intros[0].explanation.de).toMatch(/nicht über .* springen/);
+});
+
+it("keeps the Deck 03 practice and final transfers consistent", async () => {
+  const { deckCards } = await import("../src/order");
+  const project = parse(
+    JSON.parse(readFileSync("public/ChessClueMaster.json", "utf8")),
+  );
+  const deck = deckCards(project, "mini-03").filter((c) =>
+    /^M03-mini-\d{3}$/.test(c.id),
+  );
   expect(deck).toHaveLength(60);
   const card = (n: number) =>
     deck.find((c) => c.id.endsWith("-" + String(n).padStart(3, "0")))!;
   expect(deck.slice(-4).map((c) => c.stage)).toEqual(["P5", "P5", "P5", "P5"]);
   expect(deck.filter((c) => c.visual?.type === "matching")).toHaveLength(6);
-  expect(deck.filter((c) => c.visible)).toHaveLength(39);
+  expect(deck.filter((c) => c.visible)).toHaveLength(40);
   expect(deck.slice(0, 56).reduce((s, c) => s + c.editions[0].points!, 1)).toBe(
     167,
   );
@@ -405,7 +489,7 @@ it("teaches new moves before testing them in Deck 03", () => {
   }
   for (const n of [
     1, 2, 3, 5, 7, 9, 13, 17, 18, 19, 21, 22, 23, 25, 26, 28, 29, 30, 33, 34,
-    35, 37, 38, 39, 40, 43, 49, 50, 51, 53, 54, 55, 56, 58,
+    35, 37, 38, 39, 40, 41, 43, 49, 50, 51, 53, 54, 55, 56, 58,
   ]) {
     const c = card(n);
     expect(

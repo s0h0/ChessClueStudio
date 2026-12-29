@@ -5161,8 +5161,8 @@
       "module": "M03",
       "objective": "Der Turm fährt gerade",
       "prerequisites": "",
-      "difficulty": 2,
-      "stage": "P2",
+      "difficulty": 1,
+      "stage": "P1",
       "editions": [
         {
           "deck": "mini-03",
@@ -5172,24 +5172,24 @@
         }
       ],
       "question": {
-        "de": "Zieh den Turm gerade nach oben bis zum Rand. Wo landet er?"
+        "de": "Der Turm zieht immer gerade. Kommt er aufs blau umrandete Feld?"
       },
       "answer": {
-        "de": "Der Turm landet auf [correct|d8]."
+        "de": "[correct|Nein], der Bauer steht im Weg."
       },
       "explanation": {
-        "de": "Er bleibt auf der d-Linie. Nur die Zahl ändert sich."
+        "de": "Der Turm kann nicht über andere Figuren springen. Vor dem eigenen Bauern kommt er höchstens bis d5."
       },
       "hints": [
         {
-          "de": "Ein Zug führt vom Startfeld zum Ziel. Lies unten den Buchstaben und links die Zahl ab."
+          "de": "Er zieht nach oben, unten, links oder rechts. Nur über freie Felder. Fahr den Weg mit dem Finger nach."
         }
       ],
       "visible": 1,
       "options": [],
       "front": [
         {
-          "fen": "8/8/8/8/8/3R4/8/8 w - - 0 1",
+          "fen": "8/8/3P4/8/8/3R4/8/8 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -5199,14 +5199,14 @@
               "stage": 0,
               "shape": "square",
               "role": "focus",
-              "from": "d3"
+              "from": "d8"
             }
           ]
         }
       ],
       "back": [
         {
-          "fen": "3R4/8/8/8/8/8/8/8 w - - 0 1",
+          "fen": "8/8/3P4/3R4/8/8/8/8 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -5222,19 +5222,25 @@
               "stage": 0,
               "role": "solution",
               "shape": "arrow",
-              "to": "d8",
+              "to": "d5",
               "from": "d3"
             },
             {
               "stage": 0,
               "shape": "square",
               "role": "correct",
-              "from": "d8"
+              "from": "d5"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "incorrect",
+              "from": "d6"
             }
           ]
         }
       ],
-      "source": "ChessClue · M03 · Spur",
+      "source": "ChessClue · M03 · Entscheide",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -5258,17 +5264,17 @@
         }
       ],
       "question": {
-        "de": "Welches gelb umrandete Feld erreicht der Turm in einem Zug?"
+        "de": "Jetzt ist der Weg frei. Welches gelbe Feld erreicht der Turm in einem Zug?"
       },
       "answer": {
         "de": "Er kann nach [correct|g4] ziehen."
       },
       "explanation": {
-        "de": "Der Turm bleibt in der vierten Reihe. Für f7 müsste er schräg ziehen."
+        "de": "Auf der vierten Reihe darf er bis h4 ziehen oder vorher anhalten. Nach f7 müsste er schräg ziehen."
       },
       "hints": [
         {
-          "de": "Der Turm darf gerade nach oben, unten, links oder rechts ziehen."
+          "de": "Ein Zug führt vom Startfeld zum Ziel. Bleib auf derselben Reihe oder Linie. Du darfst auch früher anhalten."
         }
       ],
       "visible": 1,
@@ -5356,13 +5362,13 @@
         }
       ],
       "question": {
-        "de": "Schafft es der Turm in einem Zug von a1 nach d4?"
+        "de": "Kann der Turm in einem Zug von a1 nach d4 ziehen?"
       },
       "answer": {
-        "de": "Er braucht [correct|zwei Züge]."
+        "de": "[correct|Nein], er braucht zwei Züge."
       },
       "explanation": {
-        "de": "Zieh zum Beispiel erst nach a4 und dann nach d4."
+        "de": "Zieh erst nach a4 und dann nach d4. Du kannst auch über d1 gehen."
       },
       "hints": [
         {
@@ -5445,7 +5451,7 @@
       "objective": "Der Turm fährt gerade",
       "prerequisites": "",
       "difficulty": 2,
-      "stage": "P2",
+      "stage": "P3",
       "editions": [
         {
           "deck": "mini-03",
@@ -5455,13 +5461,13 @@
         }
       ],
       "question": {
-        "de": "Zeig alle Richtungen, in die der Turm ziehen kann. Wie viele sind es?"
+        "de": "Zeig alle Richtungen, in die der Turm von hier aus ziehen kann. Wie viele sind es?"
       },
       "answer": {
         "de": "Es sind [correct|vier Richtungen]."
       },
       "explanation": {
-        "de": "Er kann nach oben, unten, links und rechts ziehen."
+        "de": "Nach oben, unten, links und rechts. Auf jedem freien Feld unterwegs darf der Turm anhalten."
       },
       "hints": [],
       "visible": 0,
@@ -5642,8 +5648,8 @@
       "module": "M03",
       "objective": "Der Läufer zieht schräg",
       "prerequisites": "",
-      "difficulty": 2,
-      "stage": "P2",
+      "difficulty": 1,
+      "stage": "P1",
       "editions": [
         {
           "deck": "mini-03",
@@ -5653,17 +5659,17 @@
         }
       ],
       "question": {
-        "de": "Zieh den Läufer schräg nach rechts oben bis zum Rand. Wo hält er an?"
+        "de": "Der Läufer zieht schräg. Kommt er aufs blau umrandete Feld?"
       },
       "answer": {
-        "de": "Der Läufer kommt bis [correct|h6]."
+        "de": "[correct|Ja], er kommt bis h6."
       },
       "explanation": {
-        "de": "Die Felder auf seinem Weg bilden eine Diagonale. Sie sind alle dunkel."
+        "de": "Von c1 geht es über d2, e3, f4 und g5 nach h6. Alle Felder auf dieser Diagonale sind dunkel."
       },
       "hints": [
         {
-          "de": "Geh immer ein Feld schräg weiter. Die Felder berühren sich nur an einer Ecke."
+          "de": "Fahr von Ecke zu Ecke. Du darfst so weit ziehen, wie die Diagonale frei ist. Der Läufer kann nicht springen."
         }
       ],
       "visible": 1,
@@ -5680,7 +5686,7 @@
               "stage": 0,
               "shape": "square",
               "role": "focus",
-              "from": "c1"
+              "from": "h6"
             }
           ]
         }
@@ -5715,7 +5721,7 @@
           ]
         }
       ],
-      "source": "ChessClue · M03 · Spur",
+      "source": "ChessClue · M03 · Entscheide",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -5739,13 +5745,13 @@
         }
       ],
       "question": {
-        "de": "Auf welches gelb umrandete Feld kann der Läufer ziehen?"
+        "de": "Welches gelbe Feld erreicht der Läufer in einem Zug?"
       },
       "answer": {
         "de": "Er erreicht [correct|b6]."
       },
       "explanation": {
-        "de": "Von d4 geht es über c5 nach b6. Das Feld d7 liegt gerade über dem Läufer."
+        "de": "Über c5 kommt er nach b6. Nach d7 müsste er gerade ziehen. Das darf ein Läufer nicht."
       },
       "hints": [],
       "visible": 0,
@@ -5839,7 +5845,7 @@
         "de": "Er bleibt immer auf [correct|dunklen Feldern]."
       },
       "explanation": {
-        "de": "Erst zieht er nach d4, dann nach b6. Auch beim Richtungswechsel bleibt er auf dunklen Feldern."
+        "de": "Auch wenn er nach d4 und dann nach b6 zieht, bleibt er auf dunklen Feldern. Ein Läufer auf einem hellen Feld bleibt immer auf hellen Feldern."
       },
       "hints": [
         {
@@ -5916,7 +5922,7 @@
       "objective": "Der Läufer zieht schräg",
       "prerequisites": "",
       "difficulty": 2,
-      "stage": "P2",
+      "stage": "P3",
       "editions": [
         {
           "deck": "mini-03",
@@ -5932,7 +5938,7 @@
         "de": "Du erreichst [correct|a8, h7, b1 und h1]."
       },
       "explanation": {
-        "de": "Zwei Wege enden genau in einer Ecke. Die anderen beiden treffen vorher auf den Rand."
+        "de": "Nur a8 und h1 sind Ecken. Auch auf den beiden kürzeren Wegen geht es immer schräg weiter."
       },
       "hints": [
         {
@@ -6040,8 +6046,8 @@
       "module": "M03",
       "objective": "Die Dame verbindet zwei Wege",
       "prerequisites": "",
-      "difficulty": 2,
-      "stage": "P2",
+      "difficulty": 1,
+      "stage": "P1",
       "editions": [
         {
           "deck": "mini-03",
@@ -6051,17 +6057,17 @@
         }
       ],
       "question": {
-        "de": "Zeig, wie die Dame einmal wie ein Turm und einmal wie ein Läufer zieht."
+        "de": "Die Dame zieht gerade oder schräg. Kommt sie in einem Zug aufs blaue Feld?"
       },
       "answer": {
-        "de": "Zum Beispiel [correct|d8 und g7]."
+        "de": "[correct|Nein], f5 liegt neben der Diagonale."
       },
       "explanation": {
-        "de": "Nach d8 zieht sie gerade wie ein Turm, nach g7 schräg wie ein Läufer."
+        "de": "Schräg nach rechts oben geht es über e5 und f6 nach g7. Auch auf der Reihe und der Linie der Dame liegt f5 nicht."
       },
       "hints": [
         {
-          "de": "Zieh einmal gerade und einmal schräg. Starte beide Male auf d4."
+          "de": "Sie zieht wie ein Turm oder ein Läufer, so weit der Weg frei ist. Sie darf weder abbiegen noch springen."
         }
       ],
       "visible": 1,
@@ -6078,7 +6084,7 @@
               "stage": 0,
               "shape": "square",
               "role": "focus",
-              "from": "d4"
+              "from": "f5"
             }
           ]
         }
@@ -6122,11 +6128,17 @@
               "shape": "square",
               "role": "correct",
               "from": "g7"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "incorrect",
+              "from": "f5"
             }
           ]
         }
       ],
-      "source": "ChessClue · M03 · Mach vor",
+      "source": "ChessClue · M03 · Entscheide",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -6150,13 +6162,13 @@
         }
       ],
       "question": {
-        "de": "Nur eines der drei gelb umrandeten Felder erreicht die Dame in einem Zug. Welches?"
+        "de": "Nur eines der drei gelben Felder erreicht die Dame in einem Zug. Welches?"
       },
       "answer": {
         "de": "Die Dame erreicht [correct|g7]."
       },
       "explanation": {
-        "de": "Auf der Diagonale geht es über e5 und f6 nach g7."
+        "de": "Von d4 führt die Diagonale über e5 und f6 nach g7. Die anderen beiden Felder liegen neben der Diagonale."
       },
       "hints": [],
       "visible": 0,
@@ -6240,7 +6252,7 @@
       "objective": "Die Dame verbindet zwei Wege",
       "prerequisites": "",
       "difficulty": 2,
-      "stage": "P2",
+      "stage": "P3",
       "editions": [
         {
           "deck": "mini-03",
@@ -6256,7 +6268,7 @@
         "de": "Sie hat [correct|acht Richtungen] zur Wahl."
       },
       "explanation": {
-        "de": "Vier Wege führen geradeaus und vier schräg."
+        "de": "Vier Wege führen gerade und vier schräg bis zum Rand. In jedem Zug wählt die Dame nur einen Weg."
       },
       "hints": [
         {
@@ -6417,7 +6429,7 @@
       "objective": "Die Dame verbindet zwei Wege",
       "prerequisites": "",
       "difficulty": 2,
-      "stage": "P2",
+      "stage": "P3",
       "editions": [
         {
           "deck": "mini-03",
@@ -6620,8 +6632,8 @@
       "module": "M03",
       "objective": "Der König geht einen Schritt",
       "prerequisites": "",
-      "difficulty": 2,
-      "stage": "P2",
+      "difficulty": 1,
+      "stage": "P1",
       "editions": [
         {
           "deck": "mini-03",
@@ -6631,17 +6643,17 @@
         }
       ],
       "question": {
-        "de": "Welches gelb umrandete Feld erreicht der König mit einem Schritt?"
+        "de": "Der König geht einen Schritt. Darf er aufs blau umrandete Feld?"
       },
       "answer": {
-        "de": "Er kann nach [correct|e5] gehen."
+        "de": "[correct|Ja], er darf nach e5."
       },
       "explanation": {
-        "de": "Das Feld e5 liegt gleich schräg neben ihm. Bis f4 wären es zwei Schritte."
+        "de": "Ein Schritt schräg reicht. Auf einem leeren Brett hat der König in der Mitte acht Ziele."
       },
       "hints": [
         {
-          "de": "Der König geht nur ein Feld. Er darf sich dabei nicht in Gefahr bringen."
+          "de": "Er darf ein Feld gerade oder schräg gehen. Das Ziel muss sicher sein. Hier ist er allein."
         }
       ],
       "visible": 1,
@@ -6658,19 +6670,7 @@
               "stage": 0,
               "shape": "square",
               "role": "focus",
-              "from": "d4"
-            },
-            {
-              "stage": 0,
-              "shape": "square",
-              "role": "candidate",
               "from": "e5"
-            },
-            {
-              "stage": 0,
-              "shape": "square",
-              "role": "candidate",
-              "from": "f4"
             }
           ]
         }
@@ -6705,7 +6705,7 @@
           ]
         }
       ],
-      "source": "ChessClue · M03 · Zeige",
+      "source": "ChessClue · M03 · Entscheide",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -6729,13 +6729,13 @@
         }
       ],
       "question": {
-        "de": "Wie viele Felder liegen direkt neben dem König in der Ecke?"
+        "de": "Der König steht in der Ecke. Wie viele Felder kann er in einem Zug erreichen?"
       },
       "answer": {
         "de": "Er hat [correct|drei Nachbarfelder]."
       },
       "explanation": {
-        "de": "Auch das Feld schräg daneben zählt. Alle Felder, die den Platz des Königs berühren, heißen Nachbarfelder."
+        "de": "Er kann nach oben, nach rechts oder schräg nach rechts oben gehen. Das sind seine drei Nachbarfelder."
       },
       "hints": [],
       "visible": 0,
@@ -6816,24 +6816,24 @@
         }
       ],
       "question": {
-        "de": "Leg je ein Plättchen auf die vier Felder, die schräg neben dem König liegen."
+        "de": "Auf welchem gelben Feld ist der weiße König sicher?"
       },
       "answer": {
-        "de": "Die Plättchen liegen auf [correct|c3, c5, e3 und e5]."
+        "de": "Auf [correct|e5] ist er sicher."
       },
       "explanation": {
-        "de": "Jedes dieser Felder berührt d4 nur an einer Ecke."
+        "de": "Der Turm erreicht c5 auf der c-Linie. Deshalb darf der König dort nicht hin. Auf e5 ist er außer Reichweite."
       },
       "hints": [
         {
-          "de": "Schau dir die vier Ecken des blauen Rahmens an."
+          "de": "Der König darf nie auf ein Feld ziehen, das eine gegnerische Figur bedroht. Folge dem schwarzen Turm nach unten."
         }
       ],
       "visible": 1,
       "options": [],
       "front": [
         {
-          "fen": "8/8/8/8/3K4/8/8/8 w - - 0 1",
+          "fen": "2r5/8/8/8/3K4/8/8/8 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -6844,13 +6844,25 @@
               "shape": "square",
               "role": "focus",
               "from": "d4"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "candidate",
+              "from": "c5"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "candidate",
+              "from": "e5"
             }
           ]
         }
       ],
       "back": [
         {
-          "fen": "8/8/8/8/3K4/8/8/8 w - - 0 1",
+          "fen": "2r5/8/8/4K3/8/8/8/8 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -6864,27 +6876,29 @@
             },
             {
               "stage": 0,
-              "shape": "square",
-              "role": "correct",
-              "from": "c3"
-            },
-            {
-              "stage": 0,
-              "shape": "square",
-              "role": "correct",
-              "from": "c5"
-            },
-            {
-              "stage": 0,
-              "shape": "square",
-              "role": "correct",
-              "from": "e3"
+              "role": "solution",
+              "shape": "arrow",
+              "to": "e5",
+              "from": "d4"
             },
             {
               "stage": 0,
               "shape": "square",
               "role": "correct",
               "from": "e5"
+            },
+            {
+              "stage": 0,
+              "role": "threat",
+              "shape": "arrow",
+              "to": "c5",
+              "from": "c8"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "incorrect",
+              "from": "c5"
             }
           ]
         }
@@ -6903,7 +6917,7 @@
       "objective": "Der König geht einen Schritt",
       "prerequisites": "",
       "difficulty": 2,
-      "stage": "P2",
+      "stage": "P3",
       "editions": [
         {
           "deck": "mini-03",
@@ -7102,8 +7116,8 @@
       "module": "M03",
       "objective": "Der Springer springt",
       "prerequisites": "",
-      "difficulty": 2,
-      "stage": "P2",
+      "difficulty": 1,
+      "stage": "P1",
       "editions": [
         {
           "deck": "mini-03",
@@ -7113,17 +7127,17 @@
         }
       ],
       "question": {
-        "de": "Der Springer hüpft zwei Felder nach oben und eins nach rechts. Wo landet er?"
+        "de": "Der Springer springt im L. Landet er mit einem Sprung auf dem blauen Feld?"
       },
       "answer": {
-        "de": "Er landet auf [correct|c3]."
+        "de": "[correct|Ja], er landet auf c3."
       },
       "explanation": {
-        "de": "Das ganze L zählt als ein Sprung. Der Springer hält unterwegs nirgends an."
+        "de": "Von b1 sind es zwei Felder nach oben und eins nach rechts. Das ganze L zählt als ein Sprung."
       },
       "hints": [
         {
-          "de": "Zeichne mit dem Finger ein L. Fang auf b1 an."
+          "de": "Geh zwei Felder gerade und dann eins zur Seite. Zeichne das L mit dem Finger nach."
         }
       ],
       "visible": 1,
@@ -7140,7 +7154,7 @@
               "stage": 0,
               "shape": "square",
               "role": "focus",
-              "from": "b1"
+              "from": "c3"
             }
           ]
         }
@@ -7175,7 +7189,7 @@
           ]
         }
       ],
-      "source": "ChessClue · M03 · Spur",
+      "source": "ChessClue · M03 · Entscheide",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -7209,7 +7223,7 @@
       },
       "hints": [
         {
-          "de": "Das L darf auch liegen. Geh zwei Felder zur Seite und eins nach oben."
+          "de": "Du darfst das L drehen. Probier zwei Felder nach rechts und eins nach oben."
         }
       ],
       "visible": 1,
@@ -7407,17 +7421,17 @@
         }
       ],
       "question": {
-        "de": "Die Bauern stehen dicht an dicht. Kommt der Springer trotzdem nach f3?"
+        "de": "Kann der Springer über die Bauern nach f3 springen?"
       },
       "answer": {
         "de": "[correct|Ja], er springt über die Bauern."
       },
       "explanation": {
-        "de": "Auf f3 ist Platz. Die drei Bauern bleiben einfach stehen."
+        "de": "Auf f3 ist Platz. Die drei Bauern bleiben stehen. Auf einer eigenen Figur darf der Springer nicht landen."
       },
       "hints": [
         {
-          "de": "Beim Springer zählt, wo er landet. Schau dir das Zielfeld an."
+          "de": "Der Springer darf über Figuren hüpfen. Prüfe, ob dein L auf einem freien Feld endet."
         }
       ],
       "visible": 1,
@@ -7489,7 +7503,7 @@
       "objective": "Der Springer springt",
       "prerequisites": "",
       "difficulty": 2,
-      "stage": "P2",
+      "stage": "P3",
       "editions": [
         {
           "deck": "mini-03",
@@ -7505,7 +7519,7 @@
         "de": "Er kann nach [correct|b3 oder c2] springen."
       },
       "explanation": {
-        "de": "Probier das L einmal nach oben und einmal nach rechts. Alle anderen Sprünge führen vom Brett."
+        "de": "Dreh das L einmal nach oben und einmal nach rechts. Die anderen Sprünge würden über den Brettrand führen."
       },
       "hints": [],
       "visible": 0,
@@ -7664,7 +7678,7 @@
         }
       ],
       "question": {
-        "de": "Welche Spur führt nach d5? Folge jedem Pfeil und spring noch einmal."
+        "de": "Jeder Springer folgt seinem Pfeil. Welcher kommt mit dem nächsten Sprung nach d5?"
       },
       "answer": {
         "de": "Der Springer von [correct|d1] schafft es."
@@ -7674,7 +7688,7 @@
       },
       "hints": [
         {
-          "de": "Starte für den zweiten Sprung jeweils an der Pfeilspitze."
+          "de": "Setz den Finger auf jede Pfeilspitze und probiere von dort ein neues L."
         }
       ],
       "visible": 1,
@@ -7785,8 +7799,8 @@
       "module": "M03",
       "objective": "Bauern laufen vorwärts",
       "prerequisites": "",
-      "difficulty": 2,
-      "stage": "P2",
+      "difficulty": 1,
+      "stage": "P1",
       "editions": [
         {
           "deck": "mini-03",
@@ -7796,17 +7810,17 @@
         }
       ],
       "question": {
-        "de": "Der weiße Bauer geht einen Schritt vor. Wo steht er jetzt?"
+        "de": "Der weiße Bauer geht gerade vor. Kommt er in einem Zug aufs blaue Feld?"
       },
       "answer": {
-        "de": "Jetzt steht er auf [correct|e4]."
+        "de": "[correct|Nein], er kommt nur bis e4."
       },
       "explanation": {
-        "de": "Er bleibt auf der e-Linie. Aus der 3 wird eine 4."
+        "de": "Von e3 geht es genau ein Feld nach oben. Erst im nächsten Zug könnte der Bauer e5 erreichen."
       },
       "hints": [
         {
-          "de": "Weiß zieht im Bild nach oben. Bauern gehen gerade vorwärts."
+          "de": "Weiß zieht hier nach oben. Dieser Bauer ist schon losgelaufen. Er darf nur noch ein Feld vor, wenn es frei ist."
         }
       ],
       "visible": 1,
@@ -7823,7 +7837,7 @@
               "stage": 0,
               "shape": "square",
               "role": "focus",
-              "from": "e3"
+              "from": "e5"
             }
           ]
         }
@@ -7854,11 +7868,17 @@
               "shape": "square",
               "role": "correct",
               "from": "e4"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "incorrect",
+              "from": "e5"
             }
           ]
         }
       ],
-      "source": "ChessClue · M03 · Zeige",
+      "source": "ChessClue · M03 · Entscheide",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -7882,7 +7902,7 @@
         }
       ],
       "question": {
-        "de": "Der schwarze Bauer zieht von c6 ein Feld vor. Wo landet er?"
+        "de": "Jetzt zieht Schwarz. Zeig, wo der Bauer von c6 nach einem Schritt steht."
       },
       "answer": {
         "de": "Er zieht nach [correct|c5]."
@@ -7892,7 +7912,7 @@
       },
       "hints": [
         {
-          "de": "Für Schwarz geht es im Bild nach unten."
+          "de": "Schwarze Bauern ziehen im Bild nach unten. Auch vor ihnen muss das Feld frei sein."
         }
       ],
       "visible": 1,
@@ -7978,7 +7998,7 @@
       },
       "hints": [
         {
-          "de": "Such die Richtung, in der die Zahlen für Weiß größer werden."
+          "de": "Ein Bauer darf nur vorwärts ziehen. Bei Weiß wird die Zahl dabei größer."
         }
       ],
       "visible": 1,
@@ -8056,7 +8076,7 @@
       "objective": "Bauern laufen vorwärts",
       "prerequisites": "",
       "difficulty": 2,
-      "stage": "P2",
+      "stage": "P3",
       "editions": [
         {
           "deck": "mini-03",
@@ -8197,11 +8217,11 @@
         "de": "Er darf nach [correct|d3 oder d4] ziehen."
       },
       "explanation": {
-        "de": "Er darf ein Feld gehen oder beide freien Felder auf einmal. Das nennt man Doppelschritt."
+        "de": "Ein Schritt führt nach d3. Geht der Bauer gleich bis d4, heißt das Doppelschritt."
       },
       "hints": [
         {
-          "de": "Vom Startfeld darf ein Bauer auch zwei Felder vor, wenn der Weg frei ist."
+          "de": "Beim ersten Zug darf ein Bauer ein oder zwei Felder vor. Für zwei Schritte müssen beide Felder frei sein."
         }
       ],
       "visible": 1,
@@ -8286,7 +8306,7 @@
       },
       "hints": [
         {
-          "de": "Prüf beide Felder vor dem Bauern. Sind sie frei?"
+          "de": "Auch beim Doppelschritt darf der Bauer keine Figur überspringen. Schau auf das Feld direkt vor ihm."
         }
       ],
       "visible": 1,
@@ -8445,7 +8465,7 @@
       "objective": "Der erste Doppelschritt",
       "prerequisites": "",
       "difficulty": 2,
-      "stage": "P2",
+      "stage": "P3",
       "editions": [
         {
           "deck": "mini-03",
@@ -8455,13 +8475,13 @@
         }
       ],
       "question": {
-        "de": "Der schwarze Springer steht auf f4. Wie weit darf der weiße Bauer vor?"
+        "de": "Wie weit kommt der weiße Bauer beim ersten Zug, wenn auf f4 ein schwarzer Springer steht?"
       },
       "answer": {
         "de": "Er kommt bis [correct|f3]."
       },
       "explanation": {
-        "de": "Ein Schritt ist möglich. Für zwei Schritte müsste auch f4 frei sein."
+        "de": "Das erste Feld ist frei. Das zweite ist besetzt. Ein Bauer darf geradeaus nur auf freie Felder ziehen."
       },
       "hints": [],
       "visible": 0,
@@ -8802,7 +8822,7 @@
       },
       "hints": [
         {
-          "de": "Schlagen heißt, eine gegnerische Figur vom Brett zu nehmen. Der Bauer schlägt ein Feld schräg nach vorn."
+          "de": "Beim Schlagen nimmst du eine gegnerische Figur vom Brett und stellst deine dort hin. Bauern schlagen ein Feld schräg vorwärts."
         }
       ],
       "visible": 1,
@@ -8900,7 +8920,7 @@
       },
       "hints": [
         {
-          "de": "Schau von d5 aus schräg nach links unten und nach rechts unten."
+          "de": "Auch Schwarz schlägt ein Feld schräg nach vorn. Für Schwarz ist vorn im Bild unten."
         }
       ],
       "visible": 1,
@@ -9012,7 +9032,7 @@
         "de": "[correct|Nein], der Turm steht im Weg."
       },
       "explanation": {
-        "de": "Der Turm versperrt dem Bauern den Weg nach vorn. Er blockiert ihn. Der Bauer kann nur schräg schlagen."
+        "de": "Ein Bauer kann geradeaus nur auf ein freies Feld ziehen. Der Turm blockiert ihn. Schlagen kann der Bauer nur schräg nach vorn."
       },
       "hints": [],
       "visible": 0,
@@ -9071,7 +9091,7 @@
       "objective": "Schlagen mit Bauern",
       "prerequisites": "",
       "difficulty": 2,
-      "stage": "P2",
+      "stage": "P3",
       "editions": [
         {
           "deck": "mini-03",
@@ -9084,10 +9104,10 @@
         "de": "Wohin kann der Bauer ziehen, ohne zu schlagen? Wo kann er schlagen?"
       },
       "answer": {
-        "de": "Er hat die Wahl zwischen [correct|b4 und c4]."
+        "de": "Die Ziele sind [correct|b4 und c4]."
       },
       "explanation": {
-        "de": "Links zieht er gerade nach b4. Rechts schlägt er den Springer auf c4."
+        "de": "Auf b4 ist Platz. Auf c4 steht der schwarze Springer. Nur wenn der Bauer ihn schlägt, geht er schräg."
       },
       "hints": [
         {
@@ -9197,7 +9217,7 @@
         }
       ],
       "question": {
-        "de": "Wie weit kann der weiße Turm nach oben ziehen?"
+        "de": "Wie weit kommt der weiße Turm nach oben?"
       },
       "answer": {
         "de": "Er kommt bis [correct|a4]."
@@ -9207,7 +9227,7 @@
       },
       "hints": [
         {
-          "de": "Der Turm kann nicht über andere Figuren springen."
+          "de": "Auf einem Feld mit einer eigenen Figur darfst du nicht landen. Über sie springen darf der Turm auch nicht."
         }
       ],
       "visible": 1,
@@ -9293,7 +9313,7 @@
       },
       "hints": [
         {
-          "de": "Kannst du eine gegnerische Figur schlagen, greifst du sie an."
+          "de": "Der Turm schlägt so, wie er zieht. Kannst du eine gegnerische Figur schlagen, greifst du sie an."
         }
       ],
       "visible": 1,
@@ -9369,24 +9389,24 @@
         }
       ],
       "question": {
-        "de": "Darf der weiße Läufer den weißen Springer auf d2 schlagen?"
+        "de": "Kann der Läufer den schwarzen Turm hinter dem weißen Springer schlagen?"
       },
       "answer": {
-        "de": "[correct|Nein], beide gehören zu Weiß."
+        "de": "[correct|Nein], der eigene Springer steht im Weg."
       },
       "explanation": {
-        "de": "Der eigene Springer versperrt dem Läufer den Weg."
+        "de": "Der Läufer darf seinen eigenen Springer weder schlagen noch überspringen. Nimm den Springer weg. Jetzt ist der Weg frei."
       },
       "hints": [
         {
-          "de": "Schau auf die Farben. Du kannst nur Figuren der anderen Seite schlagen."
+          "de": "Auch der Läufer schlägt so, wie er zieht. Was steht auf dem ersten Feld seiner Diagonale?"
         }
       ],
       "visible": 1,
       "options": [],
       "front": [
         {
-          "fen": "8/8/8/8/8/8/3N4/2B5 w - - 0 1",
+          "fen": "8/8/8/8/8/4r3/3N4/2B5 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -9397,13 +9417,19 @@
               "shape": "square",
               "role": "focus",
               "from": "c1"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "candidate",
+              "from": "e3"
             }
           ]
         }
       ],
       "back": [
         {
-          "fen": "8/8/8/8/8/8/3N4/2B5 w - - 0 1",
+          "fen": "8/8/8/8/8/4r3/3N4/2B5 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -9438,7 +9464,7 @@
       "objective": "Frei, besetzt oder blockiert",
       "prerequisites": "",
       "difficulty": 2,
-      "stage": "P2",
+      "stage": "P3",
       "editions": [
         {
           "deck": "mini-03",
@@ -9448,17 +9474,17 @@
         }
       ],
       "question": {
-        "de": "Wo kannst du der Dame mit einem Bauern den Weg nach d6 versperren?"
+        "de": "Wo zwischen d1 und d6 kannst du einen Bauern aufstellen, um die Dame zu stoppen?"
       },
       "answer": {
         "de": "Das geht auf [correct|d2, d3, d4 oder d5]."
       },
       "explanation": {
-        "de": "Auf jedem dieser Felder versperrt der Bauer den Weg."
+        "de": "Die Dame kann nicht springen. Schon ein Bauer auf einem dieser Felder versperrt ihr den Weg."
       },
       "hints": [
         {
-          "de": "Such die Felder zwischen der Dame und dem Ziel. Zähl d6 nicht mit."
+          "de": "Zeig alle Möglichkeiten. Stell dir vor, du setzt den Bauern jedes Mal auf ein anderes Feld."
         }
       ],
       "visible": 1,
@@ -9661,7 +9687,7 @@
       },
       "hints": [
         {
-          "de": "Bei einem Tausch schlagen beide Seiten eine Figur. Wer kann gerade und schräg weit ziehen?"
+          "de": "Bei einem Tausch schlagen beide Seiten eine Figur. Ein Bauer zählt eins, ein Turm fünf und eine Dame neun."
         }
       ],
       "visible": 1,
@@ -9747,7 +9773,7 @@
       },
       "hints": [
         {
-          "de": "Schau beim Aufbau zwischen den Turm auf a1 und die Dame auf d1."
+          "de": "Ein Springer zählt etwa drei Bauern. Welche Figur zieht nur schräg und zählt ebenfalls drei?"
         }
       ],
       "visible": 1,
@@ -9807,7 +9833,7 @@
       "objective": "Figurenwerte als Faustregel",
       "prerequisites": "",
       "difficulty": 2,
-      "stage": "P2",
+      "stage": "P3",
       "editions": [
         {
           "deck": "mini-03",
@@ -9903,7 +9929,7 @@
         "de": "A · [correct|Nein], der König bleibt auf dem Brett."
       },
       "explanation": {
-        "de": "Der König bleibt immer auf dem Brett. Er darf nie geschlagen werden."
+        "de": "Du musst deinen König schützen. Er darf nie geschlagen werden und hat deshalb keinen Tauschwert."
       },
       "hints": [
         {
@@ -10150,35 +10176,39 @@
         }
       ],
       "question": {
-        "de": "Wer kann über eine ganze Reihe Bauern springen?"
+        "de": "Dein Springer steht auf g1, vor ihm eine Reihe weißer Bauern. Darf er den schwarzen Bauern auf f3 schlagen?"
       },
       "answer": {
-        "de": "B · Das kann der [correct|Springer]."
+        "de": "B · [correct|Ja], er schlägt den Bauern auf f3."
       },
       "explanation": {
-        "de": "Er springt von g1 über die Bauern nach f3. Die Bauern bleiben stehen."
+        "de": "Zwei Felder nach oben, eins nach links. Nimm nur den schwarzen Bauern weg und setz den Springer auf f3."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Der Springer schlägt auf dem Feld, auf dem er landet. Die Figuren dazwischen bleiben stehen."
+        }
+      ],
+      "visible": 1,
       "options": [
         {
           "id": "A",
           "text": {
-            "de": "Der Läufer"
+            "de": "Nein, die Bauern versperren den Weg"
           },
           "correct": false
         },
         {
           "id": "B",
           "text": {
-            "de": "Der Springer"
+            "de": "Ja, der Sprung endet auf f3"
           },
           "correct": true
         },
         {
           "id": "C",
           "text": {
-            "de": "Die Dame"
+            "de": "Nein, er schlägt nur geradeaus"
           },
           "correct": false
         }
@@ -10238,7 +10268,7 @@
         }
       ],
       "question": {
-        "de": "Ein Turm blockiert deinen weißen Bauern auf d3. Beide Felder schräg vor ihm sind frei. Kann er ziehen?"
+        "de": "Dein weißer Bauer steht auf d3. Vor ihm steht ein Turm. Beide Felder schräg vor ihm sind frei. Kann der Bauer ziehen?"
       },
       "answer": {
         "de": "C · Er kann [correct|nicht ziehen]."
@@ -10319,17 +10349,17 @@
         }
       ],
       "question": {
-        "de": "Welche Figur heißt auf Englisch „bishop“?"
+        "de": "Der weiße König steht auf d4. Wann darf er den schwarzen Bauern auf e5 schlagen?"
       },
       "answer": {
-        "de": "A · Das ist der [correct|Läufer]."
+        "de": "A · Nur wenn das Feld [correct|sicher] ist."
       },
       "explanation": {
-        "de": "Das englische Wort „bishop“ heißt Bischof. Der Schlitz oben erinnert an eine Bischofsmütze."
+        "de": "Hier ist e5 sicher. Könnte ein schwarzer Turm das Feld erreichen, dürfte der König den Bauern dort nicht schlagen."
       },
       "hints": [
         {
-          "de": "Denk an die Figur mit dem Schlitz in der Mütze."
+          "de": "Der König schlägt mit einem Schritt. Auch danach muss er sicher stehen."
         }
       ],
       "visible": 1,
@@ -10337,44 +10367,62 @@
         {
           "id": "A",
           "text": {
-            "de": "Der Läufer"
+            "de": "Wenn kein Gegner das Feld bedroht"
           },
           "correct": true
         },
         {
           "id": "B",
           "text": {
-            "de": "Der König"
+            "de": "Immer, weil der Bauer neben ihm steht"
           },
           "correct": false
         },
         {
           "id": "C",
           "text": {
-            "de": "Der Turm"
+            "de": "Nie, der König darf nicht schlagen"
           },
           "correct": false
         }
       ],
       "front": [],
-      "back": [],
-      "source": "https://www.chess.com/terms/chess-bishop",
+      "back": [
+        {
+          "fen": "8/8/8/4K3/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Spaß und Wissen",
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "d4"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "to": "e5",
+              "from": "d4"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "correct",
+              "from": "e5"
+            }
+          ]
+        }
+      ],
+      "source": "https://handbook.fide.com/chapter/E012023",
       "asOf": "",
       "move": "",
       "checks": [],
       "approved": false,
-      "mapped": true,
-      "solutionVisual": {
-        "type": "pieces",
-        "items": [
-          {
-            "piece": "B",
-            "caption": {
-              "de": "Läufer"
-            }
-          }
-        ]
-      }
+      "mapped": true
     },
     {
       "id": "M03-mini-044",
@@ -10383,7 +10431,7 @@
       "objective": "Spaß und Wissen",
       "prerequisites": "",
       "difficulty": 2,
-      "stage": "P2",
+      "stage": "P3",
       "editions": [
         {
           "deck": "mini-03",
@@ -10393,13 +10441,13 @@
         }
       ],
       "question": {
-        "de": "Deine Dame will an einem eigenen Bauern vorbei. Darf sie über ihn springen?"
+        "de": "Deine Dame will über einen eigenen Bauern springen. Darf sie das?"
       },
       "answer": {
         "de": "B · [correct|Nein], der Bauer steht im Weg."
       },
       "explanation": {
-        "de": "Auf dem Bild kommt die Dame höchstens bis d3. Auf d4 steht ihr Bauer."
+        "de": "Die Dame schlägt gerade oder schräg, aber nur gegnerische Figuren. Vor ihrem eigenen Bauern auf d4 muss sie spätestens auf d3 anhalten."
       },
       "hints": [],
       "visible": 0,
@@ -10553,13 +10601,13 @@
         }
       ],
       "question": {
-        "de": "Welches gelbe Feld erreicht der Turm? Und welches ein Läufer an seiner Stelle?"
+        "de": "Welches gelbe Feld erreicht der Turm? Welches erreicht ein Läufer an seiner Stelle?"
       },
       "answer": {
-        "de": "Ihre Ziele sind [correct|b7 und f6]."
+        "de": "Turm und Läufer erreichen [correct|b7 und f6]."
       },
       "explanation": {
-        "de": "Der Turm zieht gerade nach oben. Der Läufer folgt der Diagonale von b2 nach f6."
+        "de": "Der Turm zieht auf der b-Linie gerade nach b7. Der Läufer folgt der Diagonale von b2 nach f6."
       },
       "hints": [],
       "visible": 0,
@@ -10677,13 +10725,13 @@
         }
       ],
       "question": {
-        "de": "Welches gelbe Feld erreicht der Springer? Welches ein König von e4 aus?"
+        "de": "Welches gelbe Feld erreicht der Springer? Welches erreicht ein König an seiner Stelle?"
       },
       "answer": {
         "de": "Ihre Ziele sind [correct|c5 und f5]."
       },
       "explanation": {
-        "de": "Der Springer hüpft im L nach c5. Der König geht einen Schritt schräg nach f5."
+        "de": "Der Springer hüpft zwei Felder nach links und eins nach oben bis c5. Der König geht einen Schritt schräg nach f5."
       },
       "hints": [],
       "visible": 0,
@@ -10925,7 +10973,7 @@
         "de": "[correct|Nein], der eigene Bauer steht im Weg."
       },
       "explanation": {
-        "de": "Die Diagonale von c2 nach g6 ist auf e4 blockiert. Die Dame kommt nur bis d3."
+        "de": "Wie der Läufer schlägt die Dame auf der Diagonale. Auf e4 steht aber ihr eigener Bauer. Sie kommt nur bis d3."
       },
       "hints": [],
       "visible": 0,

@@ -1,0 +1,112 @@
+.sales {
+  max-width: 1120px;
+  overflow-wrap: anywhere;
+}
+.sales :is(button, input, select) {
+  min-height: 44px;
+}
+.sales small {
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #6640b6;
+}
+.sales section {
+  margin-bottom: 24px;
+}
+.sales-progress {
+  background: linear-gradient(115deg, #342051, #6241a3);
+  border-radius: 18px;
+  color: white;
+  padding: clamp(18px, 3vw, 30px);
+}
+.sales-progress strong {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 19px;
+}
+.sales-progress progress {
+  width: 100%;
+  height: 18px;
+  accent-color: #70e1bb;
+  margin-top: 12px;
+}
+.sales-progress p {
+  margin-bottom: 0;
+  color: white;
+}
+.sales [aria-pressed="true"] {
+  background: #482685;
+  color: white;
+}
+.sales h2 {
+  margin: 26px 0 12px;
+}
+.sale-task {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 14px;
+  align-items: center;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  margin-bottom: 8px;
+  padding: 18px;
+}
+.sale-task h3 {
+  margin: 2px 0;
+  font-size: 17px;
+}
+.sale-task p {
+  white-space: pre-wrap;
+  margin: 4px 0;
+  color: #575168;
+}
+.sale-task select {
+  width: 132px;
+  font-weight: bold;
+}
+.sale-task [data-state="Erledigt"] {
+  background: #dbfaed;
+  color: #125739;
+}
+.sale-task [data-state="Blockiert"] {
+  background: #ffe5dc;
+  color: #852d10;
+}
+.sale-task [data-state="In Arbeit"] {
+  background: #eee9ff;
+  color: #482685;
+}
+.sales dialog {
+  width: min(94vw, 480px);
+  border: none;
+  border-radius: 16px;
+  color: #272338;
+  padding: 22px;
+}
+.sales dialog::backdrop {
+  background: #20163199;
+}
+.sales dialog h2 {
+  margin-top: 0;
+}
+.sales label {
+  min-width: 0;
+  margin-bottom: 12px;
+}
+.sales [role="alert"] {
+  color: #8e2914;
+}
+@media (max-width: 740px) {
+  .sale-task {
+    grid-template-columns: 1fr auto;
+    padding: 14px;
+  }
+  .sale-task > div {
+    grid-column: 1/-1;
+  }
+  .sale-task select {
+    width: 100%;
+  }
+}

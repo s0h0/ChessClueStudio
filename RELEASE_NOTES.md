@@ -139,3 +139,6 @@ The project URL opens the Suite. Expand Management & Admin to open Card Studio, 
 
 ## GitHub Actions
 - A pull request to main now verifies one shared build across parallel browser and room jobs. Pages can reuse that exact checked package after a matching merge. Missing evidence triggers full checks. See docs/ROLLBACK.md for manual verification and recovery.
+
+## First sale
+- Management & Admin → Erster Verkauf now offers a local checklist with phases, actions, features, blockers, progress and JSON backup. This does not activate purchases.

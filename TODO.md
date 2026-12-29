@@ -164,3 +164,7 @@ Card dimensions, manufacturer, artwork rights, authoritative dataset, print colo
 ## CI
 - [x] Remove duplicate feature push runs, parallelize all engines and rooms, cache dependencies and browser binaries, and verify exact PR artifacts for Pages.
 - [ ] Track cold starts, GitHub runner queues and cache retention across subsequent releases.
+
+## First sale
+- [x] Local editable checklist for the physical game under Management & Admin.
+- [ ] Owner to validate demand, price, rights, print proof, sales terms, payment and fulfilment. No shop destination confirmed.

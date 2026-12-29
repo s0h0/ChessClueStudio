@@ -1,5 +1,7 @@
 # Release notes
 
+Die aktuelle öffentliche Kartensammlung lädt beim Öffnen der Website im Hintergrund. Auch Direktlinks zu den Karten zeigen die vollständige Sammlung ohne Passworteingabe.
+
 ## Prepared · Six shop product scenes · 2026-12-29
 
 - All six existing offers now use coordinated ChessClue product scenes, including Advanced Cards, Book and three digital services. Responsive WebP exports keep complete compositions visible on mobile and desktop.

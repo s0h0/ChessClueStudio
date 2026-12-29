@@ -1,5 +1,7 @@
 # Implementation backlog
 
+[Automatischer Start](docs/reviews/public-start.md) · Bei künftigen öffentlichen Sammlungen die separate Freigabe des Demo-Schlüssels dokumentieren.
+
 [Korrigierte Basics](docs/reviews/public-start.md) · Separate didaktische Freigabe und Druckfreigabe bleiben offen.
 
 [Gemeinsame Lernübersicht](docs/reviews/learning-home.md) · Mobile Bedienung mit Lernenden prüfen.

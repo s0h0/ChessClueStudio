@@ -65,6 +65,7 @@ export async function publish(root, get) {
   if (readFileSync(manifest, "utf8").trim() !== '{"digest":null}') invalid();
   const release = await get("releases/tags/studio-prototype", "optional");
   let digest = null;
+  let publicKey;
   if (release) {
     if (
       release.draft ||
@@ -86,12 +87,64 @@ export async function publish(root, get) {
     digest = createHash("sha256").update(bytes).digest("hex");
     if (bytes.length !== asset.size || asset.digest !== "sha256:" + digest)
       invalid();
+    // The release owner can explicitly publish a demo key bound to these exact bytes.
+    // Never derive a key from secrets or use a key from a different release.
+    const keys = assets.filter((a) => a.name === digest + ".public-key");
+    if (keys.length) {
+      const [entry] = keys;
+      if (
+        keys.length !== 1 ||
+        entry.state !== "uploaded" ||
+        !Number.isSafeInteger(entry.id) ||
+        entry.size !== 44
+      )
+        invalid();
+      const raw = await get("releases/assets/" + entry.id, "binary");
+      if (
+        raw.length !== 44 ||
+        entry.digest !==
+          "sha256:" + createHash("sha256").update(raw).digest("hex")
+      )
+        invalid();
+      publicKey = raw.toString("utf8");
+      const keyBytes = Buffer.from(publicKey, "base64");
+      if (keyBytes.length !== 32 || keyBytes.toString("base64") !== publicKey)
+        invalid();
+      // Authenticate only explicitly public releases. Never persist or log the plaintext.
+      try {
+        const { iv, data } = JSON.parse(bytes.toString("utf8"));
+        const key = await crypto.subtle.importKey(
+          "raw",
+          keyBytes,
+          "AES-GCM",
+          false,
+          ["decrypt"],
+        );
+        const plain = await crypto.subtle.decrypt(
+          { name: "AES-GCM", iv: Buffer.from(iv, "base64") },
+          key,
+          Buffer.from(data, "base64"),
+        );
+        const project = JSON.parse(new TextDecoder().decode(plain));
+        if (
+          project?.schemaVersion !== 2 ||
+          !Array.isArray(project.cards) ||
+          !project.cards.length ||
+          !project.decks?.length ||
+          !project.languages?.length ||
+          !project.layout
+        )
+          invalid();
+      } catch {
+        invalid();
+      }
+    }
     mkdirSync(root + "/prototype", { recursive: true });
     writeFileSync(root + "/prototype/" + digest + ".vault", bytes, {
       flag: "wx",
     });
   }
-  if (digest) writeFileSync(manifest, JSON.stringify({ digest }));
+  if (digest) writeFileSync(manifest, JSON.stringify({ digest, publicKey }));
   return digest;
 }
 if (

@@ -109,6 +109,37 @@ test.describe("public Studio startup", () => {
       route.fulfill({ json: { digest } }),
     );
   });
+  for (const route of ["suite", "design", "modern"]) {
+    test("full public collection on " + route, async ({ page }) => {
+      await page.addInitScript(() =>
+        localStorage.setItem("chessclue-v1", "indexeddb-v1"),
+      );
+      let downloads = 0;
+      await page.route("**/*.vault", (route) => {
+        downloads++;
+        return route.fulfill({ path: file! });
+      });
+      await page.goto("/#" + route);
+      await expect.poll(() => downloads).toBe(1);
+      if (route === "suite") {
+        await expect(page.locator(".trail-go")).toBeVisible();
+        await page.locator(".trail-go").click();
+        await expect(page.locator(".lesson")).toBeVisible();
+        await page.goto("/#design");
+      }
+      await expect(
+        page.getByLabel("Preview card").locator("option"),
+      ).toHaveCount(209, { timeout: 20000 });
+      await expect(page).toHaveURL(
+        new RegExp("#" + (route === "suite" ? "design" : route) + "$"),
+      );
+      await expect(page.locator('input[type="password"]')).toHaveCount(0);
+      expect(downloads).toBe(1);
+      expect(
+        await page.evaluate(() => localStorage.getItem("chessclue-v1")),
+      ).toBe("indexeddb-v1");
+    });
+  }
   test("opens automatically on reload and respects Lock", async ({ page }) => {
     await page.route("**/*.vault", (route) => route.fulfill({ path: file! }));
     await page.goto("/#studio");
@@ -162,4 +193,53 @@ test.describe("public Studio startup", () => {
       page.getByText("Unsaved changes · Save in Workspace"),
     ).toBeVisible();
   });
+});
+test("next public release loads without an app update", async ({ page }) => {
+  const demo = samples();
+  demo.cards.pop();
+  const key = crypto.getRandomValues(new Uint8Array(32));
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const data = await crypto.subtle.encrypt(
+    { name: "AES-GCM", iv },
+    await crypto.subtle.importKey("raw", key, "AES-GCM", false, ["encrypt"]),
+    new TextEncoder().encode(JSON.stringify(demo)),
+  );
+  const body = JSON.stringify({
+    version: 1,
+    iterations: 600000,
+    salt: Buffer.alloc(16).toString("base64"),
+    iv: Buffer.from(iv).toString("base64"),
+    data: Buffer.from(data).toString("base64"),
+  });
+  const digest = createHash("sha256").update(body).digest("hex");
+  await page.route("**/prototype.json", (route) =>
+    route.fulfill({
+      json: { digest, publicKey: Buffer.from(key).toString("base64") },
+    }),
+  );
+  await page.route("**/*.vault", (route) => route.fulfill({ body }));
+  await page.goto("/#design");
+  await expect(page.getByLabel("Preview card").locator("option")).toHaveCount(
+    10,
+  );
+  await expect(page.locator("input[type=password]")).toHaveCount(0);
+});
+test("failed collection shows retry across Studio tabs", async ({ page }) => {
+  await page.route("**/prototype.json", (route) =>
+    route.fulfill({ status: 503 }),
+  );
+  await page.goto("/#studio");
+  await page.locator(".management summary").click();
+  for (const tab of ["Decks", "Curriculum", "Review", "Print Studio"]) {
+    await page
+      .locator(".management")
+      .getByRole("button", { name: tab, exact: true })
+      .click();
+    await expect(
+      page.getByRole("button", { name: "Retry prototype" }),
+    ).toBeVisible();
+  }
+  await page.unroute("**/prototype.json");
+  await page.getByRole("button", { name: "Retry prototype" }).click();
+  await expect(page.getByText(/Prototype unavailable/)).toHaveCount(0);
 });

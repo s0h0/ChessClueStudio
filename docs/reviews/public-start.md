@@ -16,3 +16,11 @@ The requested public update uses a separate encrypted release copy with its own 
 - The unchanged preflight reported zero issues for 169 German Basics cards and the 29 revised English versions. The separate teaching audit still has outstanding findings. These cards are drafts.
 
 The focused Chromium test opened the release copy, selected German, switched to Card design, revealed and hid the answer, advanced and wrapped from 209 to 1. Open #studio first and wait for the catalogue to load. A fresh #design URL can show samples instead.
+
+## Automatic public collection on site entry
+
+The site requests the current manifest and collection in the background. Opening Studio or either design link triggers automatic local processing. This avoids delaying the first Academy lesson with the Studio audit. Direct links now retain their destination. Local saves, Lock and unsaved projects remain separate.
+
+Focused Chromium checks with the corrected snapshot covered all 209 options on Suite → Design, Design and Modern. A delayed response preserved a new card. Lock, private unlock, a damaged download, retry across Studio tabs and a synthetic future public release were exercised. An initial Suite timing failure was resolved by deferring Studio processing and lowering download priority. The isolated rerun passed.
+
+Four independent AI reviews covered product, UX, architecture and security. Packaging now rejects an unrelated public key before writing files. A targeted release test verifies a matching key, a mismatched key and an unrelated filename. The UI shows retry on failed downloads across Studio tabs and stops waiting after 90 seconds. No curriculum or card changes in this update.

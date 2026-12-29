@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { createHash } from "node:crypto";
+import { createHash, pbkdf2Sync } from "node:crypto";
 import { tmpdir } from "node:os";
 import { copyFileSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
@@ -70,6 +70,57 @@ it("uses local mode only for a missing release", async () => {
     await publish(root, async () => null);
     expect(JSON.parse(readFileSync(root + "/prototype.json", "utf8"))).toEqual({
       digest: null,
+    });
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+it("publishes only the matching public key for the newest demo", async () => {
+  const root = mkdtempSync(join(tmpdir(), "cc-public-"));
+  try {
+    const pass = crypto.randomUUID();
+    const bytes = Buffer.from(await seal(samples(), pass));
+    const sha = (b: Buffer) =>
+      "sha256:" + createHash("sha256").update(b).digest("hex");
+    const data = { ...current, size: bytes.length, digest: sha(bytes) };
+    const digest = data.digest.slice(7);
+    const { salt, iterations } = JSON.parse(bytes.toString());
+    const raw = pbkdf2Sync(
+      pass,
+      Buffer.from(salt, "base64"),
+      iterations,
+      32,
+      "sha256",
+    ).toString("base64");
+    const key = {
+      ...current,
+      id: 6,
+      name: digest + ".public-key",
+      size: 44,
+      digest: sha(Buffer.from(raw)),
+    };
+    const run = async (name: string, content: string) => {
+      copyFileSync("public/prototype.json", root + "/prototype.json");
+      await publish(root, async (path: string) => {
+        if (path.endsWith("studio-prototype"))
+          return { id: 7, tag_name: "studio-prototype" };
+        if (path.includes("?per_page"))
+          return [data, { ...key, name, digest: sha(Buffer.from(content)) }];
+        if (path.endsWith("/5")) return bytes;
+        if (path.endsWith("/6")) return Buffer.from(content);
+        throw Error();
+      });
+      return JSON.parse(readFileSync(root + "/prototype.json", "utf8"));
+    };
+    await expect(run(key.name, "x".repeat(44))).rejects.toThrow();
+    await expect(
+      run(key.name, Buffer.alloc(32).toString("base64")),
+    ).rejects.toThrow();
+    await expect(run("old.public-key", raw)).resolves.toEqual({ digest });
+    rmSync(root + "/prototype", { recursive: true });
+    await expect(run(key.name, raw)).resolves.toEqual({
+      digest,
+      publicKey: raw,
     });
   } finally {
     rmSync(root, { recursive: true, force: true });

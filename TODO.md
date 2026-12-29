@@ -1,5 +1,10 @@
 # Implementation backlog
 
+## Deck 02
+
+- [x] Review all 32 exercises against the mini-deck guidelines, update the public master and publish a duplex proof.
+- [ ] Check recognition of the small comparison boards in a physical proof and playtest with beginners.
+
 ## A6 rules insert
 
 - [x] Use the approved two-sided A6 artwork in all ten decks, the catalogue and PDF exports.

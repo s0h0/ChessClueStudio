@@ -1,5 +1,9 @@
 # Release notes
 
+## Deck 02 · Meine Schachfiguren
+
+Alle 32 Aufgaben haben ein Lösungsdiagramm. Acht Auswahlfragen bieten je drei Antworten. Beim Aufbau zeigen die Rückseiten die fertige Stellung des jeweiligen Schritts. [Deck 02 mit Regel- und Fantasiekarte](public/Deck-02.pdf)
+
 ## Regelkarte in A6
 
 Alle zehn Decks verwenden die [freigegebene A6-Regelkarte](public/ChessClue-Regelkarte-A6.pdf) mit sechs Schritten und fünf Spielmodi. Das [Druckmuster](public/Deck-01.pdf) beginnt mit der Beilage. Im [Sammelbogen](public/Regel-und-Fantasiekarten.pdf) gehört jedes Blatt zu einem Deck. Beidseitig in Originalgröße an der langen Kante drucken.

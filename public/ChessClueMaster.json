@@ -2881,16 +2881,20 @@
         }
       ],
       "question": {
-        "de": "Der König trägt ein Kreuz. Wo steht er?"
+        "de": "Wo ist der weiße König?"
       },
       "answer": {
-        "de": "[solution|In der Mitte.]"
+        "de": "Der König steht [correct|in der Mitte]."
       },
       "explanation": {
-        "de": "Schau ganz oben auf das Kreuz."
+        "de": "Nur der König trägt ein Kreuz."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Schau auf die Spitzen der Figuren."
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -2943,13 +2947,13 @@
         }
       ],
       "question": {
-        "de": "Die Dame trägt eine Krone mit Spitzen. Zeige sie!"
+        "de": "Zeig auf die schwarze Dame."
       },
       "answer": {
-        "de": "[solution|Rechts.]"
+        "de": "Die Dame steht [correct|rechts]."
       },
       "explanation": {
-        "de": "Der König links hat ein Kreuz."
+        "de": "Ihre Krone hat mehrere Spitzen. Links siehst du das Kreuz des Königs."
       },
       "hints": [],
       "visible": 0,
@@ -3005,13 +3009,13 @@
         }
       ],
       "question": {
-        "de": "Welche Figur hat oben Lücken wie eine Burgmauer?"
+        "de": "Welche Figur sieht aus wie eine Burg?"
       },
       "answer": {
-        "de": "[solution|Der Turm links.]"
+        "de": "Links steht der [correct|Turm]."
       },
       "explanation": {
-        "de": "Die kleinen Mauerstücke heißen Zinnen."
+        "de": "Die kleinen Mauerstücke oben heißen Zinnen."
       },
       "hints": [],
       "visible": 0,
@@ -3067,13 +3071,13 @@
         }
       ],
       "question": {
-        "de": "Finde die beiden Türme. Einer ist schwarz, einer weiß."
+        "de": "Zeig auf beide Türme. Wo stehen sie?"
       },
       "answer": {
-        "de": "[solution|Links unten und rechts oben.]"
+        "de": "Die Türme stehen [correct|links unten und rechts oben]."
       },
       "explanation": {
-        "de": "Beide haben dieselben Zinnen."
+        "de": "Die Zinnen erkennst du bei beiden Farben."
       },
       "hints": [],
       "visible": 0,
@@ -3135,16 +3139,20 @@
         }
       ],
       "question": {
-        "de": "Der Springer sieht aus wie ein Pferd. Wo ist er?"
+        "de": "Wo steht der Springer?"
       },
       "answer": {
-        "de": "[solution|Rechts.]"
+        "de": "Der Springer steht [correct|rechts]."
       },
       "explanation": {
-        "de": "Du erkennst Kopf und Hals des Pferdes."
+        "de": "Der Springer hat die Form eines Pferdekopfs."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Such nach einer Schnauze und einem Auge."
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -3197,16 +3205,20 @@
         }
       ],
       "question": {
-        "de": "Der Läufer hat einen Schlitz in der Mütze. Zeige ihn."
+        "de": "Welche Figur ist der schwarze Läufer?"
       },
       "answer": {
-        "de": "[solution|Links.]"
+        "de": "Der Läufer steht [correct|links]."
       },
       "explanation": {
-        "de": "Die Einkerbung unterscheidet ihn vom Bauern."
+        "de": "Seine Mütze hat einen schrägen Schlitz. Der Bauer hat einen runden Kopf."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Vergleiche die Köpfe."
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -3259,13 +3271,13 @@
         }
       ],
       "question": {
-        "de": "Welche beiden Bauern haben einen kleinen runden Kopf?"
+        "de": "Findest du den weißen und den schwarzen Bauern?"
       },
       "answer": {
-        "de": "[solution|Der weiße Bauer links und der schwarze rechts.]"
+        "de": "Die Bauern stehen [correct|links unten und rechts oben]."
       },
       "explanation": {
-        "de": "Beide sind klein."
+        "de": "Beide sind klein und haben einen runden Kopf."
       },
       "hints": [],
       "visible": 0,
@@ -3327,13 +3339,13 @@
         }
       ],
       "question": {
-        "de": "Schau kurz hin. Verdecke das Brett. Wer stand in der Mitte?"
+        "de": "Präg dir die Figuren ein. Deck das Bild ab. Wer stand in der Mitte?"
       },
       "answer": {
-        "de": "[solution|Der Springer.]"
+        "de": "In der Mitte stand der [correct|Springer]."
       },
       "explanation": {
-        "de": "Links stand ein Bauer und rechts ein Läufer."
+        "de": "Links stand ein Bauer, rechts ein Läufer."
       },
       "hints": [],
       "visible": 0,
@@ -3374,7 +3386,7 @@
     },
     {
       "id": "M02-mini-009",
-      "kind": "knowledge",
+      "kind": "choice",
       "module": "M02",
       "objective": "Farben und Anzahl",
       "prerequisites": "",
@@ -3389,19 +3401,54 @@
         }
       ],
       "question": {
-        "de": "Lege alle weißen Figuren auf eine Seite. Wie viele sind es am Anfang?"
+        "de": "Wie viele weiße Figuren stehen am Anfang auf dem Brett?"
       },
       "answer": {
-        "de": "[solution|16.]"
+        "de": "B · Weiß startet mit [correct|16 Figuren]."
       },
       "explanation": {
-        "de": "Acht Bauern und acht andere Figuren gehören zu Weiß."
+        "de": "Acht Bauern stehen vor den acht anderen Figuren."
       },
-      "hints": [],
-      "visible": 0,
-      "options": [],
+      "hints": [
+        {
+          "de": "Zähl die Bauern mit."
+        }
+      ],
+      "visible": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": {
+            "de": "8"
+          },
+          "correct": false
+        },
+        {
+          "id": "B",
+          "text": {
+            "de": "16"
+          },
+          "correct": true
+        },
+        {
+          "id": "C",
+          "text": {
+            "de": "32"
+          },
+          "correct": false
+        }
+      ],
       "front": [],
-      "back": [],
+      "back": [
+        {
+          "fen": "8/8/8/8/8/8/PPPPPPPP/RNBQKBNR w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Farben und Anzahl",
+          "marks": []
+        }
+      ],
       "source": "https://handbook.fide.com/chapter/E012023",
       "asOf": "",
       "move": "",
@@ -3411,7 +3458,7 @@
     },
     {
       "id": "M02-mini-010",
-      "kind": "knowledge",
+      "kind": "choice",
       "module": "M02",
       "objective": "Farben und Anzahl",
       "prerequisites": "",
@@ -3426,19 +3473,54 @@
         }
       ],
       "question": {
-        "de": "Suche zu jeder weißen Figur die schwarze mit derselben Form."
+        "de": "Wie viele verschiedene Figurenarten gibt es beim Schach?"
       },
       "answer": {
-        "de": "[solution|Es gibt sechs Formen.]"
+        "de": "C · Es gibt [correct|sechs] Figurenarten."
       },
       "explanation": {
-        "de": "König, Dame, Turm, Läufer, Springer und Bauer kommen in beiden Farben vor."
+        "de": "Von links nach rechts siehst du König, Dame, Turm, Läufer, Springer und Bauer."
       },
-      "hints": [],
-      "visible": 0,
-      "options": [],
+      "hints": [
+        {
+          "de": "Zähl jede Form nur einmal, egal welche Farbe sie hat."
+        }
+      ],
+      "visible": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": {
+            "de": "Vier"
+          },
+          "correct": false
+        },
+        {
+          "id": "B",
+          "text": {
+            "de": "Fünf"
+          },
+          "correct": false
+        },
+        {
+          "id": "C",
+          "text": {
+            "de": "Sechs"
+          },
+          "correct": true
+        }
+      ],
       "front": [],
-      "back": [],
+      "back": [
+        {
+          "fen": "8/8/8/1kqrbnp1/1KQRBNP1/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Farben und Anzahl",
+          "marks": []
+        }
+      ],
       "source": "https://handbook.fide.com/chapter/E012023",
       "asOf": "",
       "move": "",
@@ -3448,7 +3530,7 @@
     },
     {
       "id": "M02-mini-011",
-      "kind": "knowledge",
+      "kind": "choice",
       "module": "M02",
       "objective": "Farben und Anzahl",
       "prerequisites": "",
@@ -3463,19 +3545,50 @@
         }
       ],
       "question": {
-        "de": "Wie viele weiße Springer und wie viele weiße Türme brauchst du am Anfang?"
+        "de": "Wie viele Springer und wie viele Türme hat Weiß beim Start?"
       },
       "answer": {
-        "de": "[solution|Zwei Springer und zwei Türme.]"
+        "de": "A · Weiß hat von beiden Figurenarten [correct|je zwei]."
       },
       "explanation": {
-        "de": "Von jeder Sorte gibt es ein Paar."
+        "de": "Links und rechts steht je ein Turm in der Ecke. Daneben steht jeweils ein Springer."
       },
       "hints": [],
       "visible": 0,
-      "options": [],
+      "options": [
+        {
+          "id": "A",
+          "text": {
+            "de": "2 Springer und 2 Türme"
+          },
+          "correct": true
+        },
+        {
+          "id": "B",
+          "text": {
+            "de": "1 Springer und 2 Türme"
+          },
+          "correct": false
+        },
+        {
+          "id": "C",
+          "text": {
+            "de": "2 Springer und 1 Turm"
+          },
+          "correct": false
+        }
+      ],
       "front": [],
-      "back": [],
+      "back": [
+        {
+          "fen": "8/8/8/8/8/8/8/RN4NR w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Farben und Anzahl",
+          "marks": []
+        }
+      ],
       "source": "https://handbook.fide.com/chapter/E012023",
       "asOf": "",
       "move": "",
@@ -3485,7 +3598,7 @@
     },
     {
       "id": "M02-mini-012",
-      "kind": "knowledge",
+      "kind": "choice",
       "module": "M02",
       "objective": "Farben und Anzahl",
       "prerequisites": "",
@@ -3500,19 +3613,50 @@
         }
       ],
       "question": {
-        "de": "Mia gibt dir zwei weiße Könige für die Startstellung. Was stimmt nicht?"
+        "de": "Mia hat zwei weiße Könige aufgestellt. Wie viele davon dürfen bleiben?"
       },
       "answer": {
-        "de": "[solution|Ein weißer König ist zu viel.]"
+        "de": "B · Es bleibt [correct|ein] weißer König."
       },
       "explanation": {
-        "de": "Zu Beginn hat jede Seite genau einen König."
+        "de": "Jede Seite hat genau einen König."
       },
       "hints": [],
       "visible": 0,
-      "options": [],
+      "options": [
+        {
+          "id": "A",
+          "text": {
+            "de": "Keiner"
+          },
+          "correct": false
+        },
+        {
+          "id": "B",
+          "text": {
+            "de": "Einer"
+          },
+          "correct": true
+        },
+        {
+          "id": "C",
+          "text": {
+            "de": "Beide"
+          },
+          "correct": false
+        }
+      ],
       "front": [],
-      "back": [],
+      "back": [
+        {
+          "fen": "4k3/8/8/8/8/8/8/4K3 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Farben und Anzahl",
+          "marks": []
+        }
+      ],
       "source": "https://handbook.fide.com/chapter/E012023",
       "asOf": "",
       "move": "",
@@ -3537,16 +3681,20 @@
         }
       ],
       "question": {
-        "de": "Stelle alle weißen Bauern in die zweite Reihe."
+        "de": "Stell die weißen Bauern auf die zweite Reihe. Wie viele brauchst du?"
       },
       "answer": {
-        "de": "[solution|Auf a2 bis h2 steht je ein weißer Bauer.]"
+        "de": "Du brauchst [correct|acht Bauern]."
       },
       "explanation": {
-        "de": "Die zweite Reihe ist jetzt vollständig besetzt."
+        "de": "Auf jedes Feld von a2 bis h2 kommt ein Bauer."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Such die 2 am Brettrand. Folge der Reihe nach rechts."
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -3555,7 +3703,14 @@
           "orientation": "white",
           "coordinates": true,
           "rule": "Erst die Bauern",
-          "marks": []
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "a2"
+            }
+          ]
         }
       ],
       "back": [
@@ -3592,20 +3747,24 @@
         }
       ],
       "question": {
-        "de": "Auf welche Reihe kommen die schwarzen Bauern?"
+        "de": "Auf welcher Reihe starten die schwarzen Bauern?"
       },
       "answer": {
-        "de": "[solution|Auf die siebte Reihe.]"
+        "de": "Sie starten auf der [correct|siebten Reihe]."
       },
       "explanation": {
-        "de": "Sie stehen direkt vor den anderen schwarzen Figuren."
+        "de": "Das ist die zweite Reihe von oben, direkt vor der schwarzen Grundreihe."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Schwarz baut von oben auf."
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
-          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "fen": "8/8/8/8/8/8/PPPPPPPP/8 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -3615,7 +3774,7 @@
       ],
       "back": [
         {
-          "fen": "8/pppppppp/8/8/8/8/8/8 w - - 0 1",
+          "fen": "8/pppppppp/8/8/8/8/PPPPPPPP/8 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -3647,13 +3806,13 @@
         }
       ],
       "question": {
-        "de": "Ein weißer Bauer ist beim Aufbau zu weit vorgelaufen. Zeige ihn."
+        "de": "Ein weißer Bauer steht zu weit vorn. Wo gehört er beim Aufbau hin?"
       },
       "answer": {
-        "de": "[solution|Der Bauer auf d3 gehört für den Start nach d2.]"
+        "de": "Der Bauer von d3 gehört auf [correct|d2]."
       },
       "explanation": {
-        "de": "Weiß beginnt mit den Bauern auf der zweiten Reihe."
+        "de": "Auf d2 schließt er die Lücke in der zweiten Reihe."
       },
       "hints": [],
       "visible": 0,
@@ -3665,22 +3824,29 @@
           "orientation": "white",
           "coordinates": true,
           "rule": "Erst die Bauern",
-          "marks": []
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "d3"
+            }
+          ]
         }
       ],
       "back": [
         {
-          "fen": "8/8/8/8/8/3P4/PPP1PPPP/8 w - - 0 1",
+          "fen": "8/8/8/8/8/8/PPPPPPPP/8 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
           "rule": "Erst die Bauern",
           "marks": [
             {
-              "from": "d3",
+              "stage": 0,
               "shape": "square",
               "role": "correct",
-              "stage": 0
+              "from": "d2"
             }
           ]
         }
@@ -3709,13 +3875,13 @@
         }
       ],
       "question": {
-        "de": "Baut beide Bauernreihen auf. Wie viele leere Reihen liegen dazwischen?"
+        "de": "Wie viele Reihen sind zwischen den beiden Bauernreihen frei?"
       },
       "answer": {
-        "de": "[solution|Vier.]"
+        "de": "Dazwischen liegen [correct|vier] freie Reihen."
       },
       "explanation": {
-        "de": "Die Reihen 3, 4, 5 und 6 bleiben frei."
+        "de": "Die Reihen 3, 4, 5 und 6 sind leer."
       },
       "hints": [],
       "visible": 0,
@@ -3800,16 +3966,20 @@
         }
       ],
       "question": {
-        "de": "Setze die weißen Türme in die beiden Ecken deiner Grundreihe."
+        "de": "Wo stehen die weißen Türme am Anfang? Stell sie aufs Brett."
       },
       "answer": {
-        "de": "[solution|Die Türme stehen auf a1 und h1.]"
+        "de": "Die Türme stehen auf [correct|a1 und h1]."
       },
       "explanation": {
-        "de": "Die Grundreihe ist die Reihe direkt vor dir."
+        "de": "Das sind die beiden unteren Ecken. Die erste Reihe ist die Grundreihe von Weiß."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Weiß spielt im Bild von unten."
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -3823,23 +3993,23 @@
       ],
       "back": [
         {
-          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "fen": "8/8/8/8/8/8/8/R6R w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
           "rule": "Die äußeren Plätze",
           "marks": [
             {
-              "from": "a1",
+              "stage": 0,
               "shape": "square",
               "role": "correct",
-              "stage": 0
+              "from": "a1"
             },
             {
-              "from": "h1",
+              "stage": 0,
               "shape": "square",
               "role": "correct",
-              "stage": 0
+              "from": "h1"
             }
           ]
         }
@@ -3868,13 +4038,13 @@
         }
       ],
       "question": {
-        "de": "Stelle neben jeden weißen Turm einen Springer."
+        "de": "Stell neben jeden weißen Turm einen Springer. Wo stehen die Springer?"
       },
       "answer": {
-        "de": "[solution|Die Springer stehen auf b1 und g1.]"
+        "de": "Die Springer stehen auf [correct|b1 und g1]."
       },
       "explanation": {
-        "de": "Die Pferde schauen zwischen den Türmen hervor."
+        "de": "Von jeder Ecke gehst du ein Feld zur Mitte."
       },
       "hints": [],
       "visible": 0,
@@ -3891,23 +4061,23 @@
       ],
       "back": [
         {
-          "fen": "8/8/8/8/8/8/8/R6R w - - 0 1",
+          "fen": "8/8/8/8/8/8/8/RN4NR w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
           "rule": "Die äußeren Plätze",
           "marks": [
             {
-              "from": "b1",
+              "stage": 0,
               "shape": "square",
               "role": "correct",
-              "stage": 0
+              "from": "b1"
             },
             {
-              "from": "g1",
+              "stage": 0,
               "shape": "square",
               "role": "correct",
-              "stage": 0
+              "from": "g1"
             }
           ]
         }
@@ -3936,13 +4106,13 @@
         }
       ],
       "question": {
-        "de": "Setze jetzt die beiden Läufer neben die Springer nach innen."
+        "de": "Stell die weißen Läufer neben die Springer. Wo stehen sie jetzt?"
       },
       "answer": {
-        "de": "[solution|Sie stehen auf c1 und f1.]"
+        "de": "Die Läufer stehen auf [correct|c1 und f1]."
       },
       "explanation": {
-        "de": "In der Mitte bleiben zwei Plätze frei."
+        "de": "Zwischen den Läufern bleiben zwei Plätze frei."
       },
       "hints": [],
       "visible": 0,
@@ -3959,23 +4129,23 @@
       ],
       "back": [
         {
-          "fen": "8/8/8/8/8/8/8/RN4NR w - - 0 1",
+          "fen": "8/8/8/8/8/8/8/RNB2BNR w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
           "rule": "Die äußeren Plätze",
           "marks": [
             {
-              "from": "c1",
+              "stage": 0,
               "shape": "square",
               "role": "correct",
-              "stage": 0
+              "from": "c1"
             },
             {
-              "from": "f1",
+              "stage": 0,
               "shape": "square",
               "role": "correct",
-              "stage": 0
+              "from": "f1"
             }
           ]
         }
@@ -4004,20 +4174,20 @@
         }
       ],
       "question": {
-        "de": "Baut die sechs äußeren Figuren von Schwarz auf."
+        "de": "Stell jeder weißen Figur die passende schwarze gegenüber. Wie geht es von den Ecken zur Mitte?"
       },
       "answer": {
-        "de": "[solution|Von links nach rechts auf Reihe 8 kommen Turm, Springer, Läufer, zwei Lücken, Läufer, Springer, Turm.]"
+        "de": "Die Reihenfolge ist [correct|Turm, Springer, Läufer]."
       },
       "explanation": {
-        "de": "Lass die Mitte für Dame und König frei."
+        "de": "Lass die beiden Plätze in der Mitte noch frei."
       },
       "hints": [],
       "visible": 0,
       "options": [],
       "front": [
         {
-          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "fen": "8/8/8/8/8/8/8/RNB2BNR w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -4027,7 +4197,7 @@
       ],
       "back": [
         {
-          "fen": "rnb2bnr/8/8/8/8/8/8/8 w - - 0 1",
+          "fen": "rnb2bnr/8/8/8/8/8/8/RNB2BNR w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -4059,16 +4229,20 @@
         }
       ],
       "question": {
-        "de": "Die weiße Dame mag helle Felder. Welcher freie Platz passt?"
+        "de": "Auf welches der beiden gelb umrandeten Felder gehört die weiße Dame?"
       },
       "answer": {
-        "de": "[solution|d1 ist hell.]"
+        "de": "Die weiße Dame steht auf [correct|d1]."
       },
       "explanation": {
-        "de": "Die Dame steht beim Start auf ihrer eigenen Farbe."
+        "de": "Das Feld d1 ist hell. Das dunkle Feld e1 bleibt für den König frei."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Die Dame startet auf ihrer eigenen Farbe."
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -4077,22 +4251,35 @@
           "orientation": "white",
           "coordinates": true,
           "rule": "Dame und König",
-          "marks": []
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "candidate",
+              "from": "d1"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "candidate",
+              "from": "e1"
+            }
+          ]
         }
       ],
       "back": [
         {
-          "fen": "8/8/8/8/8/8/8/RNB2BNR w - - 0 1",
+          "fen": "8/8/8/8/8/8/8/RNBQ1BNR w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
           "rule": "Dame und König",
           "marks": [
             {
-              "from": "d1",
+              "stage": 0,
               "shape": "square",
               "role": "correct",
-              "stage": 0
+              "from": "d1"
             }
           ]
         }
@@ -4121,13 +4308,13 @@
         }
       ],
       "question": {
-        "de": "Wo steht die schwarze Dame auf ihrer Grundreihe?"
+        "de": "Welches der beiden gelb umrandeten Felder passt zur schwarzen Dame?"
       },
       "answer": {
-        "de": "[solution|Auf d8.]"
+        "de": "Die schwarze Dame steht auf [correct|d8]."
       },
       "explanation": {
-        "de": "Dieses Feld ist dunkel."
+        "de": "Ihre Farbe passt zum dunklen Feld d8."
       },
       "hints": [],
       "visible": 0,
@@ -4139,22 +4326,35 @@
           "orientation": "white",
           "coordinates": true,
           "rule": "Dame und König",
-          "marks": []
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "candidate",
+              "from": "d8"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "candidate",
+              "from": "e8"
+            }
+          ]
         }
       ],
       "back": [
         {
-          "fen": "rnb2bnr/8/8/8/8/8/8/8 w - - 0 1",
+          "fen": "rnbq1bnr/8/8/8/8/8/8/8 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
           "rule": "Dame und König",
           "marks": [
             {
-              "from": "d8",
+              "stage": 0,
               "shape": "square",
               "role": "correct",
-              "stage": 0
+              "from": "d8"
             }
           ]
         }
@@ -4183,48 +4383,66 @@
         }
       ],
       "question": {
-        "de": "König und Dame von Weiß haben die Plätze getauscht. Zeige beide."
+        "de": "Wo stehen Dame und König richtig, auf Brett [focus|A] oder [candidate|B]?"
       },
       "answer": {
-        "de": "[solution|Auf d1 gehört die Dame und auf e1 der König.]"
+        "de": "Auf Brett [focus|A] stehen beide richtig."
       },
       "explanation": {
-        "de": "Tausche sie zurück."
+        "de": "Die Dame steht auf dem hellen Feld d1. Rechts daneben steht der König auf e1."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Bei A steht die Dame links vom König, bei B rechts."
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
+        {
+          "fen": "8/8/8/8/8/8/8/3QK3 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Dame und König",
+          "marks": [],
+          "label": "A"
+        },
         {
           "fen": "8/8/8/8/8/8/8/3KQ3 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
-          "coordinates": true,
+          "coordinates": false,
           "rule": "Dame und König",
-          "marks": []
+          "marks": [],
+          "label": "B"
         }
       ],
       "back": [
         {
-          "fen": "8/8/8/8/8/8/8/3KQ3 w - - 0 1",
+          "fen": "8/8/8/8/8/8/8/3QK3 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
-          "coordinates": true,
+          "coordinates": false,
           "rule": "Dame und König",
           "marks": [
             {
-              "from": "d1",
+              "stage": 0,
               "shape": "square",
               "role": "correct",
-              "stage": 0
-            },
-            {
-              "from": "e1",
-              "shape": "square",
-              "role": "correct",
-              "stage": 0
+              "from": "d1"
             }
-          ]
+          ],
+          "label": "A"
+        },
+        {
+          "fen": "8/8/8/8/8/8/8/3KQ3 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Dame und König",
+          "marks": [],
+          "label": "B"
         }
       ],
       "source": "ChessClue · M02 · Fehlerjagd",
@@ -4251,20 +4469,20 @@
         }
       ],
       "question": {
-        "de": "Stelle beide Könige und beide Damen richtig auf."
+        "de": "Setze die Könige und Damen ein. Wer steht auf d1 und d8?"
       },
       "answer": {
-        "de": "[solution|Weiße Dame d1, weißer König e1.]"
+        "de": "Auf beiden Feldern stehen die [correct|Damen]."
       },
       "explanation": {
-        "de": "Schwarze Dame d8, schwarzer König e8. Die Damen sehen einander gegenüber."
+        "de": "Die Könige stehen gleich daneben auf e1 und e8."
       },
       "hints": [],
       "visible": 0,
       "options": [],
       "front": [
         {
-          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "fen": "rnb2bnr/8/8/8/8/8/8/RNB2BNR w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -4274,7 +4492,7 @@
       ],
       "back": [
         {
-          "fen": "3qk3/8/8/8/8/8/8/3QK3 w - - 0 1",
+          "fen": "rnbqkbnr/8/8/8/8/8/8/RNBQKBNR w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -4306,13 +4524,13 @@
         }
       ],
       "question": {
-        "de": "Wer hat einen Pferdekopf?"
+        "de": "Ich sehe aus wie ein Pferdekopf. Wer bin ich?"
       },
       "answer": {
-        "de": "[solution|C · Der Springer]"
+        "de": "C · Du bist der [correct|Springer]."
       },
       "explanation": {
-        "de": "Der Springer. Seine Form erinnert an ein Pferd."
+        "de": "Am langen Hals und an der Schnauze erkennst du das Pferd."
       },
       "hints": [],
       "visible": 0,
@@ -4320,14 +4538,14 @@
         {
           "id": "A",
           "text": {
-            "de": "Der Hufeisenkeks"
+            "de": "Der Läufer"
           },
           "correct": false
         },
         {
           "id": "B",
           "text": {
-            "de": "Der Mähnenminister"
+            "de": "Der Bauer"
           },
           "correct": false
         },
@@ -4340,7 +4558,23 @@
         }
       ],
       "front": [],
-      "back": [],
+      "back": [
+        {
+          "fen": "8/8/8/8/3N4/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Spaß und Wissen",
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "correct",
+              "from": "d4"
+            }
+          ]
+        }
+      ],
       "source": "ChessClue · M02 · Quiz",
       "asOf": "",
       "move": "",
@@ -4365,13 +4599,13 @@
         }
       ],
       "question": {
-        "de": "Wer bewacht zu Beginn die vier Ecken?"
+        "de": "Wer steht am Anfang in allen vier Ecken?"
       },
       "answer": {
-        "de": "[solution|A · Die Türme]"
+        "de": "A · In den Ecken stehen die [correct|Türme]."
       },
       "explanation": {
-        "de": "Die vier Türme. Jede Seite hat zwei."
+        "de": "Unten stehen zwei weiße Türme, oben zwei schwarze."
       },
       "hints": [],
       "visible": 0,
@@ -4386,20 +4620,29 @@
         {
           "id": "B",
           "text": {
-            "de": "Vier Gartenzwerge"
+            "de": "Die Läufer"
           },
           "correct": false
         },
         {
           "id": "C",
           "text": {
-            "de": "Die Eckenkobolde"
+            "de": "Die Springer"
           },
           "correct": false
         }
       ],
       "front": [],
-      "back": [],
+      "back": [
+        {
+          "fen": "r6r/8/8/8/8/8/8/R6R w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Spaß und Wissen",
+          "marks": []
+        }
+      ],
       "source": "ChessClue · M02 · Quiz",
       "asOf": "",
       "move": "",
@@ -4409,7 +4652,7 @@
     },
     {
       "id": "M02-mini-027",
-      "kind": "knowledge",
+      "kind": "choice",
       "module": "M02",
       "objective": "Spaß und Wissen",
       "prerequisites": "",
@@ -4424,19 +4667,50 @@
         }
       ],
       "question": {
-        "de": "Wie heißt der Springer auf Englisch?"
+        "de": "Welche Figur heißt auf Englisch „knight“?"
       },
       "answer": {
-        "de": "[solution|Auf Englisch heißt die Figur „Knight“.]"
+        "de": "B · Gemeint ist der [correct|Springer]."
       },
       "explanation": {
-        "de": "Das englische Wort bedeutet Ritter."
+        "de": "Das Wort bedeutet Ritter. Der Pferdekopf erinnert an sein Reittier."
       },
       "hints": [],
       "visible": 0,
-      "options": [],
+      "options": [
+        {
+          "id": "A",
+          "text": {
+            "de": "Der König"
+          },
+          "correct": false
+        },
+        {
+          "id": "B",
+          "text": {
+            "de": "Der Springer"
+          },
+          "correct": true
+        },
+        {
+          "id": "C",
+          "text": {
+            "de": "Der Turm"
+          },
+          "correct": false
+        }
+      ],
       "front": [],
-      "back": [],
+      "back": [
+        {
+          "fen": "8/8/8/8/3n4/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Spaß und Wissen",
+          "marks": []
+        }
+      ],
       "source": "https://handbook.fide.com/chapter/E012023",
       "asOf": "",
       "move": "",
@@ -4446,7 +4720,7 @@
     },
     {
       "id": "M02-mini-028",
-      "kind": "knowledge",
+      "kind": "choice",
       "module": "M02",
       "objective": "Spaß und Wissen",
       "prerequisites": "",
@@ -4461,19 +4735,50 @@
         }
       ],
       "question": {
-        "de": "Wie viele Figuren stehen bei Spielbeginn insgesamt auf dem Brett?"
+        "de": "Wie viele Figuren stehen beim Spielstart insgesamt auf dem Brett?"
       },
       "answer": {
-        "de": "[solution|32.]"
+        "de": "C · Am Anfang stehen [correct|32 Figuren] auf dem Brett."
       },
       "explanation": {
-        "de": "Weiß und Schwarz haben jeweils 16 Figuren."
+        "de": "Weiß hat 16 Figuren und Schwarz auch. Zusammen sind das vier volle Reihen."
       },
       "hints": [],
       "visible": 0,
-      "options": [],
+      "options": [
+        {
+          "id": "A",
+          "text": {
+            "de": "16"
+          },
+          "correct": false
+        },
+        {
+          "id": "B",
+          "text": {
+            "de": "24"
+          },
+          "correct": false
+        },
+        {
+          "id": "C",
+          "text": {
+            "de": "32"
+          },
+          "correct": true
+        }
+      ],
       "front": [],
-      "back": [],
+      "back": [
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Spaß und Wissen",
+          "marks": []
+        }
+      ],
       "source": "https://handbook.fide.com/chapter/E012023",
       "asOf": "",
       "move": "",
@@ -4498,13 +4803,13 @@
         }
       ],
       "question": {
-        "de": "Finde den schwarzen Läufer."
+        "de": "Zeig auf den schwarzen Läufer."
       },
       "answer": {
-        "de": "[solution|Der Läufer auf e6 hat die Mütze mit dem Schlitz.]"
+        "de": "Der Läufer steht auf [correct|e6]."
       },
       "explanation": {
-        "de": "Suche das schräge Kerbzeichen oben am Kopf."
+        "de": "Du erkennst ihn am schrägen Schlitz in der Mütze."
       },
       "hints": [],
       "visible": 0,
@@ -4560,13 +4865,13 @@
         }
       ],
       "question": {
-        "de": "Zeige beide Damen."
+        "de": "Wo stehen die beiden Damen?"
       },
       "answer": {
-        "de": "[solution|Die Kronen stehen auf b6 und f3.]"
+        "de": "Die Damen stehen auf [correct|b6 und f3]."
       },
       "explanation": {
-        "de": "Die Farbe spielt für die Form keine Rolle."
+        "de": "Beide Kronen haben Spitzen. Der weiße König trägt ein Kreuz."
       },
       "hints": [],
       "visible": 0,
@@ -4628,13 +4933,13 @@
         }
       ],
       "question": {
-        "de": "Welche zwei schwarzen Figuren musst du am Start vertauschen?"
+        "de": "Welche beiden schwarzen Figuren müssen für den Start die Plätze tauschen?"
       },
       "answer": {
-        "de": "[solution|Läufer b8 und Springer c8.]"
+        "de": "Tausche [correct|Läufer und Springer] auf b8 und c8."
       },
       "explanation": {
-        "de": "Der Springer gehört neben den Turm."
+        "de": "Der Springer steht auf b8 neben dem Turm. Der Läufer gehört auf c8."
       },
       "hints": [],
       "visible": 0,
@@ -4651,23 +4956,23 @@
       ],
       "back": [
         {
-          "fen": "rbnqkbnr/8/8/8/8/8/8/8 w - - 0 1",
+          "fen": "rnbqkbnr/8/8/8/8/8/8/8 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
           "rule": "Abschluss",
           "marks": [
             {
-              "from": "b8",
+              "stage": 0,
               "shape": "square",
               "role": "correct",
-              "stage": 0
+              "from": "b8"
             },
             {
-              "from": "c8",
+              "stage": 0,
               "shape": "square",
               "role": "correct",
-              "stage": 0
+              "from": "c8"
             }
           ]
         }
@@ -4696,13 +5001,13 @@
         }
       ],
       "question": {
-        "de": "Baue die ganze Startstellung ohne Hilfe auf."
+        "de": "Bau die Startstellung für beide Seiten auf. Dreh die Karte erst zum Vergleichen um."
       },
       "answer": {
-        "de": "[solution|Vergleiche alle Felder.]"
+        "de": "So stehen [correct|alle 32 Figuren] zum Start."
       },
       "explanation": {
-        "de": "Türme außen, dann Springer, Läufer und in der Mitte Dame auf eigener Farbe neben dem König. Bauern davor."
+        "de": "Außen stehen die Türme, dann Springer und Läufer. Jede Dame steht auf ihrer Farbe. Die Bauern stehen davor."
       },
       "hints": [],
       "visible": 0,

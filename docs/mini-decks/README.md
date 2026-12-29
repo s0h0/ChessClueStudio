@@ -28,7 +28,7 @@ Jedes Unterthema hat vier Aufgaben. Kinder zeigen Felder, bauen Stellungen nach,
 
 ### Druckmuster
 
-Der [gemeinsame Druckbogen](../../public/Regel-und-Fantasiekarten.pdf) enthält beide Karten für alle zehn Decks. Wer Deck 01 druckt, kann das erste Kartenpaar auf dem Druckbogen auslassen. Das [Druckmuster für Deck 01](../../public/Deck-01.pdf) und der [Lernpass auf Seite 9 des Konzepts](../../public/Mini-Decks.pdf) sind für die Redaktion bestimmt. Die Leseproben zeigen vier Karten je A4-Seite. Doppelseitig in Farbe bei 100 % an der langen Kante wenden. Die Rückseiten sind paarweise vertauscht. Das Muster dient der Redaktion. Beschnitt, Register und Farbproof mit der Druckerei abstimmen.
+Der [gemeinsame Druckbogen](../../public/Regel-und-Fantasiekarten.pdf) enthält beide Karten für alle zehn Decks. Die Druckmuster für Deck 01 und [Deck 02](../../public/Deck-02.pdf) enthalten bereits die jeweilige Regel- und Fantasiekarte. Das [Druckmuster für Deck 01](../../public/Deck-01.pdf) und der [Lernpass auf Seite 9 des Konzepts](../../public/Mini-Decks.pdf) sind für die Redaktion bestimmt. Die Leseproben zeigen vier Karten je A4-Seite. Doppelseitig in Farbe bei 100 % an der langen Kante wenden. Die Rückseiten sind paarweise vertauscht. Das Muster dient der Redaktion. Beschnitt, Register und Farbproof mit der Druckerei abstimmen.
 
 ## Zehn Lernziele und Unterthemen
 
@@ -55,6 +55,8 @@ Formen · Schau, Zeige, Zähle, Lege, Mach vor, Fehlerjagd, Partner, Spur, Vergl
 ### 02 · Meine Schachfiguren
 
 Ich erkenne alle sechs Figurenarten und baue die Startstellung auf.
+
+[Druckmuster mit A6-Regelkarte](../../public/Deck-02.pdf) · Bei Aufgabe 10 stehen sechs Figurenpaare übereinander. Aufgabe 11 zeigt die zwei Springer und zwei Türme von Weiß. Bei Aufgabe 23 vergleichst du zwei Bretter. Alle 32 Lösungen sind bebildert.
 
 32 Aufgaben + 1 Fantasiekarte · 37 Karten · 82 Übungssterne
 

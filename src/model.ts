@@ -73,6 +73,21 @@ export const reviews = [
 ] as const;
 const illustration = z.discriminatedUnion("type", [
   z.strictObject({
+    type: z.literal("matching"),
+    mode: z.enum(["names", "rules", "values", "footprints", "directions"]),
+    items: z
+      .array(
+        z.strictObject({
+          piece: str.regex(/^[KQRBNP]{1,2}$/),
+          caption: local,
+        }),
+      )
+      .min(3)
+      .max(5),
+    // Index of the matching image for each printed choice A, B, …
+    order: z.array(z.int().min(0).max(4)).min(3).max(5),
+  }),
+  z.strictObject({
     type: z.literal("pieces"),
     items: z
       .array(
@@ -146,6 +161,7 @@ const card = z.strictObject({
       text: local,
       correct: z.boolean(),
       image: image.optional(),
+      pieces: str.regex(/^[KQRBNP]{1,3}$/).optional(),
     }),
   ),
   front: z.array(board),
@@ -500,6 +516,53 @@ export function issues(c: Card, p: Project) {
           fail("Expected 64 uppercase letters in " + lang);
       }
   }
+  if (c.solutionVisual?.type === "matching")
+    fail("Matching keys are generated from the question");
+  if (c.visual?.type === "matching") {
+    const { items, order, mode } = c.visual;
+    if (
+      c.kind !== "image" ||
+      c.reverse ||
+      c.solutionVisual ||
+      c.options.length ||
+      c.front.length ||
+      c.back.length
+    )
+      fail("Matching needs one shared illustration");
+    if (
+      items.length !== order.length ||
+      new Set(order).size !== items.length ||
+      order.some((i) => i >= items.length)
+    )
+      fail("Match every item exactly once");
+    const diagrams = mode === "footprints" || mode === "directions";
+    if (
+      diagrams &&
+      (items.length !== 3 ||
+        items.some(
+          (i) =>
+            !(mode === "directions" ? /^[RBQ]$/ : /^[QRBNK]$/).test(i.piece),
+        ))
+    )
+      fail("Expected three different movement diagrams");
+    if (
+      new Set(items.map((i) => i.piece)).size !== items.length ||
+      (mode !== "values" && items.some((i) => i.piece.length > 1))
+    )
+      fail("Ambiguous matching pieces");
+    const key = items
+      .map((_, i) => String(i + 1) + String.fromCharCode(65 + order.indexOf(i)))
+      .join(", ");
+    for (const l of p.languages) {
+      if (!c.answer[l]?.includes("[correct|" + key + "]"))
+        fail("Matching key differs from the solved pairs in " + l);
+      const labels = items.map((i) => i.caption[l]?.trim().toLowerCase());
+      if (labels.some((s) => !s) || new Set(labels).size !== items.length)
+        fail("Use distinct choices in " + l);
+    }
+  }
+  if (c.options.some((o) => o.pieces && o.image))
+    fail("Choose either piece symbols or an option image");
   if (c.visible > c.hints.length) fail("Missing visible hints");
   for (const l of p.languages) {
     const fields = [
@@ -509,7 +572,9 @@ export function issues(c: Card, p: Project) {
         ? []
         : [c.explanation]),
       ...[c.visual, c.solutionVisual].flatMap((v) =>
-        v?.type === "pieces" ? v.items.map((item) => item.caption) : [],
+        v?.type === "pieces" || v?.type === "matching"
+          ? v.items.map((item) => item.caption)
+          : [],
       ),
       ...c.hints,
       ...c.options.map((o) => o.text),

@@ -2,6 +2,7 @@ import { a6Face, isA6 } from "./a6";
 import { rulesCard } from "./rulesCard";
 import { originalOpacity } from "./annotations";
 import unicorn from "./assets/unicorn.png?inline";
+import { PieceGroup, matchingDescription } from "./Matching";
 import { Artwork, UnicornIcon } from "./illustration";
 import { deckCards } from "./order";
 import { Surface, Rewards, Wordmark, boardSpace } from "./modern";
@@ -9,7 +10,14 @@ import { faChessKnight, faBolt } from "@fortawesome/free-solid-svg-icons";
 import type { ReactNode } from "react";
 import { Diagram, square } from "./board";
 import { pieceLabel } from "./language";
-import { roles, squares, type Board, type Project, type Card } from "./model";
+import {
+  originalLook,
+  roles,
+  squares,
+  type Board,
+  type Project,
+  type Card,
+} from "./model";
 // Only describe positions in movement exercises. In recognition exercises
 // the name or square of a piece can itself be the answer.
 function movementDescription(board: Board, stage: number) {
@@ -312,7 +320,8 @@ export function face(
     }
   }
   if (creative) text(side, f * 0.9, accent, left, span, true, true);
-  const visual = back ? c.solutionVisual : c.visual;
+  const visual =
+    back && c.visual?.type !== "matching" ? c.solutionVisual : c.visual;
   const feature =
     !rules &&
     !visual &&
@@ -406,7 +415,23 @@ export function face(
       visual.type === "pieces"
         ? Math.ceil(visual.items.length / (visual.items.length > 3 ? 2 : 1))
         : 0;
-    const height = rows ? 13 * rows : 40;
+    const height = rows ? 13 * rows : visual.type === "matching" ? 38 : 40;
+    if (visual.type === "matching") {
+      ctx ??= document.createElement("canvas").getContext("2d")!;
+      ctx.font = "100px StudioTitle";
+      const small =
+        visual.mode === "directions" || visual.mode === "footprints";
+      for (const item of visual.items) {
+        const lines = (item.caption[lang] || "").split("\n");
+        if (
+          lines.length > (small || visual.items.length === 5 ? 1 : 2) ||
+          lines.some(
+            (l) => ctx!.measureText(l).width * 0.0275 > (small ? 16.8 : 25.5),
+          )
+        )
+          overflow = true;
+      }
+    }
     if (visual.type === "pieces") {
       ctx ??= document.createElement("canvas").getContext("2d")!;
       ctx.font = "100px StudioTitle";
@@ -452,7 +477,7 @@ export function face(
       const start = y,
         layer = elements.length;
       const visual = o.image && /^(Bild|Diagram) \d+$/.test(o.text[lang]);
-      const labelX = o.image ? 17 : 9;
+      const labelX = o.pieces ? 8 + 6.4 * o.pieces.length : o.image ? 17 : 9;
       const size = f * 0.88;
       const copyHeight = visual
         ? 0
@@ -472,6 +497,16 @@ export function face(
       tallest = Math.max(tallest, height);
       const center = start + height / 2;
       const lines = elements.splice(layer);
+      if (o.pieces)
+        add(
+          <g transform={`translate(${left + 7.5} ${center - 3.1})`}>
+            <PieceGroup
+              pieces={o.pieces}
+              style={p.layout.boardStyle ?? originalLook}
+              size={6.2}
+            />
+          </g>,
+        );
       if (o.image)
         picture(
           o.image,
@@ -792,6 +827,8 @@ export function face(
                 /\[[a-z]+\|([^\]]+)\]/g,
                 "$1",
               ),
+              visual?.type === "matching" &&
+                matchingDescription(visual, lang, back),
               ...(!back ? c.hints.slice(0, c.visible).map((h) => h[lang]) : []),
               ...(back
                 ? [c.explanation[lang]]
@@ -806,9 +843,20 @@ export function face(
                   : []),
                 ...board.marks
                   .filter(
-                    (m) => m.letter && m.to && (back || m.stage <= c.visible),
+                    (m) =>
+                      (m.letter || (deck === "mini-03" && !back)) &&
+                      m.to &&
+                      (back || m.stage <= c.visible),
                   )
                   .map((m) => {
+                    if (deck === "mini-03")
+                      return (
+                        (m.letter || (de ? "Pfeil" : "Arrow")) +
+                        " " +
+                        m.from +
+                        " – " +
+                        m.to
+                      );
                     const vertical = m.from[0] === m.to![0];
                     const horizontal = m.from[1] === m.to![1];
                     return (

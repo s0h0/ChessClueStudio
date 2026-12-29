@@ -6,6 +6,9 @@
 - Übe Taktik, Eröffnung, Endspiel und Matt in eigenen Stellungen. Die lokale Auswertung trennt Hilfe und selbstständige Versuche.
 - Sichere deine Partie als PGN oder setze sie auf diesem Gerät fort. [Umfang und Grenzen](docs/COACH.md).
 
+## Deck 03 · Fußspuren, Namen und Figurenwerte
+
+[Deck 03](public/Deck-03.pdf) enthält jetzt 60 Aufgaben, die Fantasiekarte nach Aufgabe 30 und eine A6-Regelkarte. Sechs Bildzuordnungen und sechs weitere Übungen verteilen sich über das Deck. Die Kinder erkennen Figuren an Fußspuren, verfolgen Springersprünge und vergleichen Figurengruppen. Die vier Abschlusskarten beziehen alle sechs Figurenarten ein. Das [Konzept](public/Mini-Decks.pdf) sieht passende Zuordnungen und gemischte Wiederholungen für jedes Deck vor.
 
 ## Deck 03 · So ziehen die Figuren
 

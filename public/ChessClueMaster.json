@@ -5532,6 +5532,83 @@
       "mapped": true
     },
     {
+      "id": "M03-mini-053",
+      "kind": "image",
+      "module": "M03",
+      "objective": "Figuren im Vergleich",
+      "prerequisites": "",
+      "difficulty": 2,
+      "stage": "P4",
+      "editions": [
+        {
+          "deck": "mini-03",
+          "level": 2,
+          "points": 2,
+          "order": 5
+        }
+      ],
+      "question": {
+        "de": "Wie heißen diese vier Figuren? Verbinde jede Zahl mit einem Buchstaben."
+      },
+      "answer": {
+        "de": "Es passen [correct|1C, 2A, 3D, 4B]."
+      },
+      "explanation": {
+        "de": "Das Kreuz verrät den König. Die Dame erkennst du an den Spitzen ihrer Krone."
+      },
+      "hints": [
+        {
+          "de": "Zeig zuerst auf den Pferdekopf. Welcher Name gehört dazu?"
+        }
+      ],
+      "visible": 1,
+      "options": [],
+      "front": [],
+      "back": [],
+      "source": "ChessClue · M03 · Zuordnen",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true,
+      "visual": {
+        "type": "matching",
+        "mode": "names",
+        "items": [
+          {
+            "piece": "Q",
+            "caption": {
+              "de": "Dame"
+            }
+          },
+          {
+            "piece": "N",
+            "caption": {
+              "de": "Springer"
+            }
+          },
+          {
+            "piece": "K",
+            "caption": {
+              "de": "König"
+            }
+          },
+          {
+            "piece": "R",
+            "caption": {
+              "de": "Turm"
+            }
+          }
+        ],
+        "order": [
+          1,
+          3,
+          0,
+          2
+        ]
+      }
+    },
+    {
       "id": "M03-mini-005",
       "kind": "diagram",
       "module": "M03",
@@ -5544,7 +5621,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 5,
-          "order": 5
+          "order": 6
         }
       ],
       "question": {
@@ -5630,7 +5707,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 1,
-          "order": 6
+          "order": 7
         }
       ],
       "question": {
@@ -5724,7 +5801,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 3,
-          "order": 7
+          "order": 8
         }
       ],
       "question": {
@@ -5817,7 +5894,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 2,
-          "order": 8
+          "order": 9
         }
       ],
       "question": {
@@ -5942,7 +6019,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 4,
-          "order": 9
+          "order": 10
         }
       ],
       "question": {
@@ -6041,7 +6118,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 5,
-          "order": 10
+          "order": 11
         }
       ],
       "question": {
@@ -6141,7 +6218,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 1,
-          "order": 11
+          "order": 12
         }
       ],
       "question": {
@@ -6318,7 +6395,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 3,
-          "order": 12
+          "order": 13
         }
       ],
       "question": {
@@ -6440,6 +6517,76 @@
       "mapped": true
     },
     {
+      "id": "M03-mini-050",
+      "kind": "image",
+      "module": "M03",
+      "objective": "Figuren im Vergleich",
+      "prerequisites": "",
+      "difficulty": 2,
+      "stage": "P4",
+      "editions": [
+        {
+          "deck": "mini-03",
+          "level": 2,
+          "points": 3,
+          "order": 14
+        }
+      ],
+      "question": {
+        "de": "Welche Pfeile gehören zu welcher Figur?"
+      },
+      "answer": {
+        "de": "Es passen [correct|1C, 2A, 3B]."
+      },
+      "explanation": {
+        "de": "Die Dame kann in alle acht Richtungen ziehen. Turm und Läufer haben je vier."
+      },
+      "hints": [
+        {
+          "de": "Jedes Bild zeigt alle Zugrichtungen einer Figur."
+        }
+      ],
+      "visible": 1,
+      "options": [],
+      "front": [],
+      "back": [],
+      "source": "ChessClue · M03 · Zuordnen",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true,
+      "visual": {
+        "type": "matching",
+        "mode": "directions",
+        "items": [
+          {
+            "piece": "B",
+            "caption": {
+              "de": "Läufer"
+            }
+          },
+          {
+            "piece": "Q",
+            "caption": {
+              "de": "Dame"
+            }
+          },
+          {
+            "piece": "R",
+            "caption": {
+              "de": "Turm"
+            }
+          }
+        ],
+        "order": [
+          1,
+          2,
+          0
+        ]
+      }
+    },
+    {
       "id": "M03-mini-013",
       "kind": "diagram",
       "module": "M03",
@@ -6452,7 +6599,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 2,
-          "order": 13
+          "order": 15
         }
       ],
       "question": {
@@ -6550,7 +6697,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 4,
-          "order": 14
+          "order": 16
         }
       ],
       "question": {
@@ -6637,7 +6784,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 5,
-          "order": 15
+          "order": 17
         }
       ],
       "question": {
@@ -6734,7 +6881,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 1,
-          "order": 16
+          "order": 18
         }
       ],
       "question": {
@@ -6856,6 +7003,72 @@
       "mapped": true
     },
     {
+      "id": "M03-mini-052",
+      "kind": "image",
+      "module": "M03",
+      "objective": "Figuren im Vergleich",
+      "prerequisites": "",
+      "difficulty": 2,
+      "stage": "P4",
+      "editions": [
+        {
+          "deck": "mini-03",
+          "level": 2,
+          "points": 3,
+          "order": 19
+        }
+      ],
+      "question": {
+        "de": "Wer bin ich? Finde zu jeder Figur die passende Beschreibung."
+      },
+      "answer": {
+        "de": "Es passen [correct|1B, 2C, 3A]."
+      },
+      "explanation": {
+        "de": "Beim König zählt die Entfernung. Bei Turm und Läufer zählt die Richtung."
+      },
+      "hints": [],
+      "visible": 0,
+      "options": [],
+      "front": [],
+      "back": [],
+      "source": "ChessClue · M03 · Zuordnen",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true,
+      "visual": {
+        "type": "matching",
+        "mode": "rules",
+        "items": [
+          {
+            "piece": "K",
+            "caption": {
+              "de": "Ein Schritt in\njede Richtung"
+            }
+          },
+          {
+            "piece": "R",
+            "caption": {
+              "de": "Weit, aber\nnur gerade"
+            }
+          },
+          {
+            "piece": "B",
+            "caption": {
+              "de": "Nur schräg"
+            }
+          }
+        ],
+        "order": [
+          2,
+          0,
+          1
+        ]
+      }
+    },
+    {
       "id": "M03-mini-017",
       "kind": "diagram",
       "module": "M03",
@@ -6868,7 +7081,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 3,
-          "order": 17
+          "order": 20
         }
       ],
       "question": {
@@ -6954,7 +7167,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 2,
-          "order": 18
+          "order": 21
         }
       ],
       "question": {
@@ -7040,6 +7253,116 @@
       "mapped": true
     },
     {
+      "id": "M03-mini-058",
+      "kind": "diagram",
+      "module": "M03",
+      "objective": "Der Springer springt",
+      "prerequisites": "",
+      "difficulty": 2,
+      "stage": "P4",
+      "editions": [
+        {
+          "deck": "mini-03",
+          "level": 2,
+          "points": 2,
+          "order": 22
+        }
+      ],
+      "question": {
+        "de": "Welchem Pfeil darf der Springer folgen?"
+      },
+      "answer": {
+        "de": "Es ist [correct|Pfeil B]."
+      },
+      "explanation": {
+        "de": "Von d4 geht es zwei Felder nach rechts und eins nach oben. A verläuft schräg und C gerade nach unten."
+      },
+      "hints": [
+        {
+          "de": "Suche den Weg mit zwei Feldern in einer Richtung und einem zur Seite."
+        }
+      ],
+      "visible": 1,
+      "options": [],
+      "front": [
+        {
+          "fen": "8/8/8/8/3N4/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Der Springer springt",
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "d4"
+            },
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "arrow",
+              "to": "b6",
+              "from": "d4",
+              "letter": "A"
+            },
+            {
+              "stage": 0,
+              "role": "candidate",
+              "shape": "bent",
+              "to": "f5",
+              "from": "d4",
+              "letter": "B"
+            },
+            {
+              "stage": 0,
+              "role": "neutral",
+              "shape": "arrow",
+              "to": "d2",
+              "from": "d4",
+              "letter": "C"
+            }
+          ]
+        }
+      ],
+      "back": [
+        {
+          "fen": "8/8/8/5N2/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Der Springer springt",
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "d4"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "bent",
+              "to": "f5",
+              "from": "d4"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "correct",
+              "from": "f5"
+            }
+          ]
+        }
+      ],
+      "source": "ChessClue · M03 · Zuordnen",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
       "id": "M03-mini-019",
       "kind": "diagram",
       "module": "M03",
@@ -7052,7 +7375,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 4,
-          "order": 19
+          "order": 23
         }
       ],
       "question": {
@@ -7144,7 +7467,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 5,
-          "order": 20
+          "order": 24
         }
       ],
       "question": {
@@ -7227,6 +7550,208 @@
       "mapped": true
     },
     {
+      "id": "M03-mini-049",
+      "kind": "image",
+      "module": "M03",
+      "objective": "Figuren im Vergleich",
+      "prerequisites": "",
+      "difficulty": 3,
+      "stage": "P4",
+      "editions": [
+        {
+          "deck": "mini-03",
+          "level": 3,
+          "points": 4,
+          "order": 25
+        }
+      ],
+      "question": {
+        "de": "Wer hat diese Fußspuren hinterlassen? Ordne jeder Spur eine Figur zu."
+      },
+      "answer": {
+        "de": "Es passen [correct|1B, 2C, 3A]."
+      },
+      "explanation": {
+        "de": "Der Springer springt im L. Der König bleibt nah am Start. Der Läufer zieht schräg."
+      },
+      "hints": [
+        {
+          "de": "Alle starten in der Mitte. Jeder Abdruck zeigt ein mögliches Ziel."
+        }
+      ],
+      "visible": 1,
+      "options": [],
+      "front": [],
+      "back": [],
+      "source": "ChessClue · M03 · Zuordnen",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true,
+      "visual": {
+        "type": "matching",
+        "mode": "footprints",
+        "items": [
+          {
+            "piece": "N",
+            "caption": {
+              "de": "Springer"
+            }
+          },
+          {
+            "piece": "K",
+            "caption": {
+              "de": "König"
+            }
+          },
+          {
+            "piece": "B",
+            "caption": {
+              "de": "Läufer"
+            }
+          }
+        ],
+        "order": [
+          2,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "M03-mini-051",
+      "kind": "diagram",
+      "module": "M03",
+      "objective": "Der Springer springt",
+      "prerequisites": "",
+      "difficulty": 3,
+      "stage": "P4",
+      "editions": [
+        {
+          "deck": "mini-03",
+          "level": 3,
+          "points": 4,
+          "order": 26
+        }
+      ],
+      "question": {
+        "de": "Welche Spur führt nach d5? Folge jedem Pfeil und spring noch einmal."
+      },
+      "answer": {
+        "de": "Der Springer von [correct|d1] schafft es."
+      },
+      "explanation": {
+        "de": "Er hüpft zuerst nach c3, dann nach d5. Von a3 und f3 aus klappt der zweite Sprung nicht."
+      },
+      "hints": [
+        {
+          "de": "Starte für den zweiten Sprung jeweils an der Pfeilspitze."
+        }
+      ],
+      "visible": 1,
+      "options": [],
+      "front": [
+        {
+          "fen": "8/8/8/8/8/8/8/1N1N2N1 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Der Springer springt",
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "b1"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "d1"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "g1"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "candidate",
+              "from": "d5"
+            },
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "bent",
+              "to": "a3",
+              "from": "b1"
+            },
+            {
+              "stage": 0,
+              "role": "candidate",
+              "shape": "bent",
+              "to": "c3",
+              "from": "d1"
+            },
+            {
+              "stage": 0,
+              "role": "neutral",
+              "shape": "bent",
+              "to": "f3",
+              "from": "g1"
+            }
+          ]
+        }
+      ],
+      "back": [
+        {
+          "fen": "8/8/8/3N4/8/8/8/1N4N1 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Der Springer springt",
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "d1"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "bent",
+              "to": "c3",
+              "from": "d1"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "bent",
+              "to": "d5",
+              "from": "c3"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "correct",
+              "from": "d5"
+            }
+          ]
+        }
+      ],
+      "source": "ChessClue · M03 · Zuordnen",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
       "id": "M03-mini-021",
       "kind": "diagram",
       "module": "M03",
@@ -7239,7 +7764,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 1,
-          "order": 21
+          "order": 27
         }
       ],
       "question": {
@@ -7325,7 +7850,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 3,
-          "order": 22
+          "order": 28
         }
       ],
       "question": {
@@ -7411,7 +7936,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 2,
-          "order": 23
+          "order": 29
         }
       ],
       "question": {
@@ -7509,7 +8034,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 4,
-          "order": 24
+          "order": 30
         }
       ],
       "question": {
@@ -7598,7 +8123,7 @@
           "deck": "mini-03",
           "level": 1,
           "points": 1,
-          "order": 25
+          "order": 31
         }
       ],
       "question": {
@@ -7634,7 +8159,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 5,
-          "order": 26
+          "order": 32
         }
       ],
       "question": {
@@ -7719,7 +8244,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 1,
-          "order": 27
+          "order": 33
         }
       ],
       "question": {
@@ -7792,6 +8317,100 @@
       "mapped": true
     },
     {
+      "id": "M03-mini-059",
+      "kind": "diagram",
+      "module": "M03",
+      "objective": "Figuren im Vergleich",
+      "prerequisites": "",
+      "difficulty": 2,
+      "stage": "P4",
+      "editions": [
+        {
+          "deck": "mini-03",
+          "level": 2,
+          "points": 2,
+          "order": 34
+        }
+      ],
+      "question": {
+        "de": "Wer kommt über die Bauernreihe auf die andere Seite? Zeig einen Zug."
+      },
+      "answer": {
+        "de": "Das schafft der [correct|Springer]."
+      },
+      "explanation": {
+        "de": "Er springt zum Beispiel nach f3. Auch h3 geht. Die Bauern bleiben stehen."
+      },
+      "hints": [],
+      "visible": 0,
+      "options": [],
+      "front": [
+        {
+          "fen": "8/8/8/8/8/8/PPPPPPPP/R1B3N1 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Figuren im Vergleich",
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "a1"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "c1"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "g1"
+            }
+          ]
+        }
+      ],
+      "back": [
+        {
+          "fen": "8/8/8/8/8/5N2/PPPPPPPP/R1B5 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Figuren im Vergleich",
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "g1"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "bent",
+              "to": "f3",
+              "from": "g1"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "correct",
+              "from": "f3"
+            }
+          ]
+        }
+      ],
+      "source": "ChessClue · M03 · Zuordnen",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
       "id": "M03-mini-027",
       "kind": "diagram",
       "module": "M03",
@@ -7804,7 +8423,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 3,
-          "order": 28
+          "order": 35
         }
       ],
       "question": {
@@ -7886,7 +8505,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 2,
-          "order": 29
+          "order": 36
         }
       ],
       "question": {
@@ -7960,6 +8579,175 @@
       "mapped": true
     },
     {
+      "id": "M03-mini-056",
+      "kind": "diagram",
+      "module": "M03",
+      "objective": "Figuren im Vergleich",
+      "prerequisites": "",
+      "difficulty": 2,
+      "stage": "P4",
+      "editions": [
+        {
+          "deck": "mini-03",
+          "level": 2,
+          "points": 3,
+          "order": 37
+        }
+      ],
+      "question": {
+        "de": "Eine Figur fehlt auf d4. Gelb zeigt alle ihre Ziele. Ist es König, Dame oder Springer?"
+      },
+      "answer": {
+        "de": "Es fehlt der [correct|König]."
+      },
+      "explanation": {
+        "de": "Der König kann von d4 aus jedes der acht Nachbarfelder erreichen."
+      },
+      "hints": [
+        {
+          "de": "Schau, wie weit die Ziele vom blauen Feld entfernt sind."
+        }
+      ],
+      "visible": 1,
+      "options": [],
+      "front": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Figuren im Vergleich",
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "d4"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "candidate",
+              "from": "c3"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "candidate",
+              "from": "d3"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "candidate",
+              "from": "e3"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "candidate",
+              "from": "c4"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "candidate",
+              "from": "e4"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "candidate",
+              "from": "c5"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "candidate",
+              "from": "d5"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "candidate",
+              "from": "e5"
+            }
+          ]
+        }
+      ],
+      "back": [
+        {
+          "fen": "8/8/8/8/3K4/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Figuren im Vergleich",
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "d4"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "correct",
+              "from": "c3"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "correct",
+              "from": "d3"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "correct",
+              "from": "e3"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "correct",
+              "from": "c4"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "correct",
+              "from": "e4"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "correct",
+              "from": "c5"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "correct",
+              "from": "d5"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "correct",
+              "from": "e5"
+            }
+          ]
+        }
+      ],
+      "source": "ChessClue · M03 · Zuordnen",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
       "id": "M03-mini-029",
       "kind": "diagram",
       "module": "M03",
@@ -7972,7 +8760,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 4,
-          "order": 30
+          "order": 38
         }
       ],
       "question": {
@@ -8070,7 +8858,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 5,
-          "order": 31
+          "order": 39
         }
       ],
       "question": {
@@ -8186,7 +8974,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 1,
-          "order": 32
+          "order": 40
         }
       ],
       "question": {
@@ -8261,7 +9049,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 3,
-          "order": 33
+          "order": 41
         }
       ],
       "question": {
@@ -8377,7 +9165,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 2,
-          "order": 34
+          "order": 42
         }
       ],
       "question": {
@@ -8463,7 +9251,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 4,
-          "order": 35
+          "order": 43
         }
       ],
       "question": {
@@ -8549,7 +9337,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 5,
-          "order": 36
+          "order": 44
         }
       ],
       "question": {
@@ -8628,7 +9416,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 1,
-          "order": 37
+          "order": 45
         }
       ],
       "question": {
@@ -8719,6 +9507,106 @@
       "mapped": true
     },
     {
+      "id": "M03-mini-057",
+      "kind": "diagram",
+      "module": "M03",
+      "objective": "Figuren im Vergleich",
+      "prerequisites": "",
+      "difficulty": 2,
+      "stage": "P4",
+      "editions": [
+        {
+          "deck": "mini-03",
+          "level": 2,
+          "points": 3,
+          "order": 46
+        }
+      ],
+      "question": {
+        "de": "Welche der drei Figuren erreicht das gelbe Feld in einem Zug?"
+      },
+      "answer": {
+        "de": "Der [correct|Springer] erreicht e6."
+      },
+      "explanation": {
+        "de": "Von f4 hüpft er zwei Felder hoch und eins nach links. Der Läufer zieht an e6 vorbei."
+      },
+      "hints": [],
+      "visible": 0,
+      "options": [],
+      "front": [
+        {
+          "fen": "8/8/8/8/5N2/8/1B6/R7 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Figuren im Vergleich",
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "a1"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "b2"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "f4"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "candidate",
+              "from": "e6"
+            }
+          ]
+        }
+      ],
+      "back": [
+        {
+          "fen": "8/8/4N3/8/8/8/1B6/R7 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Figuren im Vergleich",
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "f4"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "bent",
+              "to": "e6",
+              "from": "f4"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "correct",
+              "from": "e6"
+            }
+          ]
+        }
+      ],
+      "source": "ChessClue · M03 · Zuordnen",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
       "id": "M03-mini-037",
       "kind": "choice",
       "module": "M03",
@@ -8731,7 +9619,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 3,
-          "order": 38
+          "order": 47
         }
       ],
       "question": {
@@ -8817,7 +9705,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 2,
-          "order": 39
+          "order": 48
         }
       ],
       "question": {
@@ -8897,7 +9785,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 4,
-          "order": 40
+          "order": 49
         }
       ],
       "question": {
@@ -8977,7 +9865,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 5,
-          "order": 41
+          "order": 50
         }
       ],
       "question": {
@@ -9045,6 +9933,179 @@
       }
     },
     {
+      "id": "M03-mini-054",
+      "kind": "image",
+      "module": "M03",
+      "objective": "Figurenwerte als Faustregel",
+      "prerequisites": "",
+      "difficulty": 3,
+      "stage": "P4",
+      "editions": [
+        {
+          "deck": "mini-03",
+          "level": 3,
+          "points": 4,
+          "order": 51
+        }
+      ],
+      "question": {
+        "de": "Wie viel sind die Figuren ungefähr wert? Ordne die Werte zu."
+      },
+      "answer": {
+        "de": "Es passen [correct|1D, 2E, 3B, 4A, 5C]."
+      },
+      "explanation": {
+        "de": "Läufer und Springer zählen je drei Bauern. Den König kannst du nie eintauschen."
+      },
+      "hints": [
+        {
+          "de": "Bei einem Paar gilt der Wert für jede Figur einzeln."
+        }
+      ],
+      "visible": 1,
+      "options": [],
+      "front": [],
+      "back": [],
+      "source": "https://www.chess.com/terms/chess-piece-value",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true,
+      "visual": {
+        "type": "matching",
+        "mode": "values",
+        "items": [
+          {
+            "piece": "R",
+            "caption": {
+              "de": "5 Bauern"
+            }
+          },
+          {
+            "piece": "BN",
+            "caption": {
+              "de": "Je 3 Bauern"
+            }
+          },
+          {
+            "piece": "P",
+            "caption": {
+              "de": "1 Bauer"
+            }
+          },
+          {
+            "piece": "K",
+            "caption": {
+              "de": "Unbezahlbar"
+            }
+          },
+          {
+            "piece": "Q",
+            "caption": {
+              "de": "9 Bauern"
+            }
+          }
+        ],
+        "order": [
+          3,
+          2,
+          4,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "M03-mini-055",
+      "kind": "choice",
+      "module": "M03",
+      "objective": "Figurenwerte als Faustregel",
+      "prerequisites": "",
+      "difficulty": 2,
+      "stage": "P4",
+      "editions": [
+        {
+          "deck": "mini-03",
+          "level": 2,
+          "points": 3,
+          "order": 52
+        }
+      ],
+      "question": {
+        "de": "Welche Gruppe ist so viel wert wie eine Dame? Rechne mit neun Bauern."
+      },
+      "answer": {
+        "de": "B · [correct|Drei Leichtfiguren] sind etwa eine Dame wert."
+      },
+      "explanation": {
+        "de": "Zwei Läufer und ein Springer zählen zusammen neun Bauern. Die anderen Gruppen zählen acht und zehn."
+      },
+      "hints": [
+        {
+          "de": "Läufer und Springer zählen je drei Bauern, ein Turm fünf."
+        }
+      ],
+      "visible": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": {
+            "de": "Turm und Läufer"
+          },
+          "correct": false,
+          "pieces": "RB"
+        },
+        {
+          "id": "B",
+          "text": {
+            "de": "Zwei Läufer und ein Springer"
+          },
+          "correct": true,
+          "pieces": "BBN"
+        },
+        {
+          "id": "C",
+          "text": {
+            "de": "Zwei Türme"
+          },
+          "correct": false,
+          "pieces": "RR"
+        }
+      ],
+      "front": [],
+      "back": [],
+      "source": "https://www.chess.com/terms/chess-piece-value",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true,
+      "solutionVisual": {
+        "type": "pieces",
+        "items": [
+          {
+            "piece": "B",
+            "caption": {
+              "de": "Läufer ≈ 3 Bauern"
+            }
+          },
+          {
+            "piece": "B",
+            "caption": {
+              "de": "Läufer ≈ 3 Bauern"
+            }
+          },
+          {
+            "piece": "N",
+            "caption": {
+              "de": "Springer ≈ 3 Bauern"
+            }
+          }
+        ]
+      }
+    },
+    {
       "id": "M03-mini-041",
       "kind": "choice",
       "module": "M03",
@@ -9057,7 +10118,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 1,
-          "order": 42
+          "order": 53
         }
       ],
       "question": {
@@ -9145,7 +10206,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 3,
-          "order": 43
+          "order": 54
         }
       ],
       "question": {
@@ -9226,7 +10287,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 2,
-          "order": 44
+          "order": 55
         }
       ],
       "question": {
@@ -9300,7 +10361,7 @@
           "deck": "mini-03",
           "level": 2,
           "points": 4,
-          "order": 45
+          "order": 56
         }
       ],
       "question": {
@@ -9382,29 +10443,95 @@
       "mapped": true
     },
     {
+      "id": "M03-mini-060",
+      "kind": "image",
+      "module": "M03",
+      "objective": "Figuren im Vergleich",
+      "prerequisites": "",
+      "difficulty": 2,
+      "stage": "P4",
+      "editions": [
+        {
+          "deck": "mini-03",
+          "level": 2,
+          "points": 3,
+          "order": 57
+        }
+      ],
+      "question": {
+        "de": "Welche Zugregel gehört zu welcher Figur?"
+      },
+      "answer": {
+        "de": "Es passen [correct|1C, 2A, 3B]."
+      },
+      "explanation": {
+        "de": "Der Bauer zieht gerade und schlägt schräg. Die Dame verbindet zwei Zugarten."
+      },
+      "hints": [],
+      "visible": 0,
+      "options": [],
+      "front": [],
+      "back": [],
+      "source": "ChessClue · M03 · Zuordnen",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true,
+      "visual": {
+        "type": "matching",
+        "mode": "rules",
+        "items": [
+          {
+            "piece": "P",
+            "caption": {
+              "de": "Nur vorwärts,\nschlägt schräg"
+            }
+          },
+          {
+            "piece": "N",
+            "caption": {
+              "de": "Springt im L"
+            }
+          },
+          {
+            "piece": "Q",
+            "caption": {
+              "de": "Zieht wie Turm\nund Läufer"
+            }
+          }
+        ],
+        "order": [
+          1,
+          2,
+          0
+        ]
+      }
+    },
+    {
       "id": "M03-mini-045",
       "kind": "diagram",
       "module": "M03",
       "objective": "Abschluss",
       "prerequisites": "",
       "difficulty": 2,
-      "stage": "P2",
+      "stage": "P5",
       "editions": [
         {
           "deck": "mini-03",
           "level": 2,
           "points": 1,
-          "order": 46
+          "order": 58
         }
       ],
       "question": {
-        "de": "Welches der beiden gelb umrandeten Felder erreicht der Turm in einem Zug?"
+        "de": "Welches gelbe Feld erreicht der Turm? Und welches ein Läufer an seiner Stelle?"
       },
       "answer": {
-        "de": "Er erreicht [correct|b7]."
+        "de": "Ihre Ziele sind [correct|b7 und f6]."
       },
       "explanation": {
-        "de": "Der Weg führt gerade nach oben. Nach f6 müsste der Turm schräg ziehen."
+        "de": "Der Turm zieht gerade nach oben. Der Läufer folgt der Diagonale von b2 nach f6."
       },
       "hints": [],
       "visible": 0,
@@ -9443,7 +10570,7 @@
           "fen": "8/1R6/8/8/8/8/8/8 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
-          "coordinates": true,
+          "coordinates": false,
           "rule": "Abschluss",
           "marks": [
             {
@@ -9465,7 +10592,37 @@
               "role": "correct",
               "from": "b7"
             }
-          ]
+          ],
+          "label": "A"
+        },
+        {
+          "fen": "8/8/5B2/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Abschluss",
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "b2"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "to": "f6",
+              "from": "b2"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "correct",
+              "from": "f6"
+            }
+          ],
+          "label": "B"
         }
       ],
       "source": "ChessClue · M03 · Zeige",
@@ -9482,23 +10639,23 @@
       "objective": "Abschluss",
       "prerequisites": "",
       "difficulty": 2,
-      "stage": "P2",
+      "stage": "P5",
       "editions": [
         {
           "deck": "mini-03",
           "level": 2,
           "points": 1,
-          "order": 47
+          "order": 59
         }
       ],
       "question": {
-        "de": "Der Springer hüpft zwei Felder nach links und eins nach oben. Wo landet er?"
+        "de": "Welches gelbe Feld erreicht der Springer? Welches ein König von e4 aus?"
       },
       "answer": {
-        "de": "Er landet auf [correct|c5]."
+        "de": "Ihre Ziele sind [correct|c5 und f5]."
       },
       "explanation": {
-        "de": "Zwei Felder nach links führen bis c4. Ein Feld höher liegt c5."
+        "de": "Der Springer hüpft im L nach c5. Der König geht einen Schritt schräg nach f5."
       },
       "hints": [],
       "visible": 0,
@@ -9516,6 +10673,18 @@
               "shape": "square",
               "role": "focus",
               "from": "e4"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "candidate",
+              "from": "c5"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "candidate",
+              "from": "f5"
             }
           ]
         }
@@ -9525,7 +10694,7 @@
           "fen": "8/8/8/2N5/8/8/8/8 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
-          "coordinates": true,
+          "coordinates": false,
           "rule": "Abschluss",
           "marks": [
             {
@@ -9547,7 +10716,37 @@
               "role": "correct",
               "from": "c5"
             }
-          ]
+          ],
+          "label": "A"
+        },
+        {
+          "fen": "8/8/8/5K2/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Abschluss",
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "e4"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "to": "f5",
+              "from": "e4"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "correct",
+              "from": "f5"
+            }
+          ],
+          "label": "B"
         }
       ],
       "source": "ChessClue · M03 · Spur",
@@ -9564,30 +10763,30 @@
       "objective": "Abschluss",
       "prerequisites": "",
       "difficulty": 2,
-      "stage": "P2",
+      "stage": "P5",
       "editions": [
         {
           "deck": "mini-03",
           "level": 2,
           "points": 1,
-          "order": 48
+          "order": 60
         }
       ],
       "question": {
-        "de": "Welche weiße Figur kann der schwarze Bauer schlagen?"
+        "de": "Welcher schwarze Bauer kann schlagen, welcher zwei Felder vorziehen? Zeig die Ziele."
       },
       "answer": {
-        "de": "Er schlägt den [correct|Läufer auf g3]."
+        "de": "Die Ziele sind [correct|g3 und b5]."
       },
       "explanation": {
-        "de": "Der Läufer steht schräg vor ihm. Den Turm direkt vor ihm kann der Bauer nicht schlagen."
+        "de": "Der Bauer von f4 schlägt den Läufer auf g3. Von b7 aus sind beide Felder bis b5 frei."
       },
       "hints": [],
       "visible": 0,
       "options": [],
       "front": [
         {
-          "fen": "8/8/8/8/5p2/5RB1/8/8 b - - 0 1",
+          "fen": "8/1p6/8/8/5p2/5RB1/8/8 b - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -9598,17 +10797,23 @@
               "shape": "square",
               "role": "focus",
               "from": "f4"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "b7"
             }
           ]
         }
       ],
       "back": [
         {
-          "fen": "8/8/8/8/8/5Rp1/8/8 b - - 0 1",
+          "fen": "8/1p6/8/8/8/5Rp1/8/8 b - - 0 1",
           "kind": "teaching",
           "orientation": "white",
-          "coordinates": true,
-          "rule": "Abschluss",
+          "coordinates": false,
+          "rule": "Schlagen",
           "marks": [
             {
               "stage": 0,
@@ -9629,7 +10834,37 @@
               "role": "correct",
               "from": "g3"
             }
-          ]
+          ],
+          "label": "A"
+        },
+        {
+          "fen": "8/8/8/1p6/5p2/5RB1/8/8 b - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Ziehen",
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "b7"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "to": "b5",
+              "from": "b7"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "correct",
+              "from": "b5"
+            }
+          ],
+          "label": "B"
         }
       ],
       "source": "ChessClue · M03 · Zeige",
@@ -9646,13 +10881,13 @@
       "objective": "Abschluss",
       "prerequisites": "",
       "difficulty": 2,
-      "stage": "P2",
+      "stage": "P5",
       "editions": [
         {
           "deck": "mini-03",
           "level": 2,
           "points": 1,
-          "order": 49
+          "order": 61
         }
       ],
       "question": {

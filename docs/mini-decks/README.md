@@ -8,9 +8,9 @@ Ein Mini-Deck vermittelt genau ein Lernziel. Jedes Deck kann einzeln oder als Te
 
 ### Ausstattung
 
-Zu den 32, 40 oder 48 Aufgaben eines Decks kommen eine Fantasiekarte und vier Zusatzkarten für Lernziel, Regelkarte, Lernpass und Urkunde. Eine Farblegende liegt jeder Schachtel bei. Der öffentliche Stand enthält 408 Aufgaben, zehn Fantasiekarten und zehn Regelkarten. Das ergibt 428 Karten im Studio. Lernzielkarte, Lernpass und Urkunde sind in den Schachtelzahlen zusätzlich mitgerechnet.
+Zu den 32, 40, 48 oder 60 Aufgaben eines Decks kommen eine Fantasiekarte und vier Zusatzkarten für Lernziel, Regelkarte, Lernpass und Urkunde. Eine Farblegende liegt jeder Schachtel bei. Der öffentliche Stand enthält 420 Aufgaben, zehn Fantasiekarten und zehn Regelkarten. Das ergibt 440 Karten im Studio. Lernzielkarte, Lernpass und Urkunde sind in den Schachtelzahlen zusätzlich mitgerechnet.
 
-Die [Regelkarte im Format A6](../../public/ChessClue-Regelkarte-A6.pdf) ist die gemeinsame Anleitung für alle zehn Decks. Druckt sie beidseitig in Originalgröße und wendet an der langen Kante. Sie liegt obenauf und bleibt ohne Punkte. Legt sie neben den Stapel. Wählt auf der Rückseite einen Spielmodus aus Wettkampf, Teamspiel, Gemeinsam, Solo und Lernmodus. Die sechs Schritte der [Regelkarte](../CONCEPT.md) beginnen mit der Deckwahl. Legt die letzten vier Karten vor dem Mischen für den Test beiseite. Spielt Deck 01 beim ersten Mal in der gedruckten Reihenfolge. Zählt für die Mitte alle Aufgaben einschließlich der vier Abschlussaufgaben. Die Fantasiekarte steht bei 32, 40 oder 48 Aufgaben an Spielposition 17, 21 oder 25. Im Studio liegt davor noch die Regelkarte.
+Die [Regelkarte im Format A6](../../public/ChessClue-Regelkarte-A6.pdf) ist die gemeinsame Anleitung für alle zehn Decks. Druckt sie beidseitig in Originalgröße und wendet an der langen Kante. Sie liegt obenauf und bleibt ohne Punkte. Legt sie neben den Stapel. Wählt auf der Rückseite einen Spielmodus aus Wettkampf, Teamspiel, Gemeinsam, Solo und Lernmodus. Die sechs Schritte der [Regelkarte](../CONCEPT.md) beginnen mit der Deckwahl. Legt die letzten vier Karten vor dem Mischen für den Test beiseite. Spielt Deck 01 und Deck 03 beim ersten Mal in der gedruckten Reihenfolge. Zählt für die Mitte alle Aufgaben einschließlich der vier Abschlussaufgaben. Die Fantasiekarte steht bei 32, 40, 48 oder 60 Aufgaben an Spielposition 17, 21, 25 oder 31. Im Studio liegt davor noch die Regelkarte.
 
 Actioncards liegen ausschließlich dem Komplettset als eigener Stapel bei. Die vier Zusatzkarten jedes Einzeldecks bleiben davon unberührt.
 
@@ -24,7 +24,7 @@ Vorne stehen Kennung, Thema, Aktionswort, Punkte oder Testzeichen und ein kurzer
 
 ### Vom Entdecken zum Anwenden
 
-Jedes Unterthema hat vier Aufgaben. Kinder zeigen Felder, bauen Stellungen nach, merken sich Figuren, suchen Fehler, verfolgen Wege oder spielen im Wechsel. Es folgen zwei Quizfragen mit je drei Möglichkeiten, zwei Fragen zum Schachwissen und vier Testaufgaben. Jede geschlossene Frage ohne Diagramm hat Antwortmöglichkeiten, auch außerhalb des Quiz. Bei Bildfragen können Kinder zwischen zwei Brettern oder drei unterschiedlich gefärbten und gezeichneten Pfeilen wählen. In der Mitte liegt eine eigene Fantasiekarte zum Deckthema. Wer eine eigene Idee erzählt oder zeichnet, erhält dafür einmalig 1 Punkt. Jede Idee zählt. Es gibt keine Musterlösung und keine Antwortvorgaben. Das Bild auf der Rückseite dient als Anregung. Siehe [Redaktionsvorgaben](../CONCEPT.md#redaktion-der-mini-decks). Spaß und Wissen zählen zur Übung.
+Ein Unterthema beginnt in der Regel mit vier Aufgaben. Für jedes Deck sind passende Bildzuordnungen und gemischte Wiederholungen vorgesehen. Deck 03 enthält bereits sechs Bildzuordnungen. Verbindet die Zahlen und Buchstaben durch Zeigen oder nennt die Paare. Wenn alle Paare stimmen, zählt die Karte einmal. Kinder zeigen Felder, bauen Stellungen nach, merken sich Figuren, suchen Fehler, verfolgen Wege oder spielen im Wechsel. Es folgen zwei Quizfragen mit je drei Möglichkeiten, zwei Fragen zum Schachwissen und vier Testaufgaben. Jede geschlossene Frage ohne Diagramm hat Antwortmöglichkeiten, auch außerhalb des Quiz. Bei Bildfragen können Kinder zwischen zwei Brettern oder drei unterschiedlich gefärbten und gezeichneten Pfeilen wählen. In der Mitte liegt eine eigene Fantasiekarte zum Deckthema. Wer eine eigene Idee erzählt oder zeichnet, erhält dafür einmalig 1 Punkt. Jede Idee zählt. Es gibt keine Musterlösung und keine Antwortvorgaben. Das Bild auf der Rückseite dient als Anregung. Siehe [Redaktionsvorgaben](../CONCEPT.md#redaktion-der-mini-decks). Spaß und Wissen zählen zur Übung.
 
 ### Druckmuster
 
@@ -80,15 +80,16 @@ Ich zeige Wege, finde Hindernisse und unterscheide Ziehen und Schlagen.
 
 [Redaktionelle Durchsicht](../reviews/deck-03.md) · Bei einem ausgeführten Zug steht die Figur auf der Rückseite am Ziel. Nach einem Schlag verschwindet die geschlagene Figur. Bei mehreren Pfeilen vom selben Feld bleibt die Figur am Start. Zwei Ergebnisbilder zeigen dagegen je einen ausgeführten Zug.
 
-48 Aufgaben + 1 Fantasiekarte · 53 Karten · 131 Übungssterne
+60 Aufgaben + 1 Fantasiekarte + 1 Regelkarte · 62 Karten im Studio und im [Druckmuster](../../public/Deck-03.pdf) · 167 Übungssterne. Mit Lernzielkarte, Lernpass und Urkunde sind für die Schachtel 65 Karten vorgesehen.
 
 Vorkenntnisse · Figuren erkennen und Felder finden　/　Material · Brett, Figuren und vier kleine Plättchen
 
-Spielt die Übungen beim ersten Mal der Reihe nach. Wer noch keine Feldnamen kennt, darf auf die Felder zeigen. Für den Tausch auf Karte 39 könnt ihr neun Plättchen hinlegen und fünf wegnehmen.
+Spielt die Übungen beim ersten Mal der Reihe nach. Wer noch keine Feldnamen kennt, darf auf die Felder zeigen. Für die Tauschaufgabe mit Dame und Turm könnt ihr neun Plättchen hinlegen und fünf wegnehmen.
 
-Die vier Testkarten prüfen eine Auswahl an Zügen. Zum Weiterüben könnt ihr zusätzlich zeigen, wie der Läufer diagonal zieht, wie der König einen sicheren Schritt macht und wann ein Bauer einen oder zwei Schritte vorziehen darf. Haltet fest, wobei ihr noch Hilfe gebraucht habt.
+Die vier Testkarten vergleichen Turm und Läufer sowie Springer und König, fragen nach Bauernschlag und Doppelschritt und prüfen den blockierten Weg der Dame. Für einen Treffer müssen alle Teile einer Karte stimmen. Haltet fest, wobei ihr noch Hilfe gebraucht habt.
 
 - Der Turm fährt gerade
+- Figuren im Vergleich · Namen, Wege und Fußspuren
 - Der Läufer zieht schräg
 - Die Dame verbindet zwei Wege
 - Der König geht einen Schritt
@@ -102,7 +103,7 @@ Die vier Testkarten prüfen eine Auswahl an Zügen. Zum Weiterüben könnt ihr z
 - Spaß und Wissen
 - Abschluss
 
-Formen · Spur, Zeige, Fehlerjagd, Baue, Vergleiche, Experiment, Partner, Mach vor, Zähle, Paar, Sortiere, Rechne, Entscheide, Quiz, Wissen
+Formen · Zuordnen, Spur, Zeige, Fehlerjagd, Baue, Vergleiche, Experiment, Partner, Mach vor, Zähle, Paar, Sortiere, Rechne, Entscheide, Quiz, Wissen
 
 ### 04 · Schütze deinen König
 

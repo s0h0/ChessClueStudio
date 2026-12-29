@@ -98,11 +98,35 @@ expectMove(46, "e4", "c5");
 targets(47, "f4", ["g3"], "b", true); expectMove(47, "f4", "f3", false, "b");
 expectMove(48, "c2", "g6", false);
 
-assert.equal(checked.size, 40);
-assert.deepEqual([...checked].sort((a, b) => a - b), exercises.filter((c) => c.front.length).map((c) => Number(c.id.slice(-3))));
-assert.equal(exercises.length, 48);
+// Alternative pieces start from the same square on the final cards.
+for(const [n,piece,from,target,other] of [[45,"B","b2","f6","b7"],[46,"K","e4","f5","c5"]]){
+  const game=board(n,"w",card(n).front[0].fen.replace(/[RN]/,piece));
+  assert.ok(can(game,from,target) && !can(game,from,other));
+  game.move({from,to:target});
+  assert.equal(card(n).back[1].fen.split(" ")[0],game.fen().split(" ")[0]);
+}
+targets(47,"b7",["b6","b5"],"b");
+const jumps=card(51).front[0].marks.filter(m=>m.to);
+assert.equal(jumps.length,3);
+assert.deepEqual(jumps.filter(({from,to})=>{
+  const game=board(51);
+  game.move({from,to});
+  return can(board(51,"w",game.fen()),to,"d5");
+}).map(m=>m.from),["d1"]);
+const ring=card(56).front[0].marks.filter(m=>m.role==="candidate").map(m=>m.from).sort();
+assert.deepEqual(["K","N","Q"].filter(piece=>{
+  const game=board(56);
+  game.put({color:"w", type:piece.toLowerCase()},"d4");
+  return moves(game,"d4").map(m=>m.to).sort().join()===ring.join();
+}),["K"]);
+assert.deepEqual(moves(board(57)).filter(m=>m.to==="e6").map(m=>m.from),["f4"]);
+assert.deepEqual(card(58).front[0].marks.filter(m=>m.to && can(board(58),m.from,m.to)).map(m=>m.letter),["B"]);
+targets(59,"a1",["b1"]);targets(59,"c1",[]);targets(59,"g1",["f3","h3"]);
+assert.equal(checked.size, 45);
+assert.deepEqual([...checked].sort((a, b) => a - b), exercises.filter((c) => c.front.length).map((c) => Number(c.id.slice(-3))).sort((a,b)=>a-b));
+assert.equal(exercises.length, 60);
 assert.equal(deck.filter((c) => c.kind === "rules").length, 1);
 assert.equal(deck.filter((c) => c.kind === "creative").length, 1);
 assert.deepEqual(exercises.slice(-4).map((c) => c.id), [45, 46, 47, 48].map((n) => card(n).id));
-assert.equal(deck.filter((c) => c.objective !== "Abschluss").reduce((sum, c) => sum + (c.editions[0].points ?? 0), 0), 131);
-console.log(JSON.stringify({ deck: "mini-03", exercises: 48, teachingDiagramsChecked: checked.size, result: "pass", scope: "Specified movement/capture constraints only; not full-position legality or educational approval" }, null, 2));
+assert.equal(deck.filter((c) => c.objective !== "Abschluss").reduce((sum, c) => sum + (c.editions[0].points ?? 0), 0), 167);
+console.log(JSON.stringify({ deck: "mini-03", exercises: 60, teachingDiagramsChecked: checked.size, result: "pass", scope: "Specified movement/capture constraints only; not full-position legality or educational approval" }, null, 2));

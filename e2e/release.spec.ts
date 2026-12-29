@@ -139,7 +139,7 @@ test("an incorrect checkpoint persists before revealing the answer", async ({
       ),
     },
   );
-  await page.goto("/#learn/start");
+  await page.locator('.clueWelcome a[href="#learn/start"]').click();
   const q = page.locator(".adventure .pool-question");
   await q.locator('[data-square="a1"]').click();
   await q.getByText("Prüfen", { exact: true }).click();

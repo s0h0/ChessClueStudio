@@ -61,3 +61,9 @@ Angebote für gleiche Nutzerzahl, Speicher und Wiederherstellungsziele einholen.
 | Administration | Zweckgebundene, protokollierte Verwaltung mit MFA, kein pauschaler Inhaltszugriff |
 
 Das eingeklappte Menü steuert nur die Anzeige. Negative Tests je Rolle mit fremder ID und zweiter Organisation gehören zu SYS-04.
+
+## Coach practice boundary
+
+The coach iframe owns a chess.js game and keeps practice state outside Studio, rooms and Academy. The board projects orientation and history. The controller coordinates a cancellable worker ticket per position, and the local store replays legal moves from the original FEN. A branch copies that prefix to retain repetition evidence. Lesson metadata comes from JSON and public adapters. See [coverage and limitations](COACH.md).
+
+The Stockfish 19 Lite single-thread worker uses UCI, 8 MiB hash and 14,000 search nodes per request. A fresh worker isolates replies and permits termination. Static relative URLs work below a Pages project path. The local worker separately applies playing policy, tactical checks and bounded goal validation. Stockfish scores never prove a lesson. Worker deadlines abort analysis without synchronous search. No shared memory or paid service is required.

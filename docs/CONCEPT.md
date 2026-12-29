@@ -167,3 +167,7 @@ On each Pages release, select the most recently uploaded encrypted .vault from t
 ## Development collection in the prototype
 
 Refresh the encrypted Studio prototype from the owner's development collection at each prototype release. Maintain original bilingual fields, IDs, order and artwork. Text rows become knowledge drafts. Keep explicit zero values on legacy Text rows as unrated, zero-reward drafts. Import does not grant teaching, rights or print approval. Public games continue using their existing reviewed pools.
+
+## KI-Coach
+
+[Training mit Clue](COACH.md) verbindet eine lokale Übungspartie mit freiwilligen Hinweisen und kurzen Aufgaben. Spielstärke, Aufgabenschwierigkeit und Hilfe bleiben getrennt. Das Training beeinflusst weder Akademie noch Spielpunkte. In einer Partie entstehen Chancen nur durch legale Züge. Für ein bestimmtes Motiv gibt es eine eigene Übung.

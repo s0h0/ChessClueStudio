@@ -1,4 +1,10 @@
 # Release notes
+n## KI-Coach · Training mit Clue
+
+- Starte auf Leicht, spiele mit beiden Farben und sieh frühere Züge samt Erklärung an.
+- Übe Taktik, Eröffnung, Endspiel und Matt in eigenen Stellungen. Die lokale Auswertung trennt Hilfe und selbstständige Versuche.
+- Sichere deine Partie als PGN oder setze sie auf diesem Gerät fort. [Umfang und Grenzen](docs/COACH.md).
+
 
 ## Deck 03 · So ziehen die Figuren
 

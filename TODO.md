@@ -1,4 +1,9 @@
 # Implementation backlog
+n## Coach practice preview
+
+- [ ] Trainer and child trials for the [coach coverage matrix](docs/COACH.md), including difficulty, screen readers and speech.
+- [ ] Expand defensive motifs, longer opposition and conversion play, and varied delayed transfer. No mastery credit pending separate evidence policy.
+
 
 ## Deck 03
 

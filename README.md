@@ -80,3 +80,9 @@ Nach einem App-Wechsel meldet die Spielleitung einen bestehenden WebRTC-Raum aut
 Open Lernen → Matt & Diagramme for the bilingual exercise board. The Studio Workspace button **Add Mate · Lichess CC0** adds two decks without replacing the current project. **Load diagram examples** opens a separate project. Save edited projects first. Choose a deck in Print Studio and clear Approved only for a draft proof. Print at actual size on A4, duplex, long edge.
 
 To reproduce the selection from a local copy of the [CC0 puzzle database](https://database.lichess.org/#puzzles), run `zstd -dc lichess_db_puzzle.csv.zst | node scripts/import-mates.mjs` with Node 24. A newer dump can change the selection. Review the diff, rerun the tests and retain the prior data until reviewed. The checked-in subset preserves IDs, source positions, setup moves and solutions. No live Lichess connection is required to play.
+
+### Prototype vault distribution
+
+[Studio](https://s0h0.github.io/ChessClueStudio/#studio) automatically loads the newest encrypted snapshot from the current Pages deployment. Enter its passphrase locally and choose **Unlock prototype** to import. Saved browser projects stay separate. Save edits locally or download a new vault. They are never uploaded automatically.
+
+During prototyping, each Pages deployment reads only the designated GitHub release tagged `studio-prototype`. Publish only encrypted files cleared for public download. Upload a uniquely named .vault to that release, then run **Studio checks and Pages** on main. The newest upload wins. Without a published release Studio keeps its normal local workflow. See [security and rollback](docs/SECURITY.md#prototype-distribution).

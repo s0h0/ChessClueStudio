@@ -281,3 +281,7 @@ Card dimensions, manufacturer, artwork rights, authoritative dataset, print colo
 
 ## Room timeouts
 - [x] Align setup retries and disconnected seats with the three-minute setup and five-minute recovery windows. [Review](docs/reviews/room-timeouts.md)
+
+## Prototype snapshots
+- [x] Select the latest approved release vault during Pages deployments and load it in Studio for local unlock.
+- [ ] First approved public encrypted snapshot and owner verification with the real local passphrase.

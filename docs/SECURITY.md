@@ -28,3 +28,13 @@ The key chessclue.academy.progress.v1 contains public task references, semantic 
 
 ## Card feedback
 Votes and notes live only in the mounted application’s memory. Reload, Studio lock and project replacement clear them. Resetting progress in Academy also clears Academy feedback in that tab after confirmation. Quiz and trial feedback are separate. Reload before handing over a shared device. Nothing is appended to local storage, vaults, reports, PDF proofs or WebRTC messages. Copy is an explicit action. It includes the card identifier, locale, optional vote and comment. Clipboard history may survive a lock. Keep private details out of comments. No recipient is configured.
+
+## Prototype distribution
+
+Only a vault explicitly approved for **public encrypted distribution** belongs in the published GitHub release tagged `studio-prototype`. Private backups remain local. The release asset, its filename and the Pages copy are public. Use a neutral unique name, a strong unique passphrase and only licensed content. Anyone who obtains a copy can retain it. Never send the passphrase to GitHub or include it in a link. No passphrase is needed for deployment.
+
+Use Studio's **Download vault** and verify a local unlock before upload. Publish the release with its first approved file, then append subsequent versions as unique .vault assets. Run the Pages workflow on main after adding a snapshot. All main deployments fetch the newest asset by creation time. Draft, empty, tied, oversized (over 90 MiB), incomplete or malformed selections stop publication when visible. No published release means local mode. Other tags, local downloads, browser storage and private working files are never searched by CI.
+
+CI validates the canonical Studio v1 envelope and compares its size and SHA-256 to GitHub's release metadata. The compiled site remains subject to the normal public artifact checks. Only the manifest and the selected encrypted file are added afterward. The final job checks the live manifest and selected bytes. The browser checks the digest and uses authenticated decryption and project validation locally. Only a successful local unlock establishes that the contents are readable. Exercise quality, copyright and print readiness need separate review.
+
+Record the release asset and digest from the workflow summary alongside the Pages tag. For data rollback upload the previously verified encrypted bytes again under a fresh neutral name and rerun Pages. App rollback alone does not roll back this separate snapshot. To end distribution, withdraw the release and deploy local mode. Previously downloaded files cannot be recalled.

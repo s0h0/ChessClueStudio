@@ -170,3 +170,6 @@ Der Beitritt nach einem längeren App-Wechsel wird automatisch getestet. Die Lob
 
 ## Online room timeouts
 - Room creation and joining now allow up to three minutes. Disconnected players have five minutes to return. Timed rounds still pause after a lost connection is detected.
+
+## Studio prototype snapshot
+Studio automatically retrieves the latest deployed encrypted prototype when available. Unlocking locally imports it while keeping browser saves separate. Without a published snapshot Studio continues to support local projects.

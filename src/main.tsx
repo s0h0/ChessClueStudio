@@ -15,6 +15,7 @@ import {
 import { Design } from "./design";
 import { createRoot } from "react-dom/client";
 import {
+  Bot,
   Gamepad2,
   GraduationCap,
   Dumbbell,
@@ -96,7 +97,7 @@ function historyURL(hash: string) {
 }
 const StudioPlay = lazy(() => import("./StudioPlay"));
 function playRoute() {
-  return /^#(spielen(?:\/.*)?|learn|train|probieren|regeln|start|kaufen)$/.test(
+  return /^#(spielen(?:\/.*)?|learn|train|coach|probieren|regeln|start|kaufen)$/.test(
     location.hash,
   )
     ? location.hash
@@ -1067,6 +1068,7 @@ function App() {
               ["#learn", "Lernen", GraduationCap],
               ["#spielen", "Spielen", Gamepad2],
               ["#train", "Üben", Dumbbell],
+              ["#coach", "KI-Coach", Bot],
               ["#regeln", "Regeln", BookOpen],
             ] as const
           ).map(([href, label, Icon]) => (
@@ -1125,7 +1127,16 @@ function App() {
           <span>Lock</span>
         </button>
       </aside>
-      {play ? (
+      {play === "#coach" ? (
+        <div className="studio-play">
+          <iframe
+            title="KI-Coach"
+            src="./coach/index.html"
+            allow="microphone 'self'"
+            className="studio-coach"
+          />
+        </div>
+      ) : play ? (
         <Suspense
           fallback={
             <div className="studio-play" role="status">

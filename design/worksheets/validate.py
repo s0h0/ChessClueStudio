@@ -62,6 +62,8 @@ def validate_source(data):
 
 def validate_files(data):
     base=ROOT/'public/worksheets/mini-01'
+    for path in (ROOT/'public/worksheets').rglob('*'):
+        assert not path.name.startswith('.') and not path.is_symlink(),'Unexpected public worksheet entry'
     counts={'worksheets.pdf':5,'solutions.pdf':5,'presentation.pdf':8,**{f'sheet-{i:02}.pdf':1 for i in range(1,6)}}
     for name,count in counts.items():
         reader=PdfReader(base/name);assert len(reader.pages)==count

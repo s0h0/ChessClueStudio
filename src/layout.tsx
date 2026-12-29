@@ -331,73 +331,85 @@ export function face(
   }
   const boardY = y,
     tailStart = elements.length;
-  c.options.forEach((o, i) => {
-    if (back && !o.correct) return;
-    const start = y,
-      layer = elements.length;
-    const visual = o.image && /^(Bild|Diagram) \d+$/.test(o.text[lang]);
-    const labelX = o.image ? 17 : 9;
-    const size = f * 0.88;
-    const copyHeight = visual
-      ? 0
-      : text(
-          o.text[lang] || "",
-          size,
-          ink,
-          left + labelX,
-          span - labelX - inset,
+  const footer = H - left - 4.25;
+  let tallest = 0;
+  function choices(minHeight = 8, gap = 1.2) {
+    c.options.forEach((o, i) => {
+      if (back && !o.correct) return;
+      const start = y,
+        layer = elements.length;
+      const visual = o.image && /^(Bild|Diagram) \d+$/.test(o.text[lang]);
+      const labelX = o.image ? 17 : 9;
+      const size = f * 0.88;
+      const copyHeight = visual
+        ? 0
+        : text(
+            o.text[lang] || "",
+            size,
+            ink,
+            left + labelX,
+            span - labelX - inset,
+          );
+      // Centre the measured lines, badge and optional picture as one row.
+      const height = Math.max(
+        minHeight,
+        copyHeight + 3,
+        visual ? 12 : o.image ? 10 : 0,
+      );
+      tallest = Math.max(tallest, height);
+      const center = start + height / 2;
+      const lines = elements.splice(layer);
+      if (o.image)
+        picture(
+          o.image,
+          left + 8,
+          center - (visual ? 5 : 3.5),
+          visual ? span - 10 : 7,
+          visual ? 10 : 7,
         );
-    // Centre the measured lines, badge and optional picture as one row.
-    const height = Math.max(8, copyHeight + 3, visual ? 12 : o.image ? 10 : 0);
-    const center = start + height / 2;
-    const lines = elements.splice(layer);
-    if (o.image)
-      picture(
-        o.image,
-        left + 8,
-        center - (visual ? 5 : 3.5),
-        visual ? span - 10 : 7,
-        visual ? 10 : 7,
+      if (lines.length)
+        add(
+          <g
+            data-option-copy=""
+            transform={`translate(0 ${(height - copyHeight) / 2 - size * 0.12})`}
+          >
+            {lines}
+          </g>,
+        );
+      y = start + height;
+      elements.splice(
+        layer,
+        0,
+        <rect
+          key={"option" + i}
+          data-option-panel=""
+          x={left}
+          y={start}
+          width={span}
+          height={y - start}
+          fill={tint}
+          rx={club ? 0.4 : 1.7}
+        />,
       );
-    if (lines.length)
+      add(<circle cx={left + 4.5} cy={center} r="2.3" fill={accent} />);
       add(
-        <g
-          data-option-copy=""
-          transform={`translate(0 ${(height - copyHeight) / 2 - size * 0.12})`}
+        <text
+          x={left + 4.5}
+          y={center + 0.84}
+          fontSize="2.35"
+          fontFamily="StudioTitle"
+          textAnchor="middle"
+          fill="white"
         >
-          {lines}
-        </g>,
+          {String.fromCharCode(i + 65)}
+        </text>,
       );
-    y = start + height;
-    elements.splice(
-      layer,
-      0,
-      <rect
-        key={"option" + i}
-        data-option-panel=""
-        x={left}
-        y={start}
-        width={span}
-        height={y - start}
-        fill={tint}
-        rx={club ? 0.4 : 1.7}
-      />,
-    );
-    add(<circle cx={left + 4.5} cy={center} r="2.3" fill={accent} />);
-    add(
-      <text
-        x={left + 4.5}
-        y={center + 0.84}
-        fontSize="2.35"
-        fontFamily="StudioTitle"
-        textAnchor="middle"
-        fill="white"
-      >
-        {String.fromCharCode(i + 65)}
-      </text>,
-    );
-    y += visual ? 1 : 1.2;
-  });
+      y += visual ? 1 : gap;
+    });
+  }
+  choices();
+  const afterChoices = elements.length;
+  const choicesBottom = y;
   if (back && c.explanation[lang]) {
     if (!boards.length && !pic && !visual) {
       y += 2;
@@ -440,7 +452,32 @@ export function face(
     y += 1.35;
   });
   {
-    const footer = H - left - 4.25;
+    // Reserve the measured hints first. Only expand plain choices when
+    // every line can fit in equal rows without crowding the footer.
+    const notesHeight = y - choicesBottom;
+    const count = c.options.length;
+    const plainChoices =
+      !back &&
+      count > 1 &&
+      !boards.length &&
+      !pic &&
+      !visual &&
+      !c.options.some((o) => o.image);
+    if (plainChoices && y < footer) {
+      const room = footer - boardY - notesHeight;
+      const row = Math.max(tallest, Math.min(11, room / count - 4));
+      const gap = Math.min(2.2, room / count - row);
+      if (gap >= 1.2) {
+        const notes = elements.splice(afterChoices);
+        elements.length = tailStart;
+        y = boardY;
+        choices(row, gap);
+        const shift = y - choicesBottom;
+        if (notes.length)
+          add(<g transform={`translate(0 ${shift})`}>{notes}</g>);
+        y += notesHeight;
+      }
+    }
     if (boards.length) {
       const tail = elements.splice(tailStart);
       const tailHeight = y - boardY;
@@ -503,7 +540,13 @@ export function face(
     // Distribute unused space on sparse cards while keeping the footer fixed.
     if (footer > y) {
       const body = elements.splice(bodyStart);
-      add(<g transform={`translate(0 ${(footer - y) * 0.42})`}>{body}</g>);
+      add(
+        <g
+          transform={`translate(0 ${(footer - y) * (plainChoices ? 0.5 : 0.42)})`}
+        >
+          {body}
+        </g>,
+      );
     }
     if (y > footer + 0.001) overflow = true;
     const codeColor = d?.color || accent;

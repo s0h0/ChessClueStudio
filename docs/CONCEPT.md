@@ -129,6 +129,9 @@ Bisher prüfen wir Räume beim Build lokal. Ein geplanter Browserlauf soll auf P
 ## Zusammen an einem Gerät
 Zwei bis sechs Personen reichen ein Smartphone oder Tablet weiter. Der Einstieg „An einem Gerät“ öffnet die Spielrunde ohne Raumcode. Große Namensfelder und Tierbilder helfen beim Wiedererkennen. Jede Person wählt ihr Thema. Der Wechselbildschirm zeigt nur den nächsten Namen, das Thema und den Rundenwert. Erst „Aufgabe zeigen“ öffnet die Karte. Eine Auswertung mit Lösung bleibt sichtbar, bis die Person das Gerät weitergibt. Nach gleichen Zugzahlen zeigt eine Rundentafel den Zwischenstand. Im Team ersetzt ein gemeinsames Ziel die Rangfolge. Kein Zeitdruck, keine Übermittlung der Züge, keine Änderung des Lernfortschritts.
 
+## Erster Verkauf
+Der öffentliche Adminbereich enthält unter #verkaufsplan eine bearbeitbare Vorlage für den ersten Verkauf des gedruckten Kartenspiels. Die Liste ist eine manuelle Planungshilfe. Die Aufgaben sind keine Freigaben. Änderungen bleiben unverschlüsselt im jeweiligen Browserprofil, unabhängig vom Studio-Tresor. Keine vertraulichen Angaben speichern. Ein JSON-Export sichert den Stand, ein bestätigter Import ersetzt die lokale Liste. Keine Konten, Synchronisierung oder Zahlungsverarbeitung.
+
 ## Mobilen Raum nach dem Teilen behalten
 
 Nach dem App-Wechsel soll eine bereits registrierte Spielleitung ihren Raum behalten. Die Wiederverbindungsfrist für die Vermittlung zählt nur im Vordergrund. Für schwierige Netze darf der Browser zusätzlich TCP bei denselben PeerJS-Relays ausprobieren. Ein fehlgeschlagener Kanal soll in der Lobby eine konkrete Hilfe auslösen, ohne andere Gäste zu blockieren.

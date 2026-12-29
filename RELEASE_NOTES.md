@@ -144,5 +144,8 @@ The project URL opens the Suite. Expand Management & Admin to open Card Studio, 
 - Redesigned room entry, lobby, player progress and round results for phones and desktops.
 - Chess terms and squares appear in blue. After reveal, correct answers turn green and incorrect selections appear in red with text labels. Unordered sets use commas.
 
+## First sale
+- Management & Admin → Erster Verkauf now offers a local checklist with phases, actions, features, blockers, progress and JSON backup. This does not activate purchases.
+
 ## Mobiler Online-Beitritt
 Die Wiederverbindungsfrist des registrierten WebRTC-Gastgebers pausiert im Hintergrund. Die Lobby erklärt fehlgeschlagene Gastverbindungen. Der Browser versucht bei den Standard-Relays zusätzlich TCP.

@@ -5,3 +5,14 @@ The owner cleared the deployed 209-card demo and its snapshot-specific decryptio
 Local build, 141 tests and deterministic didactics passed. Chromium opened the downloaded release without entering a password, locked, reopened and loaded 209 on reload with a local vault marker. Run the optional release cases with STUDIO_PUBLIC_DEMO set to that file and Playwright targeting e2e/prototype.spec.ts.
 
 Independent AI inspection covered product, architecture, UX and QA/security. No blocking findings. Explicit navigation to Workspace now cancels automatic opening to avoid redirection. Direct design links retain their existing workflow. Review covers startup only. Content and print approvals remain separate. CI and live evidence belong to the PR and Pages run.
+
+## Corrected Basics demo
+
+The requested public update uses a separate encrypted release copy with its own public demo key. The download supplied privately to the owner and its passphrase remain separate. Only the exact digest below opens automatically. The previous asset remains available for rollback with Pages tag pages/50947fa.
+
+- Release asset `snapshot-9f1df103a624.vault`
+- SHA-256 `9f1df103a624b49ccb8c69d38655779a4971f75bf4ed6d588f18bfe6ad156fe0`
+- All 209 cards were checked after opening the new release copy. Its content matches the corrected project. The first 169 entries in the design picker follow the Basics deck order.
+- The unchanged preflight reported zero issues for 169 German Basics cards and the 29 revised English versions. The separate teaching audit still has outstanding findings. These cards are drafts.
+
+The focused Chromium test opened the release copy, selected German, switched to Card design, revealed and hid the answer, advanced and wrapped from 209 to 1. Open #studio first and wait for the catalogue to load. A fresh #design URL can show samples instead.

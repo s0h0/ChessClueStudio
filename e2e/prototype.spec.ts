@@ -103,7 +103,7 @@ test.describe("public Studio startup", () => {
     "Set STUDIO_PUBLIC_DEMO to the approved 209-card release asset",
   );
   const digest =
-    "fd66f48544ab1ec2b022d90fe6d5e8b749bbb5f9d217222f6c8882d6a37d6864";
+    "9f1df103a624b49ccb8c69d38655779a4971f75bf4ed6d588f18bfe6ad156fe0";
   test.beforeEach(async ({ page }) => {
     await page.route("**/prototype.json", (route) =>
       route.fulfill({ json: { digest } }),
@@ -119,6 +119,29 @@ test.describe("public Studio startup", () => {
     await expect(cards).toHaveCount(0);
     await page.reload();
     await expect(cards).toHaveCount(209, { timeout: 20000 });
+  });
+  test("public demo steps through all cards in design view", async ({
+    page,
+  }) => {
+    await page.route("**/*.vault", (route) => route.fulfill({ path: file! }));
+    await page.goto("/#studio");
+    await expect(page.locator("article")).toHaveCount(209, { timeout: 20000 });
+    await page.getByLabel("Content language").selectOption("de");
+    await page.locator(".management summary").click();
+    await page.locator(".management").getByText("Card design").click();
+    const picker = page.getByLabel("Preview card");
+    await expect(picker.locator("option")).toHaveCount(209);
+    await expect(picker).toHaveValue("1");
+    await page.getByText("Stile vergleichen").click();
+    await page.getByRole("button", { name: "Rückseite", exact: true }).click();
+    await page
+      .getByRole("button", { name: "Vorderseite", exact: true })
+      .click();
+    await page.getByLabel("Next card").click();
+    await expect(picker).toHaveValue("2");
+    await picker.selectOption({ index: 208 });
+    await page.getByLabel("Next card").click();
+    await expect(picker).toHaveValue("1");
   });
   test("a delayed demo cannot replace a new card", async ({ page }) => {
     let resume!: () => void;

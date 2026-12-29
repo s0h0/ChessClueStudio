@@ -1,5 +1,7 @@
 # Implementation backlog
 
+[Korrigierte Basics](docs/reviews/public-start.md) · Separate didaktische Freigabe und Druckfreigabe bleiben offen.
+
 [Gemeinsame Lernübersicht](docs/reviews/learning-home.md) · Mobile Bedienung mit Lernenden prüfen.
 
 #38 · [Abnahme von Diagrammen und Hinweisen](docs/reviews/annotation-integration.md). Fehlenden deutschen Tipp und fehlende Optionsbeschriftung vor Produktionsdruck redaktionell ergänzen.

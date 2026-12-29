@@ -1,5 +1,7 @@
 # Welche Schachhefte lohnen sich bei KDP?
 
+[Dedicated book-export specification](KDP_EXPORT.md) · [Codex implementation prompt](prompts/IMPLEMENT_KDP_BOOK_EXPORT.md). These describe the planned module; the cost model below remains unchanged.
+
 Ergänzung zum [Geschäftsmodell](BUSINESS_CASE.md) für [#33](https://github.com/s0h0/ChessClueStudio/issues/33) · Amazon.de, EUR, Taschenbuch im Direktverkauf über Amazon · Stand 29.12.2026
 
 **Zuerst zwei Schwarz-Weiß-Probedrucke bestellen.** Das Quizkartenheft Q1 deckt die angesetzten Kosten nach 102 Verkäufen, die Arbeitsblättermappe A1 nach 106. Die Rechnung vergleicht Alternativen je Produkt. Sie belegt keine Nachfrage. Preise, Ausstattung und Arbeitsbudgets sind Annahmen.
@@ -64,4 +66,4 @@ Alle Tarifquellen wurden am 29.12.2026 abgerufen. Die Quellenangaben in [kdp.jso
 
 ## Aktualisieren
 
-Mit Node 24 nach `npm ci` die Werte und Belege in [kdp.json](kdp.json) prüfen. Anschließend `node scripts/kdp.ts` und `npm test -- tests/kdp.test.ts` ausführen. Die Tabelle und die beiden Empfehlungen werden gemeinsam ersetzt. Bei Änderungen an den Annahmen auch die Interpretation, Tarifbeispiele und Vergleichswerte im Test überprüfen. [Rechenlogik](../scripts/kdp.ts) · [Prüffälle](../tests/kdp.test.ts)
+Mit Node 24 nach `npm ci` die Werte und Belege in [kdp.json](kdp.json) prüfen. Anschließend `node scripts/kdp.ts` und gezielt `npx vitest run tests/kdp.test.ts` ausführen. Die Tabelle und die beiden Empfehlungen werden gemeinsam ersetzt. Bei Änderungen an den Annahmen auch die Interpretation, Tarifbeispiele und Vergleichswerte im Test überprüfen. [Rechenlogik](../scripts/kdp.ts) · [Prüffälle](../tests/kdp.test.ts)

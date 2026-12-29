@@ -1,5 +1,11 @@
 # Implementation backlog
 
+## KDP book export · specification prepared
+
+- [x] Document the dedicated paperback export, metadata, cover geometry and scoped verification in [KDP_EXPORT.md](docs/KDP_EXPORT.md), with an [implementation prompt](docs/prompts/IMPLEMENT_KDP_BOOK_EXPORT.md).
+- [ ] Implement the separate publication model, book pagination, wrap-cover composition and complete local package.
+- [ ] Complete relevant technical/content checks and four independent implementation reviews; KDP Previewer and physical print approval remain separate.
+
 [Automatische Veröffentlichung und Nachtlauf](docs/ROLLBACK.md) · Laufzeit und ersten geplanten Bericht kontrollieren.
 
 [Automatischer Start](docs/reviews/public-start.md) · Bei künftigen öffentlichen Sammlungen die separate Freigabe des Demo-Schlüssels dokumentieren.

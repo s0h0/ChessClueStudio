@@ -37,9 +37,21 @@ test("Public Suite, collapsed management, illustrated practice and PDF", async (
   await click("Karte umdrehen");
   await click("0 Punkte");
   await click("Zur Auswertung");
-  await expect(demo.locator("h3")).toHaveText("1 von 3 Punkten");
+  await expect(demo.locator("h3")).toHaveText("1 von 2 Punkten");
   await click("Noch einmal spielen");
-  await expect(demo.getByText("Erste Karte ziehen")).toBeVisible();
+  await click("Erste Karte ziehen");
+  for (const [answer, next] of [
+    ["d4", "Karte 002 ziehen"],
+    ["Springer", "Zur Auswertung"],
+  ]) {
+    await click(answer);
+    await click("Karte umdrehen");
+    await click("2 Punkte");
+    await expect(demo.getByRole("status")).toContainText("1 Punkt");
+    await click("1 Punkt");
+    await click(next);
+  }
+  await expect(demo.locator("h3")).toHaveText("2 von 2 Punkten");
   expect(
     await page.evaluate(() => document.body.scrollWidth),
   ).toBeLessThanOrEqual(360);

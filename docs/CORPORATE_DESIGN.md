@@ -8,7 +8,7 @@ Status: proposed design baseline; final visual approval pending.
 
 ## Mini-deck rules insert
 
-Use the [approved two-sided A6 artwork](../public/ChessClue-Regelkarte-A6.pdf) for all ten decks. Keep the violet checkerboard header, ChessClue unicorn, six steps and five illustrated modes. The numbered PNGs reproduce the two PDF pages for Studio. The fixed artwork is bound to the text in src/a6Rules.json. Custom text uses the editable typeset layout. The earlier blue layout remains available for legacy projects. The mode and reward icons are from [Font Awesome Free by Fonticons](https://fontawesome.com/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), recoloured for this design.
+Use the [approved two-sided A6 artwork](../public/ChessClue-Regelkarte-A6.pdf) for all ten decks. Keep the violet checkerboard header, ChessClue unicorn, six steps and five illustrated modes. The gold bulbs in mini-decks show practice stars. Every correct answer earns one game point. The numbered PNGs reproduce the two PDF pages for Studio. The fixed artwork is bound to the text in src/a6Rules.json. Custom text uses the editable typeset layout. The earlier blue layout remains available for legacy projects. The mode and reward icons are from [Font Awesome Free by Fonticons](https://fontawesome.com/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), recoloured for this design.
 
 ## Illustrated story insert
 

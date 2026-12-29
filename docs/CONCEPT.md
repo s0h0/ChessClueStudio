@@ -31,6 +31,14 @@ Der [Review von Deck 01](reviews/deck-01.md) ist in den [35 Karten](../public/De
 - Deck 01 fragt „Wie sieht dein Traumschachbrett aus? Woraus würdest du die hellen und die dunklen Felder machen?“ Die Rückseite zeigt ein Brett aus 64 Bonbons. Alle zehn Bildideen sind im [Druckbogen für Regel- und Fantasiekarten](../public/Regel-und-Fantasiekarten.pdf) zu sehen.
 - **Actioncards sind ausschließlich im Komplettset enthalten.** Sie liegen als eigener Stapel bei. Jedes Einzeldeck ist ohne sie spielbar.
 
+### Spielpunkte und Übungssterne
+
+**Ein Punkt pro richtiger Antwort.** In allen zehn Mini-Decks zählt jede vollständig richtige Antwort im Wettkampf genau 1 Punkt. Falsch oder gepasst gibt 0 Punkte. Auch bei mehreren Zielen oder Paaren zählt die ganze Karte einmal. Eine erzählte oder gezeichnete Fantasieidee bringt einmalig 1 Punkt. Bei gleich vielen vollständigen Runden entscheidet die Zahl der richtigen Antworten einschließlich der Fantasiepunkte. Bei Gleichstand teilen sich die Spielenden den Sieg.
+
+**Getrennt üben.** Jede goldene Glühbirne steht für einen Übungsstern. Wer die Übung selbstständig löst, trägt ihre Sterne einmal ein. Sie verändern weder die Spielpunkte noch den Gleichstand. Die Glühbirnen zeigen auch keine Schwierigkeit. Die Regel- und Geschichtenkarte zählen nie. Die letzten vier Karten tragen auf beiden Seiten TEST und ergeben ausschließlich Testtreffer. Legt sie vor der Partie beiseite. Spielt den Wettkampf ohne punktverändernde Aktionen. Nur das Komplettset bietet zusätzlich eine freiwillige Aktionsvariante.
+
+Beispiel mit Deck 05 und drei Personen in fünf Runden. Wer alle fünf Fragen richtig beantwortet, hat fünf Punkte. Bei fünf richtigen Antworten für alle lautet das Ergebnis 5 zu 5 zu 5.
+
 ### Eine Karte, eine neue Erkenntnis
 
 Beginnt jede neue Zugart mit einer kleinen Geschichte. Die Figur selbst ist das wiederkehrende Bild. Die erste Karte zeigt einen erlaubten Zug mit Pfeil und einem blau gestrichelt umrandeten Ziel auf einem 5 × 5 großen Ausschnitt ohne Koordinaten. Lest die Frage vor. Zum Antworten genügt ein Fingerzeig. So können Kinder mitspielen, die noch keine Feldnamen lesen. Das Schachbrett hat weiterhin acht Reihen und acht Linien. Der Ausschnitt zeigt nur einen Teil davon.
@@ -45,7 +53,7 @@ Jede Figur bekommt einen kurzen Merkspruch. Wiederholt ihn wortgleich bei einer 
 
 In [Deck 04](reviews/deck-04.md) beginnt die Königsrettung am Burgtor. Erst zeigt ein Pfeil das Schach, dann versperrt ein Läufer den Weg. Später setzt das Kind den Läufer selbst ein. Für Matt und Patt hilft die Frage „Ist der König selbst angegriffen?“. Bei den Sonderzügen zeigt das Bild den echten Brettrand oder den letzten Zug, wenn es darauf ankommt.
 
-In [Deck 05](reviews/deck-05.md) erzählt „Die Wache am Burgtor“ über mehrere Aufgaben hinweg, wie der Turm ausweicht, der Bauer den Angreifer schlägt und der Läufer den Weg sperrt. Die Geschichte gehört zu den Aufgaben. Die gemeinsame A6-Geschichtenkarte bleibt direkt hinter der Regelkarte. Die Kinder ordnen die Rettungen zu und suchen danach selbst einen sicheren Weg. Der Merkspruch für bedrohte Figuren lautet „Wegziehen, schlagen oder etwas dazwischenstellen. Welche Rettung hilft mir hier?“ Die vier Testaufgaben prüfen das Erkennen und jede der drei Handlungen.
+In [Deck 05](reviews/deck-05.md) erzählt „Die Wache am Burgtor“ über mehrere Aufgaben hinweg, wie der Turm ausweicht, der Bauer den Angreifer schlägt und der Läufer den Weg sperrt. Die Geschichte gehört zu den Aufgaben. Die gemeinsame A6-Geschichtenkarte bleibt direkt hinter der Regelkarte. Drei Bildzeichen verbinden Graben, Brücke und Tor mit den Taten der Wachen. Die Kinder ordnen die Rettungen zu. Danach zeigen sie auf einer neuen Stellung ohne Tipp eine Rettung und erklären ihre Wirkung. Der Merkspruch für bedrohte Figuren lautet „Wegziehen, schlagen, Weg versperren. Kann mich jetzt noch jemand schnappen?“ Die vier Testaufgaben prüfen das Erkennen und jede der drei Handlungen.
 
 #### Zwölf Aufgabenformen für die Serie
 

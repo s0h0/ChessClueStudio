@@ -25,6 +25,10 @@ assert.ok(rules.includes("Ein Deck reicht für alle."));
 assert.ok(rules.includes("Ist das Deck leer, zählen nur volle Runden."));
 assert.ok(rules.includes("Spielt die Karten der Reihe nach."));
 assert.ok(rules.includes("Mischt erst zum Wiederholen."));
+const score = "Richtig? 1 Punkt. Falsch oder gepasst? 0.";
+const practice = "Glühbirnen zählen nur, wenn du übst.";
+assert.ok(concept[6].includes("Jede richtige Antwort gibt 1 Punkt."));
+for (const line of [score, practice]) assert.ok(rules.includes(line));
 const pairs = execFileSync(
   "pdftotext",
   ["public/Regel-und-Fantasiekarten.pdf", "-"],
@@ -41,6 +45,8 @@ for (let i = 0; i < 20; i += 2) {
     "Jetzt bist du dran!",
     "Dreht die Karte um",
     "Sammelt Punkte",
+    score,
+    practice,
     "Wer gewinnt?",
     "Fantasiekarte",
   ])
@@ -51,6 +57,7 @@ for (let i = 0; i < 20; i += 2) {
     "Teamspiel",
     "Gemeinsam",
     "Solo",
+    "Selbst gelöst? Pro Glühbirne bekommst du",
     "Lernmodus",
     "Abschlusstest",
     "Eine Idee von vielen",
@@ -70,3 +77,12 @@ const story = execFileSync(
 assert.match(story[0], /Wo ist die Krone\?[\s\S]*Turm[\s\S]*Läufer[\s\S]*Dame/);
 assert.match(story[1], /König[\s\S]*Springer[\s\S]*Bauer[\s\S]*Fest beginnen/);
 assert.match(concept[0], /Hinter der Regelkarte liegt/);
+for (let i = 1; i <= 10; i++) {
+  const file = "public/Deck-" + String(i).padStart(2, "0") + ".pdf";
+  const printText = execFileSync("pdftotext", [file, "-"], {
+    encoding: "utf8",
+  });
+  assert.ok(printText.includes(score) && printText.includes(practice), file);
+  assert.ok(printText.includes("Pro Glühbirne bekommst du"), file);
+  assert.equal(printText.match(/\bTEST\b/g)?.length, 8, file);
+}

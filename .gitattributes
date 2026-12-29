@@ -1,3 +1,4 @@
 public/kdp/**/*.pdf binary
 public/worksheets/**/*.pdf binary
 public/*.pdf binary
+src/*.pdf binary

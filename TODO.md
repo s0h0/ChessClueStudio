@@ -1,5 +1,11 @@
 # Implementation backlog
 
+## Wettkampf und Üben
+
+- [x] In allen zehn Mini-Decks die Spielpunkte von den Übungssternen trennen und die 48 Aufgaben von Deck 05 überarbeiten.
+- [ ] Mit Kindern die drei Bildzeichen, die freie Rettung und die Wertung im Wettkampf erproben.
+
+
 ## Deck 05 · Die Wache am Burgtor
 
 - [x] [48 Aufgaben](docs/reviews/deck-05.md) mit Grundbegriffen, drei Rettungswegen, offener Entscheidung und neuem Abschlusstest integrieren.

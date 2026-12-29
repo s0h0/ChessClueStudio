@@ -286,7 +286,7 @@ it("awards exactly one participation point before the four Deck 01 tests", async
     Array(4).fill("Abschluss"),
   );
   expect(
-    deck.slice(2, -4).reduce((sum, c) => sum + c.editions[0].points!, 0),
+    deck.slice(2, -4).reduce((sum, c) => sum + c.editions[0].practiceStars!, 0),
   ).toBe(82);
   expect(issues({ ...prompt, answer: { de: "Bonbons" } }, p)).toContain(
     "Creative cards have no correct answer",
@@ -554,9 +554,9 @@ it("keeps the Deck 03 practice and final transfers consistent", async () => {
   expect(deck.slice(-4).map((c) => c.stage)).toEqual(["P5", "P5", "P5", "P5"]);
   expect(deck.filter((c) => c.visual?.type === "matching")).toHaveLength(6);
   expect(deck.filter((c) => c.visible)).toHaveLength(58);
-  expect(deck.slice(0, 76).reduce((s, c) => s + c.editions[0].points!, 1)).toBe(
-    207,
-  );
+  expect(
+    deck.slice(0, 76).reduce((s, c) => s + c.editions[0].practiceStars!, 1),
+  ).toBe(207);
   for (const [i, c] of deck.entries()) {
     expect(
       c.answer.de.match(/\[(correct|focus|candidate)\|[^\]]+\]/g),
@@ -883,7 +883,9 @@ it("builds Deck 04 from one clear attack to four independent transfers", async (
   const tasks = stack.filter((c) => !["creative", "rules"].includes(c.kind));
   expect(tasks).toHaveLength(48);
   expect(
-    stack.slice(0, -4).reduce((sum, c) => sum + (c.editions[0].points ?? 0), 0),
+    stack
+      .slice(0, -4)
+      .reduce((sum, c) => sum + (c.editions[0].practiceStars ?? 0), 0),
   ).toBe(131);
   expect(tasks[39].front[0].marks).toEqual([]);
   const position = (id: number) =>
@@ -963,7 +965,9 @@ it("teaches Deck 05 with contrasting attacks and tests all three rescues", async
   ]);
   expect(stack[26].kind).toBe("creative");
   expect(
-    stack.slice(0, -4).reduce((sum, c) => sum + (c.editions[0].points ?? 0), 0),
+    stack
+      .slice(0, -4)
+      .reduce((sum, c) => sum + (c.editions[0].practiceStars ?? 0), 0),
   ).toBe(131);
   const tasks = stack.filter((c) => !["creative", "rules"].includes(c.kind));
   expect(tasks).toHaveLength(48);
@@ -992,13 +996,38 @@ it("teaches Deck 05 with contrasting attacks and tests all three rescues", async
   const recall = tasks[42].visual;
   if (recall?.type !== "matching") throw new Error("Missing story pairs");
   expect(recall.items.map((i) => i.piece)).toEqual(["R", "P", "B"]);
-  for (const task of tasks.slice(42, 44))
-    expect(task.hints[0].de).toContain(
-      "Wegziehen, schlagen oder etwas dazwischenstellen.",
-    );
-  expect(board(44).attackers("d8", "w")).toContain("a8");
-  expect(board(44).isAttacked("c2", "b")).toBe(false);
-  expect(board(44, "back").isAttacked("d2", "b")).toBe(false);
+  expect(recall.items.map((i) => i.scene)).toEqual(["moat", "bridge", "gate"]);
+  expect([24, 27, 30].map((n) => tasks[n - 1].scene)).toEqual(
+    recall.items.map((i) => i.scene),
+  );
+  expect(tasks[31].explanation.de).toContain(tasks[42].hints[0].de);
+  expect(tasks[42].hints[0].de).toContain(
+    "Kann mich jetzt noch jemand schnappen?",
+  );
+  expect(tasks[1].back[0].marks.find((m) => m.to)?.to).toBe("c4");
+  expect(board(8).get("e2")).toEqual({ color: "w", type: "p" });
+  expect(board(8).isAttacked("e2", "b")).toBe(false);
+  expect(tasks[28].back[0].marks).toContainEqual(
+    expect.objectContaining({ token: "disc", from: "c6" }),
+  );
+  expect(tasks[36].picture).toMatch(/^data:image/);
+  expect(
+    tasks[36].options.filter((o) => o.correct).map((o) => o.text.de),
+  ).toEqual(["Neun"]);
+  expect(tasks[43].hints).toEqual([]);
+  expect(board(44).attackers("e4", "b")).toEqual(["b7"]);
+  for (const [from, to] of [
+    ["a6", "b7"],
+    ["b3", "d5"],
+    ["e4", "e3"],
+    ["e4", "b7"],
+  ] as const) {
+    const game = board(44);
+    expect(game.attackers(to, "w")).toContain(from);
+    game.put(game.remove(from)!, to);
+    expect(game.isAttacked(from === "e4" ? to : "e4", "b")).toBe(false);
+    if (from === "a6") expect(game.board()).toEqual(board(44, "back").board());
+  }
   for (const c of tasks.slice(-4)) {
     expect(c.objective).toBe("Abschluss");
     expect(c.hints).toEqual([]);
@@ -1019,4 +1048,56 @@ it("teaches Deck 05 with contrasting attacks and tests all three rescues", async
     expect(end.isAttacked(target === from ? to : target, "b")).toBe(false);
   }
   expect(board(48).attackers("c2", "b")).toEqual(["f5"]);
+});
+
+it("scores one point in each mini-deck independently of practice stars or seat", async () => {
+  const { deckCards } = await import("../src/order");
+  const p = parse(
+    JSON.parse(readFileSync("public/ChessClueMaster.json", "utf8")),
+  );
+  for (const deck of p.decks) {
+    const stack = deckCards(p, deck.id);
+    expect(stack[0].question.de).toContain(
+      "Richtig? 1 Punkt. Falsch oder gepasst? 0.",
+    );
+    const play = stack.slice(2, -4).map((c) => c.editions[0]);
+    expect(play.every((e) => e.points === 1)).toBe(true);
+    expect(
+      play.every(
+        (e) => e.practiceStars && e.practiceStars >= 1 && e.practiceStars <= 5,
+      ),
+    ).toBe(true);
+    expect(
+      stack.slice(-4).every((c) => c.editions[0].practiceStars === undefined),
+    ).toBe(true);
+    if (deck.id === "mini-05") {
+      const totals = (k: "points" | "practiceStars") =>
+        [0, 1, 2].map((seat) =>
+          play
+            .slice(0, 15)
+            .reduce((sum, e, i) => sum + (i % 3 === seat ? e[k]! : 0), 0),
+        );
+      expect(totals("practiceStars")).toEqual([9, 15, 17]);
+      expect(totals("points")).toEqual([5, 5, 5]);
+    }
+  }
+});
+
+it("initializes practice stars on new mini-deck memberships only", async () => {
+  const { create, newEdition } = await import("../src/model");
+  expect(create("diagram", "mini-05").editions[0]).toMatchObject({
+    points: 1,
+    practiceStars: 1,
+  });
+  expect(newEdition("mini-05", "choice", "Abschluss")).toEqual({
+    deck: "mini-05",
+    level: 1,
+    points: 1,
+  });
+  expect(newEdition("mini-05", "rules")).toEqual({ deck: "mini-05", level: 1 });
+  expect(newEdition("basics", "choice")).toEqual({
+    deck: "basics",
+    level: 1,
+    points: 1,
+  });
 });

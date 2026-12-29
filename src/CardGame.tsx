@@ -256,23 +256,23 @@ function Rules({ steps, actions, guide }: GuideProps) {
         </p>
         <p>
           <b>Gemeinsam</b> · Legt vorab ein Punkteziel fest. Zu viert könnt ihr
-          zum Beispiel versuchen, in fünf Runden zusammen 40 Punkte zu
+          zum Beispiel versuchen, in fünf Runden zusammen 15 von 20 Punkten zu
           erreichen.
         </p>
         <p>
-          <b>Ausgeglichen</b> · Spielt jedes neue Deck der Reihe nach.
-          Sortiert die Karten erst zum Wiederholen nach Punkten. Wer pro fünf Runden jede Stufe einmal
-          spielt, kann 15 Punkte erreichen. Lasst Aktionen mit Punktewirkung
-          weg.
+          <b>Ausgeglichen</b> · Spielt jedes neue Deck der Reihe nach. Jede
+          richtige Antwort gibt einen Punkt. In fünf vollen Runden kann jede
+          Person fünf Punkte erreichen. Lasst Aktionen mit Punktewirkung weg.
         </p>
       </details>
       <details>
         <summary>Optionale Aktionskarten</summary>
         <p>
-          Zu Beginn jedes Fünf-Runden-Blocks zieht jede Person eine Aktion vom
-          separaten Stapel. Reicht er nicht für alle, spielt diesen Block ohne
-          Aktionen. Aktionen ersetzen keine Frage. Legt benutzte Karten ab.
-          Übrige verfallen am Spielende.
+          Nur das Komplettset enthält Aktionskarten. Zu Beginn jedes
+          Fünf-Runden-Blocks zieht jede Person eine Aktion vom separaten Stapel.
+          Reicht er nicht für alle, spielt diesen Block ohne Aktionen. Aktionen
+          ersetzen keine Frage. Legt benutzte Karten ab. Übrige verfallen am
+          Spielende.
         </p>
         {actions.map(([name, body]) => (
           <p key={name}>
@@ -374,9 +374,9 @@ export default function CardGame(props: GuideProps) {
         <small>Weitere Shop-Entwürfe</small>
         <h2>Welches Deck passt zu dir?</h2>
         <p>
-          Jede Person wählt ihr eigenes Thema. Eine richtige Antwort bringt je
-          nach Karte 1 bis 5 Punkte. So können Einsteiger und Geübte gemeinsam
-          spielen, auch ohne Brett.
+          Jede Person wählt ihr eigenes Thema. Jede richtige Antwort bringt
+          einen Punkt. Die goldenen Glühbirnen zeigen die Übungssterne. So
+          können Einsteiger und Geübte gemeinsam spielen, auch ohne Brett.
         </p>
         <div className="cg-decks">
           {decks.map((item, i) => (

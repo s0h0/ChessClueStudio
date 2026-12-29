@@ -1,4 +1,5 @@
 import type { Appearance, Illustration } from "./model";
+import { Scene, sceneNames } from "./Scene";
 import { Piece } from "./piece";
 import { reaches } from "./reaches";
 import { pieceLabel } from "./language";
@@ -40,7 +41,7 @@ export function cutoutLocation(x: number, y: number) {
 
 export function matchingDescription(v: Match, lang: string, back: boolean) {
   const de = lang === "de";
-  const images = v.items.map(({ piece, caption }, i) => {
+  const images = v.items.map(({ piece, caption, scene }, i) => {
     let description = [...piece]
       .map((p) => (de ? (v.mode === "names" ? shapes[p] : pieceLabel(p)) : p))
       .join(", ");
@@ -59,6 +60,7 @@ export function matchingDescription(v: Match, lang: string, back: boolean) {
       i +
       1 +
       ". " +
+      (scene ? sceneNames[scene] + " · " : "") +
       description +
       (back ? " – " + letter(v.order.indexOf(i)) + " " + caption[lang] : "")
     );
@@ -197,7 +199,7 @@ export function Matching({
       textAnchor="middle"
       fill={ink}
     >
-      {v.items.map(({ piece }, i) => {
+      {v.items.map(({ piece, scene }, i) => {
         const index = back ? i : v.order[i],
           option = v.items[index];
         if (!option) return null;
@@ -241,7 +243,7 @@ export function Matching({
         const h = step - 1,
           size = Math.min(
             h - 0.25,
-            piece.length === 2 ? 6.6 : sayings ? 9 : 10.8,
+            scene ? 7.5 : piece.length === 2 ? 6.6 : sayings ? 9 : 10.8,
           );
         return (
           <g key={i} transform={"translate(0 " + (i * step + 0.5) + ")"}>
@@ -252,7 +254,8 @@ export function Matching({
             <g
               transform={
                 "translate(" +
-                ((sayings ? 9 : 12.2) - (size * piece.length) / 2) +
+                ((scene ? 8.3 : sayings ? 9 : 12.2) -
+                  (size * piece.length) / 2) +
                 " " +
                 (h - size) / 2 +
                 ")"
@@ -260,6 +263,11 @@ export function Matching({
             >
               <PieceGroup pieces={piece} size={size} style={style} />
             </g>
+            {scene && (
+              <g transform={"translate(12 " + (h / 2 - 3.42) + ") scale(.285)"}>
+                <Scene place={scene} />
+              </g>
+            )}
             {back && (
               <path
                 d={"M" + imageWidth + " " + h / 2 + "h3"}

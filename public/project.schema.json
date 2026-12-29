@@ -162,6 +162,11 @@
                   "type": "integer",
                   "minimum": 0,
                   "maximum": 5
+                },
+                "practiceStars": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
                 }
               },
               "required": [
@@ -316,7 +321,8 @@
                         "type": "string",
                         "enum": [
                           "star",
-                          "candy"
+                          "candy",
+                          "disc"
                         ]
                       },
                       "letter": {
@@ -443,7 +449,8 @@
                         "type": "string",
                         "enum": [
                           "star",
-                          "candy"
+                          "candy",
+                          "disc"
                         ]
                       },
                       "letter": {
@@ -512,6 +519,14 @@
               "additionalProperties": false
             }
           },
+          "scene": {
+            "type": "string",
+            "enum": [
+              "moat",
+              "bridge",
+              "gate"
+            ]
+          },
           "picture": {
             "type": "string",
             "pattern": "^data:image\\/(png|jpeg);base64,[A-Za-z0-9+/]+=*$"
@@ -555,6 +570,14 @@
                           "additionalProperties": {
                             "type": "string"
                           }
+                        },
+                        "scene": {
+                          "type": "string",
+                          "enum": [
+                            "moat",
+                            "bridge",
+                            "gate"
+                          ]
                         }
                       },
                       "required": [
@@ -726,6 +749,14 @@
                           "additionalProperties": {
                             "type": "string"
                           }
+                        },
+                        "scene": {
+                          "type": "string",
+                          "enum": [
+                            "moat",
+                            "bridge",
+                            "gate"
+                          ]
                         }
                       },
                       "required": [

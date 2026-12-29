@@ -38,21 +38,31 @@ function Bulb({ x }: { x: number }) {
 }
 export function Rewards({
   points,
+  test,
+  practice,
   right,
   y,
   action,
 }: {
   points?: number;
+  test?: boolean;
+  practice?: boolean;
   right: number;
   y: number;
   action: boolean;
 }) {
-  const count = points ?? 0;
-  const width = count ? 5 * count + 2.8 : 9;
+  const count = test ? 0 : (points ?? 0);
+  const width = count ? 5 * count + 2.8 : test ? 12 : 9;
   return (
     <g
       transform={`translate(${right} ${y})`}
-      aria-label={action ? "Action" : count + " points"}
+      aria-label={
+        test
+          ? "Test"
+          : action
+            ? "Action"
+            : count + (practice ? " practice stars" : " points")
+      }
     >
       <rect
         x={-width}
@@ -76,9 +86,9 @@ export function Rewards({
           fill="white"
           textAnchor="middle"
           fontFamily="StudioTitle"
-          fontSize={action ? 2.45 : 3.8}
+          fontSize={action || test ? 2.45 : 3.8}
         >
-          {action ? "ACT" : points === 0 ? "0" : "?"}
+          {test ? "TEST" : action ? "ACT" : points === 0 ? "0" : "?"}
         </text>
       )}
     </g>

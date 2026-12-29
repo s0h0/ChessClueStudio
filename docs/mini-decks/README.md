@@ -22,7 +22,7 @@ Nur Vollfarbe. Schwarz-Weiß und Graustufen werden nicht unterstützt. Violett u
 
 ### Vorne fragen, hinten erklären
 
-Vorne stehen Kennung, Thema, Aktionswort, Punkte oder Testzeichen und ein kurzer Auftrag. Ein Diagramm zeigt nur nötige Hinweise. Hinten folgen Lösung, Begründung oder Prüfkriterium und bei Bedarf ein Lösungsbild. Keine Schrittzahlen, Zählkreise oder Pfeilnummern. Koordinaten stehen nur am Rand.
+Vorne stehen Kennung, Thema, Aktionswort, Übungssterne oder Testzeichen und ein kurzer Auftrag. Ein Diagramm zeigt nur nötige Hinweise. Hinten folgen Lösung, Begründung oder Prüfkriterium und bei Bedarf ein Lösungsbild. Keine Schrittzahlen, Zählkreise oder Pfeilnummern. Koordinaten stehen nur am Rand.
 
 ### Neue Schachwörter
 
@@ -31,6 +31,12 @@ Spielt ein neues Thema zuerst in Reihenfolge. Eine Karte zeigt, was passiert, un
 Beim Angriff in [Deck 03, Aufgabe 60](../../public/Deck-03.pdf#page=35) stehen Turm und Läufer noch auf dem Brett. Erst beim Schlagen wird der Läufer weggenommen. In [Deck 04, Aufgabe 1](../../public/Deck-04.pdf#page=5) folgt ihr dem Pfeil vom Turm zum König. Die Vorderseite erklärt den Angriff. Auf der Rückseite lernt ihr, dass der Angriff auf den König Schach heißt. Den König darf niemand schlagen.
 
 [Begriffe und Lernschritte in allen zehn Decks](../reviews/einzelstart.md)
+
+### Wettkampf und Üben
+
+**Ein Punkt pro richtiger Antwort.** In allen zehn Mini-Decks zählt jede vollständig richtige Antwort im Wettkampf genau 1 Punkt. Falsch oder gepasst gibt 0 Punkte. Auch bei mehreren Zielen oder Paaren zählt die ganze Karte einmal. Eine erzählte oder gezeichnete Fantasieidee bringt einmalig 1 Punkt. Bei gleich vielen vollständigen Runden entscheidet die Zahl der richtigen Antworten einschließlich der Fantasiepunkte. Bei Gleichstand teilen sich die Spielenden den Sieg.
+
+**Getrennt üben.** Jede goldene Glühbirne steht für einen Übungsstern. Wer die Übung selbstständig löst, trägt ihre Sterne einmal ein. Sie verändern weder die Spielpunkte noch den Gleichstand. Die Glühbirnen zeigen auch keine Schwierigkeit. Die Regel- und Geschichtenkarte zählen nie. Die letzten vier Karten ergeben ausschließlich Testtreffer. Legt sie vor der Partie beiseite. Spielt den Wettkampf ohne punktverändernde Aktionen. Nur das Komplettset bietet zusätzlich eine freiwillige Aktionsvariante.
 
 ### Vom Entdecken zum Anwenden
 
@@ -175,9 +181,9 @@ Material · Brett, Figuren und zwei Plättchen
 
 [Die Wache am Burgtor](../../public/Deck-05.pdf#page=5) beginnt auf einem Ausschnitt von 5 × 5 Feldern. Zeigt erst einen Angriff und dann einen Schlag. Nach 24 Aufgaben folgt die [Fantasiekarte](../../public/Deck-05.pdf#page=17). Am Graben flieht der Turm, auf der Brücke schlägt der Bauer den Springer und am Tor stellt sich der Läufer vor die Dame.
 
-**Wegziehen, schlagen oder etwas dazwischenstellen. Welche Rettung hilft mir hier?**
+**Wegziehen, schlagen, Weg versperren. Kann mich jetzt noch jemand schnappen?**
 
-Ordnet die drei Wachen ihren Taten zu. Die letzte Wache ist eine freie Aufgabe. Jeder gezeigte Weg zählt, wenn die Dame danach sicher ist. Im [Abschluss](../../public/Deck-05.pdf#page=27) erkennt ihr einen Angriff und probiert alle drei Rettungen ohne Hilfe. [Lernweg und Lösungen für die Redaktion](../reviews/deck-05.md)
+Ordnet die drei Wachen ihren Taten zu. In Aufgabe 44 rettet ihr die Dame auf einem neuen Brett ohne Tipp. Zeigt eine Rettung und erklärt, warum sie wirkt. Im [Abschluss](../../public/Deck-05.pdf#page=27) erkennt ihr einen Angriff und probiert alle drei Rettungen ohne Hilfe. [Lernweg und Lösungen für die Redaktion](../reviews/deck-05.md)
 
 ### 06 · Werde ein Taktikfuchs
 
@@ -349,7 +355,7 @@ In den Lehrbildern ist Weiß unten. Bei den 36 Mattfolgen in Deck 07 sitzt die z
 - **→ Türkiser Pfeil** (#007775) · Diese Figur deckt oder schützt.
 - **→ Grauer Pfeil** · Ein Vorschlag zum Prüfen. Beim Vergleich dreier Wege ist C grau und gepunktet.
 - **☑ Grüner Rahmen mit Haken** (#087044) · Gesuchtes Feld oder richtige Auswahl. Bei Fehlerjagd ist hier der Fehler. Im Antwortsatz steht nur das Lösungswort fett und grün. Bei der Brettwahl behält der Buchstabe seine Farbe. Kein Antworttext wird unterstrichen.
-- **★ Sterne** (#815400) · Übungspunkte für eine selbst gelöste Karte. Die Zahl sagt nichts über die Schwierigkeit.
-- **◆ Abschluss** (#39226b) · Eine Testkarte. Vier Karten ergeben einen Test.
+- **★ Sterne** (#815400) · Eine goldene Glühbirne ergibt beim selbstständigen Üben einen Stern. Im Wettkampf zählt jede gelöste Karte einen Punkt. Die Zahl sagt nichts über die Schwierigkeit.
+- **TEST · Abschluss** (#39226b) · Eine Testkarte. Vier Karten ergeben einen Test.
 - **♚ ♛ ♜ ♝ ♞ ♟ Figuren** (#201639) · König, Dame, Turm, Läufer, Springer, Bauer. Helle Figuren spielen Weiß.
 - **× + # Zugschrift** (#39226b) · x bedeutet schlägt, + Schach und # Matt. K, D, T, L, S sind die Figuren. Ein Bauer hat keinen Buchstaben.

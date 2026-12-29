@@ -145,7 +145,7 @@ test("every mini-deck has a rules insert and its own middle illustration", async
     await expect(
       page.locator('svg:has([data-side="rules"])').first(),
     ).toHaveAccessibleDescription(
-      /Ein Deck reicht für alle.*letzten vier Karten für den Abschlusstest beiseite[\s\S]*Mischt/,
+      /Ein Deck reicht für alle.*letzten vier Karten für den Abschlusstest beiseite[\s\S]*Mischt[\s\S]*Richtig.*1 Punkt.*Glühbirnen zählen nur/,
     );
     await expect(
       page.locator('[data-side="rules"][data-format="A6"] image'),
@@ -313,10 +313,21 @@ test("Deck 05 shows the gate, the recapture and four unaided tasks", async ({
   await goal.selectOption({ label: "So schlagen Bauern" });
   for (let i = 0; i < 3; i++) await next.click();
   await expect(faces.last()).toHaveAccessibleDescription(/d3.*zurück.*e4/);
+  await goal.selectOption({ label: "Drei Wege zur Rettung" });
+  await next.click();
+  await next.click();
+  await expect(faces.first().locator("[data-scene]")).toHaveCount(3);
+  await next.click();
+  await expect(faces.first()).toHaveAccessibleDescription(/Dame in Gefahr|Dame ist in Gefahr/);
+  await expect(faces.first().locator("[data-print-hint]")).toHaveCount(0);
+  await expect(faces.first().locator("[data-bulb]")).toHaveCount(5);
+  await expect(faces.first()).toHaveAccessibleDescription(/1 Spielpunkt.*5 Übungssterne/);
   await goal.selectOption({ label: "Abschluss" });
   for (let i = 1; i <= 4; i++) {
     await expect(page.locator(".review-pager b")).toHaveText(i + " von 4");
     await expect(faces.first().locator("[data-print-hint]")).toHaveCount(0);
+    await expect(faces.first().locator("[data-bulb]")).toHaveCount(0);
+    await expect(faces.first()).toHaveAccessibleDescription(/Abschlusstest · 1 Treffer/);
     if (i < 4) await next.click();
   }
   await expect(faces.last()).toHaveAccessibleDescription(/b6.*f5.*c2/);

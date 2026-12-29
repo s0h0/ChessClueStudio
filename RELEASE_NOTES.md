@@ -1,5 +1,10 @@
 # Release notes
 
+## Wettkampf und Üben
+
+[Ein Punkt pro richtiger Antwort](public/ChessClue-Regelkarte-A6.pdf) gilt in allen zehn Mini-Decks. Glühbirnen zeigen Übungssterne. In Deck 05 erinnern drei Bildzeichen an die Wachen. [Aufgabe 44](public/Deck-05.pdf#page=27) lässt euch ohne Tipp eine Rettung finden und begründen.
+
+
 ## Deck 05 · Die Wache am Burgtor
 
 [48 Aufgaben](public/Deck-05.pdf#page=5) führen vom ersten Angriff zu drei Rettungswegen. Der Turm flieht, der Bauer schlägt den Angreifer und der Läufer stellt sich dazwischen. Die Fantasiekarte liegt nach Aufgabe 24. Am Ende wählt ihr selbst eine Rettung. Der [neue Abschlusstest](public/Deck-05.pdf#page=27) fragt alle drei Wege ab. [Lernfolge und Änderungen](docs/reviews/deck-05.md)

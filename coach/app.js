@@ -135,7 +135,7 @@ function setup() {
   $("#slot").hidden = !data.active;
   $("#resume").hidden = !data.active || !current(data.active);
   dash.render();
-  mode.focus();
+  $("#diagnostic").focus();
 }
 function fresh(options, player, game, task = null) {
   return {
@@ -938,7 +938,7 @@ function finish(success, message) {
         total > before
           ? "+" + challengeXp + " XP · " + total + " Coach-XP"
           : help
-            ? "Mit Hilfe geübt. Löse die Aufgabe später selbstständig für XP."
+            ? "Mit Hilfe geübt. Für diesen Versuch gibt es keine neuen XP."
             : "Für diese Aufgabe hast du schon XP erhalten.",
       );
     }

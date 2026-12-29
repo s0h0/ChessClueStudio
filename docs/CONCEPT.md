@@ -172,7 +172,7 @@ Refresh the encrypted Studio prototype from the owner's development collection a
 
 ## KI-Coach
 
-[Training mit Clue](COACH.md) verbindet eine lokale Übungspartie mit freiwilligen Hinweisen und kurzen Aufgaben. Spielstärke, Aufgabenschwierigkeit und Hilfe bleiben getrennt. Das Training beeinflusst weder Akademie noch Spielpunkte. In einer Partie entstehen Chancen nur durch legale Züge. Für ein bestimmtes Motiv gibt es eine eigene Übung.
+[Training mit Clue](COACH.md) verbindet eine lokale Übungspartie mit freiwilligen Hinweisen und kurzen Aufgaben. Spielstärke, Aufgabenschwierigkeit und Hilfe bleiben getrennt. Die Lernübersicht zählt die XP des gewählten Coach-Profils mit. Akademie-Freischaltungen, Sterne und Spielpunkte bleiben unverändert. In einer Partie entstehen Chancen nur durch legale Züge. Für ein bestimmtes Motiv gibt es eine eigene Übung.
 
 ### Lernen, Üben und Verständnis prüfen
 

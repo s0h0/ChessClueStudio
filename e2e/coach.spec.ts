@@ -163,13 +163,11 @@ test("Coach profiles, opening warning, analysis and queued practice", async ({
   await expect(page.locator("#reason")).toContainText("matt");
   await page.click("#anyway");
   await expect(page.locator("#caption")).toContainText("Mit Hilfe");
-  await page.click("#reset");
-  await page
-    .locator("#setup>details")
-    .last()
-    .locator("summary")
-    .first()
-    .click();
+  await page.click("#openResult");
+  await expect(page.locator("#reportHeading")).toBeFocused();
+  await expect(page.locator("#processing")).toContainText("fertig", {
+    timeout: 12000,
+  });
   await expect(page.locator("#profile")).toContainText("Matt abwehren", {
     timeout: 12000,
   });

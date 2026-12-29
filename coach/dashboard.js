@@ -225,6 +225,7 @@ export function dashboard({ setup, exercise, inspect, refreshBooks }) {
       add("Trainieren", () => exercise(s.kind, "1"));
     }
     const sorted = [...data.reports].sort((a, b) => b.date - a.date);
+    $("latest").hidden = data.jobs.length > 0;
     $("latest").textContent = sorted.length
       ? ""
       : "Noch keine ausgewertete Partie. Starte oben eine Analysepartie und spiele bis zum Zugziel oder Partieende.";
@@ -244,6 +245,7 @@ export function dashboard({ setup, exercise, inspect, refreshBooks }) {
     if (processing || !data.jobs.length) return;
     const token = epoch,
       row = data.jobs[0];
+    $("latest").hidden = true;
     $("processing").textContent = "Partie wird geprüft …";
     $("retryJob").hidden = true;
     processing = job("diagnose", row, 60000);
@@ -258,7 +260,7 @@ export function dashboard({ setup, exercise, inspect, refreshBooks }) {
       await persist();
       if (token !== epoch) return;
       processing = null;
-      $("processing").textContent = "";
+      $("processing").textContent = data.jobs.length ? "" : "Dein Bericht ist fertig.";
       if (!$("setup").hidden) render();
       process();
     } catch {

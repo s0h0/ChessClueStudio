@@ -150,7 +150,7 @@ try {
         await p.keyboard.press(right ? "ArrowRight" : "ArrowLeft");
         assert.equal(
           await p
-            .locator(".online")
+            .locator(".online .match")
             .evaluate((el) =>
               el.getRootNode().activeElement?.getAttribute("data-square"),
             ),

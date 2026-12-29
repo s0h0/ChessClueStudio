@@ -38,3 +38,13 @@ Use Studio's **Download vault** and verify a local unlock before upload. Publish
 CI validates the canonical Studio v1 envelope and compares its size and SHA-256 to GitHub's release metadata. The compiled site remains subject to the normal public artifact checks. Only the manifest and the selected encrypted file are added afterward. The final job checks the live manifest and selected bytes. The browser checks the digest and uses authenticated decryption and project validation locally. Only a successful local unlock establishes that the contents are readable. Exercise quality, copyright and print readiness need separate review.
 
 Record the release asset and digest from the workflow summary alongside the Pages tag. For data rollback upload the previously verified encrypted bytes again under a fresh neutral name and rerun Pages. App rollback alone does not roll back this separate snapshot. To end distribution, withdraw the release and deploy local mode. Previously downloaded files cannot be recalled.
+
+## Development refresh
+
+For every prototype release check the latest owner-designated development branch of the private generator. Keep source coordinates and the passphrase in the private workspace. Do not copy private sources into this repository, CI or public issues. In the authenticated local environment run the following command using a protected passphrase file outside the repository. Supply a new output path and a private temporary directory outside the checkout.
+
+```sh
+npm run prototype:refresh -- "$SOURCE_REPO" "$SOURCE_BRANCH" "$NEW_VAULT" < "$PRIVATE_KEY_FILE"
+```
+
+The command fetches only the requested branch and reads source blobs without executing the private project. It restores image references using the original images folder first, then the asset root. It checks row preservation, points, media, review state and authenticated local unlock before writing an encrypted file. Recheck the digest and import in Studio. Keep the prior snapshot if verification fails. Use the existing approved encrypted asset if the source and importer are unchanged. Only publish approved ciphertext to the designated release. Keep all keys private. A private refresh needs an authorized workstation, while the public build only retrieves the approved envelope.

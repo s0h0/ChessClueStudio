@@ -449,7 +449,7 @@ export function audit(
       }
       if (old?.stage && c.stage && old.stage > c.stage)
         issue("sequence", "Earlier stage follows a later one");
-      if (old && c.difficulty > old.difficulty + 1)
+      if (old && old.difficulty > 0 && c.difficulty > old.difficulty + 1)
         issue("jump", "Difficulty jumps by multiple levels");
       if (prereq(c.prerequisites).some((r) => !last.has(r)))
         issue("prior", "Prerequisite absent earlier in sequence");

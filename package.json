@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "prototype:refresh": "node scripts/refresh-prototype.mjs",
     "build": "tsc --noEmit && vite build",
     "test": "vitest run tests",
     "preview": "vite preview --host 127.0.0.1",

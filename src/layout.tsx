@@ -549,7 +549,9 @@ export function face(
         aria-label={back ? "Back" : "Front"}
         aria-description={[
           side,
-          edition?.points ? edition.points + (de ? " Punkte" : " points") : "",
+          edition?.points !== undefined
+            ? edition.points + (de ? " Punkte" : " points")
+            : "",
         ].join(" ")}
         viewBox={includeBleed ? `0 0 ${W} ${H}` : `${b} ${b} ${w} ${h}`}
         width={(includeBleed ? W : w) * 4}

@@ -80,3 +80,5 @@ Nach einem App-Wechsel meldet die Spielleitung einen bestehenden WebRTC-Raum aut
 [Studio](https://s0h0.github.io/ChessClueStudio/#studio) automatically loads the newest encrypted snapshot from the current Pages deployment. Enter its passphrase locally and choose **Unlock prototype** to import. Saved browser projects stay separate. Save edits locally or download a new vault. They are never uploaded automatically.
 
 During prototyping, each Pages deployment reads only the designated GitHub release tagged `studio-prototype`. Publish only encrypted files cleared for public download. Upload a uniquely named .vault to that release, then run **Studio checks and Pages** on main. The newest upload wins. Without a published release Studio keeps its normal local workflow. See [security and rollback](docs/SECURITY.md#prototype-distribution).
+
+During the prototype phase refresh the designated development source before publishing. See [the refresh procedure](docs/SECURITY.md#development-refresh). Studio imports legacy Text cards as knowledge drafts and preserves zero values on those records. The encrypted snapshot unlocks locally. No edits are uploaded from the browser.

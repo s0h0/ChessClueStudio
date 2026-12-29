@@ -146,3 +146,6 @@ Die Suite zeigt unter „Shop“ 36 mögliche Produkte, Kurse und Dienstleistung
 ## Online play and card feedback
 - Redesigned room entry, lobby, player progress and round results for phones and desktops.
 - Chess terms and squares appear in blue. After reveal, correct answers turn green and incorrect selections appear in red with text labels. Unordered sets use commas.
+
+## First sale
+- Management & Admin → Erster Verkauf now offers a local checklist with phases, actions, features, blockers, progress and JSON backup. This does not activate purchases.

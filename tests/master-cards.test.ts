@@ -1,11 +1,12 @@
 import { readFileSync } from "node:fs";
 import { Chess } from "chess.js";
 import { expect, it } from "vitest";
-import { parse } from "../src/model";
+import { parse, issues, squares } from "../src/model";
 
-const { cards } = parse(
+const project = parse(
   JSON.parse(readFileSync("public/ChessClueMaster.json", "utf8")),
 );
+const { cards } = project;
 const get = (id: number) => cards.find((c) => c.id === String(id))!;
 it("keeps the reviewed diagrams in sync with the legal solution", () => {
   const lines: Record<number, string> = {
@@ -130,4 +131,39 @@ it("keeps the short course playable and preserves the original 32 cards separate
   );
   expect(short).toHaveLength(24);
   expect(new Set(short.map((e) => e.points))).toEqual(new Set([1, 2, 3, 4, 5]));
+});
+
+it("teaches king, queen and rook by shape before any moves", () => {
+  const block = cards.slice(32, 37);
+  block.forEach((card, i) => {
+    expect(issues(card, project)).toEqual([]);
+    expect(card.objective).toBe("M01.kqr");
+    expect(card.prerequisites).toBe("M01.review");
+    expect(card.stage).toBe("P" + (i + 1));
+    expect(card.editions).toEqual([
+      { deck: "basics", order: 33 + i, level: 1, points: i + 1 },
+    ]);
+    for (const board of card.front) {
+      expect(board.kind).toBe("teaching");
+      expect(board.marks).toEqual([]);
+      expect(board.coordinates).toBe(false);
+    }
+    for (const board of card.back) {
+      expect(board.fen).toBe(card.front[0].fen);
+      const pieces = squares(board.fen)!;
+      const targets = board.marks.map((m) => {
+        expect(m).toMatchObject({ role: "correct", stage: 4, shape: "square" });
+        return pieces[
+          (8 - Number(m.from[1])) * 8 + "abcdefgh".indexOf(m.from[0])
+        ];
+      });
+      expect(targets.join("")).toBe(["", "q", "R", "Rr"][i]);
+    }
+  });
+  const chart = block[4].solutionVisual;
+  expect(chart?.type).toBe("pieces");
+  if (chart?.type === "pieces")
+    expect(chart.items.map((x) => x.piece).join("")).toBe(
+      squares(block[4].front[0].fen)!.replaceAll(".", ""),
+    );
 });

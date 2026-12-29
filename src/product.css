@@ -222,6 +222,14 @@ button:hover {
 .shop-box span {font-weight:700;font-size:14px;color:#ffdf97}
 .shop-box b {font-size:14px}
 .shop-box img {object-fit:contain}
+.shop-product-scene {margin:0;min-width:0;background:#f4eee8}
+.shop-product-scene > img {display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain}
+.shop-product-scene figcaption {padding:10px 16px;color:#554760;font-size:12px;line-height:1.5;background:#f7f3fa}
+.shop-grid article.shop-featured {grid-column:1/-1}
+@media(min-width:760px) {
+  .shop-grid article.shop-featured {display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center}
+  .shop-featured .shop-info {padding:clamp(20px,3vw,40px)}
+}
 .shop-info {padding:22px}
 .shop-info h2 {font-size:26px;line-height:1.15;margin:8px 0}
 .shop-info details {border-top:1px solid #e4dcef;border-bottom:0;padding:0}

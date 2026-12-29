@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { Inquiry } from "./Inquiry";
 import { Practice } from "./Practice";
 import items from "./shop.json";
+import { shopImages } from "./shopImages";
 
 const categories = [...new Set(items.map((item) => item.format))];
 export function Shop({ rules }: { rules: React.ReactNode }) {
@@ -23,7 +24,7 @@ export function Shop({ rules }: { rules: React.ReactNode }) {
           JSON.stringify(data.products) !== JSON.stringify(items)
         )
           return;
-        setOnline(data.inquiries===true);
+        setOnline(data.inquiries === true);
         setCheckout(
           data.checkout === true &&
             import.meta.env.VITE_TEST_CHECKOUT === "true",
@@ -112,20 +113,29 @@ export function Shop({ rules }: { rules: React.ReactNode }) {
       <div className="shop-grid">
         {visible.map(
           ({ id, name, format, description, example, groups, price }) => {
+            const image = shopImages[id];
             return (
-              <article key={id}>
-                <img
-                  src={
-                    (location.pathname.includes("/spiel/") ? "../" : "./") +
-                    "products/" +
-                    id +
-                    ".svg"
-                  }
-                  width="960"
-                  height="600"
-                  style={{ width: "100%", height: "auto" }}
-                  alt={name + " · Produktentwurf"}
-                />
+              <article
+                key={id}
+                className={id === 1 ? "shop-featured" : undefined}
+              >
+                <figure className="shop-product-scene">
+                  <img
+                    src={image.src}
+                    srcSet={`${image.small} 768w, ${image.src} 1536w`}
+                    sizes={
+                      id === 1
+                        ? "(min-width: 1100px) 570px, (min-width: 760px) 55vw, 100vw"
+                        : "(min-width: 1100px) 330px, (min-width: 760px) 33vw, (min-width: 560px) 50vw, 100vw"
+                    }
+                    width="1536"
+                    height="1024"
+                    alt={image.alt}
+                    decoding="async"
+                    fetchPriority={id === 1 ? "high" : "auto"}
+                  />
+                  <figcaption>{image.caption}</figcaption>
+                </figure>
                 <div className="shop-info">
                   <small>{format}</small>
                   <h2>{name}</h2>

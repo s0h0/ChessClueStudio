@@ -34,8 +34,14 @@ test("dashboard, learning and shop fit four widths with reduced motion", async (
               .locator("article img")
               .evaluateAll(
                 (els) =>
-                  els.filter((e) => (e as HTMLImageElement).naturalWidth >= 800)
-                    .length,
+                  els.filter((e) => {
+                    const image = e as HTMLImageElement;
+                    return (
+                      image.complete &&
+                      image.naturalWidth > 0 &&
+                      (!!image.srcset || image.naturalWidth >= 800)
+                    );
+                  }).length,
               ),
           )
           .toBe(6);

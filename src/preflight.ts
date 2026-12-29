@@ -1,0 +1,66 @@
+import { face } from "./layout";
+import { issues, type Project, type Card } from "./model";
+
+export function sheetSize(p: Project) {
+  const { width, height, bleed } = p.layout;
+  const cols = Math.floor(200 / (width + 2 * bleed + 4)),
+    rows = Math.floor(287 / (height + 2 * bleed + 4));
+  return { cols, rows, count: cols * rows };
+}
+
+export async function inspectBatch(
+  p: Project,
+  cards: Card[],
+  lang: string,
+  deck: string,
+  mode: string,
+) {
+  await Promise.all(
+    ["Studio", "StudioTitle"].map((name) =>
+      document.fonts.load("14px " + name),
+    ),
+  );
+  const errors: { card: string; problem: string }[] = [];
+  const add = (card: string, problem: string) => errors.push({ card, problem });
+  if (!cards.length) add("Batch", "No matching cards");
+  if (mode === "A4 duplex" && !sheetSize(p).count)
+    add("Batch", "Card too large for A4");
+  const decoded = new Map<string, boolean>();
+  for (const c of cards) {
+    const artwork = [c.picture, c.reverse, ...c.options.map((o) => o.image)];
+    for (const [i, src] of artwork.entries()) {
+      if (!src) continue;
+      if (!decoded.has(src)) {
+        const img = new Image();
+        img.src = src;
+        decoded.set(
+          src,
+          await img.decode().then(
+            () => true,
+            () => false,
+          ),
+        );
+      }
+      if (!decoded.get(src))
+        add(
+          c.id,
+          "Unreadable image · " + (["front", "back"][i] ?? "choice " + (i - 1)),
+        );
+    }
+    for (const problem of issues(c, p)) add(c.id, problem);
+    if (!c.editions.some((e) => e.deck === deck)) {
+      add(c.id, "Missing edition");
+      continue;
+    }
+    for (const back of [false, true]) {
+      const side = back ? "back" : "front";
+      try {
+        if (face(c, p, lang, deck, back).overflow)
+          add(c.id, "Overflow · " + lang + " · " + side);
+      } catch {
+        add(c.id, "Cannot render " + side + " in " + lang);
+      }
+    }
+  }
+  return errors;
+}

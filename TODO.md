@@ -120,7 +120,8 @@ Card dimensions, manufacturer, artwork rights, authoritative dataset, print colo
 
 ## Curriculum and format specification
 - [x] Document proposed curriculum, exercise taxonomy and output adapters.
-- [ ] Inventory original private dataset and map legacy types to canonical schema.
+- [x] Inventory and automate legacy record mapping, image matching and batch print checks. See [review](docs/reviews/legacy-import.md).
+- [ ] Resolve flagged source formatting, unsupported board effects, translation gaps and overflow in the private edition. Verify option readability and proof alignment on paper.
 - [ ] Review curriculum and capability matrix with chess trainer; create synthetic fixtures per supported type.
 - [x] Implement and verify Phase 1 printable types only; defer later interactions.
 

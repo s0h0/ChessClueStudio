@@ -1,4 +1,5 @@
-import { legacyScene } from "./legacy.ts";
+import { annotationProblems } from "./legacyChecks.ts";
+import { legacyText, legacyScene } from "./legacy.ts";
 import Papa from "papaparse";
 import { create, empty, parse, type Card, type Project } from "./model.ts";
 import { openVault } from "./vault.ts";
@@ -18,7 +19,7 @@ export function migrate(rows: string[][]) {
       {
         Diagram: "diagram",
         Image: "image",
-        Multigram: "multi",
+        Multigram: raw.QuestionImage && !raw.QuestionFEN ? "image" : "multi",
         MultipleChoise: "choice",
       } as const
     )[raw.QuestionType as "Image"];
@@ -27,15 +28,28 @@ export function migrate(rows: string[][]) {
       n = Number(raw.Difficulty);
     c.id = raw.ID;
     c.legacy = raw;
-    c.mapped = false;
+    c.mapped = !!(
+      raw.Module &&
+      raw.Topic &&
+      !raw.QuestionOptionImage &&
+      !annotationProblems(raw).length
+    );
+    function convert(value: string) {
+      const result = legacyText(value);
+      if (!result.supported) c.mapped = false;
+      return result.text;
+    }
     c.module = raw.Module || "";
     c.objective = raw.Topic || "";
     c.difficulty = n;
     c.editions[0].level = n;
     if (/^\d+$/.test(raw.Order)) c.editions[0].order = Number(raw.Order);
     c.editions[0].points = n;
-    c.question = { en: raw.QuestionText, de: raw.QuestionTextDE };
-    c.answer = { en: raw.AnswearText, de: raw.AnswearTextDE };
+    c.question = {
+      en: convert(raw.QuestionText),
+      de: convert(raw.QuestionTextDE),
+    };
+    c.answer = { en: convert(raw.AnswearText), de: convert(raw.AnswearTextDE) };
     c.front = raw.QuestionFEN
       ? [
           legacyScene(
@@ -57,12 +71,24 @@ export function migrate(rows: string[][]) {
           ),
         ]
       : [];
-    if (raw.QuestionOptions)
+    if (raw.QuestionOptions) {
+      const german = raw.QuestionOptionsDE?.split("#") ?? [];
+      if (german.length > raw.QuestionOptions.split("#").length)
+        c.mapped = false;
       c.options = raw.QuestionOptions.split("#").map((en, i) => ({
         id: String(i),
-        text: { en, de: raw.QuestionOptionsDE?.split("#")[i] ?? "" },
+        text: (() => {
+          const de = german[i] ?? "";
+          if (/\.(png|jpe?g)$/i.test(en.trim())) {
+            if (en.trim().toLowerCase() !== de.trim().toLowerCase())
+              c.mapped = false;
+            return { en: "Diagram " + (i + 1), de: "Bild " + (i + 1) };
+          }
+          return { en: convert(en), de: convert(de) };
+        })(),
         correct: raw.QuestionIndex !== "" && i === Number(raw.QuestionIndex),
       }));
+    }
     p.cards.push(c);
   }
   p.cards.sort(

@@ -52,3 +52,57 @@ export function legacyScene(
       board.marks.push({ from, role: role(color), stage, shape: "square" });
   return board;
 }
+
+// Parse only the legacy formatting vocabulary. No DOM, CSS or URL evaluation.
+export function legacyText(input = "") {
+  const stack: { tag: string; role: string }[] = [];
+  let text = "",
+    supported = true;
+  for (const token of input.split(/(<[^>]*>)/g)) {
+    if (!token) continue;
+    if (/^<br\s*\/?>$/i.test(token)) {
+      text += "\n";
+      continue;
+    }
+    const span = token.match(
+      /^<span\s+class=["']highlight(Red|Blue)["']\s*>$/i,
+    );
+    if (span || /^<(b|strong)>$/i.test(token)) {
+      stack.push({
+        tag: span ? "span" : token.slice(1, -1).toLowerCase(),
+        role: span?.[1].toLowerCase() === "red" ? "threat" : "focus",
+      });
+      continue;
+    }
+    if (/^<\/(b|strong|span)>$/i.test(token)) {
+      if (stack.pop()?.tag !== token.slice(2, -1).toLowerCase())
+        supported = false;
+      continue;
+    }
+    if (token.startsWith("<")) {
+      supported = false;
+      continue;
+    }
+    const role = stack.at(-1)?.role;
+    text += token
+      .replace(
+        /&(amp|quot|apos|lt|gt|nbsp|#39);/g,
+        (_, key: string) =>
+          ({
+            amp: "&",
+            quot: '"',
+            apos: "'",
+            lt: "<",
+            gt: ">",
+            nbsp: " ",
+            "#39": "'",
+          })[key]!,
+      )
+      .split("\n")
+      .map((line) =>
+        role && line.trim() ? "[" + role + "|" + line + "]" : line,
+      )
+      .join("\n");
+  }
+  return { text: text.trim(), supported: supported && !stack.length };
+}

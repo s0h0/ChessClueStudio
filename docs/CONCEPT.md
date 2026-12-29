@@ -137,3 +137,7 @@ Der öffentliche Adminbereich enthält unter #verkaufsplan eine bearbeitbare Vor
 ## Mobilen Raum nach dem Teilen behalten
 
 Nach dem App-Wechsel soll eine bereits registrierte Spielleitung ihren Raum behalten. Die Spielleitung versucht die Vermittlung ohne feste Ablauffrist erneut. Für schwierige Netze darf der Browser zusätzlich TCP bei denselben PeerJS-Relays ausprobieren. Ein fehlgeschlagener Kanal soll in der Lobby eine konkrete Hilfe auslösen, ohne andere Gäste zu blockieren.
+
+## Prototype vault
+
+On each Pages release, select the most recently uploaded encrypted .vault from the dedicated studio-prototype release. Use GitHub upload time, not the filename or workstation clock. Only files approved for public encrypted distribution belong there. Studio automatically fetches the published snapshot. One local unlock imports it without choosing a file or replacing the saved browser vault. No passphrase in CI, storage or URLs. A missing source leaves sample mode available. Invalid or ambiguous updates must stop deployment.

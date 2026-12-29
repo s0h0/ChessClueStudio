@@ -132,6 +132,7 @@ jobs:
     needs: [build, browser, rooms]
     outputs:
       index: ${{ steps.content.outputs.index }}
+      prototype: ${{ steps.prototype.outputs.digest }}
     runs-on: ubuntu-latest
     permissions:
       actions: read
@@ -175,6 +176,16 @@ jobs:
         run: |
           node scripts/ci-pages.mjs check "$SITE"
           echo "index=$(sha256sum dist/index.html | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - name: Include the latest approved encrypted prototype
+        id: prototype
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/prototype-vault.mjs
+          digest=$(jq -r .digest dist/prototype.json)
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+          echo "Prototype snapshot · $digest" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
@@ -205,6 +216,7 @@ jobs:
         env:
           SITE: ${{ steps.deploy.outputs.page_url }}
           EXPECTED: ${{ needs.verify.outputs.index }}
+          PROTOTYPE: ${{ needs.verify.outputs.prototype }}
         run: |
           for attempt in {1..10}; do
             if curl -fsSL "${SITE}?release=$GITHUB_SHA" -o index.html &&
@@ -214,3 +226,14 @@ jobs:
           echo "$EXPECTED  index.html" | sha256sum --check
           grep -q 'ChessClue Studio' index.html
           curl -fsSL --retry 5 --retry-all-errors "${SITE}journey/" | grep -q 'Release Journey'
+          for attempt in {1..10}; do
+            if curl -fsSL "${SITE}prototype.json?release=$GITHUB_RUN_ID-$attempt" -o manifest.json &&
+               jq -e --arg expected "$PROTOTYPE" 'has("digest") and ((.digest == null and $expected == "null") or (.digest == $expected and $expected != "null"))' manifest.json >/dev/null; then
+              if [[ "$PROTOTYPE" == null ]]; then exit 0; fi
+              if [[ "$PROTOTYPE" =~ ^[0-9a-f]{64}$ ]] &&
+                 curl -fsSL "${SITE}prototype/$PROTOTYPE.vault" -o snapshot &&
+                 echo "$PROTOTYPE  snapshot" | sha256sum --check; then exit 0; fi
+            fi
+            sleep 5
+          done
+          exit 1

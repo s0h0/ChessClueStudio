@@ -74,3 +74,9 @@ Nach erfolgreichen Prüfungen werden abgeschlossene Änderungen über einen Pull
 Der [Live-Test](https://github.com/s0h0/ChessClueStudio/actions/workflows/room-monitor.yml) prüft den Weg vom Erstellen bis zur Rangliste mit zwei Browserkontexten. Bei zwei Fehlschlägen im selben Lauf entsteht ein gemeinsamer GitHub-Bericht. Vollständige Diagnoseprotokolle bleiben lokal. [Betrieb, freiwillige Fehlerzähler und Reparatur-Agent](docs/MONITORING.md)
 
 Nach einem App-Wechsel meldet die Spielleitung einen bestehenden WebRTC-Raum automatisch wieder an, solange der Tab aktiv bleiben kann. Kehrt nach dem Teilen direkt ins Spiel zurück. Bei Problemen mit dem Datenkanal probiert dasselbe private WLAN. Der Browser kann die PeerJS-Relays auch über TCP anfragen. Die Verfügbarkeit dieser Dienste hängt vom Netz ab.
+
+### Prototype vault distribution
+
+[Studio](https://s0h0.github.io/ChessClueStudio/#studio) automatically loads the newest encrypted snapshot from the current Pages deployment. Enter its passphrase locally and choose **Unlock prototype** to import. Saved browser projects stay separate. Save edits locally or download a new vault. They are never uploaded automatically.
+
+During prototyping, each Pages deployment reads only the designated GitHub release tagged `studio-prototype`. Publish only encrypted files cleared for public download. Upload a uniquely named .vault to that release, then run **Studio checks and Pages** on main. The newest upload wins. Without a published release Studio keeps its normal local workflow. See [security and rollback](docs/SECURITY.md#prototype-distribution).

@@ -11,11 +11,10 @@ import {
   due,
   removeReport,
   commitReport,
-  revision,
-  version,
+  removeItem,
   practiceItem,
 } from "./evidence.js";
-import { activity, modeFor } from "./lessons.js";
+import { activity } from "./lessons.js";
 import { job } from "./jobs.js";
 const $ = (id) => document.getElementById(id);
 const title = (k) => (k ? activity(k, "w").title : "Analyse");
@@ -72,6 +71,14 @@ export function dashboard({ setup, exercise, inspect, refreshBooks }) {
   function items() {
     $("items").replaceChildren();
     $("retry").hidden = !due(data.items).length;
+    if (data.active && !current(data.active)) {
+      const { add } = panel(
+        $("items"),
+        "Frühere Partie",
+        "Veraltete Prüfung · nur zur Analyse",
+      );
+      add("Ansehen", () => inspect(data.active.root, data.active.moves));
+    }
     $("topicPractice").disabled = !list().some(
       (x) => x.status === "ready" && current(x),
     );
@@ -121,7 +128,7 @@ export function dashboard({ setup, exercise, inspect, refreshBooks }) {
         });
       add("Entfernen", () => {
         if (confirm("Aus der Liste entfernen?")) {
-          data.items = data.items.filter((i) => i.id !== item.id);
+          removeItem(data, item.id);
           persist();
           render();
         }

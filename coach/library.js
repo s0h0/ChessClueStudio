@@ -1,6 +1,7 @@
 import { z } from "zod";
+import { solve } from "./validate.js";
 import { Chess } from "chess.js";
-import { paths, modeFor } from "./lessons.js";
+import { paths, modeFor, lesson } from "./lessons.js";
 import { configure } from "./policy.js";
 import { restore, records, missed } from "./store.js";
 import {
@@ -9,6 +10,7 @@ import {
   replay,
   profile,
   current,
+  validateItem,
 } from "./evidence.js";
 const dbName = "chessclue.coach.v2";
 const uid = () => crypto.randomUUID();
@@ -69,9 +71,10 @@ export let data;
 let db,
   chain = Promise.resolve();
 const memory = new Map();
+const blocked = new Set();
 function warning() {
   document.querySelector("#notice").textContent =
-    "Speichern fehlgeschlagen. Änderungen sind nur in diesem Tab verfügbar. Bitte sichere dein Profil.";
+    "Speichern fehlgeschlagen oder Profil in einem anderen Tab geändert. Änderungen bleiben in diesem Tab. Sichere das Profil vor dem Neuladen.";
 }
 export function persist() {
   const previous = data.seq++;
@@ -82,6 +85,7 @@ export function persist() {
       () =>
         new Promise((resolve, reject) => {
           if (!db) return resolve();
+          if (blocked.has(copy.id)) return reject(Error("Schreibkonflikt"));
           const tx = db.transaction("learners", "readwrite");
           const store = tx.objectStore("learners");
           const req = store.get(copy.id);
@@ -96,7 +100,10 @@ export function persist() {
           tx.onabort = reject;
         }),
     )
-    .catch(warning);
+    .catch(() => {
+      blocked.add(copy.id);
+      if (copy.id === data.id) warning();
+    });
   return chain;
 }
 export function learners() {
@@ -106,6 +113,7 @@ export async function activate(next) {
   await chain;
   data = structuredClone(next);
   data.summary = profile(data.reports);
+  if (blocked.has(data.id)) warning();
   try {
     localStorage.setItem(dbName + ".current", data.id);
   } catch {
@@ -248,7 +256,7 @@ const item = z.object({
   id: key,
   gameId: key.nullable(),
   fen,
-  kind: kind.optional(),
+  kind: kind.nullish().transform((v) => v ?? undefined),
   date: time,
   due: time,
   stage,
@@ -260,14 +268,14 @@ const item = z.object({
 });
 const book = z.object({
   id: key,
-  name: key,
+  name: z.string().min(1).max(400),
   graph: z.record(key, z.array(move).max(256)),
-  roots: z.array(fen).max(500),
+  roots: z.array(fen).min(1).max(500),
   revision: time,
 });
 const backup = z.object({
   schema: z.literal(2),
-  name: key,
+  name: z.string().min(1).max(400),
   active: session.nullable(),
   reports: z.array(session).max(5000),
   archived: z.array(session).max(5000),
@@ -284,6 +292,12 @@ export function decode(raw) {
   for (const list of [d.items, d.reports, d.books, d.jobs, d.attempts])
     if (new Set(list.map((x) => x.id)).size !== list.length)
       throw Error("Doppelte Kennung");
+  for (const x of d.items) {
+    if (!x.kind && x.status !== "bookmark")
+      throw Error("Unbekannter Aufgabentyp");
+    if (x.kind && current(x) && x.policy !== x.kind)
+      throw Error("Unbekannte Prüfung");
+  }
   for (const b of d.books) {
     if (Object.keys(b.graph).length > 20000) throw Error("Repertoire zu groß");
     for (const [position, moves] of Object.entries(b.graph))
@@ -329,12 +343,25 @@ export function decode(raw) {
       throw Error("Ungültige Zeitleiste");
     if (
       r.kind &&
-      (!current(r) ||
-        (r.kind !== "win" && r.moves.length > 4) ||
+      ((r.kind !== "win" && r.moves.length > 4) ||
         new Chess(r.root).turn() !== r.player) &&
       r === d.active
     )
       throw Error("Veraltete Aufgabe");
+    if (r === d.active && r.kind && current(r)) {
+      const item = { kind: r.kind, fen: r.root, stage: r.options.stage };
+      if (!validateItem(item)) throw Error("Aufgabe nicht verifiziert");
+      const task = { ...lesson(r.options, r.player), fen: r.root };
+      if (r.kind !== "win")
+        for (let i = 0; i < r.moves.length; i++) {
+          const allowed = solve(task, r.moves.slice(0, i));
+          if (
+            !allowed.moves.includes(r.moves[i]) ||
+            (i % 2 === 0 && allowed.complete.includes(r.moves[i]))
+          )
+            throw Error("Ungültige Fortsetzung");
+        }
+    }
     if (r.bookId && !d.books.some((b) => b.id === r.bookId))
       throw Error("Repertoire fehlt");
     if (r.events.length && r.events.length !== r.moves.length)
@@ -343,7 +370,17 @@ export function decode(raw) {
     if (r === d.active && g.isGameOver() && !r.kind)
       throw Error("Partie bereits beendet");
   }
+  checkActive(d);
   return d;
+}
+function checkActive(d) {
+  if (
+    d.active &&
+    [...d.attempts, ...d.jobs, ...d.reports, ...d.archived].some(
+      (x) => x.id === d.active.id,
+    )
+  )
+    throw Error("Die offene Partie wurde bereits abgeschlossen.");
 }
 export function imported(d, base) {
   const next = base ? structuredClone(base) : newLearner(d.name);
@@ -360,6 +397,9 @@ export function imported(d, base) {
     if (!existing) next.jobs.push(r);
     else if (
       existing.root !== r.root ||
+      existing.player !== r.player ||
+      canonical(existing.aid) !== canonical(r.aid) ||
+      canonical(existing.options) !== canonical(r.options) ||
       existing.moves.join() !== r.moves.join()
     )
       throw Error("Partiekonflikt");
@@ -370,7 +410,15 @@ export function imported(d, base) {
   if (d.active && next.active && canonical(d.active) !== canonical(next.active))
     throw Error("Zwei offene Partien");
   next.active ??= d.active;
-  next.history = [...new Set([...next.history, ...d.history])];
+  checkActive(next);
+  // Preserve identical attempts on the same day while keeping repeated imports idempotent.
+  const available = new Map();
+  for (const entry of next.history)
+    available.set(entry, (available.get(entry) || 0) + 1);
+  for (const entry of d.history) {
+    if (available.get(entry)) available.set(entry, available.get(entry) - 1);
+    else next.history.push(entry);
+  }
   return next;
 }
 function canonical(obj) {

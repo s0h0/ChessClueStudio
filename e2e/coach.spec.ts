@@ -192,3 +192,26 @@ test("Coach profiles, opening warning, analysis and queued practice", async ({
   await page.click("#retry");
   await expect(page.locator("#goal")).toContainText("Matt");
 });
+test("Stale tabs cannot overwrite another learner save twice", async ({
+  page,
+  context,
+}) => {
+  const other = await context.newPage();
+  for (const tab of [page, other]) {
+    await tab.goto("./coach/");
+    await expect(tab.locator("#setup")).not.toHaveAttribute("inert", "");
+  }
+  await page.selectOption("#mode", "tactics");
+  await page.selectOption("#topic", "fork");
+  await page.click("#start");
+  await expect(page.locator("#example")).toBeVisible();
+  await other.selectOption("#mode", "free");
+  await other.click("#start");
+  await expect(other.locator("#notice")).toContainText("anderen Tab");
+  await other.click("#reset");
+  await other.click("#start");
+  await expect(other.locator("#engine")).toContainText("Stockfish");
+  await page.reload();
+  await page.click("#resume");
+  await expect(page.locator("#goal")).toContainText("zweite Figur");
+});

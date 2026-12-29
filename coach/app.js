@@ -131,7 +131,8 @@ function setup() {
   $("#setup").hidden = false;
   $("#level").value = "1";
   mode.onchange();
-  $("#resume").hidden = !data.active;
+  $("#slot").hidden = !data.active;
+  $("#resume").hidden = !data.active || !current(data.active);
   dash.render();
   mode.focus();
 }
@@ -597,7 +598,9 @@ function play(move, danger) {
     const prior = state.events.at(-3);
     if (prior?.target === "incomplete" && prior.square)
       prior.target =
-        m.to === prior.square || game.isCheckmate() ? "success" : "miss";
+        analysis?.continuations?.includes(code) || game.isCheckmate()
+          ? "success"
+          : "miss";
     if (state.target && analysis?.principle?.length)
       event.target = analysis.principle.includes(code)
         ? "success"
@@ -727,6 +730,7 @@ $("#example").onclick = () => {
 };
 $("#tip").onclick = showHint;
 function ask(q) {
+  q = q.replace(/([a-h])\s+([1-8])/gi, "$1$2");
   const { task, game, player } = state;
   if (view != null) return reply("Kehre zur aktuellen Stellung zurück.");
   if (policy(state).hidden)

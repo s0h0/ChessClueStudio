@@ -248,3 +248,79 @@ test("profile backup recomputes evidence, rejects conflicts, preserves legacy hi
     vi.unstubAllGlobals();
   }
 });
+import { openingObjective } from "../coach/validate.js";
+import { removeItem } from "../coach/evidence.js";
+test("losing captures on a fork target and assisted follow-ups are distinguished", () => {
+  const sample = {
+    ...game,
+    root: "r3k3/1b6/8/1N6/8/8/5PPP/Q5K1 w - - 0 1",
+    moves: ["b5c7", "e8d7", "a1a8", "b7a8"],
+  };
+  expect(
+    diagnose(sample).observations.find((o) => o.kind === "fork").outcome,
+  ).toBe("miss");
+  const assisted = diagnose({
+    ...sample,
+    root: activity("fork", "w", "0").fen,
+    moves: ["b5c7", "e8d7", "c7a8"],
+    aid: [{ kind: "hint", ply: 2 }],
+  });
+  expect(profile([assisted]).find((x) => x.kind === "fork")).toMatchObject({
+    independent: 0,
+    assisted: 1,
+  });
+  expect(openingObjective("threat", start)).toEqual([]);
+  for (const side of ["w", "b"])
+    for (const stage of ["0", "1", "2", "3"])
+      expect(
+        openingObjective("threat", activity("threat", side, stage).fen).length,
+      ).toBeGreaterThan(0);
+});
+test("bookmark and detached active attempts round trip, stale versions never alias", () => {
+  const d = newLearner("B");
+  const entry = practiceItem("game", activity("fork", "w").fen, "fork", 5);
+  const active = {
+    ...game,
+    id: "pending",
+    kind: "fork",
+    itemId: entry.id,
+    options: { ...options, mode: "tactics", topic: "fork" },
+    root: entry.fen,
+    moves: [],
+  };
+  delete active.date;
+  d.active = active;
+  const dump = () => decode(JSON.stringify({ ...d, schema: 2 }));
+  const bookmark = practiceItem("b", start, null, 4);
+  d.items = [entry, bookmark];
+  expect(dump().items[1].status).toBe("bookmark");
+  const initial = dump();
+  removeItem(d, entry.id);
+  expect(dump().active.itemId).toBeUndefined();
+  d.items.push(entry);
+  d.active.itemId = entry.id;
+  removeReport(d, "game");
+  expect(dump().active.itemId).toBeUndefined();
+  d.active.version--;
+  expect(dump().active.version).toBe(version - 1);
+  expect(entry.id).toContain("|" + version + "|" + revision);
+  d.active = null;
+  d.attempts.push({
+    id: "pending",
+    success: true,
+    date: 1,
+    assisted: false,
+    version,
+    revision,
+  });
+  expect(() => imported(initial, d)).toThrow(/abgeschlossen/);
+});
+test("history merge preserves repeated attempts and detects evidence conflicts", () => {
+  const d = newLearner("B");
+  d.history = ["Gut", "Gut"];
+  d.reports = [diagnose(game)];
+  const clone = imported(d);
+  expect(imported(d, clone).history).toEqual(["Gut", "Gut"]);
+  d.reports[0] = { ...d.reports[0], player: "b" };
+  expect(() => imported(d, clone)).toThrow(/Partiekonflikt/);
+});

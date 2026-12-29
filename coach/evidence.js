@@ -1,10 +1,10 @@
 import { Chess } from "chess.js";
 import { blank, remember, priority } from "../src/learning/recall.ts";
 import { activity, modeFor, paths } from "./lessons.js";
-import { tactics } from "./tactics.js";
-import { solve } from "./validate.js";
+import { tactics, follow } from "./tactics.js";
+import { solve, openingObjective } from "./validate.js";
 import { consequence } from "./consequences.js";
-export const version = 1;
+export const version = 2;
 export const revision = 2;
 export const current = (row) =>
   row.version === version && row.revision === revision;
@@ -133,9 +133,10 @@ export function profile(reports) {
     .sort((a, b) => a.rank - b.rank);
 }
 export function practiceItem(gameId, fen, kind, date, stage = "1") {
+  kind ??= undefined;
   const side = fen.split(" ")[1];
   return {
-    id: [gameId, fen, kind || "bookmark", revision].join("|"),
+    id: [gameId, fen, kind || "bookmark", version, revision].join("|"),
     gameId,
     fen,
     kind,
@@ -192,10 +193,19 @@ export function commitReport(data, report) {
     if (!data.items.some((x) => x.id === item.id)) data.items.push(item);
   data.summary = profile(data.reports);
 }
+export function removeItem(data, id) {
+  if (data.active?.itemId === id) delete data.active.itemId;
+  data.items = data.items.filter((x) => x.id !== id);
+}
 export function removeReport(data, id) {
   for (const key of ["reports", "archived", "jobs"])
     data[key] = data[key].filter((r) => r.id !== id);
   data.items = data.items.filter((x) => x.gameId !== id || x.attempts.length);
+  if (
+    data.active?.itemId &&
+    !data.items.some((x) => x.id === data.active.itemId)
+  )
+    delete data.active.itemId;
   for (const item of data.items) if (item.gameId === id) item.gameId = null;
   data.summary = profile(data.reports);
 }
@@ -251,7 +261,12 @@ export function validateItem({ fen, kind, stage }) {
     } else if (kind !== "checkReply" && !tactics(fen, kind, true).length)
       return false;
   }
-  return solve({ ...task, fen }).moves.length > 0;
+  return (
+    (paths.opening.includes(kind)
+      ? openingObjective(kind, fen)
+      : solve({ ...task, fen }).moves
+    ).length > 0
+  );
 }
 export function diagnose(row, offset = 0, limit = Infinity) {
   const g = new Chess(row.root),
@@ -279,7 +294,13 @@ export function diagnose(row, offset = 0, limit = Infinity) {
       move: m.lan,
       level: row.options.level,
       settings: row.options,
-      assistance: row.aid.filter((a) => a.ply === i),
+      assistance: row.aid.filter(
+        (a) =>
+          a.ply === i ||
+          (["fork", "skewer", "discovery"].includes(kind) &&
+            a.ply === i + 2 &&
+            outcome === "success"),
+      ),
       version,
       revision,
       outcome,
@@ -307,15 +328,14 @@ export function diagnose(row, offset = 0, limit = Infinity) {
         chosen?.id === best.id &&
         ["fork", "skewer", "discovery"].includes(chosen.id)
       ) {
-        const follow = row.moves[i + 2];
-        outcome = !follow
-          ? "incomplete"
-          : follow.slice(2, 4) === chosen.target ||
-              (new Chess(m.after).move(row.moves[i + 1]).san.endsWith("#") ===
-                false &&
-                replay(m.after, row.moves.slice(i + 1, i + 3)).isCheckmate())
-            ? "success"
-            : "miss";
+        const capture = row.moves[i + 2];
+        if (!capture) outcome = "incomplete";
+        else {
+          const position = replay(m.after, [row.moves[i + 1]]);
+          const valid = follow(position.fen(), chosen.target).includes(capture);
+          position.move(capture);
+          outcome = valid || position.isCheckmate() ? "success" : "miss";
+        }
       }
       record(
         i,
@@ -326,6 +346,21 @@ export function diagnose(row, offset = 0, limit = Infinity) {
       );
     }
     if (before.inCheck()) record(i, m, "checkReply", "success", m.san);
+    if (!before.inCheck() && !g.isGameOver()) {
+      const threats = m.before.split(" ");
+      threats[1] = g.turn();
+      threats[3] = "-";
+      const nullGame = new Chess(threats.join(" "));
+      const mate = nullGame.moves().find((r) => r.endsWith("#"));
+      if (mate && !g.moves().some((r) => r.endsWith("#")))
+        record(
+          i,
+          m,
+          "defend",
+          "success",
+          "Mattdrohung " + mate + " verhindert.",
+        );
+    }
     if (!g.isGameOver()) {
       const problem = consequence(m);
       if (problem) {
@@ -343,15 +378,8 @@ export function diagnose(row, offset = 0, limit = Infinity) {
       i < +row.options.depth &&
       +m.before.split(" ")[5] <= 15
     ) {
-      const task = activity(focus, row.player);
-      const options = solve({ ...task, fen: m.before }).moves;
-      if (
-        options.length &&
-        (focus !== "threat" ||
-          [0, 1, 2, 3].some(
-            (s) => activity(focus, row.player, String(s)).fen === m.before,
-          ))
-      ) {
+      const options = openingObjective(focus, m.before);
+      if (options.length) {
         const match = options.includes(code);
         if (match || consequence(m))
           record(

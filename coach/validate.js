@@ -252,3 +252,17 @@ function defensive(task, g, legal) {
   }
   return { moves: accepted, complete: accepted, failures };
 }
+
+// Test the actual threat. Clear en passant, which expires after a pass.
+// The synthetic turn is only for finding a threat, never committed to play.
+export function openingObjective(kind, fen) {
+  if (kind === "threat") {
+    const g = new Chess(fen);
+    if (g.inCheck()) return [];
+    const parts = fen.split(" ");
+    parts[1] = parts[1] === "w" ? "b" : "w";
+    parts[3] = "-";
+    if (!checkmates(new Chess(parts.join(" ")))) return [];
+  }
+  return solve({ kind, fen }).moves;
+}

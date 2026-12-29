@@ -76,8 +76,9 @@ test("mobile Academy, keyboard, feedback, assisted checkpoint and persistence", 
   await page.getByText("Zur Karte").click();
   await expect(mission(page, 1)).toBeDisabled();
   expect(external).toEqual([]);
-  expect(await page.evaluate(() => Object.keys(localStorage))).toEqual([
+  expect(await page.evaluate(() => Object.keys(localStorage).sort())).toEqual([
     progressKey,
+    "clue.mission.resume.v1",
   ]);
 });
 test("English path unlocks and persists independently of the quiz", async ({
@@ -98,7 +99,7 @@ test("English path unlocks and persists independently of the quiz", async ({
   }
   await page.reload();
   await expect(mission(page, 4)).toHaveAttribute("data-state", "complete");
-  await page.getByText("Üben", { exact: true }).click();
+  await page.goto("/spiel/#train");
   await mission(page, 0).click();
   await expect(page.locator(".lesson")).toBeVisible();
   await page.getByText("Card Battle online", { exact: true }).click();
@@ -214,7 +215,7 @@ test("Academy beta is visible on the map, in lessons and training", async ({
   await mission(page, 0).click();
   await expect(badge).toBeInViewport();
   await page.getByLabel("Sprache / Language").selectOption("en");
-  await page.getByRole("link", { name: "Train", exact: true }).click();
+  await page.getByRole("link", { name: "Learn", exact: true }).click();
   await expect(page.locator(".sky")).toContainText("ChessClue Academy · Beta");
   await expect(page.locator(".beta-note")).toContainText("human chess coach");
   expect(

@@ -129,7 +129,7 @@ test("missed discovery card survives reload and repeats until corrected without 
   await expect(
     page.getByRole("button", { name: /Fehler üben · 0/ }),
   ).toBeDisabled();
-  await expect(page.locator(".training-grid > *")).toHaveCount(6);
+  await expect(page.locator(".training-grid > *")).toHaveCount(5);
   expect(
     await page.evaluate((key) => localStorage.getItem(key), progressKey),
   ).toBeNull();

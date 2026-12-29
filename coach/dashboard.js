@@ -1,3 +1,4 @@
+import { ownMoves, renderOverview } from "./report.js";
 import { coachXp } from "../src/learning/coachXp.ts";
 import {
   data,
@@ -144,8 +145,10 @@ export function dashboard({ setup, exercise, inspect, refreshBooks }) {
         ? "Prüfung veraltet"
         : r.observations.length +
             " Beobachtungen · " +
+            ownMoves(r) +
+            " eigene Züge · " +
             r.moves.length +
-            " Halbzüge",
+            " Züge beider Seiten",
     );
     if (!current(r))
       add("Neu prüfen", () => {
@@ -224,6 +227,19 @@ export function dashboard({ setup, exercise, inspect, refreshBooks }) {
       );
       add("Trainieren", () => exercise(s.kind, "1"));
     }
+    renderOverview(data);
+    const next = data.summary[0];
+    $("recommend").hidden = !next;
+    if (next) {
+      $("recommend").textContent = "Jetzt üben · " + title(next.kind) + " →";
+      $("recommend").onclick = () => {
+        if (
+          !data.active ||
+          confirm("Die Übung ersetzt deine gespeicherte Partie. Starten?")
+        )
+          exercise(next.kind, "1");
+      };
+    }
     const sorted = [...data.reports].sort((a, b) => b.date - a.date);
     $("latest").hidden = data.jobs.length > 0;
     $("latest").textContent = sorted.length
@@ -260,7 +276,9 @@ export function dashboard({ setup, exercise, inspect, refreshBooks }) {
       await persist();
       if (token !== epoch) return;
       processing = null;
-      $("processing").textContent = data.jobs.length ? "" : "Dein Bericht ist fertig.";
+      $("processing").textContent = data.jobs.length
+        ? ""
+        : "Dein Bericht ist fertig.";
       if (!$("setup").hidden) render();
       process();
     } catch {

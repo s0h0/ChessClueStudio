@@ -1,3 +1,4 @@
+import analysisBoard from "../assets/analysis-board.svg";
 import { useState } from "react";
 import {
   ArrowRight,
@@ -137,6 +138,13 @@ export function Welcome({
         </svg>
         <img className="clue-badge" src={unicorn} alt="" />
       </section>
+      <a className="analysis-invite" href={embedded ? "#analysepartie" : "../#analysepartie"}>
+        <img src={analysisBoard} alt="" />
+        <span><b>{t("Analysepartie", "Analysis game")}</b>
+          <span>{t("Spiele 10 eigene Züge. Clue zeigt dir, was schon klappt und was du üben kannst.", "Play 10 moves. See what went well and what to practise with Clue.")}</span>
+        </span>
+        <strong>{t("Zur Partie", "Play")} <ArrowRight size={18}/></strong>
+      </a>
       <div className="trail-actions">
         <div className="clueWelcome">
           <button className="trail-go" onClick={() => enter(current)}>
@@ -161,8 +169,8 @@ export function Welcome({
             <b>{t("KI-Coach starten", "Start AI coach")}</b>
             <span>
               {t(
-                "Analysepartien und Berichte. Löse Aufgaben ohne Hilfe für XP.",
-                "Analysis games and reports. Solve tasks unaided for XP.",
+                "Übe Taktik, Eröffnung und Matt. Sammle XP ohne Hilfe.",
+                "Practise tactics, openings and mates. Earn XP without hints.",
               )}
             </span>
           </span>

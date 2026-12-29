@@ -116,7 +116,7 @@ h1 {
 .bar strong {
   font-size: 16px;
 }
-i {
+.bar i {
   width: 15px;
   height: 15px;
   border-radius: 50%;
@@ -179,14 +179,14 @@ piece {
   inset: 7%;
   background: center/contain no-repeat;
 }
-em,
-b {
+#board em,
+#board b {
   position: absolute;
   font: 700 clamp(9px, 1vw, 12px) Inter;
   left: 4%;
   top: 1%;
 }
-b {
+#board b {
   inset: auto 4% 1% auto;
 }
 .panel {
@@ -677,4 +677,197 @@ summary {
     flex-direction: column;
     gap: 8px;
   }
+}
+.quick {
+  background:
+    radial-gradient(ellipse at 2% 72%, #7850b3, transparent 45%),
+    linear-gradient(115deg, #29184d, #563199);
+  color: white;
+  padding: clamp(16px, 3vw, 34px);
+  gap: clamp(12px, 3vw, 32px);
+  border-radius: 24px;
+}
+.quick img {
+  width: 21%;
+  max-width: 192px;
+  height: auto;
+  margin: 0;
+}
+.quick small {
+  color: #ffe49e;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  font-size: 11px;
+}
+.quick strong {
+  font-size: clamp(23px, 3.8vw, 38px);
+  line-height: 1.15;
+  margin: 4px 0 10px;
+  letter-spacing: -0.03em;
+}
+.quick .actions {
+  margin: 16px 0 0;
+  gap: 10px;
+}
+.quick button {
+  color: #372158;
+  min-height: 44px;
+}
+#diagnostic {
+  background: #ffdf8c;
+  color: #33214e;
+  border-color: #ffdf8c;
+}
+.quick button:hover {
+  box-shadow: 0 0 0 3px #ffffff80;
+}
+.quick button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}
+.analysis-page #setup > .settings label:has(#mode, #topic),
+.analysis-page #setup > details:first-of-type,
+.analysis-page #start {
+  display: none;
+}
+.analysis-page #setup > .settings {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.report-panel {
+  background: linear-gradient(125deg, #f3efff, #effaf7);
+  border: 1px solid #ded5f2;
+  padding: clamp(14px, 3vw, 28px);
+  border-radius: 22px;
+  overflow-wrap: anywhere;
+}
+#setup .report-panel h2 {
+  font-size: clamp(22px, 3vw, 30px);
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+#scope,
+#emptyChart {
+  margin: 4px 0;
+  font-size: 14px;
+  color: #524568;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+.metrics div {
+  padding: 16px;
+  border: 1px solid #ffffff;
+  background: #ffffffd9;
+  box-shadow: 0 4px 12px #29145208;
+  border-radius: 16px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.metrics b {
+  display: block;
+  font-size: clamp(26px, 4vw, 40px);
+  color: #572a92;
+  line-height: 1.15;
+}
+.metrics div:nth-child(2) b {
+  color: #0a7067;
+}
+.metrics div:nth-child(3) b {
+  color: #985312;
+}
+.segments {
+  display: flex;
+  height: 16px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 12px;
+  font-size: 14px;
+}
+.legend span::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+#segment-0,
+.legend span:first-child::before {
+  background: #087668;
+}
+#segment-1,
+.legend span:nth-child(2)::before {
+  background: #7146be;
+}
+#segment-2,
+.legend span:last-child::before {
+  background: #c36a19;
+}
+#latest > article,
+#reports > article,
+#profile > article {
+  border: 1px solid #e3dcf1;
+  background: white;
+  padding: 16px;
+  border-radius: 16px;
+  margin-bottom: 10px;
+}
+#latest > article > strong,
+#reports > article > strong {
+  color: #59308d;
+  font-size: 17px;
+}
+#latest article article,
+#reports article article {
+  background: #f7f5fc;
+  border: 0;
+  border-radius: 12px;
+  margin-top: 10px;
+}
+@media (max-width: 760px) {
+  .quick {
+    display: block;
+  }
+  .quick img {
+    float: right;
+    width: 26%;
+  }
+  .quick button {
+    flex: auto;
+  }
+  .metrics {
+    gap: 5px;
+  }
+  .metrics div {
+    padding: 9px 5px;
+    font-size: 12px;
+    text-align: center;
+  }
+}
+@media (max-width: 420px) {
+  .metrics {
+    display: flex;
+    flex-direction: column;
+  }
+  .metrics div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 12px;
+    font-size: 14px;
+  }
+}
+#recommend {
+  margin-top: 16px;
+  background: #573395;
+  color: white;
+  white-space: normal;
 }

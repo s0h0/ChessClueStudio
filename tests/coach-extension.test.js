@@ -358,3 +358,32 @@ test("Coach XP reward independent challenges once per objective and position", (
     coachXp([win, { ...win, position: activity("mate", "w", "1").fen }]),
   ).toBe(10);
 });
+
+import { overview, ownMoves } from "../coach/report.js";
+test("Report dashboard counts the learner's moves, current games and verified outcomes", () => {
+  const row = {
+    ...activity("mate", "w"),
+    root: new Chess().fen(),
+    moves: ["e2e4", "e7e5", "g1f3"],
+    player: "w",
+    version: 2,
+    revision: 2,
+  };
+  expect(ownMoves(row)).toBe(2);
+  expect(ownMoves({ ...row, player: "b" })).toBe(1);
+  const black = { ...row, player: "b", root: row.root.replace(" w ", " b ") };
+  expect(ownMoves(black)).toBe(2);
+  expect(
+    overview(
+      [row, black, { ...row, version: 1 }],
+      [{ total: 4, independent: 1, assisted: 1, misses: 2 }],
+    ),
+  ).toEqual({
+    games: 2,
+    stale: 1,
+    moves: 4,
+    all: 6,
+    total: 4,
+    outcomes: [1, 1, 2],
+  });
+});

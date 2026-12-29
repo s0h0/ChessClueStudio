@@ -1148,6 +1148,12 @@ window.addEventListener("pagehide", () => {
   synth?.cancel();
   record?.abort();
 });
+if (location.hash === "#analyse") {
+  document.body.classList.add("analysis-page");
+  $("h1").textContent = "Analysepartie";
+  $("#setup > .settings").append($("#side").closest("label"));
+  $("#who").closest("details").open = true;
+}
 initialize()
   .then(() => {
     setup();

@@ -12,7 +12,7 @@ import {
   current,
   validateItem,
 } from "./evidence.js";
-import {coachDb as dbName} from "../src/learning/coachXp.ts";
+import { coachXp, coachDb as dbName } from "../src/learning/coachXp.ts";
 const uid = () => crypto.randomUUID();
 export function newLearner(name) {
   return {
@@ -76,6 +76,13 @@ function warning() {
   document.querySelector("#notice").textContent =
     "Speichern fehlgeschlagen oder Profil in einem anderen Tab geändert. Änderungen bleiben in diesem Tab. Sichere das Profil vor dem Neuladen.";
 }
+function toolbar(profile) {
+  if (typeof window !== "undefined" && window.parent !== window)
+    window.parent.postMessage(
+      { type: "chessclue:coach-xp", xp: coachXp(profile.attempts) },
+      location.origin,
+    );
+}
 export function persist() {
   const previous = data.seq++;
   const copy = structuredClone(data);
@@ -96,7 +103,11 @@ export function persist() {
             }
             store.put(copy);
           };
-          tx.oncomplete = resolve;
+          tx.oncomplete = () => {
+            resolve();
+            if (copy.attempts.length !== req.result?.attempts?.length)
+              toolbar(copy);
+          };
           tx.onabort = reject;
         }),
     )
@@ -120,6 +131,7 @@ export async function activate(next) {
     warning();
   }
   if (!memory.has(data.id)) await persist();
+  toolbar(data);
 }
 export async function initialize() {
   try {

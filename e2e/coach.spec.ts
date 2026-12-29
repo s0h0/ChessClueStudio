@@ -120,7 +120,7 @@ test("Unassisted transfer does not reveal the next move in comments, chat or tim
 });
 test("Coach profiles, opening warning, analysis and queued practice", async ({
   page,
-}) => {
+}, info) => {
   await page.setViewportSize({ width: 360, height: 740 });
   page.on("pageerror", (err) => console.log("app error", err.message));
   await page.goto("./coach/");
@@ -172,10 +172,35 @@ test("Coach profiles, opening warning, analysis and queued practice", async ({
     timeout: 12000,
   });
   await expect(page.locator("#items")).toContainText("Matt abwehren");
+  await expect(page.locator("#count-games")).toHaveText("1");
+  await expect(page.locator("#count-moves")).toHaveText("2");
+  await expect(page.locator("#breakdown")).toBeVisible();
+  await expect(page.locator("#recommend")).toBeVisible();
+  for (const width of [360, 1040]) {
+    await page.setViewportSize({ width, height: 820 });
+    const metric = page.locator("#count-moves");
+    expect(
+      await metric.evaluate((el) => {
+        const box = el.getBoundingClientRect(),
+          parent = el.parentElement!.getBoundingClientRect();
+        return (
+          box.left >= parent.left &&
+          box.right <= parent.right &&
+          box.top >= parent.top &&
+          box.bottom <= parent.bottom
+        );
+      }),
+    ).toBe(true);
+    await page
+      .locator(".report-panel")
+      .screenshot({ path: info.outputPath("result-" + width + ".png") });
+  }
+  await page.setViewportSize({ width: 360, height: 740 });
   const id = await page.locator("#learner").inputValue();
   page.once("dialog", (d) => d.accept("Mia"));
   await page.click("#newLearner");
   await expect(page.locator("#who")).toHaveText("Mia");
+  await expect(page.locator("#count-games")).toHaveText("0");
   await expect(page.locator("#items article")).toHaveCount(0);
   await page.reload();
   await expect(page.locator("#who")).toHaveText("Mia");
@@ -239,4 +264,48 @@ test("Coach analysis shortcut, reports and challenge XP", async ({ page }) => {
   }
   await page.goto("./#learn");
   await expect(page.locator(".trail-score")).toContainText("5 XP");
+});
+
+test("Dashboard from learning and toolbar XP", async ({ page }, info) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto("./#learn");
+  await expect(page.locator(".trail-go")).toBeInViewport({ ratio: 1 });
+  await page.screenshot({ path: info.outputPath("learn.png") });
+  await page.locator(".analysis-invite").click();
+  await expect(page).toHaveURL(/#analysepartie$/);
+  const frame = page.frameLocator(".studio-coach");
+  const el = (id: string) => frame.locator("#" + id);
+  await expect(el("count-games")).toHaveText("0");
+  await expect(el("mode")).toBeHidden();
+  await expect(el("side")).toBeVisible();
+  expect(
+    await frame.locator("body").evaluate((b) => b.scrollWidth),
+  ).toBeLessThanOrEqual(320);
+  await page.setViewportSize({ width: 1280, height: 860 });
+  await expect(page.locator("#sections > a").nth(1)).toHaveAttribute(
+    "aria-current",
+    "page",
+  );
+  await page.screenshot({ path: info.outputPath("analysis.png") });
+  await el("diagnostic").click();
+  await expect(el("goal")).toContainText("0 / 10");
+  await page.locator('#sections [href="#coach"]').click();
+  await el("mode").selectOption("lab");
+  await el("topic").selectOption("mate");
+  await el("start").click();
+  await expect(el("status")).toContainText("Du bist am Zug");
+  for (const square of ["h5", "f7"])
+    await frame.locator('[data-square="' + square + '"]').click();
+  await expect(page.locator(".toolbar-xp")).toContainText("5 XP");
+  const other = await page.context().newPage();
+  await other.goto("./#analysepartie");
+  await expect(other.locator(".toolbar-xp")).toContainText("5 XP");
+  other.once("dialog", (dialog) => dialog.accept("Ben"));
+  await other.frameLocator(".studio-coach").locator("#newLearner").click();
+  await expect(other.locator(".toolbar-xp")).toContainText("0 XP");
+  await page.bringToFront();
+  await el("reset").click();
+  await expect(el("xp")).toContainText("5 Coach-XP");
+  await expect(page.locator(".toolbar-xp")).toContainText("5 XP");
+  await other.close();
 });

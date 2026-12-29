@@ -1,3 +1,4 @@
+import { bilingualIssues } from "./bilingual.ts";
 import { defaultPalette } from "./annotations.ts";
 import { normalizeLegacy } from "./legacyCopy.ts";
 import { annotationProblems } from "./legacyChecks.ts";
@@ -419,6 +420,8 @@ export function squares(fen: string) {
 export function issues(c: Card, p: Project) {
   const errors = new Set<string>();
   const fail = (msg: string) => errors.add(msg);
+  if (p.languages.includes("de") && p.languages.includes("en"))
+    bilingualIssues(c).forEach(fail);
   if (!c.mapped) {
     const details = c.legacy ? annotationProblems(c.legacy) : [];
     if (details.length) details.forEach(fail);

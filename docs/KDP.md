@@ -1,6 +1,6 @@
 # Welche Schachhefte lohnen sich bei KDP?
 
-[Dedicated book-export specification](KDP_EXPORT.md) · [Codex implementation prompt](prompts/IMPLEMENT_KDP_BOOK_EXPORT.md). These describe the planned module; the cost model below remains unchanged.
+[Dedicated book-export specification](KDP_EXPORT.md) · [Codex implementation prompt](prompts/IMPLEMENT_KDP_BOOK_EXPORT.md). Print Studio includes the local paperback module; the cost model below remains unchanged.
 
 Ergänzung zum [Geschäftsmodell](BUSINESS_CASE.md) für [#33](https://github.com/s0h0/ChessClueStudio/issues/33) · Amazon.de, EUR, Taschenbuch im Direktverkauf über Amazon · Stand 29.12.2026
 

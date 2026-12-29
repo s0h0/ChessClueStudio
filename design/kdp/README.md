@@ -1,6 +1,6 @@
 # ChessClue paperback cover designs
 
-Coordinated German cover drafts for the two presets already specified in [KDP_EXPORT.md](../../docs/KDP_EXPORT.md). This package designs covers; it does not implement the planned book-export module or supply an interior.
+Coordinated German cover drafts for the two presets already specified in [KDP_EXPORT.md](../../docs/KDP_EXPORT.md). This artwork package is separate from Studio’s book-export module and does not supply an interior. The current Studio exporter uses its own vector cover and does not load these raster cover assets automatically.
 
 [Online cover gallery](https://s0h0.github.io/ChessClueStudio/kdp/) · [Files](../../public/kdp/) · [Review](../../docs/reviews/kdp-covers.md)
 

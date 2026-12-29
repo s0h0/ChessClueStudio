@@ -6,6 +6,11 @@
 - [x] Complete scoped geometry/artifact checks and independent product, production/architecture, UX and QA reviews. See [review record](docs/reviews/kdp-covers.md).
 - [ ] Confirm final interiors/page counts, author/ISBN, copy/rights and AI disclosure; regenerate against the final KDP template, complete colour approval, Previewer and physical proof.
 
+## Bilingual Studio master
+
+- [x] Align the public German and English card pairs and add automated notation, markup, board role and print checks. See [review](docs/reviews/bilingual-master.md).
+- [ ] Review remaining Studio curriculum findings, localize embedded picture labels separately and obtain human training and paper proof approval.
+
 ## Online learning game cards
 
 - [x] Simplify Academy question/answer cards and shared practice cards with a raised board, compact question panel and responsive game stage.
@@ -22,11 +27,12 @@
 
 Studio audit compared all 300 cards against release 329328766699. The same 543 blockers and 456 warnings remain, with no added or resolved finding IDs. Missing separate explanations account for 520 blockers. The wording pass keeps objectives, order, rewards and deck membership unchanged. Independent review remains open for comprehension, hints, transfer, prerequisites and difficulty. Check bilingual alignment after rewritten questions, diagram turns, legal moves and missing progression coverage before educational sign-off. The Academy and quiz curricula are unchanged.
 
-## KDP book export · specification prepared
+## KDP book export · Print Studio
 
 - [x] Document the dedicated paperback export, metadata, cover geometry and scoped verification in [KDP_EXPORT.md](docs/KDP_EXPORT.md), with an [implementation prompt](docs/prompts/IMPLEMENT_KDP_BOOK_EXPORT.md).
-- [ ] Implement the separate publication model, book pagination, wrap-cover composition and complete local package.
-- [ ] Complete relevant technical/content checks and four independent implementation reviews; KDP Previewer and physical print approval remain separate.
+- [x] Implement the separate publication model, book pagination, wrap-cover composition and complete local package.
+- [x] Complete [focused verification and four independent reviews](docs/reviews/kdp-publication.md) on synthetic editions.
+- [ ] Publishing QA to profile peak memory for near-limit PDF exports. Confirm each actual edition’s material, rights, metadata, template, KDP Previewer and physical proof separately.
 
 [Automatische Veröffentlichung und Nachtlauf](docs/ROLLBACK.md) · Laufzeit und ersten geplanten Bericht kontrollieren.
 

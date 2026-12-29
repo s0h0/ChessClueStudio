@@ -40,6 +40,15 @@ export function plan(files, present = () => true) {
     )
   )
     browser.add("suite\\.spec\\.ts .*Suite and Lernen share");
+  if (
+    pdf ||
+    has(
+      /^(public\/ChessClueMaster\.json|src\/(model|bilingual|language|main)\.)/,
+    )
+  ) {
+    unit.add("tests/bilingual.test.ts");
+    browser.add("bilingual\\.spec\\.ts ");
+  }
   if (files.includes("public/ChessClueMaster.json"))
     unit.add("tests/master-cards.test.ts");
   if (has(/^journey\//)) browser.add("journey\\.spec\\.ts ");
@@ -49,6 +58,10 @@ export function plan(files, present = () => true) {
     files.includes("public/ChessClueMaster.json")
   )
     browser.add("prototype\\.spec\\.ts ");
+  if (has(/^src\/publishing\//)) {
+    unit.add("tests/publication.test.ts");
+    browser.add("publication\\.spec\\.ts ");
+  }
   if (pdf) {
     unit.add("tests/annotations.test.tsx");
     browser.add(

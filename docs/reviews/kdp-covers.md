@@ -6,7 +6,7 @@ Request: design ChessClue KDP covers and add them to the repository. Baseline: `
 
 Create coordinated fronts, backs and full paperback wraps for the existing planned Q1 and A1 presets. Preserve the Book concept and existing unicorn identity. Keep typography and geometry separate from generated artwork. Do not invent an author/ISBN or imply completed interiors, verified colour output, KDP submission or print approval. No application, learning data, scoring, invitation, private collection or existing card-export file changes are included.
 
-The package contains 300 DPI trim-area PNGs, a one-page flattened draft wrap PDF per edition, a vector/text source PDF, screen wrap proofs, editable JSON/compositor inputs and structured print/preflight/hash records. A passive static gallery exposes the public design files without scripts, forms, accounts or storage access. This scoped cover compositor does not implement the planned book-export module.
+The package contains 300 DPI trim-area PNGs, a one-page flattened draft wrap PDF per edition, a vector/text source PDF, screen wrap proofs, editable JSON/compositor inputs and structured print/preflight/hash records. A passive static gallery exposes the public design files without scripts, forms, accounts or storage access. This scoped cover compositor is independent of Studio’s book-export module. The current Studio exporter uses its own vector cover and does not load these assets automatically.
 
 | Preset | Assumed pages | Trim, mm | Spine, mm | Full wrap with bleed, mm |
 | --- | ---: | --- | ---: | --- |
@@ -47,3 +47,7 @@ Configuration reviewed: SHA-256 `5714d35616a8c480ba159536fa7f0b35bc11b170932fca7
 `preflight.json` deliberately reports `readyForKdpUpload: false`. Confirm final pagination and regenerate the spine; complete author/listing/ISBN decisions; match cover claims to the final interior; approve rights and AI disclosure; validate print colour handling; compare the final KDP template and barcode placement; complete Previewer and a physical proof. No Amazon submission or commercial publication was performed.
 
 Official sources checked 2026-12-29: [Paperback cover](https://kdp.amazon.com/en_US/help/topic/G201953020), [barcode](https://kdp.amazon.com/en_US/help/topic/G5HDYGP4BXLX4RUW), [calculator](https://kdp.amazon.com/en_US/cover-calculator). See [design package](../../design/kdp/README.md) and [export specification](../KDP_EXPORT.md).
+
+## Integration with concurrent main
+
+Integrated `6c97b0f` after the reviewed cover design was prepared. Retained the complete bilingual master and dedicated publication module from main; only overlapping documentation sections required reconciliation. Cover assets, geometry and the compositor remain identical to the independently reviewed design. Updated package descriptions distinguish the existing Studio vector-cover export from these separate raster-art cover designs. Current PR quick checks and live gallery verification apply to the integrated tree.

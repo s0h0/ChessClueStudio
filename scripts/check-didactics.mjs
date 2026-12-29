@@ -42,6 +42,7 @@ const files = [
   "src/learning/Overview.tsx",
   "src/quality/audit.ts",
   "src/model.ts",
+  "src/bilingual.ts",
   "src/annotations.ts",
   "src/legacyCopy.ts",
   "src/board.tsx",

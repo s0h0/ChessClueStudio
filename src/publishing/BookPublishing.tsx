@@ -1,3 +1,4 @@
+import { questionLabel } from "../language";
 import { useState, useMemo, useRef } from "react";
 import { hash } from "../quality/audit";
 import { save } from "../exchange";
@@ -227,7 +228,7 @@ export default function BookPublishing({
                     })
                   }
                 />{" "}
-                {c.id} · {c.question[b.language]}
+                {c.id} · {questionLabel(c.question[b.language] || "—")}
               </label>
             ))}
           </div>

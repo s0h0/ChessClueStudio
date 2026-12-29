@@ -160,6 +160,12 @@ export function solve(task, history = []) {
             return (
               dx + dy === 2 &&
               dx * dy === 0 &&
+              !next.get(
+                String.fromCharCode(
+                  (k.charCodeAt(0) + m.to.charCodeAt(0)) / 2,
+                ) +
+                  (+k[1] + +m.to[1]) / 2,
+              ) &&
               next.attackers(pawn, m.color).includes(m.to) &&
               !next.isGameOver()
             );

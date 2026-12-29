@@ -207,3 +207,31 @@ test("missed tactic survives reload and stays separate from Academy", () => {
     vi.unstubAllGlobals();
   }
 });
+test("direct opposition always has an empty midpoint", () => {
+  for (const player of ["w", "b"])
+    for (const stage of ["0", "1", "2", "3"]) {
+      const task = lesson(
+        { mode: "ending", topic: "opposition", stage },
+        player,
+      );
+      for (const m of solve(task).moves) {
+        const g = new Chess(task.fen);
+        g.move(m);
+        const kings = g
+          .board()
+          .flat()
+          .filter((p) => p?.type === "k")
+          .map((p) => p.square);
+        const [a, b] = kings.map(
+          (s) => "abcdefgh".indexOf(s[0]) + 8 * (s[1] - 1),
+        );
+        const mid = (a + b) / 2;
+        expect(
+          g.get("abcdefgh"[mid % 8] + (1 + Math.floor(mid / 8))),
+        ).toBeUndefined();
+      }
+    }
+  expect(
+    solve({ kind: "opposition", fen: "8/8/8/1Pk5/K7/8/8/8 w - - 0 1" }).moves,
+  ).not.toContain("a4a5");
+});

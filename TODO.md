@@ -1,5 +1,9 @@
 # Implementation backlog
 
+## Kartensets
+
+- [x] Link the Basics tile to a dedicated overview of the ten mini-decks.
+
 ## Mini-Decks · Standardprojekt
 
 - [x] 408 deutsche Aufgaben samt Lösungen als Standardprojekt und XML-Export bereitstellen.

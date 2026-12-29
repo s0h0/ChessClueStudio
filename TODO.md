@@ -168,3 +168,7 @@ Card dimensions, manufacturer, artwork rights, authoritative dataset, print colo
 ## Online cards
 - [x] Make references and solutions legible in context, preserve reveal timing and keep mobile boards clear. See [review](docs/reviews/online-cards.md).
 - [ ] Observe first-time players using the new mobile round and result screens.
+
+## Wiederverbindung nach App-Wechsel
+- [x] Zeit im Hintergrund bei der Wiederanmeldung der Spielleitung ausnehmen. Abbruch nach 105 simulierten Sekunden und anschließenden Beitritt prüfen. Fehlgeschlagene Kanäle in der Lobby erklären.
+- [ ] Relay-Verbindung zwischen getrennten Mobilfunknetzen nachweisen. Eigenen TURN- oder Raumdienst mit Betreiberzugang testen.

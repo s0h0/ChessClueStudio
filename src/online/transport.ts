@@ -1,3 +1,4 @@
+import { foregroundDeadline, lobbyNotice, withTcp } from "./recovery";
 import { reportFailure } from "./report";
 import { heartbeat } from "./heartbeat";
 import { decoder, sendSnapshot } from "./frames";
@@ -32,6 +33,7 @@ export function connectRoom(
   hello: Hello,
   update: (m: Message) => void,
   status: (s: string) => void,
+  channelProblem: (failed: boolean) => void = () => {},
 ) {
   trace(
     "session start " +
@@ -39,6 +41,7 @@ export function connectRoom(
       " " +
       (service ? "WebSocket" : "WebRTC"),
   );
+  const notice = lobbyNotice(channelProblem);
   let stopped = false,
     sequence = 0,
     attempt = 0,
@@ -49,7 +52,27 @@ export function connectRoom(
   let retry: ReturnType<typeof setTimeout>,
     timeout: ReturnType<typeof setTimeout>;
   let expiry: ReturnType<typeof setTimeout> | undefined;
+  let cancelHostDeadline: (() => void) | undefined;
+  function expectReconnect() {
+    if (hosting) {
+      cancelHostDeadline ??= foregroundDeadline(() =>
+        connectionFailed(
+          "Die Verbindung ist abgelaufen. Erstelle einen neuen Raum.",
+        ),
+      );
+    } else {
+      expiry ??= setTimeout(
+        () =>
+          connectionFailed(
+            "Die Verbindung ist abgelaufen. Bitte um eine neue Einladung.",
+          ),
+        90000,
+      );
+    }
+  }
   function restored() {
+    cancelHostDeadline?.();
+    cancelHostDeadline = undefined;
     clearTimeout(expiry);
     expiry = undefined;
     joined = true;
@@ -84,11 +107,13 @@ export function connectRoom(
     }
     if (stopped) return;
     trace("session stopped");
+    notice.stop();
     stopped = true;
     generation++;
     clearTimeout(timeout);
     clearTimeout(retry);
     clearTimeout(expiry);
+    cancelHostDeadline?.();
     clearInterval(clock);
     send = () => {};
     release();
@@ -140,27 +165,26 @@ export function connectRoom(
         );
         return;
       }
-      if (joined)
-        expiry ??= setTimeout(
-          () =>
-            connectionFailed(
-              "Die Verbindung ist abgelaufen. Bitte um eine neue Einladung.",
-            ),
-          90000,
-        );
+      if (joined) expectReconnect();
       status(
         joined
           ? "Verbindung unterbrochen. Wir verbinden dich wieder …"
-          : (hello.create
-              ? "Raum wird eingerichtet"
-              : "Wir suchen Raum " + hello.code) +
+          : mobileGuest && !missing && stage === "RTC"
+            ? "Verbindung noch nicht hergestellt. Lasst beide Seiten geöffnet. Wir versuchen es erneut …"
+            : (hello.create
+                ? "Raum wird eingerichtet"
+                : "Wir suchen Raum " + hello.code) +
               " … Versuch " +
               (attempt + 1) +
               (mobileGuest ? " von 24" : " von 5"),
       );
       const delay = joined ? 1500 : Math.min(1200 * attempt, 4000);
-      trace("retry in " + delay + "ms");
-      retry = setTimeout(open, delay);
+      if (hosting && joined && document.hidden) {
+        trace("retry on foreground");
+      } else {
+        trace("retry in " + delay + "ms");
+        retry = setTimeout(open, delay);
+      }
       wake = () => {
         if (stopped) return;
         clearTimeout(retry);
@@ -273,11 +297,18 @@ export function connectRoom(
         );
       }
       trace("signaling start " + (signal ? "custom" : "PeerJS Cloud"));
-      const [{ Peer }, config] = await Promise.all([
+      const [{ Peer, util }, config] = await Promise.all([
         import("peerjs"),
         options(),
       ]);
       if (!current()) return;
+      if (!config.config && !signal) {
+        config.config = {
+          ...util.defaultConfig,
+          iceServers: withTcp(util.defaultConfig.iceServers),
+        };
+        trace("PeerJS relay attempts UDP and TCP");
+      }
       const address = "chessclue-v2-" + hello.code;
       const peer: Client = hub
         ? new Peer(address, { ...config, token: signalToken })
@@ -296,13 +327,7 @@ export function connectRoom(
         status("Einladungen kurz pausiert. Wir verbinden dich wieder …");
         clearTimeout(reconnect);
         clearTimeout(timeout);
-        expiry ??= setTimeout(
-          () =>
-            connectionFailed(
-              "Die Verbindung ist abgelaufen. Erstelle einen neuen Raum.",
-            ),
-          90000,
-        );
+        expectReconnect();
         function repair() {
           clearTimeout(reconnect);
           wake = () => {};
@@ -332,7 +357,8 @@ export function connectRoom(
           }
         }
         wake = repair;
-        reconnect = setTimeout(repair, 1500);
+        if (document.hidden) trace("signaling retry on foreground");
+        else reconnect = setTimeout(repair, 1500);
       }
       peer.on("error", (e) => {
         trace("peer error " + safeType(e.type));
@@ -363,8 +389,12 @@ export function connectRoom(
           return;
         }
         trace("incoming offer");
-        observe(c);
-        serve(hub, c);
+        const report = notice.offer();
+        const notify = (failed: boolean) => {
+          if (current()) report(failed);
+        };
+        observe(c, notify);
+        serve(hub, c, notify);
       });
       peer.on("open", () => {
         if (!current()) return;
@@ -458,10 +488,15 @@ export function connectRoom(
     },
   };
 }
-function serve(hub: Hub, c: DataConnection) {
+export function serve(
+  hub: Hub,
+  c: DataConnection,
+  notify: (failed: boolean) => void,
+) {
   let client: ReturnType<Hub["attach"]>;
   const timer = setTimeout(() => {
     trace("channel timeout");
+    if (!c.open) notify(true);
     c.close();
   }, 20000);
   let watchdog: ReturnType<typeof setTimeout>;

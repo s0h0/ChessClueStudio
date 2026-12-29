@@ -64,3 +64,5 @@ Nach erfolgreichen Prüfungen werden abgeschlossene Änderungen über einen Pull
 ### Online-Räume überwachen
 
 Der [Live-Test](https://github.com/s0h0/ChessClueStudio/actions/workflows/room-monitor.yml) prüft den Weg vom Erstellen bis zur Rangliste mit zwei Browserkontexten. Bei zwei Fehlschlägen im selben Lauf entsteht ein gemeinsamer GitHub-Bericht. Vollständige Diagnoseprotokolle bleiben lokal. [Betrieb, freiwillige Fehlerzähler und Reparatur-Agent](docs/MONITORING.md)
+
+Beim Teilen auf dem Handy pausiert die Frist für die erneute Anmeldung eines bestehenden WebRTC-Raums im Hintergrund. Kehrt nach dem Teilen direkt ins Spiel zurück. Bei Problemen mit dem Datenkanal probiert dasselbe private WLAN. Der Browser kann die PeerJS-Relays auch über TCP anfragen. Die Verfügbarkeit dieser Dienste hängt vom Netz ab.

@@ -47,7 +47,10 @@ const types = [
 export const safeType = (type: unknown) =>
   typeof type === "string" && types.includes(type) ? type : "unknown";
 let channel = 0;
-export function observe(c: DataConnection) {
+export function observe(
+  c: DataConnection,
+  problem?: (failed: boolean) => void,
+) {
   const name = "RTC " + ++channel + " ";
   const log = (label: string) => trace(name + label);
   log("channel created");
@@ -56,7 +59,16 @@ export function observe(c: DataConnection) {
   c.on("error", (e) => log("channel error " + safeType(e.type)));
   const pc = c.peerConnection;
   if (!pc) return;
-  const state = () =>
+  let opened = false;
+  let closed = false;
+  c.on("close", () => {
+    closed = true;
+  });
+  c.on("open", () => {
+    opened = true;
+    problem?.(false);
+  });
+  const state = () => {
     log(
       "ICE=" +
         pc.iceConnectionState +
@@ -67,6 +79,13 @@ export function observe(c: DataConnection) {
         " signaling=" +
         pc.signalingState,
     );
+    if (
+      !opened &&
+      !closed &&
+      (pc.connectionState === "failed" || pc.iceConnectionState === "failed")
+    )
+      problem?.(true);
+  };
   state();
   for (const key of [
     "iceconnectionstatechange",

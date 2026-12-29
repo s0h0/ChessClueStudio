@@ -1,0 +1,12 @@
+# Host recovery review
+
+Baseline 5e65c2f. A registered host could exhaust its 90-second deadline while sharing in another app. Acceptance requires a 105-second simulated background outage, a guest joining the original code, bounded retries and useful guidance when ICE alone does not identify a failed connection.
+
+Independent AI reviews after initial tests and Playwright recovery. No release blockers.
+
+- R1 confirmed only the lobby UI changed among tracked inputs. Verified logic fingerprint b520cfde7fe1335e5eaaa8bb5d8090eaccf7c8d3b9a84e1b80c7dbf15d977a91. Exercise data, grading and teaching order unchanged.
+- R2 rechecked stale event suppression and deferred host retries while hidden.
+- R3 rechecked neutral guest wording before host acknowledgement and the 20-second notice expiry.
+- R4 rechecked the silent pre-open timeout and regression test. No new credential storage or logging.
+
+The timer and channel event tests are synthetic. Chromium with public signaling connected directly despite 701 events. Neither successful TCP relay nor separate physical mobile networks verified. Human acceptance and independent network tests pending.

@@ -143,3 +143,6 @@ The project URL opens the Suite. Expand Management & Admin to open Card Studio, 
 ## Online play and card feedback
 - Redesigned room entry, lobby, player progress and round results for phones and desktops.
 - Chess terms and squares appear in blue. After reveal, correct answers turn green and incorrect selections appear in red with text labels. Unordered sets use commas.
+
+## Mobiler Online-Beitritt
+Die Wiederverbindungsfrist des registrierten WebRTC-Gastgebers pausiert im Hintergrund. Die Lobby erklärt fehlgeschlagene Gastverbindungen. Der Browser versucht bei den Standard-Relays zusätzlich TCP.

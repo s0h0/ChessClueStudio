@@ -15,8 +15,34 @@ try {
     return page;
   };
   const host = await open();
+  await host.clock.install();
+  await host.evaluate(() => {
+    const Base = window.WebSocket;
+    window.WebSocket = class extends Base {
+      constructor(...args) {
+        super(...args);
+        if (this.url.includes("peerjs")) window.directory = this;
+      }
+    };
+  });
   await host.getByText("Raum erstellen", { exact: true }).click();
   const code = await host.locator(".invite strong").innerText();
+  await host.evaluate(() => {
+    Object.defineProperty(document, "hidden", {
+      configurable: true,
+      value: true,
+    });
+    document.dispatchEvent(new Event("visibilitychange"));
+    window.directory.close();
+  });
+  await host.getByText(/Einladungen kurz pausiert/).waitFor();
+  await host.clock.fastForward(105000);
+  await host.evaluate(() => {
+    delete document.hidden;
+    document.dispatchEvent(new Event("visibilitychange"));
+  });
+  assert.equal(await host.locator(".invite strong").innerText(), code);
+  console.log("Host kept room after simulated 105s background disconnect");
   const guest = await open();
   await guest.getByLabel("Raumcode").fill(code);
   await guest.getByText("Raum beitreten", { exact: true }).click();

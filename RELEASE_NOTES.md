@@ -1,5 +1,9 @@
 # Release notes
 
+## Worksheets · 2026-12-29
+
+The new **Arbeitsblätter** menu previews and downloads five A4 pages for “Entdecke das Schachbrett”, plus separate solutions and an eight-slide teacher/parent presentation. The monochrome-first worksheets share a reusable discover/practise/explain structure. [Concept and authoring guidelines](docs/WORKSHEET_GUIDELINES.md) document future topic packs; topics 02–10 are explicitly in preparation. This teaching preview does not write learning progress or game points. Child trials and physical print approval remain pending.
+
 ## Deck 01 · Entdecke das Schachbrett
 
 Alle 32 Aufgaben haben neue Texte. Zwei Brettvergleiche und drei beschriftete Pfeile helfen beim Erkennen von Ausrichtung und Diagonalen. Alle acht Fragen ohne Brett bieten eine Auswahl. Die Kartenansicht zeigt richtige Antworten der Mini-Decks in Grün. Unter Kartensets stehen das [Druckmuster](public/Deck-01.pdf) und das [Konzept mit Lernpass](public/Mini-Decks.pdf) bereit. Actioncards gehören ausschließlich zum Komplettset.

@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "deckId": "mini-01",
+  "revision": 1,
+  "title": "Entdecke das Schachbrett",
+  "objective": "Ich richte das Brett aus und finde Felder nach ihrem Namen.",
+  "status": "Unterrichtsentwurf · Erprobung mit Kindern offen",
+  "base": "worksheets/mini-01/",
+  "documents": [
+    {
+      "id": "worksheets",
+      "file": "worksheets.pdf",
+      "title": "5 Arbeitsblätter",
+      "pages": 5,
+      "format": "A4 Hochformat",
+      "sha256": "9b1ac964d5b39237c6d27d4f42cd3494e28270e202cb7b1cfdee00817377c9f5"
+    },
+    {
+      "id": "solutions",
+      "file": "solutions.pdf",
+      "title": "Lösungen & Hilfen",
+      "pages": 5,
+      "format": "A4 Hochformat",
+      "sha256": "878f6ce468b041c97695b49c50c2b199ca265ee13f9839777fe0e5a3145a3f82"
+    },
+    {
+      "id": "presentation",
+      "file": "presentation.pdf",
+      "title": "Präsentationshilfe",
+      "pages": 8,
+      "format": "16:9 Querformat",
+      "sha256": "9e800b6eb346d142f51772d4fc3d486e4e337099872c0d9633d25010c09b86e7"
+    }
+  ],
+  "sheets": [
+    {
+      "id": "WS-mini-01-01",
+      "title": "Hell, dunkel, richtig herum!",
+      "subtitle": "Entdecken · Hell und dunkel / Brett ausrichten",
+      "goal": "Ich erkenne helle und dunkle Felder und lege das Brett richtig hin.",
+      "example": "Schau auf die Ecke rechts unten: Der Ring zeigt ein helles Feld. So liegt das Brett richtig vor dir.",
+      "remember": "Die Felder wechseln sich ab. Rechts unten liegt ein helles Feld.",
+      "tasks": [
+        {
+          "title": "Feld-Detektiv",
+          "prompt": "Schreibe zu jeder Marke: hell oder dunkel. A, B und C sind hier nur Aufgabenmarken.",
+          "response": "A: __________  B: __________\nC: __________"
+        },
+        {
+          "title": "Brett-Prüfer",
+          "prompt": "Welches Brett liegt richtig? Kreuze A oder B an. Kreise dort die Ecke rechts unten ein.",
+          "response": "[ ] Brett A     [ ] Brett B"
+        }
+      ],
+      "transfer": "Lege ein echtes Brett richtig hin. Zeige zwei waagerecht oder senkrecht benachbarte Felder. Erkläre, was sich bei der Farbe ändert.",
+      "file": "sheet-01.pdf",
+      "preview": "preview-01.png",
+      "previewSha256": "4d2fb519bae5c44347c7a00ed97f9de132f7707f7d968a2a7ad87e2d13af55a8",
+      "pdfSha256": "fda3ebfad80d8a4c7208cb5e15a8c19d1fdd3f185137ddc633cd5aba9530112b"
+    },
+    {
+      "id": "WS-mini-01-02",
+      "title": "Schritt für Schritt!",
+      "subtitle": "Ausprobieren · Kleine Wege",
+      "goal": "Ich folge einem Weg nach rechts, links, oben und unten.",
+      "example": "Vom Kreis ein Feld nach oben: Der Pfeil führt in das Feld direkt darüber. Hier geht es um Wege, nicht um Schachzüge.",
+      "remember": "Der Kreis ist der Start. Er zählt nicht als Schritt. Ein Schritt führt ins nächste Feld.",
+      "tasks": [
+        {
+          "title": "Lieferweg",
+          "prompt": "Starte im Kreis. Gehe 2 Felder nach rechts, dann 1 Feld nach oben. Zeichne den Weg und ein X ins Zielfeld.",
+          "response": "Mein X zeigt das Ziel."
+        },
+        {
+          "title": "Rückweg",
+          "prompt": "Starte im Kreis. Gehe 3 Felder nach links, dann 2 Felder nach unten. Zeichne den Weg und ein X ins Zielfeld.",
+          "response": "Mein X zeigt das Ziel."
+        }
+      ],
+      "transfer": "Starte im Kreis. Erfinde einen Weg aus genau 3 Einzelschritten: jeweils rechts, links, oben oder unten. Bleibe auf dem Brett. Sage den Weg einer zweiten Person an.",
+      "file": "sheet-02.pdf",
+      "preview": "preview-02.png",
+      "previewSha256": "e28b5ba7753d766578bd685ff0e55f812b324979851b422e0bc731f7e327bfdc",
+      "pdfSha256": "6284f97feeca639556eebde0d10bd16bbb9e17a4567a27b242cfb66ea7d918b7"
+    },
+    {
+      "id": "WS-mini-01-03",
+      "title": "Gerade, quer und schräg!",
+      "subtitle": "Sortieren · Linien und Reihen / Diagonalen",
+      "goal": "Ich unterscheide Linie, Reihe und Diagonale.",
+      "example": "Auf unseren Bildern sitzt Weiß unten: Eine Linie verläuft senkrecht, eine Reihe waagerecht und eine Diagonale schräg.",
+      "remember": "Linie: auf und ab. Reihe: quer. Diagonale: schräg, immer über gleichfarbige Felder.",
+      "tasks": [
+        {
+          "title": "Spuren sortieren",
+          "prompt": "Welche Spur ist eine Linie? Welche eine Reihe? Nutze die Strichart als Hinweis.",
+          "response": "Durchgezogen: ______________\nGestrichelt: _________________"
+        },
+        {
+          "title": "Schräger Weg",
+          "prompt": "Welche Marke liegt auf derselben Diagonale wie der Kreis: das Dreieck oder das Quadrat? Verbinde die passenden Felder.",
+          "response": "Meine Wahl: _________________"
+        }
+      ],
+      "transfer": "Zeichne eine gerade schräge Spur durch mindestens 3 Felder. Verbinde die Feldmitten. Wie heißt der Weg? Was fällt an den Feldfarben auf?",
+      "file": "sheet-03.pdf",
+      "preview": "preview-03.png",
+      "previewSha256": "8a9c1e8ab2d3464d3761de905a91394200d851c20b15cee179bb7cdd7667dcec",
+      "pdfSha256": "26ef715a9b36c84939fd342cd4d9acde15b4de62982a37100a451a7f4f459199"
+    },
+    {
+      "id": "WS-mini-01-04",
+      "title": "Jedes Feld hat eine Adresse!",
+      "subtitle": "Benennen · Buchstaben und Zahlen",
+      "goal": "Ich lese Feldnamen und finde das passende Feld.",
+      "example": "c5 liegt auf der c-Linie und in der 5. Reihe. Gehe vom Buchstaben c nach oben und von der Zahl 5 zur Seite.",
+      "remember": "Zuerst der Buchstabe der Linie, dann die Zahl der Reihe: zum Beispiel c5.",
+      "tasks": [
+        {
+          "title": "Adresse gesucht",
+          "prompt": "Wie heißt das Feld im Kreis? Schreibe zuerst den Buchstaben und dann die Zahl.",
+          "response": "Feldname: ___________________"
+        },
+        {
+          "title": "Zwei Verstecke",
+          "prompt": "Zeichne ein X auf b6. Zeichne einen Kreis auf g3. Prüfe beide Adressen am Brettrand.",
+          "response": "[ ] Beide Adressen geprüft"
+        }
+      ],
+      "transfer": "Wähle zwei verschiedene Felder. Schreibe ihre Namen auf. Eine zweite Person zeigt die Felder auf einem echten Brett. Tauscht die Rollen.",
+      "file": "sheet-04.pdf",
+      "preview": "preview-04.png",
+      "previewSha256": "3a50ce8664373e026360ce0247f512d95728f95d3df12158917a4b30ccb100c2",
+      "pdfSha256": "1eb4c1939b9b9175e6dc76852813db868a5a77e1aa2dbca5d4d25e2e241dc389"
+    },
+    {
+      "id": "WS-mini-01-05",
+      "title": "Die große Brett-Schatzsuche!",
+      "subtitle": "Anwenden · Spaß und Wissen / Abschluss",
+      "goal": "Ich richte das Brett aus, finde Wege und benenne Felder selbstständig.",
+      "example": "Heute zeigst du, was du kannst. Lies die Aufträge oder lass sie vorlesen. Die Lösungen bleiben bis zum Schluss verdeckt. Das Bild zeigt nur den Start.",
+      "remember": "Rechts unten hell. Der Start zählt nicht. Feldname = Buchstabe + Zahl.",
+      "tasks": [
+        {
+          "title": "Der Schatzweg",
+          "prompt": "Starte auf b2. Gehe 2 Felder nach rechts, 3 nach oben und 1 nach links. Zeichne den Weg. Wie heißt das Zielfeld?",
+          "response": "Der Schatz liegt auf: __________"
+        },
+        {
+          "title": "Letzter Kontrollblick",
+          "prompt": "Wie heißt das Feld im Kreis? Ist es hell oder dunkel? Begründe, wie du den Namen gefunden hast.",
+          "response": "Name: ______  Farbe: ________"
+        }
+      ],
+      "transfer": "Lege ein echtes Brett richtig hin. Zeige a6 und ein weiteres Feld auf derselben Reihe. Zeige dann zwei Felder auf einer Diagonale. Erkläre deine Wahl.",
+      "file": "sheet-05.pdf",
+      "preview": "preview-05.png",
+      "previewSha256": "aff34c007a26d5f66a41bec95e4328c9af41203dc4de83269fb6fe9ab4b3e844",
+      "pdfSha256": "bad9842946bcf052f4778b7773267202400667255b6ddf07b5e1dc2b56b408ec"
+    }
+  ],
+  "sourceFingerprint": "c48189d9fb6ed7fd9a0df965663a124766d4ea7f54a8bb88e2510c918f9f7095"
+}

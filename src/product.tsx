@@ -6,6 +6,7 @@ import { FeedbackSession, CardFeedback } from "./feedback";
 import { lazy, Suspense } from "react";
 const CardSets = lazy(() => import("./CardSets"));
 const CardGame = lazy(() => import("./CardGame"));
+const Worksheets = lazy(() => import("./worksheets/Worksheets"));
 const Academy = lazy(() =>
   import("./learning/Academy").then((m) => ({ default: m.Academy })),
 );
@@ -20,6 +21,7 @@ import { samples } from "./samples";
 import { face } from "./layout";
 import "@fontsource/inter/400.css";
 import "@fontsource/inter/700.css";
+import "./worksheets/worksheets.css";
 
 import { puzzles, trialBoard, trialMarks } from "./trial";
 const colors = empty().layout.palette;
@@ -244,12 +246,17 @@ function Product({ route, embedded }: { route: string; embedded: boolean }) {
         <a href="#learn">Lernen</a>
         <a href="#spielen">Card Battle online</a>
         <a href="#kartenspiele">Card Game</a>
+        <a href="#arbeitsblaetter">Arbeitsblätter</a>
         <a href="#regeln">
           <BookOpen size={17} /> Regeln
         </a>
       </header>
       <main id="start">
-        {route === "#kartenspiele/basics" ? (
+        {route === "#arbeitsblaetter" ? (
+          <Suspense fallback={<p role="status">Arbeitsblätter …</p>}>
+            <Worksheets />
+          </Suspense>
+        ) : route === "#kartenspiele/basics" ? (
           <Suspense fallback={<p role="status">Kartensets …</p>}>
             <CardSets actions={actions} />
           </Suspense>

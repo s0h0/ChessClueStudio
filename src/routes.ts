@@ -4,6 +4,7 @@ export const menu = [
   ["#coach", "KI-Coach"],
   ["#kartenspiele", "Card Game"],
   ["#regeln", "Regeln"],
+  ["#arbeitsblaetter", "Arbeitsblätter"],
   ["#kaufen", "Shop"],
 ] as const;
 export const routes = [

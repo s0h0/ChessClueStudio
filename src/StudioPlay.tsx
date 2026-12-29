@@ -5,6 +5,7 @@ import product from "./product.css?inline";
 import online from "./online/online.css?inline";
 import academy from "./learning/academy.css?inline";
 import feedback from "./feedback.css?inline";
+import worksheets from "./worksheets/worksheets.css?inline";
 
 // Keep Studio's global editor styles out of the independently usable game.
 export default function StudioPlay({ mapRequest }: { mapRequest: number }) {
@@ -17,7 +18,7 @@ export default function StudioPlay({ mapRequest }: { mapRequest: number }) {
       {root &&
         createPortal(
           <>
-            <style>{product + online + academy + feedback}</style>
+            <style>{product + online + academy + feedback + worksheets}</style>
             <Website embedded mapRequest={mapRequest} />
           </>,
           root,

@@ -1,0 +1,115 @@
+let serial = 0,
+  worker,
+  watchdog,
+  delay;
+export function cancel() {
+  serial++;
+  worker?.terminate();
+  clearTimeout(watchdog);
+  clearTimeout(delay);
+}
+export function analyse(state, receive, status) {
+  cancel();
+  const ticket = serial,
+    { game, options: o, task, player } = state,
+    fen = game.fen(),
+    mine = game.turn() === player;
+  const valid = () => serial === ticket && game.fen() === fen;
+  function finish(result) {
+    if (!valid()) return;
+    clearTimeout(watchdog);
+    worker?.terminate();
+    if (mine) receive(result);
+    else
+      delay = setTimeout(
+        () => {
+          if (valid()) receive(result);
+        },
+        +o.pace + (game.history().length ? +o.pause : 0),
+      );
+  }
+  function local(message = "") {
+    if (!valid()) return;
+    worker?.terminate();
+    clearTimeout(watchdog);
+    status(message || "Clue prüft …");
+    function failed() {
+      if (valid()) {
+        cancel();
+        status(
+          "Analyse nicht verfügbar. Wähle Neu oder versuche es mit Aktuell erneut.",
+        );
+      }
+    }
+    try {
+      worker = new Worker(new URL("./worker.js", import.meta.url), {
+        type: "module",
+      });
+      worker.onerror = failed;
+      watchdog = setTimeout(failed, 12000);
+      worker.onmessage = ({ data }) => {
+        if (!valid() || data.ticket !== ticket || data.fen !== fen) return;
+        if (data.fish) return fish(data.result);
+        status(message);
+        finish(data.result);
+      };
+      worker.postMessage({
+        ticket,
+        fen,
+        task,
+        player,
+        options: o,
+        history: game.history({ verbose: true }).map((m) => m.lan),
+        fallback: !!message,
+      });
+    } catch {
+      failed();
+    }
+  }
+  function fish(backup) {
+    worker?.terminate();
+    clearTimeout(watchdog);
+    status("Stockfish lädt …");
+    let closed = false;
+    function failed() {
+      if (closed || !valid()) return;
+      closed = true;
+      if (backup) {
+        status("Stockfish nicht verfügbar · lokale Zugwahl");
+        finish(backup);
+      } else local("Stockfish nicht verfügbar · lokale Zugwahl");
+    }
+    try {
+      worker = new Worker("../fish/stockfish-19-lite-single.js");
+      watchdog = setTimeout(failed, 6500);
+      worker.onerror = failed;
+      worker.onmessage = ({ data }) => {
+        if (!valid() || closed) return;
+        if (data === "uciok") {
+          for (const cmd of ["setoption name Hash value 8", "isready"])
+            worker.postMessage(cmd);
+        } else if (data === "readyok") {
+          worker.postMessage("position fen " + fen);
+          worker.postMessage("go nodes 14000");
+        } else if (data.startsWith("bestmove ")) {
+          const move = data.split(" ")[1];
+          if (!game.moves({ verbose: true }).some((m) => m.lan === move))
+            return failed();
+          closed = true;
+          status("Stockfish 19 · lokal");
+          finish({ moves: [move] });
+        }
+      };
+      worker.postMessage("uci");
+    } catch {
+      failed();
+    }
+  }
+  if (
+    !task &&
+    ((mine && o.mode === "free") ||
+      (!mine && o.level === "3" && o.mode === "free"))
+  )
+    fish();
+  else local();
+}

@@ -11,118 +11,213 @@
         <small>KI-COACH</small>
         <h1>Training mit Clue</h1>
       </div>
-      <button id="reset">↻ &nbsp;Neue Partie</button>
+      <button id="reset" hidden>Neu</button>
     </div>
-    <div class="settings">
-      <label
-        >CPU-Spielstärke<select id="level">
-          <option value="1">Leicht</option>
-          <option value="2" selected>Mittel</option>
-          <option value="3">Stark</option>
-        </select></label
-      >
-      <label
-        >Übungsthema<select id="topic">
-          <option value="free">Freie Partie</option>
-          <option value="trap">Taktische Fallen</option>
-          <option value="fork">Springergabel</option>
-          <option value="mate">Grundreihenmatt</option>
-        </select></label
-      >
-      <label
-        >Hinweise<select id="help">
-          <option value="off">Aus</option>
-          <option value="manual" selected>Auf Wunsch</option>
-          <option value="auto">Automatisch</option>
-        </select></label
-      >
-    </div>
-    <div class="layout">
-      <section aria-label="Übungspartie">
-        <div class="bar">
-          <strong><i></i>Clue</strong><span id="last">Schwarz</span>
+    <section id="setup">
+      <div class="settings">
+        <label
+          >Modus<select id="mode">
+            <option value="guided">Spielen &amp; lernen</option>
+            <option value="tactics">Taktik</option>
+            <option value="opening">Eröffnung</option>
+            <option value="ending">Endspiel</option>
+            <option value="lab">Mattlabor</option>
+            <option value="free">Freie Partie</option>
+          </select></label
+        >
+        <label
+          >Spielstärke<select id="level">
+            <option value="1">Leicht</option>
+            <option value="2">Mittel</option>
+            <option value="3">Stark</option>
+          </select></label
+        >
+        <label>Lernziel<select id="topic"></select></label>
+      </div>
+      <details>
+        <summary>Weitere Optionen</summary>
+        <div class="settings">
+          <label
+            >Deine Farbe<select id="side">
+              <option value="w">Weiß</option>
+              <option value="b">Schwarz</option>
+              <option value="random">Zufall</option>
+            </select></label
+          ><label
+            >Hinweise<select id="help">
+              <option value="manual">Auf Wunsch</option>
+              <option value="off">Aus</option>
+            </select></label
+          ><label
+            >Chancen im Lernspiel<select id="frequency">
+              <option value="3">Gelegentlich</option>
+              <option value="1">Häufig</option>
+              <option value="0">Aus</option>
+            </select></label
+          ><label
+            >Antwortzeit<select id="pace">
+              <option value="800">Normal</option>
+              <option value="100">Schnell</option>
+              <option value="2500">Langsam</option>
+            </select></label
+          ><label
+            >Denkpause nach deinem Zug<select id="pause">
+              <option value="0">Keine</option>
+              <option value="3000">3 Sekunden</option>
+              <option value="7000">7 Sekunden</option>
+            </select></label
+          ><label
+            >Vorlesen<select id="speech">
+              <option value="0">Aus</option>
+              <option value="1">An</option>
+            </select></label
+          ><label
+            >Uhr<select id="clock">
+              <option value="0">Aus</option>
+              <option value="1">Zeit anzeigen</option>
+            </select></label
+          ><label
+            >Länge<select id="length">
+              <option value="0">Offen</option>
+              <option value="10">10 eigene Züge</option>
+              <option value="20">20 eigene Züge</option>
+            </select></label
+          ><label
+            >Aufgaben<select id="stage">
+              <option value="0">Beispiel</option>
+              <option value="1">Üben</option>
+              <option value="2">Weiter üben</option>
+              <option value="3">Selbst versuchen</option>
+            </select></label
+          ><label
+            >Bewegung<select id="motion">
+              <option value="0">Aus</option>
+              <option value="1">Zug betonen</option>
+            </select></label
+          >
         </div>
-        <div id="board" class="cg-wrap" aria-label="Schachbrett"></div>
-        <div class="bar">
-          <strong><i></i>Du</strong><span id="status" role="status"></span
-          ><button id="undo">↶ Zurück</button>
-        </div>
-      </section>
-      <section class="panel" aria-label="Trainerchat">
-        <div class="head">
-          <img src="../src/assets/unicorn.png" alt="" />
-          <div>
-            <h2>Clue</h2>
-            Dein KI-Coach
+      </details>
+      <div class="actions">
+        <button id="start">Los geht’s →</button
+        ><button id="resume" hidden>Fortsetzen</button
+        ><button id="retry" hidden>Fehler üben</button>
+      </div>
+      <details>
+        <summary>Mein Verlauf auf diesem Gerät</summary>
+        <ol id="history"></ol>
+      </details>
+    </section>
+    <div id="session" hidden>
+      <div id="summary"></div>
+      <strong id="goal"></strong> <span id="elapsed"></span>
+      <div class="layout">
+        <section aria-label="Übungspartie">
+          <div class="bar">
+            <strong><i></i>Clue</strong><span id="last">Schwarz</span>
           </div>
-          <button id="sound" aria-pressed="false">
-            <svg viewBox="0 0 24 24">
-              <path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14" /></svg
-            >Vorlesen
-          </button>
-        </div>
-        <div class="feedback" aria-live="polite">
-          <small id="caption"></small>
-          <p id="comment"></p>
-          <div id="hint" hidden></div>
-          <button id="next" hidden>Nächste Aufgabe →</button>
-        </div>
-        <div class="compose">
+          <div class="surface">
+            <div id="board" aria-label="Schachbrett" class="cg-wrap"></div>
+            <svg id="arrows" viewBox="0 0 800 800" aria-hidden="true"></svg>
+          </div>
+          <div class="bar">
+            <strong><i></i>Du</strong><span id="status" role="status"></span
+            ><button id="tip">Tipp</button>
+          </div>
+          <div id="hint" hidden role="status"></div>
+          <div class="actions" id="choices"></div>
+          <div class="actions">
+            <button id="why">Mein Zug erklärt</button
+            ><button id="danger">Was droht?</button
+            ><button id="undo">↶ Zurück</button>
+          </div>
           <div id="reply" role="status" hidden></div>
-          <div id="chips">
-            <button id="tip">Tipp</button><button>Was droht?</button
-            ><button>Mein Zug</button>
+          <div id="engine" role="status"></div>
+        </section>
+        <section class="panel" aria-label="Trainerchat">
+          <div class="head">
+            <img src="../src/assets/unicorn.png" alt="" />
+            <div>
+              <h2>Clue</h2>
+              Dein KI-Coach
+            </div>
+            <button id="sound" aria-pressed="false">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14"
+                /></svg
+              >Vorlesen
+            </button>
           </div>
-          <label for="question">Frage an Clue</label>
-          <form>
-            <input
-              id="question"
-              aria-label="Frage an Clue"
-              maxlength="300"
-              placeholder="Frag Clue zur Stellung …"
-              required
-              autocomplete="off"
-            />
-            <button
-              type="button"
-              id="mic"
-              aria-label="Frage diktieren"
-              title="Frage diktieren"
-              aria-pressed="false"
-            >
-              <svg viewBox="0 0 24 24">
-                <rect x="9" y="2" width="6" height="13" rx="3" />
-                <path d="M5 11a7 7 0 0 0 14 0M12 18v4M9 22h6" />
-              </svg>
-            </button>
-            <button aria-label="Senden">
-              <svg viewBox="0 0 24 24">
-                <path d="m3 3 18 9-18 9 4-9zM7 12h14" />
-              </svg>
-            </button>
-          </form>
-          <div id="voice" role="status"></div>
-        </div>
-      </section>
+          <div class="feedback" aria-live="polite">
+            <small id="caption"></small>
+            <p id="comment"></p>
+            <div id="review"></div>
+            <button id="continue" hidden>Frei weiterspielen</button>
+            <button id="next" hidden>Nächste Aufgabe →</button>
+          </div>
+          <div class="compose">
+            <details>
+              <summary>Fragen per Stichwort</summary>
+              <label for="question">Zum Beispiel „Wer deckt f3?“</label>
+              <form>
+                <input
+                  id="question"
+                  aria-label="Frage an Clue"
+                  maxlength="300"
+                  placeholder="Frag Clue zur Stellung …"
+                  required
+                  autocomplete="off"
+                />
+                <button
+                  type="button"
+                  id="mic"
+                  aria-label="Frage diktieren"
+                  title="Frage diktieren"
+                  aria-pressed="false"
+                >
+                  <svg viewBox="0 0 24 24">
+                    <rect x="9" y="2" width="6" height="13" rx="3" />
+                    <path d="M5 11a7 7 0 0 0 14 0M12 18v4M9 22h6" />
+                  </svg>
+                </button>
+                <button aria-label="Senden">
+                  <svg viewBox="0 0 24 24">
+                    <path d="m3 3 18 9-18 9 4-9zM7 12h14" />
+                  </svg>
+                </button>
+              </form>
+              <div id="voice" role="status"></div>
+            </details>
+          </div>
+        </section>
+      </div>
+      <div class="actions">
+        <button id="back">← Vorher</button><button id="live">Aktuell</button
+        ><button id="branch">Diesen Moment üben</button
+        ><button id="export">PGN ↓</button
+        ><button id="finish">Abschließen</button>
+      </div>
+      <ol id="timeline"></ol>
     </div>
+    <div id="notice" role="alert"></div>
     <footer>
       Lokale Schach-KI ·
       <details>
         <summary>So funktioniert Clue</summary>
         <p>
-          Du spielst Weiß. Wähle eine Figur und dann ein markiertes Zielfeld.
-          Clue sucht je nach Spielstärke einen bis drei Halbzüge voraus und
-          prüft weitere Schlagzüge. Tipps können Fehler enthalten. Der Chat
-          erkennt Fragen zu Zügen, Feldern, Figuren und Regeln anhand von
-          Schlüsselwörtern. Probiere „Was wäre mit e4?“ oder „Wer deckt f3?“.
+          Wähle eine Figur und dann ein markiertes Zielfeld. Stockfish 19 Lite
+          analysiert lokal. Leicht spielt absichtlich ungenau. Tipps können
+          Fehler enthalten. Der Chat erkennt Fragen zu Zügen, Feldern, Figuren
+          und Regeln anhand von Schlüsselwörtern. Probiere „Was wäre mit e4?“
+          oder „Wer deckt f3?“.
         </p>
         <p>
           Clue nutzt keinen API-Account. Die Stellung und deine Textfragen
-          werden im Browser verarbeitet. Die Aufgaben haben einen festen
-          Lösungszug. Die CPU-Stärke gilt für freie Züge, auch nach einer
-          gelösten Gabel. Beim Diktieren kann dein Browser Audio an seinen
+          werden im Browser verarbeitet. Üben gibt keine Punkte oder
+          Zertifikate. Beim Diktieren kann dein Browser Audio an seinen
           Spracherkennungsdienst schicken. Prüfe den Text vor dem Senden.
         </p>
+        <a href="../fish/NOTICE.txt">Stockfish · GPLv3 und Quellcode</a> ·
         <a href="../chess-license.txt">chess.js</a> · Figuren von Cburnett via
         Chessground,
         <a href="https://creativecommons.org/licenses/by-sa/3.0/"

@@ -463,3 +463,102 @@ dialog h2 {
     gap: 4px;
   }
 }
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0;
+}
+#start,
+#tip,
+#choices button {
+  background: #6033a5;
+  color: white;
+}
+#setup {
+  background: white;
+  border-radius: 20px;
+  padding: clamp(12px, 4vw, 36px);
+}
+summary {
+  cursor: pointer;
+  padding: 10px 0;
+  font-weight: bold;
+}
+.surface {
+  position: relative;
+}
+#arrows {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  pointer-events: none;
+}
+#timeline,
+#history {
+  max-height: 12rem;
+  overflow: auto;
+  padding: 0;
+  list-style: none;
+}
+#timeline button {
+  text-align: left;
+  justify-content: start;
+  width: 100%;
+  margin-bottom: 4px;
+}
+#engine,
+#summary {
+  font-size: 14px;
+  color: #53436c;
+}
+#review,
+#notice {
+  white-space: pre-line;
+}
+#session section,
+.settings label,
+.settings select {
+  min-width: 0;
+}
+#session .bar {
+  height: auto;
+  min-height: 44px;
+  gap: 4px;
+}
+.bar i {
+  background: #281f39;
+}
+#session[data-player="w"] .bar:nth-child(3) i,
+#session[data-player="b"] .bar:first-child i {
+  background: white;
+}
+:focus-visible {
+  outline: 3px solid #1266ab;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .animate .moved piece {
+    animation: land 0.3s ease-out;
+  }
+}
+@keyframes land {
+  from {
+    transform: translateY(-8%);
+  }
+}
+@media (max-width: 650px) {
+  .actions button {
+    padding: 9px;
+    font-size: 13px;
+  }
+  .settings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #session .bar {
+    font-size: 13px;
+  }
+  #coach .title {
+    margin: 8px 0;
+  }
+}

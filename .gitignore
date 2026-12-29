@@ -7,3 +7,5 @@ playwright-report/
 *.vault
 .env*
 reports/
+/public/fish/stockfish-*
+/public/fish/Copying.txt

@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
 const limit = 90 * 1024 * 1024;
@@ -61,6 +61,8 @@ export function newest(assets) {
   return file;
 }
 export async function publish(root, get) {
+  const manifest = root + "/prototype.json";
+  if (readFileSync(manifest, "utf8").trim() !== '{"digest":null}') invalid();
   const release = await get("releases/tags/studio-prototype", "optional");
   let digest = null;
   if (release) {
@@ -89,9 +91,7 @@ export async function publish(root, get) {
       flag: "wx",
     });
   }
-  writeFileSync(root + "/prototype.json", JSON.stringify({ digest }), {
-    flag: "wx",
-  });
+  if (digest) writeFileSync(manifest, JSON.stringify({ digest }));
   return digest;
 }
 if (

@@ -1,7 +1,7 @@
 import { expect, it } from "vitest";
 import { createHash } from "node:crypto";
 import { tmpdir } from "node:os";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { copyFileSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { publish, validate, newest } from "../scripts/prototype-vault.mjs";
 import { seal, openVault } from "../src/vault";
@@ -16,6 +16,7 @@ const current = {
 };
 it("publishes the latest sealed asset and keeps local decryption compatible", async () => {
   const root = mkdtempSync(join(tmpdir(), "cc-vault-"));
+  copyFileSync("public/prototype.json", root + "/prototype.json");
   try {
     const pass = crypto.randomUUID();
     const data = Buffer.from(await seal(samples(), pass));
@@ -59,6 +60,7 @@ it("fails closed on malformed, oversized, ambiguous or incomplete releases", () 
 });
 it("uses local mode only for a missing release", async () => {
   const root = mkdtempSync(join(tmpdir(), "cc-vault-"));
+  copyFileSync("public/prototype.json", root + "/prototype.json");
   try {
     await expect(
       publish(root, async () => {

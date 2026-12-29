@@ -72,7 +72,8 @@ test("adventures 3–9 play through with persistence", async ({ page }) => {
   );
   await page.setViewportSize({ width: 390, height: 844 });
   for (const p of adventures) {
-    await page.goto("/#learn/start");
+    // Wait for the dashboard to mount its hash listener after each reload.
+    await page.locator('.clueWelcome a[href="#learn/start"]').click();
     const path = page.locator(".adventure");
     await expect(path.locator("h1")).toContainText(p.group[1]);
     for (const [j, e] of p.tasks.entries()) {
@@ -99,6 +100,7 @@ test("adventures 3–9 play through with persistence", async ({ page }) => {
     }
     await expect(path.getByRole("status")).toContainText("Geschafft");
     await page.goto("/#suite");
+    await expect(page.locator(".clueWelcome")).toBeVisible();
     await page.reload();
   }
   expect(

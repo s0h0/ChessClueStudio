@@ -204,14 +204,43 @@ button:hover {
   stroke-width: 0.075;
   pointer-events: fill;
 }
-#kaufen {
-  padding: 5% 7%;
-  background: #dfefe9;
-  border-radius: 28px;
-}
-#kaufen small,
-#kaufen strong {
-  color: #0d6158;
+#kaufen { padding: clamp(16px,4vw,48px) 0; }
+.shop-intro {padding:clamp(22px,5vw,54px);border-radius:26px;color:white;background:radial-gradient(circle at 90% 15%,#8054bf,transparent 58%),#302050}
+.shop-intro small,.shop-intro a {color:#ffdc88}
+.shop-intro h1 {margin:10px 0;font-size:clamp(42px,5vw,62px)}
+.shop-intro a {display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.shop-filter {display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.shop-filter button {min-height:44px;padding:8px 16px}
+.shop-filter button[aria-pressed=true] {color:white;background:#583392;border-color:#583392}
+#kaufen [role=status] {font-size:14px;color:#575167}
+#kaufen :focus-visible {outline:3px solid #6c3abe;outline-offset:3px}
+#kaufen .shop-intro a:focus-visible {outline-color:#ffdc88}
+.shop-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,264px),1fr));gap:20px}
+.shop-grid article {display:flex;flex-direction:column;align-self:start;border-radius:22px;border:1px solid #e8e1f4;background:white;padding:0;margin:0;overflow:hidden}
+.shop-stage {display:grid;place-items:center;min-height:217px;background:linear-gradient(145deg,#f6f3fb,#e5dfef)}
+.shop-box {display:flex;flex-direction:column;align-items:center;justify-content:space-between;width:130px;height:166px;padding:12px 4px;color:white;transform:rotate(-6deg);border-radius:8px;box-shadow:-2px 3px #ccc5d7,-4px 5px white,-7px 8px #3c3253, -9px 16px 16px #2c1a4733;background-image:linear-gradient(145deg,#ffffff22,transparent 50%,#0002)}
+.shop-box span {font-weight:700;font-size:14px;color:#ffdf97}
+.shop-box b {font-size:14px}
+.shop-box img {object-fit:contain}
+.shop-info {padding:22px}
+.shop-info h2 {font-size:26px;line-height:1.15;margin:8px 0}
+.shop-info details {border-top:1px solid #e4dcef;border-bottom:0;padding:0}
+.shop-info summary {color:#563392;padding:14px 0 6px;min-height:44px}
+.shop-info details p {margin-bottom:0}
+.shop-controls,.shop-count {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.shop-controls {margin-top:24px}
+.shop-controls .shop-filter {margin:0 auto 0 0}
+.shop-controls input,.shop-controls select {font:inherit;border:1px solid #c8bade;background:white;color:#302050;padding:10px 12px;border-radius:12px;min-height:44px;max-width:100%;min-width:0}
+.shop-controls input {width:220px}
+.shop-count {justify-content:space-between;margin:6px 0}
+.shop-count button {color:#55308f;border:none;background:none;text-decoration:underline;padding:4px}
+.shop-info .shop-audience {color:#605673;font-size:14px}
+.shop-box b {text-align:center;line-height:1.15;hyphens:auto;overflow-wrap:anywhere}
+.shop-info h2 {overflow-wrap:anywhere;hyphens:auto}
+@media(max-width:600px){
+ .shop-controls input,.shop-controls select {width:100%}
+ .shop-filter button{padding:8px 11px;font-size:14px}
+ .shop-filter{gap:6px}
 }
 article {
   padding: 7%;
@@ -250,8 +279,7 @@ details {
   }
   .hero,
   .try,
-  article,
-  #kaufen {
+  article {
     padding: 28px 6%;
   }
   .pack {

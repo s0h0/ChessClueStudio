@@ -1,5 +1,7 @@
 # Implementation backlog
 
+Öffentlicher Studio-Start mit 209 Karten · [Prüfung](docs/reviews/public-start.md). Neue Snapshots brauchen eine separate Freigabe zur automatischen Entschlüsselung.
+
 ## [Suite · Masterplan #23](docs/MASTERPLAN_23.md)
 
 **0 von 63 abgenommen** · Beginnen mit UI-01, GAME-01, SHOP-01 und SYS-01. Bestehende Teilfunktionen zählen erst nach Prüfung gegen das gesamte Kriterium. PT je Aufgabe sind Mindestaufwände, die Spanne je Meilenstein enthält Reserve. P1 zuerst, P2 anschließend. Status und Belege nach [Prüfprogramm](docs/MASTERPLAN_23.md) direkt am Eintrag ergänzen.

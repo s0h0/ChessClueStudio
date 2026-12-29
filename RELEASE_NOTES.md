@@ -1,5 +1,7 @@
 # Release notes
 
+Studio öffnet beim Start die 209 öffentlichen Prototypkarten ohne Eingabe. Gespeicherte Projekte bleiben separat unter Workspace verfügbar. Lock schließt die Ansicht bis zum erneuten Öffnen oder Neuladen.
+
 ## In Prüfung · M2 und M3
 
 Clue bietet einen persönlichen Einstieg, lokale Wiederholungen und eine freiwillige Tagesaufgabe. Unter Lernen → Matt & Diagramme gibt es zehn Diagrammbeispiele und 40 Mattaufgaben aus der freien Lichess-Datenbank. Im Studio fügt Workspace → Add Mate die beiden Kartenstapel hinzu. [Prüfstand](docs/reviews/mate-map.md)

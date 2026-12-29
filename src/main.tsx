@@ -268,6 +268,7 @@ function App() {
       }
     });
   }
+  const startupProject = useRef<Project | null>(p);
   const [loadedDigest, setDigest] = useState("");
   function load(d: Project, digest = "") {
     if (dirty && !confirm("Discard unsaved changes and replace this project?"))
@@ -1208,7 +1209,10 @@ function App() {
                       !play && tab === i && !card ? "page" : undefined
                     }
                     className={!play && tab === i ? "active" : ""}
-                    onClick={() => nav(i)}
+                    onClick={() => {
+                      if (i !== 0) startupProject.current = null;
+                      nav(i);
+                    }}
                   >
                     <Icon />
                     {t}
@@ -1364,6 +1368,14 @@ function App() {
           {(tab === 0 || tab === 5) && !card && (
             <PrototypeVault
               key={tab}
+              autoStart={
+                p === startupProject.current &&
+                !dirty &&
+                !pass &&
+                !text &&
+                !selected.length &&
+                !deck
+              }
               loadedDigest={loadedDigest}
               load={load}
               project={p}

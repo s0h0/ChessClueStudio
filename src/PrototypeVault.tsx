@@ -2,6 +2,22 @@ import { useEffect, useRef, useState } from "react";
 import { openVault } from "./vault";
 import type { Project } from "./model";
 
+// Public demo only. A different snapshot requires a separate release decision.
+const publicDigest =
+  "fd66f48544ab1ec2b022d90fe6d5e8b749bbb5f9d217222f6c8882d6a37d6864";
+async function openDemo(text: string) {
+  const key = await crypto.subtle.importKey(
+    "raw",
+    Uint8Array.from(atob("Pw6LUe+DOv7MQSpIVxGUzUqKwW7bMQPj1vlEuQEvklE="), (c) =>
+      c.charCodeAt(0),
+    ),
+    "AES-GCM",
+    false,
+    ["decrypt"],
+  );
+  return openVault(text, key);
+}
+
 let cache: { digest: string; text: string } | undefined;
 async function latest(signal: AbortSignal) {
   const init: RequestInit = {
@@ -37,11 +53,13 @@ async function latest(signal: AbortSignal) {
 }
 
 export function PrototypeVault({
+  autoStart,
   loadedDigest,
   load,
   project,
   disabled,
 }: {
+  autoStart: boolean;
   loadedDigest: string;
   load: (p: Project, digest: string) => boolean;
   project: Project;
@@ -75,6 +93,22 @@ export function PrototypeVault({
       generation.current++;
     };
   }, [project, disabled]);
+  const demo = snapshot?.digest === publicDigest;
+  const automatic = demo && autoStart && !disabled && !loadedDigest;
+  useEffect(() => {
+    if (!automatic || !snapshot) return;
+    let cancelled = false;
+    openDemo(snapshot.text)
+      .then((next) => {
+        if (!cancelled) load(next, snapshot.digest);
+      })
+      .catch(() => {
+        if (!cancelled) setFailed(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [automatic, snapshot, retry]);
   if (failed)
     return (
       <div className="panel" role="status">
@@ -83,6 +117,35 @@ export function PrototypeVault({
       </div>
     );
   if (!snapshot || snapshot.digest === loadedDigest) return null;
+  if (automatic)
+    return (
+      <p className="panel" role="status">
+        Opening public prototype…
+      </p>
+    );
+  if (demo)
+    return (
+      <div className="panel">
+        <p>Public prototype · Your saved vault stays separate.</p>
+        <button
+          disabled={disabled || pending}
+          onClick={async () => {
+            const ticket = ++generation.current;
+            setPending(true);
+            try {
+              const next = await openDemo(snapshot.text);
+              if (ticket === generation.current) load(next, snapshot.digest);
+            } catch {
+              if (ticket === generation.current) setFailed(true);
+            } finally {
+              if (ticket === generation.current) setPending(false);
+            }
+          }}
+        >
+          Open public prototype
+        </button>
+      </div>
+    );
   return (
     <form
       className="panel"

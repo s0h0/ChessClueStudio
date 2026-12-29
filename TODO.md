@@ -1,5 +1,10 @@
 # Implementation backlog
 
+## Decks und Komplettpaket
+
+- [x] Zehn Verpackungsentwürfe und Paket mit Aktionskarten anzeigen.
+- [ ] Preise, Stückzahl der Aktionskarten und Druckfreigabe klären.
+
 ## Kartenansicht
 
 - [x] Kartenansicht mit beiden Seiten, Deck- und Lernzielfilter sowie Vergrößerung.

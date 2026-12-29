@@ -1,5 +1,9 @@
 # Release notes
 
+## ChessClue Card Game
+
+Die Vorschau zeigt zehn Einzeldecks und ein Komplettpaket mit Aktionskarten.
+
 ## Kartenansicht
 
 Unter Management & Admin öffnet „Kartenansicht“ beide Seiten nebeneinander. Nach Deck und Lernziel filtern, mit Pfeiltasten blättern und einzelne Seiten antippen, um sie zu vergrößern.

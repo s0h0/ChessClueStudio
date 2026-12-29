@@ -30,3 +30,34 @@ Discovery, Academy practice and rooms share one selector, validator and interact
 
 ## Pass-and-play boundary
 The public route `#spielen/lokal` mounts LocalPlay in either entry point. src/local/game.ts deals without replacement from the approved shared pool, reserves narrower topics first and derives scores from the answer list. The four phases are handoff, question, feedback and standings. Only an explicit reveal mounts Question. A repeated submission outside the question phase is ignored. Rematch rotates seats and uses previous families as a draw penalty. The UI stores this state only in React. No room protocol, vault access, telemetry, account or Academy evidence is involved. The deterministic logic fingerprint includes both local modules.
+
+## ADR 002 · Konten und Verkauf für [#23](MASTERPLAN_23.md) · Vorschlag
+
+Die Suite bleibt statisch auf GitHub Pages mit React und TypeScript. Der Spielserver verwaltet kurzlebige Räume. Eine getrennte serverseitige API übernimmt Identität, Synchronisation, Bestellung und Support. API-Ausfall lässt lokales Lernen verfügbar, zeigt den letzten Synchronisationsstand und sperrt neue Käufe. Der Zahlungsstatus bleibt bis zur Bestätigung offen.
+
+| Wahl | Kosten und Verantwortung | Standort, Ausfall und Wechsel |
+|---|---|---|
+| Betreut, bevorzugt für Pilot | Supabase PostgreSQL, Auth, Storage und Serverfunktionen. Grundtarif, Speicher, Traffic und Wiederherstellung kalkulieren. Team prüft Rechte, Updates und Restore. | EU-Region anfordern, Unterauftragnehmer und Logs prüfen. Bei Störung lokal weiterarbeiten. SQL-Dump, Objektexport und Identitätsmigration in Testumgebung erproben. |
+| Eigenbetrieb | PostgreSQL, Auth-Dienst, Objektspeicher und API auf eigenen Instanzen. Hosting, Patches, Bereitschaft und redundante Backups einpreisen. | EU-Hosting vertraglich sichern. Team organisiert Failover, Wiederanlauf und Umzug aus versionierten Migrationen und externen Sicherungen. |
+
+Angebote für gleiche Nutzerzahl, Speicher und Wiederherstellungsziele einholen. Entscheidung erst nach Kostenvergleich einschließlich Arbeitszeit und Datenschutzprüfung. Stripe Checkout, Transaktionsmail über ChessClue.com und Chatwoot mit geprüftem EU-Betrieb sind Kandidaten. Anbieter hinter getrennten Schnittstellen anbinden. Geheimnisse ausschließlich serverseitig halten.
+
+### Daten und Berechtigungen
+
+- Nutzer 1:1 Profil. Mitgliedschaft verbindet Nutzer und Organisation mit begrenzten Rollen. Elternzuordnung separat bestätigen. API prüft jede Aktion, Datenbank erzwingt Zeilenrechte. Ohne ausdrückliche Berechtigung verweigern.
+- Lernschema mit Versuchen je Profil, Ziel und Mission. Fortschritt und Erfolge daraus ableiten. Nur nach aktiver Wahl synchronisieren. Offline-Versuche mit eindeutiger ID zusammenführen, Versionskonflikte bei Einstellungen zur Auswahl vorlegen. Bei Abmeldung Warteschlange stoppen, Kontocache entfernen und getrennten Gaststand laden. Keine privaten Kartendaten oder Studio-Projekte übertragen.
+- Handel mit Produkt, Variante, zeitgebundenen Preisen, Bestellung mit optionalem Kundenbezug und Positionen mit eingefrorenem Preis und Steuer. Zahlungsereignisse und Lizenzen an Bestellung binden. Supportfall mit optionaler Bestellreferenz ohne Zugriff auf Lerndaten.
+- Checkout-Schlüssel pro Kaufversuch und eindeutige Anbieterereignisse speichern. Signatur, Betrag, Währung und Bestellung prüfen. Statuswechsel und eindeutigen Versandauftrag gemeinsam speichern. Bei widersprüchlicher Reihenfolge Anbieterstatus abrufen. Wiederholungen dürfen weder Erstattung noch Versand verdoppeln.
+- Fristen je Datenart vor Pilot festlegen. Löschung entkoppelt gesetzlich erforderliche Belege. Löschungen nach Restore nachziehen. Ausfall, fehlerhafte Zustellungen und ausstehende Zahlungen überwachen.
+
+| Rolle | Zulässiger Umfang |
+|---|---|
+| Gast | Öffentliche Spiele, lokaler Stand und eigene Gastbestellung mit Zugriffsnachweis |
+| Lernende | Eigenes Profil und eigene Versuche |
+| Eltern | Freigegebene Ansichten verknüpfter Kinder |
+| Lehrkräfte | Zugewiesene Klassen und freigegebene Lernziele |
+| Trainer | Zugewiesene Vereinsgruppen und freigegebene Lernziele |
+| Support | Zugewiesene Fälle und nötige Bestellinformationen |
+| Administration | Zweckgebundene, protokollierte Verwaltung mit MFA, kein pauschaler Inhaltszugriff |
+
+Das eingeklappte Menü steuert nur die Anzeige. Negative Tests je Rolle mit fremder ID und zweiter Organisation gehören zu SYS-04.

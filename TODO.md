@@ -1,5 +1,98 @@
 # Implementation backlog
 
+## [Suite · Masterplan #23](docs/MASTERPLAN_23.md)
+
+**0 von 63 abgenommen** · Beginnen mit UI-01, GAME-01, SHOP-01 und SYS-01. Bestehende Teilfunktionen zählen erst nach Prüfung gegen das gesamte Kriterium. PT je Aufgabe sind Mindestaufwände, die Spanne je Meilenstein enthält Reserve. P1 zuerst, P2 anschließend. Status und Belege nach [Prüfprogramm](docs/MASTERPLAN_23.md) direkt am Eintrag ergänzen.
+
+## M1 · Onlinekarten und Spielfluss · 5–8 PT
+
+- [ ] **UI-01** · P1 · 0,5 PT · benötigt – · **Mobile Runde dokumentieren** — Zwei Gäste spielen auf 320 px. Vier Screenshots zeigen Frage, Abgabe, Warten und Auflösung mit Zeit bis zur ersten Aufgabe und beobachteten Hürden.
+- [ ] **UI-02** · P1 · 0,5 PT · benötigt UI-01 · **Designsystem festlegen** — Farbwerte, Schrift, Abstände und Zustände der gemeinsamen Komponenten an einer Referenzkarte mit Kontrastmessung dokumentiert.
+- [ ] **UI-03** · P1 · 1 PT · benötigt UI-02 · **Kartenhierarchie umsetzen** — Runde, Punkte, Aufgabe, Brett und Aktion passen zusammen. Vor Auflösung verraten weder DOM-Beschriftung noch Markierung die Lösung.
+- [ ] **UI-04** · P1 · 0,5 PT · benötigt UI-03 · **Antwortteile korrekt markieren** — DE/EN zeigen c4 als eigene falsche Wahl und nur d4 mit Haken. Frage neutral, Wahr/Falsch als Aussage, Alternativen als Menge und Züge geordnet testen.
+- [ ] **UI-05** · P1 · 0,5 PT · benötigt UI-04 · **Fehler erklären** — Eigene Wahl, Lösung, Punkte und kurze Begründung erscheinen zusammen. Testperson erklärt den Fehler ohne Hilfe.
+- [ ] **UI-06** · P1 · 1 PT · benötigt UI-03 · **Lobby und Rückkehr absichern** — Doppeltippen zählt einmal. Warteziel, Timeout und nächste Aktion sind sichtbar. Mit #22 und #24 Abbruch und Rückkehr vor und nach Frist testen.
+- [ ] **UI-07** · P1 · 0,5 PT · benötigt UI-05, UI-06 · **Ergebnis und Revanche** — Weiter verdeckt weder Karte noch Brett. Rangliste, Revanche und gezielte Wiederholung funktionieren nach Spielende.
+- [ ] **UI-08** · P1 · 0,5 PT · benötigt UI-07 · **Mobile und barrierefreie Runde** — Komplette Runde besteht die Bedienprüfungen aus M8 inklusive Tastatur und Screenreader.
+
+## M2 · Diagramme und Markierungen · 4–6 PT
+
+- [ ] **VIS-01** · P1 · 1 PT · benötigt UI-02 · **Legende anlegen** — Im Farbkonzept alle sieben Bedeutungen an derselben Stellung zeigen, Fokus und Auswahl zugleich sichtbar.
+- [ ] **VIS-02** · P1 · 1 PT · benötigt VIS-01 · **Pfeile zeichnen** — Zugrichtung, Angriff, Verteidigung und Springerknick sind in beiden Orientierungen ohne Farbe erkennbar.
+- [ ] **VIS-03** · P1 · 0,5 PT · benötigt VIS-02, UI-04 · **Text mit Brett verbinden** — Fokus auf eine Koordinate hebt das passende Feld hervor, auch bei Schwarz unten.
+- [ ] **VIS-04** · P1 · 0,5 PT · benötigt VIS-03 · **Hinweise staffeln** — Erster Hinweis grenzt ein, zweiter erklärt das Motiv. Erst die Auflösung zeigt den ganzen Weg.
+- [ ] **VIS-05** · P1 · 0,5 PT · benötigt VIS-02 · **Überlagerungen regeln** — Bei einer Gabel bleiben beide Ziele, Figuren und Koordinaten trotz kreuzender Pfeile lesbar.
+- [ ] **VIS-06** · P1 · 0,5 PT · benötigt VIS-04, VIS-05 · **Ausgaben vergleichen** — Fünf Referenzfälle je Orientierung in Browser, Karte, Vorschau und Graustufen-PDF stimmen überein.
+
+## M3 · Dashboard und Lernwelt · 10–15 PT
+
+- [ ] **GAME-01** · P1 · 1 PT · benötigt – · **Einstieg mit Clue** — Persönliche Begrüßung und Erste Mission starten führen in höchstens zwei Aktionen zur Aufgabe. Alle Suite-Ziele erreichbar, Verwaltung zu.
+- [ ] **GAME-02** · P1 · 1 PT · benötigt GAME-01 · **Weiterlernen anbieten** — Leeres Profil erhält Empfehlung, Rückkehr öffnet nach Neuladen die letzte sinnvolle Aufgabe inklusive offener Fehler.
+- [ ] **GAME-03** · P1 · 2 PT · benötigt GAME-02 · **Spielbare Lernkarte** — Eine Mission zeigt Ziel, Position, Fortschritt, Abschluss und nächste spielbare Aufgabe.
+- [ ] **GAME-04** · P1 · 1 PT · benötigt GAME-03, VIS-04 · **Clue als Begleiter** — Nach Fehler bietet Clue freiwilligen Hinweis und neuen Versuch, nach Erfolg den nächsten Schritt.
+- [ ] **GAME-05** · P1 · 1 PT · benötigt GAME-03 · **XP und Abzeichen** — Erfolg wird einmal verbucht. Spielpunkte verändern weder Lernnachweis noch Freischaltungen.
+- [ ] **GAME-06** · P1 · 1 PT · benötigt GAME-05 · **Tagesaufgabe anbieten** — Überspringen und pausierte Tage kosten weder Fortschritt noch Zugang.
+- [ ] **GAME-07** · P1 · 1 PT · benötigt GAME-04 · **Feedback anpassen** — Ton bleibt nach Abschalten aus, reduzierte Bewegung unterdrückt Animationen ohne Informationsverlust.
+- [ ] **GAME-08** · P1 · 1 PT · benötigt GAME-04 · **Fehler wiederholen** — Eine falsche Aufgabe erscheint erneut, selbstständige Lösung aktualisiert die Wiederholung gemäß bestehender Lernlogik.
+- [ ] **GAME-09** · P1 · 1 PT · benötigt GAME-05, GAME-08 · **Fortschritt anzeigen** — Mit Hilfe und selbstständig gelöst sowie Spielpunkte sind getrennt und stimmen mit lokalem Stand nach Neustart überein.
+
+## M4 · Katalog und Produktseiten · 6–10 PT
+
+- [ ] **SHOP-01** · P1 · 1 PT · benötigt – · **36 Angebote inventarisieren** — Jede bestehende Demo hat stabile ID, Zielgruppe, Kategorie und Vorschau-Status. Ein weiterer Artikel lässt sich ohne Layoutänderung ergänzen.
+- [ ] **SHOP-02** · P1 · 1 PT · benötigt SHOP-01 · **Drei Musterseiten bauen** — Grundspiel, Schulset und Vereinsset nennen Nutzen, Zielgruppe, geprüften Umfang, Beispiel und Verfügbarkeit.
+- [ ] **SHOP-03** · P1 · 1 PT · benötigt SHOP-02 · **Verpackungsentwürfe gestalten** — Nur freigegebene Renderermotive, Entwurf beschriftet, keine erfundenen Bestandteile oder ungeklärten Personenrechte.
+- [ ] **SHOP-04** · P1 · 1 PT · benötigt SHOP-03 · **Neun Pilotbilder erstellen** — Je Muster liegen Titelbild, Detail und Anwendungsszene mit Herkunft vor.
+- [ ] **SHOP-05** · P1 · 0,5 PT · benötigt SHOP-02 · **Produkt ausprobieren** — Probekarte, Beispielseite und interaktive Vorschau funktionieren für Gäste ohne Bestellung.
+- [ ] **SHOP-06** · P1 · 0,5 PT · benötigt SHOP-01 · **Varianten und Bundles** — Einzelprodukt und Set haben eindeutige Bestandteile und lassen sich im Demomodus nicht bestellen.
+- [ ] **SHOP-07** · P1 · 0,5 PT · benötigt SHOP-04, SHOP-05 · **Bildqualität prüfen** — Rechteprotokoll, Alttexte, einheitliche Ausschnitte und responsive Größen belegt. Ladezeit mobil vor und nach Änderung gemessen.
+- [ ] **SHOP-08** · P1 · 0,5 PT · benötigt SHOP-01 · **Vertrieb kalkulieren** — Druck, Versand, Gebühren, Retouren und Betrieb je Kanal im Business Case mit Angeboten abgeglichen.
+
+## M5 · Konten und Backend · 12–20 PT
+
+- [ ] **SYS-01** · P1 · 1 PT · benötigt – · **Architektur entscheiden** — Betreuung und Eigenbetrieb nach Kosten, Standort, Ausfall und Wechsel bewertet. Betreiber und Datenschutzprüfung dokumentiert.
+- [ ] **SYS-02** · P1 · 1 PT · benötigt SYS-01 · **Datenmodell validieren** — Beziehungen und Löschregeln mit zwei Testorganisationen geprüft. Lern- und Kaufinformationen getrennt, kein Studio-Upload.
+- [ ] **SYS-03** · P2 · 2 PT · benötigt SYS-02 · **Kontozugang einrichten** — Registrieren, Anmelden, einmalige Wiederherstellung und Abmelden samt ungültiger Altsitzung getestet.
+- [ ] **SYS-04** · P2 · 1 PT · benötigt SYS-03 · **Rollen erzwingen** — API und Datenbank verweigern fremde Organisation und unzulässige Rollenwechsel in allen Rollen der Matrix.
+- [ ] **SYS-05** · P2 · 1 PT · benötigt SYS-04 · **Profile und Gruppen** — Einladung, Annahme und Entzug einer Schul- und Vereinsmitgliedschaft ändern nur zugehörige Rechte.
+- [ ] **SYS-06** · P2 · 1 PT · benötigt SYS-05, SYS-07, SYS-08 · **Fortschritt synchronisieren** — Erst nach Zustimmung synchronisieren. Zwei Geräte mit Offline-Konflikt verlieren keinen Versuch und zählen nichts doppelt.
+- [ ] **SYS-07** · P2 · 1 PT · benötigt SYS-03 · **Gastmodus erhalten** — Lokal spielen, offline üben und nach Abmeldung Gast bleiben ohne fremde Profildaten.
+- [ ] **SYS-08** · P2 · 1 PT · benötigt SYS-04 · **Datenschutz umsetzen** — Einwilligung, Minderjährigenschutz und Fristen geprüft. Export enthält nur eigene Daten, Löschung berücksichtigt Nachweispflichten.
+- [ ] **SYS-09** · P2 · 2 PT · benötigt SYS-02 · **Betrieb absichern** — Alarm ausgelöst und Backup isoliert wiederhergestellt. Datenverlust und Ausfallzeit gegen vereinbarte Ziele gemessen.
+- [ ] **SYS-10** · P2 · 1 PT · benötigt SYS-04 · **Adminzugang schützen** — Direktaufruf ohne Adminrolle oder zweiten Faktor abgelehnt. Privilegierte Aktionen protokolliert.
+
+## M6 · Bestellung und Zahlung · 10–15 PT
+
+- [ ] **PAY-01** · P2 · 1 PT · benötigt SHOP-08 · **Pilot auswählen** — Verantwortliche bestätigen Produkt, Land, Preis, Steuern, Versand, Bestand, Lieferzeit, Rückgabe und Vergleich der Checkout-Kosten.
+- [ ] **PAY-02** · P2 · 1 PT · benötigt PAY-01, SHOP-06 · **Warenkorb bauen** — Variante, Menge, Entfernen und Summen stimmen mit der Bestellübersicht überein.
+- [ ] **PAY-03** · P2 · 1 PT · benötigt PAY-02, SYS-02 · **Angebot prüfen** — Server berechnet Preis und Versand neu und stoppt veraltete Preise oder ausverkaufte Varianten.
+- [ ] **PAY-04** · P2 · 0,5 PT · benötigt PAY-03, SYS-07 · **Gastkauf ermöglichen** — Physischer Testkauf mit und ohne Konto möglich. Fremde Bestellungen bleiben gesperrt.
+- [ ] **PAY-05** · P2 · 1 PT · benötigt PAY-04 · **Stripe Checkout testen** — Gehostete Testzahlung mit Erfolg, Abbruch und Ablehnung durchlaufen. Keine Schlüssel oder Kartendaten in der Suite.
+- [ ] **PAY-06** · P2 · 1 PT · benötigt PAY-05 · **Webhooks verarbeiten** — Ungültige Signatur verworfen, Rückleitung allein ändert keinen Status. Verzögerte Bestätigung löst wartenden Status auf.
+- [ ] **PAY-07** · P2 · 1 PT · benötigt PAY-06, SYS-10 · **Bestellungen verwalten** — Kunde sieht eigene Historie, zuständiges Team sieht zulässige Vorgänge und nachvollziehbaren Status bei Ausfall.
+- [ ] **PAY-08** · P2 · 1 PT · benötigt PAY-07 · **Auslieferung vorbereiten** — Testrechnung und Versandstatus gehören zur richtigen Bestellung. Digitaler Testzugang erst nach Zahlung.
+- [ ] **PAY-09** · P2 · 1 PT · benötigt PAY-08 · **Storno und Erstattung** — Abbruch, Zahlungsfehler, Storno und Rückzahlung ergeben korrekte Bestände, Belege und Zugriffsrechte.
+- [ ] **PAY-10** · P2 · 0,5 PT · benötigt PAY-06 · **Doppelbuchung verhindern** — Doppelklick, parallele und verspätete Events ergeben genau eine bezahlte Bestellung und einen Bestätigungsauftrag.
+- [ ] **PAY-11** · P2 · 0,5 PT · benötigt PAY-09, PAY-10, COM-05, COM-09 · **Verkaufsfreigabe einholen** — Verträge, Pflichtangaben, Datenschutz, Widerruf, Steuer, Support und Rückabwicklung fachlich bestätigt. Test- und Livezugänge getrennt.
+- [ ] **PAY-12** · P2 · 0,5 PT · benötigt REL-01 · **Pilot kontrolliert öffnen** — Erst nach ausdrücklicher Freigabe genau einen Artikel aktivieren, Abschalten prüfen und alle übrigen Demos gesperrt lassen.
+
+## M7 · Mail und Kundenservice · 4–7 PT
+
+- [ ] **COM-01** · P2 · 0,5 PT · benötigt – · **Domain klären** — Zugriff auf ChessClue.com, Anbieter, Kosten, Postfächer und verantwortliche Personen bestätigt.
+- [ ] **COM-02** · P2 · 0,5 PT · benötigt COM-01 · **Absender absichern** — Nach DNS-Freigabe bestehen SPF, DKIM und DMARC. Antworten, Rückläufer und begrenzte Wiederholungen getestet.
+- [ ] **COM-03** · P2 · 0,5 PT · benötigt COM-01 · **Vorlagen gestalten** — Zugang, Bestellung, Versand, Erstattung und Support im Markendesign ohne Passwörter oder Lerndaten geprüft.
+- [ ] **COM-04** · P2 · 0,5 PT · benötigt COM-02, COM-03, PAY-10 · **Bestätigungen senden** — Je Registrierung und bezahlter Testbestellung genau eine Nachricht, unabhängig von Marketingzustimmung.
+- [ ] **COM-05** · P2 · 0,5 PT · benötigt COM-04, PAY-09 · **Statusmails senden** — Je Versand und Erstattung erreicht genau eine passende Nachricht das Testpostfach.
+- [ ] **COM-06** · P2 · 0,5 PT · benötigt – · **FAQ entwickeln** — Gäste finden Hilfe zu Spiel, Bestellung und Rückgabe sowie einen Kontaktweg.
+- [ ] **COM-07** · P2 · 0,5 PT · benötigt COM-06, COM-09 · **Livechat anbinden** — Servicezeiten sichtbar, Übergabe an einen Menschen getestet, Support klar vom Schachcoach getrennt.
+- [ ] **COM-08** · P2 · 0,25 PT · benötigt COM-07 · **Kontaktformular anbieten** — Außerhalb der Zeiten entsteht ein Supportfall mit Eingangsbestätigung, auch bei Chat-Ausfall.
+- [ ] **COM-09** · P2 · 0,25 PT · benötigt COM-06, SYS-08 · **Kontaktwege schützen** — Zugriffe, Missbrauchsschutz, Löschlauf und geschützter Kontakt für Minderjährige anhand eines Testfalls geprüft.
+
+## M8 · Integration und Freigabe · 5–10 PT
+
+- [ ] **REL-01** · P2 · 5 PT · benötigt UI-08, VIS-06, GAME-06, GAME-07, GAME-09, SHOP-07, PAY-11, COM-08, SYS-06, SYS-09 · **Gesamtprüfung durchführen** — Alle Paketnachweise und Entscheidungen liegen vor. Testkauf bis Erstattung, Rückfallprobe und Live-Prüfung der Suite bestanden.
+
+---
+
 ## Next product priority · [Shared question pool and variety](docs/CONCEPT.md#gemeinsamer-fragenpool-und-aufgabenvielfalt)
 - [x] Share reviewed DE/EN public tasks across Academy practice, solo and multiplayer. Preserve independent checkpoints, legacy invitations and feedback IDs.
 - [x] Deliver 10 distinct families per selectable topic, including tactics. Test five and ten rounds, pool exhaustion, rematches and reconnects in all six modes.

@@ -123,3 +123,21 @@ Jede Zeile beschreibt einen möglichen Lieferumfang, die zahlende Zielgruppe und
 - **Personal und Technik** brauchen realistische Verfügbarkeiten, vertretbare Gruppengrößen, Ausfallregelungen und eine Prüfung der laufenden Kosten pro aktivem Kunden.
 
 Grundlagen sind das [Produktkonzept](CONCEPT.md), die [Spielregeln](GAME_RULES.md), die [Ausgabeformate](OUTPUT_FORMATS.md) und die [öffentliche Artikelliste](../src/shop.json). Die hier skizzierten kommerziellen Leistungen sind Vorschläge. Der öffentlich zugängliche Lern- und Spielbereich bleibt separat nutzbar.
+
+## Pilotkalkulation für [#23](MASTERPLAN_23.md)
+
+Arbeitshypothese für PAY-01 ist das physische Grundspiel im deutschen Direktversand. Alle folgenden Beträge sind zusätzliche Rechenannahmen, keine Angebote. Vor Freigabe klären, welche Gebühren bereits in der Abwicklung stecken.
+
+| Sensitivität zum Basisszenario | Rechnung | Ergebnis |
+|---|---|---:|
+| Versandanteil innerhalb der bisherigen 4 € | 3 € Porto + 1 € Verpackung und Bearbeitung | 4 € |
+| Bisher nicht enthaltene Zahlungsgebühr je Spiel bei Einzelkauf | 25 € × 2 % + 0,30 € | 0,80 € |
+| Neuer Beitrag im Direktvertrieb | 10 € − 0,80 € | 9,20 € |
+| Zusätzlicher Betrieb pro Monat | 40 € Datenbank und Sicherung + 10 € Mail + 20 € Chat + 2 h Betreuung zu 30 € | 130 € |
+| Jahresergebnis bei 500 Spielen und sonst gleichen Mengen | 1.700 € − 500 × 0,80 € − 12 × 130 € | −260 € |
+
+Bei unveränderten übrigen Beiträgen braucht es mindestens 529 Spiele, um 3.300 € Restbedarf und 1.560 € Mehrkosten zu decken. Für den Handel Rabatt und Sammelversand neu ansetzen. Bei Schulen Beschaffung, Rechnung und Einweisung je Klasse kalkulieren, bei Vereinen Gruppenrabatt und Trainerzeit je Set. Erst nach realen Versandangeboten und Retourentest Preise festlegen.
+
+Ein eigener Warenkorb verwaltet Varianten und Mengen. Für die Zahlungsseite spart gehosteter Checkout Entwicklungs- und Wartungszeit, bindet aber an Anbieterfunktionen. Bei eigener Zahlungsoberfläche zusätzlich Entwicklung, Sicherheitsprüfung und laufende Pflege bewerten. Für beide Varianten Gebühren je Transaktion, Erstattung und Streitfall anfragen. Im Pilot den Warenkorb mit gehosteter Zahlung im Testsystem kombinieren.
+
+Mögliche Adressen unter chessclue.com sind `info@`, `support@`, `bestellung@`, `schulen@` und `vereine@`. Erst nach bestätigter Zuständigkeit, getesteter Zustellung und Vertretungsregelung veröffentlichen. Servicezeiten, Eskalation und Rückerstattungsfristen vor Verkaufsstart festlegen.

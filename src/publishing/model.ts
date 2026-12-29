@@ -1,3 +1,4 @@
+import { defaults } from "./defaults";
 import { z } from "zod";
 import type { Project } from "../model";
 import { hash } from "../quality/audit";
@@ -55,16 +56,20 @@ export const publication = z.strictObject({
   spine: z.enum(["off", "title", "title and author"]),
   artwork: z.literal("ChessClue vector v1"),
   metadata: listing,
+  suggestionsAccepted: z.boolean().optional(),
+  automatic: z.array(listing.keyof()).optional(),
 });
 export type BookPublication = z.infer<typeof publication>;
 export type Metadata = BookPublication["metadata"];
 export function newBook(p: Project) {
+  const language = p.languages[0] === "de" ? "de" : "en";
+  const metadata = defaults({ language, plan: "Q1" });
   return publication.parse({
     version: 1,
     id: crypto.randomUUID(),
     source: hash(p),
     selection: [],
-    language: p.languages[0] === "de" ? "de" : "en",
+    language,
     plan: "Q1",
     binding: "paperback",
     direction: "ltr",
@@ -74,14 +79,10 @@ export function newBook(p: Project) {
     finish: "matte",
     spine: "off",
     artwork: "ChessClue vector v1",
-    metadata: {
-      ...Object.fromEntries(listing.keyof().options.map((k) => [k, ""])),
-      isbnMode: "pending",
-      aiText: "pending",
-      aiImages: "pending",
-      aiTranslation: "pending",
-      lowContent: "pending",
-    },
+    metadata,
+    automatic: listing
+      .keyof()
+      .options.filter((k) => metadata[k] && metadata[k] !== "pending"),
   });
 }
 export function reconcile(b: BookPublication, p: Project) {

@@ -24,10 +24,18 @@ export async function archive(
   if (current !== report.revision || (release && !report.eligible))
     throw Error("Validate the current edition first");
   const files = await fonts(),
-    { metadata, selection, source, ...profile } = b;
+    {
+      metadata,
+      selection,
+      source,
+      automatic,
+      suggestionsAccepted,
+      ...profile
+    } = b;
   const mode = release ? "release candidate" : "DRAFT";
   const listing = {
     ...metadata,
+    unconfirmedSuggestions: suggestionsAccepted ? [] : (automatic ?? []),
     language: b.language,
     isbnStatus:
       metadata.isbnMode === "kdp-free" && !metadata.isbn

@@ -20,6 +20,9 @@ it("keeps the reviewed diagrams in sync with the legal solution", () => {
     103: "O-O-O",
     119: "Qg6+",
     118: "Qxf6",
+    143: "Nf6",
+    159: "d4",
+    165: "Kxe2",
     161: "Nf6",
     169: "Ra8#",
   };
@@ -43,9 +46,14 @@ it("checks German mate notation and forced replies against the starting boards",
   expect(mates.length).toBeGreaterThanOrEqual(40);
   for (const c of mates) {
     const game = new Chess(c.front[0].fen);
-    const moves = c.answer.de.split(" ");
+    const moves = c.answer.de
+      .replace(/\[solution\|([^\]]+)\]/g, "$1")
+      .split(" ");
     for (const [index, move] of moves.entries()) {
       const san = move.replace(/^[SLTD]/, (s) => letters[s]);
+      expect(c.answer.en.split(" ")[index], c.id).toBe(
+        "[solution|" + san + "]",
+      );
       if (index === 1) expect(game.moves(), c.id).toEqual([san]);
       expect(game.move(san, { strict: true }).san, c.id).toBe(san);
     }

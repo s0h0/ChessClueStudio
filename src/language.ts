@@ -17,3 +17,8 @@ export function wording(locale: string, raw: string) {
       return "EN · file (a–h), rank (1–8). Check English chess terminology.";
   }
 }
+
+// Navigation labels are plain text. The adjacent card SVG carries the colors.
+export function questionLabel(text: string) {
+  return text.replace(/\[[a-z]+\|([^\]]+)\]/g, "$1");
+}

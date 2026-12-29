@@ -1,3 +1,4 @@
+import { questionLabel } from "./language";
 import { menu, navTarget, publicRoute } from "./routes";
 import { addMates, diagrams } from "./learning/decks";
 
@@ -645,7 +646,7 @@ function App() {
                   }}
                 >
                   {face(c, p, lang, edition?.deck || "").svg}
-                  <b>{c.question[lang] || "Untitled card"}</b>
+                  <b>{questionLabel(c.question[lang] || "Untitled card")}</b>
                 </button>
                 <div className="meta">
                   <em>{state(c)}</em>
@@ -748,7 +749,7 @@ function App() {
             </button>
             <button onClick={() => pick(c.id)}>
               {active.id === "basics" && String(i + 1).padStart(3, "0") + " · "}
-              {c.question[lang] || c.id}
+              {questionLabel(c.question[lang] || c.id)}
             </button>
             <span>
               {c.editions.find((e) => e.deck === active.id)?.points ?? "Action"}

@@ -160,3 +160,7 @@ Card dimensions, manufacturer, artwork rights, authoritative dataset, print colo
 ## Pass and play
 - [x] One-device groups, individual topics, concealed turns, scoring, shared target, rematch and public rules.
 - [ ] Observe real family handoffs and compare topic balance with different skill levels. Test screen readers and Android system back navigation on devices.
+
+## CI
+- [x] Remove duplicate feature push runs, parallelize all engines and rooms, cache dependencies and browser binaries, and verify exact PR artifacts for Pages.
+- [ ] Track cold starts, GitHub runner queues and cache retention across subsequent releases.

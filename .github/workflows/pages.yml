@@ -1,39 +1,118 @@
 name: Studio checks and Pages
 on:
-  push:
-    branches: ["**"]
   pull_request:
+    branches: [main]
+  push:
+    branches: [main]
   workflow_dispatch:
+
 permissions:
   contents: read
+
+concurrency:
+  group: studio-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
-  verify:
+  build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+    outputs:
+      reuse: ${{ steps.lookup.outputs.id }}
+      artifact: ${{ steps.lookup.outputs.name || steps.package.outputs.name }}
+    env:
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      VITE_ROOM_SERVER: ${{ vars.VITE_ROOM_SERVER }}
+      VITE_PEER_SERVER: ${{ vars.VITE_PEER_SERVER }}
+      VITE_ICE_URL: ${{ vars.VITE_ICE_URL }}
+      VITE_ROOM_REPORT_URL: ${{ vars.VITE_ROOM_REPORT_URL }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - id: lookup
+        name: Look up a verified merge build
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/ci-pages.mjs lookup
+      - uses: actions/setup-node@v6
+        if: '!steps.lookup.outputs.id'
         with:
           node-version: 24
           cache: npm
+          cache-dependency-path: package-lock.json
       - run: npm ci
+        if: '!steps.lookup.outputs.id'
       - run: npm run typecheck:rooms
+        if: '!steps.lookup.outputs.id'
       - run: npm run build
-        env:
-          VITE_ROOM_SERVER: ${{ vars.VITE_ROOM_SERVER }}
-          VITE_PEER_SERVER: ${{ vars.VITE_PEER_SERVER }}
-          VITE_ICE_URL: ${{ vars.VITE_ICE_URL }}
-          VITE_ROOM_REPORT_URL: ${{ vars.VITE_ROOM_REPORT_URL }}
+        if: '!steps.lookup.outputs.id'
       - run: npm test
+        if: '!steps.lookup.outputs.id'
       - run: npm run qa:didactics
-      - uses: actions/upload-artifact@v4
-        if: always()
+        if: '!steps.lookup.outputs.id'
+      - uses: actions/upload-artifact@v7
+        if: always() && !steps.lookup.outputs.id
         with:
-          name: public-didactics
+          name: public-didactics-${{ github.run_attempt }}
           path: reports/didactics.*
-      - run: npx playwright install --with-deps chromium firefox webkit
-      - run: npm run e2e
+      - name: Check public artifact and fingerprint files
+        if: '!steps.lookup.outputs.id'
+        id: package
+        run: node scripts/ci-pages.mjs package
+      - uses: actions/upload-artifact@v7
+        if: '!steps.lookup.outputs.id'
+        with:
+          name: ${{ steps.package.outputs.name }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+
+  browser:
+    needs: build
+    if: '!needs.build.outputs.reuse'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/browser
+        with:
+          browser: ${{ matrix.browser }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: ${{ needs.build.outputs.artifact }}
+          path: dist
+      - name: Check build, run browser tests and verify PDF proofs
+        env:
+          SITE: ${{ needs.build.outputs.artifact }}
+          ENGINE: ${{ matrix.browser }}
+        run: |
+          node scripts/ci-pages.mjs check "$SITE"
+          npm run e2e -- --project="$ENGINE"
+          command -v pdfinfo >/dev/null || sudo apt-get install -y poppler-utils
+          node scripts/check-proofs.mjs
+
+  rooms:
+    needs: build
+    if: '!needs.build.outputs.reuse'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/browser
+        with:
+          browser: chromium
+          restore-only: 'true'
       - name: Verify tournament and guest recovery
         run: |
           ENABLE_PEER=1 ORIGINS=http://127.0.0.1:4177 npm run rooms &
@@ -47,20 +126,65 @@ jobs:
           curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:4178/spiel/ > /dev/null
           DIRECT=1 SIGNAL_DROP=1 MODE=Blitz ROOM_URL=http://127.0.0.1:4178/spiel/ node scripts/check-rooms.mjs
           ROOM_URL=http://127.0.0.1:4178/spiel/ node scripts/check-diagnostics.mjs
-      - run: sudo apt-get install -y poppler-utils
-      - run: node scripts/check-proofs.mjs
-      - name: Check public artifact
+
+  verify:
+    if: always() && !cancelled()
+    needs: [build, browser, rooms]
+    outputs:
+      index: ${{ steps.content.outputs.index }}
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - name: Require all checks or an exact verified PR build
+        env:
+          BUILD: ${{ needs.build.result }}
+          BROWSER: ${{ needs.browser.result }}
+          ROOMS: ${{ needs.rooms.result }}
+          REUSE: ${{ needs.build.outputs.reuse }}
         run: |
-          test -f dist/journey/index.html
-          test -f dist/spiel/index.html
-          test -z "$(find dist -type f \( -iname '*.csv' -o -iname '*.xlsx' -o -iname '*.vault' -o -iname '*.pem' -o -iname '.env*' \) -print -quit)"
-      - uses: actions/upload-pages-artifact@v3
+          test "$BUILD" = success
+          if [[ -n "$REUSE" ]]; then
+            test "$GITHUB_EVENT_NAME" = push
+            test "$GITHUB_REF" = refs/heads/main
+            test "$BROWSER" = skipped
+            test "$ROOMS" = skipped
+            echo "Reusing the exact package from [verified PR run $REUSE]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$REUSE). Browser and room jobs already passed there." >> "$GITHUB_STEP_SUMMARY"
+          else
+            test "$BROWSER" = success
+            test "$ROOMS" = success
+            echo "Full verification passed in this run, including three browsers, PDF proofs and rooms." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/checkout@v6
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          name: ${{ needs.build.outputs.artifact }}
+          path: dist
+          run-id: ${{ needs.build.outputs.reuse || github.run_id }}
+          github-token: ${{ github.token }}
+      - name: Verify the exact tested bytes before publication
+        id: content
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          SITE: ${{ needs.build.outputs.artifact }}
+        run: |
+          node scripts/ci-pages.mjs check "$SITE"
+          echo "index=$(sha256sum dist/index.html | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
           path: dist
+
   deploy:
     needs: verify
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: >-
+      always() && !cancelled() && needs.verify.result == 'success' &&
+      github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -71,9 +195,22 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
+      - name: Reject stale releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$GITHUB_SHA"
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
       - name: Verify live build
+        env:
+          SITE: ${{ steps.deploy.outputs.page_url }}
+          EXPECTED: ${{ needs.verify.outputs.index }}
         run: |
-          curl -fsSL --retry 5 --retry-all-errors "${{ steps.deploy.outputs.page_url }}" | grep -q 'ChessClue Studio'
-          curl -fsSL --retry 5 --retry-all-errors "${{ steps.deploy.outputs.page_url }}journey/" | grep -q 'Release Journey'
+          for attempt in {1..10}; do
+            if curl -fsSL "${SITE}?release=$GITHUB_SHA" -o index.html &&
+               echo "$EXPECTED  index.html" | sha256sum --check; then break; fi
+            sleep 5
+          done
+          echo "$EXPECTED  index.html" | sha256sum --check
+          grep -q 'ChessClue Studio' index.html
+          curl -fsSL --retry 5 --retry-all-errors "${SITE}journey/" | grep -q 'Release Journey'

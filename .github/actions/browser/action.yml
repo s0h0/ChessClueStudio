@@ -1,0 +1,48 @@
+name: Prepare Playwright
+description: Restore only the browser used by this job and install required system libraries
+inputs:
+  browser:
+    required: true
+    description: Playwright engine
+  restore-only:
+    description: Avoid a competing cache write in the multiplayer job
+    default: 'false'
+  prime:
+    description: Download for future runners without installing OS packages
+    default: 'false'
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v6
+      with:
+        node-version: 24
+        cache: npm
+        cache-dependency-path: package-lock.json
+    - run: npm ci --ignore-scripts
+      shell: bash
+    - uses: actions/cache/restore@v5
+      if: inputs.restore-only == 'true'
+      with:
+        path: ~/.cache/ms-playwright
+        key: playwright-v1-${{ runner.os }}-${{ runner.arch }}-${{ inputs.browser }}-${{ hashFiles('package-lock.json') }}
+    - uses: actions/cache@v5
+      if: inputs.restore-only != 'true'
+      with:
+        path: ~/.cache/ms-playwright
+        key: playwright-v1-${{ runner.os }}-${{ runner.arch }}-${{ inputs.browser }}-${{ hashFiles('package-lock.json') }}
+    # Playwright checks its local revision before downloading. Even on a hit
+    # the system packages are runner-local and must still be provisioned.
+    - shell: bash
+      env:
+        PRIME: ${{ inputs.prime }}
+        ENGINE: ${{ inputs.browser }}
+      run: |
+        if [[ "$PRIME" == true && "$ENGINE" != chromium ]]; then
+          npx --no-install playwright install "$ENGINE"
+          exit
+        fi
+        case "$ENGINE" in
+          chromium) npx --no-install playwright install --only-shell chromium ;;
+          firefox|webkit) npx --no-install playwright install --with-deps "$ENGINE" ;;
+          *) exit 1 ;;
+        esac

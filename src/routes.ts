@@ -2,6 +2,7 @@ export const menu = [
   ["#learn", "Lernen"],
   ["#spielen", "Card Battle online"],
   ["#coach", "KI-Coach"],
+  ["#kartenspiele", "Card Game"],
   ["#regeln", "Regeln"],
   ["#kaufen", "Shop"],
 ] as const;

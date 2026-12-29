@@ -56,6 +56,10 @@ export function Shop({ rules }: { rules: React.ReactNode }) {
           Schule und Verein. Alle Angebote sind Entwürfe. Bestellungen sind
           derzeit nicht möglich.
         </p>
+        <a href="#kartenspiele">
+          Card Game entdecken <ArrowRight size={18} />
+        </a>
+        {" · "}
         <a href="#regeln">
           Online-Regeln ausprobieren <ArrowRight size={18} />
         </a>

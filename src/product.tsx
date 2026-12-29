@@ -4,6 +4,7 @@ import { CardText } from "./pool/CardText";
 import guide from "./ChessClue-Spielanleitung.pdf?url";
 import { FeedbackSession, CardFeedback } from "./feedback";
 import { lazy, Suspense } from "react";
+const CardGame = lazy(() => import("./CardGame"));
 const Academy = lazy(() =>
   import("./learning/Academy").then((m) => ({ default: m.Academy })),
 );
@@ -241,12 +242,17 @@ function Product({ route, embedded }: { route: string; embedded: boolean }) {
         </a>
         <a href="#learn">Lernen</a>
         <a href="#spielen">Card Battle online</a>
+        <a href="#kartenspiele">Card Game</a>
         <a href="#regeln">
           <BookOpen size={17} /> Regeln
         </a>
       </header>
       <main id="start">
-        {route === "#probieren" ? (
+        {route === "#kartenspiele" ? (
+          <Suspense fallback={<p role="status">Card Game …</p>}>
+            <CardGame steps={steps} actions={actions} guide={guide} />
+          </Suspense>
+        ) : route === "#probieren" ? (
           <Try />
         ) : route === "#regeln" ? (
           <Rules />

@@ -1,5 +1,11 @@
 # Implementation backlog
 
+## Deck 03 · Movement review
+
+- [x] Review all 48 exercises and check the constrained movement/capture answers on all 40 teaching diagrams; see [findings and evidence](docs/reviews/deck-03.md).
+- [ ] Resolve D03-01–08: prerequisites and first-use guidance, pawn-question condition, move/capture feedback, solution diagrams, text-only response choices, final-test claims, annotation consistency and material-value references.
+- [ ] After authorised content revision, run the scoped didactic gate and independent reviews, prepare the duplex proof and obtain trainer/child/physical-print feedback. Existing cards and learning records remain unchanged by the review.
+
 ## Deck 02
 
 - [x] Add visible first-use hints and carry the setup forward from the pawns to the full starting position.

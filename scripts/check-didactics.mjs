@@ -28,6 +28,8 @@ const files = [
   "src/trial.ts",
   "src/quality/rules.ts",
   "src/learning/mastery.ts",
+  "src/learning/resume.ts",
+  "src/learning/Welcome.tsx",
   "src/learning/recall.ts",
   "src/pool/recall.ts",
   "src/solo.ts",

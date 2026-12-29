@@ -278,6 +278,7 @@ Card dimensions, manufacturer, artwork rights, authoritative dataset, print colo
 
 ## Shop
 - [x] Add a catalogue preview with filters and an offer-by-offer business case.
+- [x] Add a Lernkarten product scene to Card Game Basics (Grundspiel) with existing Modern sample faces, a new box concept, responsive assets and an explicit mockup caption. See [asset and review record](docs/reviews/lernkarten-product-scene.md).
 - [ ] Validate assumed costs, customer interest, content rights and fulfilment before considering any sales.
 
 ## Online cards
@@ -306,3 +307,6 @@ Card dimensions, manufacturer, artwork rights, authoritative dataset, print colo
 ## Development prototype
 - [x] Support encrypted import of bilingual Text records, including ungraded drafts. Add a private refresh command and check the complete collection in Studio.
 - [ ] Resolve outstanding mapping and source issues, review zero ratings, check teaching quality and complete print proofs before approval.
+
+- [x] Integrate the five remaining owner-requested product scenes alongside Basics; preserve catalogue/API data and preview controls. [Review and release tracking](docs/reviews/shop-product-scenes.md).
+- [ ] Verify six-scene shop release in CI and on live Pages; retain rollback tag pages/b2cf361.

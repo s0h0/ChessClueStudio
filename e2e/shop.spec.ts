@@ -9,6 +9,16 @@ test("Suite Shop and demo catalogue work without opening management", async ({
   await expect(menu).toHaveAttribute("aria-current", "page");
   await expect(page.locator(".management")).not.toHaveAttribute("open", "");
   await expect(page.locator("#kaufen article")).toHaveCount(6);
+  const product = page.getByRole("img", { name: /^ChessClue Lernkarten:/ });
+  await expect(product).toBeVisible();
+  await expect(product).toHaveAttribute("srcset", /768w, .*1536w/);
+  await expect(product).toHaveJSProperty("complete", true);
+  expect(
+    await product.evaluate((img: HTMLImageElement) => img.naturalWidth),
+  ).toBeGreaterThan(0);
+  await expect(
+    page.locator(".shop-product-scene figcaption").first(),
+  ).toContainText("Verpackungsentwurf");
   await page.getByRole("button", { name: "Schule", exact: true }).click();
   await expect(
     page.getByRole("heading", { name: "Schulverwaltung" }),
@@ -37,7 +47,8 @@ test("Suite Shop and demo catalogue work without opening management", async ({
 test("Mobile Suite and standalone demo shop", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 730 });
   await page.goto("/");
-  await page.locator('.destinations [href="#kaufen"]').click();
+  await page.getByRole("button", { name: "Menu", exact: true }).click();
+  await page.locator('#sections [href="#kaufen"]').click();
   for (const path of ["/#kaufen", "/spiel/#kaufen"]) {
     await expect(page).toHaveURL(new RegExp(path + "$"));
     await expect(page.locator("#kaufen")).toContainText(
@@ -57,6 +68,61 @@ test("Mobile Suite and standalone demo shop", async ({ page }) => {
           ),
       )
       .toBe(6);
+    const product = page.getByRole("img", { name: /^ChessClue Lernkarten:/ });
+    await expect(product).toBeVisible();
+    const images = page.locator("#kaufen article img");
+    await expect(images).toHaveCount(6);
+    for (const image of await images.all()) {
+      expect(
+        await image.evaluate(async (img: HTMLImageElement) => {
+          await img.decode();
+          return img.complete && img.naturalWidth > 0;
+        }),
+      ).toBe(true);
+      await expect(image).toHaveAttribute("srcset", /768w, .*1536w/);
+      expect(
+        await image.evaluate((img: HTMLImageElement) => img.currentSrc),
+      ).toContain(".webp");
+      const bounds = await image.boundingBox();
+      expect(bounds!.width / bounds!.height).toBeCloseTo(1.5, 1);
+    }
+    await expect(page.locator("#kaufen figcaption")).toHaveCount(6);
+    await expect(
+      page
+        .locator("#kaufen figcaption")
+        .filter({ hasText: "Beispieloberfläche" }),
+    ).toHaveCount(3);
+    const box = await product.boundingBox();
+    expect(box!.width / box!.height).toBeCloseTo(1.5, 1);
     if (path === "/#kaufen") await page.goto("/spiel/#kaufen");
+  }
+});
+
+test("Wide desktop selects the right product image for its pixel density", async ({
+  browser,
+  baseURL,
+}) => {
+  for (const deviceScaleFactor of [1, 2]) {
+    const context = await browser.newContext({
+      baseURL,
+      viewport: { width: 1920, height: 1080 },
+      deviceScaleFactor,
+    });
+    const page = await context.newPage();
+    for (const route of ["/#kaufen", "/spiel/#kaufen"]) {
+      await page.goto(route);
+      const image = page.getByRole("img", { name: /^ChessClue Lernkarten:/ });
+      await expect(image).toBeVisible();
+      const selected = await image.evaluate(async (img: HTMLImageElement) => {
+        await img.decode();
+        return img.currentSrc;
+      });
+      expect(selected).toContain(
+        deviceScaleFactor === 1
+          ? "lernkarten-scene-768-"
+          : "lernkarten-scene-1536-",
+      );
+    }
+    await context.close();
   }
 });

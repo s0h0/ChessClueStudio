@@ -1,3 +1,5 @@
+import SalesPlan from "./SalesPlan";
+import { Flag } from "lucide-react";
 import { FeedbackSession, useClearFeedback } from "./feedback";
 import { Dashboard, useAudit } from "./quality/dashboard";
 import { audit } from "./quality/audit";
@@ -98,7 +100,7 @@ function historyURL(hash: string) {
 const StudioPlay = lazy(() => import("./StudioPlay"));
 function playRoute() {
   if (!location.hash || location.hash === "#suite") return "#suite";
-  return /^#(spielen(?:\/.*)?|learn|train|coach|probieren|regeln|start|kaufen)$/.test(
+  return /^#(spielen(?:\/.*)?|learn|train|coach|probieren|regeln|start|kaufen|verkaufsplan)$/.test(
     location.hash,
   )
     ? location.hash
@@ -1114,6 +1116,14 @@ function App() {
                   </button>
                 );
               })}
+              <a
+                href="#verkaufsplan"
+                aria-current={play === "#verkaufsplan" ? "page" : undefined}
+                onClick={() => expand(false)}
+              >
+                <Flag />
+                Erster Verkauf
+              </a>
             </div>
           </details>
         </nav>
@@ -1198,6 +1208,10 @@ function App() {
                 <LayoutGrid />
                 Card Studio
               </a>
+              <a href="#verkaufsplan">
+                <Flag />
+                Erster Verkauf
+              </a>
               <a href="#modern">
                 <Palette />
                 Kartendesign
@@ -1205,6 +1219,8 @@ function App() {
             </div>
           </details>
         </main>
+      ) : play === "#verkaufsplan" ? (
+        <SalesPlan />
       ) : play === "#coach" ? (
         <div className="studio-play">
           <iframe

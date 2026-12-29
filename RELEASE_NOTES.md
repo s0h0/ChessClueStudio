@@ -1,5 +1,9 @@
 # Release notes
 
+## In Prüfung · M2 und M3
+
+Clue bietet einen persönlichen Einstieg, lokale Wiederholungen und eine freiwillige Tagesaufgabe. Unter Lernen → Matt & Diagramme gibt es zehn Diagrammbeispiele und 40 Mattaufgaben aus der freien Lichess-Datenbank. Im Studio fügt Workspace → Add Mate die beiden Kartenstapel hinzu. [Prüfstand](docs/reviews/mate-map.md)
+
 ## Studio · Legacy import and print validation
 
 Workspace now restores local question, answer and option images. Legacy imports convert supported HTML and flag uncertain mappings. Print Studio checks the batch and downloads a private JSON error report. Existing projects retain their edits. Reimport original files to apply automatic conversion. Independent content approval and physical proofing remain pending.

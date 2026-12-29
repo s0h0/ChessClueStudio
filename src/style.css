@@ -961,3 +961,12 @@ figcaption {
   .management[open]>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:5px}
 }
 .management summary:hover,.management summary:focus-visible { background:#45375f; color:white }
+.clueWelcome a{display:inline-block;background:#ffdd85;color:#301948;font-weight:750;border-radius:22px;padding:12px 20px;text-decoration:none}
+.clueWelcome summary{cursor:pointer;padding:12px 0;font-size:.88rem}
+.clueWelcome{overflow-wrap:anywhere;min-width:0}
+.clueWelcome input{max-width:100%;color:#302051}
+.welcome>div{min-width:0}
+@media(max-width:500px){.welcome{align-items:flex-start}.welcome img{width:20%}.clueWelcome a{padding:10px 12px}}
+.welcome .clueWelcome :is(p,summary){color:#fff}
+.welcome .clueWelcome details{border:0}
+.welcome .clueWelcome :focus-visible{outline:3px solid white;outline-offset:3px}

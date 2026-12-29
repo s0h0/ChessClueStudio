@@ -1,3 +1,6 @@
+import { Welcome } from "./learning/Welcome";
+import { addMates, diagrams } from "./learning/decks";
+
 import { PrototypeVault } from "./PrototypeVault";
 import SalesPlan from "./SalesPlan";
 import { Flag } from "lucide-react";
@@ -103,6 +106,7 @@ function historyURL(hash: string) {
 }
 const StudioPlay = lazy(() => import("./StudioPlay"));
 function playRoute() {
+  if (location.hash === "#learn/start") return "#learn";
   if (!location.hash || location.hash === "#suite") return "#suite";
   return /^#(spielen(?:\/.*)?|learn|train|coach|probieren|regeln|start|kaufen|verkaufsplan)$/.test(
     location.hash,
@@ -1048,6 +1052,34 @@ function App() {
             <button onClick={() => load(samples())}>Load samples</button>
             <button
               onClick={() => {
+                const d = structuredClone(p);
+                let count;
+                try {
+                  count = addMates(d);
+                } catch (error) {
+                  tell((error as Error).message);
+                  return;
+                }
+                if (count) {
+                  update((project) => {
+                    project.decks = d.decks;
+                    project.cards = d.cards;
+                  });
+                  nav(0);
+                  clear();
+                  check([]);
+                  select("mate1");
+                }
+                tell(count + " Lichess cards added · Mate in 1 / Mate in 2");
+              }}
+            >
+              Add Mate · Lichess CC0
+            </button>
+            <button onClick={() => load(diagrams())}>
+              Load diagram examples
+            </button>
+            <button
+              onClick={() => {
                 const l = prompt("Language code, e.g. fr")?.trim();
                 if (
                   l &&
@@ -1212,6 +1244,7 @@ function App() {
             <div>
               <small>SCHACH ENTDECKEN</small>
               <h1>ChessClue Suite</h1>
+              <Welcome />
             </div>
             <img src={unicorn} alt="" />
           </div>

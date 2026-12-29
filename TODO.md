@@ -1,5 +1,7 @@
 # Implementation backlog
 
+[KDP-Vergleich #33](docs/KDP.md) · Vier Varianten kalkuliert. Offen bleiben Probedrucke, Kopierrechte und Nachfrage bei Familien und Schulen.
+
 Öffentlicher Studio-Start mit 209 Karten · [Prüfung](docs/reviews/public-start.md). Neue Snapshots brauchen eine separate Freigabe zur automatischen Entschlüsselung.
 
 ## [Suite · Masterplan #23](docs/MASTERPLAN_23.md)

@@ -1,0 +1,90 @@
+{
+  "stundensatzCent": 4000,
+  "herkunft": {
+    "stundensatzCent": "Annahme",
+    "format": "Annahme",
+    "seiten": "Annahme",
+    "druck": "Annahme",
+    "markt": "Annahme",
+    "waehrung": {
+      "quelle": "https://kdp.amazon.com/de_DE/help/topic/G201834330",
+      "stand": "2026-12-29"
+    },
+    "preisCent": "Annahme",
+    "satzProzent": {
+      "quelle": "https://kdp.amazon.com/de_DE/help/topic/G201834330",
+      "stand": "2026-12-29"
+    },
+    "druckCent": {
+      "quelle": "https://kdp.amazon.com/de_DE/help/topic/G201834340",
+      "stand": "2026-12-29"
+    },
+    "fixCent": "Annahme"
+  },
+  "Quizkartenheft": {
+    "varianten": [
+      {
+        "id": "Q1",
+        "format": "6 × 9 Zoll",
+        "seiten": 100,
+        "druck": "S/W",
+        "markt": "Amazon.de",
+        "waehrung": "EUR",
+        "preisCent": 1000,
+        "satzProzent": 60,
+        "druckCent": 205,
+        "fixCent": 40000
+      },
+      {
+        "id": "Q2",
+        "format": "6 × 9 Zoll",
+        "seiten": 100,
+        "druck": "Standardfarbe",
+        "markt": "Amazon.de",
+        "waehrung": "EUR",
+        "preisCent": 1200,
+        "satzProzent": 60,
+        "druckCent": 315,
+        "fixCent": 52000
+      }
+    ],
+    "empfehlung": {
+      "id": "Q1",
+      "grund": "Bei gleicher Aufgabenzahl liegt die Preisbasis zwei Euro niedriger. Q2 bringt pro Verkauf nur zehn Cent mehr und bindet 120 Euro zusätzlich.",
+      "risiko": "Pfeile und markierte Felder können in Graustufen verschwimmen. Symbole und Linienarten im Probedruck prüfen."
+    }
+  },
+  "Arbeitsblättermappe": {
+    "varianten": [
+      {
+        "id": "A1",
+        "format": "8,5 × 11 Zoll",
+        "seiten": 120,
+        "druck": "S/W",
+        "markt": "Amazon.de",
+        "waehrung": "EUR",
+        "preisCent": 1300,
+        "satzProzent": 60,
+        "druckCent": 267,
+        "fixCent": 54000
+      },
+      {
+        "id": "A2",
+        "format": "8,5 × 11 Zoll",
+        "seiten": 120,
+        "druck": "Standardfarbe",
+        "markt": "Amazon.de",
+        "waehrung": "EUR",
+        "preisCent": 1600,
+        "satzProzent": 60,
+        "druckCent": 495,
+        "fixCent": 66000
+      }
+    ],
+    "empfehlung": {
+      "id": "A1",
+      "grund": "A1 erwirtschaftet trotz drei Euro niedrigerer Preisbasis 48 Cent mehr je Exemplar. Schwarz-Weiß passt zum Schulalltag mit Kopierern.",
+      "risiko": "Eine gebundene Vorlage kann am Bund Schatten werfen. Vor der Freigabe auf einem Schulkopierer auf A4 verkleinern und die Lesbarkeit prüfen."
+    }
+  }
+}

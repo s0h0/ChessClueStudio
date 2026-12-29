@@ -17,7 +17,7 @@ import {
 } from "./catalogue";
 import { accepts, branches, example, capacityFor, available } from "./engine";
 import { cardMemory, mistakes, practiceDraw } from "./recall";
-import { CardText, AnswerText } from "./CardText";
+import { CardText, AnswerText, splitCopy } from "./CardText";
 import {
   CheckCircle2,
   CircleHelp,
@@ -167,6 +167,7 @@ type Props = {
   submit: (value: string) => void;
   locked?: boolean;
   reveal?: string;
+  onHint?: () => void;
   help?: boolean;
   role?: "attack" | "defence";
 };
@@ -176,6 +177,7 @@ export function Question({
   submit,
   locked = false,
   reveal,
+  onHint,
   help = true,
   role,
 }: Props) {
@@ -355,10 +357,7 @@ export function Question({
           <span>{f === "fact" ? t("Wissen", "Knowledge") : card.module}</span>
         </div>
         <h2 tabIndex={-1} ref={heading}>
-          <CardText
-            text={done ? card.question[lang] : prompt}
-            answers={solvedTerms}
-          />
+          <CardText text={done ? card.question[lang] : prompt} answers={[]} />
         </h2>
         {first?.kind === "teaching" && (
           <small className="diagram-note">
@@ -428,7 +427,10 @@ export function Question({
               </details>
             )}
             <p className="reason">
-              <CardText text={card.explanation[lang]} answers={solvedTerms} />
+              <CardText
+                text={card.explanation[lang]}
+                answers={f === "fact" ? [] : solvedTerms}
+              />
             </p>
             {dangerMap.length > 0 && (
               <div className="pool-actions">
@@ -456,14 +458,24 @@ export function Question({
         ) : (
           <>
             {help && (
-              <button aria-expanded={hint} onClick={() => show(!hint)}>
+              <button
+                aria-expanded={hint}
+                onClick={() => {
+                  onHint?.();
+                  show(!hint);
+                }}
+              >
                 <Lightbulb size={18} />
                 {t("Tipp", "Hint")}
               </button>
             )}
             {hint && (
               <p className="card-hint">
-                <CardText text={card.hints[0][lang]} />
+                <CardText
+                  text={
+                    splitCopy(card.question[lang]).hint || card.hints[0][lang]
+                  }
+                />
               </p>
             )}
             {memory && !hidden && (

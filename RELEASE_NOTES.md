@@ -1,5 +1,7 @@
 # Release notes
 
+[Suite #23 · Vorschau](docs/reviews/suite-23.md) · Sieben weitere Abenteuer, freies Üben im Lernbereich, Card Battle online und sechs Produktvorschauen. Konten und Bestelltests erfordern separate Testdienste.
+
 [KDP-Kalkulation](docs/KDP.md) für zwei Schachhefte mit vier Ausstattungen, Tarifquellen und reproduzierbarer Vergleichstabelle.
 
 Studio öffnet beim Start die 209 öffentlichen Prototypkarten ohne Eingabe. Gespeicherte Projekte bleiben separat unter Workspace verfügbar. Lock schließt die Ansicht bis zum erneuten Öffnen oder Neuladen.

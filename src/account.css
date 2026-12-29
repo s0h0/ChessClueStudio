@@ -1,0 +1,7 @@
+body{background:#f5f2fb;font:1rem/1.6 system-ui;color:#281849}
+main{max-width:42rem;margin:5vh auto;background:white;border-radius:20px;padding:clamp(1rem,4vw,3rem);overflow-wrap:anywhere}
+fieldset{min-width:0;border:1px solid #d5cce6;border-radius:14px}
+label{display:block;margin:1rem 0}
+input{max-width:100%;box-sizing:border-box;font:inherit}
+button{border:none;background:#573090;color:white;border-radius:12px;padding:.7rem 1rem;margin:.25rem;font:inherit;cursor:pointer}
+button:disabled{background:#e8e1f4;color:#514765;cursor:default}

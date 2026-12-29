@@ -12,6 +12,9 @@ export const buildKey = (tree, parents, env) =>
     JSON.stringify([
       tree,
       parents,
+      env.VITE_OIDC_AUTHORITY,
+      env.VITE_OIDC_CLIENT,
+      env.VITE_COMMERCE_API,
       env.VITE_ROOM_SERVER,
       env.VITE_PEER_SERVER,
       env.VITE_ICE_URL,

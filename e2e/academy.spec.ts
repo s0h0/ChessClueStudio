@@ -101,7 +101,7 @@ test("English path unlocks and persists independently of the quiz", async ({
   await page.getByText("Üben", { exact: true }).click();
   await mission(page, 0).click();
   await expect(page.locator(".lesson")).toBeVisible();
-  await page.getByText("Spielen", { exact: true }).click();
+  await page.getByText("Card Battle online", { exact: true }).click();
   await expect(page.getByText("Einzelspieler", { exact: true })).toBeVisible();
 });
 test("quality dashboard handles creation and direct navigation", async ({

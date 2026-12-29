@@ -16,9 +16,12 @@ test("Public Suite, collapsed management, illustrated practice and PDF", async (
   await expect(page.locator(".management button").first()).toBeHidden();
   await page.setViewportSize({ width: 360, height: 800 });
   await page.locator('.destinations [href="#regeln"]').click();
+  await page.goto("/#kaufen");
+  await page.getByText("ClueCards · Spielregeln").first().click();
   const pdf = page.waitForEvent("download");
-  await page.getByText("Anleitung herunterladen (PDF)").click();
+  await page.getByText("Anleitung herunterladen (PDF)").first().click();
   expect((await pdf).suggestedFilename()).toBe("ChessClue-Spielanleitung.pdf");
+  await page.getByText("Proberunde am Tisch").click();
   const demo = page.locator("#proberunde");
   const click = (name: string) =>
     demo.getByRole("button", { name, exact: true }).click();

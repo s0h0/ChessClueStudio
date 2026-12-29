@@ -36,8 +36,11 @@ test("mobile discovery across response types", async ({ page }, info) => {
     await expect(
       q.locator(".pool-result .answer-token.right").first(),
     ).toHaveCSS("color", "rgb(8, 99, 62)");
+    await expect(q.locator("h2 .card-term.right")).toHaveCount(0);
     if (f === "locate")
-      await expect(q.locator("h2 .card-term.right")).toHaveText(answer);
+      await expect(
+        q.locator(".pool-result .answer-token.right").first(),
+      ).toHaveText(answer);
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(360);
@@ -111,7 +114,7 @@ test("missed discovery card survives reload and repeats until corrected without 
     q.locator('[data-response="' + v + '"]').click();
   await select(wrong);
   await page.reload();
-  await page.locator('#sections a[href="#train"]').click();
+  await page.locator('#sections a[href="#learn"]').click();
   await page.getByRole("button", { name: /Fehler üben · 1/ }).click();
   await expect(q).toHaveAttribute("data-id", id!);
   await select(wrong);

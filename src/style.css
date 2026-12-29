@@ -973,3 +973,10 @@ figcaption {
 .welcome .clueWelcome :is(p,summary){color:#fff}
 .welcome .clueWelcome details{border:0}
 .welcome .clueWelcome :focus-visible{outline:3px solid white;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+ .suite-start .welcome>img{animation:clue-arrival .85s ease-out both}
+ @keyframes clue-arrival{from{transform:translateY(12px) rotate(-5deg);opacity:.2}to{transform:none;opacity:1}}
+}
+.adventure{max-width:58rem;margin:auto;padding:1rem}
+.adventure .cta{margin:1rem 0}
+.adventure h1,.island h2{overflow-wrap:anywhere}

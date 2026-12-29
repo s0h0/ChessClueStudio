@@ -8,7 +8,7 @@ Status: proposed design baseline; final visual approval pending.
 
 ## Mini-deck rules insert
 
-Use the [approved packaging reference](../design/examples/card-packaging-2026-12-29/README.md) for the blue banner, six numbered steps and separated footer. The bundled rules-logo.png is the original logo_bg_horse.png from that reference. The 63 × 88 mm insert uses shorter copy. Check 2 mm body type on paper before approving production. In German, enter six lines as “Heading – body” on the front and five lines in the same format for the modes on the reverse. Older free-text inserts retain their original layout.
+Use the [approved two-sided A6 artwork](../public/ChessClue-Regelkarte-A6.pdf) for all ten decks. Keep the violet checkerboard header, ChessClue unicorn, six steps and five illustrated modes. The numbered PNGs reproduce the two PDF pages for Studio. The fixed artwork is bound to the text in src/a6Rules.json. Custom text uses the editable typeset layout. The earlier blue layout remains available for legacy projects. The mode and reward icons are from [Font Awesome Free by Fonticons](https://fontawesome.com/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), recoloured for this design.
 
 ## Brand identity
 - Preserve the existing ChessClue logo and purple unicorn mascot as the starting identity. Inventory original assets, exact colors, typography, provenance and usage rights before adopting or modifying them. Do not invent a replacement logo or claim exact brand colors before inspection.

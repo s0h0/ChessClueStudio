@@ -1,3 +1,4 @@
+import { isA6, ruleArt } from "./a6";
 import { jsPDF } from "jspdf";
 import "svg2pdf.js";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -13,6 +14,8 @@ export async function proof(
   deck: string,
   mode: string,
 ) {
+  const inserts = cards.filter((c) => isA6(c, lang));
+  const playing = cards.filter((c) => !isA6(c, lang));
   const errors = await inspectBatch(p, cards, lang, deck, mode);
   if (errors.length)
     throw Error(errors.map((e) => e.card + " · " + e.problem).join("\n"));
@@ -27,11 +30,20 @@ export async function proof(
   const font = encode(
     new Uint8Array(await (await fetch("./DejaVuSans.ttf")).arrayBuffer()),
   );
+  const art = inserts.length
+    ? await Promise.all(
+        [false, true].map(async (back) => {
+          const response = await fetch(ruleArt(back));
+          if (!response.ok) throw Error("A6 artwork unavailable");
+          return new Uint8Array(await response.arrayBuffer());
+        }),
+      )
+    : [];
   async function generate(sides: boolean[], suffix: string) {
     const doc = new jsPDF({
       unit: "mm",
-      format: sheet ? "a4" : [w, h],
-      orientation: !sheet && w > h ? "l" : "p",
+      format: sheet ? "a4" : inserts.length ? [105, 148] : [w, h],
+      orientation: !sheet && !inserts.length && w > h ? "l" : "p",
       putOnlyUsedFonts: true,
       compress: true,
     });
@@ -41,11 +53,40 @@ export async function proof(
     doc.addFont("StudioTitle.ttf", "StudioTitle", "normal");
     doc.setFont("Studio");
     let pages = 0;
-    const step = sheet ? count : 1;
-    for (let start = 0; start < cards.length; start += step)
+    function page(width: number, height: number) {
+      if (pages++) doc.addPage([width, height], width > height ? "l" : "p");
+    }
+    for (const insert of inserts) {
       for (const back of sides) {
-        if (pages++) doc.addPage();
-        for (const [index, c] of cards.slice(start, start + step).entries()) {
+        page(sheet ? 210 : 105, sheet ? 297 : 148);
+        const x = sheet ? 52.5 : 0,
+          y = sheet ? 74.5 : 0;
+        doc.addImage(
+          art[Number(back)],
+          "PNG",
+          x,
+          y,
+          105,
+          148,
+          insert.id + String(back),
+        );
+        if (sheet) {
+          doc.setLineWidth(0.12);
+          for (const dx of [-1, 1])
+            for (const dy of [-1, 1]) {
+              const a = x + (dx > 0 ? 105 : 0),
+                b = y + (dy > 0 ? 148 : 0);
+              doc.line(a + dx, b, a + 4 * dx, b);
+              doc.line(a, b + dy, a, b + 4 * dy);
+            }
+        }
+      }
+    }
+    const step = sheet ? count : 1;
+    for (let start = 0; start < playing.length; start += step)
+      for (const back of sides) {
+        page(sheet ? 210 : w, sheet ? 297 : h);
+        for (const [index, c] of playing.slice(start, start + step).entries()) {
           const [col, row] = slot(index, cols, back);
           const x = sheet ? (210 - cols * (w + 4)) / 2 + 2 + col * (w + 4) : 0,
             y = sheet ? (297 - rows * (h + 4)) / 2 + 2 + row * (h + 4) : 0;

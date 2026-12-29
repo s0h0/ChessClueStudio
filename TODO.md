@@ -1,5 +1,10 @@
 # Implementation backlog
 
+## A6 rules insert
+
+- [x] Use the approved two-sided A6 artwork in all ten decks, the catalogue and PDF exports.
+- [ ] Physical proof at actual size. No additional local tests or review rounds requested.
+
 ## Colourful worksheet workshop
 
 - [x] Redesign the worksheet page with illustrated navigation, a painting sandbox, original logo/icon and a craft/rhyme section.

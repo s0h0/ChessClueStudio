@@ -1,3 +1,4 @@
+import { a6Face, isA6 } from "./a6";
 import { rulesCard } from "./rulesCard";
 import { originalOpacity } from "./annotations";
 import unicorn from "./assets/unicorn.png?inline";
@@ -18,6 +19,7 @@ export function face(
   guides = false,
   includeBleed = guides,
 ) {
+  if (isA6(c, lang)) return a6Face(back);
   const {
     width: w,
     height: h,

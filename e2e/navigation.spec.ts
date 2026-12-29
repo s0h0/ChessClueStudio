@@ -27,7 +27,7 @@ for (const [width, height] of [
       "data-task",
       tasks(missions[0])[0].id,
     );
-    const trigger = page.locator(".menu");
+    const trigger = page.locator("button.menu[aria-controls=sections]");
     const links = page.locator("#sections > a");
     const rows = table.filter((r) => r[0] === "main");
     for (const [index, row] of rows.entries()) {

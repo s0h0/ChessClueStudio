@@ -9,7 +9,7 @@ test("admin pairs both sides, filters and navigates within the deck", async ({
   const goal = page.getByLabel("Lernziel", { exact: true });
   const prev = page.getByRole("button", { name: "Zurück" });
   const next = page.getByRole("button", { name: "Weiter" });
-  await expect(count).toHaveText("1 von 428");
+  await expect(count).toHaveText("1 von 440");
   await expect(page.locator("figcaption")).toHaveText([
     "Vorderseite",
     "Rückseite",
@@ -32,7 +32,7 @@ test("admin pairs both sides, filters and navigates within the deck", async ({
   await expect(count).toHaveText("2 von 4");
   await deck.selectOption("mini-03");
   await expect(goal).toHaveValue("");
-  await expect(count).toHaveText("1 von 50");
+  await expect(count).toHaveText("1 von 62");
   await page.setViewportSize({ width: 390, height: 840 });
   const [a, b] = await faces.evaluateAll((nodes) =>
     nodes.map((n) => n.getBoundingClientRect()),
@@ -49,7 +49,7 @@ test("admin pairs both sides, filters and navigates within the deck", async ({
   await page.keyboard.press("ArrowRight");
   await page.keyboard.press("Escape");
   await expect(dialog).not.toBeVisible();
-  await expect(count).toHaveText("1 von 50");
+  await expect(count).toHaveText("1 von 62");
 });
 
 test("Deck 01 shows 32 exercises and a one-point imagination card", async ({
@@ -175,9 +175,57 @@ test("Deck 03 describes the pieces and both target squares before revealing the 
   await expect(front).toHaveAccessibleDescription(
     /Turm, weiß auf b2.*Gelb markiert sind b7, f6/,
   );
-  await expect(front).not.toHaveAccessibleDescription(/Er erreicht b7/);
+  await expect(front).not.toHaveAccessibleDescription(/Ihre Ziele sind b7/);
   await expect(back).toHaveAccessibleDescription(
-    /Er erreicht b7.*Turm, weiß auf b7/,
+    /Ihre Ziele sind b7 und f6.*Turm, weiß auf b7.*Läufer, weiß auf f6/,
   );
   await expect(front.locator("[data-print-hint]")).toHaveCount(0);
+});
+
+test("Deck 03 pairs pictures, movement diagrams and values without revealing the key", async ({
+  page,
+}) => {
+  await page.goto("/#admin");
+  await page.getByLabel("Deck", { exact: true }).selectOption("mini-03");
+  const next = page.getByRole("button", { name: "Weiter" });
+  const faces = page.locator("button.proof-card");
+  await expect(page.locator(".review-pager b")).toHaveText("1 von 62");
+  await page.evaluate(() => document.fonts.ready);
+  const modes: string[] = [];
+  for (let n = 1; n <= 61; n++) {
+    await next.click();
+    await expect(page.locator(".review-pair .warn")).toHaveCount(0);
+    const front = faces.first(),
+      back = faces.last();
+    if (n === 31)
+      await expect(back.locator("[data-side=inspiration]")).toHaveCount(1);
+    const panel = front.locator("[data-match]");
+    if (await panel.count()) {
+      const mode = (await panel.getAttribute("data-match"))!;
+      modes.push(mode);
+      await expect(back.locator("[data-match]")).toHaveAttribute(
+        "data-match",
+        mode,
+      );
+      await expect(front).not.toHaveAccessibleDescription(/1[A-E], 2[A-E]/);
+      await expect(back).toHaveAccessibleDescription(/1[A-E], 2[A-E]/);
+      if (mode === "footprints") {
+        await expect(panel.locator("[data-print-square]")).toHaveCount(24);
+        await expect(front).toHaveAccessibleDescription(/Von c3 erreichbar/);
+        await expect(back).toContainText(/1B,\s*2C,\s*3A/);
+      }
+    }
+    if (n === 26)
+      await expect(front).toHaveAccessibleDescription(/Pfeil d1 – c3/);
+    if (n >= 58)
+      await expect(front.locator("[data-print-hint]")).toHaveCount(0);
+  }
+  expect(modes).toEqual([
+    "names",
+    "directions",
+    "rules",
+    "footprints",
+    "values",
+    "rules",
+  ]);
 });

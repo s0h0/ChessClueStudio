@@ -1,5 +1,35 @@
 # Deck 03 · So ziehen die Figuren
 
+## Erweiterung auf 60 Aufgaben
+
+Ausgangspunkt ist 57e9acc. Die 48 bisherigen Aufgaben behalten ihre IDs. Die neuen IDs 049–060 sind über das Deck verteilt. Die Nummern in der folgenden Tabelle zählen nur Aufgaben. Den 60 Aufgaben sind eine Regelkarte und die Fantasiekarte „Raketenstiefel“ beigefügt. Sie folgt nach 30 Aufgaben an Spielposition 31 und ist Karte 32 von 62 in der Studio-Ansicht. 39 Aufgaben haben einen sichtbaren Tipp. Mit der eigenen Idee sind 167 Übungssterne möglich.
+
+| Aufgabe | ID | Lernschritt |
+|---|---|---|
+| 05 | 053 | Vier Figurenbilder und ihre Namen aus Deck 02 wiedererkennen |
+| 14 | 050 | Alle Zugrichtungen von Läufer, Dame und Turm vergleichen |
+| 19 | 052 | Beschreibungen zu König, Turm und Läufer finden |
+| 22 | 058 | Aus drei Pfeilen einen erlaubten Springersprung auswählen |
+| 25 | 049 | Alle Fußabdrücke im Ausschnitt einer Figur zuordnen |
+| 26 | 051 | Drei Springerwege beginnen und den zweiten Sprung zum Ziel finden |
+| 33 | 059 | Die Bauernreihe mit einer passenden Figur überwinden |
+| 36 | 056 | Eine Figur anhand ihrer acht Nachbarfelder erkennen |
+| 45 | 057 | Zwischen drei Figuren mit demselben Ziel entscheiden |
+| 50 | 054 | Figurenwerten Bilder zuordnen, beide Leichtfiguren zusammenfassen |
+| 51 | 055 | Drei bebilderte Gruppen mit dem Richtwert der Dame vergleichen |
+| 56 | 060 | Bereits bekannte Zugregeln gemischt abrufen |
+
+Die vier letzten Karten sind eigenständige Aufgaben ohne Hilfe. 57 vergleicht Turm und Läufer, 58 Springer und König. 59 verbindet Bauernschlag und Doppelschritt. 60 fragt nach der blockierten Diagonale der Dame. Eine Karte zählt einmal, wenn alle Teile stimmen. Die Testkarten decken alle sechs Figurenarten ab. Sie prüfen keine Sonderzüge und ersetzen keine umfassende Spielprüfung. Der Übergang zu Deck 04 bleibt erhalten. Die übrigen neun Decks und die Lernhistorie bleiben unverändert.
+
+### Nachweise und Grenzen
+
+- 58 gezielte Tests in master-cards, core, counting, bilingual und publication bestanden. JSON und XML, Zuordnungsschlüssel, Figurenwerte und die 5 × 5 Ausschnitte wurden abgeglichen. Der Zugtest `node docs/reviews/deck-03-check.mjs` erfasst 45 Übungen mit Ausgangsbrett. Die sechs Bildzuordnungen und neun Auswahlfragen ergänzen diese Übungen.
+- Vier Chromium-Fälle prüften die Decknavigation, den Katalog, die Beschreibungen und die Zuordnungen. Alle Karten durchliefen die Vorschau. Die 34 Seiten des [Druckmusters](../../public/Deck-03.pdf) wurden auf Vorder- und Rückseitenpaarung, Position der Tipps und Lösungsangaben geprüft.
+- Der automatische Didaktiklauf bestand nach Sichtung der Änderungen an Datenmodell, Bildzuordnungen und Pfeilbeschriftungen. Der technische Vergleich erfasst nun auch die gemeinsame Zuggeometrie der Ausschnitte und die Darstellung der Paare. Academy-Aufgaben und Lernziele wurden nicht geändert.
+- Vier unabhängige KI-Reviews zu Schach und Didaktik, Architektur, Bedienbarkeit und Qualität mit Sicherheit fanden keine Blocker. Die Hinweise zur Unterscheidung von König und Bauer, zum technischen Prüfumfang und zu den Mengenangaben im Konzept wurden übernommen. Menschliche Trainerprüfung, Erprobung mit Kindern, akustische Sprachausgabe und Papierprobe stehen aus.
+
+## Vorherige Fassung mit 48 Aufgaben
+
 Ausgangspunkt ist 207a210. Die [parallele Erstprüfung](deck-03-baseline.md) in 98ef632 betraf denselben Kartenstand. Nur die 48 Aufgaben dieses Decks ändern sich. Lernziele, Reihenfolge, Punkte, Schwierigkeit und die gespeicherten Voraussetzungen bleiben erhalten. Im Katalog sind die Vorkenntnisse und die empfohlene Reihenfolge jetzt erläutert. Die Regelkarte liegt obenauf. Nach Aufgabe 24 folgt die Fantasiekarte „Raketenstiefel“ mit einem Punkt für die eigene Idee. Die Rückseite zeigt ein Beispiel.
 
 ## Befunde und Umsetzung

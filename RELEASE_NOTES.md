@@ -1,5 +1,9 @@
 # Release notes
 
+## Deck 03 · Fußspuren, Namen und Figurenwerte
+
+[Deck 03](public/Deck-03.pdf) enthält jetzt 60 Aufgaben, die Fantasiekarte nach Aufgabe 30 und eine A6-Regelkarte. Sechs Bildzuordnungen und sechs weitere Übungen verteilen sich über das Deck. Die Kinder erkennen Figuren an Fußspuren, verfolgen Springersprünge und vergleichen Figurengruppen. Die vier Abschlusskarten beziehen alle sechs Figurenarten ein. Das [Konzept](public/Mini-Decks.pdf) sieht passende Zuordnungen und gemischte Wiederholungen für jedes Deck vor.
+
 ## Deck 03 · So ziehen die Figuren
 
 [Deck 03 mit Regelkarte und Fantasiekarte](public/Deck-03.pdf) enthält 48 überarbeitete Aufgaben. 31 Tipps helfen beim Einstieg. Kinder können auf zwei Brettern Züge vergleichen und auf den Rückseiten sehen, wo die Figuren nach dem Zug stehen. Die acht Fragen ohne Brett haben je drei Antworten zur Auswahl. Die vier Abschlussaufgaben bleiben ohne Tipp.

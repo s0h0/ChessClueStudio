@@ -357,7 +357,9 @@ function Routes({
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [route]);
-  return route === "#learn" || route === "#train" ? (
+  return route === "#learn" ||
+    route === "#learn/start" ||
+    route === "#train" ? (
     <Suspense fallback={<p role="status">ChessClue Academy …</p>}>
       <Academy
         embedded={embedded}

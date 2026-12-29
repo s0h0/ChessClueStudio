@@ -497,3 +497,22 @@ header > a {
     max-width: 82%;
   }
 }
+.clueprefs,.lab .controls,.cluepanel .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.clueprefs{justify-content:flex-end}
+.clueprefs button,.lab button,.cluepanel button{min-height:44px;font:inherit;white-space:normal;overflow-wrap:anywhere;max-width:100%}
+.academy [aria-pressed=true]{background:#4f288b;color:white}
+.cluepanel,.lab{padding:clamp(14px,3vw,30px);margin:18px auto;border:1px solid #dcd4ed;border-radius:22px;background:white}
+.cluepanel,.labgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;align-items:center}
+.cluepanel h2,.lab h2{margin:8px 0;line-height:1.2}
+.cluepanel small{color:#6235a3;font-weight:bold;letter-spacing:.08em}
+.cluepanel>div+div{background:#edf8f3;border-radius:16px;padding:16px}
+.lab summary{padding:16px 0;cursor:pointer}
+.lab .demo{width:100%;height:auto}
+.lab [data-square]:focus-visible,.academy [data-square]:focus-visible{outline:none;stroke:#20112d;stroke-width:.075;stroke-dasharray:none}
+.lab details svg{width:100%}
+.academy.still *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(prefers-reduced-motion:reduce){.academy *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:740px){.cluepanel,.labgrid{grid-template-columns:minmax(0,1fr);gap:12px}.clueprefs{justify-content:flex-start}}
+.marksText{padding:0;display:flex;flex-wrap:wrap;list-style:none;gap:6px}
+.marksText li{border-radius:8px;background:#f1eef9;padding:5px 8px;font-size:.9rem}
+.academy .lab h2{font-size:clamp(23px,3vw,38px);overflow-wrap:anywhere}

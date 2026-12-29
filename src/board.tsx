@@ -125,9 +125,6 @@ export function Diagram({
                 {s}
               </text>
             )}
-            {p !== "." && (
-              <Piece piece={p} variant={style.pieces} editor={!!select} />
-            )}
           </g>
         );
       })}
@@ -135,8 +132,38 @@ export function Diagram({
         const [a, d] = center(m.from, black),
           c = palette[m.role],
           l = line(m.from, m.to || m.from, black, m.shape === "bent");
+        // Separate shafts that share a knight leg or retrace a previous line.
+        const paired =
+          m.to &&
+          marks.some(
+            (other, j) =>
+              j !== i &&
+              other.to &&
+              ((other.from === m.to && other.to === m.from) ||
+                (m.shape === "bent" &&
+                  other.shape === "bent" &&
+                  m.from === other.from)),
+          );
+        const offset =
+          paired && m.to
+            ? m.shape === "bent"
+              ? Math.sign(l.u - a) * 0.085
+              : 0.085
+            : 0;
+        const shift = offset
+          ? m.shape === "bent"
+            ? `translate(${offset} ${offset})`
+            : `translate(${-offset * Math.sin((l.angle * Math.PI) / 180)} ${offset * Math.cos((l.angle * Math.PI) / 180)})`
+          : undefined;
         return (
-          <g key={i} data-role={m.role} data-from={m.from} data-to={m.to}>
+          <g
+            key={i}
+            transform={shift}
+            data-role={m.role}
+            data-stage={m.stage}
+            data-from={m.from}
+            data-to={m.to}
+          >
             {!(accessible && select) && (
               <title>{[m.role, m.from, m.to].join(" ")}</title>
             )}
@@ -156,7 +183,13 @@ export function Diagram({
                   strokeWidth=".1"
                   strokeLinejoin="round"
                   strokeDasharray={
-                    m.role === "candidate" ? ".18 .09" : undefined
+                    m.role === "defense"
+                      ? ".08 .065"
+                      : m.role === "threat"
+                        ? ".24 .08"
+                        : m.role === "candidate"
+                          ? ".18 .09"
+                          : undefined
                   }
                 />
                 <path
@@ -167,6 +200,27 @@ export function Diagram({
                   transform={`translate(${l.tip.join(" ")}) rotate(${l.angle})`}
                 />
               </>
+            ) : m.role === "candidate" ? (
+              <g>
+                <circle
+                  cx={a}
+                  cy={d}
+                  r=".39"
+                  fill="none"
+                  stroke="#483105"
+                  strokeWidth=".12"
+                  strokeDasharray=".22 .09"
+                />
+                <circle
+                  cx={a}
+                  cy={d}
+                  r=".39"
+                  fill="none"
+                  stroke="#ffda38"
+                  strokeWidth=".065"
+                  strokeDasharray=".22 .09"
+                />
+              </g>
             ) : m.shape === "circle" ? (
               <circle
                 cx={a}
@@ -180,16 +234,90 @@ export function Diagram({
               />
             ) : (
               <rect
-                x={a - 0.46}
-                y={d - 0.46}
-                width=".92"
-                height=".92"
+                x={a - (m.role === "focus" ? 0.415 : 0.46)}
+                y={d - (m.role === "focus" ? 0.415 : 0.46)}
+                width={m.role === "focus" ? ".83" : ".92"}
+                height={m.role === "focus" ? ".83" : ".92"}
                 stroke={c}
                 strokeWidth=".08"
                 strokeDasharray={m.role === "threat" ? ".14 .06" : undefined}
                 fill={c}
                 fillOpacity=".1"
               />
+            )}
+          </g>
+        );
+      })}
+      {[...cells].map((p, i) => {
+        if (p === ".") return null;
+        const [u, v] = center(square(i), black);
+        return (
+          <g key={"piece" + i} transform={`translate(${u - 0.5} ${v - 0.5})`}>
+            <Piece piece={p} variant={style.pieces} editor={!!select} />
+          </g>
+        );
+      })}
+      {marks.map((m, i) => {
+        const arrow = !!m.to;
+        const order = marks
+          .slice(0, i + 1)
+          .filter((x) => x.to && x.role === "solution").length;
+        const symbol =
+          m.role === "correct"
+            ? "✓"
+            : m.role === "incorrect"
+              ? "×"
+              : m.role === "threat"
+                ? "!"
+                : m.role === "defense"
+                  ? "shield"
+                  : m.role === "solution" && arrow
+                    ? String(order)
+                    : "";
+        if (!symbol) return null;
+        const [u, v] = center(m.to || m.from, black);
+        const slot = marks
+          .slice(0, i)
+          .filter((x) => (x.to || x.from) === (m.to || m.from)).length;
+        return (
+          <g
+            key={"badge" + i}
+            transform={`translate(${u + (slot % 2 ? 0.31 : -0.31)} ${v + (slot % 4 >= 2 ? 0.31 : -0.31)})`}
+            aria-hidden="true"
+          >
+            <circle
+              r=".205"
+              fill={palette[m.role]}
+              stroke="white"
+              strokeWidth=".034"
+            />
+            {symbol === "shield" ? (
+              <path
+                fill="white"
+                d="M-.11 -.1 L0 -.14 L.11 -.1 V0 Q.1 .08 0 .14 Q-.1 .08 -.11 0Z"
+              />
+            ) : symbol === "✓" || symbol === "×" ? (
+              <path
+                fill="none"
+                stroke="white"
+                strokeWidth=".057"
+                d={
+                  symbol === "✓"
+                    ? "M-.115 0 L-.035 .085 L.115 -.09"
+                    : "M-.09 -.09 L.09 .09 M-.09 .09 L.09 -.09"
+                }
+              />
+            ) : (
+              <text
+                x="0"
+                y=".1"
+                fontFamily="StudioTitle"
+                fontSize=".29"
+                fill="white"
+                textAnchor="middle"
+              >
+                {symbol}
+              </text>
             )}
           </g>
         );

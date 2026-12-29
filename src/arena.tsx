@@ -1,3 +1,4 @@
+import { storeSetting } from "./learning/profile";
 import { CardText } from "./pool/CardText";
 import { soloMemory, soloSeed, soloId } from "./solo";
 import { LocalPlay } from "./local/LocalPlay";
@@ -453,6 +454,11 @@ export function Arena({ welcome }: { welcome: ReactNode }) {
                             soloMemory.record(
                               soloId(seed, index),
                               s === t.target,
+                            );
+                          if (mode === "solo" && answers.length + 1 === rounds)
+                            storeSetting(
+                              "soloScore",
+                              String(score(seed, [...answers, s])),
                             );
                           pick(s);
                           setAnswers([...answers, s]);

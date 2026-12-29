@@ -20,9 +20,11 @@ import {
   useEffect,
   type ReactNode,
 } from "react";
+import { CardAdmin, StudioLink } from "./CardAdmin";
 import { Design } from "./design";
 import { createRoot } from "react-dom/client";
 import {
+  PanelsTopLeft,
   Bot,
   Gamepad2,
   ShoppingBag,
@@ -118,7 +120,8 @@ function App() {
   useEffect(() => {
     document.title =
       (menu.find(([hash]) => hash === navTarget(play))?.[1] ??
-        (play ? "Suite" : "Studio")) + " · ChessClue";
+        (play === "#admin" ? "Kartenansicht" : play ? "Suite" : "Studio")) +
+      " · ChessClue";
   }, [play]);
   const [mapRequest, requestMap] = useState(0);
   useEffect(() => {
@@ -282,7 +285,7 @@ function App() {
     !deck;
   const master = useMaster({
     // Fetch on every entry. Only parse and audit the collection when Studio is visible.
-    autoStart: autoStart && !play,
+    autoStart: autoStart && (!play || play === "#admin"),
     loaded: masterLoaded,
     disabled: busy,
     load: (next) => load(next, true, autoStart),
@@ -344,6 +347,18 @@ function App() {
     translated("Any language");
   }
   const { report, resetAudit } = useAudit(p);
+  if (play === "#admin") {
+    return (
+      <main className="card-admin" aria-label="Kartenansicht" inert={busy}>
+        <StudioLink />
+        {master.loading || (master.failed && autoStart) ? (
+          master.controls
+        ) : (
+          <CardAdmin project={p} lang={lang} />
+        )}
+      </main>
+    );
+  }
   const blocking = report.findings.filter(
     (f) => f.severity === "blocker" && f.status !== "resolved",
   );
@@ -1232,6 +1247,10 @@ function App() {
           <details className="management">
             <summary>Management &amp; Admin</summary>
             <div>
+              <a href="#admin" onClick={() => expand(false)}>
+                <PanelsTopLeft />
+                Kartenansicht
+              </a>
               {tabs.map((t, i) => {
                 const Icon = icons[i];
                 return (

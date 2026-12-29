@@ -1,5 +1,9 @@
 # Release notes
 
+## Kartenansicht
+
+Unter Management & Admin öffnet „Kartenansicht“ beide Seiten nebeneinander. Nach Deck und Lernziel filtern, mit Pfeiltasten blättern und einzelne Seiten antippen, um sie zu vergrößern.
+
 ## Mini-Decks · Standardprojekt
 
 Studio lädt die 408 deutschen Mini-Deck-Aufgaben mit Lösungen automatisch. XML ist ein zusätzlicher Export. Die bisherige Sammlung bleibt als Archiv verfügbar. Die Karten behalten ihren redaktionellen Entwurfsstatus.

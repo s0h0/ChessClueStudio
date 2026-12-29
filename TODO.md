@@ -1,5 +1,9 @@
 # Implementation backlog
 
+## Kartenansicht
+
+- [x] Kartenansicht mit beiden Seiten, Deck- und Lernzielfilter sowie Vergrößerung.
+
 ## Mini-Decks · Standardprojekt
 
 - [x] 408 deutsche Aufgaben samt Lösungen als Standardprojekt und XML-Export bereitstellen.

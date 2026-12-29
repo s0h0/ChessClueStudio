@@ -1,5 +1,7 @@
 # Deck 02 · Meine Schachfiguren
 
+> Frühere Fassung. Der [aktuelle Review aller zehn Einzeldecks](einzelstart.md) ersetzt die damaligen Angaben zu Vorwissen, Einstiegen und Tipps.
+
 Stand vor der Überarbeitung war 2383f70. Ziel ist das Erkennen der sechs Figurenarten und der selbstständige Aufbau ohne vorausgesetzte Feldnotation. Nur die 32 Aufgaben dieses Decks ändern sich. Reihenfolge, Lernziele, Schwierigkeitsstufen, Punkte und die beiden Zusatzkarten bleiben gleich.
 
 ## Befunde und Umsetzung

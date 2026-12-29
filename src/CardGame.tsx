@@ -260,9 +260,8 @@ function Rules({ steps, actions, guide }: GuideProps) {
           erreichen.
         </p>
         <p>
-          <b>Ausgeglichen</b> · Spielt das Grunddeck zunächst in Nummernfolge.
-          Sortiert es erst zur Wiederholung nach Punkten. Die anderen Decks
-          könnt ihr gleich sortieren. Wer pro fünf Runden jede Stufe einmal
+          <b>Ausgeglichen</b> · Spielt jedes neue Deck der Reihe nach.
+          Sortiert die Karten erst zum Wiederholen nach Punkten. Wer pro fünf Runden jede Stufe einmal
           spielt, kann 15 Punkte erreichen. Lasst Aktionen mit Punktewirkung
           weg.
         </p>

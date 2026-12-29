@@ -783,61 +783,82 @@ it("introduces chess vocabulary in playing order before using it independently",
   const project = parse(
     JSON.parse(readFileSync("public/ChessClueMaster.json", "utf8")),
   );
-  const lessons = project.decks
-    .flatMap(({ id }) => deckCards(project, id))
-    .filter((c) => c.kind !== "rules")
-    .map((c) => {
-      const captions = [c.visual, c.solutionVisual].flatMap((v) =>
-        v?.type === "matching" || v?.type === "pieces"
-          ? v.items.map((i) => i.caption.de)
-          : [],
-      );
-      const hint = c.hints
-        .slice(0, c.visible)
-        .map((h) => h.de)
-        .join(" ");
-      const text = [
-        c.question.de,
-        hint,
-        ...c.options.map((o) => o.text.de),
-        ...captions,
-        c.answer.de,
-        c.explanation.de,
-      ].join(" ");
-      return { c, text, hint };
-    });
+  const lessons = (deck: string) =>
+    deckCards(project, deck)
+      .filter((c) => c.kind !== "rules")
+      .map((c) => {
+        const captions = [c.visual, c.solutionVisual].flatMap((v) =>
+          v?.type === "matching" || v?.type === "pieces"
+            ? v.items.map((i) => i.caption.de)
+            : [],
+        );
+        const hint = c.hints
+          .slice(0, c.visible)
+          .map((h) => h.de)
+          .join(" ");
+        const text = [
+          c.question.de,
+          hint,
+          ...c.options.map((o) => o.text.de),
+          ...captions,
+          c.answer.de,
+          c.explanation.de,
+        ].join(" ");
+        return { c, text, hint };
+      });
   // Include distractors and the reverse. New vocabulary must not slip in there first.
   const introductions: [RegExp, string, RegExp][] = [
     [/diagonal/i, "M01-mini-017", /schräg.*Ecken/],
+    [/Diagonale/, "M03-mini-005", /Ecke.*schräge.*Diagonale/],
     [/Partie/, "M02-mini-009", /Partie ist ein Spiel/],
     [/schlagen|schlägt/i, "M03-mini-077", /vom Brett/],
     [/angriff|greif\w* .*\ban\b/i, "M03-mini-034", /schlagen.*greifst/],
-    [
-      /\bim Schach\b|\bSchach gibt|gibt Schach\b/,
-      "M04-mini-001",
-      /Feld des Königs.*Schach/,
-    ],
+    [/\bSchach\b/, "M04-mini-001", /bis zum König ziehen.*greift er ihn an/],
     [/\b(?:schach)?matt\b/i, "M04-mini-013", /fliehen.*schlagen/],
+    [/greift.*an/i, "M05-mini-001", /schlagen.*greift/],
     [/\bMaterial\b/i, "M05-mini-031", /Figuren.*Wert/],
+    [/greift.*an/i, "M06-mini-001", /schlagen.*greift/],
+    [/Schach/, "M06-mini-008", /Angriff auf den König heißt Schach/],
     [/fessel/i, "M06-mini-013", /Linie/],
     [/\bOpfer|opfer\b/i, "M06-mini-036", /absichtlich/],
+    [/Schach/, "M07-mini-001", /bis zum König.*Schach/],
+    [/Patt/, "M07-mini-002", /Ohne Schach.*Patt/],
     [/Grundreihenmatt/i, "M07-mini-010", /x bedeutet/],
     [/\bEröffnung\b/i, "M08-mini-001", /ersten Züge/],
+    [/rochier|Rochade/, "M08-mini-013", /König und rechter Turm zusammen/],
     [/\bEndspiel\b/i, "M09-mini-001", /wenige Figuren/],
+    [/Schach/, "M09-mini-018", /Angriff auf den König heißt Schach/],
+    [/\bmatt\b/i, "M09-mini-021", /Schach.*keine Rettung/],
+    [/\bSchach\b/, "M10-mini-025", /Angriff auf den König heißt Schach/],
+    [/Patt/, "M10-mini-027", /keinen erlaubten Zug.*nicht im Schach/],
     [/\bBauernkette\b/i, "M10-mini-013", /erste Bauer.*Basis/],
   ];
   for (const [pattern, id, clue] of introductions) {
-    const first = lessons.find((l) => pattern.test(l.text));
-    expect(first?.c.id, pattern.source).toBe(id);
-    expect(first?.hint, id).toMatch(clue);
+    const deck = "mini-" + id.slice(1, 3);
+    const first = lessons(deck).find((l) => pattern.test(l.text));
+    expect.soft(first?.c.id, pattern.source).toBe(id);
+    expect.soft(first?.hint, id).toMatch(clue);
   }
   for (const deck of project.decks) {
-    const rules = deckCards(project, deck.id)[0];
+    const [rules, story] = deckCards(project, deck.id);
+    expect(story.objective, deck.id).toBe("Geschichtenkarte");
+    expect(story.explanation.de).toMatch(/Schlagen.*vom Brett.*ihren Platz/);
+    expect(rules.question.de).toContain("Ein Deck reicht für alle.");
+    const tasks = lessons(deck.id).filter(({ c }) => c.kind !== "creative");
+    expect(tasks[0].hint, deck.id).toMatch(/\S/);
+    expect(
+      tasks
+        .slice(-4)
+        .every(({ c, hint }) => c.objective === "Abschluss" && !hint),
+      deck.id,
+    ).toBe(true);
+    for (const { c, text } of tasks)
+      expect(text, c.id).not.toMatch(/\bDeck\s*0?\d+|vorherigen Deck/i);
     expect(rules.question.de, deck.id).toContain(
-      "Spielt neue Decks der Reihe nach. Mischt jedes Deck erst zum Wiederholen.",
+      "Spielt die Karten der Reihe nach. Mischt erst zum Wiederholen.",
     );
   }
-  const attack = lessons.find((l) => l.c.id === "M03-mini-034")!.c;
+  const attack = lessons("mini-03").find((l) => l.c.id === "M03-mini-034")!.c;
   expect(attack.back[0].fen).toBe(attack.front[0].fen);
   expect(attack.back[0].marks).toContainEqual(
     expect.objectContaining({ role: "solution", from: "a1", to: "a5" }),
@@ -878,19 +899,25 @@ it("builds Deck 04 from one clear attack to four independent transfers", async (
     expect(order[0]).toBeGreaterThanOrEqual(0);
     expect(order).toEqual([...order].sort((a, b) => a - b));
   }
+  expect(tasks[0].question.de).toContain("Ist der König in Gefahr?");
+  expect(tasks[0].explanation.de).toContain(
+    "Ein Angriff auf den König heißt Schach",
+  );
+  expect(tasks[6].question.de).toContain("Auf welche zwei Felder");
+  expect(tasks[6].answer.de).toContain("[correct|b1 und b2]");
   for (const c of tasks.slice(0, 3)) {
     expect(c.front[0]).toMatchObject({ cutout: 5, coordinates: false });
     expect(c.question.de + c.hints[0].de).not.toMatch(/\b[a-h][1-8]\b/);
   }
   for (const [id, rule] of [
-    [1, /Feld des Königs.*Schach/],
+    [1, /bis zum König ziehen.*greift er ihn an/],
     [12, /deckt/],
     [10, /zwischen.*blockierst/],
     [13, /fliehen.*schlagen.*blockieren/],
     [21, /Rochade.*zusammen/],
     [27, /überqueren/],
     [28, /Start.*Weg.*Ziel/],
-    [29, /letzte Reihe/],
+    [29, /letzten? Reihe/],
     [33, /Doppelschritt.*übersprungene/],
     [34, /direkte Antwort/],
     [39, /Plus bedeutet Schach/],

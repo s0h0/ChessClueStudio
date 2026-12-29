@@ -1,5 +1,7 @@
 # Deck 03 · So ziehen die Figuren
 
+> Frühere Fassung. Der [aktuelle Review aller zehn Einzeldecks](einzelstart.md) ersetzt die damaligen Angaben zu Vorwissen, Einstiegen und Tipps.
+
 ## Wo ist die Krone? · Lernfolge gegenüber 066cd32
 
 Die [Geschichte](../../public/ChessClue-Geschichtenkarte-A6.pdf) stellt die sechs Figuren in derselben Reihenfolge wie die sechs Übungsblöcke vor. Zum Vorlesen genügen die Bilder. Das Kind muss weder alle Sprüche behalten noch die Züge aus den Bildern erschließen. Die Episoden am Tor, beim Falter, in der Küche, am Bach, auf dem Reitplatz und beim Rennen sind eigenständige Übungen. Im Studio folgen auf Regelkarte und Geschichte 80 Aufgaben und eine Fantasiekarte. Die Fantasiekarte steht nach Aufgabe 40 an Position 43 von 83.

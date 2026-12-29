@@ -21,12 +21,12 @@
         </map>
       </array>
       <map key="question">
-        <string key="de">Wählt euer Deck – Nehmt je ein Deck. Legt die letzten vier Karten für den Abschlusstest beiseite.
-Bereitet die Runde vor – Spielt neue Decks der Reihe nach. Mischt jedes Deck erst zum Wiederholen.
+        <string key="de">Wählt euer Deck – Ein Deck reicht für alle. Legt die letzten vier Karten für den Abschlusstest beiseite.
+Bereitet die Runde vor – Spielt die Karten der Reihe nach. Mischt erst zum Wiederholen.
 Jetzt bist du dran! – Jemand liest dir vor. Du antwortest oder passt. Pro Runde ist jeder einmal dran.
 Dreht die Karte um – Erst jetzt schaut ihr auf die Rückseite. Lest die Lösung und die Erklärung zusammen.
 Sammelt Punkte – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 Punkt. Sonst gibt es 0.
-Wer gewinnt? – Zählt nur volle Runden. Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg.</string>
+Wer gewinnt? – Ist das Deck leer, zählen nur volle Runden. Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg.</string>
       </map>
       <map key="answer">
         <string key="de">Wettkampf – Spielt wie auf der Vorderseite. Legt vorher fest, welche Tipps erlaubt sind.
@@ -130,8 +130,11 @@ Jetzt kann das Fest beginnen!</string>
         <string key="de">Links, rechts, darüber und darunter siehst du dunkle Felder.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Fahr mit dem Finger am blauen Rand entlang. Schau dann in die Mitte des Feldes.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
@@ -917,7 +920,7 @@ Jetzt kann das Fest beginnen!</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Geh vom blauen Startfeld zwei Felder nach unten. Wo landest du?</string>
+        <string key="de">Geh vom Startfeld zwei Felder nach unten. Wo landest du?</string>
       </map>
       <map key="answer">
         <string key="de">Du landest auf einem [correct|hellen] Feld.</string>
@@ -926,8 +929,11 @@ Jetzt kann das Fest beginnen!</string>
         <string key="de">Zwischen Start und Ziel liegt ein dunkles Feld.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Das Feld im blauen Rahmen ist dein Startfeld. Zähle erst beim nächsten Feld los.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
@@ -2587,7 +2593,7 @@ Jetzt kann das Fest beginnen!</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Suche das Land in Südasien.</string>
+          <string key="de">Der Name des Landes beginnt mit „In“. Es liegt in Südasien.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -3040,12 +3046,12 @@ Jetzt kann das Fest beginnen!</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Wählt euer Deck – Nehmt je ein Deck. Legt die letzten vier Karten für den Abschlusstest beiseite.
-Bereitet die Runde vor – Spielt neue Decks der Reihe nach. Mischt jedes Deck erst zum Wiederholen.
+        <string key="de">Wählt euer Deck – Ein Deck reicht für alle. Legt die letzten vier Karten für den Abschlusstest beiseite.
+Bereitet die Runde vor – Spielt die Karten der Reihe nach. Mischt erst zum Wiederholen.
 Jetzt bist du dran! – Jemand liest dir vor. Du antwortest oder passt. Pro Runde ist jeder einmal dran.
 Dreht die Karte um – Erst jetzt schaut ihr auf die Rückseite. Lest die Lösung und die Erklärung zusammen.
 Sammelt Punkte – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 Punkt. Sonst gibt es 0.
-Wer gewinnt? – Zählt nur volle Runden. Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg.</string>
+Wer gewinnt? – Ist das Deck leer, zählen nur volle Runden. Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg.</string>
       </map>
       <map key="answer">
         <string key="de">Wettkampf – Spielt wie auf der Vorderseite. Legt vorher fest, welche Tipps erlaubt sind.
@@ -3708,7 +3714,7 @@ Jetzt kann das Fest beginnen!</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Eine Partie ist ein Spiel. Die weißen Figuren stehen zu Beginn in zwei Reihen mit je acht Plätzen.</string>
+          <string key="de">Eine Partie ist ein Spiel. Weiß hat am Anfang zweimal acht Figuren nebeneinander.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -4004,11 +4010,11 @@ Jetzt kann das Fest beginnen!</string>
         <string key="de">Du brauchst [correct|acht Bauern].</string>
       </map>
       <map key="explanation">
-        <string key="de">Die Plätze heißen a2 bis h2. Unten liest du den Buchstaben, links die Zahl.</string>
+        <string key="de">Die Felder heißen a2 bis h2. Lies zuerst unten den Buchstaben und dann links die Zahl.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Acht Felder nebeneinander bilden eine Reihe. Such die 2 am Rand.</string>
+          <string key="de">Acht Felder nebeneinander heißen Reihe. Die Zahl links zeigt dir, welche Reihe es ist.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -4140,7 +4146,7 @@ Jetzt kann das Fest beginnen!</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Schau vom blau umrandeten Feld nach unten. Wo ist die Lücke?</string>
+          <string key="de">Lies unten den Buchstaben beim blauen Rahmen. Wo fehlt auf dieser Linie ein Bauer?</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -5480,12 +5486,12 @@ Jetzt kann das Fest beginnen!</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Wählt euer Deck – Nehmt je ein Deck. Legt die letzten vier Karten für den Abschlusstest beiseite.
-Bereitet die Runde vor – Spielt neue Decks der Reihe nach. Mischt jedes Deck erst zum Wiederholen.
+        <string key="de">Wählt euer Deck – Ein Deck reicht für alle. Legt die letzten vier Karten für den Abschlusstest beiseite.
+Bereitet die Runde vor – Spielt die Karten der Reihe nach. Mischt erst zum Wiederholen.
 Jetzt bist du dran! – Jemand liest dir vor. Du antwortest oder passt. Pro Runde ist jeder einmal dran.
 Dreht die Karte um – Erst jetzt schaut ihr auf die Rückseite. Lest die Lösung und die Erklärung zusammen.
 Sammelt Punkte – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 Punkt. Sonst gibt es 0.
-Wer gewinnt? – Zählt nur volle Runden. Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg.</string>
+Wer gewinnt? – Ist das Deck leer, zählen nur volle Runden. Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg.</string>
       </map>
       <map key="answer">
         <string key="de">Wettkampf – Spielt wie auf der Vorderseite. Legt vorher fest, welche Tipps erlaubt sind.
@@ -6504,7 +6510,7 @@ Jetzt kann das Fest beginnen!</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Fahre von einer Feldecke zur nächsten. So zieht der Läufer.</string>
+          <string key="de">Fahr von Ecke zu Ecke. So zieht der Läufer. Dieser schräge Weg heißt Diagonale.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -7960,7 +7966,7 @@ Jetzt kann das Fest beginnen!</string>
         <string key="de">Die Dame ist [correct|nach links] gezogen.</string>
       </map>
       <map key="explanation">
-        <string key="de">Sie hat das Bonbon auf der gleichen Reihe erreicht. Der Turm steht noch an seinem Platz.</string>
+        <string key="de">Die Felder von links nach rechts bilden eine Reihe. Dort lag das Bonbon. Der Turm ist stehen geblieben.</string>
       </map>
       <array key="hints">
         <map>
@@ -9125,11 +9131,11 @@ Jetzt kann das Fest beginnen!</string>
         <string key="de">Es fehlt der [correct|König].</string>
       </map>
       <map key="explanation">
-        <string key="de">Der König kann von d4 aus jedes der acht Nachbarfelder erreichen.</string>
+        <string key="de">Der König erreicht alle acht Nachbarfelder. Sein Startfeld heißt d4. Lies unten den Buchstaben und links die Zahl.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Schau, wie weit die Ziele vom blauen Feld entfernt sind.</string>
+          <string key="de">Wie weit ist jedes Ziel vom blauen Feld entfernt?</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -10780,7 +10786,7 @@ Jetzt kann das Fest beginnen!</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Weiße Bauern starten auf Reihe 2. Beim ersten Zug dürfen sie auch zwei Felder vor. Beide müssen frei sein.</string>
+          <string key="de">Die 2 links zeigt die Startreihe von Weiß. Beim ersten Zug darf der Bauer zwei freie Felder vor.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -11723,7 +11729,7 @@ Jetzt kann das Fest beginnen!</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Zeig alle Möglichkeiten. Stell dir vor, du setzt den Bauern jedes Mal auf ein anderes Feld.</string>
+          <string key="de">Die Felder über dem d bilden die d-Linie. Zeig alle Felder zwischen den beiden blauen Rahmen.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -13629,12 +13635,12 @@ können.</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Wählt euer Deck – Nehmt je ein Deck. Legt die letzten vier Karten für den Abschlusstest beiseite.
-Bereitet die Runde vor – Spielt neue Decks der Reihe nach. Mischt jedes Deck erst zum Wiederholen.
+        <string key="de">Wählt euer Deck – Ein Deck reicht für alle. Legt die letzten vier Karten für den Abschlusstest beiseite.
+Bereitet die Runde vor – Spielt die Karten der Reihe nach. Mischt erst zum Wiederholen.
 Jetzt bist du dran! – Jemand liest dir vor. Du antwortest oder passt. Pro Runde ist jeder einmal dran.
 Dreht die Karte um – Erst jetzt schaut ihr auf die Rückseite. Lest die Lösung und die Erklärung zusammen.
 Sammelt Punkte – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 Punkt. Sonst gibt es 0.
-Wer gewinnt? – Zählt nur volle Runden. Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg.</string>
+Wer gewinnt? – Ist das Deck leer, zählen nur volle Runden. Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg.</string>
       </map>
       <map key="answer">
         <string key="de">Wettkampf – Spielt wie auf der Vorderseite. Legt vorher fest, welche Tipps erlaubt sind.
@@ -13729,17 +13735,17 @@ Jetzt kann das Fest beginnen!</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Alarm am Burgtor! Steht der weiße König im Schach?</string>
+        <string key="de">Der schwarze Turm hat freie Bahn zum weißen König. Ist der König in Gefahr?</string>
       </map>
       <map key="answer">
-        <string key="de">[correct|Ja], der Turm gibt Schach.</string>
+        <string key="de">Ja, der König steht im [correct|Schach].</string>
       </map>
       <map key="explanation">
-        <string key="de">Der Weg ist frei. Weiß muss den König jetzt retten. Geschlagen wird der König nie.</string>
+        <string key="de">Ein Angriff auf den König heißt Schach. Du musst deinen König jetzt retten.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Greift eine Figur das Feld des Königs an, steht er im Schach. Fahr den Pfeil nach.</string>
+          <string key="de">Könnte der Turm bis zum König ziehen, greift er ihn an. Folge dem Pfeil mit deinem Finger.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -13826,11 +13832,11 @@ Jetzt kann das Fest beginnen!</string>
         <string key="de">[correct|Nein], der Läufer hält den Turm auf.</string>
       </map>
       <map key="explanation">
-        <string key="de">Der Turm kann nicht über den Läufer springen. Der König ist sicher.</string>
+        <string key="de">Der Turm kann nicht über den Läufer springen. Der König ist sicher. Geschlagen wird er nie.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Lass den Finger wieder beim Turm starten. Wo musst du anhalten?</string>
+          <string key="de">Der Turm zieht immer gerade. Fahr vom Turm nach unten. Welche Figur stoppt ihn zuerst?</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -13920,7 +13926,7 @@ Jetzt kann das Fest beginnen!</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Folge dem Läufer von Ecke zu Ecke.</string>
+          <string key="de">Der Läufer zieht schräg von Ecke zu Ecke. Dieser Weg heißt Diagonale.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -14060,7 +14066,7 @@ Jetzt kann das Fest beginnen!</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Der Turm gibt Schach. Ist der König am Ende des Pfeils sicher?</string>
+        <string key="de">Der Turm gibt Schach. Ist der König auf dem blau umrandeten Feld sicher?</string>
       </map>
       <map key="answer">
         <string key="de">[correct|Ja], links ist er sicher.</string>
@@ -14070,7 +14076,7 @@ Jetzt kann das Fest beginnen!</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Der Turm greift gerade nach unten an. Geh mit dem König einen Schritt zur Seite.</string>
+          <string key="de">Der König darf einen Schritt gehen. Zeig mit dem Finger, wo der Turm nach unten zieht.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -14260,17 +14266,17 @@ Jetzt kann das Fest beginnen!</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Jetzt sitzt der König in der Ecke. Leg auf jedes Fluchtfeld ein Plättchen.</string>
+        <string key="de">Der Turm gibt Schach. Auf welche zwei Felder kann der weiße König fliehen?</string>
       </map>
       <map key="answer">
-        <string key="de">Er kann nach [correct|b1 oder b2] fliehen.</string>
+        <string key="de">Der König ist auf [correct|b1 und b2] sicher.</string>
       </map>
       <map key="explanation">
-        <string key="de">Rechts vom König liegt b1, schräg rechts darüber b2. Auf a2 droht weiter der Turm.</string>
+        <string key="de">Der Turm bewacht a2. Geh nach rechts oder schräg nach rechts oben. Lies unten den Buchstaben und links die Zahl.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Prüfe die drei Nachbarfelder. Wo kommt der Turm hin?</string>
+          <string key="de">Zeig auf die drei Felder neben dem König. Auf welches zielt auch der Turm?</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -14356,8 +14362,11 @@ Jetzt kann das Fest beginnen!</string>
         <string key="de">Der Läufer erreicht d2 auf seiner Diagonale. Auf f1 und f2 ist der König sicher.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Der Läufer zieht schräg. Lies bei seinem Ziel unten den Buchstaben und links die Zahl.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
@@ -14780,7 +14789,7 @@ Jetzt kann das Fest beginnen!</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Denk an die Hürden auf dem Reitplatz.</string>
+          <string key="de">Der Springer springt im L über Hindernisse. Zwei Felder gerade, eins zur Seite.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -14861,7 +14870,7 @@ Jetzt kann das Fest beginnen!</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Die Dame gibt Schach. Wer bewacht sie?</string>
+        <string key="de">Die Dame gibt Schach. Wer deckt sie?</string>
       </map>
       <map key="answer">
         <string key="de">Der [correct|weiße König] deckt die Dame.</string>
@@ -14871,7 +14880,7 @@ Jetzt kann das Fest beginnen!</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Schwarz ist am Zug. Schau, welche weiße Figur das Feld der Dame erreichen kann.</string>
+          <string key="de">Die Dame zieht gerade und schräg. Wer bewacht ihr Feld direkt neben dem schwarzen König?</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -15571,10 +15580,10 @@ Jetzt kann das Fest beginnen!</string>
         <string key="de">Nur die beiden Könige sind übrig. Wer gewinnt?</string>
       </map>
       <map key="answer">
-        <string key="de">C · Die Partie endet [correct|remis].</string>
+        <string key="de">C · Das Spiel endet [correct|remis].</string>
       </map>
       <map key="explanation">
-        <string key="de">Keine Seite kann mehr gewinnen. Die Partie ist sofort vorbei.</string>
+        <string key="de">Remis heißt unentschieden. Keiner gewinnt. Das Spiel, also die Partie, ist sofort vorbei.</string>
       </map>
       <array key="hints">
         <map>
@@ -16425,11 +16434,11 @@ Jetzt kann das Fest beginnen!</string>
         <string key="de">Auf [correct|c8] wird er zur Dame.</string>
       </map>
       <map key="explanation">
-        <string key="de">Nimm den Bauern weg. Stell die weiße Dame genau auf sein Zielfeld.</string>
+        <string key="de">Tausche den Bauern sofort gegen die Dame aus. Das heißt Umwandlung.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Erreicht ein Bauer die letzte Reihe, wird er sofort zu einer anderen Figur. Das heißt Umwandlung.</string>
+          <string key="de">Weiß geht gerade nach oben. Auf der letzten Reihe ganz oben wird der Bauer zu einer neuen Figur.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -16690,8 +16699,11 @@ und schräg</string>
         <string key="de">Schwarz zieht nach unten. Auf der letzten Reihe ersetzt du den Bauern durch einen schwarzen Springer.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Ein schwarzer Bauer geht im Bild ein Feld nach unten. Wo erreicht er den Rand?</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
@@ -16766,7 +16778,7 @@ und schräg</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Schwarz zog zwei Felder vor. Auf welches leere Feld darf Weiß schlagen?</string>
+        <string key="de">Beim ersten Zug darf ein Bauer zwei freie Felder vor. Schwarz hat das getan. Wo darf Weiß jetzt schlagen?</string>
       </map>
       <map key="answer">
         <string key="de">Er schlägt auf dem leeren Feld [correct|d6].</string>
@@ -17265,7 +17277,7 @@ und schräg</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Das Plus bedeutet Schach. Schau, welche Reihe der Turm bewacht.</string>
+          <string key="de">Das Plus bedeutet Schach. Schau, welche Felder nebeneinander der Turm bewacht.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -17453,8 +17465,11 @@ und schräg</string>
         <string key="de">Er schlägt schräg nach links auf f3. Der Bauer auf f2 darf nicht geradeaus schlagen.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Weiße Bauern schlagen ein Feld schräg nach oben. Welcher erreicht so den Springer?</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
@@ -18144,12 +18159,12 @@ und schräg</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Wählt euer Deck – Nehmt je ein Deck. Legt die letzten vier Karten für den Abschlusstest beiseite.
-Bereitet die Runde vor – Spielt neue Decks der Reihe nach. Mischt jedes Deck erst zum Wiederholen.
+        <string key="de">Wählt euer Deck – Ein Deck reicht für alle. Legt die letzten vier Karten für den Abschlusstest beiseite.
+Bereitet die Runde vor – Spielt die Karten der Reihe nach. Mischt erst zum Wiederholen.
 Jetzt bist du dran! – Jemand liest dir vor. Du antwortest oder passt. Pro Runde ist jeder einmal dran.
 Dreht die Karte um – Erst jetzt schaut ihr auf die Rückseite. Lest die Lösung und die Erklärung zusammen.
 Sammelt Punkte – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 Punkt. Sonst gibt es 0.
-Wer gewinnt? – Zählt nur volle Runden. Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg.</string>
+Wer gewinnt? – Ist das Deck leer, zählen nur volle Runden. Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg.</string>
       </map>
       <map key="answer">
         <string key="de">Wettkampf – Spielt wie auf der Vorderseite. Legt vorher fest, welche Tipps erlaubt sind.
@@ -18250,11 +18265,11 @@ Jetzt kann das Fest beginnen!</string>
         <string key="de">Er greift den [correct|Läufer auf c2] an.</string>
       </map>
       <map key="explanation">
-        <string key="de">Der Weg von c7 bis c2 ist frei. Der Turm bedroht den Läufer. Geschlagen hat er ihn noch nicht.</string>
+        <string key="de">Die Felder heißen c7 und c2. Lies unten den Buchstaben und links die Zahl. Beide Figuren bleiben stehen.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Wen der Turm schlagen kann, den greift er an. Halte beim ersten Stein an.</string>
+          <string key="de">Der Turm zieht gerade. Wen er schlagen könnte, den greift er an. Halt bei der ersten Figur an.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -18336,7 +18351,7 @@ Jetzt kann das Fest beginnen!</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Gehe von g7 schräg nach links unten.</string>
+          <string key="de">Der Läufer zieht schräg von Ecke zu Ecke. Folge dieser Diagonale von g7 nach links unten.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -18418,7 +18433,7 @@ Jetzt kann das Fest beginnen!</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Gehe erst zwei Felder gerade, dann eins zur Seite.</string>
+          <string key="de">Zwei Felder gerade, eins zur Seite. Der Springer hüpft dabei über andere Figuren.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -18588,17 +18603,17 @@ Jetzt kann das Fest beginnen!</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Stell dir vor, Schwarz schlägt den Läufer. Wer könnte jetzt auf e4 schlagen?</string>
+        <string key="de">Schwarz schlägt den Läufer auf e4. Welcher Bauer kann sofort zurückschlagen?</string>
       </map>
       <map key="answer">
         <string key="de">Das könnte der [correct|Bauer auf d3].</string>
       </map>
       <map key="explanation">
-        <string key="de">Der Bauer könnte auf e4 zurückschlagen. Er schützt den Läufer. Das nennt man decken.</string>
+        <string key="de">Der Bauer könnte die schwarze Figur auf e4 schlagen. Er schützt also den Läufer. Das heißt decken.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Nimmt ein eigener Stein sofort die Figur, die gerade geschlagen hat, schlägt er zurück.</string>
+          <string key="de">Weiße Bauern schlagen ein Feld schräg nach oben. Wer erreicht so das Feld des Läufers?</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -18680,7 +18695,7 @@ Jetzt kann das Fest beginnen!</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Schau die dritte Reihe in beide Richtungen entlang.</string>
+          <string key="de">Felder nebeneinander bilden eine Reihe. Folge der dritten Reihe in beide Richtungen.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -19568,8 +19583,11 @@ Jetzt kann das Fest beginnen!</string>
         <string key="de">Der Läufer verschwindet. Kein schwarzer Stein kann gleich zurückschlagen.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Wer kann den Läufer schlagen, ohne selbst gleich geschlagen zu werden?</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
@@ -19654,7 +19672,7 @@ Jetzt kann das Fest beginnen!</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Prüfe, ob der Turm das neue Feld erreicht.</string>
+          <string key="de">Eine Linie verläuft von oben nach unten. Die Dame darf gerade oder schräg ziehen.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -19777,8 +19795,11 @@ Jetzt kann das Fest beginnen!</string>
         <string key="de">Auch andere freie Felder auf den Diagonalen hinter dem Läufer sind sicher. Der Bauer greift d4 und f4 an.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Der schwarze Bauer schlägt ein Feld schräg nach unten. Geh mit dem Läufer aus seiner Reichweite.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
@@ -21187,7 +21208,7 @@ die Ecken</string>
         <string key="de">B · Du könntest die [correct|Dame verlieren].</string>
       </map>
       <map key="explanation">
-        <string key="de">Schau sofort nach einem sicheren Ausweg oder einer guten Antwort.</string>
+        <string key="de">Auch der König kann in Gefahr sein. Ein Angriff auf ihn heißt Schach. Dann musst du ihn sofort retten.</string>
       </map>
       <array key="hints">
         <map>
@@ -21213,7 +21234,7 @@ die Ecken</string>
         <map>
           <string key="id">C</string>
           <map key="text">
-            <string key="de">Sie gibt Schach</string>
+            <string key="de">Sie schützt den König</string>
           </map>
           <boolean key="correct">false</boolean>
         </map>
@@ -21330,13 +21351,16 @@ die Ecken</string>
         <string key="de">Die angegriffene Seite muss den Angriff abwehren.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Der König muss sofort in Sicherheit. Denk an den Warnruf mit „Sch“.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
         <map>
           <string key="id">A</string>
           <map key="text">
-            <string key="de">Patt</string>
+            <string key="de">Rückschlag</string>
           </map>
           <boolean key="correct">false</boolean>
         </map>
@@ -21781,12 +21805,12 @@ die Ecken</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Wählt euer Deck – Nehmt je ein Deck. Legt die letzten vier Karten für den Abschlusstest beiseite.
-Bereitet die Runde vor – Spielt neue Decks der Reihe nach. Mischt jedes Deck erst zum Wiederholen.
+        <string key="de">Wählt euer Deck – Ein Deck reicht für alle. Legt die letzten vier Karten für den Abschlusstest beiseite.
+Bereitet die Runde vor – Spielt die Karten der Reihe nach. Mischt erst zum Wiederholen.
 Jetzt bist du dran! – Jemand liest dir vor. Du antwortest oder passt. Pro Runde ist jeder einmal dran.
 Dreht die Karte um – Erst jetzt schaut ihr auf die Rückseite. Lest die Lösung und die Erklärung zusammen.
 Sammelt Punkte – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 Punkt. Sonst gibt es 0.
-Wer gewinnt? – Zählt nur volle Runden. Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg.</string>
+Wer gewinnt? – Ist das Deck leer, zählen nur volle Runden. Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg.</string>
       </map>
       <map key="answer">
         <string key="de">Wettkampf – Spielt wie auf der Vorderseite. Legt vorher fest, welche Tipps erlaubt sind.
@@ -21881,17 +21905,17 @@ Jetzt kann das Fest beginnen!</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Der Bauer greift zwei Figuren zugleich an. Welche sind es?</string>
+        <string key="de">Schau vom weißen Bauern aus nach links und rechts vorn. Welche zwei Figuren greift er an?</string>
       </map>
       <map key="answer">
         <string key="de">Er bedroht [correct|Läufer und Turm].</string>
       </map>
       <map key="explanation">
-        <string key="de">Hier bedroht eine einzige Figur beide Ziele. So einen Doppelangriff nennt man Gabel.</string>
+        <string key="de">Zwei Ziele zugleich anzugreifen heißt Doppelangriff. Greift eine Figur beide an, heißt das auch Gabel.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Ein Angriff auf zwei Ziele heißt Doppelangriff. Schau schräg nach links und rechts vorn.</string>
+          <string key="de">Weiß schlägt ein Feld schräg nach oben. Was der Bauer schlagen könnte, greift er an.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -21976,17 +22000,17 @@ Jetzt kann das Fest beginnen!</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Auf welchem Feld kann der Bauer beide Figuren zugleich angreifen?</string>
+        <string key="de">Wo kann der weiße Bauer beide Figuren zugleich angreifen?</string>
       </map>
       <map key="answer">
         <string key="de">Schiebe ihn nach [correct|d4].</string>
       </map>
       <map key="explanation">
-        <string key="de">Von d4 aus bedroht er c5 und e5. Wer so zwei Figuren auf einmal angreift, gabelt sie.</string>
+        <string key="de">Lies unten den Buchstaben und links die Zahl. Von d4 aus kann der Bauer auf c5 und e5 schlagen.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Suche das Feld schräg hinter beiden Zielen.</string>
+          <string key="de">Zieh den Bauern ein Feld gerade nach oben. Was erreicht er jetzt schräg vor sich?</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -22093,7 +22117,7 @@ Jetzt kann das Fest beginnen!</string>
         <map>
           <string key="id">A</string>
           <map key="text">
-            <string key="de">Du musst immer Schach geben</string>
+            <string key="de">Du musst den König bewegen</string>
           </map>
           <boolean key="correct">false</boolean>
         </map>
@@ -22243,7 +22267,7 @@ Jetzt kann das Fest beginnen!</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Probiere das L einmal hoch und einmal quer.</string>
+          <string key="de">Zwei Felder gerade und eins zur Seite ergeben ein L. Der Springer darf über Figuren springen.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -22575,7 +22599,7 @@ Jetzt kann das Fest beginnen!</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Beim Schach ist der König angegriffen. Suche einen Stein, der den Springer sofort nehmen kann.</string>
+          <string key="de">Ein Angriff auf den König heißt Schach. Schwarz muss ihn abwehren. Bauern schlagen schräg abwärts.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -22663,7 +22687,7 @@ Jetzt kann das Fest beginnen!</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Die Dame verbindet die Wege von Turm und Läufer.</string>
+          <string key="de">Von unten nach oben verläuft eine Linie, schräg von Ecke zu Ecke eine Diagonale.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -22758,7 +22782,7 @@ Jetzt kann das Fest beginnen!</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Suche unter dem Läufer das Feld auf der Reihe der Dame.</string>
+          <string key="de">Der Turm zieht gerade. Suche unter dem Läufer in der untersten Reihe, den Feldern neben der 1.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -22852,8 +22876,11 @@ Jetzt kann das Fest beginnen!</string>
         <string key="de">Beide Figuren stehen auf Diagonalen des Läufers.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Der Läufer zieht schräg. Wo trifft er in jeder Richtung auf die erste Figur?</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
@@ -23107,7 +23134,7 @@ Sprünge im L</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Nimm den Springer probeweise weg. Schau die Linie entlang.</string>
+          <string key="de">Dein Zug darf deinen König nie ins Schach bringen. Nimm den Springer probeweise weg.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -23549,7 +23576,7 @@ Sprünge im L</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Decke den Springer auf f6 ab. Wen sieht der Läufer jetzt?</string>
+        <string key="de">Halte den Finger auf den Springer auf f6. Wen könnte der Läufer ohne ihn schlagen?</string>
       </map>
       <map key="answer">
         <string key="de">Er sieht die [correct|Dame auf d8].</string>
@@ -23723,7 +23750,7 @@ Sprünge im L</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Beim Spieß steht die wertvollere Figur vor der anderen. Schau vom Turm aus die Linie entlang.</string>
+          <string key="de">Beim Spieß steht die wichtigere Figur vorn. Der König muss sich vor dem Schach retten.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -24437,11 +24464,11 @@ Sprünge im L</string>
         <string key="de">Das ist der [correct|Bauer auf e6].</string>
       </map>
       <map key="explanation">
-        <string key="de">Ohne ihn wäre der Springer hier ungedeckt.</string>
+        <string key="de">Der Bauer schützt den Springer. Das heißt decken. Ohne den Bauern wäre der Springer hier ungedeckt.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Wer kann zurückschlagen, wenn die Dame den Springer nimmt?</string>
+          <string key="de">Wer könnte die Dame sofort zurückschlagen, wenn sie den Springer nimmt?</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -24997,7 +25024,7 @@ Sprünge im L</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Beim Opfer gibst du absichtlich eine Figur her, um etwas zu erreichen. Prüfe jede mögliche Antwort.</string>
+          <string key="de">Beim Opfer gibst du absichtlich eine Figur her. Schach ohne Rettung heißt Matt.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -25559,7 +25586,7 @@ Sprünge im L</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Das gleiche Wort brauchst du beim Essen.</string>
+          <string key="de">Auch beim Essen brauchst du eine Gabel. Auf Englisch beginnt das Wort mit F.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -25625,7 +25652,7 @@ Sprünge im L</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Er gewann seinen ersten WM-Titel 2013 gegen Viswanathan Anand.</string>
+          <string key="de">Sein Vorname beginnt mit M. 2013 gewann er den Titel gegen Viswanathan Anand.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -26023,12 +26050,12 @@ Sprünge im L</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Wählt euer Deck – Nehmt je ein Deck. Legt die letzten vier Karten für den Abschlusstest beiseite.
-Bereitet die Runde vor – Spielt neue Decks der Reihe nach. Mischt jedes Deck erst zum Wiederholen.
+        <string key="de">Wählt euer Deck – Ein Deck reicht für alle. Legt die letzten vier Karten für den Abschlusstest beiseite.
+Bereitet die Runde vor – Spielt die Karten der Reihe nach. Mischt erst zum Wiederholen.
 Jetzt bist du dran! – Jemand liest dir vor. Du antwortest oder passt. Pro Runde ist jeder einmal dran.
 Dreht die Karte um – Erst jetzt schaut ihr auf die Rückseite. Lest die Lösung und die Erklärung zusammen.
 Sammelt Punkte – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 Punkt. Sonst gibt es 0.
-Wer gewinnt? – Zählt nur volle Runden. Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg.</string>
+Wer gewinnt? – Ist das Deck leer, zählen nur volle Runden. Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg.</string>
       </map>
       <map key="answer">
         <string key="de">Wettkampf – Spielt wie auf der Vorderseite. Legt vorher fest, welche Tipps erlaubt sind.
@@ -26123,17 +26150,17 @@ Jetzt kann das Fest beginnen!</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Der König wird angegriffen. Wer hilft wie beim Schach? Ordne zu.</string>
+        <string key="de">Wer hilft wie bei Schach? Ordne zu.</string>
       </map>
       <map key="answer">
         <string key="de">Zusammen gehören [correct|1C, 2A, 3B].</string>
       </map>
       <map key="explanation">
-        <string key="de">Ausweichen, den Angreifer schlagen oder den Weg sperren. Hilft nichts, ist es Matt.</string>
+        <string key="de">Fliehen, schlagen oder den Weg sperren. Schach ohne Rettung heißt Matt.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Wer springt, wer weicht aus?</string>
+          <string key="de">Kann eine Figur bis zum König ziehen, gibt sie Schach.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -26163,15 +26190,15 @@ Jetzt kann das Fest beginnen!</string>
           <map>
             <string key="piece">N</string>
             <map key="caption">
-              <string key="de">Angreifer im
-L schlagen</string>
+              <string key="de">Im L
+schlagen</string>
             </map>
           </map>
           <map>
             <string key="piece">R</string>
             <map key="caption">
-              <string key="de">Linie seitlich
-sperren</string>
+              <string key="de">Gerade den
+Weg sperren</string>
             </map>
           </map>
         </array>
@@ -26199,17 +26226,17 @@ sperren</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Schwarz kann nicht ziehen. Warum ist es Matt statt Patt?</string>
+        <string key="de">Schwarz kann nicht mehr ziehen. Woran erkennst du, dass der König matt ist?</string>
       </map>
       <map key="answer">
         <string key="de">Die Dame gibt [correct|Schach].</string>
       </map>
       <map key="explanation">
-        <string key="de">Die Dame sperrt alle Auswege. Der König auf f6 schützt sie. Er deckt also g7.</string>
+        <string key="de">Die Dame greift den König an und sperrt alle Auswege. Der weiße König schützt sie. Ohne Zug und ohne Schach wäre es Patt.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Bei Patt hat die Seite am Zug keinen Zug mehr, ihr König steht aber nicht im Schach.</string>
+          <string key="de">Die Dame zieht gerade und schräg. Reicht ihr Weg bis zum König? Ohne Schach wäre es hier Patt.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -26288,7 +26315,7 @@ sperren</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Weiß ruft „Matt!“. Zeige mit Schwarz den Fehler.</string>
+        <string key="de">Weiß ruft „Matt!“. Wie rettet sich der schwarze König mit einem Schritt?</string>
       </map>
       <map key="answer">
         <string key="de">Der König [correct|schlägt die Dame].</string>
@@ -26298,7 +26325,7 @@ sperren</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Wer schützt die Dame auf g7?</string>
+          <string key="de">Die Dame steht auf g7. Lies unten den Buchstaben und links die Zahl. Wer schützt sie?</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -26376,17 +26403,17 @@ sperren</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Wo macht der weiße König aus dem Schach ein Matt, auf e5 oder f6?</string>
+        <string key="de">Wohin stellst du den weißen König, damit Schwarz matt ist, auf e5 oder f6?</string>
       </map>
       <map key="answer">
         <string key="de">Er gehört auf [correct|f6].</string>
       </map>
       <map key="explanation">
-        <string key="de">Dort schützt der König g7 und steht dem Gegner nicht zu nahe.</string>
+        <string key="de">Von f6 aus schützt er die Dame auf g7. Man sagt auch, er deckt sie. Von e5 aus ist er zu weit weg.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Der König muss die Dame schützen, ohne neben dem anderen König zu stehen.</string>
+          <string key="de">Ein König schützt alle Nachbarfelder. Die Könige dürfen nie direkt nebeneinander stehen.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -26464,7 +26491,7 @@ sperren</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Schwarz ist matt. Welcher Turm sperrt die Flucht nach unten?</string>
+        <string key="de">Schwarz ist matt. Welcher Turm versperrt dem König den Weg nach unten?</string>
       </map>
       <map key="answer">
         <string key="de">Dabei hilft der [correct|Turm auf b7].</string>
@@ -26474,7 +26501,7 @@ sperren</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Ein Turm gibt Schach. Der andere bewacht die Felder, auf die der König fliehen könnte.</string>
+          <string key="de">Türme ziehen gerade. Welcher zielt auf die Felder direkt unter dem König?</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -26553,7 +26580,7 @@ sperren</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Baue ein Turmmatt. Setze den weißen König so dazu, dass Schwarz am Rand feststeckt.</string>
+        <string key="de">Der Turm gibt Schach. Wohin stellst du den weißen König, damit Schwarz matt ist?</string>
       </map>
       <map key="answer">
         <string key="de">Stelle ihn auf [correct|f5].</string>
@@ -26563,7 +26590,7 @@ sperren</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Der Turm sperrt die h-Linie. Wer kann gleich drei Felder daneben bewachen?</string>
+          <string key="de">Die Felder über dem h bilden die h-Linie. Der Turm bewacht sie. Wer sperrt die drei Auswege daneben?</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -26646,17 +26673,17 @@ sperren</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Weiß zieht. Wo setzt die Dame direkt neben dem König matt?</string>
+        <string key="de">Weiß ist dran. Wo setzt die Dame den schwarzen König in einem Zug matt?</string>
       </map>
       <map key="answer">
         <string key="de">Sie zieht nach [correct|g7].</string>
       </map>
       <map key="explanation">
-        <string key="de">Der König f6 deckt sie. h7 und g8 sind gesperrt.</string>
+        <string key="de">Der weiße König auf f6 schützt die Dame. Sie versperrt dem schwarzen König die Felder h7 und g8.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Suche ein Nachbarfeld, das der weiße König schützt.</string>
+          <string key="de">Such ein Feld direkt neben dem schwarzen König. Der weiße König muss die Dame dort schützen.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -26840,17 +26867,17 @@ sperren</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Weiß zieht. Wie setzt der Turm von f1 auf seiner Linie matt?</string>
+        <string key="de">Weiß zieht. Wo setzt der Turm von f1 auf der f-Linie matt?</string>
       </map>
       <map key="answer">
         <string key="de">Matt folgt mit [correct|Tf8#].</string>
       </map>
       <map key="explanation">
-        <string key="de">Der Springer e6 deckt den Turm auf f8. Die Bauern g7 und h7 sperren die Flucht. Auch Turm d8 wäre matt, aber auf einer anderen Linie.</string>
+        <string key="de">Der Springer e6 schützt den Turm auf f8. Die Bauern g7 und h7 stehen im Weg. Auch Td8# wäre matt, aber auf der d-Linie.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">In der Zugschrift steht T für Turm, danach kommt sein Ziel. # bedeutet Matt. Wo hilft der Springer?</string>
+          <string key="de">T heißt Turm, danach kommt das Ziel. # heißt matt. Der Springer hüpft zwei Felder hoch und eins zur Seite.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -26925,7 +26952,7 @@ sperren</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Das x bedeutet „schlägt“. Schau hinter die Bauern vor dem König.</string>
+          <string key="de">Das x bedeutet „schlägt“. Die Felder nebeneinander hinter den Bauern bilden die letzte Reihe.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -27000,7 +27027,7 @@ sperren</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Lass den Turm stehen, der e7 und f7 kontrolliert.</string>
+          <string key="de">Welcher Turm bewacht schon e7 und f7? Lass ihn dort stehen.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -27068,8 +27095,11 @@ sperren</string>
         <string key="de">Der Turm auf b8 gibt Schach. Der zweite Turm sperrt die a-Linie. Der Springer auf e4 nimmt dem König die Felder c3 und c5.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Du siehst das Brett von Schwarz aus. Such am Rand die 8. Wie springt der Springer von e4 im L?</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
@@ -27135,7 +27165,7 @@ sperren</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">D steht für Dame. Folge der Diagonale von d4 bis zu den Bauern vor dem König.</string>
+          <string key="de">D steht für Dame. Folge dem Läufer von d4 aus schräg. Sein Weg heißt Diagonale.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -27210,7 +27240,7 @@ sperren</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Suche ein Ziel nahe am König, das ein Springer deckt.</string>
+          <string key="de">Der Springer schützt ein Feld im L. Geh zwei Felder gerade und eins zur Seite.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -27482,7 +27512,7 @@ sperren</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Schwarz zieht. Welcher Springerschlag setzt matt?</string>
+        <string key="de">Schwarz zieht. Was kann der Springer schlagen, um Weiß mattzusetzen?</string>
       </map>
       <map key="answer">
         <string key="de">Matt folgt mit [correct|Sxg3#].</string>
@@ -27492,7 +27522,7 @@ sperren</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Prüfe, welche Fluchtfelder der Läufer und der Turm verhindern. Das x steht für einen Schlag.</string>
+          <string key="de">Welche Auswege versperren Läufer und Turm? Suche einen Springer, der mit einem Schlag Schach gibt.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -27617,7 +27647,7 @@ sperren</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Schwarz zieht. Einer setzt mit dem Springer matt, der andere prüft die Fluchtfelder.</string>
+        <string key="de">Schwarz zieht. Setz mit dem Springer matt. Zeig dann, warum der König nicht fliehen kann.</string>
       </map>
       <map key="answer">
         <string key="de">Matt folgt mit [correct|Sc2#].</string>
@@ -27693,7 +27723,7 @@ sperren</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Suche eine freie Reihe bis zum Rand und blicke dort die Linie entlang.</string>
+          <string key="de">Fahr die Reihe bis zum Rand entlang. Schwarze Bauern bewachen die Felder schräg vor ihnen zur 1 hin.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -28001,7 +28031,7 @@ sperren</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Schwarz setzt mit seinem zweiten Zug matt. Spielt auch die weiße Antwort.</string>
+        <string key="de">Schwarz setzt in zwei Zügen matt. Starte mit einem Turmschach. Wie geht es weiter?</string>
       </map>
       <map key="answer">
         <string key="de">Matt folgt mit [correct|Tc1+ Txc1 Txc1#].</string>
@@ -28011,7 +28041,7 @@ sperren</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Bei Matt in zwei zieht Schwarz, dann Weiß, dann Schwarz. Beginne mit einem Turmschach (+).</string>
+          <string key="de">Ihr zieht abwechselnd. Schwarz beginnt, Weiß antwortet, Schwarz setzt matt. Das Plus (+) heißt Schach.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -28499,7 +28529,7 @@ sperren</string>
         <string key="de">Matt folgt mit [correct|Tf8+ Td8 Txd8#].</string>
       </map>
       <map key="explanation">
-        <string key="de">Nur Td8 pariert das Schach auf der achten Reihe. Nach Txd8 versperren die eigenen Bauern auf a7, b7 und c7 dem König die Flucht.</string>
+        <string key="de">Nur der Turmzug nach d8 stoppt das erste Schach. Nach dem Schlag versperren die Bauern a7, b7 und c7 ihrem König die Flucht.</string>
       </map>
       <array key="hints">
       </array>
@@ -28710,7 +28740,7 @@ sperren</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Bauernzüge haben keinen Figurenbuchstaben. Suche nach dem Schach den einzigen Ausweg.</string>
+          <string key="de">Schwarz zieht in Richtung der 1 und schlägt schräg vorwärts. Beim Bauern schreibst du nur das Ziel.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -28979,7 +29009,7 @@ sperren</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Weiß setzt in zwei Zügen matt. Einer beginnt mit dem Springer, der andere findet die Antwort. Wie endet es?</string>
+        <string key="de">Weiß setzt in zwei Zügen matt. Gib mit dem Springer Schach. Wie geht es nach der Antwort weiter?</string>
       </map>
       <map key="answer">
         <string key="de">Matt folgt mit [correct|Sg6+ Kg8 Dh8#].</string>
@@ -29117,7 +29147,7 @@ sperren</string>
         <string key="de">B · Er bekommt ein [correct|Fluchtfeld].</string>
       </map>
       <map key="explanation">
-        <string key="de">Durch die Lücke kann er einem Grundreihenschach entkommen, wenn das Feld sicher ist.</string>
+        <string key="de">Stehen die Bauern noch vor dem König, kann ihn ein Turm am Rand einsperren. Durch die neue Lücke kann er fliehen.</string>
       </map>
       <array key="hints">
         <map>
@@ -29180,7 +29210,7 @@ sperren</string>
         <string key="de">Was gilt nach einem Mattzug?</string>
       </map>
       <map key="answer">
-        <string key="de">C · Die Partie ist [correct|beendet].</string>
+        <string key="de">C · Das [correct|Spiel ist vorbei].</string>
       </map>
       <map key="explanation">
         <string key="de">Der König bleibt auf dem Brett. Es gibt keine erlaubte Antwort.</string>
@@ -29246,11 +29276,11 @@ sperren</string>
         <string key="de">A · Es heißt [correct|checkmate].</string>
       </map>
       <map key="explanation">
-        <string key="de">Das Zeichen # steht in der Notation für Matt.</string>
+        <string key="de">Das Zeichen # steht beim Aufschreiben eines Zugs für Matt. „Stalemate“ heißt Patt.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">„Check“ allein bedeutet Schach.</string>
+          <string key="de">„Check“ heißt Schach. Für Schachmatt brauchst du noch eine zweite Silbe.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -29632,12 +29662,12 @@ sperren</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Wählt euer Deck – Nehmt je ein Deck. Legt die letzten vier Karten für den Abschlusstest beiseite.
-Bereitet die Runde vor – Spielt neue Decks der Reihe nach. Mischt jedes Deck erst zum Wiederholen.
+        <string key="de">Wählt euer Deck – Ein Deck reicht für alle. Legt die letzten vier Karten für den Abschlusstest beiseite.
+Bereitet die Runde vor – Spielt die Karten der Reihe nach. Mischt erst zum Wiederholen.
 Jetzt bist du dran! – Jemand liest dir vor. Du antwortest oder passt. Pro Runde ist jeder einmal dran.
 Dreht die Karte um – Erst jetzt schaut ihr auf die Rückseite. Lest die Lösung und die Erklärung zusammen.
 Sammelt Punkte – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 Punkt. Sonst gibt es 0.
-Wer gewinnt? – Zählt nur volle Runden. Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg.</string>
+Wer gewinnt? – Ist das Deck leer, zählen nur volle Runden. Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg.</string>
       </map>
       <map key="answer">
         <string key="de">Wettkampf – Spielt wie auf der Vorderseite. Legt vorher fest, welche Tipps erlaubt sind.
@@ -29738,11 +29768,11 @@ Jetzt kann das Fest beginnen!</string>
         <string key="de">Das Zentrum bilden [correct|d4, e4, d5 und e5].</string>
       </map>
       <map key="explanation">
-        <string key="de">Die Linien d und e treffen hier auf die Reihen 4 und 5. Um diese vier Felder geht es oft in der Eröffnung.</string>
+        <string key="de">Über jedem Buchstaben liegt eine Linie. Neben jeder Zahl liegt eine Reihe. In der Mitte treffen d und e auf 4 und 5.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Die ersten Züge einer Partie heißen Eröffnung. Suche die vier Felder, die sich genau in der Brettmitte berühren.</string>
+          <string key="de">Die ersten Züge heißen Eröffnung. Such die Mitte. Lies unten die Buchstaben und links die Zahlen.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -29829,7 +29859,7 @@ Jetzt kann das Fest beginnen!</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Probiere das L in allen Richtungen.</string>
+          <string key="de">Ein Sprung sieht aus wie ein L. Geh zwei Felder gerade und eins zur Seite. Du darfst überspringen.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -29928,17 +29958,17 @@ Jetzt kann das Fest beginnen!</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Ziehe den Bauern von e2 nach e4. Welches andere Zentrumsfeld deckt er jetzt?</string>
+        <string key="de">Beim ersten Zug darf ein Bauer zwei freie Felder vor. Zieh von e2 nach e4. Was deckt er in der Mitte?</string>
       </map>
       <map key="answer">
         <string key="de">Er deckt [correct|d5].</string>
       </map>
       <map key="explanation">
-        <string key="de">Der Bauer greift auch f5 an. Von beiden Zielen gehört nur d5 zum Zentrum.</string>
+        <string key="de">Der Bauer könnte auf d5 und f5 schlagen. Er greift also beide Felder an. Nur d5 gehört zum Zentrum.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Ein Bauer deckt die Felder, auf denen er schlagen kann. Welches davon liegt in der Mitte?</string>
+          <string key="de">Ein weißer Bauer schlägt ein Feld schräg nach oben. Diese Felder deckt er. Welches liegt im Zentrum?</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -30032,8 +30062,11 @@ Jetzt kann das Fest beginnen!</string>
         <string key="de">Starte für den zweiten Versuch von vorn. Beide Bauern können zwei Felder ziehen.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Weiß beginnt. Stellt die Figuren für den zweiten Versuch wieder so auf wie auf dem Bild.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
@@ -30223,7 +30256,7 @@ Jetzt kann das Fest beginnen!</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Jetzt ist der andere Springer dran. Wirkt er von a3 oder c3 stärker auf die Mitte?</string>
+        <string key="de">Von wo aus erreicht der andere Springer mehr Felder in der Mitte, von a3 oder von c3?</string>
       </map>
       <map key="answer">
         <string key="de">Er wirkt von [correct|c3] stärker.</string>
@@ -30334,7 +30367,7 @@ Jetzt kann das Fest beginnen!</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Weiß hat e4 gespielt. Welcher Läufer hat jetzt freie Bahn?</string>
+        <string key="de">Der weiße Bauer ist von e2 nach e4 gezogen. Welcher Läufer hat jetzt freie Bahn?</string>
       </map>
       <map key="answer">
         <string key="de">Es ist der [correct|Läufer auf f1].</string>
@@ -30344,7 +30377,7 @@ Jetzt kann das Fest beginnen!</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Blicke vom verlassenen Feld e2 schräg zurück.</string>
+          <string key="de">Der Läufer zieht schräg von Ecke zu Ecke. Folge dieser Diagonale von e2 aus zurück.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -30416,17 +30449,17 @@ Jetzt kann das Fest beginnen!</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Wer macht was in der Eröffnung?</string>
+        <string key="de">Wer kann was? Ordne jeder Figur eine Bewegung zu.</string>
       </map>
       <map key="answer">
         <string key="de">Zusammen gehören [correct|1B, 2C, 3A].</string>
       </map>
       <map key="explanation">
-        <string key="de">Springer und Läufer kommen früh ins Spiel. Der König kann sich mit der Rochade schützen.</string>
+        <string key="de">Der Springer überspringt Bauern. Der Läufer zieht schräg. Der König geht normalerweise nur ein Feld weit.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Wer springt über Bauern?</string>
+          <string key="de">Der König geht einen Schritt auf ein sicheres Feld. Wer kann über die Bauern springen?</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -30464,8 +30497,8 @@ nutzen</string>
           <map>
             <string key="piece">K</string>
             <map key="caption">
-              <string key="de">Mit einem Turm
-rochieren</string>
+              <string key="de">Ein Schritt
+in Sicherheit</string>
             </map>
           </map>
         </array>
@@ -30503,7 +30536,7 @@ rochieren</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Verfolge beide Diagonalen vom freien Feld e2 zur ersten Reihe.</string>
+          <string key="de">Die Dame kann gerade und schräg ziehen. Verfolge beide Diagonalen vom freien Feld e2 zurück.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -30859,11 +30892,11 @@ rochieren</string>
         <string key="de">Platz machen [correct|Läufer und Springer].</string>
       </map>
       <map key="explanation">
-        <string key="de">Auch die übrigen Rochaderegeln müssen erfüllt sein.</string>
+        <string key="de">König und Turm dürfen noch nie gezogen haben. Der König geht zwei Felder zum Turm. Der Turm springt über ihn direkt daneben.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Bei der kurzen Rochade ziehen König und Turm zusammen. Schau, wer zwischen ihnen steht.</string>
+          <string key="de">Bei der kurzen Rochade ziehen König und rechter Turm zusammen. Wer steht noch dazwischen?</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -30940,7 +30973,7 @@ rochieren</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Weiß ist dran. Führe die mögliche Rochade aus.</string>
+        <string key="de">König und Turm haben noch nie gezogen. Zeig die kurze Rochade für Weiß.</string>
       </map>
       <map key="answer">
         <string key="de">Weiß rochiert [correct|kurz].</string>
@@ -30950,7 +30983,7 @@ rochieren</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Prüfe auch, ob e1, f1 und g1 sicher sind. König und Türme haben noch nicht gezogen.</string>
+          <string key="de">Der König muss auf e1, f1 und g1 sicher sein. Geh zwei Felder zum Turm. Stell den Turm links daneben.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -31030,8 +31063,11 @@ rochieren</string>
         <string key="de">Der weiße König darf kein angegriffenes Feld überqueren.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Der König darf weder auf einem angegriffenen Feld starten noch darübergehen oder dort landen.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
         <map>
           <string key="id">A</string>
@@ -31557,11 +31593,11 @@ rochieren</string>
         <string key="de">Es sind [correct|Dame und Läufer].</string>
       </map>
       <map key="explanation">
-        <string key="de">Auf f7 könnte die Dame Schach geben, ohne dass Schwarz sich retten kann. Das wäre Matt. Der Läufer würde die Dame dort schützen.</string>
+        <string key="de">Die Dame könnte auf f7 den König angreifen. Das heißt Schach. Der Läufer schützt die Dame.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Gehe von f7 auf beiden Diagonalen zurück.</string>
+          <string key="de">Von wo könnten weiße Figuren auf f7 schlagen? Gehe von f7 aus auf beiden Diagonalen zurück.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -31757,7 +31793,7 @@ rochieren</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Beim Matt hat der König keine Rettung mehr. Suche den Schlag, den der Läufer absichert.</string>
+          <string key="de">Beim Matt steht der König im Schach und hat keine Rettung. Welchen Schlag sichert der Läufer ab?</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -32135,7 +32171,7 @@ rochieren</string>
         <string key="de">B · Man schreibt [correct|0-0].</string>
       </map>
       <map key="explanation">
-        <string key="de">Zwei Nullen mit einem Strich stehen für die kurze Rochade. Für die lange schreibt man 0-0-0.</string>
+        <string key="de">Zwei Nullen mit einem Strich stehen für die kurze Rochade. Beim weiter entfernten Turm sind es drei Nullen.</string>
       </map>
       <array key="hints">
         <map>
@@ -32516,12 +32552,12 @@ rochieren</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Wählt euer Deck – Nehmt je ein Deck. Legt die letzten vier Karten für den Abschlusstest beiseite.
-Bereitet die Runde vor – Spielt neue Decks der Reihe nach. Mischt jedes Deck erst zum Wiederholen.
+        <string key="de">Wählt euer Deck – Ein Deck reicht für alle. Legt die letzten vier Karten für den Abschlusstest beiseite.
+Bereitet die Runde vor – Spielt die Karten der Reihe nach. Mischt erst zum Wiederholen.
 Jetzt bist du dran! – Jemand liest dir vor. Du antwortest oder passt. Pro Runde ist jeder einmal dran.
 Dreht die Karte um – Erst jetzt schaut ihr auf die Rückseite. Lest die Lösung und die Erklärung zusammen.
 Sammelt Punkte – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 Punkt. Sonst gibt es 0.
-Wer gewinnt? – Zählt nur volle Runden. Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg.</string>
+Wer gewinnt? – Ist das Deck leer, zählen nur volle Runden. Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg.</string>
       </map>
       <map key="answer">
         <string key="de">Wettkampf – Spielt wie auf der Vorderseite. Legt vorher fest, welche Tipps erlaubt sind.
@@ -32622,11 +32658,11 @@ Jetzt kann das Fest beginnen!</string>
         <string key="de">Er erreicht [correct|acht Felder].</string>
       </map>
       <map key="explanation">
-        <string key="de">In der Ecke bleiben nur drei. Prüfe immer zuerst gegnerische Angriffe.</string>
+        <string key="de">In der Ecke bleiben nur drei. Der König darf nur auf sichere Felder. Kein Gegner darf dort schlagen können.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Sind nur noch wenige Figuren auf dem Brett, beginnt das Endspiel. Zähle gerade und schräge Schritte.</string>
+          <string key="de">Sind nur noch wenige Figuren übrig, beginnt das Endspiel. Der König geht einen Schritt, auch schräg.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -32733,17 +32769,17 @@ Jetzt kann das Fest beginnen!</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Stellübung · Gehe von a1 einen Schritt auf dem kürzesten Weg nach d4.</string>
+        <string key="de">Zeig den ersten Schritt auf dem kürzesten Weg von a1 nach d4.</string>
       </map>
       <map key="answer">
         <string key="de">Der erste Schritt führt nach [correct|b2].</string>
       </map>
       <map key="explanation">
-        <string key="de">Damit nähert er sich d4 auf einer Diagonale.</string>
+        <string key="de">Die Felder liegen schräg von Ecke zu Ecke. Dieser Weg heißt Diagonale.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Mit einem schrägen Schritt rückst du zugleich eine Reihe und eine Linie vor.</string>
+          <string key="de">Lies unten den Buchstaben und links die Zahl. Schräg kommst du zugleich nach oben und nach rechts.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -32837,7 +32873,7 @@ Jetzt kann das Fest beginnen!</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Weiß läuft zur achten Reihe. Suche das Feld hinter e5.</string>
+          <string key="de">Weiß zieht nach oben. Der König schützt alle Nachbarfelder. Suche das Feld direkt unter e5.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -33031,17 +33067,17 @@ Jetzt kann das Fest beginnen!</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Welcher Bauer ist ein Freibauer?</string>
+        <string key="de">Welcher Bauer hat vor sich auf seiner Linie und den beiden Nachbarlinien keinen gegnerischen Bauern mehr?</string>
       </map>
       <map key="answer">
         <string key="de">Der Bauer auf [correct|b5] ist frei.</string>
       </map>
       <map key="explanation">
-        <string key="de">Der Bauer e7 stoppt den e-Bauern. Auf den Linien a, b und c steht dem b-Bauern kein Bauer mehr im Weg.</string>
+        <string key="de">So einen Bauern nennt man Freibauer. Auf den Linien a, b und c steht vor ihm kein gegnerischer Bauer mehr.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Ein Freibauer hat vor sich auf seiner Linie und den beiden Nachbarlinien keine gegnerischen Bauern mehr.</string>
+          <string key="de">Die Felder über einem Buchstaben bilden eine Linie. Prüfe auch die beiden Linien direkt daneben.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -33112,7 +33148,7 @@ Jetzt kann das Fest beginnen!</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Wer hat freie Bahn, der b-Bauer oder der f-Bauer?</string>
+        <string key="de">Welcher Bauer ist ein Freibauer, der b-Bauer oder der f-Bauer?</string>
       </map>
       <map key="answer">
         <string key="de">Frei ist der [correct|b-Bauer].</string>
@@ -33122,7 +33158,7 @@ Jetzt kann das Fest beginnen!</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Auch ein Bauer auf der Nachbarlinie kann den Weg versperren.</string>
+          <string key="de">Der Buchstabe unter dem Bauern gibt ihm den Namen. Schwarze Bauern schlagen schräg nach unten.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -33287,8 +33323,11 @@ Jetzt kann das Fest beginnen!</string>
         <string key="de">Auf der e-Linie könnte er blockieren, auf d oder f könnte er den Bauern abfangen.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Die Felder neben der 7 bilden die siebte Reihe. Prüfe auch die Linien neben der e-Linie.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
@@ -33368,11 +33407,11 @@ Jetzt kann das Fest beginnen!</string>
         <string key="de">Er braucht [correct|drei Züge].</string>
       </map>
       <map key="explanation">
-        <string key="de">Über a6 und a7 nach a8. Ein Doppelschritt ist hier nicht möglich.</string>
+        <string key="de">Er zieht über a6 und a7 nach a8. Nur beim ersten Zug von seiner Startreihe aus dürfte er zwei freie Felder vor.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Auf der letzten Reihe wird der Bauer zu einer neuen Figur. Zähle die Felder bis dorthin.</string>
+          <string key="de">Weiß geht ein Feld nach oben. Auf der letzten Reihe wird der Bauer zu einer neuen Figur.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -33882,17 +33921,17 @@ Jetzt kann das Fest beginnen!</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Stellübung · Wer hat die direkte Opposition, wenn Weiß am Zug wäre?</string>
+        <string key="de">Weiß müsste jetzt ziehen. Welcher König hat die Opposition?</string>
       </map>
       <map key="answer">
         <string key="de">Die Opposition hat [correct|Schwarz].</string>
       </map>
       <map key="explanation">
-        <string key="de">Weiß müsste weichen. Mit den Königen allein wäre eine echte Partie schon remis.</string>
+        <string key="de">Der weiße König muss weichen. Mit den beiden Königen allein kann niemand gewinnen. Hier üben wir nur das Gegenüberstehen.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Bei einem Feld Abstand hat derjenige die Opposition, der stehen bleiben darf.</string>
+          <string key="de">Stehen sich die Könige mit einem freien Feld dazwischen gegenüber, hat der wartende König die Opposition.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -33969,7 +34008,7 @@ Jetzt kann das Fest beginnen!</string>
         <string key="de">Ziehe den König nach [correct|d4].</string>
       </map>
       <map key="explanation">
-        <string key="de">Nur d5 bleibt dazwischen. In einer Partie mit weiteren Steinen wäre jetzt Schwarz am Zug.</string>
+        <string key="de">Nur d5 bleibt zwischen den Königen. Jetzt müsste Schwarz ausweichen.</string>
       </map>
       <array key="hints">
       </array>
@@ -34176,7 +34215,7 @@ Jetzt kann das Fest beginnen!</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Weiß zieht zur achten Reihe. Tausche den Bauern sofort aus.</string>
+          <string key="de">Auf der letzten Reihe wählst du Dame, Turm, Läufer oder Springer. Tausche den Bauern sofort aus.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -34254,7 +34293,7 @@ Jetzt kann das Fest beginnen!</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Welche Umwandlung auf c8 gibt dem schwarzen König sofort Schach?</string>
+        <string key="de">In welche Figur musst du den Bauern auf c8 umwandeln, um den schwarzen König anzugreifen?</string>
       </map>
       <map key="answer">
         <string key="de">Wähle einen [correct|Springer].</string>
@@ -34264,7 +34303,7 @@ Jetzt kann das Fest beginnen!</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Prüfe vom Ziel aus auch den Sprung im L.</string>
+          <string key="de">Ein Angriff auf den König heißt Schach. Wer erreicht ihn von c8 aus mit zwei Schritten und einem zur Seite?</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -34355,7 +34394,7 @@ Jetzt kann das Fest beginnen!</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Weiß wandelt in einen Turm um. Wer darf als Nächstes ziehen, wenn die Partie weitergeht?</string>
+        <string key="de">Weiß wandelt in einen Turm um. Wer zieht jetzt?</string>
       </map>
       <map key="answer">
         <string key="de">B · Jetzt ist [correct|Schwarz] dran.</string>
@@ -34364,8 +34403,11 @@ Jetzt kann das Fest beginnen!</string>
         <string key="de">Die Umwandlung gehört zum Bauernzug. Die neue Figur wirkt sofort, zieht aber nicht gleich noch einmal.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Ihr zieht abwechselnd. Der Tausch gehört noch zum Zug des Bauern.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
         <map>
           <string key="id">A</string>
@@ -34428,7 +34470,7 @@ Jetzt kann das Fest beginnen!</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Nur die neue Figur steht auf dem Brett.</string>
+          <string key="de">Der Turm zieht gerade, die Dame auch schräg. Der Springer hüpft im L.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -34536,7 +34578,7 @@ nicht e6</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Schwarz ist matt. Welche drei Fluchtfelder sperrt der weiße König?</string>
+        <string key="de">Schwarz ist matt. Welche drei Felder neben dem schwarzen König bewacht der weiße König?</string>
       </map>
       <map key="answer">
         <string key="de">Er sperrt [correct|g4, g5 und g6].</string>
@@ -34546,7 +34588,7 @@ nicht e6</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Fluchtfelder sind mögliche Auswege für den König. Der Turm sperrt die h-Linie. Schau daneben.</string>
+          <string key="de">Der Turm gibt Schach. Es gibt keine Rettung. Das heißt matt. Welche Auswege sperrt der weiße König?</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -34895,7 +34937,7 @@ nicht e6</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Suche ein Nachbarfeld, das der weiße König deckt.</string>
+          <string key="de">Die Dame braucht Schutz. Auf welchem Feld neben dem schwarzen König kann der weiße König sie decken?</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -34980,17 +35022,20 @@ nicht e6</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Schwarz ist dran. Warum ärgert sich Weiß über die Dame auf f7?</string>
+        <string key="de">Schwarz ist dran. Warum hat Weiß mit der Dame auf f7 nicht gewonnen?</string>
       </map>
       <map key="answer">
-        <string key="de">Weiß hat [correct|Patt] gesetzt.</string>
+        <string key="de">Es ist [correct|Patt].</string>
       </map>
       <map key="explanation">
-        <string key="de">Schwarz ist nicht im Schach, kann aber nicht ziehen. Das ist remis.</string>
+        <string key="de">Schwarz hat keinen erlaubten Zug und steht nicht im Schach. Das heißt Patt. Das Spiel endet remis, also unentschieden.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Hat Schwarz noch einen Zug? Greift die Dame den König selbst an oder nur die Felder neben ihm?</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
@@ -35079,8 +35124,11 @@ nicht e6</string>
         <string key="de">Der weiße König ist zu weit weg. Die beiden Könige allein können nicht mattsetzen.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Zwei Könige allein können nie mattsetzen. Wie kann Schwarz die Dame vom Brett nehmen?</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
@@ -35244,7 +35292,7 @@ nicht e6</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Zähle für jede Seite die Schritte bis zum Rand. Zieht abwechselnd.</string>
+          <string key="de">Weiß zieht zur 8, Schwarz zur 1. Zähle für jede Seite die Schritte und zieht abwechselnd.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -35436,7 +35484,7 @@ nicht e6</string>
         <string key="de">B · Patt heißt [correct|kein Zug und kein Schach].</string>
       </map>
       <map key="explanation">
-        <string key="de">Schwarz muss am Zug sein. Die Partie endet remis.</string>
+        <string key="de">Schwarz ist am Zug und kann nicht ziehen. Der König steht sicher. Die Partie, also das Spiel, endet remis.</string>
       </map>
       <array key="hints">
       </array>
@@ -35502,8 +35550,11 @@ nicht e6</string>
         <string key="de">Der Turm sperrt g8, der weiße König bewacht g7. Nur h7 bleibt frei.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Ein sicheres Feld, auf das der König ausweichen kann, heißt Fluchtfeld.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
@@ -35725,7 +35776,7 @@ nicht e6</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Denke an zwei Könige ohne andere Steine. Könnte selbst mit Hilfe der anderen Seite noch jemand mattsetzen?</string>
+          <string key="de">Wie die Figuren stehen, heißt Stellung. Können zwei Könige allein je mattsetzen?</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -35930,7 +35981,7 @@ nicht e6</string>
         <string key="de">Der Bauer ist [correct|zu schnell].</string>
       </map>
       <map key="explanation">
-        <string key="de">a7 und a8=D sind zu schnell. Der König ist außerhalb des Quadrats.</string>
+        <string key="de">Der König ist außerhalb des Quadrats. Der Bauer zieht nach a7 und wird auf a8 zur Dame.</string>
       </map>
       <array key="hints">
       </array>
@@ -36190,12 +36241,12 @@ nicht e6</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Wählt euer Deck – Nehmt je ein Deck. Legt die letzten vier Karten für den Abschlusstest beiseite.
-Bereitet die Runde vor – Spielt neue Decks der Reihe nach. Mischt jedes Deck erst zum Wiederholen.
+        <string key="de">Wählt euer Deck – Ein Deck reicht für alle. Legt die letzten vier Karten für den Abschlusstest beiseite.
+Bereitet die Runde vor – Spielt die Karten der Reihe nach. Mischt erst zum Wiederholen.
 Jetzt bist du dran! – Jemand liest dir vor. Du antwortest oder passt. Pro Runde ist jeder einmal dran.
 Dreht die Karte um – Erst jetzt schaut ihr auf die Rückseite. Lest die Lösung und die Erklärung zusammen.
 Sammelt Punkte – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 Punkt. Sonst gibt es 0.
-Wer gewinnt? – Zählt nur volle Runden. Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg.</string>
+Wer gewinnt? – Ist das Deck leer, zählen nur volle Runden. Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg.</string>
       </map>
       <map key="answer">
         <string key="de">Wettkampf – Spielt wie auf der Vorderseite. Legt vorher fest, welche Tipps erlaubt sind.
@@ -36296,7 +36347,7 @@ Jetzt kann das Fest beginnen!</string>
         <string key="de">B · Suche nach [correct|neuen Drohungen].</string>
       </map>
       <map key="explanation">
-        <string key="de">Suche nach Schach und möglichen Schlägen. Prüfe dann, ob du deine Idee für die nächsten Züge, deinen Plan, ändern musst.</string>
+        <string key="de">Was kann dein Gegner als Nächstes schlagen? Prüfe, ob deine Idee für die nächsten Züge noch passt. Diese Idee heißt Plan.</string>
       </map>
       <array key="hints">
         <map>
@@ -36362,11 +36413,11 @@ Jetzt kann das Fest beginnen!</string>
         <string key="de">Es ist die [correct|Dame auf e3].</string>
       </map>
       <map key="explanation">
-        <string key="de">Der Turm kann die Dame auf der offenen Strecke schlagen.</string>
+        <string key="de">Der Turm könnte die Dame schlagen. Er greift sie also an. Dazwischen steht keine andere Figur.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Folge der e-Linie bis zur ersten weißen Figur.</string>
+          <string key="de">Der Turm zieht gerade. Folge der e-Linie nach unten. Lies unten den Buchstaben und links die Zahl.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -36438,17 +36489,17 @@ Jetzt kann das Fest beginnen!</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Rettet die Dame auf zwei Arten. Einmal zieht sie selbst, einmal hilft der Läufer.</string>
+        <string key="de">Wie rettest du die Dame? Zeig erst einen Zug mit ihr und dann eine Rettung mit dem Läufer.</string>
       </map>
       <map key="answer">
         <string key="de">Sie kann [correct|ausweichen oder sich abschirmen].</string>
       </map>
       <map key="explanation">
-        <string key="de">Die Dame kann etwa nach f3 ausweichen. Oder der Läufer blockiert auf e5. Die Dame deckt ihn dort.</string>
+        <string key="de">Die Dame kann nach f3 ziehen. Oder der Läufer stellt sich auf e5 vor sie. Dort schützt ihn die Dame.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Suche einen Schnittpunkt von Turmlinie und Läuferdiagonale.</string>
+          <string key="de">Die Dame zieht gerade oder schräg. Der Läufer zieht nur schräg. Wo kann er dem Turm den Weg versperren?</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -36606,7 +36657,7 @@ Jetzt kann das Fest beginnen!</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Zähle alle Ziele, auch die hinter dem Springer.</string>
+          <string key="de">Der Springer darf über Figuren hüpfen. Geh zwei Felder gerade und eins zur Seite. Zähle die Ziele.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -36715,7 +36766,7 @@ Jetzt kann das Fest beginnen!</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Prüfe für jeden Läufer das erste Feld jeder Diagonale.</string>
+          <string key="de">Ein schräger Weg von Ecke zu Ecke heißt Diagonale. Was steht dem Läufer im Weg?</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -36795,8 +36846,11 @@ Jetzt kann das Fest beginnen!</string>
         <string key="de">Auch d4, b3 und b4 öffnen eine Diagonale. Ein einziger freier Ausgang genügt.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Weiße Bauern ziehen ein Feld gerade nach oben. Am Start dürfen sie auch zwei freie Felder vor.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
@@ -37148,7 +37202,7 @@ hüpfen</string>
         <string key="de">Ein Beispiel ist [correct|e2].</string>
       </map>
       <map key="explanation">
-        <string key="de">Jedes freie Feld von e2 bis e8 passt. Ohne Hindernis decken die Türme einander.</string>
+        <string key="de">Jedes freie Feld von e2 bis e8 passt. Ohne Hindernis schützt ein Turm den anderen. Das heißt decken.</string>
       </map>
       <array key="hints">
         <map>
@@ -37232,8 +37286,11 @@ hüpfen</string>
         <string key="de">Er blockiert die Verbindung, obwohl alle drei auf derselben Reihe stehen.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Die Felder nebeneinander bilden eine Reihe. Folge ihr vom einen Turm zum anderen.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
@@ -37311,7 +37368,7 @@ hüpfen</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Der erste Bauer heißt Basis. Suche den Bauern, den kein anderer Bauer der Kette deckt.</string>
+          <string key="de">Weiße Bauern schützen schräg nach oben. Der erste Bauer heißt Basis. Welcher hat selbst keinen Schutz?</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -37541,7 +37598,7 @@ hüpfen</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Was können die Doppelbauern trotz ihrer Stellung gemeinsam leisten? Zeige vier Felder.</string>
+        <string key="de">Welche vier Felder schützen die beiden Doppelbauern zusammen?</string>
       </map>
       <map key="answer">
         <string key="de">Sie decken [correct|b4, d4, b5 und d5].</string>
@@ -37757,7 +37814,7 @@ hüpfen</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Prüfe, von wo ein schwarzer Bauer schräg nach unten schlagen kann.</string>
+          <string key="de">Schwarze Bauern schlagen schräg nach unten. Kann einer von ihnen den Springer vertreiben?</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -38429,17 +38486,17 @@ hüpfen</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Turm und Läufer geben gleichzeitig Schach. Wie kann Weiß sich retten?</string>
+        <string key="de">Turm und Läufer greifen den König an. Wie rettet sich Weiß aus diesem Doppelschach?</string>
       </map>
       <map key="answer">
         <string key="de">Der [correct|König muss ausweichen].</string>
       </map>
       <map key="explanation">
-        <string key="de">Zum Beispiel ist f1 sicher. Nur einen Angreifer zu schlagen oder nur einen Weg zu versperren würde nicht reichen.</string>
+        <string key="de">Zum Beispiel ist f1 sicher. Der König geht einen Schritt. Dort darf keine gegnerische Figur schlagen können.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Zwei Figuren greifen gleichzeitig den König an. Bei diesem Doppelschach müssen beide Angriffe mit einem Zug enden.</string>
+          <string key="de">Ein Angriff auf den König heißt Schach. Kannst du beide Angriffe mit einem Zug stoppen?</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -38665,7 +38722,7 @@ hüpfen</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Prüfe auf Patt. Kann Schwarz noch ziehen? Steht der König im Schach?</string>
+          <string key="de">Hat Schwarz keinen erlaubten Zug und steht nicht im Schach, ist es Patt. Prüfe beides.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -38936,11 +38993,11 @@ hüpfen</string>
         <string key="de">Eine Folge ist [correct|e4 e5 Sf3 Sc6].</string>
       </map>
       <map key="explanation">
-        <string key="de">Beide Springer sind im Spiel, also entwickelt. Auch andere erlaubte Zugfolgen zählen, wenn beide Ziele erreicht sind.</string>
+        <string key="de">Bei Bauern steht nur das Ziel. Beide Springer sind jetzt im Spiel. Auch andere Zugfolgen mit beiden Zielen zählen.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Die vier mittleren Felder heißen Zentrum. In unserer Lösung steht S für Springer. Bei den Bauern steht nur das Ziel.</string>
+          <string key="de">Weiß beginnt. Wechselt euch ab. Die vier Felder in der Mitte heißen Zentrum. S steht für Springer.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -39420,7 +39477,7 @@ hüpfen</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Die Abkürzung kommt vom französischen Namen. Er beginnt mit „Fédération“.</string>
+          <string key="de">Der französische Name beginnt mit „Fédération Internationale“. Wie lauten die ersten beiden Buchstaben?</string>
         </map>
       </array>
       <number key="visible">1</number>

@@ -4,13 +4,13 @@
 
 ### Premium in Farbe
 
-Ein Mini-Deck vermittelt genau ein Lernziel. Jedes Deck kann einzeln oder als Teil der Zehnerserie verkauft und gespielt werden. „Brett und Figuren“ wird in zwei eigene Decks aufgeteilt. Die Nummern empfehlen eine Reihenfolge. Wer die nötigen Vorkenntnisse mitbringt, kann direkt einsteigen.
+Ein Mini-Deck vermittelt genau ein Lernziel. Jedes Deck kann einzeln oder als Teil der Zehnerserie verkauft und gespielt werden. „Brett und Figuren“ wird in zwei eigene Decks aufgeteilt. Die Nummern empfehlen eine Reihenfolge. Jedes Deck ist einzeln spielbar. Wählt euer Thema frei. Regelkarte, Geschichte und die ersten Aufgaben führen euch ins Spiel. Kein anderes Deck wird vorausgesetzt.
 
 ### Ausstattung
 
 Zu den 32, 40, 48 oder 80 Aufgaben eines Decks kommen eine Fantasiekarte und fünf Zusatzkarten für Lernziel, Regelkarte, Geschichtenkarte, Lernpass und Urkunde. Eine Farblegende liegt jeder Schachtel bei. Der öffentliche Stand enthält 440 Aufgaben, zehn Fantasiekarten, zehn Regelkarten und zehn Geschichtenkarten. Das ergibt 470 Karten im Studio. Lernzielkarte, Lernpass und Urkunde sind in den Schachtelzahlen zusätzlich mitgerechnet.
 
-Die [Regelkarte im Format A6](../../public/ChessClue-Regelkarte-A6.pdf) ist die gemeinsame Anleitung für alle zehn Decks. Druckt sie beidseitig in Originalgröße und wendet an der langen Kante. Sie liegt obenauf und bleibt ohne Punkte. Legt sie neben den Stapel. Wählt auf der Rückseite einen Spielmodus aus Wettkampf, Teamspiel, Gemeinsam, Solo und Lernmodus. Die sechs Schritte der [Regelkarte](../CONCEPT.md) beginnen mit der Deckwahl. Legt die letzten vier Karten vor dem Mischen für den Test beiseite. Spielt neue Decks der Reihe nach. Mischt jedes Deck erst zum Wiederholen. Zählt für die Mitte alle Aufgaben einschließlich der vier Abschlussaufgaben. Die Fantasiekarte steht bei 32, 40, 48 oder 80 Aufgaben an Spielposition 17, 21, 25 oder 41. Im Studio stehen beide Beilagen davor.
+Die [Regelkarte im Format A6](../../public/ChessClue-Regelkarte-A6.pdf) ist die gemeinsame Anleitung für alle zehn Decks. Druckt sie beidseitig in Originalgröße und wendet an der langen Kante. Sie liegt obenauf und bleibt ohne Punkte. Legt sie neben den Stapel. Wählt auf der Rückseite einen Spielmodus aus Wettkampf, Teamspiel, Gemeinsam, Solo und Lernmodus. Die sechs Schritte der [Regelkarte](../CONCEPT.md) beginnen mit der Deckwahl. Ein Deck reicht für alle. Legt die letzten vier Karten für den Test beiseite. Falls der Stapel vorher leer ist, zählt nur bis zur letzten vollen Runde. Spielt die Karten der Reihe nach. Mischt erst zum Wiederholen. Zählt für die Mitte alle Aufgaben einschließlich der vier Abschlussaufgaben. Die Fantasiekarte steht bei 32, 40, 48 oder 80 Aufgaben an Spielposition 17, 21, 25 oder 41. Im Studio stehen beide Beilagen davor.
 
 Gleich hinter der Regelkarte findet ihr [„Wo ist die Krone?“](../../public/ChessClue-Geschichtenkarte-A6.pdf). Lest die beiden Seiten gemeinsam. Zeigt auf die Figur, die gerade spricht. Beim Üben dürft ihr die Sprüche nachschauen. Legt die Geschichte vor der Zuordnung und vor jedem Abschlusstest weg. Sie bringt keine Punkte.
 
@@ -28,9 +28,9 @@ Vorne stehen Kennung, Thema, Aktionswort, Punkte oder Testzeichen und ein kurzer
 
 Spielt ein neues Thema zuerst in Reihenfolge. Eine Karte zeigt, was passiert, und erklärt das passende Wort. Bei der ersten Aufgabe hilft ein sichtbarer Tipp. Zum Wiederholen könnt ihr mischen. Die vier Testkarten bleiben bis zum Schluss beiseite.
 
-Beim Angriff in [Deck 03, Aufgabe 60](../../public/Deck-03.pdf#page=35) stehen Turm und Läufer noch auf dem Brett. Erst beim Schlagen wird der Läufer weggenommen. In [Deck 04, Aufgabe 1](../../public/Deck-04.pdf#page=5) greift der Turm den König an. Das ist Schach. Den König darf niemand schlagen.
+Beim Angriff in [Deck 03, Aufgabe 60](../../public/Deck-03.pdf#page=35) stehen Turm und Läufer noch auf dem Brett. Erst beim Schlagen wird der Läufer weggenommen. In [Deck 04, Aufgabe 1](../../public/Deck-04.pdf#page=5) folgt ihr dem Pfeil vom Turm zum König. Die Vorderseite erklärt den Angriff. Auf der Rückseite lernt ihr, dass der Angriff auf den König Schach heißt. Den König darf niemand schlagen.
 
-[Begriffe und Lernschritte in allen zehn Decks](../reviews/begriffe-01-10.md)
+[Begriffe und Lernschritte in allen zehn Decks](../reviews/einzelstart.md)
 
 ### Vom Entdecken zum Anwenden
 
@@ -48,7 +48,9 @@ Ich richte das Brett aus und finde Felder nach ihrem Namen.
 
 32 Aufgaben + 1 Fantasiekarte · 38 Karten · 82 Übungssterne
 
-Vorkenntnisse · Keine　/　Material · Ein Brett mit Buchstaben und Zahlen, zwei Spielsteine
+Einstieg · Fahr mit dem Finger um ein Feld. Ist es hell oder dunkel?
+
+Material · Ein Brett mit Buchstaben und Zahlen, zwei Spielsteine
 
 - Hell und dunkel
 - Brett ausrichten
@@ -70,7 +72,9 @@ Ich erkenne alle sechs Figurenarten und baue die Startstellung auf.
 
 32 Aufgaben + 1 Fantasiekarte · 38 Karten · 82 Übungssterne
 
-Vorkenntnisse · Keine　/　Material · Ein Brett und ein vollständiger Figurensatz
+Einstieg · Such den König am kleinen Kreuz auf seinem Kopf.
+
+Material · Ein Brett und ein vollständiger Figurensatz
 
 - König, Dame und Turm
 - Läufer, Springer und Bauer
@@ -92,7 +96,9 @@ Ich zeige Wege, finde Hindernisse und unterscheide Ziehen und Schlagen.
 
 80 Aufgaben + 1 Fantasiekarte + 2 A6-Beilagen · 83 Karten im Studio und im [Druckmuster](../../public/Deck-03.pdf) · 207 Übungssterne. Mit Lernzielkarte, Lernpass und Urkunde sind für die Schachtel 86 Karten vorgesehen.
 
-Vorkenntnisse · Figuren erkennen　/　Material · Brett, Figuren und Plättchen
+Einstieg · Folge dem Turm mit dem Finger. Zeigen genügt.
+
+Material · Brett, Figuren und Plättchen
 
 Spielt der Reihe nach. Lest die Geschichten vor. Die ersten drei Aufgaben jeder Figur zeigen jeweils nur einen Ausschnitt mit 5 × 5 Feldern ohne Koordinaten. Erst fährt das Kind den Pfeil nach, dann zeigt es selbst den Weg. Auf dem ganzen Brett dürft ihr weiterhin zeigen. Die [zwölf Aufgabenformen](../CONCEPT.md#zwölf-aufgabenformen-für-die-serie) sind im [Konzept auf Seite 10](../../public/Mini-Decks.pdf#page=10) zusammengefasst.
 
@@ -121,7 +127,9 @@ Vergleicht auf [Aufgabe 19](../../public/Deck-04.pdf#page=13) die beiden Damenst
 
 48 Aufgaben + 1 Fantasiekarte · 54 Karten · 131 Übungssterne
 
-Vorkenntnisse · Zugregeln aus Deck 03　/　Material · Brett, Figuren und drei Plättchen
+Einstieg · Folge dem Pfeil vom Turm zum König. Ist der Weg frei?
+
+Material · Brett, Figuren und drei Plättchen
 
 - Schach entdecken
 - Wegziehen
@@ -147,7 +155,9 @@ Ich finde bedrohte Figuren und zeige, wie ich sie retten kann.
 
 40 Aufgaben + 1 Fantasiekarte · 46 Karten · 107 Übungssterne
 
-Vorkenntnisse · Zugregeln und Schach　/　Material · Brett, Figuren und zwei verschiedenfarbige Plättchen
+Einstieg · Halte beim ersten Stein vor dem Turm an. Wen könnte er schlagen?
+
+Material · Brett, Figuren und zwei verschiedenfarbige Plättchen
 
 - Einen Angriff sehen
 - Deckung entdecken
@@ -171,7 +181,9 @@ Ich entdecke Doppelangriffe, Fesselungen und kurze Kombinationen.
 
 48 Aufgaben + 1 Fantasiekarte · 54 Karten · 131 Übungssterne
 
-Vorkenntnisse · Angriff und Deckung　/　Material · Brett und Figuren. Auf Übungsbildern geht es nur um das gezeigte Motiv.
+Einstieg · Zeig die beiden Felder schräg vor dem weißen Bauern.
+
+Material · Brett und Figuren. Auf Übungsbildern geht es nur um das gezeigte Motiv.
 
 - Zwei Ziele auf einmal
 - Springergabel
@@ -197,7 +209,9 @@ Ich erkenne Mattbilder und löse Matt in einem oder zwei eigenen Zügen.
 
 48 Aufgaben + 1 Fantasiekarte · 54 Karten · 131 Übungssterne
 
-Vorkenntnisse · Schach und Matt　/　Material · Brett und Figuren. Spiele die Züge aus Sicht der angegebenen Farbe.
+Einstieg · Wie rettest du den König? Probier zuerst, mit ihm wegzuziehen.
+
+Material · Brett und Figuren. Spiele die Züge aus Sicht der angegebenen Farbe.
 
 - Die drei Rettungsfragen
 - Mattbilder mit wenig Material
@@ -223,7 +237,9 @@ Ich entwickle meine Figuren, kämpfe um die Mitte und bringe den König in Siche
 
 32 Aufgaben + 1 Fantasiekarte · 38 Karten · 82 Übungssterne
 
-Vorkenntnisse · Zugregeln und Rochade　/　Material · Brett und Figuren in der Grundstellung
+Einstieg · Such die vier Felder, die sich in der Brettmitte berühren.
+
+Material · Brett und Figuren in der Grundstellung
 
 - Die Mitte entdecken
 - Figuren ins Spiel bringen
@@ -245,7 +261,9 @@ Ich aktiviere den König, begleite Freibauern und unterscheide Gewinn, Patt und 
 
 40 Aufgaben + 1 Fantasiekarte · 46 Karten · 107 Übungssterne
 
-Vorkenntnisse · Schach, Patt und Umwandlung　/　Material · Brett, Figuren und vier Plättchen für das Bauernquadrat
+Einstieg · Zeig, wohin der König mit einem Schritt kommt.
+
+Material · Brett, Figuren und vier Plättchen für das Bauernquadrat
 
 - Der König hilft mit
 - Der freie Bauer
@@ -269,7 +287,9 @@ Ich vergleiche Pläne, beachte die Antwort der Gegenseite und begründe meine Wa
 
 40 Aufgaben + 1 Fantasiekarte · 46 Karten · 107 Übungssterne
 
-Vorkenntnisse · Zugregeln, Angriff und Deckung　/　Material · Brett, Figuren und Papier für eine kurze Plan-Skizze
+Einstieg · Schau nach jedem Zug der anderen Seite, was jetzt in Gefahr ist.
+
+Material · Brett, Figuren und Papier für eine kurze Plan-Skizze
 
 - Der Blick vor dem Zug
 - Aktive Figuren

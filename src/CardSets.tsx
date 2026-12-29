@@ -57,7 +57,10 @@ export default function CardSets({ actions }: { actions: string[][] }) {
       </section>
       <h2>Einzeldecks</h2>
       <p>
-        Lest die Geschichte gemeinsam und legt beide Karten neben den Stapel.
+        Jedes Deck ist einzeln spielbar. Wählt euer Thema und beginnt mit der
+        Regelkarte und der Geschichte. Spielt die Aufgaben beim ersten Mal
+        der Reihe nach. Die Tipps erklären neue Schachwörter und Züge.
+        Legt beide Karten neben den Stapel.
         Die Geschichte bringt keine Punkte. Legt sie vor der Zuordnung der Merksprüche und dem Abschlusstest weg.
       </p>
       <div className="sets-grid">
@@ -77,7 +80,7 @@ export default function CardSets({ actions }: { actions: string[][] }) {
                   Deck {number} als Druckmuster (PDF)
                 </a>
                 <p>
-                  <b>Vorkenntnisse</b> · {set.required}
+                  <b>Einstieg</b> · {set.start}
                 </p>
                 <details>
                   <summary>

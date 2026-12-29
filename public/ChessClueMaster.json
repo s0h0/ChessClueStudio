@@ -20,7 +20,7 @@
         }
       ],
       "question": {
-        "de": "Wählt euer Deck – Nehmt je ein Deck. Legt die letzten vier Karten für den Abschlusstest beiseite.\nBereitet die Runde vor – Spielt neue Decks der Reihe nach. Mischt jedes Deck erst zum Wiederholen.\nJetzt bist du dran! – Jemand liest dir vor. Du antwortest oder passt. Pro Runde ist jeder einmal dran.\nDreht die Karte um – Erst jetzt schaut ihr auf die Rückseite. Lest die Lösung und die Erklärung zusammen.\nSammelt Punkte – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 Punkt. Sonst gibt es 0.\nWer gewinnt? – Zählt nur volle Runden. Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg."
+        "de": "Wählt euer Deck – Ein Deck reicht für alle. Legt die letzten vier Karten für den Abschlusstest beiseite.\nBereitet die Runde vor – Spielt die Karten der Reihe nach. Mischt erst zum Wiederholen.\nJetzt bist du dran! – Jemand liest dir vor. Du antwortest oder passt. Pro Runde ist jeder einmal dran.\nDreht die Karte um – Erst jetzt schaut ihr auf die Rückseite. Lest die Lösung und die Erklärung zusammen.\nSammelt Punkte – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 Punkt. Sonst gibt es 0.\nWer gewinnt? – Ist das Deck leer, zählen nur volle Runden. Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg."
       },
       "answer": {
         "de": "Wettkampf – Spielt wie auf der Vorderseite. Legt vorher fest, welche Tipps erlaubt sind.\nTeamspiel – Beratet euch im Team. Jedes Team hat gleich viele Züge. Wer die meisten Punkte hat, siegt.\nGemeinsam – Setzt euch ein Punkteziel für 5 oder 10 Runden. Erreicht ihr es zusammen, gewinnt ihr alle.\nSolo – Antworte, dann dreh die Karte um. Zähle deine Punkte und übe knifflige Karten noch einmal.\nLernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt keine Rangliste."
@@ -101,8 +101,12 @@
       "explanation": {
         "de": "Links, rechts, darüber und darunter siehst du dunkle Felder."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Fahr mit dem Finger am blauen Rand entlang. Schau dann in die Mitte des Feldes."
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -860,7 +864,7 @@
         }
       ],
       "question": {
-        "de": "Geh vom blauen Startfeld zwei Felder nach unten. Wo landest du?"
+        "de": "Geh vom Startfeld zwei Felder nach unten. Wo landest du?"
       },
       "answer": {
         "de": "Du landest auf einem [correct|hellen] Feld."
@@ -868,8 +872,12 @@
       "explanation": {
         "de": "Zwischen Start und Ziel liegt ein dunkles Feld."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Das Feld im blauen Rahmen ist dein Startfeld. Zähle erst beim nächsten Feld los."
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -2474,7 +2482,7 @@
       },
       "hints": [
         {
-          "de": "Suche das Land in Südasien."
+          "de": "Der Name des Landes beginnt mit „In“. Es liegt in Südasien."
         }
       ],
       "visible": 1,
@@ -2908,7 +2916,7 @@
         }
       ],
       "question": {
-        "de": "Wählt euer Deck – Nehmt je ein Deck. Legt die letzten vier Karten für den Abschlusstest beiseite.\nBereitet die Runde vor – Spielt neue Decks der Reihe nach. Mischt jedes Deck erst zum Wiederholen.\nJetzt bist du dran! – Jemand liest dir vor. Du antwortest oder passt. Pro Runde ist jeder einmal dran.\nDreht die Karte um – Erst jetzt schaut ihr auf die Rückseite. Lest die Lösung und die Erklärung zusammen.\nSammelt Punkte – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 Punkt. Sonst gibt es 0.\nWer gewinnt? – Zählt nur volle Runden. Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg."
+        "de": "Wählt euer Deck – Ein Deck reicht für alle. Legt die letzten vier Karten für den Abschlusstest beiseite.\nBereitet die Runde vor – Spielt die Karten der Reihe nach. Mischt erst zum Wiederholen.\nJetzt bist du dran! – Jemand liest dir vor. Du antwortest oder passt. Pro Runde ist jeder einmal dran.\nDreht die Karte um – Erst jetzt schaut ihr auf die Rückseite. Lest die Lösung und die Erklärung zusammen.\nSammelt Punkte – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 Punkt. Sonst gibt es 0.\nWer gewinnt? – Ist das Deck leer, zählen nur volle Runden. Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg."
       },
       "answer": {
         "de": "Wettkampf – Spielt wie auf der Vorderseite. Legt vorher fest, welche Tipps erlaubt sind.\nTeamspiel – Beratet euch im Team. Jedes Team hat gleich viele Züge. Wer die meisten Punkte hat, siegt.\nGemeinsam – Setzt euch ein Punkteziel für 5 oder 10 Runden. Erreicht ihr es zusammen, gewinnt ihr alle.\nSolo – Antworte, dann dreh die Karte um. Zähle deine Punkte und übe knifflige Karten noch einmal.\nLernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt keine Rangliste."
@@ -3523,7 +3531,7 @@
       },
       "hints": [
         {
-          "de": "Eine Partie ist ein Spiel. Die weißen Figuren stehen zu Beginn in zwei Reihen mit je acht Plätzen."
+          "de": "Eine Partie ist ein Spiel. Weiß hat am Anfang zweimal acht Figuren nebeneinander."
         }
       ],
       "visible": 1,
@@ -3807,11 +3815,11 @@
         "de": "Du brauchst [correct|acht Bauern]."
       },
       "explanation": {
-        "de": "Die Plätze heißen a2 bis h2. Unten liest du den Buchstaben, links die Zahl."
+        "de": "Die Felder heißen a2 bis h2. Lies zuerst unten den Buchstaben und dann links die Zahl."
       },
       "hints": [
         {
-          "de": "Acht Felder nebeneinander bilden eine Reihe. Such die 2 am Rand."
+          "de": "Acht Felder nebeneinander heißen Reihe. Die Zahl links zeigt dir, welche Reihe es ist."
         }
       ],
       "visible": 1,
@@ -3936,7 +3944,7 @@
       },
       "hints": [
         {
-          "de": "Schau vom blau umrandeten Feld nach unten. Wo ist die Lücke?"
+          "de": "Lies unten den Buchstaben beim blauen Rahmen. Wo fehlt auf dieser Linie ein Bauer?"
         }
       ],
       "visible": 1,
@@ -5207,7 +5215,7 @@
         }
       ],
       "question": {
-        "de": "Wählt euer Deck – Nehmt je ein Deck. Legt die letzten vier Karten für den Abschlusstest beiseite.\nBereitet die Runde vor – Spielt neue Decks der Reihe nach. Mischt jedes Deck erst zum Wiederholen.\nJetzt bist du dran! – Jemand liest dir vor. Du antwortest oder passt. Pro Runde ist jeder einmal dran.\nDreht die Karte um – Erst jetzt schaut ihr auf die Rückseite. Lest die Lösung und die Erklärung zusammen.\nSammelt Punkte – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 Punkt. Sonst gibt es 0.\nWer gewinnt? – Zählt nur volle Runden. Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg."
+        "de": "Wählt euer Deck – Ein Deck reicht für alle. Legt die letzten vier Karten für den Abschlusstest beiseite.\nBereitet die Runde vor – Spielt die Karten der Reihe nach. Mischt erst zum Wiederholen.\nJetzt bist du dran! – Jemand liest dir vor. Du antwortest oder passt. Pro Runde ist jeder einmal dran.\nDreht die Karte um – Erst jetzt schaut ihr auf die Rückseite. Lest die Lösung und die Erklärung zusammen.\nSammelt Punkte – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 Punkt. Sonst gibt es 0.\nWer gewinnt? – Ist das Deck leer, zählen nur volle Runden. Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg."
       },
       "answer": {
         "de": "Wettkampf – Spielt wie auf der Vorderseite. Legt vorher fest, welche Tipps erlaubt sind.\nTeamspiel – Beratet euch im Team. Jedes Team hat gleich viele Züge. Wer die meisten Punkte hat, siegt.\nGemeinsam – Setzt euch ein Punkteziel für 5 oder 10 Runden. Erreicht ihr es zusammen, gewinnt ihr alle.\nSolo – Antworte, dann dreh die Karte um. Zähle deine Punkte und übe knifflige Karten noch einmal.\nLernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt keine Rangliste."
@@ -6184,7 +6192,7 @@
       },
       "hints": [
         {
-          "de": "Fahre von einer Feldecke zur nächsten. So zieht der Läufer."
+          "de": "Fahr von Ecke zu Ecke. So zieht der Läufer. Dieser schräge Weg heißt Diagonale."
         }
       ],
       "visible": 1,
@@ -7610,7 +7618,7 @@
         "de": "Die Dame ist [correct|nach links] gezogen."
       },
       "explanation": {
-        "de": "Sie hat das Bonbon auf der gleichen Reihe erreicht. Der Turm steht noch an seinem Platz."
+        "de": "Die Felder von links nach rechts bilden eine Reihe. Dort lag das Bonbon. Der Turm ist stehen geblieben."
       },
       "hints": [
         {
@@ -8747,11 +8755,11 @@
         "de": "Es fehlt der [correct|König]."
       },
       "explanation": {
-        "de": "Der König kann von d4 aus jedes der acht Nachbarfelder erreichen."
+        "de": "Der König erreicht alle acht Nachbarfelder. Sein Startfeld heißt d4. Lies unten den Buchstaben und links die Zahl."
       },
       "hints": [
         {
-          "de": "Schau, wie weit die Ziele vom blauen Feld entfernt sind."
+          "de": "Wie weit ist jedes Ziel vom blauen Feld entfernt?"
         }
       ],
       "visible": 1,
@@ -10359,7 +10367,7 @@
       },
       "hints": [
         {
-          "de": "Weiße Bauern starten auf Reihe 2. Beim ersten Zug dürfen sie auch zwei Felder vor. Beide müssen frei sein."
+          "de": "Die 2 links zeigt die Startreihe von Weiß. Beim ersten Zug darf der Bauer zwei freie Felder vor."
         }
       ],
       "visible": 1,
@@ -11278,7 +11286,7 @@
       },
       "hints": [
         {
-          "de": "Zeig alle Möglichkeiten. Stell dir vor, du setzt den Bauern jedes Mal auf ein anderes Feld."
+          "de": "Die Felder über dem d bilden die d-Linie. Zeig alle Felder zwischen den beiden blauen Rahmen."
         }
       ],
       "visible": 1,
@@ -13112,7 +13120,7 @@
         }
       ],
       "question": {
-        "de": "Wählt euer Deck – Nehmt je ein Deck. Legt die letzten vier Karten für den Abschlusstest beiseite.\nBereitet die Runde vor – Spielt neue Decks der Reihe nach. Mischt jedes Deck erst zum Wiederholen.\nJetzt bist du dran! – Jemand liest dir vor. Du antwortest oder passt. Pro Runde ist jeder einmal dran.\nDreht die Karte um – Erst jetzt schaut ihr auf die Rückseite. Lest die Lösung und die Erklärung zusammen.\nSammelt Punkte – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 Punkt. Sonst gibt es 0.\nWer gewinnt? – Zählt nur volle Runden. Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg."
+        "de": "Wählt euer Deck – Ein Deck reicht für alle. Legt die letzten vier Karten für den Abschlusstest beiseite.\nBereitet die Runde vor – Spielt die Karten der Reihe nach. Mischt erst zum Wiederholen.\nJetzt bist du dran! – Jemand liest dir vor. Du antwortest oder passt. Pro Runde ist jeder einmal dran.\nDreht die Karte um – Erst jetzt schaut ihr auf die Rückseite. Lest die Lösung und die Erklärung zusammen.\nSammelt Punkte – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 Punkt. Sonst gibt es 0.\nWer gewinnt? – Ist das Deck leer, zählen nur volle Runden. Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg."
       },
       "answer": {
         "de": "Wettkampf – Spielt wie auf der Vorderseite. Legt vorher fest, welche Tipps erlaubt sind.\nTeamspiel – Beratet euch im Team. Jedes Team hat gleich viele Züge. Wer die meisten Punkte hat, siegt.\nGemeinsam – Setzt euch ein Punkteziel für 5 oder 10 Runden. Erreicht ihr es zusammen, gewinnt ihr alle.\nSolo – Antworte, dann dreh die Karte um. Zähle deine Punkte und übe knifflige Karten noch einmal.\nLernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt keine Rangliste."
@@ -13185,17 +13193,17 @@
         }
       ],
       "question": {
-        "de": "Alarm am Burgtor! Steht der weiße König im Schach?"
+        "de": "Der schwarze Turm hat freie Bahn zum weißen König. Ist der König in Gefahr?"
       },
       "answer": {
-        "de": "[correct|Ja], der Turm gibt Schach."
+        "de": "Ja, der König steht im [correct|Schach]."
       },
       "explanation": {
-        "de": "Der Weg ist frei. Weiß muss den König jetzt retten. Geschlagen wird der König nie."
+        "de": "Ein Angriff auf den König heißt Schach. Du musst deinen König jetzt retten."
       },
       "hints": [
         {
-          "de": "Greift eine Figur das Feld des Königs an, steht er im Schach. Fahr den Pfeil nach."
+          "de": "Könnte der Turm bis zum König ziehen, greift er ihn an. Folge dem Pfeil mit deinem Finger."
         }
       ],
       "visible": 1,
@@ -13280,11 +13288,11 @@
         "de": "[correct|Nein], der Läufer hält den Turm auf."
       },
       "explanation": {
-        "de": "Der Turm kann nicht über den Läufer springen. Der König ist sicher."
+        "de": "Der Turm kann nicht über den Läufer springen. Der König ist sicher. Geschlagen wird er nie."
       },
       "hints": [
         {
-          "de": "Lass den Finger wieder beim Turm starten. Wo musst du anhalten?"
+          "de": "Der Turm zieht immer gerade. Fahr vom Turm nach unten. Welche Figur stoppt ihn zuerst?"
         }
       ],
       "visible": 1,
@@ -13372,7 +13380,7 @@
       },
       "hints": [
         {
-          "de": "Folge dem Läufer von Ecke zu Ecke."
+          "de": "Der Läufer zieht schräg von Ecke zu Ecke. Dieser Weg heißt Diagonale."
         }
       ],
       "visible": 1,
@@ -13507,7 +13515,7 @@
         }
       ],
       "question": {
-        "de": "Der Turm gibt Schach. Ist der König am Ende des Pfeils sicher?"
+        "de": "Der Turm gibt Schach. Ist der König auf dem blau umrandeten Feld sicher?"
       },
       "answer": {
         "de": "[correct|Ja], links ist er sicher."
@@ -13517,7 +13525,7 @@
       },
       "hints": [
         {
-          "de": "Der Turm greift gerade nach unten an. Geh mit dem König einen Schritt zur Seite."
+          "de": "Der König darf einen Schritt gehen. Zeig mit dem Finger, wo der Turm nach unten zieht."
         }
       ],
       "visible": 1,
@@ -13703,17 +13711,17 @@
         }
       ],
       "question": {
-        "de": "Jetzt sitzt der König in der Ecke. Leg auf jedes Fluchtfeld ein Plättchen."
+        "de": "Der Turm gibt Schach. Auf welche zwei Felder kann der weiße König fliehen?"
       },
       "answer": {
-        "de": "Er kann nach [correct|b1 oder b2] fliehen."
+        "de": "Der König ist auf [correct|b1 und b2] sicher."
       },
       "explanation": {
-        "de": "Rechts vom König liegt b1, schräg rechts darüber b2. Auf a2 droht weiter der Turm."
+        "de": "Der Turm bewacht a2. Geh nach rechts oder schräg nach rechts oben. Lies unten den Buchstaben und links die Zahl."
       },
       "hints": [
         {
-          "de": "Prüfe die drei Nachbarfelder. Wo kommt der Turm hin?"
+          "de": "Zeig auf die drei Felder neben dem König. Auf welches zielt auch der Turm?"
         }
       ],
       "visible": 1,
@@ -13796,8 +13804,12 @@
       "explanation": {
         "de": "Der Läufer erreicht d2 auf seiner Diagonale. Auf f1 und f2 ist der König sicher."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Der Läufer zieht schräg. Lies bei seinem Ziel unten den Buchstaben und links die Zahl."
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -14212,7 +14224,7 @@
       },
       "hints": [
         {
-          "de": "Denk an die Hürden auf dem Reitplatz."
+          "de": "Der Springer springt im L über Hindernisse. Zwei Felder gerade, eins zur Seite."
         }
       ],
       "visible": 1,
@@ -14291,7 +14303,7 @@
         }
       ],
       "question": {
-        "de": "Die Dame gibt Schach. Wer bewacht sie?"
+        "de": "Die Dame gibt Schach. Wer deckt sie?"
       },
       "answer": {
         "de": "Der [correct|weiße König] deckt die Dame."
@@ -14301,7 +14313,7 @@
       },
       "hints": [
         {
-          "de": "Schwarz ist am Zug. Schau, welche weiße Figur das Feld der Dame erreichen kann."
+          "de": "Die Dame zieht gerade und schräg. Wer bewacht ihr Feld direkt neben dem schwarzen König?"
         }
       ],
       "visible": 1,
@@ -14985,10 +14997,10 @@
         "de": "Nur die beiden Könige sind übrig. Wer gewinnt?"
       },
       "answer": {
-        "de": "C · Die Partie endet [correct|remis]."
+        "de": "C · Das Spiel endet [correct|remis]."
       },
       "explanation": {
-        "de": "Keine Seite kann mehr gewinnen. Die Partie ist sofort vorbei."
+        "de": "Remis heißt unentschieden. Keiner gewinnt. Das Spiel, also die Partie, ist sofort vorbei."
       },
       "hints": [
         {
@@ -15813,11 +15825,11 @@
         "de": "Auf [correct|c8] wird er zur Dame."
       },
       "explanation": {
-        "de": "Nimm den Bauern weg. Stell die weiße Dame genau auf sein Zielfeld."
+        "de": "Tausche den Bauern sofort gegen die Dame aus. Das heißt Umwandlung."
       },
       "hints": [
         {
-          "de": "Erreicht ein Bauer die letzte Reihe, wird er sofort zu einer anderen Figur. Das heißt Umwandlung."
+          "de": "Weiß geht gerade nach oben. Auf der letzten Reihe ganz oben wird der Bauer zu einer neuen Figur."
         }
       ],
       "visible": 1,
@@ -16066,8 +16078,12 @@
       "explanation": {
         "de": "Schwarz zieht nach unten. Auf der letzten Reihe ersetzt du den Bauern durch einen schwarzen Springer."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Ein schwarzer Bauer geht im Bild ein Feld nach unten. Wo erreicht er den Rand?"
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -16140,7 +16156,7 @@
         }
       ],
       "question": {
-        "de": "Schwarz zog zwei Felder vor. Auf welches leere Feld darf Weiß schlagen?"
+        "de": "Beim ersten Zug darf ein Bauer zwei freie Felder vor. Schwarz hat das getan. Wo darf Weiß jetzt schlagen?"
       },
       "answer": {
         "de": "Er schlägt auf dem leeren Feld [correct|d6]."
@@ -16624,7 +16640,7 @@
       },
       "hints": [
         {
-          "de": "Das Plus bedeutet Schach. Schau, welche Reihe der Turm bewacht."
+          "de": "Das Plus bedeutet Schach. Schau, welche Felder nebeneinander der Turm bewacht."
         }
       ],
       "visible": 1,
@@ -16806,8 +16822,12 @@
       "explanation": {
         "de": "Er schlägt schräg nach links auf f3. Der Bauer auf f2 darf nicht geradeaus schlagen."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Weiße Bauern schlagen ein Feld schräg nach oben. Welcher erreicht so den Springer?"
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -17472,7 +17492,7 @@
         }
       ],
       "question": {
-        "de": "Wählt euer Deck – Nehmt je ein Deck. Legt die letzten vier Karten für den Abschlusstest beiseite.\nBereitet die Runde vor – Spielt neue Decks der Reihe nach. Mischt jedes Deck erst zum Wiederholen.\nJetzt bist du dran! – Jemand liest dir vor. Du antwortest oder passt. Pro Runde ist jeder einmal dran.\nDreht die Karte um – Erst jetzt schaut ihr auf die Rückseite. Lest die Lösung und die Erklärung zusammen.\nSammelt Punkte – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 Punkt. Sonst gibt es 0.\nWer gewinnt? – Zählt nur volle Runden. Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg."
+        "de": "Wählt euer Deck – Ein Deck reicht für alle. Legt die letzten vier Karten für den Abschlusstest beiseite.\nBereitet die Runde vor – Spielt die Karten der Reihe nach. Mischt erst zum Wiederholen.\nJetzt bist du dran! – Jemand liest dir vor. Du antwortest oder passt. Pro Runde ist jeder einmal dran.\nDreht die Karte um – Erst jetzt schaut ihr auf die Rückseite. Lest die Lösung und die Erklärung zusammen.\nSammelt Punkte – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 Punkt. Sonst gibt es 0.\nWer gewinnt? – Ist das Deck leer, zählen nur volle Runden. Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg."
       },
       "answer": {
         "de": "Wettkampf – Spielt wie auf der Vorderseite. Legt vorher fest, welche Tipps erlaubt sind.\nTeamspiel – Beratet euch im Team. Jedes Team hat gleich viele Züge. Wer die meisten Punkte hat, siegt.\nGemeinsam – Setzt euch ein Punkteziel für 5 oder 10 Runden. Erreicht ihr es zusammen, gewinnt ihr alle.\nSolo – Antworte, dann dreh die Karte um. Zähle deine Punkte und übe knifflige Karten noch einmal.\nLernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt keine Rangliste."
@@ -17551,11 +17571,11 @@
         "de": "Er greift den [correct|Läufer auf c2] an."
       },
       "explanation": {
-        "de": "Der Weg von c7 bis c2 ist frei. Der Turm bedroht den Läufer. Geschlagen hat er ihn noch nicht."
+        "de": "Die Felder heißen c7 und c2. Lies unten den Buchstaben und links die Zahl. Beide Figuren bleiben stehen."
       },
       "hints": [
         {
-          "de": "Wen der Turm schlagen kann, den greift er an. Halte beim ersten Stein an."
+          "de": "Der Turm zieht gerade. Wen er schlagen könnte, den greift er an. Halt bei der ersten Figur an."
         }
       ],
       "visible": 1,
@@ -17635,7 +17655,7 @@
       },
       "hints": [
         {
-          "de": "Gehe von g7 schräg nach links unten."
+          "de": "Der Läufer zieht schräg von Ecke zu Ecke. Folge dieser Diagonale von g7 nach links unten."
         }
       ],
       "visible": 1,
@@ -17715,7 +17735,7 @@
       },
       "hints": [
         {
-          "de": "Gehe erst zwei Felder gerade, dann eins zur Seite."
+          "de": "Zwei Felder gerade, eins zur Seite. Der Springer hüpft dabei über andere Figuren."
         }
       ],
       "visible": 1,
@@ -17880,17 +17900,17 @@
         }
       ],
       "question": {
-        "de": "Stell dir vor, Schwarz schlägt den Läufer. Wer könnte jetzt auf e4 schlagen?"
+        "de": "Schwarz schlägt den Läufer auf e4. Welcher Bauer kann sofort zurückschlagen?"
       },
       "answer": {
         "de": "Das könnte der [correct|Bauer auf d3]."
       },
       "explanation": {
-        "de": "Der Bauer könnte auf e4 zurückschlagen. Er schützt den Läufer. Das nennt man decken."
+        "de": "Der Bauer könnte die schwarze Figur auf e4 schlagen. Er schützt also den Läufer. Das heißt decken."
       },
       "hints": [
         {
-          "de": "Nimmt ein eigener Stein sofort die Figur, die gerade geschlagen hat, schlägt er zurück."
+          "de": "Weiße Bauern schlagen ein Feld schräg nach oben. Wer erreicht so das Feld des Läufers?"
         }
       ],
       "visible": 1,
@@ -17970,7 +17990,7 @@
       },
       "hints": [
         {
-          "de": "Schau die dritte Reihe in beide Richtungen entlang."
+          "de": "Felder nebeneinander bilden eine Reihe. Folge der dritten Reihe in beide Richtungen."
         }
       ],
       "visible": 1,
@@ -18830,8 +18850,12 @@
       "explanation": {
         "de": "Der Läufer verschwindet. Kein schwarzer Stein kann gleich zurückschlagen."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Wer kann den Läufer schlagen, ohne selbst gleich geschlagen zu werden?"
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -18914,7 +18938,7 @@
       },
       "hints": [
         {
-          "de": "Prüfe, ob der Turm das neue Feld erreicht."
+          "de": "Eine Linie verläuft von oben nach unten. Die Dame darf gerade oder schräg ziehen."
         }
       ],
       "visible": 1,
@@ -19034,8 +19058,12 @@
       "explanation": {
         "de": "Auch andere freie Felder auf den Diagonalen hinter dem Läufer sind sicher. Der Bauer greift d4 und f4 an."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Der schwarze Bauer schlägt ein Feld schräg nach unten. Geh mit dem Läufer aus seiner Reichweite."
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -20397,7 +20425,7 @@
         "de": "B · Du könntest die [correct|Dame verlieren]."
       },
       "explanation": {
-        "de": "Schau sofort nach einem sicheren Ausweg oder einer guten Antwort."
+        "de": "Auch der König kann in Gefahr sein. Ein Angriff auf ihn heißt Schach. Dann musst du ihn sofort retten."
       },
       "hints": [
         {
@@ -20423,7 +20451,7 @@
         {
           "id": "C",
           "text": {
-            "de": "Sie gibt Schach"
+            "de": "Sie schützt den König"
           },
           "correct": false
         }
@@ -20532,13 +20560,17 @@
       "explanation": {
         "de": "Die angegriffene Seite muss den Angriff abwehren."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Der König muss sofort in Sicherheit. Denk an den Warnruf mit „Sch“."
+        }
+      ],
+      "visible": 1,
       "options": [
         {
           "id": "A",
           "text": {
-            "de": "Patt"
+            "de": "Rückschlag"
           },
           "correct": false
         },
@@ -20961,7 +20993,7 @@
         }
       ],
       "question": {
-        "de": "Wählt euer Deck – Nehmt je ein Deck. Legt die letzten vier Karten für den Abschlusstest beiseite.\nBereitet die Runde vor – Spielt neue Decks der Reihe nach. Mischt jedes Deck erst zum Wiederholen.\nJetzt bist du dran! – Jemand liest dir vor. Du antwortest oder passt. Pro Runde ist jeder einmal dran.\nDreht die Karte um – Erst jetzt schaut ihr auf die Rückseite. Lest die Lösung und die Erklärung zusammen.\nSammelt Punkte – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 Punkt. Sonst gibt es 0.\nWer gewinnt? – Zählt nur volle Runden. Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg."
+        "de": "Wählt euer Deck – Ein Deck reicht für alle. Legt die letzten vier Karten für den Abschlusstest beiseite.\nBereitet die Runde vor – Spielt die Karten der Reihe nach. Mischt erst zum Wiederholen.\nJetzt bist du dran! – Jemand liest dir vor. Du antwortest oder passt. Pro Runde ist jeder einmal dran.\nDreht die Karte um – Erst jetzt schaut ihr auf die Rückseite. Lest die Lösung und die Erklärung zusammen.\nSammelt Punkte – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 Punkt. Sonst gibt es 0.\nWer gewinnt? – Ist das Deck leer, zählen nur volle Runden. Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg."
       },
       "answer": {
         "de": "Wettkampf – Spielt wie auf der Vorderseite. Legt vorher fest, welche Tipps erlaubt sind.\nTeamspiel – Beratet euch im Team. Jedes Team hat gleich viele Züge. Wer die meisten Punkte hat, siegt.\nGemeinsam – Setzt euch ein Punkteziel für 5 oder 10 Runden. Erreicht ihr es zusammen, gewinnt ihr alle.\nSolo – Antworte, dann dreh die Karte um. Zähle deine Punkte und übe knifflige Karten noch einmal.\nLernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt keine Rangliste."
@@ -21034,17 +21066,17 @@
         }
       ],
       "question": {
-        "de": "Der Bauer greift zwei Figuren zugleich an. Welche sind es?"
+        "de": "Schau vom weißen Bauern aus nach links und rechts vorn. Welche zwei Figuren greift er an?"
       },
       "answer": {
         "de": "Er bedroht [correct|Läufer und Turm]."
       },
       "explanation": {
-        "de": "Hier bedroht eine einzige Figur beide Ziele. So einen Doppelangriff nennt man Gabel."
+        "de": "Zwei Ziele zugleich anzugreifen heißt Doppelangriff. Greift eine Figur beide an, heißt das auch Gabel."
       },
       "hints": [
         {
-          "de": "Ein Angriff auf zwei Ziele heißt Doppelangriff. Schau schräg nach links und rechts vorn."
+          "de": "Weiß schlägt ein Feld schräg nach oben. Was der Bauer schlagen könnte, greift er an."
         }
       ],
       "visible": 1,
@@ -21127,17 +21159,17 @@
         }
       ],
       "question": {
-        "de": "Auf welchem Feld kann der Bauer beide Figuren zugleich angreifen?"
+        "de": "Wo kann der weiße Bauer beide Figuren zugleich angreifen?"
       },
       "answer": {
         "de": "Schiebe ihn nach [correct|d4]."
       },
       "explanation": {
-        "de": "Von d4 aus bedroht er c5 und e5. Wer so zwei Figuren auf einmal angreift, gabelt sie."
+        "de": "Lies unten den Buchstaben und links die Zahl. Von d4 aus kann der Bauer auf c5 und e5 schlagen."
       },
       "hints": [
         {
-          "de": "Suche das Feld schräg hinter beiden Zielen."
+          "de": "Zieh den Bauern ein Feld gerade nach oben. Was erreicht er jetzt schräg vor sich?"
         }
       ],
       "visible": 1,
@@ -21241,7 +21273,7 @@
         {
           "id": "A",
           "text": {
-            "de": "Du musst immer Schach geben"
+            "de": "Du musst den König bewegen"
           },
           "correct": false
         },
@@ -21385,7 +21417,7 @@
       },
       "hints": [
         {
-          "de": "Probiere das L einmal hoch und einmal quer."
+          "de": "Zwei Felder gerade und eins zur Seite ergeben ein L. Der Springer darf über Figuren springen."
         }
       ],
       "visible": 1,
@@ -21710,7 +21742,7 @@
       },
       "hints": [
         {
-          "de": "Beim Schach ist der König angegriffen. Suche einen Stein, der den Springer sofort nehmen kann."
+          "de": "Ein Angriff auf den König heißt Schach. Schwarz muss ihn abwehren. Bauern schlagen schräg abwärts."
         }
       ],
       "visible": 1,
@@ -21796,7 +21828,7 @@
       },
       "hints": [
         {
-          "de": "Die Dame verbindet die Wege von Turm und Läufer."
+          "de": "Von unten nach oben verläuft eine Linie, schräg von Ecke zu Ecke eine Diagonale."
         }
       ],
       "visible": 1,
@@ -21889,7 +21921,7 @@
       },
       "hints": [
         {
-          "de": "Suche unter dem Läufer das Feld auf der Reihe der Dame."
+          "de": "Der Turm zieht gerade. Suche unter dem Läufer in der untersten Reihe, den Feldern neben der 1."
         }
       ],
       "visible": 1,
@@ -21980,8 +22012,12 @@
       "explanation": {
         "de": "Beide Figuren stehen auf Diagonalen des Läufers."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Der Läufer zieht schräg. Wo trifft er in jeder Richtung auf die erste Figur?"
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -22223,7 +22259,7 @@
       },
       "hints": [
         {
-          "de": "Nimm den Springer probeweise weg. Schau die Linie entlang."
+          "de": "Dein Zug darf deinen König nie ins Schach bringen. Nimm den Springer probeweise weg."
         }
       ],
       "visible": 1,
@@ -22654,7 +22690,7 @@
         }
       ],
       "question": {
-        "de": "Decke den Springer auf f6 ab. Wen sieht der Läufer jetzt?"
+        "de": "Halte den Finger auf den Springer auf f6. Wen könnte der Läufer ohne ihn schlagen?"
       },
       "answer": {
         "de": "Er sieht die [correct|Dame auf d8]."
@@ -22822,7 +22858,7 @@
       },
       "hints": [
         {
-          "de": "Beim Spieß steht die wertvollere Figur vor der anderen. Schau vom Turm aus die Linie entlang."
+          "de": "Beim Spieß steht die wichtigere Figur vorn. Der König muss sich vor dem Schach retten."
         }
       ],
       "visible": 1,
@@ -23508,11 +23544,11 @@
         "de": "Das ist der [correct|Bauer auf e6]."
       },
       "explanation": {
-        "de": "Ohne ihn wäre der Springer hier ungedeckt."
+        "de": "Der Bauer schützt den Springer. Das heißt decken. Ohne den Bauern wäre der Springer hier ungedeckt."
       },
       "hints": [
         {
-          "de": "Wer kann zurückschlagen, wenn die Dame den Springer nimmt?"
+          "de": "Wer könnte die Dame sofort zurückschlagen, wenn sie den Springer nimmt?"
         }
       ],
       "visible": 1,
@@ -24049,7 +24085,7 @@
       },
       "hints": [
         {
-          "de": "Beim Opfer gibst du absichtlich eine Figur her, um etwas zu erreichen. Prüfe jede mögliche Antwort."
+          "de": "Beim Opfer gibst du absichtlich eine Figur her. Schach ohne Rettung heißt Matt."
         }
       ],
       "visible": 1,
@@ -24589,7 +24625,7 @@
       },
       "hints": [
         {
-          "de": "Das gleiche Wort brauchst du beim Essen."
+          "de": "Auch beim Essen brauchst du eine Gabel. Auf Englisch beginnt das Wort mit F."
         }
       ],
       "visible": 1,
@@ -24652,7 +24688,7 @@
       },
       "hints": [
         {
-          "de": "Er gewann seinen ersten WM-Titel 2013 gegen Viswanathan Anand."
+          "de": "Sein Vorname beginnt mit M. 2013 gewann er den Titel gegen Viswanathan Anand."
         }
       ],
       "visible": 1,
@@ -25032,7 +25068,7 @@
         }
       ],
       "question": {
-        "de": "Wählt euer Deck – Nehmt je ein Deck. Legt die letzten vier Karten für den Abschlusstest beiseite.\nBereitet die Runde vor – Spielt neue Decks der Reihe nach. Mischt jedes Deck erst zum Wiederholen.\nJetzt bist du dran! – Jemand liest dir vor. Du antwortest oder passt. Pro Runde ist jeder einmal dran.\nDreht die Karte um – Erst jetzt schaut ihr auf die Rückseite. Lest die Lösung und die Erklärung zusammen.\nSammelt Punkte – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 Punkt. Sonst gibt es 0.\nWer gewinnt? – Zählt nur volle Runden. Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg."
+        "de": "Wählt euer Deck – Ein Deck reicht für alle. Legt die letzten vier Karten für den Abschlusstest beiseite.\nBereitet die Runde vor – Spielt die Karten der Reihe nach. Mischt erst zum Wiederholen.\nJetzt bist du dran! – Jemand liest dir vor. Du antwortest oder passt. Pro Runde ist jeder einmal dran.\nDreht die Karte um – Erst jetzt schaut ihr auf die Rückseite. Lest die Lösung und die Erklärung zusammen.\nSammelt Punkte – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 Punkt. Sonst gibt es 0.\nWer gewinnt? – Ist das Deck leer, zählen nur volle Runden. Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg."
       },
       "answer": {
         "de": "Wettkampf – Spielt wie auf der Vorderseite. Legt vorher fest, welche Tipps erlaubt sind.\nTeamspiel – Beratet euch im Team. Jedes Team hat gleich viele Züge. Wer die meisten Punkte hat, siegt.\nGemeinsam – Setzt euch ein Punkteziel für 5 oder 10 Runden. Erreicht ihr es zusammen, gewinnt ihr alle.\nSolo – Antworte, dann dreh die Karte um. Zähle deine Punkte und übe knifflige Karten noch einmal.\nLernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt keine Rangliste."
@@ -25105,17 +25141,17 @@
         }
       ],
       "question": {
-        "de": "Der König wird angegriffen. Wer hilft wie beim Schach? Ordne zu."
+        "de": "Wer hilft wie bei Schach? Ordne zu."
       },
       "answer": {
         "de": "Zusammen gehören [correct|1C, 2A, 3B]."
       },
       "explanation": {
-        "de": "Ausweichen, den Angreifer schlagen oder den Weg sperren. Hilft nichts, ist es Matt."
+        "de": "Fliehen, schlagen oder den Weg sperren. Schach ohne Rettung heißt Matt."
       },
       "hints": [
         {
-          "de": "Wer springt, wer weicht aus?"
+          "de": "Kann eine Figur bis zum König ziehen, gibt sie Schach."
         }
       ],
       "visible": 1,
@@ -25141,13 +25177,13 @@
           {
             "piece": "N",
             "caption": {
-              "de": "Angreifer im\nL schlagen"
+              "de": "Im L\nschlagen"
             }
           },
           {
             "piece": "R",
             "caption": {
-              "de": "Linie seitlich\nsperren"
+              "de": "Gerade den\nWeg sperren"
             }
           }
         ],
@@ -25175,17 +25211,17 @@
         }
       ],
       "question": {
-        "de": "Schwarz kann nicht ziehen. Warum ist es Matt statt Patt?"
+        "de": "Schwarz kann nicht mehr ziehen. Woran erkennst du, dass der König matt ist?"
       },
       "answer": {
         "de": "Die Dame gibt [correct|Schach]."
       },
       "explanation": {
-        "de": "Die Dame sperrt alle Auswege. Der König auf f6 schützt sie. Er deckt also g7."
+        "de": "Die Dame greift den König an und sperrt alle Auswege. Der weiße König schützt sie. Ohne Zug und ohne Schach wäre es Patt."
       },
       "hints": [
         {
-          "de": "Bei Patt hat die Seite am Zug keinen Zug mehr, ihr König steht aber nicht im Schach."
+          "de": "Die Dame zieht gerade und schräg. Reicht ihr Weg bis zum König? Ohne Schach wäre es hier Patt."
         }
       ],
       "visible": 1,
@@ -25262,7 +25298,7 @@
         }
       ],
       "question": {
-        "de": "Weiß ruft „Matt!“. Zeige mit Schwarz den Fehler."
+        "de": "Weiß ruft „Matt!“. Wie rettet sich der schwarze König mit einem Schritt?"
       },
       "answer": {
         "de": "Der König [correct|schlägt die Dame]."
@@ -25272,7 +25308,7 @@
       },
       "hints": [
         {
-          "de": "Wer schützt die Dame auf g7?"
+          "de": "Die Dame steht auf g7. Lies unten den Buchstaben und links die Zahl. Wer schützt sie?"
         }
       ],
       "visible": 1,
@@ -25348,17 +25384,17 @@
         }
       ],
       "question": {
-        "de": "Wo macht der weiße König aus dem Schach ein Matt, auf e5 oder f6?"
+        "de": "Wohin stellst du den weißen König, damit Schwarz matt ist, auf e5 oder f6?"
       },
       "answer": {
         "de": "Er gehört auf [correct|f6]."
       },
       "explanation": {
-        "de": "Dort schützt der König g7 und steht dem Gegner nicht zu nahe."
+        "de": "Von f6 aus schützt er die Dame auf g7. Man sagt auch, er deckt sie. Von e5 aus ist er zu weit weg."
       },
       "hints": [
         {
-          "de": "Der König muss die Dame schützen, ohne neben dem anderen König zu stehen."
+          "de": "Ein König schützt alle Nachbarfelder. Die Könige dürfen nie direkt nebeneinander stehen."
         }
       ],
       "visible": 1,
@@ -25434,7 +25470,7 @@
         }
       ],
       "question": {
-        "de": "Schwarz ist matt. Welcher Turm sperrt die Flucht nach unten?"
+        "de": "Schwarz ist matt. Welcher Turm versperrt dem König den Weg nach unten?"
       },
       "answer": {
         "de": "Dabei hilft der [correct|Turm auf b7]."
@@ -25444,7 +25480,7 @@
       },
       "hints": [
         {
-          "de": "Ein Turm gibt Schach. Der andere bewacht die Felder, auf die der König fliehen könnte."
+          "de": "Türme ziehen gerade. Welcher zielt auf die Felder direkt unter dem König?"
         }
       ],
       "visible": 1,
@@ -25521,7 +25557,7 @@
         }
       ],
       "question": {
-        "de": "Baue ein Turmmatt. Setze den weißen König so dazu, dass Schwarz am Rand feststeckt."
+        "de": "Der Turm gibt Schach. Wohin stellst du den weißen König, damit Schwarz matt ist?"
       },
       "answer": {
         "de": "Stelle ihn auf [correct|f5]."
@@ -25531,7 +25567,7 @@
       },
       "hints": [
         {
-          "de": "Der Turm sperrt die h-Linie. Wer kann gleich drei Felder daneben bewachen?"
+          "de": "Die Felder über dem h bilden die h-Linie. Der Turm bewacht sie. Wer sperrt die drei Auswege daneben?"
         }
       ],
       "visible": 1,
@@ -25612,17 +25648,17 @@
         }
       ],
       "question": {
-        "de": "Weiß zieht. Wo setzt die Dame direkt neben dem König matt?"
+        "de": "Weiß ist dran. Wo setzt die Dame den schwarzen König in einem Zug matt?"
       },
       "answer": {
         "de": "Sie zieht nach [correct|g7]."
       },
       "explanation": {
-        "de": "Der König f6 deckt sie. h7 und g8 sind gesperrt."
+        "de": "Der weiße König auf f6 schützt die Dame. Sie versperrt dem schwarzen König die Felder h7 und g8."
       },
       "hints": [
         {
-          "de": "Suche ein Nachbarfeld, das der weiße König schützt."
+          "de": "Such ein Feld direkt neben dem schwarzen König. Der weiße König muss die Dame dort schützen."
         }
       ],
       "visible": 1,
@@ -25801,17 +25837,17 @@
         }
       ],
       "question": {
-        "de": "Weiß zieht. Wie setzt der Turm von f1 auf seiner Linie matt?"
+        "de": "Weiß zieht. Wo setzt der Turm von f1 auf der f-Linie matt?"
       },
       "answer": {
         "de": "Matt folgt mit [correct|Tf8#]."
       },
       "explanation": {
-        "de": "Der Springer e6 deckt den Turm auf f8. Die Bauern g7 und h7 sperren die Flucht. Auch Turm d8 wäre matt, aber auf einer anderen Linie."
+        "de": "Der Springer e6 schützt den Turm auf f8. Die Bauern g7 und h7 stehen im Weg. Auch Td8# wäre matt, aber auf der d-Linie."
       },
       "hints": [
         {
-          "de": "In der Zugschrift steht T für Turm, danach kommt sein Ziel. # bedeutet Matt. Wo hilft der Springer?"
+          "de": "T heißt Turm, danach kommt das Ziel. # heißt matt. Der Springer hüpft zwei Felder hoch und eins zur Seite."
         }
       ],
       "visible": 1,
@@ -25884,7 +25920,7 @@
       },
       "hints": [
         {
-          "de": "Das x bedeutet „schlägt“. Schau hinter die Bauern vor dem König."
+          "de": "Das x bedeutet „schlägt“. Die Felder nebeneinander hinter den Bauern bilden die letzte Reihe."
         }
       ],
       "visible": 1,
@@ -25957,7 +25993,7 @@
       },
       "hints": [
         {
-          "de": "Lass den Turm stehen, der e7 und f7 kontrolliert."
+          "de": "Welcher Turm bewacht schon e7 und f7? Lass ihn dort stehen."
         }
       ],
       "visible": 1,
@@ -26021,8 +26057,12 @@
       "explanation": {
         "de": "Der Turm auf b8 gibt Schach. Der zweite Turm sperrt die a-Linie. Der Springer auf e4 nimmt dem König die Felder c3 und c5."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Du siehst das Brett von Schwarz aus. Such am Rand die 8. Wie springt der Springer von e4 im L?"
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -26085,7 +26125,7 @@
       },
       "hints": [
         {
-          "de": "D steht für Dame. Folge der Diagonale von d4 bis zu den Bauern vor dem König."
+          "de": "D steht für Dame. Folge dem Läufer von d4 aus schräg. Sein Weg heißt Diagonale."
         }
       ],
       "visible": 1,
@@ -26158,7 +26198,7 @@
       },
       "hints": [
         {
-          "de": "Suche ein Ziel nahe am König, das ein Springer deckt."
+          "de": "Der Springer schützt ein Feld im L. Geh zwei Felder gerade und eins zur Seite."
         }
       ],
       "visible": 1,
@@ -26418,7 +26458,7 @@
         }
       ],
       "question": {
-        "de": "Schwarz zieht. Welcher Springerschlag setzt matt?"
+        "de": "Schwarz zieht. Was kann der Springer schlagen, um Weiß mattzusetzen?"
       },
       "answer": {
         "de": "Matt folgt mit [correct|Sxg3#]."
@@ -26428,7 +26468,7 @@
       },
       "hints": [
         {
-          "de": "Prüfe, welche Fluchtfelder der Läufer und der Turm verhindern. Das x steht für einen Schlag."
+          "de": "Welche Auswege versperren Läufer und Turm? Suche einen Springer, der mit einem Schlag Schach gibt."
         }
       ],
       "visible": 1,
@@ -26546,7 +26586,7 @@
         }
       ],
       "question": {
-        "de": "Schwarz zieht. Einer setzt mit dem Springer matt, der andere prüft die Fluchtfelder."
+        "de": "Schwarz zieht. Setz mit dem Springer matt. Zeig dann, warum der König nicht fliehen kann."
       },
       "answer": {
         "de": "Matt folgt mit [correct|Sc2#]."
@@ -26618,7 +26658,7 @@
       },
       "hints": [
         {
-          "de": "Suche eine freie Reihe bis zum Rand und blicke dort die Linie entlang."
+          "de": "Fahr die Reihe bis zum Rand entlang. Schwarze Bauern bewachen die Felder schräg vor ihnen zur 1 hin."
         }
       ],
       "visible": 1,
@@ -26907,7 +26947,7 @@
         }
       ],
       "question": {
-        "de": "Schwarz setzt mit seinem zweiten Zug matt. Spielt auch die weiße Antwort."
+        "de": "Schwarz setzt in zwei Zügen matt. Starte mit einem Turmschach. Wie geht es weiter?"
       },
       "answer": {
         "de": "Matt folgt mit [correct|Tc1+ Txc1 Txc1#]."
@@ -26917,7 +26957,7 @@
       },
       "hints": [
         {
-          "de": "Bei Matt in zwei zieht Schwarz, dann Weiß, dann Schwarz. Beginne mit einem Turmschach (+)."
+          "de": "Ihr zieht abwechselnd. Schwarz beginnt, Weiß antwortet, Schwarz setzt matt. Das Plus (+) heißt Schach."
         }
       ],
       "visible": 1,
@@ -27384,7 +27424,7 @@
         "de": "Matt folgt mit [correct|Tf8+ Td8 Txd8#]."
       },
       "explanation": {
-        "de": "Nur Td8 pariert das Schach auf der achten Reihe. Nach Txd8 versperren die eigenen Bauern auf a7, b7 und c7 dem König die Flucht."
+        "de": "Nur der Turmzug nach d8 stoppt das erste Schach. Nach dem Schlag versperren die Bauern a7, b7 und c7 ihrem König die Flucht."
       },
       "hints": [],
       "visible": 0,
@@ -27585,7 +27625,7 @@
       },
       "hints": [
         {
-          "de": "Bauernzüge haben keinen Figurenbuchstaben. Suche nach dem Schach den einzigen Ausweg."
+          "de": "Schwarz zieht in Richtung der 1 und schlägt schräg vorwärts. Beim Bauern schreibst du nur das Ziel."
         }
       ],
       "visible": 1,
@@ -27842,7 +27882,7 @@
         }
       ],
       "question": {
-        "de": "Weiß setzt in zwei Zügen matt. Einer beginnt mit dem Springer, der andere findet die Antwort. Wie endet es?"
+        "de": "Weiß setzt in zwei Zügen matt. Gib mit dem Springer Schach. Wie geht es nach der Antwort weiter?"
       },
       "answer": {
         "de": "Matt folgt mit [correct|Sg6+ Kg8 Dh8#]."
@@ -27972,7 +28012,7 @@
         "de": "B · Er bekommt ein [correct|Fluchtfeld]."
       },
       "explanation": {
-        "de": "Durch die Lücke kann er einem Grundreihenschach entkommen, wenn das Feld sicher ist."
+        "de": "Stehen die Bauern noch vor dem König, kann ihn ein Turm am Rand einsperren. Durch die neue Lücke kann er fliehen."
       },
       "hints": [
         {
@@ -28032,7 +28072,7 @@
         "de": "Was gilt nach einem Mattzug?"
       },
       "answer": {
-        "de": "C · Die Partie ist [correct|beendet]."
+        "de": "C · Das [correct|Spiel ist vorbei]."
       },
       "explanation": {
         "de": "Der König bleibt auf dem Brett. Es gibt keine erlaubte Antwort."
@@ -28094,11 +28134,11 @@
         "de": "A · Es heißt [correct|checkmate]."
       },
       "explanation": {
-        "de": "Das Zeichen # steht in der Notation für Matt."
+        "de": "Das Zeichen # steht beim Aufschreiben eines Zugs für Matt. „Stalemate“ heißt Patt."
       },
       "hints": [
         {
-          "de": "„Check“ allein bedeutet Schach."
+          "de": "„Check“ heißt Schach. Für Schachmatt brauchst du noch eine zweite Silbe."
         }
       ],
       "visible": 1,
@@ -28457,7 +28497,7 @@
         }
       ],
       "question": {
-        "de": "Wählt euer Deck – Nehmt je ein Deck. Legt die letzten vier Karten für den Abschlusstest beiseite.\nBereitet die Runde vor – Spielt neue Decks der Reihe nach. Mischt jedes Deck erst zum Wiederholen.\nJetzt bist du dran! – Jemand liest dir vor. Du antwortest oder passt. Pro Runde ist jeder einmal dran.\nDreht die Karte um – Erst jetzt schaut ihr auf die Rückseite. Lest die Lösung und die Erklärung zusammen.\nSammelt Punkte – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 Punkt. Sonst gibt es 0.\nWer gewinnt? – Zählt nur volle Runden. Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg."
+        "de": "Wählt euer Deck – Ein Deck reicht für alle. Legt die letzten vier Karten für den Abschlusstest beiseite.\nBereitet die Runde vor – Spielt die Karten der Reihe nach. Mischt erst zum Wiederholen.\nJetzt bist du dran! – Jemand liest dir vor. Du antwortest oder passt. Pro Runde ist jeder einmal dran.\nDreht die Karte um – Erst jetzt schaut ihr auf die Rückseite. Lest die Lösung und die Erklärung zusammen.\nSammelt Punkte – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 Punkt. Sonst gibt es 0.\nWer gewinnt? – Ist das Deck leer, zählen nur volle Runden. Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg."
       },
       "answer": {
         "de": "Wettkampf – Spielt wie auf der Vorderseite. Legt vorher fest, welche Tipps erlaubt sind.\nTeamspiel – Beratet euch im Team. Jedes Team hat gleich viele Züge. Wer die meisten Punkte hat, siegt.\nGemeinsam – Setzt euch ein Punkteziel für 5 oder 10 Runden. Erreicht ihr es zusammen, gewinnt ihr alle.\nSolo – Antworte, dann dreh die Karte um. Zähle deine Punkte und übe knifflige Karten noch einmal.\nLernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt keine Rangliste."
@@ -28536,11 +28576,11 @@
         "de": "Das Zentrum bilden [correct|d4, e4, d5 und e5]."
       },
       "explanation": {
-        "de": "Die Linien d und e treffen hier auf die Reihen 4 und 5. Um diese vier Felder geht es oft in der Eröffnung."
+        "de": "Über jedem Buchstaben liegt eine Linie. Neben jeder Zahl liegt eine Reihe. In der Mitte treffen d und e auf 4 und 5."
       },
       "hints": [
         {
-          "de": "Die ersten Züge einer Partie heißen Eröffnung. Suche die vier Felder, die sich genau in der Brettmitte berühren."
+          "de": "Die ersten Züge heißen Eröffnung. Such die Mitte. Lies unten die Buchstaben und links die Zahlen."
         }
       ],
       "visible": 1,
@@ -28624,7 +28664,7 @@
       },
       "hints": [
         {
-          "de": "Probiere das L in allen Richtungen."
+          "de": "Ein Sprung sieht aus wie ein L. Geh zwei Felder gerade und eins zur Seite. Du darfst überspringen."
         }
       ],
       "visible": 1,
@@ -28721,17 +28761,17 @@
         }
       ],
       "question": {
-        "de": "Ziehe den Bauern von e2 nach e4. Welches andere Zentrumsfeld deckt er jetzt?"
+        "de": "Beim ersten Zug darf ein Bauer zwei freie Felder vor. Zieh von e2 nach e4. Was deckt er in der Mitte?"
       },
       "answer": {
         "de": "Er deckt [correct|d5]."
       },
       "explanation": {
-        "de": "Der Bauer greift auch f5 an. Von beiden Zielen gehört nur d5 zum Zentrum."
+        "de": "Der Bauer könnte auf d5 und f5 schlagen. Er greift also beide Felder an. Nur d5 gehört zum Zentrum."
       },
       "hints": [
         {
-          "de": "Ein Bauer deckt die Felder, auf denen er schlagen kann. Welches davon liegt in der Mitte?"
+          "de": "Ein weißer Bauer schlägt ein Feld schräg nach oben. Diese Felder deckt er. Welches liegt im Zentrum?"
         }
       ],
       "visible": 1,
@@ -28822,8 +28862,12 @@
       "explanation": {
         "de": "Starte für den zweiten Versuch von vorn. Beide Bauern können zwei Felder ziehen."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Weiß beginnt. Stellt die Figuren für den zweiten Versuch wieder so auf wie auf dem Bild."
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -29008,7 +29052,7 @@
         }
       ],
       "question": {
-        "de": "Jetzt ist der andere Springer dran. Wirkt er von a3 oder c3 stärker auf die Mitte?"
+        "de": "Von wo aus erreicht der andere Springer mehr Felder in der Mitte, von a3 oder von c3?"
       },
       "answer": {
         "de": "Er wirkt von [correct|c3] stärker."
@@ -29116,7 +29160,7 @@
         }
       ],
       "question": {
-        "de": "Weiß hat e4 gespielt. Welcher Läufer hat jetzt freie Bahn?"
+        "de": "Der weiße Bauer ist von e2 nach e4 gezogen. Welcher Läufer hat jetzt freie Bahn?"
       },
       "answer": {
         "de": "Es ist der [correct|Läufer auf f1]."
@@ -29126,7 +29170,7 @@
       },
       "hints": [
         {
-          "de": "Blicke vom verlassenen Feld e2 schräg zurück."
+          "de": "Der Läufer zieht schräg von Ecke zu Ecke. Folge dieser Diagonale von e2 aus zurück."
         }
       ],
       "visible": 1,
@@ -29196,17 +29240,17 @@
         }
       ],
       "question": {
-        "de": "Wer macht was in der Eröffnung?"
+        "de": "Wer kann was? Ordne jeder Figur eine Bewegung zu."
       },
       "answer": {
         "de": "Zusammen gehören [correct|1B, 2C, 3A]."
       },
       "explanation": {
-        "de": "Springer und Läufer kommen früh ins Spiel. Der König kann sich mit der Rochade schützen."
+        "de": "Der Springer überspringt Bauern. Der Läufer zieht schräg. Der König geht normalerweise nur ein Feld weit."
       },
       "hints": [
         {
-          "de": "Wer springt über Bauern?"
+          "de": "Der König geht einen Schritt auf ein sicheres Feld. Wer kann über die Bauern springen?"
         }
       ],
       "visible": 1,
@@ -29238,7 +29282,7 @@
           {
             "piece": "K",
             "caption": {
-              "de": "Mit einem Turm\nrochieren"
+              "de": "Ein Schritt\nin Sicherheit"
             }
           }
         ],
@@ -29276,7 +29320,7 @@
       },
       "hints": [
         {
-          "de": "Verfolge beide Diagonalen vom freien Feld e2 zur ersten Reihe."
+          "de": "Die Dame kann gerade und schräg ziehen. Verfolge beide Diagonalen vom freien Feld e2 zurück."
         }
       ],
       "visible": 1,
@@ -29622,11 +29666,11 @@
         "de": "Platz machen [correct|Läufer und Springer]."
       },
       "explanation": {
-        "de": "Auch die übrigen Rochaderegeln müssen erfüllt sein."
+        "de": "König und Turm dürfen noch nie gezogen haben. Der König geht zwei Felder zum Turm. Der Turm springt über ihn direkt daneben."
       },
       "hints": [
         {
-          "de": "Bei der kurzen Rochade ziehen König und Turm zusammen. Schau, wer zwischen ihnen steht."
+          "de": "Bei der kurzen Rochade ziehen König und rechter Turm zusammen. Wer steht noch dazwischen?"
         }
       ],
       "visible": 1,
@@ -29701,7 +29745,7 @@
         }
       ],
       "question": {
-        "de": "Weiß ist dran. Führe die mögliche Rochade aus."
+        "de": "König und Turm haben noch nie gezogen. Zeig die kurze Rochade für Weiß."
       },
       "answer": {
         "de": "Weiß rochiert [correct|kurz]."
@@ -29711,7 +29755,7 @@
       },
       "hints": [
         {
-          "de": "Prüfe auch, ob e1, f1 und g1 sicher sind. König und Türme haben noch nicht gezogen."
+          "de": "Der König muss auf e1, f1 und g1 sicher sein. Geh zwei Felder zum Turm. Stell den Turm links daneben."
         }
       ],
       "visible": 1,
@@ -29788,8 +29832,12 @@
       "explanation": {
         "de": "Der weiße König darf kein angegriffenes Feld überqueren."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Der König darf weder auf einem angegriffenen Feld starten noch darübergehen oder dort landen."
+        }
+      ],
+      "visible": 1,
       "options": [
         {
           "id": "A",
@@ -30293,11 +30341,11 @@
         "de": "Es sind [correct|Dame und Läufer]."
       },
       "explanation": {
-        "de": "Auf f7 könnte die Dame Schach geben, ohne dass Schwarz sich retten kann. Das wäre Matt. Der Läufer würde die Dame dort schützen."
+        "de": "Die Dame könnte auf f7 den König angreifen. Das heißt Schach. Der Läufer schützt die Dame."
       },
       "hints": [
         {
-          "de": "Gehe von f7 auf beiden Diagonalen zurück."
+          "de": "Von wo könnten weiße Figuren auf f7 schlagen? Gehe von f7 aus auf beiden Diagonalen zurück."
         }
       ],
       "visible": 1,
@@ -30489,7 +30537,7 @@
       },
       "hints": [
         {
-          "de": "Beim Matt hat der König keine Rettung mehr. Suche den Schlag, den der Läufer absichert."
+          "de": "Beim Matt steht der König im Schach und hat keine Rettung. Welchen Schlag sichert der Läufer ab?"
         }
       ],
       "visible": 1,
@@ -30852,7 +30900,7 @@
         "de": "B · Man schreibt [correct|0-0]."
       },
       "explanation": {
-        "de": "Zwei Nullen mit einem Strich stehen für die kurze Rochade. Für die lange schreibt man 0-0-0."
+        "de": "Zwei Nullen mit einem Strich stehen für die kurze Rochade. Beim weiter entfernten Turm sind es drei Nullen."
       },
       "hints": [
         {
@@ -31214,7 +31262,7 @@
         }
       ],
       "question": {
-        "de": "Wählt euer Deck – Nehmt je ein Deck. Legt die letzten vier Karten für den Abschlusstest beiseite.\nBereitet die Runde vor – Spielt neue Decks der Reihe nach. Mischt jedes Deck erst zum Wiederholen.\nJetzt bist du dran! – Jemand liest dir vor. Du antwortest oder passt. Pro Runde ist jeder einmal dran.\nDreht die Karte um – Erst jetzt schaut ihr auf die Rückseite. Lest die Lösung und die Erklärung zusammen.\nSammelt Punkte – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 Punkt. Sonst gibt es 0.\nWer gewinnt? – Zählt nur volle Runden. Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg."
+        "de": "Wählt euer Deck – Ein Deck reicht für alle. Legt die letzten vier Karten für den Abschlusstest beiseite.\nBereitet die Runde vor – Spielt die Karten der Reihe nach. Mischt erst zum Wiederholen.\nJetzt bist du dran! – Jemand liest dir vor. Du antwortest oder passt. Pro Runde ist jeder einmal dran.\nDreht die Karte um – Erst jetzt schaut ihr auf die Rückseite. Lest die Lösung und die Erklärung zusammen.\nSammelt Punkte – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 Punkt. Sonst gibt es 0.\nWer gewinnt? – Ist das Deck leer, zählen nur volle Runden. Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg."
       },
       "answer": {
         "de": "Wettkampf – Spielt wie auf der Vorderseite. Legt vorher fest, welche Tipps erlaubt sind.\nTeamspiel – Beratet euch im Team. Jedes Team hat gleich viele Züge. Wer die meisten Punkte hat, siegt.\nGemeinsam – Setzt euch ein Punkteziel für 5 oder 10 Runden. Erreicht ihr es zusammen, gewinnt ihr alle.\nSolo – Antworte, dann dreh die Karte um. Zähle deine Punkte und übe knifflige Karten noch einmal.\nLernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt keine Rangliste."
@@ -31293,11 +31341,11 @@
         "de": "Er erreicht [correct|acht Felder]."
       },
       "explanation": {
-        "de": "In der Ecke bleiben nur drei. Prüfe immer zuerst gegnerische Angriffe."
+        "de": "In der Ecke bleiben nur drei. Der König darf nur auf sichere Felder. Kein Gegner darf dort schlagen können."
       },
       "hints": [
         {
-          "de": "Sind nur noch wenige Figuren auf dem Brett, beginnt das Endspiel. Zähle gerade und schräge Schritte."
+          "de": "Sind nur noch wenige Figuren übrig, beginnt das Endspiel. Der König geht einen Schritt, auch schräg."
         }
       ],
       "visible": 1,
@@ -31402,17 +31450,17 @@
         }
       ],
       "question": {
-        "de": "Stellübung · Gehe von a1 einen Schritt auf dem kürzesten Weg nach d4."
+        "de": "Zeig den ersten Schritt auf dem kürzesten Weg von a1 nach d4."
       },
       "answer": {
         "de": "Der erste Schritt führt nach [correct|b2]."
       },
       "explanation": {
-        "de": "Damit nähert er sich d4 auf einer Diagonale."
+        "de": "Die Felder liegen schräg von Ecke zu Ecke. Dieser Weg heißt Diagonale."
       },
       "hints": [
         {
-          "de": "Mit einem schrägen Schritt rückst du zugleich eine Reihe und eine Linie vor."
+          "de": "Lies unten den Buchstaben und links die Zahl. Schräg kommst du zugleich nach oben und nach rechts."
         }
       ],
       "visible": 1,
@@ -31504,7 +31552,7 @@
       },
       "hints": [
         {
-          "de": "Weiß läuft zur achten Reihe. Suche das Feld hinter e5."
+          "de": "Weiß zieht nach oben. Der König schützt alle Nachbarfelder. Suche das Feld direkt unter e5."
         }
       ],
       "visible": 1,
@@ -31693,17 +31741,17 @@
         }
       ],
       "question": {
-        "de": "Welcher Bauer ist ein Freibauer?"
+        "de": "Welcher Bauer hat vor sich auf seiner Linie und den beiden Nachbarlinien keinen gegnerischen Bauern mehr?"
       },
       "answer": {
         "de": "Der Bauer auf [correct|b5] ist frei."
       },
       "explanation": {
-        "de": "Der Bauer e7 stoppt den e-Bauern. Auf den Linien a, b und c steht dem b-Bauern kein Bauer mehr im Weg."
+        "de": "So einen Bauern nennt man Freibauer. Auf den Linien a, b und c steht vor ihm kein gegnerischer Bauer mehr."
       },
       "hints": [
         {
-          "de": "Ein Freibauer hat vor sich auf seiner Linie und den beiden Nachbarlinien keine gegnerischen Bauern mehr."
+          "de": "Die Felder über einem Buchstaben bilden eine Linie. Prüfe auch die beiden Linien direkt daneben."
         }
       ],
       "visible": 1,
@@ -31772,7 +31820,7 @@
         }
       ],
       "question": {
-        "de": "Wer hat freie Bahn, der b-Bauer oder der f-Bauer?"
+        "de": "Welcher Bauer ist ein Freibauer, der b-Bauer oder der f-Bauer?"
       },
       "answer": {
         "de": "Frei ist der [correct|b-Bauer]."
@@ -31782,7 +31830,7 @@
       },
       "hints": [
         {
-          "de": "Auch ein Bauer auf der Nachbarlinie kann den Weg versperren."
+          "de": "Der Buchstabe unter dem Bauern gibt ihm den Namen. Schwarze Bauern schlagen schräg nach unten."
         }
       ],
       "visible": 1,
@@ -31941,8 +31989,12 @@
       "explanation": {
         "de": "Auf der e-Linie könnte er blockieren, auf d oder f könnte er den Bauern abfangen."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Die Felder neben der 7 bilden die siebte Reihe. Prüfe auch die Linien neben der e-Linie."
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -32020,11 +32072,11 @@
         "de": "Er braucht [correct|drei Züge]."
       },
       "explanation": {
-        "de": "Über a6 und a7 nach a8. Ein Doppelschritt ist hier nicht möglich."
+        "de": "Er zieht über a6 und a7 nach a8. Nur beim ersten Zug von seiner Startreihe aus dürfte er zwei freie Felder vor."
       },
       "hints": [
         {
-          "de": "Auf der letzten Reihe wird der Bauer zu einer neuen Figur. Zähle die Felder bis dorthin."
+          "de": "Weiß geht ein Feld nach oben. Auf der letzten Reihe wird der Bauer zu einer neuen Figur."
         }
       ],
       "visible": 1,
@@ -32524,17 +32576,17 @@
         }
       ],
       "question": {
-        "de": "Stellübung · Wer hat die direkte Opposition, wenn Weiß am Zug wäre?"
+        "de": "Weiß müsste jetzt ziehen. Welcher König hat die Opposition?"
       },
       "answer": {
         "de": "Die Opposition hat [correct|Schwarz]."
       },
       "explanation": {
-        "de": "Weiß müsste weichen. Mit den Königen allein wäre eine echte Partie schon remis."
+        "de": "Der weiße König muss weichen. Mit den beiden Königen allein kann niemand gewinnen. Hier üben wir nur das Gegenüberstehen."
       },
       "hints": [
         {
-          "de": "Bei einem Feld Abstand hat derjenige die Opposition, der stehen bleiben darf."
+          "de": "Stehen sich die Könige mit einem freien Feld dazwischen gegenüber, hat der wartende König die Opposition."
         }
       ],
       "visible": 1,
@@ -32609,7 +32661,7 @@
         "de": "Ziehe den König nach [correct|d4]."
       },
       "explanation": {
-        "de": "Nur d5 bleibt dazwischen. In einer Partie mit weiteren Steinen wäre jetzt Schwarz am Zug."
+        "de": "Nur d5 bleibt zwischen den Königen. Jetzt müsste Schwarz ausweichen."
       },
       "hints": [],
       "visible": 0,
@@ -32810,7 +32862,7 @@
       },
       "hints": [
         {
-          "de": "Weiß zieht zur achten Reihe. Tausche den Bauern sofort aus."
+          "de": "Auf der letzten Reihe wählst du Dame, Turm, Läufer oder Springer. Tausche den Bauern sofort aus."
         }
       ],
       "visible": 1,
@@ -32886,7 +32938,7 @@
         }
       ],
       "question": {
-        "de": "Welche Umwandlung auf c8 gibt dem schwarzen König sofort Schach?"
+        "de": "In welche Figur musst du den Bauern auf c8 umwandeln, um den schwarzen König anzugreifen?"
       },
       "answer": {
         "de": "Wähle einen [correct|Springer]."
@@ -32896,7 +32948,7 @@
       },
       "hints": [
         {
-          "de": "Prüfe vom Ziel aus auch den Sprung im L."
+          "de": "Ein Angriff auf den König heißt Schach. Wer erreicht ihn von c8 aus mit zwei Schritten und einem zur Seite?"
         }
       ],
       "visible": 1,
@@ -32985,7 +33037,7 @@
         }
       ],
       "question": {
-        "de": "Weiß wandelt in einen Turm um. Wer darf als Nächstes ziehen, wenn die Partie weitergeht?"
+        "de": "Weiß wandelt in einen Turm um. Wer zieht jetzt?"
       },
       "answer": {
         "de": "B · Jetzt ist [correct|Schwarz] dran."
@@ -32993,8 +33045,12 @@
       "explanation": {
         "de": "Die Umwandlung gehört zum Bauernzug. Die neue Figur wirkt sofort, zieht aber nicht gleich noch einmal."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Ihr zieht abwechselnd. Der Tausch gehört noch zum Zug des Bauern."
+        }
+      ],
+      "visible": 1,
       "options": [
         {
           "id": "A",
@@ -33054,7 +33110,7 @@
       },
       "hints": [
         {
-          "de": "Nur die neue Figur steht auf dem Brett."
+          "de": "Der Turm zieht gerade, die Dame auch schräg. Der Springer hüpft im L."
         }
       ],
       "visible": 1,
@@ -33150,7 +33206,7 @@
         }
       ],
       "question": {
-        "de": "Schwarz ist matt. Welche drei Fluchtfelder sperrt der weiße König?"
+        "de": "Schwarz ist matt. Welche drei Felder neben dem schwarzen König bewacht der weiße König?"
       },
       "answer": {
         "de": "Er sperrt [correct|g4, g5 und g6]."
@@ -33160,7 +33216,7 @@
       },
       "hints": [
         {
-          "de": "Fluchtfelder sind mögliche Auswege für den König. Der Turm sperrt die h-Linie. Schau daneben."
+          "de": "Der Turm gibt Schach. Es gibt keine Rettung. Das heißt matt. Welche Auswege sperrt der weiße König?"
         }
       ],
       "visible": 1,
@@ -33497,7 +33553,7 @@
       },
       "hints": [
         {
-          "de": "Suche ein Nachbarfeld, das der weiße König deckt."
+          "de": "Die Dame braucht Schutz. Auf welchem Feld neben dem schwarzen König kann der weiße König sie decken?"
         }
       ],
       "visible": 1,
@@ -33580,16 +33636,20 @@
         }
       ],
       "question": {
-        "de": "Schwarz ist dran. Warum ärgert sich Weiß über die Dame auf f7?"
+        "de": "Schwarz ist dran. Warum hat Weiß mit der Dame auf f7 nicht gewonnen?"
       },
       "answer": {
-        "de": "Weiß hat [correct|Patt] gesetzt."
+        "de": "Es ist [correct|Patt]."
       },
       "explanation": {
-        "de": "Schwarz ist nicht im Schach, kann aber nicht ziehen. Das ist remis."
+        "de": "Schwarz hat keinen erlaubten Zug und steht nicht im Schach. Das heißt Patt. Das Spiel endet remis, also unentschieden."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Hat Schwarz noch einen Zug? Greift die Dame den König selbst an oder nur die Felder neben ihm?"
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -33675,8 +33735,12 @@
       "explanation": {
         "de": "Der weiße König ist zu weit weg. Die beiden Könige allein können nicht mattsetzen."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Zwei Könige allein können nie mattsetzen. Wie kann Schwarz die Dame vom Brett nehmen?"
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -33835,7 +33899,7 @@
       },
       "hints": [
         {
-          "de": "Zähle für jede Seite die Schritte bis zum Rand. Zieht abwechselnd."
+          "de": "Weiß zieht zur 8, Schwarz zur 1. Zähle für jede Seite die Schritte und zieht abwechselnd."
         }
       ],
       "visible": 1,
@@ -34023,7 +34087,7 @@
         "de": "B · Patt heißt [correct|kein Zug und kein Schach]."
       },
       "explanation": {
-        "de": "Schwarz muss am Zug sein. Die Partie endet remis."
+        "de": "Schwarz ist am Zug und kann nicht ziehen. Der König steht sicher. Die Partie, also das Spiel, endet remis."
       },
       "hints": [],
       "visible": 0,
@@ -34084,8 +34148,12 @@
       "explanation": {
         "de": "Der Turm sperrt g8, der weiße König bewacht g7. Nur h7 bleibt frei."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Ein sicheres Feld, auf das der König ausweichen kann, heißt Fluchtfeld."
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -34297,7 +34365,7 @@
       },
       "hints": [
         {
-          "de": "Denke an zwei Könige ohne andere Steine. Könnte selbst mit Hilfe der anderen Seite noch jemand mattsetzen?"
+          "de": "Wie die Figuren stehen, heißt Stellung. Können zwei Könige allein je mattsetzen?"
         }
       ],
       "visible": 1,
@@ -34492,7 +34560,7 @@
         "de": "Der Bauer ist [correct|zu schnell]."
       },
       "explanation": {
-        "de": "a7 und a8=D sind zu schnell. Der König ist außerhalb des Quadrats."
+        "de": "Der König ist außerhalb des Quadrats. Der Bauer zieht nach a7 und wird auf a8 zur Dame."
       },
       "hints": [],
       "visible": 0,
@@ -34740,7 +34808,7 @@
         }
       ],
       "question": {
-        "de": "Wählt euer Deck – Nehmt je ein Deck. Legt die letzten vier Karten für den Abschlusstest beiseite.\nBereitet die Runde vor – Spielt neue Decks der Reihe nach. Mischt jedes Deck erst zum Wiederholen.\nJetzt bist du dran! – Jemand liest dir vor. Du antwortest oder passt. Pro Runde ist jeder einmal dran.\nDreht die Karte um – Erst jetzt schaut ihr auf die Rückseite. Lest die Lösung und die Erklärung zusammen.\nSammelt Punkte – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 Punkt. Sonst gibt es 0.\nWer gewinnt? – Zählt nur volle Runden. Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg."
+        "de": "Wählt euer Deck – Ein Deck reicht für alle. Legt die letzten vier Karten für den Abschlusstest beiseite.\nBereitet die Runde vor – Spielt die Karten der Reihe nach. Mischt erst zum Wiederholen.\nJetzt bist du dran! – Jemand liest dir vor. Du antwortest oder passt. Pro Runde ist jeder einmal dran.\nDreht die Karte um – Erst jetzt schaut ihr auf die Rückseite. Lest die Lösung und die Erklärung zusammen.\nSammelt Punkte – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 Punkt. Sonst gibt es 0.\nWer gewinnt? – Ist das Deck leer, zählen nur volle Runden. Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg."
       },
       "answer": {
         "de": "Wettkampf – Spielt wie auf der Vorderseite. Legt vorher fest, welche Tipps erlaubt sind.\nTeamspiel – Beratet euch im Team. Jedes Team hat gleich viele Züge. Wer die meisten Punkte hat, siegt.\nGemeinsam – Setzt euch ein Punkteziel für 5 oder 10 Runden. Erreicht ihr es zusammen, gewinnt ihr alle.\nSolo – Antworte, dann dreh die Karte um. Zähle deine Punkte und übe knifflige Karten noch einmal.\nLernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt keine Rangliste."
@@ -34819,7 +34887,7 @@
         "de": "B · Suche nach [correct|neuen Drohungen]."
       },
       "explanation": {
-        "de": "Suche nach Schach und möglichen Schlägen. Prüfe dann, ob du deine Idee für die nächsten Züge, deinen Plan, ändern musst."
+        "de": "Was kann dein Gegner als Nächstes schlagen? Prüfe, ob deine Idee für die nächsten Züge noch passt. Diese Idee heißt Plan."
       },
       "hints": [
         {
@@ -34882,11 +34950,11 @@
         "de": "Es ist die [correct|Dame auf e3]."
       },
       "explanation": {
-        "de": "Der Turm kann die Dame auf der offenen Strecke schlagen."
+        "de": "Der Turm könnte die Dame schlagen. Er greift sie also an. Dazwischen steht keine andere Figur."
       },
       "hints": [
         {
-          "de": "Folge der e-Linie bis zur ersten weißen Figur."
+          "de": "Der Turm zieht gerade. Folge der e-Linie nach unten. Lies unten den Buchstaben und links die Zahl."
         }
       ],
       "visible": 1,
@@ -34956,17 +35024,17 @@
         }
       ],
       "question": {
-        "de": "Rettet die Dame auf zwei Arten. Einmal zieht sie selbst, einmal hilft der Läufer."
+        "de": "Wie rettest du die Dame? Zeig erst einen Zug mit ihr und dann eine Rettung mit dem Läufer."
       },
       "answer": {
         "de": "Sie kann [correct|ausweichen oder sich abschirmen]."
       },
       "explanation": {
-        "de": "Die Dame kann etwa nach f3 ausweichen. Oder der Läufer blockiert auf e5. Die Dame deckt ihn dort."
+        "de": "Die Dame kann nach f3 ziehen. Oder der Läufer stellt sich auf e5 vor sie. Dort schützt ihn die Dame."
       },
       "hints": [
         {
-          "de": "Suche einen Schnittpunkt von Turmlinie und Läuferdiagonale."
+          "de": "Die Dame zieht gerade oder schräg. Der Läufer zieht nur schräg. Wo kann er dem Turm den Weg versperren?"
         }
       ],
       "visible": 1,
@@ -35118,7 +35186,7 @@
       },
       "hints": [
         {
-          "de": "Zähle alle Ziele, auch die hinter dem Springer."
+          "de": "Der Springer darf über Figuren hüpfen. Geh zwei Felder gerade und eins zur Seite. Zähle die Ziele."
         }
       ],
       "visible": 1,
@@ -35225,7 +35293,7 @@
       },
       "hints": [
         {
-          "de": "Prüfe für jeden Läufer das erste Feld jeder Diagonale."
+          "de": "Ein schräger Weg von Ecke zu Ecke heißt Diagonale. Was steht dem Läufer im Weg?"
         }
       ],
       "visible": 1,
@@ -35301,8 +35369,12 @@
       "explanation": {
         "de": "Auch d4, b3 und b4 öffnen eine Diagonale. Ein einziger freier Ausgang genügt."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Weiße Bauern ziehen ein Feld gerade nach oben. Am Start dürfen sie auch zwei freie Felder vor."
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -35643,7 +35715,7 @@
         "de": "Ein Beispiel ist [correct|e2]."
       },
       "explanation": {
-        "de": "Jedes freie Feld von e2 bis e8 passt. Ohne Hindernis decken die Türme einander."
+        "de": "Jedes freie Feld von e2 bis e8 passt. Ohne Hindernis schützt ein Turm den anderen. Das heißt decken."
       },
       "hints": [
         {
@@ -35724,8 +35796,12 @@
       "explanation": {
         "de": "Er blockiert die Verbindung, obwohl alle drei auf derselben Reihe stehen."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Die Felder nebeneinander bilden eine Reihe. Folge ihr vom einen Turm zum anderen."
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -35801,7 +35877,7 @@
       },
       "hints": [
         {
-          "de": "Der erste Bauer heißt Basis. Suche den Bauern, den kein anderer Bauer der Kette deckt."
+          "de": "Weiße Bauern schützen schräg nach oben. Der erste Bauer heißt Basis. Welcher hat selbst keinen Schutz?"
         }
       ],
       "visible": 1,
@@ -36023,7 +36099,7 @@
         }
       ],
       "question": {
-        "de": "Was können die Doppelbauern trotz ihrer Stellung gemeinsam leisten? Zeige vier Felder."
+        "de": "Welche vier Felder schützen die beiden Doppelbauern zusammen?"
       },
       "answer": {
         "de": "Sie decken [correct|b4, d4, b5 und d5]."
@@ -36234,7 +36310,7 @@
       },
       "hints": [
         {
-          "de": "Prüfe, von wo ein schwarzer Bauer schräg nach unten schlagen kann."
+          "de": "Schwarze Bauern schlagen schräg nach unten. Kann einer von ihnen den Springer vertreiben?"
         }
       ],
       "visible": 1,
@@ -36881,17 +36957,17 @@
         }
       ],
       "question": {
-        "de": "Turm und Läufer geben gleichzeitig Schach. Wie kann Weiß sich retten?"
+        "de": "Turm und Läufer greifen den König an. Wie rettet sich Weiß aus diesem Doppelschach?"
       },
       "answer": {
         "de": "Der [correct|König muss ausweichen]."
       },
       "explanation": {
-        "de": "Zum Beispiel ist f1 sicher. Nur einen Angreifer zu schlagen oder nur einen Weg zu versperren würde nicht reichen."
+        "de": "Zum Beispiel ist f1 sicher. Der König geht einen Schritt. Dort darf keine gegnerische Figur schlagen können."
       },
       "hints": [
         {
-          "de": "Zwei Figuren greifen gleichzeitig den König an. Bei diesem Doppelschach müssen beide Angriffe mit einem Zug enden."
+          "de": "Ein Angriff auf den König heißt Schach. Kannst du beide Angriffe mit einem Zug stoppen?"
         }
       ],
       "visible": 1,
@@ -37113,7 +37189,7 @@
       },
       "hints": [
         {
-          "de": "Prüfe auf Patt. Kann Schwarz noch ziehen? Steht der König im Schach?"
+          "de": "Hat Schwarz keinen erlaubten Zug und steht nicht im Schach, ist es Patt. Prüfe beides."
         }
       ],
       "visible": 1,
@@ -37377,11 +37453,11 @@
         "de": "Eine Folge ist [correct|e4 e5 Sf3 Sc6]."
       },
       "explanation": {
-        "de": "Beide Springer sind im Spiel, also entwickelt. Auch andere erlaubte Zugfolgen zählen, wenn beide Ziele erreicht sind."
+        "de": "Bei Bauern steht nur das Ziel. Beide Springer sind jetzt im Spiel. Auch andere Zugfolgen mit beiden Zielen zählen."
       },
       "hints": [
         {
-          "de": "Die vier mittleren Felder heißen Zentrum. In unserer Lösung steht S für Springer. Bei den Bauern steht nur das Ziel."
+          "de": "Weiß beginnt. Wechselt euch ab. Die vier Felder in der Mitte heißen Zentrum. S steht für Springer."
         }
       ],
       "visible": 1,
@@ -37840,7 +37916,7 @@
       },
       "hints": [
         {
-          "de": "Die Abkürzung kommt vom französischen Namen. Er beginnt mit „Fédération“."
+          "de": "Der französische Name beginnt mit „Fédération Internationale“. Wie lauten die ersten beiden Buchstaben?"
         }
       ],
       "visible": 1,

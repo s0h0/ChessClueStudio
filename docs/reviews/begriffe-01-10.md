@@ -1,5 +1,7 @@
 # Neue Schachwörter in Deck 01 bis 10
 
+> Frühere Fassung. Der [aktuelle Review aller zehn Einzeldecks](einzelstart.md) ersetzt die damaligen Angaben zu Vorwissen, Einstiegen und Tipps.
+
 Im Vergleich zu c6a5f6c wurden 420 Aufgaben in Spielreihenfolge durchgesehen und 112 überarbeitet. Hinzu kommt der gemeinsame Hinweis auf den zehn Regelkarten. Spielt jedes neue Deck zunächst in der gedruckten Reihenfolge. Mischt erst zum Wiederholen. Alle vier Testkarten bleiben bis zum Schluss beiseite.
 
 Für Deck 04 gilt inzwischen die [Durchsicht am Burgtor](deck-04.md). Die folgende Tabelle zählt die damaligen Änderungen.

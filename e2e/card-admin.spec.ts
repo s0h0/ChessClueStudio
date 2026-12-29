@@ -145,7 +145,7 @@ test("every mini-deck has a rules insert and its own middle illustration", async
     await expect(
       page.locator('svg:has([data-side="rules"])').first(),
     ).toHaveAccessibleDescription(
-      /letzten vier Karten für den Abschlusstest beiseite[\s\S]*Mischt/,
+      /Ein Deck reicht für alle.*letzten vier Karten für den Abschlusstest beiseite[\s\S]*Mischt/,
     );
     await expect(
       page.locator('[data-side="rules"][data-format="A6"] image'),
@@ -279,7 +279,7 @@ test("Deck 04 introduces check, paired positions and special moves before the te
     }
     if (task === 1)
       await expect(front).toHaveAccessibleDescription(
-        /Burgtor.*Feld des Königs/,
+        /freie Bahn.*in Gefahr.*greift er ihn an/,
       );
     if (task === 10)
       await expect(front.locator('[data-cutout="5"]')).toHaveCount(2);

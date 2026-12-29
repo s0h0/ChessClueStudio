@@ -18,11 +18,14 @@ export default function CardSets({ actions }: { actions: string[][] }) {
       <p>
         <a href="./Mini-Decks.pdf">Konzept der Mini-Decks (PDF)</a> ·{" "}
         <a href="./Deck-01.pdf">Deck 01 als Druckmuster (PDF)</a> ·{" "}
-        <a href="./Mini-Decks.pdf#page=9">Lernpass zum Zeichnen</a>
+        <a href="./Regel-und-Fantasiekarten.pdf">
+          Alle Regel- und Fantasiekarten (PDF)
+        </a>{" "}
+        · <a href="./Mini-Decks.pdf#page=9">Lernpass zum Zeichnen</a>
       </p>
       <p>
-        Deck 01 enthält eine Fantasiekarte. Wer sein Traumschachbrett beschreibt
-        oder zeichnet, bekommt einen Punkt.
+        Jedes Deck beginnt mit einer Regelkarte. Die Fantasiekarte liegt mitten
+        im Spielstapel. Erzähle oder zeichne deine Idee für einen Punkt.
       </p>
       <section className="sets-package">
         <DeckProduct />
@@ -32,7 +35,7 @@ export default function CardSets({ actions }: { actions: string[][] }) {
           <p>
             <b>
               {sets.length} Decks · {sets.reduce((n, set) => n + set.count, 0)}{" "}
-              Aufgaben
+              Karten im Studio
             </b>
           </p>
           <p>
@@ -52,8 +55,8 @@ export default function CardSets({ actions }: { actions: string[][] }) {
       </section>
       <h2>Einzeldecks</h2>
       <p>
-        Zu den Aufgaben jedes Decks kommen vier weitere Karten für Lernziel,
-        Anleitung, Lernpass und Urkunde.
+        Die Regelkarte ist die Anleitung. Legt sie neben den Stapel. Die letzten
+        vier Aufgaben bilden den Abschlusstest.
       </p>
       <div className="sets-grid">
         {sets.map((set) => {
@@ -63,7 +66,7 @@ export default function CardSets({ actions }: { actions: string[][] }) {
               <DeckProduct set={set} />
               <div className="sets-band" style={{ background: set.color }}>
                 <Layers size={19} /> Deck {number}
-                <span>{set.count} Aufgaben</span>
+                <span>{set.count - 1} Spielkarten + Regelkarte</span>
               </div>
               <div className="sets-info">
                 <h3>{title}</h3>
@@ -73,7 +76,7 @@ export default function CardSets({ actions }: { actions: string[][] }) {
                 </p>
                 <details>
                   <summary>
-                    {set.topics.length} Unterthemen{" "}
+                    {set.topics.length} Themen und Kartenarten{" "}
                     <span className="sets-context">für Deck {number}</span>
                   </summary>
                   <ul>

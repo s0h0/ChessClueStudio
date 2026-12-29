@@ -414,6 +414,15 @@ function App() {
           : a.id.localeCompare(b.id),
     );
   const members = deckCards(p, active.id);
+  const fixedSlot = (c: Card) =>
+    active.id.startsWith("mini-") &&
+    (c.kind === "rules" || c.kind === "creative");
+  const previousSlot = (i: number) => {
+    if (fixedSlot(members[i])) return -1;
+    let j = i - 1;
+    while (j >= 0 && fixedSlot(members[j])) j--;
+    return j;
+  };
   const batch = members.filter(
     (c) =>
       (!selected.length || selected.includes(c.id)) && (!only || approved(c)),
@@ -750,16 +759,23 @@ function App() {
           Order is specific to this deck. Edit memberships and point values in
           each card.
         </p>
+        {members.some(fixedSlot) && (
+          <p>
+            Rules stay at the start. The imagination card stays in the middle of
+            the playing cards.
+          </p>
+        )}
         {members.map((c, i) => (
           <div className="bar" key={c.id}>
             <button
-              disabled={!i}
+              disabled={previousSlot(i) < 0}
               onClick={() =>
                 update((d) => {
+                  const before = previousSlot(i);
                   members.forEach((card, j) => {
                     d.cards[p.cards.indexOf(card)].editions.find(
                       (e) => e.deck === active.id,
-                    )!.order = j === i ? i - 1 : j === i - 1 ? i : j;
+                    )!.order = j === i ? before : j === before ? i : j;
                   });
                 })
               }
@@ -771,7 +787,8 @@ function App() {
               {questionLabel(c.question[lang] || c.id)}
             </button>
             <span>
-              {c.editions.find((e) => e.deck === active.id)?.points ?? "Action"}
+              {c.editions.find((e) => e.deck === active.id)?.points ??
+                (c.kind === "rules" ? "Rules" : "Action")}
             </span>
           </div>
         ))}

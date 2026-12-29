@@ -54,6 +54,7 @@ export const kinds = [
   "multi",
   "knowledge",
   "creative",
+  "rules",
   "action",
 ] as const;
 export const effects = [
@@ -287,7 +288,9 @@ export function create(kind: Card["kind"], deck = "basics"): Card {
     prerequisites: "",
     difficulty: 1,
     stage: "",
-    editions: [{ deck, level: 1, ...(action ? {} : { points: 1 }) }],
+    editions: [
+      { deck, level: 1, ...(action || kind === "rules" ? {} : { points: 1 }) },
+    ],
     question: {},
     answer: {},
     explanation: {},
@@ -401,7 +404,8 @@ export function parse(input: unknown): Project {
       c.editions.some(
         (e) =>
           !p.decks.some((d) => d.id === e.deck) ||
-          (c.kind === "action") !== (e.points === undefined),
+          (c.kind === "action" || c.kind === "rules") !==
+            (e.points === undefined),
       ) ||
       !!c.action !== (c.kind === "action")
     )
@@ -446,6 +450,14 @@ export function issues(c: Card, p: Project) {
     fail("Complete action rules");
   if (c.kind === "knowledge" && !/^https?:\/\/[^\s.]+\.\S+/.test(c.source))
     fail("Add a verifiable source URL");
+  if (
+    c.kind === "rules" &&
+    (c.editions.some((e) => e.points !== undefined) ||
+      c.options.length ||
+      c.move ||
+      c.learning)
+  )
+    fail("Rules cards cannot score or require a response");
   if (c.kind === "creative") {
     if (c.editions.some((e) => e.points !== 1))
       fail("Creative cards award one point");

@@ -33,7 +33,7 @@ Votes and notes live only in the mounted application’s memory. Reload, Studio 
 
 ## Public Studio master
 
-The owner requested publication of the 408 German mini-deck questions and solutions plus the open Deck 01 imagination card with its generated candy illustration as the default public JSON and XML master. The prior 332 public cards remain archived. This file and all its history are readable by anyone. Publish no private material, keys or browser backups. Pages verifies the master against the repository and checks the deployed bytes. Local vault storage remains encrypted.
+The owner requested publication of the 408 German mini-deck questions and solutions plus ten rules cards and ten open imagination cards with generated illustrations as the default public JSON and XML master. The prior 332 public cards remain archived. This file and all its history are readable by anyone. Publish no private material, keys or browser backups. Pages verifies the master against the repository and checks the deployed bytes. Local vault storage remains encrypted.
 
 The following prototype distribution, refresh and key instructions are historical only. They do not control current startup or deployments.
 

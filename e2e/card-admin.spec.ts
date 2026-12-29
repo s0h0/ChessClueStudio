@@ -9,16 +9,16 @@ test("admin pairs both sides, filters and navigates within the deck", async ({
   const goal = page.getByLabel("Lernziel", { exact: true });
   const prev = page.getByRole("button", { name: "Zurück" });
   const next = page.getByRole("button", { name: "Weiter" });
-  await expect(count).toHaveText("1 von 409");
+  await expect(count).toHaveText("1 von 428");
   await expect(page.locator("figcaption")).toHaveText([
     "Vorderseite",
     "Rückseite",
   ]);
   const faces = page.locator(".proof-card");
-  await expect(faces.first()).toContainText("blauen");
-  await expect(faces.last()).toContainText("hell.");
+  await expect(faces.first()).toContainText("Regelkarte");
+  await expect(faces.last()).toContainText("Meisterstern");
   await deck.selectOption("mini-02");
-  await expect(count).toHaveText("1 von 32");
+  await expect(count).toHaveText("1 von 34");
   await goal.selectOption("Abschluss");
   await expect(count).toHaveText("1 von 4");
   await expect(prev).toBeDisabled();
@@ -32,7 +32,7 @@ test("admin pairs both sides, filters and navigates within the deck", async ({
   await expect(count).toHaveText("2 von 4");
   await deck.selectOption("mini-03");
   await expect(goal).toHaveValue("");
-  await expect(count).toHaveText("1 von 48");
+  await expect(count).toHaveText("1 von 50");
   await page.setViewportSize({ width: 390, height: 840 });
   const [a, b] = await faces.evaluateAll((nodes) =>
     nodes.map((n) => n.getBoundingClientRect()),
@@ -49,7 +49,7 @@ test("admin pairs both sides, filters and navigates within the deck", async ({
   await page.keyboard.press("ArrowRight");
   await page.keyboard.press("Escape");
   await expect(dialog).not.toBeVisible();
-  await expect(count).toHaveText("1 von 48");
+  await expect(count).toHaveText("1 von 50");
 });
 
 test("Deck 01 shows 32 exercises and a one-point imagination card", async ({
@@ -60,9 +60,10 @@ test("Deck 01 shows 32 exercises and a one-point imagination card", async ({
   const faces = page.locator("button.proof-card");
   await expect(faces).toHaveCount(2);
   await page.evaluate(() => document.fonts.ready);
+  await page.getByRole("button", { name: "Weiter" }).click();
   for (let i = 1; i <= 32; i++) {
     await expect(page.locator(".review-pager b")).toHaveText(
-      (i >= 29 ? i + 1 : i) + " von 33",
+      (i >= 17 ? i + 2 : i + 1) + " von 34",
     );
     await expect(page.locator(".review-pair .warn")).toHaveCount(0);
     await expect(
@@ -114,8 +115,8 @@ test("Deck 01 shows 32 exercises and a one-point imagination card", async ({
     }
     const next = page.getByRole("button", { name: "Weiter" });
     if (i < 32) await next.click();
-    if (i === 28) {
-      await expect(page.locator(".review-pager b")).toHaveText("29 von 33");
+    if (i === 16) {
+      await expect(page.locator(".review-pager b")).toHaveText("18 von 34");
       await expect(faces.first()).toContainText("Traumschachbrett");
       await expect(faces.first()).toContainText(/1\s*Punkt/);
       await expect(faces.last()).toContainText("Bonbons");
@@ -128,5 +129,24 @@ test("Deck 01 shows 32 exercises and a one-point imagination card", async ({
       await expect(page.locator(".review-pair .warn")).toHaveCount(0);
       await next.click();
     }
+  }
+});
+
+test("every mini-deck has a rules insert and its own middle illustration", async ({
+  page,
+}) => {
+  await page.goto("/#admin");
+  const deck = page.getByLabel("Deck", { exact: true });
+  const goal = page.getByLabel("Lernziel", { exact: true });
+  for (let n = 1; n <= 10; n++) {
+    await deck.selectOption("mini-" + String(n).padStart(2, "0"));
+    await expect(page.locator('[data-side="rules"]')).toHaveCount(2);
+    await expect(page.locator(".review-pair .warn")).toHaveCount(0);
+    await goal.selectOption("Fantasiekarte");
+    await expect(page.locator(".review-pager b")).toHaveText("1 von 1");
+    await expect(page.locator('[data-side="inspiration"]')).toHaveCount(1);
+    await expect(page.locator(".review-pair .warn")).toHaveCount(0);
+    await goal.selectOption("Abschluss");
+    await expect(page.locator(".review-pager b")).toHaveText("1 von 4");
   }
 });

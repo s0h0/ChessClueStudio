@@ -8,7 +8,7 @@ Die [Kartenansicht](https://s0h0.github.io/ChessClueStudio/#admin) zeigt beide S
 
 ### Redaktion der Mini-Decks
 
-Der [Review von Deck 01](reviews/deck-01.md) ist in den [33 Karten](../public/Deck-01.pdf) und im [Konzept mit Lernpass](../public/Mini-Decks.pdf) umgesetzt. Die folgenden Vorgaben gelten für die Serie.
+Der [Review von Deck 01](reviews/deck-01.md) ist in den [34 Karten](../public/Deck-01.pdf) und im [Konzept mit Lernpass](../public/Mini-Decks.pdf) umgesetzt. Die folgenden Vorgaben gelten für die Serie.
 
 - Kurze Fragen in gesprochener Sprache stellen. Fachbegriffe am Brett einführen. Eine Linie verläuft senkrecht, eine Reihe waagerecht. Auf einer Diagonale berühren sich aufeinanderfolgende Felder nur an einer Ecke. Die Rückseite nennt zuerst die Lösung und erklärt dann, woran man sie erkennt.
 - Jede geschlossene Frage ohne Diagramm bekommt eine Auswahl mit genau einer richtigen Antwort. Falsche Antworten greifen typische Verwechslungen auf. Mit Diagramm dürfen die Kinder auch zeigen, legen, vergleichen oder einen Weg verfolgen.
@@ -17,8 +17,9 @@ Der [Review von Deck 01](reviews/deck-01.md) ist in den [33 Karten](../public/De
 - Die Antwort ist ein kurzer Satz in normaler Schrift ohne Unterstreichung. Nur das Lösungswort oder die kürzeste notwendige Wortgruppe ist fett und grün (`correct`, #087044). Violette Pfeile zeigen den Lösungsweg.
 - Bei der Brettwahl bleibt A auf beiden Seiten blau und B orange, auch im Antwortsatz. Ein grüner Rahmen kennzeichnet das gesamte richtige Brett. Der grüne Haken zeigt das entscheidende Feld.
 - Bei neuen Aufgaben erklärt ein sichtbarer Tipp, worauf Kinder achten sollen, etwa auf die helle Ecke rechts unten oder den Buchstaben unter der Linie. Im Abschlusstest entfällt der Tipp. Räumliche Antworten mit einem Diagramm veranschaulichen. Pro Aufgabe nur einen neuen Denkschritt verlangen.
-- **Eine Fantasiekarte pro Deck.** Sie gehört als eigene Karte zum Thema direkt vor die vier Abschlussaufgaben. Wer eine eigene Idee erzählt oder zeichnet, erhält einmalig **1 Punkt**. Es gibt keine richtige oder falsche Antwort und keine Auswahlmöglichkeiten. Die Rückseite zeigt eine mögliche Idee als Bild, ohne Lösungshaken. Die Karte zählt zur Übung und bleibt außerhalb des Tests. Der Lernpass bietet Platz zum Zeichnen und bringt keinen zweiten Punkt.
-- Deck 01 fragt „Wie sieht dein Traumschachbrett aus? Woraus würdest du die hellen und die dunklen Felder machen?“ Die Rückseite zeigt ein Brett aus 64 Bonbons. Für Deck 02 bis 10 ist jeweils ein eigenes Motiv vorgesehen.
+- **Eine Regelkarte pro Deck.** Sie liegt obenauf, erklärt Ziel und Ablauf auf der Vorderseite sowie Punkte und Test auf der Rückseite. Sie ist die Anleitung des Einzeldecks und bleibt ohne Punkte. Zum Spielen legt ihr sie neben den Stapel.
+- **Eine Fantasiekarte pro Deck.** Die Fantasiekarte liegt genau in der Mitte der Spielkarten. Die vier Testkarten zählen bei der Platzierung mit, die Regelkarte und sonstige Beilagen bleiben außen vor. Nach 16, 20 oder 24 Aufgaben folgt die Fantasiekarte an Spielposition 17, 21 oder 25. Wer eine eigene Idee erzählt oder zeichnet, erhält einmalig **1 Punkt**. Es gibt keine richtige oder falsche Antwort und keine Auswahlmöglichkeiten. Die Rückseite zeigt eine mögliche Idee als Bild, ohne Lösungshaken. Die Karte zählt zur Übung und bleibt außerhalb des Tests. Der Lernpass bietet Platz zum Zeichnen und bringt keinen zweiten Punkt.
+- Deck 01 fragt „Wie sieht dein Traumschachbrett aus? Woraus würdest du die hellen und die dunklen Felder machen?“ Die Rückseite zeigt ein Brett aus 64 Bonbons. Alle zehn Bildideen sind im [Druckbogen für Regel- und Fantasiekarten](../public/Regel-und-Fantasiekarten.pdf) zu sehen.
 - **Actioncards sind ausschließlich im Komplettset enthalten.** Sie liegen als eigener Stapel bei. Jedes Einzeldeck ist ohne sie spielbar.
 
 [Business Case · Produkte und Dienstleistungen für Endkunden, Schulen und Vereine](BUSINESS_CASE.md)

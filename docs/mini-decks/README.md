@@ -8,7 +8,9 @@ Ein Mini-Deck vermittelt genau ein Lernziel. Jedes Deck kann einzeln oder als Te
 
 ### Ausstattung
 
-Zu den 32, 40 oder 48 Aufgaben eines Decks kommen eine Fantasiekarte und vier Zusatzkarten für Lernziel, Anleitung, Lernpass und Urkunde. Eine Farblegende liegt jeder Schachtel bei. Der öffentliche Stand enthält 408 Aufgaben und die Fantasiekarte für Deck 01. Die weiteren neun Fantasiekarten sind geplant.
+Zu den 32, 40 oder 48 Aufgaben eines Decks kommen eine Fantasiekarte und vier Zusatzkarten für Lernziel, Regelkarte, Lernpass und Urkunde. Eine Farblegende liegt jeder Schachtel bei. Der öffentliche Stand enthält 408 Aufgaben, zehn Fantasiekarten und zehn Regelkarten. Das ergibt 428 Karten im Studio. Lernzielkarte, Lernpass und Urkunde sind in den Schachtelzahlen zusätzlich mitgerechnet.
+
+Die Regelkarte ist die Anleitung. Sie liegt obenauf und bleibt ohne Punkte. Legt sie neben den Stapel. Zählt für die Mitte alle Aufgaben einschließlich der vier Abschlussaufgaben. Die Fantasiekarte steht bei 32, 40 oder 48 Aufgaben an Spielposition 17, 21 oder 25. Im Studio liegt davor noch die Regelkarte.
 
 Actioncards liegen ausschließlich dem Komplettset als eigener Stapel bei. Die vier Zusatzkarten jedes Einzeldecks bleiben davon unberührt.
 
@@ -22,11 +24,11 @@ Vorne stehen Kennung, Thema, Aktionswort, Punkte oder Testzeichen und ein kurzer
 
 ### Vom Entdecken zum Anwenden
 
-Jedes Unterthema hat vier Aufgaben. Kinder zeigen Felder, bauen Stellungen nach, merken sich Figuren, suchen Fehler, verfolgen Wege oder spielen im Wechsel. Es folgen zwei Quizfragen mit je drei Möglichkeiten, zwei Fragen zum Schachwissen und vier Testaufgaben. Jede geschlossene Frage ohne Diagramm hat Antwortmöglichkeiten, auch außerhalb des Quiz. Bei Bildfragen können Kinder zwischen zwei Brettern oder drei unterschiedlich gefärbten und gezeichneten Pfeilen wählen. Vor den vier Testkarten kommt eine eigene Fantasiekarte zum Deckthema. Wer eine eigene Idee erzählt oder zeichnet, erhält dafür einmalig 1 Punkt. Jede Idee zählt. Es gibt keine Musterlösung und keine Antwortvorgaben. Das Bild auf der Rückseite dient als Anregung. Siehe [Redaktionsvorgaben](../CONCEPT.md#redaktion-der-mini-decks). Spaß und Wissen zählen zur Übung.
+Jedes Unterthema hat vier Aufgaben. Kinder zeigen Felder, bauen Stellungen nach, merken sich Figuren, suchen Fehler, verfolgen Wege oder spielen im Wechsel. Es folgen zwei Quizfragen mit je drei Möglichkeiten, zwei Fragen zum Schachwissen und vier Testaufgaben. Jede geschlossene Frage ohne Diagramm hat Antwortmöglichkeiten, auch außerhalb des Quiz. Bei Bildfragen können Kinder zwischen zwei Brettern oder drei unterschiedlich gefärbten und gezeichneten Pfeilen wählen. In der Mitte liegt eine eigene Fantasiekarte zum Deckthema. Wer eine eigene Idee erzählt oder zeichnet, erhält dafür einmalig 1 Punkt. Jede Idee zählt. Es gibt keine Musterlösung und keine Antwortvorgaben. Das Bild auf der Rückseite dient als Anregung. Siehe [Redaktionsvorgaben](../CONCEPT.md#redaktion-der-mini-decks). Spaß und Wissen zählen zur Übung.
 
 ### Druckmuster
 
-Das [Druckmuster für Deck 01](../../public/Deck-01.pdf) und der [Lernpass auf Seite 9 des Konzepts](../../public/Mini-Decks.pdf) sind für die Redaktion bestimmt. Die Leseproben zeigen vier Karten je A4-Seite. Doppelseitig in Farbe bei 100 % an der langen Kante wenden. Die Rückseiten sind paarweise vertauscht. Das Muster dient der Redaktion. Beschnitt, Register und Farbproof mit der Druckerei abstimmen.
+Der [gemeinsame Druckbogen](../../public/Regel-und-Fantasiekarten.pdf) enthält beide Karten für alle zehn Decks. Wer Deck 01 druckt, kann das erste Kartenpaar auf dem Druckbogen auslassen. Das [Druckmuster für Deck 01](../../public/Deck-01.pdf) und der [Lernpass auf Seite 9 des Konzepts](../../public/Mini-Decks.pdf) sind für die Redaktion bestimmt. Die Leseproben zeigen vier Karten je A4-Seite. Doppelseitig in Farbe bei 100 % an der langen Kante wenden. Die Rückseiten sind paarweise vertauscht. Das Muster dient der Redaktion. Beschnitt, Register und Farbproof mit der Druckerei abstimmen.
 
 ## Zehn Lernziele und Unterthemen
 
@@ -42,10 +44,10 @@ Vorkenntnisse · Keine　/　Material · Ein Brett mit Buchstaben und Zahlen, zw
 - Brett ausrichten
 - Kleine Wege
 - Linien und Reihen
+- Fantasiekarte · Mein Traumschachbrett
 - Diagonalen
 - Buchstaben und Zahlen
 - Spaß und Wissen
-- Fantasiekarte · Mein Traumschachbrett
 - Abschluss
 
 Formen · Schau, Zeige, Zähle, Lege, Mach vor, Fehlerjagd, Partner, Spur, Vergleiche, Lies, Entdecke, Schatzsuche, Quiz, Wissen
@@ -54,7 +56,7 @@ Formen · Schau, Zeige, Zähle, Lege, Mach vor, Fehlerjagd, Partner, Spur, Vergl
 
 Ich erkenne alle sechs Figurenarten und baue die Startstellung auf.
 
-32 Aufgaben · 36 Karten · 81 Übungssterne
+32 Aufgaben + 1 Fantasiekarte · 37 Karten · 82 Übungssterne
 
 Vorkenntnisse · Keine　/　Material · Ein Brett und ein vollständiger Figurensatz
 
@@ -62,6 +64,7 @@ Vorkenntnisse · Keine　/　Material · Ein Brett und ein vollständiger Figure
 - Läufer, Springer und Bauer
 - Farben und Anzahl
 - Erst die Bauern
+- Fantasiekarte · Mein Fabeltier
 - Die äußeren Plätze
 - Dame und König
 - Spaß und Wissen
@@ -73,7 +76,7 @@ Formen · Schau, Zeige, Entdecke, Paar, Merke, Sortiere, Zähle, Fehlerjagd, Leg
 
 Ich zeige Wege, finde Hindernisse und unterscheide Ziehen und Schlagen.
 
-48 Aufgaben · 52 Karten · 130 Übungssterne
+48 Aufgaben + 1 Fantasiekarte · 53 Karten · 131 Übungssterne
 
 Vorkenntnisse · Figuren erkennen　/　Material · Brett, Figuren und vier kleine Plättchen
 
@@ -83,6 +86,7 @@ Vorkenntnisse · Figuren erkennen　/　Material · Brett, Figuren und vier klei
 - Der König geht einen Schritt
 - Der Springer springt
 - Bauern laufen vorwärts
+- Fantasiekarte · Raketenstiefel
 - Der erste Doppelschritt
 - Schlagen mit Bauern
 - Frei, besetzt oder blockiert
@@ -96,7 +100,7 @@ Formen · Spur, Zeige, Fehlerjagd, Baue, Vergleiche, Experiment, Partner, Mach v
 
 Ich erkenne Schach, wähle eine sichere Antwort und kenne die Sonderzüge.
 
-48 Aufgaben · 52 Karten · 130 Übungssterne
+48 Aufgaben + 1 Fantasiekarte · 53 Karten · 131 Übungssterne
 
 Vorkenntnisse · Zugregeln　/　Material · Brett und Figuren. Für die Beispiele mit Schach gilt die angegebene Zugfarbe.
 
@@ -106,6 +110,7 @@ Vorkenntnisse · Zugregeln　/　Material · Brett und Figuren. Für die Beispie
 - Schachmatt
 - Patt und Remis
 - Kleine Rochade
+- Fantasiekarte · Königsschutz
 - Große Rochade
 - Umwandlung
 - En passant
@@ -119,7 +124,7 @@ Formen · Schau, Vergleiche, Spur, Entscheide, Zeige, Fehlerjagd, Paar, Partner,
 
 Ich finde bedrohte Figuren und zeige, wie ich sie retten kann.
 
-40 Aufgaben · 44 Karten · 106 Übungssterne
+40 Aufgaben + 1 Fantasiekarte · 45 Karten · 107 Übungssterne
 
 Vorkenntnisse · Zugregeln und Schach　/　Material · Brett, Figuren und zwei verschiedenfarbige Plättchen
 
@@ -128,6 +133,7 @@ Vorkenntnisse · Zugregeln und Schach　/　Material · Brett, Figuren und zwei 
 - Ungedeckte Figuren
 - Sicher schlagen
 - Wegziehen
+- Fantasiekarte · Der Schild
 - Den Angreifer schlagen
 - Einen Weg versperren
 - Angreifer abwägen
@@ -140,7 +146,7 @@ Formen · Spur, Zeige, Paar, Fehlerjagd, Vergleiche, Lege, Partner, Entscheide, 
 
 Ich entdecke Doppelangriffe, Fesselungen und kurze Kombinationen.
 
-48 Aufgaben · 52 Karten · 130 Übungssterne
+48 Aufgaben + 1 Fantasiekarte · 53 Karten · 131 Übungssterne
 
 Vorkenntnisse · Angriff und Deckung　/　Material · Brett und Figuren. Auf Übungsbildern geht es nur um das gezeigte Motiv.
 
@@ -150,6 +156,7 @@ Vorkenntnisse · Angriff und Deckung　/　Material · Brett und Figuren. Auf Ü
 - Fesselung an den König
 - Fesselung an die Dame
 - Spieß
+- Fantasiekarte · Die Zaubergabel
 - Abzugsangriff
 - Verteidiger ausschalten
 - Züge vorausdenken
@@ -163,7 +170,7 @@ Formen · Paar, Zeige, Erkläre, Baue, Spur, Entscheide, Lege, Partner, Schau, F
 
 Ich erkenne Mattbilder und löse Matt in einem oder zwei eigenen Zügen.
 
-48 Aufgaben · 52 Karten · 130 Übungssterne
+48 Aufgaben + 1 Fantasiekarte · 53 Karten · 131 Übungssterne
 
 Vorkenntnisse · Schach und Matt　/　Material · Brett und Figuren. Spiele die Züge aus Sicht der angegebenen Farbe.
 
@@ -173,6 +180,7 @@ Vorkenntnisse · Schach und Matt　/　Material · Brett und Figuren. Spiele die
 - Dame mit Rückendeckung
 - Springermatt
 - Lange Linien
+- Fantasiekarte · Mein Pokal
 - Erzwungener Rückschlag
 - Der letzte Block
 - Den König weglocken
@@ -186,7 +194,7 @@ Formen · Erkläre, Schau, Fehlerjagd, Baue, Mach vor, Entscheide, Partner, Zug,
 
 Ich entwickle meine Figuren, kämpfe um die Mitte und bringe den König in Sicherheit.
 
-32 Aufgaben · 36 Karten · 81 Übungssterne
+32 Aufgaben + 1 Fantasiekarte · 37 Karten · 82 Übungssterne
 
 Vorkenntnisse · Zugregeln und Rochade　/　Material · Brett und Figuren in der Grundstellung
 
@@ -194,6 +202,7 @@ Vorkenntnisse · Zugregeln und Rochade　/　Material · Brett und Figuren in de
 - Figuren ins Spiel bringen
 - Offene Wege
 - König in Sicherheit
+- Fantasiekarte · Das Startsignal
 - Die Dame und das Tempo
 - Frühe Fallen
 - Spaß und Wissen
@@ -205,7 +214,7 @@ Formen · Lege, Vergleiche, Spur, Partner, Zeige, Fehlerjagd, Paar, Entscheide, 
 
 Ich aktiviere den König, begleite Freibauern und unterscheide Gewinn, Patt und Remis.
 
-40 Aufgaben · 44 Karten · 106 Übungssterne
+40 Aufgaben + 1 Fantasiekarte · 45 Karten · 107 Übungssterne
 
 Vorkenntnisse · Schach, Patt und Umwandlung　/　Material · Brett, Figuren und vier Plättchen für das Bauernquadrat
 
@@ -214,6 +223,7 @@ Vorkenntnisse · Schach, Patt und Umwandlung　/　Material · Brett, Figuren un
 - Das Quadrat des Bauern
 - Opposition
 - Umwandlung mit Plan
+- Fantasiekarte · Die Verwandlung
 - Matt mit König und Turm
 - Matt mit der Dame
 - Wettlauf und Rettung
@@ -226,7 +236,7 @@ Formen · Vergleiche, Spur, Zeige, Partner, Erkläre, Lege, Baue, Entscheide, Na
 
 Ich vergleiche Pläne, beachte die Antwort der Gegenseite und begründe meine Wahl.
 
-40 Aufgaben · 44 Karten · 106 Übungssterne
+40 Aufgaben + 1 Fantasiekarte · 45 Karten · 107 Übungssterne
 
 Vorkenntnisse · Zugregeln, Angriff und Deckung　/　Material · Brett, Figuren und Papier für eine kurze Plan-Skizze
 
@@ -235,6 +245,7 @@ Vorkenntnisse · Zugregeln, Angriff und Deckung　/　Material · Brett, Figuren
 - Türme und Linien
 - Bauernketten
 - Starke Felder
+- Fantasiekarte · Die Schatzkarte
 - Figuren als Team
 - Plan und Gegenplan
 - Aus einer Partie lernen

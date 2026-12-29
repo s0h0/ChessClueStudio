@@ -10,7 +10,20 @@ assert.match(concept[7], /Blau gestrichelter Rahmen/);
 assert.match(concept[7], /Gelber Rahmen/);
 assert.match(concept[8], /Mein Traumschachbrett/);
 assert.match(concept[0], /genau 1 Punkt/);
-assert.match(concept[1], /1 Fantasiekarte/);
+assert.match(concept[0], /Regelkarte/);
+assert.match(concept[0], /Fantasiekarte liegt in der Mitte/);
+for (const page of concept.slice(1, 6))
+  assert.equal(page.match(/1 Fantasiekarte/g)?.length, 2);
+const pairs = execFileSync(
+  "pdftotext",
+  ["public/Regel-und-Fantasiekarten.pdf", "-"],
+  { encoding: "utf8" },
+).split("\f");
+for (let i = 0; i < 10; i += 2) {
+  assert.equal(pairs[i].match(/Regelkarte/g)?.length, 2);
+  assert.equal(pairs[i].match(/Fantasiekarte/g)?.length, 2);
+  assert.equal(pairs[i + 1].match(/Eine Idee von vielen/g)?.length, 2);
+}
 assert.match(concept[8], /einmal 1 Punkt/);
 for (const [file, count, width, height] of [
   ["proof", 10, 69, 94],

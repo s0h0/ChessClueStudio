@@ -1,6 +1,6 @@
 # Deck 01 · Entdecke das Schachbrett
 
-Redaktionsstand der 32 Aufgaben im [öffentlichen Master](../../public/ChessClueMaster.json). Die [Gestaltungsregeln](../CONCEPT.md#redaktion-der-mini-decks) gelten für die Serie. Das [Duplexmuster](../../public/Deck-01.pdf) enthält 32 Aufgaben und eine Fantasiekarte. Die Legende und die Zeichenfläche stehen im [Konzept mit Lernpass](../../public/Mini-Decks.pdf) auf Seite 8 und 9.
+Redaktionsstand der 32 Aufgaben im [öffentlichen Master](../../public/ChessClueMaster.json). Die [Gestaltungsregeln](../CONCEPT.md#redaktion-der-mini-decks) gelten für die Serie. Das [Duplexmuster](../../public/Deck-01.pdf) enthält eine Regelkarte, 32 Aufgaben und eine Fantasiekarte. Die Legende und die Zeichenfläche stehen im [Konzept mit Lernpass](../../public/Mini-Decks.pdf) auf Seite 8 und 9.
 
 ## Lernfolge und Änderungen
 
@@ -46,6 +46,10 @@ Bei 029 ist die richtige Seite gegenüber 005 vertauscht. Hier fehlt der Tipp ab
 | 015 | Welches gelb umrandete Feld liegt auf derselben Linie wie das blau umrandete Feld? | Das **obere** Feld liegt auf derselben Linie. Zum anderen Feld kommst du auf derselben Reihe. |
 | 016 | Such dir eine Reihe aus. Fahr mit dem Finger von einem Brettrand zum anderen. | Eine Reihe verläuft **waagerecht**. Fahr von links nach rechts oder umgekehrt. Das Bild zeigt eine der acht Reihen. |
 
+### Fantasiekarte · Spielposition 17
+
+„Wie sieht dein Traumschachbrett aus? Woraus würdest du die hellen und die dunklen Felder machen?“ Eine eigene Idee in Worten oder als Zeichnung bringt einmalig einen Punkt. Das Bonbonbrett auf der Rückseite ist ein Beispiel. Es hat acht Reihen mit abwechselnd hellen und roten Bonbons und ein helles Feld rechts unten. Die offene Aufgabe greift die bekannten Feldfarben auf. Sie setzt keine weiteren Regeln voraus und verändert die vier Testaufgaben nicht. Die Nummern der Aufgaben sind die stabilen Kartenkennungen.
+
 ### Diagonalen
 
 | Nr. | Vorne | Hinten |
@@ -73,10 +77,6 @@ Bei 029 ist die richtige Seite gegenüber 005 vertauscht. Hier fehlt der Tipp ab
 | 027 | Wie viele Felder hat ein Schachbrett? · A 16 Felder · B 32 Felder · C 64 Felder | C · Das Schachbrett hat **64** Felder. Acht Reihen mit je acht Feldern ergeben 64. |
 | 028 | Wo spielte man vermutlich Chaturanga, einen Vorläufer des Schachs? · A Im heutigen Indien · B Im heutigen Italien · C Im heutigen Schweden | A · Man spielte es im heutigen **Indien**. Auf dem Weg in andere Länder veränderten sich die Spielregeln. |
 
-### Fantasiekarte · Position 29
-
-„Wie sieht dein Traumschachbrett aus? Woraus würdest du die hellen und die dunklen Felder machen?“ Eine eigene Idee in Worten oder als Zeichnung bringt einmalig einen Punkt. Das Bonbonbrett auf der Rückseite ist ein Beispiel. Es hat acht Reihen mit abwechselnd hellen und roten Bonbons und ein helles Feld rechts unten. Die offene Aufgabe greift die bekannten Feldfarben auf. Sie setzt keine weiteren Regeln voraus und verändert die vier Testaufgaben nicht. Die folgenden Nummern sind die stabilen Kartenkennungen.
-
 ### Abschluss
 
 | Nr. | Vorne | Hinten |
@@ -92,4 +92,4 @@ Vier unabhängige KI-Prüfungen deckten Schach, Architektur, Bedienbarkeit und Q
 
 ## Nachprüfung der Fantasiekarte
 
-Vier unabhängige KI-Prüfungen ergaben keine blockierenden Befunde. Die Felder des Bonbonbretts, die Bildpaarung auf den Seiten 15 und 16, der Punktwert, die fehlende Musterlösung und die Position vor dem Abschlusstest wurden geprüft. JSON und XML enthalten dasselbe eingebettete JPEG. 29 gezielte Unit-Tests, Chromium und der Didaktikcheck bestanden. Die technische Referenz wurde für die Erweiterung des Kartenmodells um `creative` aktualisiert. Die Lerninhalte der Academy blieben unverändert. Die Freigabe betrifft die Kartenansicht und den Kartenexport. Der separate Buchexport unterstützt diese Bildkarte nicht.
+Vier unabhängige KI-Prüfungen ergaben keine blockierenden Befunde. Die Felder des Bonbonbretts, die Bildpaarung auf den Seiten 9 und 10, der Punktwert, die fehlende Musterlösung und die Position in der Stapelmitte wurden geprüft. JSON und XML enthalten dasselbe eingebettete JPEG. 29 gezielte Unit-Tests, Chromium und der Didaktikcheck bestanden. Die technische Referenz wurde für die Erweiterung des Kartenmodells um `creative` aktualisiert. Die Lerninhalte der Academy blieben unverändert. Die Freigabe betrifft die Kartenansicht und den Kartenexport. Der separate Buchexport unterstützt diese Bildkarte nicht.

@@ -176,6 +176,8 @@ Refresh the encrypted Studio prototype from the owner's development collection a
 
 ## KI-Coach
 
+Eine Analysepartie läuft nach zehn eigenen Zügen weiter. Ab dann kann das Kind selbst auswerten lassen. Bei Matt und Remis zählt auch eine kürzere Partie. Das Cockpit trennt die Analyse einer Partie mit interaktivem Brett von der Spieleranalyse über alle aktuell geprüften Berichte.
+
 [Training mit Clue](COACH.md) verbindet eine lokale Übungspartie mit freiwilligen Hinweisen und kurzen Aufgaben. Spielstärke, Aufgabenschwierigkeit und Hilfe bleiben getrennt. Die Lernübersicht zählt die XP des gewählten Coach-Profils mit. Akademie-Freischaltungen, Sterne und Spielpunkte bleiben unverändert. In einer Partie entstehen Chancen nur durch legale Züge. Für ein bestimmtes Motiv gibt es eine eigene Übung.
 
 ### Lernen, Üben und Verständnis prüfen

@@ -1,4 +1,5 @@
 import { coachXp, challengeXp } from "../src/learning/coachXp.ts";
+import { gameProgress } from "./progress.js";
 import { Chess } from "chess.js";
 import { names, answer, end, explain, mateEvidence } from "./tutor.js";
 import { renderBoard, clearBoard } from "./board.js";
@@ -293,9 +294,12 @@ $("#diagnostic").onclick = () => {
     ),
   );
 };
-function showReports() {
+function showReports(event) {
   if (state) setup();
-  const heading = $("#reportHeading");
+  const heading =
+    event?.currentTarget === $("#openResult")
+      ? $("#gameHeading")
+      : $("#reportHeading");
   heading.closest("details").open = true;
   heading.focus();
   heading.scrollIntoView({ block: "start" });
@@ -325,6 +329,13 @@ function focusBoard() {
 }
 function training() {
   return !!state.task && !state.done;
+}
+function progressFor(s) {
+  return gameProgress(
+    s.options.length,
+    s.events.filter((m) => m.color === s.player).length,
+    s.game.isGameOver(),
+  );
 }
 function draw() {
   const { game, player, options: o, task, done } = state;
@@ -362,14 +373,10 @@ function draw() {
     " · " +
     presetTitle(o) +
     (state.book ? " · " + state.book.name + " · " + label("opening") : "");
+  const progress = progressFor(state);
   $("#goal").textContent =
     goal() +
-    (!task && +o.length && !original && !done
-      ? " · Eigene Züge für den Bericht: " +
-        state.events.filter((m) => m.color === player).length +
-        " / " +
-        o.length
-      : "");
+    (!task && progress.text && !original && !done ? " · " + progress.text : "");
   $("#last").textContent = last
     ? names[last.piece] + " " + last.from + " → " + last.to
     : color(player === "w" ? "b" : "w");
@@ -420,6 +427,17 @@ function draw() {
   $("#next").hidden = !done || !task || !!original;
   $("#continue").hidden = !(done && task && !game.isGameOver() && !original);
   $("#finish").hidden = !!original || !!done || looking;
+  $("#finish").disabled = !!pending;
+  $("#finish").textContent =
+    task || !progress.minimum
+      ? "Abschließen"
+      : progress.pause
+        ? "Partie pausieren"
+        : "Abschließen & auswerten";
+  $("#finish").classList.toggle(
+    "ready",
+    !task && progress.minimum && progress.ready,
+  );
   $("#branch").textContent = original
     ? "Zurück zur Partie"
     : "Diesen Moment üben";
@@ -698,13 +716,7 @@ function play(move, danger) {
     if (game.isGameOver())
       return finish(task.kind === "hold" && game.isDraw(), end(game));
   }
-  if (
-    !task &&
-    +o.length &&
-    game.history({ verbose: true }).filter((m) => m.color === player).length >=
-      +o.length &&
-    !game.isGameOver()
-  )
+  if (!task && progressFor(state).autoFinish)
     return finish(false, "Zugziel erreicht.");
   advance();
 }
@@ -861,11 +873,7 @@ function complete(success, verdict, assistance, next) {
       repeat(queued, result, schedule(data.items));
       data.items.push(queued);
     }
-  } else if (
-    game.isGameOver() ||
-    (+o.length &&
-      state.events.filter((m) => m.color === player).length >= +o.length)
-  ) {
+  } else if (progressFor(state).ready) {
     data.jobs.push({ ...snapshot(state), date });
     $("#openResult").hidden = false;
   }
@@ -921,13 +929,7 @@ function finish(success, message) {
           : "Keine sicher beobachtete Gelegenheit."),
     );
   }
-  if (
-    !task &&
-    !original &&
-    !game.isGameOver() &&
-    (!+o.length ||
-      state.events.filter((m) => m.color === state.player).length < +o.length)
-  )
+  if (!task && !original && !progressFor(state).ready)
     review.push("Vorzeitig beendet · keine Diagnose.");
   if (!original) {
     const before = coachXp(data.attempts);
@@ -946,7 +948,16 @@ function finish(success, message) {
   $("#review").textContent = review.join("\n");
   draw();
 }
-$("#finish").onclick = () => finish(false, end(state.game));
+$("#finish").onclick = () => {
+  if (!state || original || state.done || view != null) return;
+  if (!state.task && progressFor(state).pause) {
+    save(state);
+    setup();
+    $("#resume").focus();
+    return;
+  }
+  finish(false, end(state.game) || (state.task ? "" : "Partie abgeschlossen."));
+};
 $("#next").onclick = () =>
   exercise(state.task.kind, String((+state.options.stage + 1) % 4));
 $("#transfer").onclick = () => {

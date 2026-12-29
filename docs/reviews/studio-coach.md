@@ -62,3 +62,15 @@ Focused evidence
 - git diff --check and two Vitest cases passed for dashboard counts and registered routes, including Black starts and stale records.
 - Targeted Chromium cases passed for the Lernseite, analysis entry at 320 and 1280 px, ten-move target and live XP. The affected case also passed with two tabs switching profiles. The Coach profiles case verified one game, two own moves, recommendation, metric containment at 360 and 1040 px and profile reset. Visual inspection led to scoping coordinate labels to the board.
 - The initial public audit flagged only logic. The Academy and Welcome diff adds navigation, XP display and refresh notifications. Exercise content, stage order, thresholds, scoring, mastery and validator inputs are unchanged. Following review only the technical logic entry changed from 8d997682 to ff4cbc47. npm run qa:didactics passed. Trainer review for 491e8705 and learner trials remain open.
+
+## Analysis cockpit and ten-move minimum
+
+Baseline 68dc755 stopped a game at the tenth learner move. At cb86c66 the same setting allows pausing before ten and a voluntary finish from ten onwards. Actual game results still qualify earlier. Backup validation uses the same decision. Recorded games can be replayed and compared through their existing profile without new assessment credit.
+
+Four independent read-only AI reviewers examined cb86c66. R1 cleared chess results, counting and evidence scope. R2 checked state and persistence. R3 requested orientation labels and descriptive controls. R4 identified the possibility of overwriting a paused game when starting a recommended exercise and a randomized browser fixture. No Critical or High findings. Added coordinates, move-specific accessible labels, shared replacement confirmation and a deterministic eleven-move repertoire case. Pending move checks now disable finishing until the decision is resolved.
+
+Shared evidence
+
+- git diff --check and six focused Vitest cases passed covering thresholds, earlier game results, backup acceptance and rejection, per-side statistics, verified fork explanations and profile counts.
+- Chromium played through eleven learner moves in guided play and checked the cockpit. The revised deterministic case also passed with pause, resume, manual finish and replay. The mobile profile case passed with an earlier mate, cancellation of a replacement, a profile switch and metric containment at 360 and 1040 px. Screenshots reviewed. The initial scripted repertoire case could pause during a pending move and now waits for each committed move.
+- The initial audit flagged only the learning entry text in Welcome. The audited technical logic entry changed from 6b940e72 to 846ce5df after review. Content, objectives, sequence, move validators and mastery are unchanged. npm run qa:didactics passed, with trainer approval pending for 5c918c2b. Human usability and long-session device trials remain open.

@@ -387,3 +387,71 @@ test("Report dashboard counts the learner's moves, current games and verified ou
     outcomes: [1, 1, 2],
   });
 });
+
+import { gameFacts, describeMoment } from "../coach/cockpit.js";
+import { gameProgress } from "../coach/progress.js";
+test("Minimum ten keeps the game live and accepts terminal games, not early stops", () => {
+  expect(gameProgress("10", 9)).toMatchObject({
+    pause: true,
+    ready: false,
+    autoFinish: false,
+  });
+  for (const n of [10, 11, 20, 45])
+    expect(gameProgress("10", n)).toMatchObject({
+      pause: false,
+      ready: true,
+      autoFinish: false,
+    });
+  expect(gameProgress("10", 2, true)).toMatchObject({
+    ready: true,
+    autoFinish: false,
+  });
+  expect(gameProgress("20", 20).autoFinish).toBe(true);
+  expect(gameProgress("0", 15).ready).toBe(false);
+  const learner = newLearner("Test");
+  const g = new Chess();
+  for (const m of "e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 d3 d6 Nc3 O-O Be3 Bb6 Qd2 h6 a3 a6 b4 Ba7 Nd5".split(
+    " ",
+  ))
+    g.move(m);
+  const sample = {
+    ...game,
+    options: { ...options, length: "10" },
+    moves: g.history({ verbose: true }).map((m) => m.lan),
+  };
+  learner.reports = [sample];
+  const read = () => decode(JSON.stringify({ ...learner, schema: 2 }));
+  expect(read().reports[0].moves).toHaveLength(21);
+  sample.moves = sample.moves.slice(0, 18);
+  expect(read).toThrow("Keine vollständige Partie");
+});
+test("Cockpit derives results and own statistics from replay without inferring wins", () => {
+  const r = diagnose(game);
+  expect(gameFacts(r)).toMatchObject({
+    own: 2,
+    checks: 0,
+    captures: 0,
+    result: expect.stringMatching(/Schwarz gewinnt/),
+  });
+  expect(gameFacts({ ...r, player: "b", observations: [] })).toMatchObject({
+    own: 2,
+    checks: 1,
+    castle: false,
+  });
+  const open = gameFacts({
+    ...r,
+    observations: [],
+    moves: game.moves.slice(0, 3),
+  });
+  expect(open.result).toContain("kein Spielergebnis");
+  expect(open.stats.total).toBe(0);
+});
+test("Cockpit describes the verified fork with its moving piece and target", () => {
+  const sample = diagnose({
+    ...game,
+    root: activity("fork", "w", "0").fen,
+    moves: ["b5c7", "e8d7", "c7a8"],
+  });
+  const o = sample.observations.find((x) => x.kind === "fork");
+  expect(describeMoment(o)).toMatch(/Springer von b5 nach c7.*a8/);
+});

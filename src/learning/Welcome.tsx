@@ -143,7 +143,7 @@ export function Welcome({
       <a className="analysis-invite" href={embedded ? "#analysepartie" : "../#analysepartie"}>
         <img src={analysisBoard} alt="" />
         <span><b>{t("Analysepartie", "Analysis game")}</b>
-          <span>{t("Spiele 10 eigene Züge. Clue zeigt dir, was schon klappt und was du üben kannst.", "Play 10 moves. See what went well and what to practise with Clue.")}</span>
+          <span>{t("Mindestens 10 eigene Züge. Dann entscheidest du, wann du deine Partie auswertest.", "Play at least 10 moves, then choose when to review your game.")}</span>
         </span>
         <strong>{t("Zur Partie", "Play")} <ArrowRight size={18}/></strong>
       </a>

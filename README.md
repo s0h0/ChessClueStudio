@@ -1,5 +1,7 @@
 # ChessClue Studio
 
+[Demo-Shop](https://s0h0.github.io/ChessClueStudio/#kaufen) · [Business Case](docs/BUSINESS_CASE.md)
+
 Browser-based authoring for printable chess cards. Open the [Suite](https://s0h0.github.io/ChessClueStudio/), [Card Studio](https://s0h0.github.io/ChessClueStudio/#studio) or [Release Journey](https://s0h0.github.io/ChessClueStudio/journey/). Use only synthetic exercises on a public demonstration computer.
 
 ## Quick start

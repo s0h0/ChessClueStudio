@@ -19,6 +19,7 @@ import { createRoot } from "react-dom/client";
 import {
   Bot,
   Gamepad2,
+  ShoppingBag,
   GraduationCap,
   Dumbbell,
   Layers,
@@ -1078,6 +1079,7 @@ function App() {
               ["#train", "Üben", Dumbbell],
               ["#coach", "KI-Coach", Bot],
               ["#regeln", "Regeln", BookOpen],
+              ["#kaufen", "Shop", ShoppingBag],
             ] as const
           ).map(([href, label, Icon]) => (
             <a
@@ -1191,6 +1193,12 @@ function App() {
                   "Regeln",
                   "Probiere zwei Karten aus oder lade die Anleitung als PDF herunter.",
                   BookOpen,
+                ],
+                [
+                  "kaufen",
+                  "Shop",
+                  "Entdecke Spiele, Lernmaterial und Kurse für zu Hause, Schule und Verein.",
+                  ShoppingBag,
                 ],
               ] as const
             ).map(([route, label, description, Icon]) => (

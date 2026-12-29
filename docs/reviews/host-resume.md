@@ -10,3 +10,5 @@ Independent AI reviews after initial tests and Playwright recovery. No release b
 - R4 rechecked the silent pre-open timeout and regression test. No new credential storage or logging.
 
 Integration with #21 supersedes the proposed paused timer with unbounded host recovery and bounded backoff. Its tests and the synthetic channel and background checks cover the combined behavior. Chromium with public signaling connected directly despite 701 events. Neither successful TCP relay nor separate physical mobile networks verified. Human acceptance and independent network tests pending.
+
+R1 independently rechecked the combined logic digest 35306600c74be5e1654c03f3589de520cffb850ef1db97106b1f44530bce6e58 after #19. Only the lobby changed among audited inputs relative to a839615.

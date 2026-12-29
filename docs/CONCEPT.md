@@ -115,3 +115,9 @@ Auf beiden Geräten lässt sich das Raumprotokoll während des Beitritts öffnen
 ### Gruppengröße
 
 Alle sechs Raummodi unterstützen bis zu zwölf Personen einschließlich Spielleitung. Turnier startet ab drei, alle anderen Modi ab zwei. In großen Gruppen zeigt die Lobby die Anzahl der Bereiten. Auf dem Smartphone bleiben Brett und Aktionen erreichbar. Eine spätere Schulklasse mit 30 Plätzen ist als Testkonfiguration für einen zentral verwalteten Raum vorgesehen. Sie wird im öffentlichen Spiel nicht angeboten. Die Teilnahme bleibt ohne Konto.
+
+### Kartenwiederholung im Browser
+
+Freies Üben und Entdeckerrunden teilen eine lokale Kartei für die öffentliche Poolversion. Sie speichert je Familie nur die Nummer des letzten Versuchs und die aktuelle Serie richtiger Antworten. Eine falsche Antwort setzt die Serie zurück. Ältere offene Fehler kommen zuerst. In gemischten Runden bleibt ein Platz für eine neue Karte, sofern verfügbar. Richtige Karten werden nach 10, 20, 40, 80 und danach 160 weiteren Antworten bevorzugt wiederholt. Diese Abstände sind Richtwerte. Bei begrenzter Auswahl haben Rundengröße und unterschiedliche Aufgaben Vorrang.
+
+Die Fehlerrunde wiederholt offene Karten ohne Punkte. Nach einer falschen Antwort geht die Karte ans Ende der Warteschlange. Nach einer richtigen verlässt sie die Warteschlange. Die Academy nutzt beim freien Missionstraining die bestehende gültige Historie innerhalb der empfohlenen Fertigkeit. Prüfaufgaben, Freischaltung, XP und Sterne bleiben getrennt. Das klassische Einzelspiel wählt für jede seiner fünf Aufgaben bevorzugt die noch unsichere Spiegelvariante. Vergleiche, Einladungen und Online-Spiele behalten die gemeinsame Auswahl.

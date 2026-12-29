@@ -699,3 +699,4 @@ header .logo {
 .pool-question .pool-boards > .pool-actions {
   flex-basis: 100%;
 }
+.pool-panel .retry-cards{margin-bottom:16px}

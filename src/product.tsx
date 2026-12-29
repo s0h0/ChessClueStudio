@@ -347,7 +347,11 @@ function Routes({
   }, [route]);
   return route === "#learn" || route === "#train" ? (
     <Suspense fallback={<p role="status">ChessClue Academy …</p>}>
-      <Academy train={route === "#train"} mapRequest={mapRequest} />
+      <Academy
+        embedded={embedded}
+        train={route === "#train"}
+        mapRequest={mapRequest}
+      />
     </Suspense>
   ) : (
     <Product route={route} embedded={embedded} />

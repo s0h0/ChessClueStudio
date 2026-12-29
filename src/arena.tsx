@@ -1,3 +1,4 @@
+import { soloMemory, soloSeed, soloId } from "./solo";
 import { Practice } from "./pool/Player";
 import { CardFeedback } from "./feedback";
 import { type ReactNode, useEffect, useRef, useState } from "react";
@@ -116,7 +117,7 @@ export function Arena({ welcome }: { welcome: ReactNode }) {
       compare && rival
         ? rival.seed
         : crypto.getRandomValues(new Uint8Array(1))[0] % 32;
-    deal(number);
+    deal(live || compare ? number : soloSeed(number));
     if (!live) {
       change(compare ? "challenge" : "solo");
       return;
@@ -304,6 +305,9 @@ export function Arena({ welcome }: { welcome: ReactNode }) {
         {playing && (
           <div className="match">
             <div>
+              {mode === "solo" && soloMemory.temporary && (
+                <p role="status">Die Ergebnisse bleiben nur in diesem Tab.</p>
+              )}
               <div className="matchbar">
                 <p className="score">
                   Runde {index + 1}/5 · {index + 1} {index ? "Punkte" : "Punkt"}{" "}
@@ -428,6 +432,11 @@ export function Arena({ welcome }: { welcome: ReactNode }) {
                             disconnect(true);
                             return;
                           }
+                          if (mode === "solo")
+                            soloMemory.record(
+                              soloId(seed, index),
+                              s === t.target,
+                            );
                           pick(s);
                           setAnswers([...answers, s]);
                         }

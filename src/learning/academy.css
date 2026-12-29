@@ -386,3 +386,114 @@ header > a {
     max-width: min(100%, 51dvh);
   }
 }
+
+.academy .training-sky {
+  padding: 20px 26px;
+}
+.training-sky h1 {
+  font-size: clamp(26px, 4vw, 40px);
+  margin: 4px 0;
+}
+.training-sky p {
+  margin: 4px 0 8px;
+}
+.training-sky progress {
+  margin: 6px 0 0;
+}
+.training-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+.training-grid :is(button, a) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #e1d8f2;
+  background: white;
+  border-radius: 18px;
+  color: #332150;
+  font-size: 16px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.training-grid svg {
+  background: #eee5ff;
+  color: #6033a5;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border-radius: 14px;
+}
+.training-grid :nth-child(2) svg,
+.training-grid :nth-child(5) svg {
+  background: #ffefd2;
+  color: #914614;
+}
+.training-grid :nth-child(3) svg,
+.training-grid :nth-child(6) svg {
+  background: #d9f6ec;
+  color: #146957;
+}
+.training-grid small {
+  text-transform: none;
+  letter-spacing: normal;
+  display: block;
+  color: #554b68;
+  font-size: 14px;
+  font-weight: 400;
+  margin-top: 3px;
+}
+.training-grid button:disabled {
+  cursor: default;
+  background: #f6f3fa;
+}
+.training-grid :is(a, button:enabled):hover {
+  border-color: #7951ba;
+  box-shadow: 0 4px 16px #623fa01a;
+}
+@media (max-width: 940px) {
+  .training-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 580px) {
+  .training-grid {
+    gap: 8px;
+    margin: 12px 0;
+  }
+  .training-grid :is(a, button) {
+    padding: 12px;
+    flex-direction: column;
+    align-items: start;
+    gap: 6px;
+    font-size: 15px;
+  }
+  .training-grid svg {
+    width: 34px;
+    height: 34px;
+    padding: 7px;
+    border-radius: 10px;
+  }
+  .academy .training-sky {
+    padding: 16px;
+  }
+  .training-sky h1 {
+    max-width: 76%;
+  }
+}
+@media (max-width: 740px) {
+  .training-sky img {
+    max-width: 17%;
+    top: 12px;
+    right: 12px;
+  }
+  .training-sky p {
+    max-width: 82%;
+  }
+}

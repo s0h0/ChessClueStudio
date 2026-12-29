@@ -115,3 +115,7 @@ Record version, date, user-visible changes, fixes, known limitations and verific
 ## KI-Coach in Studio
 - Open KI-Coach from Studio or use #coach. Play White at three CPU levels or practise six tactical positions with optional hints. The current comment and one answer replace the previous messages.
 - The German tutor uses local rules and chess search. Dictation is optional and may use a browser speech service. No API account is needed. Leaving the coach resets its game.
+
+## Twelve-player rooms
+- All six room modes accept twelve people including the host. Larger groups get a scrollable roster, readiness count and compact progress. Open tabs from an earlier release should reload before joining.
+- Large snapshots travel in bounded pieces over WebRTC. Thirty-seat policy and protocol tests prepare future server-hosted classes. The public limit is twelve.

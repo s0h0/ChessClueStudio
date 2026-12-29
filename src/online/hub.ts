@@ -1,11 +1,15 @@
 import {
   Game,
   validProfile,
+  type RoomPolicy,
   type Profile,
   type Action,
   type Snapshot,
 } from "./game.ts";
 import { version } from "../pool/engine.ts";
+// Separate the room wire format from the exercise fingerprint. Pre-12 clients
+// cannot validate a ninth seat or reassemble large snapshots.
+export const roomVersion = "rooms-3/" + version;
 export const mismatch = "Andere Aufgabenversion. Bitte aktualisiert das Spiel.";
 export type Hello = {
   version: string;
@@ -18,7 +22,10 @@ export type Message = { error: string } | { state: Snapshot; id: string };
 export type Command = { action: Action; revision: number };
 export type Wire = { send: (m: Message) => void; close: () => void };
 export class Hub {
-  game = new Game();
+  readonly game: Game;
+  constructor(policy: RoomPolicy = "public") {
+    this.game = new Game(policy);
+  }
   private seats = new Map<string, { token: string; wire?: Wire }>();
   private previous = "";
   attach(h: Hello, w: Wire) {
@@ -29,7 +36,7 @@ export class Hub {
       !/^[-a-f0-9]{36}$/.test(h.token)
     )
       return;
-    if (h.version !== version) {
+    if (h.version !== roomVersion) {
       w.send({ error: mismatch });
       return;
     }
@@ -67,8 +74,9 @@ export class Hub {
       value = JSON.stringify(state);
     if (!force && this.previous === value) return;
     this.previous = value;
+    const present = new Set(state.players.map((p) => p.id));
     for (const [id, s] of this.seats) {
-      if (!state.players.some((p) => p.id === id)) {
+      if (!present.has(id)) {
         this.seats.delete(id);
         s.wire?.close();
         continue;

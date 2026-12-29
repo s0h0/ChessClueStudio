@@ -137,3 +137,7 @@ Card dimensions, manufacturer, artwork rights, authoritative dataset, print colo
 ## Studio coach
 - [x] Integrate the German practice board at #coach without passing editor data to the coach.
 - [ ] Check microphone, speech playback and comment pacing with learners on physical phones. Get trainer feedback on the six examples and transfer to new positions.
+
+## Group size
+- [x] Twelve public seats across six modes with reconnect, large result and capacity tests.
+- [ ] Before enabling 30 seats, run a managed WebSocket classroom pilot with physical devices, simultaneous answers and school-network reconnect tests.

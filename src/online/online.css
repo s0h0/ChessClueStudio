@@ -376,3 +376,39 @@
   min-height: 20px;
   margin: 0;
 }
+.online .roster.large-roster,
+.online .round-list {
+  max-height: min(28vh, 220px);
+  overflow-y: auto;
+  padding: 3px;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+}
+.online .roster.large-roster > div {
+  flex: 1 1 118px;
+  min-width: 0;
+}
+.online .roster.large-roster .self,
+.online .progress-strip .self {
+  order: -1;
+}
+.online .round-list {
+  font-size: 14px;
+}
+.online .round-list > div {
+  padding: 4px;
+  border-bottom: 1px solid #d6c9eb;
+}
+.online h2 .seat-summary {
+  display: block;
+  text-transform: none;
+  white-space: nowrap;
+  letter-spacing: normal;
+}
+.online .roster.progress-strip b {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.online .roster.progress-strip > div {
+  flex-basis: 144px;
+}

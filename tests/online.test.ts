@@ -1,5 +1,5 @@
 import { SQUARES } from "chess.js";
-import { accepts, version } from "../src/pool/engine";
+import { accepts } from "../src/pool/engine";
 import { describe, it, expect } from "vitest";
 import {
   Game,
@@ -18,7 +18,7 @@ import {
   type Settings,
   type Action,
 } from "../src/online/game";
-import { Hub, type Message } from "../src/online/hub";
+import { Hub, roomVersion as version, type Message } from "../src/online/hub";
 function wrong(game: Game) {
   const { e } = task(game.tasks[game.round]);
   return SQUARES.find((s) => !accepts(e, s))!;
@@ -147,7 +147,7 @@ describe("Online quiz", () => {
     const g = new Game();
     g.join("host", profile, 0);
     g.join("other", profile, 0);
-    expect(g.join("extra", profile, 0)).toBeTruthy();
+    expect(capacity("Klassisch")).toBe(12);
     const a: Action = {
       type: "settings",
       value: { ...defaults, mode: "Turnier" },
@@ -156,7 +156,7 @@ describe("Online quiz", () => {
     expect(g.settings.mode).toBe("Klassisch");
     g.act("host", a, 0, g.revision);
     for (let i = 2; i < capacity("Turnier"); i++) g.join(String(i), profile, 0);
-    expect(new Set(g.players.map((p) => p.name)).size).toBe(8);
+    expect(new Set(g.players.map((p) => p.name)).size).toBe(12);
     expect(g.join("last", profile, 0)).toBeTruthy();
   });
   it("shares ten different families in every topic", () => {

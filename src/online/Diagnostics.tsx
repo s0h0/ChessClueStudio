@@ -6,7 +6,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import { clearTrace, discarded, snapshot, subscribe, trace } from "./trace";
-import { version } from "../pool/engine";
+import { roomVersion as version } from "./hub";
 import { service } from "./transport";
 
 function environment() {

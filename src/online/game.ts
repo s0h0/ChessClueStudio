@@ -122,8 +122,14 @@ export type Snapshot = {
   notice: string;
   revision: number;
 };
-export function capacity(mode: Settings["mode"]) {
-  return mode === "Turnier" ? 8 : mode === "Team" ? 4 : 2;
+// The room authority selects a policy. Guests cannot set it through settings.
+export const seatLimits = { public: 12, classroom: 30 } as const;
+export type RoomPolicy = keyof typeof seatLimits;
+export function capacity(
+  _mode: Settings["mode"],
+  policy: RoomPolicy = "public",
+) {
+  return seatLimits[policy];
 }
 export const minimum = (mode: Settings["mode"]) => (mode === "Turnier" ? 3 : 2);
 export const rank = (s: Settings, p: Player) =>
@@ -170,6 +176,7 @@ export function teamRole(s: Snapshot, id: string) {
     : "defence";
 }
 export class Game {
+  constructor(private readonly policy: RoomPolicy = "public") {}
   players: Player[] = [];
   settings = { ...defaults };
   phase: Phase = "lobby";
@@ -204,7 +211,7 @@ export class Game {
     }
     if (this.active)
       return "Die Partie läuft schon. Warte auf die nächste Einladung.";
-    if (this.players.length >= capacity(this.settings.mode))
+    if (this.players.length >= capacity(this.settings.mode, this.policy))
       return "Der Raum ist voll.";
     if (!validProfile(p)) return "Wähle ein Bild und einen Namen.";
     let name = p.name;
@@ -352,7 +359,7 @@ export class Game {
           !Object.hasOwn(levels, v.level) ||
           ![5, 10].includes(v.count) ||
           ![0, 15, 30, 60].includes(v.seconds) ||
-          capacity(v.mode) < this.players.length
+          capacity(v.mode, this.policy) < this.players.length
         )
           return;
         const { mode, level, count, seconds } = v;

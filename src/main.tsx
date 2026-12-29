@@ -924,6 +924,11 @@ function App() {
           >
             Download rules · EN / DE
           </button>
+          <p>
+            <a href="./ChessClue-Regelkarte-A6.pdf">
+              Mini-Decks · Regelkarte A6 (DE)
+            </a>
+          </p>
           <h2>Layout · millimetres</h2>
           <div className="row">
             {(["width", "height", "safe", "bleed", "font"] as const).map(

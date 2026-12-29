@@ -1,5 +1,9 @@
 # Release notes
 
+## Regelkarte in A6
+
+Alle zehn Decks verwenden die [freigegebene A6-Regelkarte](public/ChessClue-Regelkarte-A6.pdf) mit sechs Schritten und fünf Spielmodi. Das [Druckmuster](public/Deck-01.pdf) beginnt mit der Beilage. Im [Sammelbogen](public/Regel-und-Fantasiekarten.pdf) gehört jedes Blatt zu einem Deck. Beidseitig in Originalgröße an der langen Kante drucken.
+
 ## Spielmodi auf der Rückseite
 
 Auf jeder Regelkarte stehen jetzt fünf Spielmodi mit Decknummer, Fantasiepunkt und Abschlusstest. Die sechs Schritte vorn bleiben gleich. [Druckbogen mit allen zehn Decks](public/Regel-und-Fantasiekarten.pdf#page=2)

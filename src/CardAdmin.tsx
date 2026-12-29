@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import { ArrowLeft, ChevronLeft, ChevronRight, ZoomIn, X } from "lucide-react";
+import { isA6 } from "./a6";
 import { face } from "./layout";
 import type { Project } from "./model";
 import { deckCards, studyCards } from "./order";
@@ -92,6 +93,9 @@ export function CardAdmin({
       </div>
       {card ? (
         <>
+          {isA6(card, lang) && (
+            <a href="./ChessClue-Regelkarte-A6.pdf">Regelkarte A6 · PDF</a>
+          )}
           <div className="review-pair">
             {["Vorderseite", "Rückseite"].map((side, i) => {
               const { svg, overflow } = face(

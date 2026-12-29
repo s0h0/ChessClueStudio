@@ -144,28 +144,15 @@ test("every mini-deck has a rules insert and its own middle illustration", async
     await expect(
       page.locator('svg:has([data-side="rules"])').first(),
     ).toHaveAccessibleDescription(
-      /letzten vier Karten für den Test beiseite[\s\S]*Mischt/,
+      /letzten vier Karten für den Abschlusstest beiseite[\s\S]*Mischt/,
     );
-    await expect(page.locator('[data-side="rules"]').last()).toContainText(
-      "Spielmodi · Deck " + String(n).padStart(2, "0"),
-    );
-    for (const mode of [
-      "Wettkampf",
-      "Teamspiel",
-      "Gemeinsam",
-      "Solo",
-      "Lernmodus",
-      "Fantasiekarte",
-      "Abschlusstest",
-    ])
-      await expect(
-        page
-          .locator('[data-side="rules"]')
-          .last()
-          .getByText(mode, { exact: true }),
-      ).toHaveCount(1);
-    await expect(page.locator('[data-side="rules"] [data-step]')).toHaveCount(
-      6,
+    await expect(
+      page.locator('[data-side="rules"][data-format="A6"] image'),
+    ).toHaveCount(2);
+    await expect(
+      page.locator('svg:has([data-side="rules"])').last(),
+    ).toHaveAccessibleDescription(
+      /Spielmodi[\s\S]*Wettkampf[\s\S]*Teamspiel[\s\S]*Gemeinsam[\s\S]*Solo[\s\S]*Lernmodus[\s\S]*Fantasiekarte[\s\S]*Abschlusstest/,
     );
     await expect(page.locator(".review-pair .warn")).toHaveCount(0);
     await goal.selectOption("Fantasiekarte");

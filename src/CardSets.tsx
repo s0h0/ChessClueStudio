@@ -17,6 +17,7 @@ export default function CardSets({ actions }: { actions: string[][] }) {
       </p>
       <p>
         <a href="./Mini-Decks.pdf">Konzept der Mini-Decks (PDF)</a> ·{" "}
+        <a href="./ChessClue-Regelkarte-A6.pdf">Regelkarte A6 (PDF)</a> ·{" "}
         <a href="./Deck-01.pdf">Deck 01 als Druckmuster (PDF)</a> ·{" "}
         <a href="./Regel-und-Fantasiekarten.pdf">
           Alle Regel- und Fantasiekarten (PDF)
@@ -24,8 +25,9 @@ export default function CardSets({ actions }: { actions: string[][] }) {
         · <a href="./Mini-Decks.pdf#page=9">Lernpass zum Zeichnen</a>
       </p>
       <p>
-        Jedes Deck beginnt mit einer Regelkarte. Die Fantasiekarte liegt mitten
-        im Spielstapel. Erzähle oder zeichne deine Idee für einen Punkt.
+        Jedes Deck enthält die gleiche A6-Regelkarte. Druckt beidseitig in
+        Originalgröße und wendet an der langen Kante. Die Fantasiekarte liegt
+        mitten im Spielstapel. Erzähle oder zeichne deine Idee für einen Punkt.
       </p>
       <section className="sets-package">
         <DeckProduct />

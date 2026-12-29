@@ -19,29 +19,29 @@ const pairs = execFileSync(
   ["public/Regel-und-Fantasiekarten.pdf", "-"],
   { encoding: "utf8" },
 ).split("\f");
-for (let i = 0; i < 10; i += 2) {
-  assert.equal(pairs[i].match(/Spielregeln/g)?.length, 2);
+for (let i = 0; i < 20; i += 2) {
   for (const step of [
-    "Deck wählen",
-    "Start vorbereiten",
-    "Reihum antworten",
-    "Lösung ansehen",
-    "Punkte sammeln",
-    "Gewinnen",
+    "Spielregeln",
+    "Wählt euer Deck",
+    "Bereitet die Runde vor",
+    "Jetzt bist du dran!",
+    "Dreht die Karte um",
+    "Sammelt Punkte",
+    "Wer gewinnt?",
+    "Fantasiekarte",
   ])
-    assert.equal(pairs[i].split(step).length, 3);
-  assert.equal(pairs[i].match(/Fantasiekarte/g)?.length, 2);
+    assert.ok(pairs[i].includes(step), step);
   for (const heading of [
-    "Spielmodi · Deck",
+    "Spielmodi",
     "Wettkampf",
     "Teamspiel",
     "Gemeinsam",
     "Solo",
     "Lernmodus",
     "Abschlusstest",
+    "Eine Idee von vielen",
   ])
-    assert.equal(pairs[i + 1].split(heading).length, 3);
-  assert.equal(pairs[i + 1].match(/Eine Idee von vielen/g)?.length, 2);
+    assert.ok(pairs[i + 1].includes(heading), heading);
 }
 assert.match(concept[8], /einmal 1 Punkt/);
 for (const [file, count, width, height] of [

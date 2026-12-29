@@ -122,3 +122,7 @@ Record version, date, user-visible changes, fixes, known limitations and verific
 
 ## WebRTC room recovery
 - Guests search for up to 90 seconds. A round trip checks the game channel before readiness. Foreground return accelerates recovery and silent seats trigger the existing pause. Reload older tabs before joining. Keep the host tab open.
+
+## An einem Gerät
+- Play with two to six people on a single device. Choose individual topics, five or ten rounds, free hints and a competition or team goal. Each handoff hides the next task. A rematch changes the starter.
+- Local matches run in memory. Reloading, leaving the page or using browser history can discard a match. No personal data is sent to the room service. The existing online modes are separate.

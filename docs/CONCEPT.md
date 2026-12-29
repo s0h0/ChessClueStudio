@@ -115,3 +115,6 @@ Auf beiden Geräten lässt sich das Raumprotokoll während des Beitritts öffnen
 ### Gruppengröße
 
 Alle sechs Raummodi unterstützen bis zu zwölf Personen einschließlich Spielleitung. Turnier startet ab drei, alle anderen Modi ab zwei. In großen Gruppen zeigt die Lobby die Anzahl der Bereiten. Auf dem Smartphone bleiben Brett und Aktionen erreichbar. Eine spätere Schulklasse mit 30 Plätzen ist als Testkonfiguration für einen zentral verwalteten Raum vorgesehen. Sie wird im öffentlichen Spiel nicht angeboten. Die Teilnahme bleibt ohne Konto.
+
+## Zusammen an einem Gerät
+Zwei bis sechs Personen reichen ein Smartphone oder Tablet weiter. Der Einstieg „An einem Gerät“ öffnet die Spielrunde ohne Raumcode. Große Namensfelder und Tierbilder helfen beim Wiedererkennen. Jede Person wählt ihr Thema. Der Wechselbildschirm zeigt nur den nächsten Namen, das Thema und den Rundenwert. Erst „Aufgabe zeigen“ öffnet die Karte. Eine Auswertung mit Lösung bleibt sichtbar, bis die Person das Gerät weitergibt. Nach gleichen Zugzahlen zeigt eine Rundentafel den Zwischenstand. Im Team ersetzt ein gemeinsames Ziel die Rangfolge. Kein Zeitdruck, keine Übermittlung der Züge, keine Änderung des Lernfortschritts.

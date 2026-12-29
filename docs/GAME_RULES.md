@@ -15,7 +15,7 @@ ChessClue differentiator: deck-relative 1–5 point scale across chess proficien
 Print short rules insert, points and deck identification on both card sides; no answer leakage. Maintain rules version, mode, rounds, deck assignment, hint policy, scoring and tie policy separately from exercise schema. Phase 1 print rules and cards only; digital rules engine later. Playtest mixed ages, club and solo; measure duration, clarity, score distributions and deck balance before finalizing.
 
 ## Action cards (approved concept; provisional rules)
-Optional separate action deck or marked inserts in question decks. Start with one action draw per player per five-round cycle; action draws do not replace scheduled question turns. If an insert is drawn, resolve it and draw a question. No stacking multipliers, no negative points or loss of earned cards. Discard after use.
+Only the complete set includes action cards, supplied as a separate optional deck. Individual decks contain no action cards. Start with one action draw per player per five-round cycle; action draws do not replace scheduled question turns. If an insert is drawn, resolve it and draw a question. No stacking multipliers, no negative points or loss of earned cards. Discard after use.
 - Double points: place the action card sideways in the solved pile as a visible reminder; double the next correctly answered own question, then discard. Expires at game end.
 - Extra draw: one bonus question from own deck; no recursive action draws.
 - Challenge next player: attempt the next player's drawn question after their attempt, without taking away their points; award bonus only if they missed it and the challenger answers correctly. Keep optional for mixed levels.

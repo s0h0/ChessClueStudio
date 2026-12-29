@@ -277,6 +277,16 @@
                 "coordinates": {
                   "type": "boolean"
                 },
+                "inverted": {
+                  "type": "boolean"
+                },
+                "label": {
+                  "type": "string",
+                  "enum": [
+                    "A",
+                    "B"
+                  ]
+                },
                 "rule": {
                   "type": "string"
                 },
@@ -292,6 +302,14 @@
                   "items": {
                     "type": "object",
                     "properties": {
+                      "letter": {
+                        "type": "string",
+                        "enum": [
+                          "A",
+                          "B",
+                          "C"
+                        ]
+                      },
                       "from": {
                         "type": "string",
                         "pattern": "^[a-h][1-8]$"
@@ -375,6 +393,16 @@
                 "coordinates": {
                   "type": "boolean"
                 },
+                "inverted": {
+                  "type": "boolean"
+                },
+                "label": {
+                  "type": "string",
+                  "enum": [
+                    "A",
+                    "B"
+                  ]
+                },
                 "rule": {
                   "type": "string"
                 },
@@ -390,6 +418,14 @@
                   "items": {
                     "type": "object",
                     "properties": {
+                      "letter": {
+                        "type": "string",
+                        "enum": [
+                          "A",
+                          "B",
+                          "C"
+                        ]
+                      },
                       "from": {
                         "type": "string",
                         "pattern": "^[a-h][1-8]$"

@@ -21,13 +21,13 @@
         }
       ],
       "question": {
-        "de": "Ist das Feld im blauen Kreis hell oder dunkel?"
+        "de": "Schau in den blauen Kreis. Ist das Feld hell oder dunkel?"
       },
       "answer": {
-        "de": "[solution|Hell.]"
+        "de": "[correct|Hell.]"
       },
       "explanation": {
-        "de": "Die vier Felder direkt daneben sind dunkel."
+        "de": "Links, rechts, darüber und darunter siehst du dunkle Felder."
       },
       "hints": [],
       "visible": 0,
@@ -90,13 +90,13 @@
         }
       ],
       "question": {
-        "de": "Tippe auf das Feld direkt rechts vom Kreis."
+        "de": "Zeig auf das Feld gleich rechts neben dem Kreis."
       },
       "answer": {
-        "de": "[solution|Das dunkle Feld rechts daneben.]"
+        "de": "[correct|Das dunkle Feld rechts daneben.]"
       },
       "explanation": {
-        "de": "Bleib auf gleicher Höhe."
+        "de": "Bleib auf derselben Höhe."
       },
       "hints": [],
       "visible": 0,
@@ -165,13 +165,13 @@
         }
       ],
       "question": {
-        "de": "Wie viele Felder sind blau gepunktet?"
+        "de": "Wie viele Felder haben einen blauen Rand?"
       },
       "answer": {
-        "de": "[solution|Acht Felder.]"
+        "de": "[correct|Acht.]"
       },
       "explanation": {
-        "de": "Zähle beide Ecken mit."
+        "de": "Du hast eine ganze Reihe gezählt!"
       },
       "hints": [],
       "visible": 0,
@@ -305,7 +305,7 @@
     },
     {
       "id": "M01-mini-004",
-      "kind": "knowledge",
+      "kind": "choice",
       "module": "M01",
       "objective": "Hell und dunkel",
       "prerequisites": "",
@@ -320,17 +320,32 @@
         }
       ],
       "question": {
-        "de": "Lege einen Stein auf ein helles Feld. Schiebe ihn ein Feld zur Seite. Was ändert sich?"
+        "de": "Leg einen Stein auf ein helles Feld. Schieb ihn ein Feld zur Seite. Wo steht er jetzt?"
       },
       "answer": {
-        "de": "[solution|Die Farbe wechselt zu dunkel.]"
+        "de": "[correct|B · Auf einem dunklen Feld.]"
       },
       "explanation": {
-        "de": "Das klappt auch in der anderen Richtung, solange du auf dem Brett bleibst."
+        "de": "Bei jedem Schritt zur Seite wechselt die Farbe."
       },
       "hints": [],
       "visible": 0,
-      "options": [],
+      "options": [
+        {
+          "id": "A",
+          "correct": false,
+          "text": {
+            "de": "Auf einem hellen Feld"
+          }
+        },
+        {
+          "id": "B",
+          "correct": true,
+          "text": {
+            "de": "Auf einem dunklen Feld"
+          }
+        }
+      ],
       "front": [],
       "back": [],
       "source": "https://handbook.fide.com/chapter/E012023",
@@ -357,13 +372,13 @@
         }
       ],
       "question": {
-        "de": "Wo ist die Ecke rechts unten?"
+        "de": "Welches Brett liegt richtig, A oder B?"
       },
       "answer": {
-        "de": "[solution|Hier gehört beim Spielen das helle Eckfeld hin.]"
+        "de": "[correct|B · Rechts unten ist das Eckfeld hell.]"
       },
       "explanation": {
-        "de": "Prüfe die Ecke an deiner rechten Hand."
+        "de": "Schau zum Vergleich bei A nach. Dort ist es dunkel."
       },
       "hints": [],
       "visible": 0,
@@ -375,7 +390,18 @@
           "orientation": "white",
           "coordinates": false,
           "rule": "Brett ausrichten",
-          "marks": []
+          "marks": [],
+          "label": "A",
+          "inverted": true
+        },
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Brett ausrichten",
+          "marks": [],
+          "label": "B"
         }
       ],
       "back": [
@@ -385,14 +411,25 @@
           "orientation": "white",
           "coordinates": false,
           "rule": "Brett ausrichten",
+          "marks": [],
+          "label": "A",
+          "inverted": true
+        },
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Brett ausrichten",
           "marks": [
             {
-              "from": "h1",
               "shape": "square",
               "role": "correct",
-              "stage": 0
+              "stage": 0,
+              "from": "h1"
             }
-          ]
+          ],
+          "label": "B"
         }
       ],
       "source": "ChessClue · M01 · Zeige",
@@ -404,7 +441,7 @@
     },
     {
       "id": "M01-mini-006",
-      "kind": "knowledge",
+      "kind": "choice",
       "module": "M01",
       "objective": "Brett ausrichten",
       "prerequisites": "",
@@ -419,17 +456,32 @@
         }
       ],
       "question": {
-        "de": "Drehe dein Brett so, dass es richtig liegt."
+        "de": "Richte dein Brett aus. Welche Farbe muss die Ecke links unten haben?"
       },
       "answer": {
-        "de": "[solution|Das Feld an deiner rechten Hand ist unten hell.]"
+        "de": "[correct|A · Dunkel.]"
       },
       "explanation": {
-        "de": "Prüfe nur diese Ecke."
+        "de": "Schau auch rechts unten nach. Dort muss das Feld hell sein."
       },
       "hints": [],
       "visible": 0,
-      "options": [],
+      "options": [
+        {
+          "id": "A",
+          "correct": true,
+          "text": {
+            "de": "Dunkel"
+          }
+        },
+        {
+          "id": "B",
+          "correct": false,
+          "text": {
+            "de": "Hell"
+          }
+        }
+      ],
       "front": [],
       "back": [],
       "source": "https://handbook.fide.com/chapter/E012023",
@@ -441,7 +493,7 @@
     },
     {
       "id": "M01-mini-007",
-      "kind": "knowledge",
+      "kind": "choice",
       "module": "M01",
       "objective": "Brett ausrichten",
       "prerequisites": "",
@@ -456,17 +508,39 @@
         }
       ],
       "question": {
-        "de": "Rechts unten liegt ein dunkles Feld. Hilft eine halbe Drehung?"
+        "de": "Rechts unten ist es dunkel. Wie weit musst du das Brett drehen?"
       },
       "answer": {
-        "de": "[solution|Nein.]"
+        "de": "[correct|C · Eine Viertelrunde.]"
       },
       "explanation": {
-        "de": "Auch die Ecke gegenüber ist dunkel. Drehe das Brett um eine Vierteldrehung."
+        "de": "Bei einer halben Runde landet wieder eine dunkle Ecke rechts unten."
       },
       "hints": [],
       "visible": 0,
-      "options": [],
+      "options": [
+        {
+          "id": "A",
+          "correct": false,
+          "text": {
+            "de": "Eine halbe Runde"
+          }
+        },
+        {
+          "id": "B",
+          "correct": false,
+          "text": {
+            "de": "Eine ganze Runde"
+          }
+        },
+        {
+          "id": "C",
+          "correct": true,
+          "text": {
+            "de": "Eine Viertelrunde"
+          }
+        }
+      ],
       "front": [],
       "back": [],
       "source": "https://handbook.fide.com/chapter/E012023",
@@ -478,7 +552,7 @@
     },
     {
       "id": "M01-mini-008",
-      "kind": "knowledge",
+      "kind": "choice",
       "module": "M01",
       "objective": "Brett ausrichten",
       "prerequisites": "",
@@ -493,17 +567,39 @@
         }
       ],
       "question": {
-        "de": "Eine Person dreht das Brett, die andere prüft es. Was sagt ihr zur Kontrolle?"
+        "de": "Setzt euch gegenüber. Das Brett liegt richtig. Wer sieht rechts unten ein helles Feld?"
       },
       "answer": {
-        "de": "[solution|„Rechts unten hell!“ Beide prüfen das von ihrem eigenen Platz aus.]"
+        "de": "[correct|B · Ihr beide.]"
       },
       "explanation": {
-        "de": "Die Regel gilt für beide Seiten."
+        "de": "Die beiden hellen Ecken liegen einander gegenüber."
       },
       "hints": [],
       "visible": 0,
-      "options": [],
+      "options": [
+        {
+          "id": "A",
+          "correct": false,
+          "text": {
+            "de": "Nur du"
+          }
+        },
+        {
+          "id": "B",
+          "correct": true,
+          "text": {
+            "de": "Ihr beide"
+          }
+        },
+        {
+          "id": "C",
+          "correct": false,
+          "text": {
+            "de": "Nur dein Gegenüber"
+          }
+        }
+      ],
       "front": [],
       "back": [],
       "source": "https://handbook.fide.com/chapter/E012023",
@@ -530,13 +626,13 @@
         }
       ],
       "question": {
-        "de": "Zeige das Feld direkt über dem Kreis."
+        "de": "Zeig auf das Feld direkt über dem Kreis."
       },
       "answer": {
-        "de": "[solution|Ein Feld nach oben.]"
+        "de": "[correct|Das helle Feld direkt darüber.]"
       },
       "explanation": {
-        "de": "Der Kreis ist der Start."
+        "de": "Es berührt den oberen Rand des Startfelds."
       },
       "hints": [],
       "visible": 0,
@@ -613,13 +709,13 @@
         }
       ],
       "question": {
-        "de": "Gehe zwei Felder nach unten. Wo landest du?"
+        "de": "Starte im Kreis und geh zwei Felder nach unten. Zeig, wo du ankommst."
       },
       "answer": {
-        "de": "[solution|Zähle erst das Feld unter dem Kreis.]"
+        "de": "[correct|Auf dem hellen Feld im grünen Rahmen.]"
       },
       "explanation": {
-        "de": "Dann geh noch ein Feld weiter."
+        "de": "Dazwischen liegt ein dunkles Feld."
       },
       "hints": [],
       "visible": 0,
@@ -696,13 +792,13 @@
         }
       ],
       "question": {
-        "de": "Welcher gestrichelte Ring liegt links vom Kreis?"
+        "de": "Berühre den Ring links vom Kreis. Bleib dabei auf derselben Höhe."
       },
       "answer": {
-        "de": "[solution|Der Ring auf der linken Seite.]"
+        "de": "[correct|Der linke Ring.]"
       },
       "explanation": {
-        "de": "Dein Finger bleibt auf derselben Höhe."
+        "de": "Er liegt nur ein Feld vom Kreis entfernt."
       },
       "hints": [],
       "visible": 0,
@@ -797,13 +893,13 @@
         }
       ],
       "question": {
-        "de": "Starte im Kreis. Jemand sagt „rechts, rechts, hoch“. Zeige das Ziel."
+        "de": "Schaut von derselben Seite aufs Brett. Starte im Kreis. Dein Partner sagt „rechts, rechts, hoch“. Wo landest du?"
       },
       "answer": {
-        "de": "[solution|Zwei Felder nach rechts, eines hoch.]"
+        "de": "[correct|Auf dem dunklen Feld im grünen Rahmen.]"
       },
       "explanation": {
-        "de": "Wechselt jetzt die Rollen."
+        "de": "Tauscht die Rollen und findet den Rückweg!"
       },
       "hints": [],
       "visible": 0,
@@ -887,13 +983,13 @@
         }
       ],
       "question": {
-        "de": "Welcher Pfeil zeigt nach oben, der blaue oder der orangefarbene?"
+        "de": "Auf einer Linie liegen die Felder übereinander. Welcher Pfeil folgt einer Linie?"
       },
       "answer": {
-        "de": "[solution|Der blaue, durchgezogene Pfeil.]"
+        "de": "[correct|Der blaue.]"
       },
       "explanation": {
-        "de": "Die Felder übereinander bilden eine Linie."
+        "de": "Er führt von unten bis ganz nach oben."
       },
       "hints": [],
       "visible": 0,
@@ -972,13 +1068,13 @@
         }
       ],
       "question": {
-        "de": "Welcher Pfeil zeigt eine Reihe?"
+        "de": "Auf einer Reihe liegen die Felder nebeneinander. Welcher Pfeil folgt einer Reihe?"
       },
       "answer": {
-        "de": "[solution|Der orangefarbene, gestrichelte Pfeil.]"
+        "de": "[correct|Der orangefarbene.]"
       },
       "explanation": {
-        "de": "Die Felder liegen nebeneinander."
+        "de": "Er führt von links nach rechts."
       },
       "hints": [],
       "visible": 0,
@@ -1057,13 +1153,13 @@
         }
       ],
       "question": {
-        "de": "Welcher Ring liegt auf derselben Linie wie der Kreis?"
+        "de": "Welcher Ring liegt mit dem blauen Kreis auf einer Linie?"
       },
       "answer": {
-        "de": "[solution|Der obere Ring.]"
+        "de": "[correct|Der obere.]"
       },
       "explanation": {
-        "de": "Gehe gerade nach oben."
+        "de": "Zum anderen Ring kommst du auf derselben Reihe."
       },
       "hints": [],
       "visible": 0,
@@ -1158,13 +1254,13 @@
         }
       ],
       "question": {
-        "de": "Fahre mit einem Finger eine ganze Reihe entlang."
+        "de": "Such dir eine Reihe aus. Fahr mit dem Finger von einem Brettrand zum anderen."
       },
       "answer": {
-        "de": "[solution|Von links nach rechts oder umgekehrt.]"
+        "de": "[correct|Vom linken zum rechten Rand oder umgekehrt.]"
       },
       "explanation": {
-        "de": "Bleibe dabei auf derselben Höhe."
+        "de": "Das Bild zeigt eine der acht Reihen."
       },
       "hints": [],
       "visible": 0,
@@ -1222,13 +1318,13 @@
         }
       ],
       "question": {
-        "de": "Welcher Pfeil verläuft schräg?"
+        "de": "Welcher Pfeil verläuft auf einer Diagonale?"
       },
       "answer": {
-        "de": "[solution|Der blaue Pfeil.]"
+        "de": "[correct|C · Der graue Pfeil.]"
       },
       "explanation": {
-        "de": "So ein Weg heißt Diagonale. Die Felder berühren sich an den Ecken."
+        "de": "Er läuft schräg nach rechts oben. Die Felder berühren sich nur an den Ecken."
       },
       "hints": [],
       "visible": 0,
@@ -1242,18 +1338,28 @@
           "rule": "Diagonalen",
           "marks": [
             {
-              "from": "b2",
-              "to": "f6",
               "shape": "arrow",
+              "stage": 0,
               "role": "focus",
-              "stage": 0
+              "to": "b7",
+              "from": "b2",
+              "letter": "A"
             },
             {
-              "from": "b7",
-              "to": "g7",
               "shape": "arrow",
+              "stage": 0,
               "role": "candidate",
-              "stage": 0
+              "to": "h2",
+              "from": "d2",
+              "letter": "B"
+            },
+            {
+              "shape": "arrow",
+              "stage": 0,
+              "role": "neutral",
+              "to": "g7",
+              "from": "c3",
+              "letter": "C"
             }
           ]
         }
@@ -1267,18 +1373,28 @@
           "rule": "Diagonalen",
           "marks": [
             {
-              "from": "b2",
-              "to": "f6",
               "shape": "arrow",
+              "stage": 0,
               "role": "focus",
-              "stage": 0
+              "to": "b7",
+              "from": "b2",
+              "letter": "A"
             },
             {
-              "from": "b7",
-              "to": "g7",
               "shape": "arrow",
+              "stage": 0,
               "role": "candidate",
-              "stage": 0
+              "to": "h2",
+              "from": "d2",
+              "letter": "B"
+            },
+            {
+              "shape": "arrow",
+              "stage": 0,
+              "role": "neutral",
+              "to": "g7",
+              "from": "c3",
+              "letter": "C"
             }
           ]
         }
@@ -1307,13 +1423,13 @@
         }
       ],
       "question": {
-        "de": "Welcher Ring liegt schräg neben dem Kreis?"
+        "de": "Welcher Ring liegt diagonal direkt neben dem Kreis?"
       },
       "answer": {
-        "de": "[solution|Rechts oben.]"
+        "de": "[correct|Der Ring rechts oben.]"
       },
       "explanation": {
-        "de": "Die Felder teilen sich nur eine Ecke."
+        "de": "Die beiden Felder berühren sich nur an einer Ecke."
       },
       "hints": [],
       "visible": 0,
@@ -1408,10 +1524,10 @@
         }
       ],
       "question": {
-        "de": "Welche Farbe haben alle umrandeten Felder?"
+        "de": "Schau dir die umrandeten Felder an. Welche Farbe hat das nächste Feld auf derselben Diagonale nach rechts oben?"
       },
       "answer": {
-        "de": "[solution|Sie sind dunkel.]"
+        "de": "[correct|Dunkel.]"
       },
       "explanation": {
         "de": "Auf einer Diagonale bleibt die Farbe gleich."
@@ -1486,6 +1602,12 @@
               "shape": "square",
               "role": "focus",
               "stage": 0
+            },
+            {
+              "shape": "square",
+              "role": "correct",
+              "stage": 0,
+              "from": "e5"
             }
           ],
           "counting": "fields"
@@ -1515,13 +1637,13 @@
         }
       ],
       "question": {
-        "de": "Fahre vom Kreis schräg nach rechts unten bis zum Rand."
+        "de": "Folge der Diagonale vom Kreis nach rechts unten bis zum Rand. Wie viele Schritte brauchst du?"
       },
       "answer": {
-        "de": "[solution|Du erreichst den unteren Rand.]"
+        "de": "[correct|Drei Schritte.]"
       },
       "explanation": {
-        "de": "Jeder Schritt geht gleich weit zur Seite und nach unten."
+        "de": "Dann erreichst du die unterste Reihe."
       },
       "hints": [],
       "visible": 0,
@@ -1598,13 +1720,13 @@
         }
       ],
       "question": {
-        "de": "Welcher Buchstabe steht unter der blauen Linie?"
+        "de": "Wie heißt die blau markierte Linie?"
       },
       "answer": {
-        "de": "[solution|c.]"
+        "de": "[correct|Die c-Linie.]"
       },
       "explanation": {
-        "de": "Der Buchstabe gilt für die ganze Linie."
+        "de": "Unten am Rand findest du das c."
       },
       "hints": [],
       "visible": 0,
@@ -1669,13 +1791,13 @@
         }
       ],
       "question": {
-        "de": "Welche Zahl steht links neben der markierten Reihe?"
+        "de": "Welche Reihe zeigt der Pfeil?"
       },
       "answer": {
-        "de": "[solution|5.]"
+        "de": "[correct|Die fünfte Reihe.]"
       },
       "explanation": {
-        "de": "Die Zahl gilt für die ganze Reihe."
+        "de": "Links am Rand steht die 5."
       },
       "hints": [],
       "visible": 0,
@@ -1740,13 +1862,13 @@
         }
       ],
       "question": {
-        "de": "Folge beiden Pfeilen. Wie heißt das Feld am Treffpunkt?"
+        "de": "Wo treffen sich die Pfeile? Nenn das Feld."
       },
       "answer": {
-        "de": "[solution|c5.]"
+        "de": "[correct|Auf c5.]"
       },
       "explanation": {
-        "de": "Nenne zuerst den Buchstaben und dann die Zahl."
+        "de": "Lies zuerst den Buchstaben der Linie, dann die Zahl der Reihe."
       },
       "hints": [],
       "visible": 0,
@@ -1831,13 +1953,13 @@
         }
       ],
       "question": {
-        "de": "Auf e4 liegt dein Schatz. Wo gräbst du?"
+        "de": "Dein Schatz liegt auf der e-Linie in der vierten Reihe. Wie heißt sein Versteck?"
       },
       "answer": {
-        "de": "[solution|Auf e4.]"
+        "de": "[correct|e4.]"
       },
       "explanation": {
-        "de": "Folge der e-Linie bis zur vierten Reihe."
+        "de": "Dort treffen sich die e-Linie und die vierte Reihe."
       },
       "hints": [],
       "visible": 0,
@@ -1907,37 +2029,37 @@
         }
       ],
       "question": {
-        "de": "Was gehört beim Schach rechts unten hin?"
+        "de": "Welche beiden Ecken sind auf einem richtig ausgerichteten Brett hell?"
       },
       "answer": {
-        "de": "[solution|A · Ein helles Feld]"
+        "de": "[correct|B · Rechts unten und links oben.]"
       },
       "explanation": {
-        "de": "Ein helles Feld. Das ist euer Startzeichen."
+        "de": "Die beiden Ecken verbindet eine helle Diagonale."
       },
       "hints": [],
       "visible": 0,
       "options": [
         {
           "id": "A",
+          "correct": false,
           "text": {
-            "de": "Ein helles Feld"
-          },
-          "correct": true
+            "de": "Beide unteren"
+          }
         },
         {
           "id": "B",
+          "correct": true,
           "text": {
-            "de": "Ein Käsebrot"
-          },
-          "correct": false
+            "de": "Rechts unten und links oben"
+          }
         },
         {
           "id": "C",
+          "correct": false,
           "text": {
-            "de": "Ein winziger Parkplatz"
-          },
-          "correct": false
+            "de": "Links unten und rechts oben"
+          }
         }
       ],
       "front": [],
@@ -1966,37 +2088,37 @@
         }
       ],
       "question": {
-        "de": "Wie heißt ein schräger Weg über das Brett?"
+        "de": "Du gehst von b2 über c3 nach d4. Welchem Weg folgst du?"
       },
       "answer": {
-        "de": "[solution|B · Diagonale]"
+        "de": "[correct|A · Einer Diagonale.]"
       },
       "explanation": {
-        "de": "Diagonale. Die Felder berühren sich an den Ecken."
+        "de": "Bei jedem Schritt gehst du ein Feld nach rechts und eins nach oben."
       },
       "hints": [],
       "visible": 0,
       "options": [
         {
           "id": "A",
+          "correct": true,
           "text": {
-            "de": "Rutschbanane"
-          },
-          "correct": false
+            "de": "Einer Diagonale"
+          }
         },
         {
           "id": "B",
+          "correct": false,
           "text": {
-            "de": "Diagonale"
-          },
-          "correct": true
+            "de": "Einer Reihe"
+          }
         },
         {
           "id": "C",
+          "correct": false,
           "text": {
-            "de": "Schachspaghetti"
-          },
-          "correct": false
+            "de": "Einer Linie"
+          }
         }
       ],
       "front": [],
@@ -2010,7 +2132,7 @@
     },
     {
       "id": "M01-mini-027",
-      "kind": "knowledge",
+      "kind": "choice",
       "module": "M01",
       "objective": "Spaß und Wissen",
       "prerequisites": "",
@@ -2025,17 +2147,39 @@
         }
       ],
       "question": {
-        "de": "Wie viele Felder hat ein Schachbrett insgesamt?"
+        "de": "Wie viele Felder hat ein Schachbrett?"
       },
       "answer": {
-        "de": "[solution|64.]"
+        "de": "[correct|C · 64 Felder.]"
       },
       "explanation": {
         "de": "Acht Reihen mit je acht Feldern ergeben 64."
       },
       "hints": [],
       "visible": 0,
-      "options": [],
+      "options": [
+        {
+          "id": "A",
+          "correct": false,
+          "text": {
+            "de": "16 Felder"
+          }
+        },
+        {
+          "id": "B",
+          "correct": false,
+          "text": {
+            "de": "32 Felder"
+          }
+        },
+        {
+          "id": "C",
+          "correct": true,
+          "text": {
+            "de": "64 Felder"
+          }
+        }
+      ],
       "front": [],
       "back": [],
       "source": "https://handbook.fide.com/chapter/E012023",
@@ -2047,7 +2191,7 @@
     },
     {
       "id": "M01-mini-028",
-      "kind": "knowledge",
+      "kind": "choice",
       "module": "M01",
       "objective": "Spaß und Wissen",
       "prerequisites": "",
@@ -2062,17 +2206,39 @@
         }
       ],
       "question": {
-        "de": "In welchem heutigen Land liegen vermutlich die Wurzeln des Schachs?"
+        "de": "Wo spielte man vermutlich Chaturanga, einen Vorläufer des Schachs?"
       },
       "answer": {
-        "de": "[solution|In Indien.]"
+        "de": "[correct|A · Im heutigen Indien.]"
       },
       "explanation": {
-        "de": "Dort wurde vor langer Zeit ein Vorläufer namens Chaturanga gespielt. Das Spiel veränderte sich auf seiner Reise."
+        "de": "Auf dem Weg in andere Länder veränderten sich die Spielregeln."
       },
       "hints": [],
       "visible": 0,
-      "options": [],
+      "options": [
+        {
+          "id": "A",
+          "correct": true,
+          "text": {
+            "de": "Im heutigen Indien"
+          }
+        },
+        {
+          "id": "B",
+          "correct": false,
+          "text": {
+            "de": "Im heutigen Italien"
+          }
+        },
+        {
+          "id": "C",
+          "correct": false,
+          "text": {
+            "de": "Im heutigen Schweden"
+          }
+        }
+      ],
       "front": [],
       "back": [],
       "source": "https://www.britannica.com/topic/chess/History",
@@ -2099,13 +2265,13 @@
         }
       ],
       "question": {
-        "de": "Zeige das helle Eckfeld unten."
+        "de": "Welches Brett liegt richtig, A oder B?"
       },
       "answer": {
-        "de": "[solution|Rechts unten.]"
+        "de": "[correct|A · Das Brett links.]"
       },
       "explanation": {
-        "de": "So ist das Brett richtig ausgerichtet."
+        "de": "Rechts unten ist das Eckfeld hell."
       },
       "hints": [],
       "visible": 0,
@@ -2117,7 +2283,18 @@
           "orientation": "white",
           "coordinates": false,
           "rule": "Abschluss",
-          "marks": []
+          "marks": [],
+          "label": "A"
+        },
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Abschluss",
+          "marks": [],
+          "label": "B",
+          "inverted": true
         }
       ],
       "back": [
@@ -2129,12 +2306,23 @@
           "rule": "Abschluss",
           "marks": [
             {
-              "from": "h1",
               "shape": "square",
               "role": "correct",
-              "stage": 0
+              "stage": 0,
+              "from": "h1"
             }
-          ]
+          ],
+          "label": "A"
+        },
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Abschluss",
+          "marks": [],
+          "label": "B",
+          "inverted": true
         }
       ],
       "source": "ChessClue · M01 · Zeige",
@@ -2164,10 +2352,10 @@
         "de": "Bilden die markierten Felder eine Reihe oder eine Linie?"
       },
       "answer": {
-        "de": "[solution|Eine Linie.]"
+        "de": "[correct|Eine Linie.]"
       },
       "explanation": {
-        "de": "Sie liegen übereinander."
+        "de": "Alle acht Felder liegen übereinander."
       },
       "hints": [],
       "visible": 0,
@@ -2319,10 +2507,10 @@
         "de": "Wie heißt das Feld im Kreis?"
       },
       "answer": {
-        "de": "[solution|b6.]"
+        "de": "[correct|b6.]"
       },
       "explanation": {
-        "de": "Unten steht b, links die 6."
+        "de": "Es liegt auf der b-Linie in der sechsten Reihe."
       },
       "hints": [],
       "visible": 0,
@@ -2385,13 +2573,13 @@
         }
       ],
       "question": {
-        "de": "Deine Schatzkarte zeigt g3. Finde das Feld."
+        "de": "Versteck einen Spielstein auf g3."
       },
       "answer": {
-        "de": "[solution|g3.]"
+        "de": "[correct|Auf g3.]"
       },
       "explanation": {
-        "de": "Folge g bis zur dritten Reihe."
+        "de": "Folge der g-Linie bis zur dritten Reihe. Dort siehst du den grünen Rahmen."
       },
       "hints": [],
       "visible": 0,

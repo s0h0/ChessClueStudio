@@ -10,6 +10,8 @@ Ein Mini-Deck vermittelt genau ein Lernziel. Jedes Deck kann einzeln oder als Te
 
 Jede Schachtel enthält 32, 40 oder 48 Aufgaben und vier Zusatzkarten. Zwei erklären Ziel, Material und Spiel. Dazu kommen Lernpass und Urkunde. Insgesamt sind es 408 Aufgaben, 40 Zusatzkarten und 896 gestaltete Seiten. Eine gemeinsame Farblegende gehört als Beileger in jede Schachtel.
 
+Actioncards liegen ausschließlich dem Komplettset als eigener Stapel bei. Die vier Zusatzkarten jedes Einzeldecks bleiben davon unberührt.
+
 ### Gestaltung
 
 Nur Vollfarbe. Schwarz-Weiß und Graustufen werden nicht unterstützt. Violett und Creme prägen die Serie. Das Farbband ordnet das Deck zu. Symbole, Linienarten und Wörter ergänzen die Farben. Empfohlen sind matte, blickdichte Karten mit abgerundeten Ecken.
@@ -20,11 +22,11 @@ Vorne stehen Kennung, Thema, Aktionswort, Punkte oder Testzeichen und ein kurzer
 
 ### Vom Entdecken zum Anwenden
 
-Jedes Unterthema hat vier Aufgaben. Kinder zeigen Felder, bauen Stellungen nach, merken sich Figuren, suchen Fehler, verfolgen Wege oder spielen im Wechsel. Pro Deck folgen zwei Auswahlfragen mit je drei Möglichkeiten, zwei Fragen zum Schachwissen und vier Testaufgaben. Spaß und Wissen zählen zur Übung.
+Jedes Unterthema hat vier Aufgaben. Kinder zeigen Felder, bauen Stellungen nach, merken sich Figuren, suchen Fehler, verfolgen Wege oder spielen im Wechsel. Es folgen zwei Quizfragen mit je drei Möglichkeiten, zwei Fragen zum Schachwissen und vier Testaufgaben. Jede Frage ohne Diagramm hat Antwortmöglichkeiten, auch außerhalb des Quiz. Bei Bildfragen können Kinder zwischen zwei Brettern oder drei unterschiedlich gefärbten und gezeichneten Pfeilen wählen. Jedes Deck bekommt eine offene Fantasiefrage mit passendem Diagramm, etwa auf dem Lernpass. Sie bleibt ohne Wertung. Siehe [Redaktionsvorgaben](../CONCEPT.md#redaktion-der-mini-decks). Spaß und Wissen zählen zur Übung.
 
 ### Druckmuster
 
-Die Leseproben zeigen vier Karten je A4-Seite. Doppelseitig in Farbe bei 100 % an der langen Kante wenden. Die Rückseiten sind paarweise vertauscht. Das Muster dient der Redaktion. Beschnitt, Register und Farbproof mit der Druckerei abstimmen.
+Das [Druckmuster für Deck 01](../../public/Deck-01.pdf) und der [Lernpass auf Seite 9 des Konzepts](../../public/Mini-Decks.pdf) sind für die Redaktion bestimmt. Die Leseproben zeigen vier Karten je A4-Seite. Doppelseitig in Farbe bei 100 % an der langen Kante wenden. Die Rückseiten sind paarweise vertauscht. Das Muster dient der Redaktion. Beschnitt, Register und Farbproof mit der Druckerei abstimmen.
 
 ## Zehn Lernziele und Unterthemen
 
@@ -276,8 +278,8 @@ Weiß ist unten. Teilbilder ohne beide Könige zeigen nur die dargestellte Aufga
 - **→ ↱ Violetter Pfeil** (#7833bf) · So verläuft der Lösungsweg. Ein Knick zeigt einen Springersprung.
 - **⇢ Roter Strichpfeil** (#bf2746) · Diese Figur greift an oder droht.
 - **→ Türkiser Pfeil** (#007775) · Diese Figur deckt oder schützt.
-- **→ Grauer Pfeil** (#50586b) · Ein Vorschlag zum Prüfen.
-- **☑ Grüner Rahmen mit Haken** (#087044) · Gesuchtes Feld oder richtige Auswahl. Bei Fehlerjagd ist hier der Fehler. Grün im Text zeigt die Antwort.
+- **→ Grauer Pfeil** · Ein Vorschlag zum Prüfen. Beim Vergleich dreier Wege ist C grau und gepunktet.
+- **☑ Grüner Rahmen mit Haken** (#087044) · Gesuchtes Feld oder richtige Auswahl. Bei Fehlerjagd ist hier der Fehler. Die richtige Antwort steht auf der Rückseite immer in Grün.
 - **★ Sterne** (#815400) · Übungspunkte für eine selbst gelöste Karte. Die Zahl sagt nichts über die Schwierigkeit.
 - **◆ Abschluss** (#39226b) · Eine Testkarte. Vier Karten ergeben einen Test.
 - **♚ ♛ ♜ ♝ ♞ ♟ Figuren** (#201639) · König, Dame, Turm, Läufer, Springer, Bauer. Helle Figuren spielen Weiß.

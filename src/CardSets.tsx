@@ -15,6 +15,11 @@ export default function CardSets({ actions }: { actions: string[][] }) {
         mit den Aktionskarten. Die Serie ist in Planung und noch nicht
         bestellbar.
       </p>
+      <p>
+        <a href="./Mini-Decks.pdf">Konzept der Mini-Decks (PDF)</a> ·{" "}
+        <a href="./Deck-01.pdf">Deck 01 als Druckmuster (PDF)</a> ·{" "}
+        <a href="./Mini-Decks.pdf#page=9">Lernpass für Deck 01 mit Fantasiefrage</a>
+      </p>
       <section className="sets-package">
         <DeckProduct />
         <div>

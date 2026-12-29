@@ -1,5 +1,11 @@
 # Implementation backlog
 
+## Deck 01 · Redaktion
+
+- [x] [Alle 32 Karten geprüft und Text- und Bildvorschläge dokumentiert](docs/reviews/deck-01.md).
+- [x] Deck 01 mit acht Auswahlfragen, Brettvergleich, Pfeilvergleich, grünen Lösungen und Lernpass umgesetzt. Kartenansicht und Duplexexport geprüft.
+- [ ] Trainerfreigabe, Erprobung mit Kindern und physische Druckprobe einholen. Die weiteren Lernpässe und Deckredaktionen bleiben offen.
+
 ## Decks und Komplettpaket
 
 - [x] Zehn Verpackungsentwürfe und Paket mit Aktionskarten anzeigen.

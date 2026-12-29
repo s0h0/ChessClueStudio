@@ -1,5 +1,9 @@
 # Release notes
 
+## Deck 01 · Entdecke das Schachbrett
+
+Alle 32 Aufgaben haben neue Texte. Zwei Brettvergleiche und drei beschriftete Pfeile helfen beim Erkennen von Ausrichtung und Diagonalen. Alle acht Fragen ohne Brett bieten eine Auswahl. Die Kartenansicht zeigt richtige Antworten der Mini-Decks in Grün. Unter Kartensets stehen das [Druckmuster](public/Deck-01.pdf) und das [Konzept mit Lernpass](public/Mini-Decks.pdf) bereit. Actioncards gehören ausschließlich zum Komplettset.
+
 ## ChessClue Card Game
 
 Die Vorschau zeigt zehn Einzeldecks und ein Komplettpaket mit Aktionskarten.

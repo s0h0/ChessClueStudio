@@ -8,6 +8,7 @@ import {
   label,
   loc,
   words,
+  pieces,
   single,
   sets,
   pool,
@@ -16,11 +17,20 @@ import {
 } from "./catalogue";
 import { accepts, branches, example, capacityFor, available } from "./engine";
 import { cardMemory, mistakes, practiceDraw } from "./recall";
-import {CardText, AnswerText} from "./CardText";
-import { CheckCircle2, CircleHelp, Swords, BookOpen, Crosshair, Lightbulb, RotateCcw, ArrowRight } from "lucide-react";
+import { CardText, AnswerText } from "./CardText";
+import {
+  CheckCircle2,
+  CircleHelp,
+  Swords,
+  BookOpen,
+  Crosshair,
+  Lightbulb,
+  RotateCcw,
+  ArrowRight,
+} from "lucide-react";
 
 const colors = empty().layout.palette;
-const palette = {...colors,solution:colors.correct};
+const palette = { ...colors, solution: colors.correct };
 const names: Record<string, ReturnType<typeof loc>> = {
   locate: loc("Feldsuche", "Coordinates"),
   identify: loc("Figuren", "Pieces"),
@@ -318,9 +328,15 @@ export function Question({
   const line = dangerMap.find((v) => v.target === danger);
   if (line) sol = line.board;
   const alternatives = e.solutions.filter((s) => s !== chosen);
-  const FormatIcon = f==="fact"?BookOpen:f==="team"?Swords:Crosshair;
-  const solvedTerms = done ? [label(chosen,lang), ...chosen.split(" ").filter(x=>/^[a-h][1-8]$/.test(x))] : [];
-  if(done && f==="identify") solvedTerms.push(card.question[lang].split(" – ").at(-1)!.replace(/\.$/,""));
+  const FormatIcon =
+    f === "fact" ? BookOpen : f === "team" ? Swords : Crosshair;
+  const solvedTerms = done
+    ? [
+        label(chosen, lang),
+        ...chosen.split(" ").filter((x) => /^[a-h][1-8]$/.test(x)),
+      ]
+    : [];
+  if (done && f === "identify") solvedTerms.push(pieces[e.cue][lang]);
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     heading.current?.focus({ preventScroll: true });
@@ -333,9 +349,16 @@ export function Question({
       lang={lang}
     >
       <div className="pool-copy">
-        <div className="card-kicker"><FormatIcon size={17} aria-hidden="true"/>{names[f][lang]}<span>{card.module}</span></div>
+        <div className="card-kicker">
+          <FormatIcon size={17} aria-hidden="true" />
+          {names[f][lang]}
+          <span>{f === "fact" ? t("Wissen", "Knowledge") : card.module}</span>
+        </div>
         <h2 tabIndex={-1} ref={heading}>
-          <CardText text={done ? card.question[lang] : prompt} answers={solvedTerms}/>
+          <CardText
+            text={done ? card.question[lang] : prompt}
+            answers={solvedTerms}
+          />
         </h2>
         {first?.kind === "teaching" && (
           <small className="diagram-note">
@@ -348,8 +371,17 @@ export function Question({
           </small>
         )}
         {done ? (
-          <div className="pool-result" role="status" data-result={role?"team":correct?"right":"review"}>
-            <strong>{correct||role?<CheckCircle2 size={20} aria-hidden="true"/>:<CircleHelp size={20} aria-hidden="true"/>}
+          <div
+            className="pool-result"
+            role="status"
+            data-result={role ? "team" : correct ? "right" : "review"}
+          >
+            <strong>
+              {correct ? (
+                <CheckCircle2 size={20} aria-hidden="true" />
+              ) : (
+                <CircleHelp size={20} aria-hidden="true" />
+              )}
               {role
                 ? t("Gemeinsame Lösung", "Team solution")
                 : correct
@@ -358,28 +390,46 @@ export function Question({
             </strong>
             {!correct && !role && reveal && (
               <p>
-                {t("Deine Wahl", "Your answer")} · <span className="answer-token wrong"><AnswerText value={reveal} lang={lang} format={f}/></span>
+                {t("Deine Wahl", "Your answer")} ·{" "}
+                <span className="answer-token wrong">
+                  <AnswerText value={reveal} lang={lang} format={f} />
+                </span>
               </p>
             )}
             <p>
               {t("Lösung", "Solution")} ·{" "}
-              <span className="answer-token right"><AnswerText value={two?chosen.slice(0,5):chosen} lang={lang} format={f}/></span>
+              <span className="answer-token right">
+                <AnswerText
+                  value={two ? chosen.slice(0, 5) : chosen}
+                  lang={lang}
+                  format={f}
+                />
+              </span>
             </p>
             {two &&
               replies.map((r, i) => (
                 <p key={r}>
-                  {t("Nach", "After")} {label(r,lang)} · <span className="answer-token right">{label(chosen.slice(6 + i * 6, 11 + i * 6),lang)} #</span>
+                  {t("Nach", "After")} {label(r, lang)} ·{" "}
+                  <span className="answer-token right">
+                    {label(chosen.slice(6 + i * 6, 11 + i * 6), lang)} #
+                  </span>
                 </p>
               ))}
             {!two && alternatives.length > 0 && (
               <details>
                 <summary>{t("Weitere Lösungen", "Other solutions")}</summary>
                 {alternatives.map((s) => (
-                  <p key={s}><span className="answer-token right"><AnswerText value={s} lang={lang} format={f}/></span></p>
+                  <p key={s}>
+                    <span className="answer-token right">
+                      <AnswerText value={s} lang={lang} format={f} />
+                    </span>
+                  </p>
                 ))}
               </details>
             )}
-            <p className="reason"><CardText text={card.explanation[lang]} answers={solvedTerms}/></p>
+            <p className="reason">
+              <CardText text={card.explanation[lang]} answers={solvedTerms} />
+            </p>
             {dangerMap.length > 0 && (
               <div className="pool-actions">
                 {dangerMap.map(({ target, attackers }) => (
@@ -411,7 +461,11 @@ export function Question({
                 {t("Tipp", "Hint")}
               </button>
             )}
-            {hint && <p className="card-hint"><CardText text={card.hints[0][lang]}/></p>}
+            {hint && (
+              <p className="card-hint">
+                <CardText text={card.hints[0][lang]} />
+              </p>
+            )}
             {memory && !hidden && (
               <button className="cta" onClick={() => hide(true)}>
                 {t("Ich bin bereit", "I’m ready")}
@@ -496,7 +550,9 @@ export function Question({
             ))}
         {!done && p.length > 0 && !locked && (
           <div className="pool-actions">
-            <span className="card-term" aria-live="polite"><AnswerText value={p.join(" ")} lang={lang} format={f}/></span>
+            <span className="card-term" aria-live="polite">
+              <AnswerText value={p.join(" ")} lang={lang} format={f} />
+            </span>
             <button
               aria-label={t("Auswahl zurücksetzen", "Clear selection")}
               onClick={() => set([])}

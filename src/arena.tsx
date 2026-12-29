@@ -1,4 +1,4 @@
-import {CardText} from "./pool/CardText";
+import { CardText } from "./pool/CardText";
 import { soloMemory, soloSeed, soloId } from "./solo";
 import { LocalPlay } from "./local/LocalPlay";
 import { Practice } from "./pool/Player";
@@ -20,7 +20,7 @@ import { connect } from "./live";
 import { Online, roomPrivacy } from "./online/Online";
 import { PlayBoard } from "./PlayBoard";
 const colors = empty().layout.palette;
-const palette = {...colors,solution:colors.correct};
+const palette = { ...colors, solution: colors.correct };
 function share(hash: string) {
   return location.href.split("#")[0] + hash;
 }
@@ -362,14 +362,19 @@ export function Arena({ welcome }: { welcome: ReactNode }) {
                   />
                 </div>
               )}
-              <h2><CardText text={t.q} answers={done?[t.target]:[]}/></h2>
+              <h2>
+                <CardText text={t.q} answers={done ? [t.target] : []} />
+              </h2>
               <p>{board.kind === "teaching" ? "Übungsbild" : "Weiß am Zug"}</p>
               <div aria-live="polite">
                 {done ? (
                   <>
                     <p>
-                      <strong>{mine===t.target?"Richtig!":"Lösung"} <span className="answer-token right">{t.target}</span></strong>{" "}
-                      <CardText text={t.why} answers={[t.target]}/>
+                      <strong>
+                        {mine === t.target ? "Richtig!" : "Lösung"}{" "}
+                        <span className="answer-token right">{t.target}</span>
+                      </strong>{" "}
+                      <CardText text={t.why} answers={[t.target]} />
                     </p>
                     {live && <p>Gegenüber hat {theirs} gewählt.</p>}
                   </>
@@ -500,9 +505,16 @@ export function Arena({ welcome }: { welcome: ReactNode }) {
               {answers.map((a, i) => (
                 <li key={i}>
                   {lesson(seed, i).q} ·{" "}
-                  {a === lesson(seed, i).target
-                    ? "✓ " + a
-                    : a + " → " + lesson(seed, i).target}
+                  {a === lesson(seed, i).target ? (
+                    "✓ "
+                  ) : (
+                    <>
+                      <span className="answer-token wrong">{a}</span> →{" "}
+                    </>
+                  )}
+                  <span className="answer-token right">
+                    {lesson(seed, i).target}
+                  </span>
                 </li>
               ))}
             </ol>

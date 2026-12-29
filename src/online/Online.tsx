@@ -1,8 +1,22 @@
 import { Diagnostics } from "./Diagnostics";
 import { useEffect, useRef, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
-import { Check, ArrowRight, Timer, Star, ShieldCheck, UserRound, KeyRound, Copy, Share2, Users, Wifi, X } from "lucide-react";
-import {label} from "../pool/catalogue";
+import {
+  Check,
+  ArrowRight,
+  Timer,
+  Star,
+  ShieldCheck,
+  UserRound,
+  KeyRound,
+  Copy,
+  Share2,
+  Users,
+  Wifi,
+  X,
+} from "lucide-react";
+import { AnswerText } from "../pool/CardText";
+import { label, type Exercise } from "../pool/catalogue";
 import { Question } from "../pool/Player";
 import { validResponse, betaPool } from "../pool/engine";
 import { teamRole } from "./game";
@@ -34,9 +48,30 @@ export const roomPrivacy = service
   ? "Der Spielserver sieht deine IP-Adresse und speichert den Spielstand vorübergehend."
   : "Die Spielleitung lässt diesen Tab offen. Bei WebRTC können Verbindungsdienste und Mitspielende deine IP-Adresse sehen.";
 const title = (p: Profile) => icons[p.icon] + " " + p.name;
-function outcome(r: { square: string; points: number },team=false) {
-  if(!r.square)return <span>Zeit abgelaufen · Keine Antwort</span>;
-  return <span className="outcome"><span className={"answer-token "+(r.points?"right":team?"":"wrong")}>{label(r.square,"de")}</span> {r.points?"Richtig +"+r.points:team?"Team · 0 P.":"Falsch"}</span>
+function outcome(
+  r: { square: string; points: number },
+  team = false,
+  format?: Exercise["format"],
+) {
+  if (!r.square) return <span>Zeit abgelaufen · Keine Antwort</span>;
+  return (
+    <span className="outcome">
+      <span
+        className={"answer-token " + (r.points ? "right" : team ? "" : "wrong")}
+      >
+        {format ? (
+          <AnswerText value={r.square} format={format} lang="de" />
+        ) : (
+          // History has no format, so it cannot distinguish sets from moves.
+          r.square
+            .split(" ")
+            .map((s) => label(s, "de"))
+            .join(", ")
+        )}
+      </span>{" "}
+      {r.points ? "Richtig +" + r.points : team ? "Team · 0 P." : "Falsch"}
+    </span>
+  );
 }
 const storage = (code: string) => "chessclue-room-" + code;
 function recover(code: string): Hello | null {
@@ -154,8 +189,13 @@ function RoomEntry({
     );
   return (
     <div className="online online-entry">
-      <div className="entry-banner"><div><small>ChessClue · 2–12 Personen</small>
-      <h2>{invited ? "Du bist eingeladen!" : "Online spielen"}</h2></div><Users size={42} aria-hidden="true"/></div>
+      <div className="entry-banner">
+        <div>
+          <small>ChessClue · 2–12 Personen</small>
+          <h2>{invited ? "Du bist eingeladen!" : "Online spielen"}</h2>
+        </div>
+        <Users size={42} aria-hidden="true" />
+      </div>
       {notice && <p role="alert">{notice}</p>}
       <form
         className="setup"
@@ -166,7 +206,7 @@ function RoomEntry({
       >
         <div className="panel">
           <label>
-            <UserRound size={17} aria-hidden="true"/> Dein Spielname{" "}
+            <UserRound size={17} aria-hidden="true" /> Dein Spielname{" "}
             <input
               className="nickname"
               autoComplete="off"
@@ -205,7 +245,7 @@ function RoomEntry({
         </div>
         <div className="panel">
           <label>
-            <KeyRound size={17} aria-hidden="true"/> Raumcode
+            <KeyRound size={17} aria-hidden="true" /> Raumcode
             <input
               autoCapitalize="characters"
               autoComplete="off"
@@ -231,7 +271,7 @@ function RoomEntry({
             className="cta"
             disabled={!valid || !validCode(code)}
           >
-            Raum beitreten <ArrowRight size={18} aria-hidden="true"/>
+            Raum beitreten <ArrowRight size={18} aria-hidden="true" />
           </button>
           {!invited && !code && (
             <button type="button" disabled={!valid} onClick={() => join(true)}>
@@ -242,7 +282,8 @@ function RoomEntry({
         </div>
       </form>
       <p className="fine">
-        <ShieldCheck size={16} aria-hidden="true"/> Teile deinen Code nur mit Menschen, die du kennst. {roomPrivacy}
+        <ShieldCheck size={16} aria-hidden="true" /> Teile deinen Code nur mit
+        Menschen, die du kennst. {roomPrivacy}
       </p>
       <button onClick={exit}>Zurück</button>
     </div>
@@ -498,7 +539,10 @@ function Room({
         <small>
           {lobby ? "Lobby" : mode} · {hello.code}
         </small>
-        <span role="status" className={status||s.paused?"connection pending":"connection"}>
+        <span
+          role="status"
+          className={status || s.paused ? "connection pending" : "connection"}
+        >
           <Wifi size={16} />
           {status ||
             (s.paused
@@ -655,10 +699,15 @@ function Room({
             aria-live="polite"
           >
             {s.players.map((p) => (
-              <div key={p.id} className={p === me ? "self" : ""} data-ready={lobby?p.ready:p.answered}>
+              <div
+                key={p.id}
+                className={p === me ? "self" : ""}
+                data-ready={lobby ? p.ready : p.answered}
+              >
                 <b>
                   <span className="avatar">{icons[p.icon]}</span>
-                  {p === me ? "Du · " : ""}{p.name}
+                  {p === me ? "Du · " : ""}
+                  {p.name}
                 </b>
                 {!lobby && (
                   <span>
@@ -672,7 +721,9 @@ function Room({
                   </span>
                 )}
                 <span className="seat-state">
-                  {p.online && (lobby?p.ready:playing&&p.answered) && <Check size={14} aria-hidden="true"/>}
+                  {p.online && (lobby ? p.ready : playing && p.answered) && (
+                    <Check size={14} aria-hidden="true" />
+                  )}
                   {!p.online
                     ? "Offline"
                     : playing
@@ -771,7 +822,7 @@ function Room({
                   </b>
                   <ol>
                     {p.history.map((r, i) => (
-                      <li key={i}>{outcome(r,mode==="Team")}</li>
+                      <li key={i}>{outcome(r, mode === "Team")}</li>
                     ))}
                   </ol>
                 </div>
@@ -805,10 +856,27 @@ function Round({
   return (
     <div className="match pool-match">
       <div className="round-banner">
-        <b>Runde {s.round+1}/{s.settings.count}</b>
-        <div className="round-track" aria-hidden="true">{Array.from({length:s.settings.count},(_,i)=><i key={i} className={i<s.round?"past":i===s.round?"now":""}/>)}</div>
-        {s.remaining>0 && <span className={s.remaining<=5?"urgent":""}><Timer size={16}/>{s.remaining} s</span>}
-        <span className="stakes"><Star size={15} fill="currentColor"/>{s.current.index+1} P.</span>
+        <b>
+          Runde {s.round + 1}/{s.settings.count}
+        </b>
+        <div className="round-track" aria-hidden="true">
+          {Array.from({ length: s.settings.count }, (_, i) => (
+            <i
+              key={i}
+              className={i < s.round ? "past" : i === s.round ? "now" : ""}
+            />
+          ))}
+        </div>
+        {s.remaining > 0 && (
+          <span className={s.remaining <= 5 ? "urgent" : ""}>
+            <Timer size={16} />
+            {s.remaining} s
+          </span>
+        )}
+        <span className="stakes">
+          <Star size={15} fill="currentColor" />
+          {s.current.index + 1} P.
+        </span>
       </div>
       <Question
         e={t.e}
@@ -825,12 +893,15 @@ function Round({
       />
       {review && (
         <div
-          className={s.players.length > 4 ? "round-results round-list" : "round-results"}
+          className={
+            s.players.length > 4 ? "round-results round-list" : "round-results"
+          }
           tabIndex={s.players.length > 4 ? 0 : undefined}
         >
           {s.players.map((p) => (
             <div key={p.id}>
-              <b>{title(p)}</b> {outcome(p.history[s.round],!!role)}
+              <b>{title(p)}</b>{" "}
+              {outcome(p.history[s.round], !!role, t.e.format)}
             </div>
           ))}
         </div>
@@ -850,8 +921,8 @@ function Round({
                 : "Weiter"}
           </button>
         ) : (
-          <span role="status" className={me.answered?"sent":"awaiting"}>
-            {me.answered && <Check size={16} aria-hidden="true"/>}
+          <span role="status" className={me.answered ? "sent" : "awaiting"}>
+            {me.answered && <Check size={16} aria-hidden="true" />}
             {me.answered
               ? "Antwort gesendet"
               : picked

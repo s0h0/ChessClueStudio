@@ -1,4 +1,4 @@
-import {CardText} from "./pool/CardText";
+import { CardText } from "./pool/CardText";
 import { Practice } from "./Practice";
 import guide from "./ChessClue-Spielanleitung.pdf?url";
 import { FeedbackSession, CardFeedback } from "./feedback";
@@ -20,7 +20,7 @@ import "@fontsource/inter/700.css";
 
 import { puzzles, trialBoard, trialMarks } from "./trial";
 const colors = empty().layout.palette;
-const palette = {...colors,solution:colors.correct};
+const palette = { ...colors, solution: colors.correct };
 function Try() {
   const [index, next] = useState(0),
     [picked, set] = useState<string[]>([]),
@@ -61,7 +61,9 @@ function Try() {
         <small>
           Probekarte {index + 1} / 3 · {t.name}
         </small>
-        <h2><CardText text={t.q} answers={done?t.targets:[]}/></h2>
+        <h2>
+          <CardText text={t.q} answers={done ? t.targets : []} />
+        </h2>
         <p>
           {index === 1
             ? "Wähle zwei besetzte Felder. Das zweite Feld schließt die Antwort ab."
@@ -111,7 +113,9 @@ function Try() {
           {result === "retry" && <p>Versuch es noch einmal. {t.hint}</p>}
           {done && (
             <p>
-              <b>{result === "ok" ? "Richtig!" : "Lösung"}</b> <span className="answer-token right">{t.targets.join(", ")}</span>{" "}<CardText text={t.ex} answers={t.targets}/>
+              <b>{result === "ok" ? "Richtig!" : "Lösung"}</b>{" "}
+              <span className="answer-token right">{t.targets.join(", ")}</span>{" "}
+              <CardText text={t.ex} answers={t.targets} />
             </p>
           )}
         </div>

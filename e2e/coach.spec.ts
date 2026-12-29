@@ -207,10 +207,11 @@ test("Coach profiles, opening warning, analysis and queued practice", async ({
   await page.goto("./coach/#analyse");
   await page.click("#diagnostic");
   await page.click("#finish");
-  page.once("dialog", (dialog) => dialog.dismiss());
   await page.locator("#profile button").first().click();
+  await expect(page.locator("#goal")).toContainText("Matt");
+  await page.click("#reset");
   await expect(page.locator("#resume")).toBeHidden();
-  await expect(page.locator("#paused")).toBeVisible();
+  await expect(page.locator("#slot")).toBeHidden();
   await page.click("#diagnostic");
   await expect(page.locator("#goal")).toContainText("0 / 10");
   await page.click("#finish");
@@ -231,6 +232,8 @@ test("Coach profiles, opening warning, analysis and queued practice", async ({
   await expect(page.locator("#retry")).toBeHidden();
   await page.goto("./coach/");
   await page.reload();
+  await expect(page.locator("#resumeAnalysis")).toBeVisible();
+  await expect(page.locator("#resume")).toBeVisible();
   await page.click("#retry");
   await expect(page.locator("#goal")).toContainText("Matt");
 });
@@ -282,7 +285,6 @@ test("Coach analysis shortcut, reports and challenge XP", async ({ page }) => {
   await el("mode").selectOption("lab");
   for (const first of [true, false]) {
     await el("topic").selectOption("mate");
-    if (first) page.once("dialog", dialog => dialog.accept());
     await el("start").click();
     await expect(el("status")).toContainText("Du bist am Zug");
     for (const s of ["h5", "f7"])
@@ -326,10 +328,10 @@ test("Dashboard from learning and toolbar XP", async ({ page }, info) => {
   await page.locator('#sections [href="#coach"]').click();
   await expect(el("start")).toBeVisible();
   await page.screenshot({path:info.outputPath("coach.png")});
-  page.once("dialog", dialog => dialog.dismiss());
-  await el("start").press("Enter");
-  await expect(el("resume")).toBeVisible();
-  page.once("dialog", dialog => dialog.accept());
+  await expect(el("resumeAnalysis")).toBeVisible();
+  await el("resumeAnalysis").click();
+  await expect(el("goal")).toContainText("0 / 10");
+  await el("reset").click();
   await el("mode").selectOption("lab");
   await el("topic").selectOption("mate");
   await el("start").click();

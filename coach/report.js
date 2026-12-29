@@ -63,7 +63,7 @@ export function takeaways(summary, title) {
     focus =
       "Bei " +
       topic +
-      " hast du dich verbessert – bleib mit einer neuen Stellung dran.";
+      " hast du dich verbessert – nach dem letzten Fehler hast du mindestens zwei Chancen selbstständig genutzt.";
   else if (next.misses)
     focus =
       "Bei " +
@@ -72,12 +72,19 @@ export function takeaways(summary, title) {
       count(next, next.misses) +
       " verpasst – übe das noch einmal.";
   else if (next.assisted)
-    focus = "Versuche " + topic + " als Nächstes ohne Hilfe.";
+    focus =
+      "Bei " +
+      topic +
+      " hast du " +
+      count(next, next.assisted) +
+      " mit Hilfe genutzt – versuche es jetzt ohne Hilfe.";
   else
     focus =
-      "Du hast keine der erkannten Chancen verpasst – probiere " +
+      "Bei " +
       topic +
-      " in einer neuen Stellung.";
+      " hast du " +
+      count(next, next.independent) +
+      " genutzt – probiere eine neue Stellung.";
   return [strength, focus];
 }
 

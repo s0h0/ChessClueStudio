@@ -65,9 +65,12 @@ function cancel() {
   pending = null;
   $("#warningBox").close();
 }
+function slot(s) {
+  return s.diagnostic ? "analysisGame" : "active";
+}
 function save(s) {
   if (!original && !s.done) {
-    data.active = snapshot(s);
+    data[slot(s)] = snapshot(s);
     persist();
   }
 }
@@ -136,6 +139,8 @@ function setup() {
   mode.onchange();
   $("#slot").hidden = location.hash === "#analyse" || !data.active;
   $("#resume").hidden = !data.active || !current(data.active);
+  $("#resumeAnalysis").hidden =
+    !data.analysisGame || !current(data.analysisGame);
   dash.render();
   $(location.hash === "#analyse" ? "h1" : "#start").focus();
 }
@@ -287,7 +292,7 @@ $("#diagnostic").onclick = () => {
     level: "1",
     length: "10",
   });
-  start(fresh(o, "w", new Chess()));
+  start({ ...fresh(o, "w", new Chess()), diagnostic: true });
 };
 function showReports(event) {
   if (state) setup();
@@ -301,16 +306,18 @@ function showReports(event) {
 }
 $("#showReports").onclick = $("#openResult").onclick = showReports;
 $("#reset").onclick = setup;
-$("#resume").onclick = () => {
+$("#resume").onclick = () => resume(data.active, false);
+$("#resumeAnalysis").onclick = () => resume(data.analysisGame, true);
+function resume(saved, diagnostic) {
   try {
-    if (!current(data.active)) throw Error();
-    start(hydrate(data.active));
+    if (!saved || !current(saved)) throw Error();
+    start({ ...hydrate(saved), diagnostic });
   } catch {
     notify(
       "Die frühere Stellung lässt sich nicht sicher fortsetzen. Die gespeicherten Daten bleiben erhalten.",
     );
   }
-};
+}
 setInterval(() => {
   if (state && !state.done && !original && !document.hidden && view == null) {
     state.elapsed++;
@@ -836,7 +843,7 @@ $(".compose form").onsubmit = (e) => {
 function complete(success, verdict, assistance, next) {
   const { game, task, id, options: o, help, errors, player } = state;
   const date = Date.now();
-  data.active = null;
+  data[slot(state)] = null;
   data.history.unshift(
     [
       new Date(date).toLocaleDateString("de"),
@@ -946,12 +953,16 @@ function finish(success, message) {
 $("#finish").onclick = () => {
   if (!state || original || state.done || view != null) return;
   if (!state.task && progressFor(state).pause) {
+    const pausedId = state.id;
     save(state);
     setup();
     if (location.hash === "#analyse") {
       $("#paused").hidden = false;
       $("#paused").focus();
-    } else $("#resume").focus();
+    } else
+      $(
+        data.analysisGame?.id === pausedId ? "#resumeAnalysis" : "#resume",
+      ).focus();
     return;
   }
   finish(false, end(state.game) || (state.task ? "" : "Partie abgeschlossen."));
@@ -1044,7 +1055,7 @@ $("#branch").onclick = () => {
   original.previous = $("#comment").textContent;
   if (!original.done) {
     assist(original, "branch");
-    data.active = snapshot(original);
+    data[slot(original)] = snapshot(original);
     persist();
   }
   state = {

@@ -473,8 +473,29 @@ test("two profile sentences respect help, misses and recovery", () => {
   expect(strength).toMatch(/Matt.*2 von 3.*selbstständig/);
   expect(focus).toMatch(/Gabel.*2 von 2.*verpasst/);
   expect(takeaways([mate],title)[1]).toContain("verbessert");
+  const clean = {...fork,rank:3,independent:2,misses:0};
+  expect(takeaways([clean,mate],title)[1]).toMatch(/Gabel.*2 von 2/);
   expect(takeaways([fork],title)[0]).toContain("noch keine");
   const help = {...fork, assisted:2, misses:0, rank:2};
   expect(takeaways([help],title)[0]).toContain("mit Hilfe");
   expect(takeaways([help],title)[1]).toContain("ohne Hilfe");
+});
+
+test("analysis saves survive backup separately from coach play", () => {
+  const d = newLearner("Test");
+  d.active = {...game, moves:["d2d4"]};
+  const dump = () => decode(JSON.stringify({...d, schema:2}));
+  delete d.analysisGame;
+  expect(dump().active.moves).toEqual(["d2d4"]);
+  d.analysisGame = {...game,id:"analysis",moves:["e2e4"],options:{...options,mode:"guided",length:"10"}};
+  const copy = imported(dump());
+  expect(copy.active.moves).toEqual(["d2d4"]);
+  expect(copy.analysisGame.moves).toEqual(["e2e4"]);
+  d.analysisGame.moves = ["d2d4"];
+  expect(() => imported(dump(), copy)).toThrow();
+  d.analysisGame.id = d.active.id;
+  expect(dump).toThrow();
+  d.analysisGame.id = "analysis";
+  d.analysisGame.moves = ["d2d5"];
+  expect(dump).toThrow();
 });

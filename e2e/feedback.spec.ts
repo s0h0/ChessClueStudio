@@ -41,6 +41,7 @@ test("card feedback follows card and language and clears on lock", async ({
   await page.getByLabel("Lock", { exact: true }).click();
   await page.getByText("Load samples", { exact: true }).click();
   await page.getByRole("button", { name: "Menu", exact: true }).click();
+  await page.locator(".management summary").click();
   await page.locator("nav").getByText("Card design").click();
   await page.getByLabel("Content language").selectOption("de");
   await box.getByRole("button", { name: "Kommentar" }).click();

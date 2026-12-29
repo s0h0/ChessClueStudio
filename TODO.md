@@ -153,6 +153,10 @@ Card dimensions, manufacturer, artwork rights, authoritative dataset, print colo
 - [x] Synthetische Partie, Wiederholungsversuch, gemeinsamer Vorfall, freiwilliger Fehlerzähler und separate Reparaturaufgabe implementiert.
 - [ ] Cloudflare-Zugang, Datenschutzprüfung, Empfänger und Test auf zwei echten Mobilfunknetzen. Ersten echten Störungsfall bis zum Reparatur-PR nachverfolgen.
 
+## Public Suite
+- [x] Add a Suite landing page, collapsed management navigation, illustrated two-card walkthrough and German PDF.
+- [ ] Check the two sample cards with families and physical assistive devices. Revisit the walkthrough choices if the public sample positions change.
+
 ## Pass and play
 - [x] One-device groups, individual topics, concealed turns, scoring, shared target, rematch and public rules.
 - [ ] Observe real family handoffs and compare topic balance with different skill levels. Test screen readers and Android system back navigation on devices.

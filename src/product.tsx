@@ -1,4 +1,6 @@
 import {CardText} from "./pool/CardText";
+import { Practice } from "./Practice";
+import guide from "./ChessClue-Spielanleitung.pdf?url";
 import { FeedbackSession, CardFeedback } from "./feedback";
 import { lazy, Suspense } from "react";
 const Academy = lazy(() =>
@@ -175,6 +177,11 @@ function Rules() {
     <article id="regeln">
       <small>Spielanleitung · Testfassung</small>
       <h2>So spielt ihr ChessClue</h2>
+      <a className="cta" href={guide} download="ChessClue-Spielanleitung.pdf">
+        Anleitung herunterladen (PDF)
+      </a>
+      <Practice />
+
       <h3>An einem Gerät</h3>
       <p>
         Zwei bis sechs Personen spielen abwechselnd. Wählt pro Person ein Thema

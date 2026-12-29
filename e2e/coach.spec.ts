@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 test("Studio coach preserves edits and offers hints and local play", async ({
   page,
 }) => {
-  await page.goto("./");
+  await page.goto("./#studio");
   await page.getByText("New card", { exact: true }).first().click();
   const question = page.getByRole("textbox", { name: "Question", exact: true });
   await question.fill("Draft before training");

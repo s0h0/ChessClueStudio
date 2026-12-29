@@ -1,0 +1,2910 @@
+{
+  "schemaVersion": 2,
+  "languages": [
+    "en",
+    "de"
+  ],
+  "cards": [
+    {
+      "id": "M01-board-001",
+      "kind": "diagram",
+      "module": "M01",
+      "objective": "M01.grid",
+      "prerequisites": "",
+      "difficulty": 1,
+      "stage": "P1",
+      "editions": [
+        {
+          "deck": "basics",
+          "level": 1,
+          "points": 1,
+          "order": 1
+        }
+      ],
+      "question": {
+        "de": "Wie viele Felder liegen am unteren Rand nebeneinander?",
+        "en": "How many squares are there along the bottom edge?"
+      },
+      "answer": {
+        "de": "[correct|Acht] Felder.",
+        "en": "[correct|Eight] squares."
+      },
+      "explanation": {
+        "de": "Zähle von links nach rechts. Beide Ecken zählen mit.",
+        "en": "Count from left to right. Include both corners."
+      },
+      "hints": [],
+      "visible": 0,
+      "options": [],
+      "front": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": [
+            {
+              "from": "a1",
+              "shape": "square",
+              "role": "focus",
+              "stage": 0
+            },
+            {
+              "from": "b1",
+              "shape": "square",
+              "role": "focus",
+              "stage": 0
+            },
+            {
+              "from": "c1",
+              "shape": "square",
+              "role": "focus",
+              "stage": 0
+            },
+            {
+              "from": "d1",
+              "shape": "square",
+              "role": "focus",
+              "stage": 0
+            },
+            {
+              "from": "e1",
+              "shape": "square",
+              "role": "focus",
+              "stage": 0
+            },
+            {
+              "from": "f1",
+              "shape": "square",
+              "role": "focus",
+              "stage": 0
+            },
+            {
+              "from": "g1",
+              "shape": "square",
+              "role": "focus",
+              "stage": 0
+            },
+            {
+              "from": "h1",
+              "shape": "square",
+              "role": "focus",
+              "stage": 0
+            }
+          ],
+          "counting": "fields"
+        }
+      ],
+      "back": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": [
+            {
+              "from": "a1",
+              "shape": "square",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "b1",
+              "shape": "square",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "c1",
+              "shape": "square",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "d1",
+              "shape": "square",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "e1",
+              "shape": "square",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "f1",
+              "shape": "square",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "g1",
+              "shape": "square",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "h1",
+              "shape": "square",
+              "role": "focus",
+              "stage": 4
+            }
+          ],
+          "counting": "fields"
+        }
+      ],
+      "source": "ChessClue · M01",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
+      "id": "M01-board-002",
+      "kind": "diagram",
+      "module": "M01",
+      "objective": "M01.grid",
+      "prerequisites": "",
+      "difficulty": 1,
+      "stage": "P2",
+      "editions": [
+        {
+          "deck": "basics",
+          "level": 1,
+          "points": 1,
+          "order": 2
+        }
+      ],
+      "question": {
+        "de": "Wie viele Felder liegen am linken Rand übereinander?",
+        "en": "How many squares are there along the left edge?"
+      },
+      "answer": {
+        "de": "[correct|Acht] Felder.",
+        "en": "[correct|Eight] squares."
+      },
+      "explanation": {
+        "de": "Zähle von der unteren bis zur oberen Ecke.",
+        "en": "Count from the bottom corner to the top corner."
+      },
+      "hints": [],
+      "visible": 0,
+      "options": [],
+      "front": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": [
+            {
+              "from": "a1",
+              "shape": "square",
+              "role": "focus",
+              "stage": 0
+            },
+            {
+              "from": "a2",
+              "shape": "square",
+              "role": "focus",
+              "stage": 0
+            },
+            {
+              "from": "a3",
+              "shape": "square",
+              "role": "focus",
+              "stage": 0
+            },
+            {
+              "from": "a4",
+              "shape": "square",
+              "role": "focus",
+              "stage": 0
+            },
+            {
+              "from": "a5",
+              "shape": "square",
+              "role": "focus",
+              "stage": 0
+            },
+            {
+              "from": "a6",
+              "shape": "square",
+              "role": "focus",
+              "stage": 0
+            },
+            {
+              "from": "a7",
+              "shape": "square",
+              "role": "focus",
+              "stage": 0
+            },
+            {
+              "from": "a8",
+              "shape": "square",
+              "role": "focus",
+              "stage": 0
+            }
+          ],
+          "counting": "fields"
+        }
+      ],
+      "back": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": [
+            {
+              "from": "a1",
+              "shape": "square",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "a2",
+              "shape": "square",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "a3",
+              "shape": "square",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "a4",
+              "shape": "square",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "a5",
+              "shape": "square",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "a6",
+              "shape": "square",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "a7",
+              "shape": "square",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "a8",
+              "shape": "square",
+              "role": "focus",
+              "stage": 4
+            }
+          ],
+          "counting": "fields"
+        }
+      ],
+      "source": "ChessClue · M01",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
+      "id": "M01-board-003",
+      "kind": "diagram",
+      "module": "M01",
+      "objective": "M01.grid",
+      "prerequisites": "",
+      "difficulty": 2,
+      "stage": "P3",
+      "editions": [
+        {
+          "deck": "basics",
+          "level": 1,
+          "points": 2,
+          "order": 3
+        }
+      ],
+      "question": {
+        "de": "Wie viele einzelne Spielfelder hat das ganze Brett?",
+        "en": "How many playing squares are on the whole board?"
+      },
+      "answer": {
+        "de": "[solution|64] Felder.",
+        "en": "[solution|64] squares."
+      },
+      "explanation": {
+        "de": "Es gibt acht Reihen mit je acht Feldern. 8 × 8 = 64.",
+        "en": "There are eight ranks of eight squares. 8 × 8 = 64."
+      },
+      "hints": [],
+      "visible": 0,
+      "options": [],
+      "front": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": []
+        }
+      ],
+      "back": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": [
+            {
+              "from": "a1",
+              "to": "h1",
+              "shape": "arrow",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "a1",
+              "to": "a8",
+              "shape": "arrow",
+              "role": "focus",
+              "stage": 4
+            }
+          ]
+        }
+      ],
+      "source": "ChessClue · M01",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
+      "id": "M01-board-004",
+      "kind": "diagram",
+      "module": "M01",
+      "objective": "M01.grid",
+      "prerequisites": "",
+      "difficulty": 2,
+      "stage": "P5",
+      "editions": [
+        {
+          "deck": "basics",
+          "level": 1,
+          "points": 2,
+          "order": 4
+        }
+      ],
+      "question": {
+        "de": "Wie viele helle und wie viele dunkle Felder gibt es?",
+        "en": "How many light and how many dark squares are there?"
+      },
+      "answer": {
+        "de": "[solution|32 helle und 32 dunkle].",
+        "en": "[solution|32 light and 32 dark]."
+      },
+      "explanation": {
+        "de": "Vier dunkle und vier helle Felder je Reihe. Acht Reihen ergeben 32 Felder pro Farbe.",
+        "en": "Four dark and four light squares per rank. Eight ranks give 32 of each color."
+      },
+      "hints": [],
+      "visible": 0,
+      "options": [],
+      "front": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": []
+        }
+      ],
+      "back": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": [
+            {
+              "from": "a1",
+              "shape": "square",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "c1",
+              "shape": "square",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "e1",
+              "shape": "square",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "g1",
+              "shape": "square",
+              "role": "focus",
+              "stage": 4
+            }
+          ],
+          "counting": "fields"
+        }
+      ],
+      "source": "ChessClue · M01",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
+      "id": "M01-board-005",
+      "kind": "choice",
+      "module": "M01",
+      "objective": "M01.orientation",
+      "prerequisites": "M01.grid",
+      "difficulty": 1,
+      "stage": "P1",
+      "editions": [
+        {
+          "deck": "basics",
+          "level": 1,
+          "points": 1,
+          "order": 5
+        }
+      ],
+      "question": {
+        "de": "Welche Farbe gehört beim Aufstellen in die Ecke rechts unten?",
+        "en": "When setting up the board, what color belongs in the near right corner?"
+      },
+      "answer": {
+        "de": "[solution|Hell] gehört nach rechts.",
+        "en": "[solution|Light] goes on the right."
+      },
+      "explanation": {
+        "de": "Prüfe vor jeder Partie die Ecke an deiner rechten Hand.",
+        "en": "Check the corner by your right hand before every game."
+      },
+      "hints": [],
+      "visible": 0,
+      "options": [
+        {
+          "id": "A",
+          "text": {
+            "de": "Dunkel",
+            "en": "Dark"
+          },
+          "correct": false
+        },
+        {
+          "id": "B",
+          "text": {
+            "de": "Hell",
+            "en": "Light"
+          },
+          "correct": true
+        }
+      ],
+      "front": [],
+      "back": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": [
+            {
+              "from": "h1",
+              "shape": "square",
+              "role": "correct",
+              "stage": 4
+            }
+          ]
+        }
+      ],
+      "source": "ChessClue · M01",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
+      "id": "M01-board-006",
+      "kind": "choice",
+      "module": "M01",
+      "objective": "M01.orientation",
+      "prerequisites": "M01.grid",
+      "difficulty": 1,
+      "stage": "P2",
+      "editions": [
+        {
+          "deck": "basics",
+          "level": 1,
+          "points": 1,
+          "order": 6
+        }
+      ],
+      "question": {
+        "de": "Das Brett liegt richtig. Welche Farben haben die unteren Ecken von links nach rechts?",
+        "en": "On a correctly placed board, what colors are the bottom corners from left to right?"
+      },
+      "answer": {
+        "de": "[solution|Dunkel, dann hell].",
+        "en": "[solution|Dark, then light]."
+      },
+      "explanation": {
+        "de": "Die Farben wechseln bei jedem Schritt. Die beiden Enden sind verschieden.",
+        "en": "Colors alternate at every step. The two ends differ."
+      },
+      "hints": [],
+      "visible": 0,
+      "options": [
+        {
+          "id": "A",
+          "text": {
+            "de": "Hell – dunkel",
+            "en": "Light – dark"
+          },
+          "correct": false
+        },
+        {
+          "id": "B",
+          "text": {
+            "de": "Hell – hell",
+            "en": "Light – light"
+          },
+          "correct": false
+        },
+        {
+          "id": "C",
+          "text": {
+            "de": "Dunkel – hell",
+            "en": "Dark – light"
+          },
+          "correct": true
+        },
+        {
+          "id": "D",
+          "text": {
+            "de": "Dunkel – dunkel",
+            "en": "Dark – dark"
+          },
+          "correct": false
+        }
+      ],
+      "front": [],
+      "back": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": [
+            {
+              "from": "a1",
+              "shape": "square",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "h1",
+              "shape": "square",
+              "role": "correct",
+              "stage": 4
+            }
+          ]
+        }
+      ],
+      "source": "ChessClue · M01",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
+      "id": "M01-board-007",
+      "kind": "choice",
+      "module": "M01",
+      "objective": "M01.orientation",
+      "prerequisites": "M01.grid",
+      "difficulty": 2,
+      "stage": "P3",
+      "editions": [
+        {
+          "deck": "basics",
+          "level": 1,
+          "points": 2,
+          "order": 7
+        }
+      ],
+      "question": {
+        "de": "Rechts unten liegt ein dunkles Feld. Wie weit musst du das Brett mindestens drehen?",
+        "en": "The near right corner is dark. What is the smallest turn that fixes the board?"
+      },
+      "answer": {
+        "de": "[solution|Eine Vierteldrehung] (90°).",
+        "en": "[solution|A quarter turn] (90°)."
+      },
+      "explanation": {
+        "de": "Drehe das Brett nach links oder rechts. Bei einer halben Drehung bliebe die Ecke dunkel.",
+        "en": "Turn either way. A half turn would leave that corner dark."
+      },
+      "hints": [],
+      "visible": 0,
+      "options": [
+        {
+          "id": "A",
+          "text": {
+            "de": "Eine Vierteldrehung",
+            "en": "A quarter turn"
+          },
+          "correct": true
+        },
+        {
+          "id": "B",
+          "text": {
+            "de": "Eine halbe Drehung",
+            "en": "A half turn"
+          },
+          "correct": false
+        },
+        {
+          "id": "C",
+          "text": {
+            "de": "Eine ganze Drehung",
+            "en": "A full turn"
+          },
+          "correct": false
+        }
+      ],
+      "front": [],
+      "back": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": [
+            {
+              "from": "h1",
+              "shape": "square",
+              "role": "correct",
+              "stage": 4
+            }
+          ]
+        }
+      ],
+      "source": "ChessClue · M01",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
+      "id": "M01-board-008",
+      "kind": "diagram",
+      "module": "M01",
+      "objective": "M01.orientation",
+      "prerequisites": "M01.grid",
+      "difficulty": 2,
+      "stage": "P5",
+      "editions": [
+        {
+          "deck": "basics",
+          "level": 1,
+          "points": 2,
+          "order": 8
+        }
+      ],
+      "question": {
+        "de": "Dein Gegenüber sitzt auf der anderen Seite. Welche Farbe hat die Ecke rechts unten aus seiner Sicht?",
+        "en": "Your partner sits opposite you. What color is the corner by their right hand?"
+      },
+      "answer": {
+        "de": "Auch dort ist das Feld [solution|hell].",
+        "en": "That square is [solution|light] too."
+      },
+      "explanation": {
+        "de": "Die Rückseite zeigt den Blick von gegenüber. Die beiden hellen Ecken liegen sich schräg gegenüber.",
+        "en": "The back shows the opposite view. The two light corners are diagonally opposite."
+      },
+      "hints": [],
+      "visible": 0,
+      "options": [],
+      "front": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": []
+        }
+      ],
+      "back": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "black",
+          "coordinates": false,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": [
+            {
+              "from": "a8",
+              "shape": "square",
+              "role": "correct",
+              "stage": 4
+            },
+            {
+              "from": "h1",
+              "shape": "square",
+              "role": "focus",
+              "stage": 4
+            }
+          ]
+        }
+      ],
+      "source": "ChessClue · M01",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
+      "id": "M01-board-009",
+      "kind": "diagram",
+      "module": "M01",
+      "objective": "M01.directions",
+      "prerequisites": "M01.orientation",
+      "difficulty": 1,
+      "stage": "P1",
+      "editions": [
+        {
+          "deck": "basics",
+          "level": 1,
+          "points": 1,
+          "order": 9
+        }
+      ],
+      "question": {
+        "de": "Zeige das Feld direkt rechts neben dem Kreis.",
+        "en": "Point to the square immediately to the right of the circle."
+      },
+      "answer": {
+        "de": "[solution|Ein Schritt nach rechts].",
+        "en": "[solution|One step right]."
+      },
+      "explanation": {
+        "de": "Bleibe auf derselben Höhe. Der Kreis ist der Start.",
+        "en": "Stay at the same height. Start at the circle."
+      },
+      "hints": [],
+      "visible": 0,
+      "options": [],
+      "front": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": [
+            {
+              "from": "c4",
+              "shape": "circle",
+              "role": "focus",
+              "stage": 0
+            }
+          ]
+        }
+      ],
+      "back": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": [
+            {
+              "from": "c4",
+              "shape": "circle",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "c4",
+              "to": "d4",
+              "shape": "arrow",
+              "role": "solution",
+              "stage": 4
+            },
+            {
+              "from": "d4",
+              "shape": "square",
+              "role": "correct",
+              "stage": 4
+            }
+          ],
+          "counting": "steps"
+        }
+      ],
+      "source": "ChessClue · M01",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
+      "id": "M01-board-010",
+      "kind": "diagram",
+      "module": "M01",
+      "objective": "M01.directions",
+      "prerequisites": "M01.orientation",
+      "difficulty": 1,
+      "stage": "P2",
+      "editions": [
+        {
+          "deck": "basics",
+          "level": 1,
+          "points": 1,
+          "order": 10
+        }
+      ],
+      "question": {
+        "de": "Starte im Kreis. Zeige das Feld drei Schritte weiter oben.",
+        "en": "Start in the circle. Point to the square three steps up."
+      },
+      "answer": {
+        "de": "[solution|Drei Schritte nach oben].",
+        "en": "[solution|Three steps up]."
+      },
+      "explanation": {
+        "de": "Das Startfeld zählt nicht mit. Zähle erst das Feld darüber.",
+        "en": "Do not count the start. Count the square above it first."
+      },
+      "hints": [],
+      "visible": 0,
+      "options": [],
+      "front": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": [
+            {
+              "from": "f2",
+              "shape": "circle",
+              "role": "focus",
+              "stage": 0
+            }
+          ]
+        }
+      ],
+      "back": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": [
+            {
+              "from": "f2",
+              "shape": "circle",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "f2",
+              "to": "f5",
+              "shape": "arrow",
+              "role": "solution",
+              "stage": 4
+            },
+            {
+              "from": "f5",
+              "shape": "square",
+              "role": "correct",
+              "stage": 4
+            }
+          ],
+          "counting": "steps"
+        }
+      ],
+      "source": "ChessClue · M01",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
+      "id": "M01-board-011",
+      "kind": "diagram",
+      "module": "M01",
+      "objective": "M01.directions",
+      "prerequisites": "M01.orientation",
+      "difficulty": 2,
+      "stage": "P3",
+      "editions": [
+        {
+          "deck": "basics",
+          "level": 1,
+          "points": 2,
+          "order": 11
+        }
+      ],
+      "question": {
+        "de": "Gehe vom Kreis zwei Felder nach rechts und dann drei nach oben. Wo landest du?",
+        "en": "From the circle go two squares right, then three up. Where do you land?"
+      },
+      "answer": {
+        "de": "Das Ziel liegt [solution|rechts oben] vom Kreis.",
+        "en": "The target is [solution|above and right] of the circle."
+      },
+      "explanation": {
+        "de": "Wechsle erst nach dem zweiten Schritt die Richtung.",
+        "en": "Change direction after the second step."
+      },
+      "hints": [],
+      "visible": 0,
+      "options": [],
+      "front": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": [
+            {
+              "from": "b3",
+              "shape": "circle",
+              "role": "focus",
+              "stage": 0
+            }
+          ]
+        }
+      ],
+      "back": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": [
+            {
+              "from": "b3",
+              "shape": "circle",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "b3",
+              "to": "d3",
+              "shape": "arrow",
+              "role": "solution",
+              "stage": 4
+            },
+            {
+              "from": "d3",
+              "to": "d6",
+              "shape": "arrow",
+              "role": "solution",
+              "stage": 4
+            },
+            {
+              "from": "d6",
+              "shape": "square",
+              "role": "correct",
+              "stage": 4
+            }
+          ],
+          "counting": "steps"
+        }
+      ],
+      "source": "ChessClue · M01",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
+      "id": "M01-board-012",
+      "kind": "diagram",
+      "module": "M01",
+      "objective": "M01.directions",
+      "prerequisites": "M01.orientation",
+      "difficulty": 2,
+      "stage": "P5",
+      "editions": [
+        {
+          "deck": "basics",
+          "level": 1,
+          "points": 2,
+          "order": 12
+        }
+      ],
+      "question": {
+        "de": "Vom Start ging es zwei Felder nach links und eines nach unten. Der Rahmen zeigt das Ziel. Wo war der Start?",
+        "en": "From the start you went two squares left and one down. The frame marks the finish. Where did you start?"
+      },
+      "answer": {
+        "de": "Der Start liegt ein Feld über dem Ziel und zwei Felder rechts davon.",
+        "en": "The start is one square above the finish and two to its right."
+      },
+      "explanation": {
+        "de": "Suche rückwärts. Die Pfeile zeigen den Hinweg vom Kreis zum Ziel.",
+        "en": "Work backward. The arrows show the forward path from the circle to the finish."
+      },
+      "hints": [],
+      "visible": 0,
+      "options": [],
+      "front": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": [
+            {
+              "from": "c4",
+              "shape": "square",
+              "role": "neutral",
+              "stage": 0
+            }
+          ]
+        }
+      ],
+      "back": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": [
+            {
+              "from": "e5",
+              "shape": "circle",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "e5",
+              "to": "c5",
+              "shape": "arrow",
+              "role": "solution",
+              "stage": 4
+            },
+            {
+              "from": "c5",
+              "to": "c4",
+              "shape": "arrow",
+              "role": "solution",
+              "stage": 4
+            },
+            {
+              "from": "c4",
+              "shape": "square",
+              "role": "correct",
+              "stage": 4
+            }
+          ],
+          "counting": "steps"
+        }
+      ],
+      "source": "ChessClue · M01",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
+      "id": "M01-board-013",
+      "kind": "diagram",
+      "module": "M01",
+      "objective": "M01.axes",
+      "prerequisites": "M01.directions",
+      "difficulty": 1,
+      "stage": "P1",
+      "editions": [
+        {
+          "deck": "basics",
+          "level": 1,
+          "points": 1,
+          "order": 13
+        }
+      ],
+      "question": {
+        "de": "Welcher Pfeil zeigt eine senkrechte Linie – der [focus|blaue] oder der [candidate|orangefarbene]?",
+        "en": "Which arrow shows a vertical file – the [focus|blue] one or the [candidate|orange] one?"
+      },
+      "answer": {
+        "de": "Der [focus|blaue Pfeil] zeigt die Linie.",
+        "en": "The [focus|blue arrow] shows the file."
+      },
+      "explanation": {
+        "de": "Der [focus|blaue Pfeil] zeigt nach oben. Der [candidate|orangefarbene Pfeil] zeigt nach rechts und markiert eine Reihe.",
+        "en": "The [focus|blue arrow] points up. The [candidate|orange arrow] points right along a rank."
+      },
+      "hints": [],
+      "visible": 0,
+      "options": [],
+      "front": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": [
+            {
+              "from": "b1",
+              "to": "b8",
+              "shape": "arrow",
+              "role": "focus",
+              "stage": 0
+            },
+            {
+              "from": "d3",
+              "to": "h3",
+              "shape": "arrow",
+              "role": "candidate",
+              "stage": 0
+            }
+          ]
+        }
+      ],
+      "back": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": [
+            {
+              "from": "b1",
+              "to": "b8",
+              "shape": "arrow",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "d3",
+              "to": "h3",
+              "shape": "arrow",
+              "role": "candidate",
+              "stage": 4
+            }
+          ]
+        }
+      ],
+      "source": "ChessClue · M01",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
+      "id": "M01-board-014",
+      "kind": "diagram",
+      "module": "M01",
+      "objective": "M01.axes",
+      "prerequisites": "M01.directions",
+      "difficulty": 1,
+      "stage": "P2",
+      "editions": [
+        {
+          "deck": "basics",
+          "level": 1,
+          "points": 1,
+          "order": 14
+        }
+      ],
+      "question": {
+        "de": "Welcher Pfeil zeigt eine waagerechte Reihe?",
+        "en": "Which arrow shows a horizontal rank?"
+      },
+      "answer": {
+        "de": "[solution|Der obere Pfeil].",
+        "en": "[solution|The top arrow]."
+      },
+      "explanation": {
+        "de": "Eine Reihe verläuft von einem Seitenrand zum anderen.",
+        "en": "A rank runs across the board from side to side."
+      },
+      "hints": [],
+      "visible": 0,
+      "options": [],
+      "front": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": [
+            {
+              "from": "a7",
+              "to": "h7",
+              "shape": "arrow",
+              "role": "focus",
+              "stage": 0
+            },
+            {
+              "from": "f1",
+              "to": "f5",
+              "shape": "arrow",
+              "role": "focus",
+              "stage": 0
+            }
+          ]
+        }
+      ],
+      "back": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": [
+            {
+              "from": "a7",
+              "to": "h7",
+              "shape": "arrow",
+              "role": "solution",
+              "stage": 4
+            }
+          ]
+        }
+      ],
+      "source": "ChessClue · M01",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
+      "id": "M01-board-015",
+      "kind": "diagram",
+      "module": "M01",
+      "objective": "M01.axes",
+      "prerequisites": "M01.directions",
+      "difficulty": 2,
+      "stage": "P3",
+      "editions": [
+        {
+          "deck": "basics",
+          "level": 1,
+          "points": 2,
+          "order": 15
+        }
+      ],
+      "question": {
+        "de": "Welcher gestrichelte Ring liegt auf derselben Linie wie der durchgezogene Kreis?",
+        "en": "Which dashed ring is on the same file as the solid circle?"
+      },
+      "answer": {
+        "de": "[solution|Der Ring vier Felder weiter oben].",
+        "en": "[solution|The ring four squares above it]."
+      },
+      "explanation": {
+        "de": "Gehe vom Kreis gerade nach oben, ohne seitlich abzubiegen.",
+        "en": "Go straight up from the circle without turning."
+      },
+      "hints": [],
+      "visible": 0,
+      "options": [],
+      "front": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": [
+            {
+              "from": "d3",
+              "shape": "circle",
+              "role": "focus",
+              "stage": 0
+            },
+            {
+              "from": "d7",
+              "shape": "circle",
+              "role": "candidate",
+              "stage": 0
+            },
+            {
+              "from": "g3",
+              "shape": "circle",
+              "role": "candidate",
+              "stage": 0
+            },
+            {
+              "from": "b5",
+              "shape": "circle",
+              "role": "candidate",
+              "stage": 0
+            },
+            {
+              "from": "f6",
+              "shape": "circle",
+              "role": "candidate",
+              "stage": 0
+            }
+          ]
+        }
+      ],
+      "back": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": [
+            {
+              "from": "d3",
+              "shape": "circle",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "d3",
+              "to": "d7",
+              "shape": "arrow",
+              "role": "solution",
+              "stage": 4
+            },
+            {
+              "from": "d7",
+              "shape": "square",
+              "role": "correct",
+              "stage": 4
+            }
+          ]
+        }
+      ],
+      "source": "ChessClue · M01",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
+      "id": "M01-board-016",
+      "kind": "diagram",
+      "module": "M01",
+      "objective": "M01.axes",
+      "prerequisites": "M01.directions",
+      "difficulty": 2,
+      "stage": "P5",
+      "editions": [
+        {
+          "deck": "basics",
+          "level": 1,
+          "points": 2,
+          "order": 16
+        }
+      ],
+      "question": {
+        "de": "Zeige das Feld auf der Linie des Kreises und der Reihe des Rahmens.",
+        "en": "Point to the square on the file of the circle and the rank of the frame."
+      },
+      "answer": {
+        "de": "[solution|Am Schnittpunkt] der beiden Wege.",
+        "en": "[solution|Where the two paths meet]."
+      },
+      "explanation": {
+        "de": "Gehe vom Kreis nach oben und vom Rahmen nach links.",
+        "en": "Go up from the circle and left from the frame."
+      },
+      "hints": [],
+      "visible": 0,
+      "options": [],
+      "front": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": [
+            {
+              "from": "c2",
+              "shape": "circle",
+              "role": "focus",
+              "stage": 0
+            },
+            {
+              "from": "g6",
+              "shape": "square",
+              "role": "neutral",
+              "stage": 0
+            }
+          ]
+        }
+      ],
+      "back": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": [
+            {
+              "from": "c2",
+              "shape": "circle",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "g6",
+              "shape": "square",
+              "role": "neutral",
+              "stage": 4
+            },
+            {
+              "from": "c2",
+              "to": "c6",
+              "shape": "arrow",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "g6",
+              "to": "c6",
+              "shape": "arrow",
+              "role": "neutral",
+              "stage": 4
+            },
+            {
+              "from": "c6",
+              "shape": "square",
+              "role": "correct",
+              "stage": 4
+            }
+          ]
+        }
+      ],
+      "source": "ChessClue · M01",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
+      "id": "M01-board-017",
+      "kind": "diagram",
+      "module": "M01",
+      "objective": "M01.diagonals",
+      "prerequisites": "M01.axes",
+      "difficulty": 1,
+      "stage": "P1",
+      "editions": [
+        {
+          "deck": "basics",
+          "level": 1,
+          "points": 1,
+          "order": 17
+        }
+      ],
+      "question": {
+        "de": "Eine Diagonale führt schräg von Ecke zu Ecke benachbarter Felder. Welcher Pfeil zeigt eine Diagonale?",
+        "en": "A diagonal runs through the corners of neighboring squares. Which arrow shows a diagonal?"
+      },
+      "answer": {
+        "de": "[solution|Der schräge Pfeil].",
+        "en": "[solution|The slanting arrow]."
+      },
+      "explanation": {
+        "de": "Bei jedem Schritt gehst du ein Feld zur Seite und eines nach oben oder unten.",
+        "en": "Each step takes you one square sideways and one up or down."
+      },
+      "hints": [],
+      "visible": 0,
+      "options": [],
+      "front": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": [
+            {
+              "from": "a7",
+              "to": "h7",
+              "shape": "arrow",
+              "role": "focus",
+              "stage": 0
+            },
+            {
+              "from": "b1",
+              "to": "b5",
+              "shape": "arrow",
+              "role": "focus",
+              "stage": 0
+            },
+            {
+              "from": "d2",
+              "to": "h6",
+              "shape": "arrow",
+              "role": "focus",
+              "stage": 0
+            }
+          ]
+        }
+      ],
+      "back": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": [
+            {
+              "from": "d2",
+              "to": "h6",
+              "shape": "arrow",
+              "role": "solution",
+              "stage": 4
+            }
+          ]
+        }
+      ],
+      "source": "ChessClue · M01",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
+      "id": "M01-board-018",
+      "kind": "diagram",
+      "module": "M01",
+      "objective": "M01.diagonals",
+      "prerequisites": "M01.axes",
+      "difficulty": 1,
+      "stage": "P2",
+      "editions": [
+        {
+          "deck": "basics",
+          "level": 1,
+          "points": 1,
+          "order": 18
+        }
+      ],
+      "question": {
+        "de": "Der Kreis liegt auf einem dunklen Feld. Welche Farbe haben die anderen Felder auf seiner Diagonale?",
+        "en": "The circle is on a dark square. What color are the other squares on its diagonal?"
+      },
+      "answer": {
+        "de": "Sie sind alle [solution|dunkel].",
+        "en": "They are all [solution|dark]."
+      },
+      "explanation": {
+        "de": "Bei einem schrägen Schritt bleibt die Feldfarbe gleich.",
+        "en": "A diagonal step keeps you on the same color."
+      },
+      "hints": [],
+      "visible": 0,
+      "options": [],
+      "front": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": [
+            {
+              "from": "a1",
+              "shape": "circle",
+              "role": "focus",
+              "stage": 0
+            }
+          ]
+        }
+      ],
+      "back": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": [
+            {
+              "from": "a1",
+              "shape": "circle",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "b2",
+              "shape": "square",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "c3",
+              "shape": "square",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "d4",
+              "shape": "square",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "e5",
+              "shape": "square",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "f6",
+              "shape": "square",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "g7",
+              "shape": "square",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "h8",
+              "shape": "square",
+              "role": "correct",
+              "stage": 4
+            }
+          ]
+        }
+      ],
+      "source": "ChessClue · M01",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
+      "id": "M01-board-019",
+      "kind": "diagram",
+      "module": "M01",
+      "objective": "M01.diagonals",
+      "prerequisites": "M01.axes",
+      "difficulty": 2,
+      "stage": "P3",
+      "editions": [
+        {
+          "deck": "basics",
+          "level": 1,
+          "points": 2,
+          "order": 19
+        }
+      ],
+      "question": {
+        "de": "Welcher gestrichelte Ring liegt auf einer Diagonale durch den Kreis?",
+        "en": "Which dashed ring lies on a diagonal through the circle?"
+      },
+      "answer": {
+        "de": "[solution|Der Ring rechts oben].",
+        "en": "[solution|The upper right ring]."
+      },
+      "explanation": {
+        "de": "Drei Schritte nach rechts und drei nach oben führen zum Ziel.",
+        "en": "The target is three squares right and three up."
+      },
+      "hints": [],
+      "visible": 0,
+      "options": [],
+      "front": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": [
+            {
+              "from": "c3",
+              "shape": "circle",
+              "role": "focus",
+              "stage": 0
+            },
+            {
+              "from": "f6",
+              "shape": "circle",
+              "role": "candidate",
+              "stage": 0
+            },
+            {
+              "from": "a7",
+              "shape": "circle",
+              "role": "candidate",
+              "stage": 0
+            },
+            {
+              "from": "g3",
+              "shape": "circle",
+              "role": "candidate",
+              "stage": 0
+            },
+            {
+              "from": "c5",
+              "shape": "circle",
+              "role": "candidate",
+              "stage": 0
+            }
+          ]
+        }
+      ],
+      "back": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": [
+            {
+              "from": "c3",
+              "shape": "circle",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "c3",
+              "to": "f6",
+              "shape": "arrow",
+              "role": "solution",
+              "stage": 4
+            },
+            {
+              "from": "f6",
+              "shape": "square",
+              "role": "correct",
+              "stage": 4
+            }
+          ]
+        }
+      ],
+      "source": "ChessClue · M01",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
+      "id": "M01-board-020",
+      "kind": "diagram",
+      "module": "M01",
+      "objective": "M01.diagonals",
+      "prerequisites": "M01.axes",
+      "difficulty": 2,
+      "stage": "P5",
+      "editions": [
+        {
+          "deck": "basics",
+          "level": 1,
+          "points": 2,
+          "order": 20
+        }
+      ],
+      "question": {
+        "de": "Liegen zwei gleichfarbige Felder immer auf einer Diagonale? Begründe deine Antwort am Brett.",
+        "en": "Do two squares of the same color always share a diagonal? Use the board to explain."
+      },
+      "answer": {
+        "de": "[solution|Nein]. Zwei dunkle Felder können auch in derselben Reihe liegen.",
+        "en": "[solution|No]. Two dark squares can also share a rank."
+      },
+      "explanation": {
+        "de": "Zwischen den markierten Feldern liegt ein helles Feld. Andere Beispiele sind möglich.",
+        "en": "A light square separates the marked squares. Other examples work too."
+      },
+      "hints": [],
+      "visible": 0,
+      "options": [],
+      "front": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": []
+        }
+      ],
+      "back": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": [
+            {
+              "from": "a1",
+              "shape": "square",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "c1",
+              "shape": "square",
+              "role": "focus",
+              "stage": 4
+            }
+          ]
+        }
+      ],
+      "source": "ChessClue · M01",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
+      "id": "M01-board-021",
+      "kind": "diagram",
+      "module": "M01",
+      "objective": "M01.coordinates",
+      "prerequisites": "M01.diagonals",
+      "difficulty": 1,
+      "stage": "P1",
+      "editions": [
+        {
+          "deck": "basics",
+          "level": 1,
+          "points": 1,
+          "order": 21
+        }
+      ],
+      "question": {
+        "de": "Welche Buchstaben tragen die acht Linien von links nach rechts?",
+        "en": "Which letters label the eight files from left to right?"
+      },
+      "answer": {
+        "de": "[solution|a, b, c, d, e, f, g, h].",
+        "en": "[solution|a, b, c, d, e, f, g, h]."
+      },
+      "explanation": {
+        "de": "Lies den unteren Rand. Jeder Buchstabe gehört zu einer ganzen Linie.",
+        "en": "Read the bottom edge. Each letter names a whole file."
+      },
+      "hints": [],
+      "visible": 0,
+      "options": [],
+      "front": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": []
+        }
+      ],
+      "back": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": [
+            {
+              "from": "a1",
+              "to": "a8",
+              "shape": "arrow",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "h1",
+              "to": "h8",
+              "shape": "arrow",
+              "role": "focus",
+              "stage": 4
+            }
+          ]
+        }
+      ],
+      "source": "ChessClue · M01",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
+      "id": "M01-board-022",
+      "kind": "diagram",
+      "module": "M01",
+      "objective": "M01.coordinates",
+      "prerequisites": "M01.diagonals",
+      "difficulty": 1,
+      "stage": "P2",
+      "editions": [
+        {
+          "deck": "basics",
+          "level": 1,
+          "points": 1,
+          "order": 22
+        }
+      ],
+      "question": {
+        "de": "Welche Zahlen tragen die Reihen von unten nach oben?",
+        "en": "Which numbers label the ranks from bottom to top?"
+      },
+      "answer": {
+        "de": "[solution|1, 2, 3, 4, 5, 6, 7, 8].",
+        "en": "[solution|1, 2, 3, 4, 5, 6, 7, 8]."
+      },
+      "explanation": {
+        "de": "Lies den linken Rand. Jede Zahl gehört zu einer ganzen Reihe.",
+        "en": "Read the left edge. Each number names a whole rank."
+      },
+      "hints": [],
+      "visible": 0,
+      "options": [],
+      "front": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": []
+        }
+      ],
+      "back": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": [
+            {
+              "from": "a1",
+              "to": "h1",
+              "shape": "arrow",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "a8",
+              "to": "h8",
+              "shape": "arrow",
+              "role": "focus",
+              "stage": 4
+            }
+          ]
+        }
+      ],
+      "source": "ChessClue · M01",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
+      "id": "M01-board-023",
+      "kind": "diagram",
+      "module": "M01",
+      "objective": "M01.coordinates",
+      "prerequisites": "M01.diagonals",
+      "difficulty": 2,
+      "stage": "P3",
+      "editions": [
+        {
+          "deck": "basics",
+          "level": 1,
+          "points": 2,
+          "order": 23
+        }
+      ],
+      "question": {
+        "de": "Auf welcher Linie und auf welcher Reihe liegt der Kreis?",
+        "en": "Which file and rank meet at the circle?"
+      },
+      "answer": {
+        "de": "Linie f, Reihe 3. Das Feld heißt [correct|f3].",
+        "en": "File f, rank 3. The square is [correct|f3]."
+      },
+      "explanation": {
+        "de": "Lies zuerst den Buchstaben und dann die Zahl.",
+        "en": "Read the letter first and the number second."
+      },
+      "hints": [],
+      "visible": 0,
+      "options": [],
+      "front": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": [
+            {
+              "from": "f3",
+              "shape": "circle",
+              "role": "focus",
+              "stage": 0
+            }
+          ]
+        }
+      ],
+      "back": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": [
+            {
+              "from": "f1",
+              "to": "f3",
+              "shape": "arrow",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "a3",
+              "to": "f3",
+              "shape": "arrow",
+              "role": "neutral",
+              "stage": 4
+            },
+            {
+              "from": "f3",
+              "shape": "square",
+              "role": "correct",
+              "stage": 4
+            }
+          ]
+        }
+      ],
+      "source": "ChessClue · M01",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
+      "id": "M01-board-024",
+      "kind": "diagram",
+      "module": "M01",
+      "objective": "M01.coordinates",
+      "prerequisites": "M01.diagonals",
+      "difficulty": 2,
+      "stage": "P5",
+      "editions": [
+        {
+          "deck": "basics",
+          "level": 1,
+          "points": 2,
+          "order": 24
+        }
+      ],
+      "question": {
+        "de": "Wie heißt der Schnittpunkt der c-Linie und der fünften Reihe?",
+        "en": "What is the name of the square where the c-file meets the fifth rank?"
+      },
+      "answer": {
+        "de": "[correct|c5].",
+        "en": "[correct|c5]."
+      },
+      "explanation": {
+        "de": "Folge der c-Linie nach oben bis zur Reihe 5.",
+        "en": "Follow the c-file up to rank 5."
+      },
+      "hints": [],
+      "visible": 0,
+      "options": [],
+      "front": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": []
+        }
+      ],
+      "back": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": [
+            {
+              "from": "c1",
+              "to": "c5",
+              "shape": "arrow",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "a5",
+              "to": "c5",
+              "shape": "arrow",
+              "role": "neutral",
+              "stage": 4
+            },
+            {
+              "from": "c5",
+              "shape": "square",
+              "role": "correct",
+              "stage": 4
+            }
+          ]
+        }
+      ],
+      "source": "ChessClue · M01",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
+      "id": "M01-board-025",
+      "kind": "diagram",
+      "module": "M01",
+      "objective": "M01.white",
+      "prerequisites": "M01.coordinates",
+      "difficulty": 1,
+      "stage": "P1",
+      "editions": [
+        {
+          "deck": "basics",
+          "level": 1,
+          "points": 1,
+          "order": 25
+        }
+      ],
+      "question": {
+        "de": "Zeige das Feld a1.",
+        "en": "Point to a1."
+      },
+      "answer": {
+        "de": "[correct|a1] liegt links unten.",
+        "en": "[correct|a1] is in the bottom left corner."
+      },
+      "explanation": {
+        "de": "Von Weiß aus beginnen hier die Buchstaben und die Zahlen.",
+        "en": "From White’s side, both labels start here."
+      },
+      "hints": [],
+      "visible": 0,
+      "options": [],
+      "front": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": []
+        }
+      ],
+      "back": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": [
+            {
+              "from": "a1",
+              "shape": "square",
+              "role": "correct",
+              "stage": 4
+            }
+          ]
+        }
+      ],
+      "source": "ChessClue · M01",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
+      "id": "M01-board-026",
+      "kind": "diagram",
+      "module": "M01",
+      "objective": "M01.white",
+      "prerequisites": "M01.coordinates",
+      "difficulty": 1,
+      "stage": "P2",
+      "editions": [
+        {
+          "deck": "basics",
+          "level": 1,
+          "points": 1,
+          "order": 26
+        }
+      ],
+      "question": {
+        "de": "Finde das Feld e4.",
+        "en": "Find e4."
+      },
+      "answer": {
+        "de": "Hier liegt [correct|e4].",
+        "en": "Here is [correct|e4]."
+      },
+      "explanation": {
+        "de": "Suche unten das e und links die 4. Folge beiden bis zum Schnittpunkt.",
+        "en": "Find e below and 4 on the left. Follow them to their meeting point."
+      },
+      "hints": [],
+      "visible": 0,
+      "options": [],
+      "front": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": []
+        }
+      ],
+      "back": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": [
+            {
+              "from": "e1",
+              "to": "e4",
+              "shape": "arrow",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "a4",
+              "to": "e4",
+              "shape": "arrow",
+              "role": "neutral",
+              "stage": 4
+            },
+            {
+              "from": "e4",
+              "shape": "square",
+              "role": "correct",
+              "stage": 4
+            }
+          ]
+        }
+      ],
+      "source": "ChessClue · M01",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
+      "id": "M01-board-027",
+      "kind": "diagram",
+      "module": "M01",
+      "objective": "M01.white",
+      "prerequisites": "M01.coordinates",
+      "difficulty": 2,
+      "stage": "P3",
+      "editions": [
+        {
+          "deck": "basics",
+          "level": 1,
+          "points": 2,
+          "order": 27
+        }
+      ],
+      "question": {
+        "de": "Benenne die Felder in dieser Reihenfolge. Kreis, Rahmen, gestrichelter Ring.",
+        "en": "Name the squares in order. Circle, frame, dashed ring."
+      },
+      "answer": {
+        "de": "Kreis [focus|b6], Rahmen [neutral|e2], Ring [candidate|g5].",
+        "en": "Circle [focus|b6], frame [neutral|e2], ring [candidate|g5]."
+      },
+      "explanation": {
+        "de": "Lies für jedes Zeichen zuerst die Linie, dann die Reihe.",
+        "en": "For each symbol, read the file first, then the rank."
+      },
+      "hints": [],
+      "visible": 0,
+      "options": [],
+      "front": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": [
+            {
+              "from": "b6",
+              "shape": "circle",
+              "role": "focus",
+              "stage": 0
+            },
+            {
+              "from": "e2",
+              "shape": "square",
+              "role": "neutral",
+              "stage": 0
+            },
+            {
+              "from": "g5",
+              "shape": "circle",
+              "role": "candidate",
+              "stage": 0
+            }
+          ]
+        }
+      ],
+      "back": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": [
+            {
+              "from": "b6",
+              "shape": "circle",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "e2",
+              "shape": "square",
+              "role": "neutral",
+              "stage": 4
+            },
+            {
+              "from": "g5",
+              "shape": "circle",
+              "role": "candidate",
+              "stage": 4
+            }
+          ]
+        }
+      ],
+      "source": "ChessClue · M01",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
+      "id": "M01-board-028",
+      "kind": "diagram",
+      "module": "M01",
+      "objective": "M01.white",
+      "prerequisites": "M01.coordinates",
+      "difficulty": 2,
+      "stage": "P5",
+      "editions": [
+        {
+          "deck": "basics",
+          "level": 1,
+          "points": 2,
+          "order": 28
+        }
+      ],
+      "question": {
+        "de": "Starte auf b3. Gehe drei Felder nach rechts und zwei nach oben. Wie heißt dein Ziel?",
+        "en": "Start on b3. Go three squares right and two up. Name your destination."
+      },
+      "answer": {
+        "de": "[correct|e5].",
+        "en": "[correct|e5]."
+      },
+      "explanation": {
+        "de": "Der Buchstabe wechselt von b zu e, die Zahl von 3 zu 5.",
+        "en": "The letter changes from b to e and the number from 3 to 5."
+      },
+      "hints": [],
+      "visible": 0,
+      "options": [],
+      "front": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": []
+        }
+      ],
+      "back": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": [
+            {
+              "from": "b3",
+              "shape": "circle",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "b3",
+              "to": "e3",
+              "shape": "arrow",
+              "role": "solution",
+              "stage": 4
+            },
+            {
+              "from": "e3",
+              "to": "e5",
+              "shape": "arrow",
+              "role": "solution",
+              "stage": 4
+            },
+            {
+              "from": "e5",
+              "shape": "square",
+              "role": "correct",
+              "stage": 4
+            }
+          ],
+          "counting": "steps"
+        }
+      ],
+      "source": "ChessClue · M01",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
+      "id": "M01-board-029",
+      "kind": "diagram",
+      "module": "M01",
+      "objective": "M01.black",
+      "prerequisites": "M01.white",
+      "difficulty": 1,
+      "stage": "P1",
+      "editions": [
+        {
+          "deck": "basics",
+          "level": 1,
+          "points": 1,
+          "order": 29
+        }
+      ],
+      "question": {
+        "de": "Du sitzt auf der schwarzen Seite. Wie heißt die Ecke links unten?",
+        "en": "You are sitting on Black’s side. Name the bottom left corner."
+      },
+      "answer": {
+        "de": "[correct|h8].",
+        "en": "[correct|h8]."
+      },
+      "explanation": {
+        "de": "Vor Schwarz liegt die achte Reihe. Links beginnt sie mit der h-Linie.",
+        "en": "Black sits by rank 8. The h-file is on the left."
+      },
+      "hints": [],
+      "visible": 0,
+      "options": [],
+      "front": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "black",
+          "coordinates": true,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": [
+            {
+              "from": "h8",
+              "shape": "circle",
+              "role": "focus",
+              "stage": 0
+            }
+          ]
+        }
+      ],
+      "back": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "black",
+          "coordinates": true,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": [
+            {
+              "from": "h8",
+              "shape": "square",
+              "role": "correct",
+              "stage": 4
+            }
+          ]
+        }
+      ],
+      "source": "ChessClue · M01",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
+      "id": "M01-board-030",
+      "kind": "diagram",
+      "module": "M01",
+      "objective": "M01.black",
+      "prerequisites": "M01.white",
+      "difficulty": 1,
+      "stage": "P2",
+      "editions": [
+        {
+          "deck": "basics",
+          "level": 1,
+          "points": 1,
+          "order": 30
+        }
+      ],
+      "question": {
+        "de": "Finde e4 aus Sicht von Schwarz.",
+        "en": "Find e4 from Black’s side."
+      },
+      "answer": {
+        "de": "Hier liegt [correct|e4].",
+        "en": "Here is [correct|e4]."
+      },
+      "explanation": {
+        "de": "Der Name bleibt gleich. Die Buchstaben laufen jetzt von h bis a.",
+        "en": "The name stays the same. The letters now run from h to a."
+      },
+      "hints": [],
+      "visible": 0,
+      "options": [],
+      "front": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "black",
+          "coordinates": true,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": []
+        }
+      ],
+      "back": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "black",
+          "coordinates": true,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": [
+            {
+              "from": "e8",
+              "to": "e4",
+              "shape": "arrow",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "h4",
+              "to": "e4",
+              "shape": "arrow",
+              "role": "neutral",
+              "stage": 4
+            },
+            {
+              "from": "e4",
+              "shape": "square",
+              "role": "correct",
+              "stage": 4
+            }
+          ]
+        }
+      ],
+      "source": "ChessClue · M01",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
+      "id": "M01-board-031",
+      "kind": "diagram",
+      "module": "M01",
+      "objective": "M01.black",
+      "prerequisites": "M01.white",
+      "difficulty": 2,
+      "stage": "P3",
+      "editions": [
+        {
+          "deck": "basics",
+          "level": 1,
+          "points": 2,
+          "order": 31
+        }
+      ],
+      "question": {
+        "de": "Du blickst von Schwarz auf das Brett. Wie heißen Kreis und Rahmen?",
+        "en": "Seen from Black’s side, which squares hold the circle and the frame?"
+      },
+      "answer": {
+        "de": "Kreis [focus|g7], Rahmen [neutral|c3].",
+        "en": "Circle [focus|g7], frame [neutral|c3]."
+      },
+      "explanation": {
+        "de": "Nach rechts gehst du im Alphabet zurück. Nach oben werden die Zahlen kleiner.",
+        "en": "Go right for earlier letters. Go up for smaller numbers."
+      },
+      "hints": [],
+      "visible": 0,
+      "options": [],
+      "front": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "black",
+          "coordinates": true,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": [
+            {
+              "from": "g7",
+              "shape": "circle",
+              "role": "focus",
+              "stage": 0
+            },
+            {
+              "from": "c3",
+              "shape": "square",
+              "role": "neutral",
+              "stage": 0
+            }
+          ]
+        }
+      ],
+      "back": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "black",
+          "coordinates": true,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": [
+            {
+              "from": "g7",
+              "shape": "circle",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "c3",
+              "shape": "square",
+              "role": "neutral",
+              "stage": 4
+            }
+          ]
+        }
+      ],
+      "source": "ChessClue · M01",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
+      "id": "M01-board-032",
+      "kind": "diagram",
+      "module": "M01",
+      "objective": "M01.black",
+      "prerequisites": "M01.white",
+      "difficulty": 2,
+      "stage": "P5",
+      "editions": [
+        {
+          "deck": "basics",
+          "level": 1,
+          "points": 2,
+          "order": 32
+        }
+      ],
+      "question": {
+        "de": "Gehe aus Sicht von Schwarz von f6 zwei Felder nach rechts und drei nach oben. Wo landest du?",
+        "en": "From Black’s side, start on f6. Go two squares right and three up. Where do you land?"
+      },
+      "answer": {
+        "de": "[correct|d3].",
+        "en": "[correct|d3]."
+      },
+      "explanation": {
+        "de": "Nach rechts geht es von f zu d. Nach oben geht es von 6 zu 3.",
+        "en": "Going right takes you from f to d. Going up takes you from 6 to 3."
+      },
+      "hints": [],
+      "visible": 0,
+      "options": [],
+      "front": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "black",
+          "coordinates": true,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": []
+        }
+      ],
+      "back": [
+        {
+          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "black",
+          "coordinates": true,
+          "rule": "Board geometry only. No piece moves.",
+          "marks": [
+            {
+              "from": "f6",
+              "shape": "circle",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "f6",
+              "to": "d6",
+              "shape": "arrow",
+              "role": "solution",
+              "stage": 4
+            },
+            {
+              "from": "d6",
+              "to": "d3",
+              "shape": "arrow",
+              "role": "solution",
+              "stage": 4
+            },
+            {
+              "from": "d3",
+              "shape": "square",
+              "role": "correct",
+              "stage": 4
+            }
+          ],
+          "counting": "steps"
+        }
+      ],
+      "source": "ChessClue · M01",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    }
+  ],
+  "decks": [
+    {
+      "id": "basics",
+      "name": "Foundations",
+      "color": "#006c60",
+      "target": "Beginner"
+    }
+  ],
+  "layout": {
+    "width": 63,
+    "height": 88,
+    "bleed": 3,
+    "safe": 4,
+    "font": 3.2,
+    "theme": "Modern",
+    "brand": "#673eb4",
+    "palette": {
+      "focus": "#1266ab",
+      "candidate": "#a45b00",
+      "legal": "#00685b",
+      "threat": "#ba2042",
+      "defense": "#7232ad",
+      "correct": "#197337",
+      "incorrect": "#af301b",
+      "solution": "#5732a0",
+      "neutral": "#384553"
+    }
+  }
+}

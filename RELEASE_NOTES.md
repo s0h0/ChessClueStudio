@@ -1,8 +1,12 @@
 # Release notes
 
+## M01 · Einstieg
+
+The first 32 bilingual exercises now teach one beginner skill at a time. Select M01 · Start for 24 cards with the same rewards. Each fourth Foundations card is a checkpoint. Existing book projects referencing revised IDs need a selection review. The previous edition remains a separate [archive](docs/archive/M01-original.json).
+
 ## M01 · Zählfelder
 
-Teaching diagrams omit all count labels. Card 013 pairs blue and orange arrows with matching words. Route diagrams skip the start, use a single green check and keep short arrows visible. Card 012 distinguishes working backward from checking the forward path.
+Teaching diagrams omit all count labels. Card 013 pairs blue and orange arrows with matching words. Route diagrams skip the start, use a single green check and keep short arrows visible. Card 012 now uses a simple downward path.
 
 ## M01 · Brett und Orientierung
 

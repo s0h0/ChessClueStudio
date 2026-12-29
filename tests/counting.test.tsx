@@ -20,7 +20,7 @@ function show(n: number, back = true, stage = 4) {
   );
 }
 it("keeps the eight dotted borders unnumbered on both sides", () => {
-  for (const n of [1, 2]) {
+  for (const n of [3]) {
     expect(card(n).answer.de).toBe("[correct|Acht] Felder.");
     for (const stage of [0, 4]) {
       const front = show(n, false, stage);
@@ -33,11 +33,11 @@ it("keeps the eight dotted borders unnumbered on both sides", () => {
 it("counts visited squares only and draws one start circle and one check", () => {
   for (const [n, path] of [
     [9, "d4"],
-    [10, "f3 f4 f5"],
-    [11, "c3 d3 d4 d5 d6"],
-    [12, "d5 c5 c4"],
-    [28, "c3 d3 e3 e4 e5"],
-    [32, "e6 d6 d5 d4 d3"],
+    [10, "f3"],
+    [11, "c5"],
+    [12, "c5 c4"],
+    [15, "d4 d5 d6"],
+    [31, "e4"],
   ] as const) {
     const svg = show(n);
     expect(
@@ -51,7 +51,7 @@ it("counts visited squares only and draws one start circle and one check", () =>
     expect(card(n).back[0].marks[0].from).toBe(card(n).back[0].marks[1].from);
   }
   expect(show(10)).not.toContain("<text");
-  expect(show(12, false)).not.toContain('data-from="e5"');
+  expect(show(12, false)).not.toContain('data-from="c4"');
 });
 it("extends the single step shaft without changing chess arrow geometry", () => {
   expect(line("c4", "d4", false, false, true).short).toBe(true);
@@ -59,6 +59,13 @@ it("extends the single step shaft without changing chess arrow geometry", () => 
 });
 it("retains move numbers on unrelated multi-arrow diagrams", () => {
   const board = structuredClone(card(11).back[0]);
+  board.marks = ["c3", "d3"].map((from, i) => ({
+    from,
+    to: i === 0 ? "d3" : "d5",
+    role: "solution",
+    shape: "arrow",
+    stage: 4,
+  }));
   delete board.counting;
   board.kind = "playable";
   const svg = renderToStaticMarkup(
@@ -67,13 +74,13 @@ it("retains move numbers on unrelated multi-arrow diagrams", () => {
   expect(svg).toMatch(/>1<.*>2</);
 });
 it("requires counted fields behind a green total", () => {
-  const c = structuredClone(card(1));
+  const c = structuredClone(card(3));
   c.back[0].marks = [];
   expect(issues(c, p).join()).toContain("missing board role");
 });
 it("places the check away from the incoming vertical arrowhead", () => {
   expect(show(10)).toContain(
-    'data-count-check="f5" transform="translate(5.74 3.26)"',
+    'data-count-check="f3" transform="translate(5.74 5.26)"',
   );
   expect(show(12)).toContain(
     'data-count-check="c4" transform="translate(2.74 4.74)"',

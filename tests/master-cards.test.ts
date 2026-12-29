@@ -101,9 +101,10 @@ it("starts Foundations with 32 ordered teaching cards and hides solutions", () =
       ).toBe(true);
     }
     expect(card.back[0].marks.every((m) => m.stage === 4)).toBe(true);
-    expect(card.back[0].orientation).toBe(
-      i === 7 || i >= 28 ? "black" : "white",
-    );
+    for (const board of [...card.front, ...card.back])
+      expect(board.orientation).toBe("white");
+    expect(card.editions.some((e) => e.deck === "m01-start")).toBe(i % 4 !== 2);
+    expect(card.difficulty).toBeLessThanOrEqual(3);
   });
   expect(
     cards
@@ -114,4 +115,19 @@ it("starts Foundations with 32 ordered teaching cards and hides solutions", () =
         ),
       ),
   ).toBe(true);
+});
+
+it("keeps the short course playable and preserves the original 32 cards separately", () => {
+  const original = parse(
+    JSON.parse(readFileSync("docs/archive/M01-original.json", "utf8")),
+  );
+  expect(original.cards.map((c) => c.id)).toEqual(
+    cards.slice(0, 32).map((c) => c.id),
+  );
+  expect(original.cards[31].front[0].orientation).toBe("black");
+  const short = cards.flatMap((c) =>
+    c.editions.filter((e) => e.deck === "m01-start"),
+  );
+  expect(short).toHaveLength(24);
+  expect(new Set(short.map((e) => e.points))).toEqual(new Set([1, 2, 3, 4, 5]));
 });

@@ -1,5 +1,10 @@
 # Implementation backlog
 
+## M01 · Einstieg
+
+- [x] Add 24-card starter selection, eight optional exercises and original archive.
+- [ ] Observe first-time learners and calibrate the 1–5 point rewards. Revisit Black’s perspective after fluent White-side naming.
+
 ## M01 · Zählfelder
 
 - [x] Separate counting from move numbering on M01 diagrams.

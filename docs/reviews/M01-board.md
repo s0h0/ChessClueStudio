@@ -1,5 +1,16 @@
 # M01 · Brett und Orientierung
 
+## Aktuelle Einsteigerfassung
+
+Der [Kartenplan](../M01-Brett.md) ersetzt die frühere Reihenfolge. Alle 32 Karten wurden in beiden Sprachen neu bearbeitet. Die siebte Gruppe übt das Finden von Feldern. Die achte wiederholt die Inhalte ohne Perspektivwechsel. Die frühere Gruppe M01.black und alle übrigen Originalaufgaben liegen im [separaten Archiv](../archive/M01-original.json). Keine neuen Freigaben. Der Startstapel verwendet die gleichen IDs und Punkte wie das Grunddeck und lässt jede dritte Karte einer Vierergruppe weg. Vorwissen wird in den ersten beiden Aufgaben aufgebaut. Die vierte Aufgabe dient der Anwendung. Die Stufen P1, P2 und P5 stehen damit für sich. Das Grunddeck ergänzt P3. P4 bleibt wie bisher offen. Punkte von 1 bis 5 sind Spielbelohnungen. Die Schwierigkeit bleibt bei 1 bis 3. Ein Lerntest mit Anfängern und die Prüfung durch Trainer stehen aus.
+
+Vier unabhängige KI-Sichtungen ohne kritische oder hohe Befunde. Hinweise zu 011, 013, 014, 017 und 030 sind berücksichtigt. Die Form der Pfeile ergänzt die Farbe. Die Kurzfassung hat einen eigenen Decknamen und keine separate Nummerierung auf den Karten. Bestehende Buchauswahlen mit geänderten Karten erfordern eine erneute Prüfung.
+
+Kurzprüfung mit 19 gezielten Tests und separater didaktischer Prüfung. Der Vergleich zu 5dd79ee bestätigt 300 unveränderte Karten und 32 vollständig archivierte Originale. Das zusätzliche Deck verändert die Reihenfolge im Prüfschlüssel für alle 332 Karten. Keine neuen Blocker. 998 bestehende Befunde, darunter 535 bestehende Blocker. Der P4-Hinweis für M01.review ersetzt den für M01.black. Die anfänglichen Schwierigkeitssprünge im Kurzdeck wurden beseitigt. Beide deutschen Duplexfassungen wurden exportiert.
+
+## Historische Prüfung der Originalfassung
+
+
 ## Umfang
 
 32 neue zweisprachige Entwürfe im öffentlichen Studio-Master. Reihenfolge 1–32 vor dem bisherigen Minimum 104. Die bisherigen 169 Grundkarten tragen damit die Nummern 033–201. Die restlichen Decks behalten ihre Reihenfolge. Alte IDs, Felder und Prüffingerabdrücke bleiben erhalten. Die bisherigen Einstiegsfragen dienen der Wiederholung. Private Tresore, Academy, Spielfragen und die eigenen Muster der Spielanleitung bleiben separat.

@@ -17,7 +17,9 @@ it("prints one shared insert then all ten intact playing sequences in project or
     [],
     false,
   );
-  expect(rows).toHaveLength(431);
+  expect(rows).toHaveLength(
+    project.cards.filter((c) => c.kind !== "rules").length + 1,
+  );
   expect(rows[0].card.kind).toBe("rules");
   expect(rows.filter((x) => x.card.kind === "rules")).toHaveLength(1);
   expect(counts.map((x) => x.id)).toEqual(ids);

@@ -5,6 +5,16 @@ test("Print Studio combines selected mini-decks with one shared insert", async (
   page,
 }, info) => {
   test.setTimeout(120000);
+  const master = JSON.parse(
+    readFileSync("public/ChessClueMaster.json", "utf8"),
+  );
+  const playing = master.cards.filter(
+    (card: { kind: string }) => card.kind !== "rules",
+  );
+  const total = playing.length + 1;
+  const firstPair = playing.filter((card: { editions: { deck: string }[] }) =>
+    ["mini-01", "mini-02"].includes(card.editions[0].deck),
+  );
   await page.goto("/#studio");
   await expect(page.locator("article").first()).toBeVisible({ timeout: 45000 });
   await page.locator(".management:not([open]) summary").click();
@@ -13,10 +23,10 @@ test("Print Studio combines selected mini-decks with one shared insert", async (
   const exportPdf = page.getByText("Export PDF proof");
   await expect(exportPdf).toBeDisabled();
   await page.getByLabel("Approved only").uncheck();
-  await expect(page.getByText(/431 matching cards/)).toBeVisible();
+  await expect(page.getByText(total + " matching cards")).toBeVisible();
   await page.getByText("Validate batch").click();
   const report = page.getByRole("region", { name: "Validation report" });
-  await expect(report).toContainText("431 cards · 0 export issues", {
+  await expect(report).toContainText(total + " cards · 0 export issues", {
     timeout: 30000,
   });
   await page.getByText("Clear decks").click();
@@ -36,7 +46,7 @@ test("Print Studio combines selected mini-decks with one shared insert", async (
       /\/MediaBox \[0 0 ([\d.]+) ([\d.]+)\]/g,
     ),
   ];
-  expect(boxesInPdf).toHaveLength(134);
+  expect(boxesInPdf).toHaveLength(2 * (firstPair.length + 1));
   for (const [i, [, w, h]] of boxesInPdf.entries()) {
     expect((+w * 25.4) / 72).toBeCloseTo(i < 2 ? 105 : 69, 1);
     expect((+h * 25.4) / 72).toBeCloseTo(i < 2 ? 148 : 94, 1);
@@ -84,7 +94,9 @@ test("Separate and duplex proofs share the insert and validate per edition", asy
   await expect(page.getByText(/3 matching cards/)).toBeVisible();
   await expect(page.locator(".print-decks")).toContainText("prints once");
   for (const mode of ["Separate", "A4 duplex"]) {
-    await page.getByRole("combobox", { name: "Pages", exact: true }).selectOption(mode);
+    await page
+      .getByRole("combobox", { name: "Pages", exact: true })
+      .selectOption(mode);
     const files = (mode === "Separate" ? ["front", "back"] : ["proof"]).map(
       (suffix) =>
         page.waitForEvent("download", (file) =>

@@ -50,3 +50,7 @@ Visible card faces come directly from the existing Modern renderer with the publ
 ## Coordinated shop scenes — 2026-12-29
 
 The owner requested publication of matching concepts for all six existing offers. Advanced uses a burgundy version of the Basics box and exact Modern synthetic mate-in-one faces. The Book uses a cream/violet cover concept. Online, School and Club use branded device scenes with visible KONZEPT badges and explicit example-interface captions. Keep complete 3:2 compositions, distinct German alt text and responsive exports. These marketing illustrations do not approve manufacture or promise implemented service screens. [Provenance and checks](reviews/shop-product-scenes.md).
+
+## Online learning game cards — 2026-12-29
+
+The requested learning redesign uses a dark violet/slate stage, a light question/feedback panel and a raised board frame. Create depth with frame bevels and layered shadows; keep the SVG board front-facing and its square geometry unchanged. On wide screens place the board beside the question; stack question, board and feedback when Academy has at most 840px of available width. Keep progress compact, hints optional and feedback explicit. Preserve the existing semantic board colors, logo, vector pieces and print layouts. This presentation adds no motion or rendering dependency. [Implementation and review](reviews/learning-game-cards.md).

@@ -603,3 +603,236 @@ header > a {
 .academy .first-move{max-width:180px;text-align:center;margin:0 auto}
 .academy .first-move img{width:100%;height:auto;display:block;border-radius:14px}
 .academy .first-move button{margin-top:8px;font-size:14px}
+
+/* Learning game stage: depth belongs to the frame, never the interactive squares. */
+.academy:has(.lesson, .pool-question) {
+  container-type: inline-size;
+}
+.academy:has(.lesson, .pool-question) .clueprefs {
+  justify-content: flex-start;
+  gap: 6px;
+  margin: 8px 0 12px;
+  padding-right: 56px;
+}
+.academy:has(.lesson, .pool-question) .clueprefs button {
+  border: 1px solid #dcd7e8;
+  border-radius: 12px;
+  padding: 8px 12px;
+  background: #fff;
+  color: #514466;
+  font-size: 12px;
+}
+.academy:has(.lesson, .pool-question) .clueprefs button[aria-pressed="true"] {
+  background: #ede5fa;
+  color: #48247a;
+}
+.academy .lesson {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  grid-template-areas: "board brief" "board reply";
+  gap: 0 28px;
+  align-items: center;
+  padding: clamp(16px, 2.8vw, 32px);
+  border: 1px solid #45415b;
+  border-radius: 28px;
+  color: #201c31;
+  background:
+    radial-gradient(ellipse at 12% 0, #7560aa35, transparent 65%),
+    linear-gradient(145deg, #29283f, #171c2b);
+  box-shadow: 0 18px 40px #2720391c, inset 0 1px 0 #ffffff20;
+}
+.academy .lesson .brief {
+  padding: 24px 24px 8px;
+  border-radius: 20px 20px 0 0;
+  background: #faf9fd;
+  min-width: 0;
+}
+.academy .lesson .brief small {
+  display: block;
+  padding: 0;
+  color: #654789;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: .08em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+.academy .lesson .brief progress {
+  width: 100%;
+  max-width: none;
+  height: 5px;
+  margin: 10px 0 20px;
+  background: #e5dfef;
+  accent-color: #7850b5;
+}
+.academy .lesson progress::-webkit-progress-bar { background: #e5dfef; }
+.academy .lesson progress::-webkit-progress-value { background: #7850b5; border-radius: 8px; }
+.academy .lesson progress::-moz-progress-bar { background: #7850b5; border-radius: 8px; }
+.academy .lesson .brief h1 {
+  margin: 0 0 12px;
+  font-size: clamp(22px, 2.5vw, 30px);
+  line-height: 1.22;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.academy .lesson .brief > p,
+.academy .lesson .respond p {
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 8px 0;
+}
+.academy .lesson .brief > strong {
+  display: inline-block;
+  color: #655975;
+  font-size: 12px;
+  font-weight: 500;
+}
+.academy .lesson .boardbox,
+.academy .pool-question .pool-boards figure {
+  box-sizing: border-box;
+  padding: 10px;
+  border: 1px solid #8e829c;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #e1d7ec, #8b809a);
+  box-shadow: 0 8px 0 #4a4358, 0 12px 0 #100f1c, 0 24px 28px #080b1859, inset 0 1px 0 #fff9;
+}
+.academy .lesson .boardbox {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto 12px;
+}
+.academy .lesson .boardbox .demo {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  margin: 0;
+  border-radius: 6px;
+  background: #faf6ea;
+}
+.academy .lesson .respond {
+  padding: 8px 24px 24px;
+  border-radius: 0 0 20px 20px;
+  background: #faf9fd;
+  min-width: 0;
+}
+.academy .lesson .explain {
+  border: 1px solid #b9ddcf;
+  border-radius: 12px;
+  padding: 12px;
+  background: #e5f4ed;
+}
+.academy .lesson .explain.again {
+  border-color: #e8cf99;
+  background: #fff3da;
+}
+.academy .lesson .controls {
+  gap: 8px;
+  margin-top: 16px;
+}
+.academy .lesson .controls button,
+.academy .pool-question button {
+  min-height: 44px;
+  border-radius: 12px;
+}
+.academy .lesson .controls .cta,
+.academy .pool-question .cta {
+  padding: 12px 20px;
+  border: 1px solid #6840a0;
+  color: white;
+  background: linear-gradient(#8056b9, #633c9a);
+  box-shadow: 0 3px 0 #40236b;
+}
+.academy .lesson .controls .play-icon {
+  width: 44px;
+  padding: 10px;
+  border: 1px solid #d4c7e5;
+  background: #eee7f6;
+  color: #573580;
+}
+.academy .lesson :focus-visible:not([data-square]),
+.academy .pool-question :focus-visible:not([data-square]) {
+  outline: 3px solid #8556bd;
+  outline-offset: 3px;
+}
+.academy .lesson h1:focus:not(:focus-visible) { outline: none; }
+.academy .lesson .card-feedback {
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px solid #e3deeb;
+}
+.academy .pool-question {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  grid-template-areas: "board copy" "feedback feedback";
+  gap: 24px;
+  padding: 24px;
+  border: 1px solid #45415b;
+  background: linear-gradient(145deg, #29283f, #171c2b);
+  box-shadow: 0 18px 40px #2720391c;
+}
+.academy .pool-panel .pool-question { padding: 24px; }
+.academy .pool-question .pool-copy {
+  grid-area: copy;
+  min-width: 0;
+  padding: 20px;
+  border-radius: 18px;
+  background: #faf9fd;
+}
+.academy .pool-question .pool-boards { grid-area: board; min-width: 0; color: #f3eff9; }
+.academy .pool-question .pool-boards figure { margin-bottom: 12px; }
+.academy .pool-question .pool-boards figcaption { color: #292137; }
+.academy .pool-question .pool-copy h2 { font-size: clamp(21px, 2.2vw, 28px); }
+.academy .pool-question .answers { gap: 8px; }
+.academy .pool-question .answers button {
+  justify-content: flex-start;
+  text-align: left;
+  background: #fff;
+  border-color: #d7cde4;
+}
+.academy .pool-question .answers button[aria-pressed="true"] {
+  color: #fff;
+  background: #633c9a;
+}
+.academy .pool-question > .card-feedback {
+  grid-area: feedback;
+  padding: 12px;
+  border-radius: 14px;
+  background: #faf9fd;
+}
+.academy .pool-question[data-format="fact"] {
+  grid-template-columns: 1fr;
+  grid-template-areas: "copy" "feedback";
+}
+@container (max-width: 840px) {
+  .academy .lesson {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "brief" "board" "reply";
+    gap: 20px;
+    padding: 14px;
+    border-radius: 22px;
+  }
+  .academy .lesson .brief { border-radius: 14px; padding: 16px; }
+  .academy .lesson .brief h1 { font-size: 23px; margin-bottom: 8px; }
+  .academy .lesson .brief progress { margin: 8px 0 12px; }
+  .academy .lesson .boardbox { max-width: 420px; padding: 7px; }
+  .academy .lesson .respond { border-radius: 14px; padding: 16px; }
+  .academy .lesson .respond > div > p:only-child { margin: 0; }
+  .academy .lesson .controls { margin-top: 12px; }
+  .academy .pool-question {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "copy" "board" "feedback";
+    gap: 18px;
+    padding: 14px;
+  }
+  .academy .pool-panel .pool-question { padding: 14px; }
+  .academy .pool-question .pool-copy { padding: 16px; }
+}
+@container (max-width: 380px) {
+  .academy .lesson { padding: 10px; gap: 16px; border-radius: 18px; }
+  .academy .lesson .brief, .academy .lesson .respond { padding: 12px; }
+  .academy .lesson .brief h1 { font-size: 21px; }
+  .academy .lesson .brief > p, .academy .lesson .respond p { font-size: 13px; }
+  .academy:has(.lesson, .pool-question) .clueprefs button { padding: 6px 8px; font-size: 11px; }
+}

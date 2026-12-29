@@ -1,5 +1,13 @@
 # Implementation backlog
 
+## Online learning game cards
+
+- [x] Simplify Academy question/answer cards and shared practice cards with a raised board, compact question panel and responsive game stage.
+- [x] Preserve content, hints, keyboard input, learning evidence, game points, invitation routes and print geometry.
+- [x] Complete focused verification and four independent reviews; publication follows the existing Pages workflow. See [review record](docs/reviews/learning-game-cards.md).
+- [ ] UX-LC-01: evaluate hint access beside the question at 320×640 with learners; current narrow layouts scroll vertically without clipping.
+- [ ] LC-ARCH-01: consolidate older lesson CSS overrides during a future scoped stylesheet cleanup.
+
 ## German master follow-up
 
 [Language and diagram review](docs/reviews/master-de.md) completed for the reported German findings. Continue trainer and learner checks, especially transfer after hints and the remaining cross-language explanation and progression gaps. Validate optional themes and physical proofs separately.

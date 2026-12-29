@@ -73,7 +73,9 @@ test("keyboard and print preview agree for all diagram examples", async ({
       await expect(lab.locator("[aria-atomic=true]")).toContainText(
         black ? "g1" : "b8",
       );
-      const preview = lab.locator("details");
+      const preview = lab
+        .locator("details")
+        .filter({ has: page.locator("summary", { hasText: "Druckvorschau" }) });
       if ((await preview.getAttribute("open")) === null)
         await preview.locator("summary").click();
       const marks = await preview

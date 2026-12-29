@@ -142,6 +142,9 @@ Card dimensions, manufacturer, artwork rights, authoritative dataset, print colo
 - [x] Twelve public seats across six modes with reconnect, large result and capacity tests.
 - [ ] Before enabling 30 seats, run a managed WebSocket classroom pilot with physical devices, simultaneous answers and school-network reconnect tests.
 
+- [x] Check WebRTC reachability before readiness and recover silent channels on mobile return.
+- [ ] Verify carrier-to-carrier traversal and OS suspension on physical phones. No managed relay is configured by this change.
+
 ## Local card recall
 - [x] Add adaptive practice, a no-points retry queue, solo variants and a bilingual training overview.
 - [ ] Validate spacing and transfer with learners. Revisit concurrent writes if supporting simultaneous training tabs or multiple learner profiles.

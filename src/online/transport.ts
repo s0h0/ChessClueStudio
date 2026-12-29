@@ -1,3 +1,4 @@
+import { heartbeat } from "./heartbeat";
 import { decoder, sendSnapshot } from "./frames";
 import { trace, observe, safeType } from "./trace";
 import { incoming } from "./protocol";
@@ -65,7 +66,21 @@ export function connectRoom(
     close: () => {},
   });
   const clock = hub ? setInterval(() => hub.flush(), 250) : undefined;
+  let wake = () => {};
+  const resume = () => {
+    if (!document.hidden && navigator.onLine !== false && !stopped) wake();
+  };
+  if (typeof window !== "undefined") {
+    window.addEventListener("online", resume);
+    window.addEventListener("pageshow", resume);
+    document.addEventListener("visibilitychange", resume);
+  }
   function stop() {
+    if (typeof window !== "undefined") {
+      window.removeEventListener("online", resume);
+      window.removeEventListener("pageshow", resume);
+      document.removeEventListener("visibilitychange", resume);
+    }
     if (stopped) return;
     trace("session stopped");
     stopped = true;
@@ -82,10 +97,15 @@ export function connectRoom(
     stop();
     update({ error });
   }
+  const mobileGuest = !service && !hello.create;
+  let failure = "";
   async function open() {
     if (stopped) return;
+    wake = () => {};
     const key = ++generation;
     trace("attempt " + ++sequence + (joined ? " reconnect" : " initial"));
+    let probe: ReturnType<typeof heartbeat> | undefined;
+    let verified = false;
     let stage = service ? "WebSocket" : "signaling";
     function timedOut() {
       if (!current()) return;
@@ -101,11 +121,16 @@ export function connectRoom(
       clearTimeout(timeout);
       release();
       if (!hub) send = () => {};
-      if (!joined && ++attempt >= 5) {
+      if (mobileGuest && (missing || stage !== "signaling"))
+        failure = missing
+          ? "Raum nicht gefunden. Prüft den Code und lasst die Spielleitung den Raum im Vordergrund öffnen."
+          : "Der Spielkanal antwortet nicht. Probiert dasselbe WLAN oder ein anderes Netz.";
+      if (!joined && ++attempt >= (mobileGuest ? 24 : 5)) {
         fail(
-          missing
-            ? "Raum nicht gefunden. Prüfe den Code und ob der Raum noch offen ist."
-            : "Keine Verbindung. Prüft eure Internetverbindung und öffnet beide Spielseiten im Vordergrund.",
+          failure ||
+            (missing
+              ? "Raum nicht gefunden. Prüfe den Code und ob der Raum noch offen ist."
+              : "Keine Verbindung. Prüft eure Internetverbindung und öffnet beide Spielseiten im Vordergrund."),
         );
         return;
       }
@@ -125,11 +150,16 @@ export function connectRoom(
               : "Wir suchen Raum " + hello.code) +
               " … Versuch " +
               (attempt + 1) +
-              " von 5",
+              (mobileGuest ? " von 24" : " von 5"),
       );
       const delay = joined ? 1500 : Math.min(1200 * attempt, 4000);
       trace("retry in " + delay + "ms");
       retry = setTimeout(open, delay);
+      wake = () => {
+        if (stopped) return;
+        clearTimeout(retry);
+        void open();
+      };
     }
     function receive(m: Message) {
       if (!current() || !m || typeof m !== "object") return;
@@ -188,7 +218,11 @@ export function connectRoom(
           " revision=" +
           parsed.data.state.revision,
       );
-      restored();
+      if (mobileGuest && !verified) {
+        clearTimeout(timeout);
+        status("Verbindung wird geprüft …");
+        probe?.ping();
+      } else restored();
       update(parsed.data);
     }
     timeout = setTimeout(timedOut, 18000);
@@ -246,6 +280,7 @@ export function connectRoom(
       let reconnect: ReturnType<typeof setTimeout> | undefined;
       release = () => {
         clearTimeout(reconnect);
+        probe?.stop();
         peer.destroy();
       };
       // A signaling outage need not tear down established WebRTC channels.
@@ -260,18 +295,36 @@ export function connectRoom(
             fail("Die Verbindung ist abgelaufen. Erstelle einen neuen Raum."),
           90000,
         );
-        reconnect = setTimeout(() => {
+        function repair() {
+          clearTimeout(reconnect);
+          wake = () => {};
           if (!current()) return;
           timeout = setTimeout(timedOut, 18000);
           try {
             if (peer.disconnected) {
               trace("signaling reconnect");
               peer.reconnect();
+              const started = Date.now();
+              wake = () => {
+                if (!current() || peer.open || Date.now() - started < 5000)
+                  return;
+                // Keep healthy data channels until the normal timeout.
+                if (
+                  hub?.game
+                    .view(Date.now())
+                    .players.some((p, i) => i > 0 && p.online)
+                )
+                  return;
+                lost();
+                wake();
+              };
             } else if (!peer.open) lost();
           } catch {
             lost();
           }
-        }, 1500);
+        }
+        wake = repair;
+        reconnect = setTimeout(repair, 1500);
       }
       peer.on("error", (e) => {
         trace("peer error " + safeType(e.type));
@@ -309,6 +362,9 @@ export function connectRoom(
         if (!current()) return;
         trace("signaling open");
         if (hub) {
+          wake = () => {
+            if (peer.disconnected || peer.destroyed) signalLost();
+          };
           trace("host ready");
           clearTimeout(reconnect);
           restored();
@@ -328,20 +384,44 @@ export function connectRoom(
         observe(c);
         c.on("open", () => {
           if (current()) {
+            failure = "";
             stage = "room response";
             trace("sending hello");
             c.send(hello);
           }
         });
-        c.on(
-          "data",
-          decoder(receive, () => {
-            if (current()) {
-              trace("invalid snapshot frame");
-              lost();
-            }
-          }),
+        probe = heartbeat(
+          () => {
+            if (current() && c.open) c.send("ping");
+          },
+          () => {
+            if (!current() || verified) return;
+            verified = true;
+            trace("round trip verified");
+            restored();
+          },
+          () => {
+            if (!current()) return;
+            trace("round trip timeout");
+            lost();
+          },
         );
+        wake = () => {
+          if (!current()) return;
+          if (stage === "active") probe?.ping();
+          else if (peer.disconnected || peer.destroyed) lost();
+        };
+        const frame = decoder(receive, () => {
+          if (current()) {
+            trace("invalid snapshot frame");
+            lost();
+          }
+        });
+        c.on("data", (packet) => {
+          if (!current()) return;
+          if (packet === "pong") probe?.pong();
+          else frame(packet);
+        });
         c.on("close", lost);
         c.on("error", lost);
         send = (m) => {
@@ -356,9 +436,10 @@ export function connectRoom(
   expiry = setTimeout(
     () =>
       fail(
-        "Keine Verbindung. Prüft, ob der Raum offen ist und beide Geräte online sind.",
+        failure ||
+          "Keine Verbindung. Prüft, ob der Raum offen ist und beide Geräte online sind.",
       ),
-    45000,
+    mobileGuest ? 90000 : 45000,
   );
   const start = setTimeout(open, 0);
   return {
@@ -375,7 +456,17 @@ function serve(hub: Hub, c: DataConnection) {
     trace("channel timeout");
     c.close();
   }, 20000);
+  let watchdog: ReturnType<typeof setTimeout>;
+  function alive() {
+    clearTimeout(watchdog);
+    watchdog = setTimeout(() => {
+      trace("guest heartbeat timeout");
+      drop();
+      c.close();
+    }, 14000);
+  }
   function drop() {
+    clearTimeout(watchdog);
     clearTimeout(timer);
     client?.drop();
   }
@@ -383,6 +474,13 @@ function serve(hub: Hub, c: DataConnection) {
   c.on("error", drop);
   c.on("data", (raw) => {
     if (client) {
+      if (raw === "ping") {
+        if (c.open) {
+          alive();
+          c.send("pong");
+        }
+        return;
+      }
       client.receive(raw as Command);
       return;
     }
@@ -394,6 +492,9 @@ function serve(hub: Hub, c: DataConnection) {
       close: () => c.close(),
     });
     trace(client ? "guest accepted" : "guest rejected");
-    if (client) clearTimeout(timer);
+    if (client && c.open) {
+      clearTimeout(timer);
+      alive();
+    }
   });
 }

@@ -448,8 +448,8 @@ function Room({
         </h2>
         <p role="status">{status}</p>
         <p className="fine">
-          Lasst beide Seiten geöffnet. Bei einer kurzen Unterbrechung versuchen
-          wir es automatisch erneut.
+          Lasst beide Spielseiten im Vordergrund. Wir versuchen es bis zu{" "}
+          {!service && !hello.create ? 90 : 45} Sekunden lang automatisch.
         </p>
         <button onClick={edit}>Abbrechen</button>
       </div>
@@ -500,7 +500,12 @@ function Room({
         </small>
         <span role="status">
           <Wifi size={16} />
-          {status || (s.paused ? "Pause" : "Verbunden")}
+          {status ||
+            (s.paused
+              ? "Pause"
+              : !service && !hello.create
+                ? "Verbindung geprüft"
+                : "Verbunden")}
         </span>
       </div>
       {s.paused && (

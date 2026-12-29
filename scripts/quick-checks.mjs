@@ -13,7 +13,10 @@ export function plan(files, present = () => true) {
     /^(server\/(?!commerce\/)|src\/(online\/|live\.|match\.)|scripts\/check-(rooms|diagnostics)|e2e\/room\.)/,
   );
   const pdf = has(
-    /^(src\/(pdf|preflight|PrintCheck|layout|modern|annotations|piece|board|illustration|playful|order)\.|public\/.*\.ttf$|scripts\/check-proofs\.|e2e\/annotations\.)/,
+    /^(src\/(pdf|preflight|PrintCheck|layout|modern|annotations|piece|board|illustration|Matching|reaches|playful|order)\.|public\/.*\.ttf$|scripts\/check-proofs\.|e2e\/annotations\.)/,
+  );
+  const staticPdf = pdf || has(
+    /^(public\/(Mini-Decks|Regel-und-Fantasiekarten)\.pdf|scripts\/check-static-proofs\.mjs)$/,
   );
   const unit = new Set(["tests/pages.test.js", "tests/prototype.test.ts"]);
   const browser = new Set();
@@ -82,7 +85,7 @@ export function plan(files, present = () => true) {
     unit.add("tests/worksheet-painting.test.ts");
     browser.add("worksheets\\.spec\\.ts ");
   }
-  return { server, rooms, pdf, worksheets, unit: [...unit], browser: [...browser] };
+  return { server, rooms, pdf, staticPdf, worksheets, unit: [...unit], browser: [...browser] };
 }
 
 function changes() {
@@ -126,6 +129,7 @@ if (
         server: scope.server,
         rooms: scope.rooms,
         pdf: scope.pdf,
+        staticPdf: scope.staticPdf,
         worksheets: scope.worksheets,
         browser: scope.browser.length > 0,
       }))

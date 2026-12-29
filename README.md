@@ -15,7 +15,9 @@ Browser-based authoring for printable chess cards. Open the [Suite](https://s0h0
 
 ## Development
 
-Use Node 24 and npm. Run `npm ci`, then `npm run dev`. Use localhost or HTTPS for Web Crypto. For production verification run the following commands.
+Use Node 24 and npm. Run `npm ci`, then `npm run dev`. Use localhost or HTTPS for Web Crypto. Follow the [one-pass workflow](docs/DEVELOPMENT_WORKFLOW.md#verify-once-per-affected-scope). Batch related edits, check the diff and run only affected cases. For example, use `npx vitest run tests/quick-checks.test.js`. For changes to the concept or insert PDFs, `node scripts/check-static-proofs.mjs` checks the text immediately with Poppler. Share successful results and repeat only invalidated checks.
+
+The following full regression commands are for nightly or explicit diagnostics.
 
 ```sh
 npm run build

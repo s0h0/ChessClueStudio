@@ -101,3 +101,30 @@ it("keeps worksheet source and generated artifact changes in the focused gate", 
   }
   expect(plan(["README.md"]).worksheets).toBe(false);
 });
+
+it("checks static PDF edits early without scheduling a renderer proof", () => {
+  for (const file of [
+    "public/Mini-Decks.pdf",
+    "public/Regel-und-Fantasiekarten.pdf",
+    "scripts/check-static-proofs.mjs",
+  ]) {
+    const scope = plan([file]);
+    expect(scope).toMatchObject({ staticPdf: true, pdf: false });
+    expect(scope.browser.join("|")).not.toContain("studio\\.spec");
+  }
+  expect(plan(["README.md"]).staticPdf).toBe(false);
+  for (const file of ["src/layout.tsx", "src/Matching.tsx", "src/reaches.ts"])
+    expect(plan([file])).toMatchObject({ staticPdf: true, pdf: true });
+});
+
+it("checks PDF text once before installation and leaves full proofs to nightly", async () => {
+  const { readFileSync } = await import("node:fs");
+  const pages = readFileSync(".github/workflows/pages.yml", "utf8");
+  const early = "node scripts/check-static-proofs.mjs";
+  expect(pages.split(early)).toHaveLength(2);
+  expect(pages.indexOf(early)).toBeLessThan(pages.indexOf("run: npm ci"));
+  expect(pages).toContain("node scripts/check-proofs.mjs --generated-only");
+  expect(readFileSync(".github/workflows/nightly.yml", "utf8")).toMatch(
+    /node scripts\/check-proofs\.mjs\s*$/m,
+  );
+});

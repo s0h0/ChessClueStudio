@@ -13,6 +13,23 @@ Status: repository-wide engineering process. Applies to every future authorized 
 
 ## 2. Standard implementation lifecycle
 
+### Verify once per affected scope
+
+Batch related edits before testing. The lead keeps a single short record of each check, its relevant revision or inputs, result and limitations. The task or PR is sufficient for routine changes. Share this record with reviewers. Each reviewer assesses the actual change independently and adds a check only to cover a gap. A handoff, an unrelated edit or a move to the next gate does not require repeating a successful check.
+
+| Change | Default local evidence | Repeat only when |
+|---|---|---|
+| Documentation | Diff and changed links | The text or link target changed |
+| Logic | Smallest relevant Vitest case or file | A failure was addressed or a test input or dependency changed |
+| Browser flow | One affected scenario in Chromium | Its behaviour or environment changed |
+| Card or PDF | Changed pairs, affected sequence and representative shared layouts. Check the static PDFs before generating other proofs | The relevant content, rendering inputs or export changed |
+| Learning content | One mandatory didactic pass on the final batch, plus the required semantic review | An audit input changed, a finding needs verification or required evidence is missing |
+| Release | Use the verified CI package under the [release rules](ROLLBACK.md), then smoke-test the affected live path | The deployed version differs or the smoke test failed |
+
+A missing or uncertain result requires a fresh targeted check. Preserve all required checks for imports, curriculum, security and public artifacts. Keep full suites and browser matrices in the nightly workflow unless explicitly requested or needed to diagnose a specific failure. A release smoke test uses a changed example, without replaying every local scenario.
+
+### Gates
+
 | Gate | Required activity | Deliverable / exit condition |
 |---|---|---|
 | G0 Context and baseline | Read AGENTS.md, project concept, relevant domain specs, backlog, release notes, existing findings, current code and tests. Inspect actual behavior where meaningful. Identify the authorized scope and preserve existing changes. | Baseline, relevant constraints, risks and gaps; distinguish pre-existing failures from regressions. |
@@ -38,15 +55,15 @@ For substantial features, cross-cutting changes, new product areas, content/curr
 | R1 Domain and product reviewer | Fitness for purpose, domain accuracy, requirements and intended user outcome. For ChessClue learning/content: a chess trainer and didactic reviewer; validate prerequisites, learning goals, progression, language, hints, feedback, mastery and transfer. For non-learning work, adapt domain focus. |
 | R2 Architecture and maintainability reviewer | Boundaries, integration, APIs, compatibility, data model, design, performance, maintainability, dependencies and technical debt. |
 | R3 UX, accessibility and product usability reviewer | Observe the actual user experience, responsive/mobile layout, keyboard/touch, accessibility, branding, navigation, feedback, usability and product value. Where there is no UI, review developer/operator workflow or explicitly justify non-applicability. |
-| R4 QA, regression and security reviewer | Independent execution of appropriate tests, edge cases, data integrity, migration, privacy, security, CI/release gates, regressions and operational behavior. |
+| R4 QA, regression and security reviewer | Independent assessment of test evidence and targeted checks for uncovered risks, edge cases, data integrity, migration, privacy, security, CI/release gates, regressions and operational behavior. |
 
-Launch reviews in parallel when practical, independently from one another. Each reviewer receives the task, acceptance criteria, pertinent repository instructions, baseline, changed revision and access to allowed verification resources. Reviewer prompts must not expose unrelated private data, seeds, credentials or other reviewers' conclusions before the independent assessment has been delivered. Reviewers initially read/test only; they do not implement fixes in the reviewed change.
+Launch reviews in parallel when practical, independently from one another. Each reviewer receives the task, acceptance criteria, pertinent repository instructions, baseline, changed revision and access to allowed verification resources. Reviewer prompts must not expose unrelated private data, seeds, credentials or other reviewers' conclusions before the independent assessment has been delivered. Reviewers initially read/test only. Assign distinct risks and use one parallel round for the batch. Reviewers do not implement fixes in the reviewed change.
 
 Every reviewer must inspect relevant actual changes; independent reviews must not merely validate a proposal or repeat the implementation agent's self-assessment. A reviewer's test results must be based on actual execution or clearly identified evidence, not simulated results. If separate agents cannot be spawned, record independent review as pending/unavailable. A self-review or multiple simulated personas cannot substitute for separate agents. Do not create a claim of independent review without independent evidence.
 
 ### Small and low-risk changes
 
-For a typo, narrowly scoped documentation update, or low-risk localized fix, use proportionate checks and relevant independent reviewer coverage when needed, rather than automatically consuming four agents. Document the chosen review scope and justification. Escalate to the full protocol if the actual impact becomes substantive. This exception must not be used to circumvent required security, data, content, didactic, architecture or release review.
+For a typo, isolated hint, narrowly scoped documentation update, or low-risk localized fix, use proportionate checks and relevant independent reviewer coverage when needed, rather than automatically consuming four agents. Document the chosen review scope and justification. Escalate to the full protocol if the actual impact becomes substantive. This exception must not be used to circumvent required security, data, content, didactic, architecture or release review.
 
 ### Content-specific and other release gates
 
@@ -84,8 +101,8 @@ Severity is independent of backlog scheduling priority. A deferred Medium/Low fi
 2. Consolidate overlapping findings; retain references to each original observation.
 3. Prioritize blocking and then other relevant findings.
 4. Implement fixes, add regression tests, and record fixed revision.
-5. Rerun impacted checks and appropriate full regression suites.
-6. Ask the relevant independent reviewer(s) to verify fixes; reviewers may identify new findings.
+5. Recheck only failed or invalidated cases and their affected dependencies. Keep passing evidence for the rest.
+6. Return blocking fixes to the specialist responsible for the finding. Reopen other reviews only for newly affected risks.
 7. Repeat until release-blocking findings in the authorized scope are resolved and verified.
 8. Record remaining Medium/Low findings, pending checks, and human sign-offs explicitly.
 
@@ -106,7 +123,7 @@ For substantive feature work, completion additionally requires the appropriate f
 
 ## 7. Standard execution instruction for future implementation agents
 
-Read the governing specifications, establish the baseline, plan the authorized work, implement it end to end, test it, launch the relevant independent reviews, resolve findings, re-test and re-review, update project records, and deliver a clear verified result. Do not stop after planning unless the requester specifically asked for a plan or progress is blocked by a decision, missing access or approval. No unauthorized publication or expansion of product scope.
+Read the governing specifications, establish the baseline, plan the authorized work, implement it end to end, verify each affected scope once, launch the relevant independent reviews, resolve findings, recheck only invalidated evidence, update project records, and deliver a clear verified result. Do not stop after planning unless the requester specifically asked for a plan or progress is blocked by a decision, missing access or approval. No unauthorized publication or expansion of product scope.
 
 ## Related project specifications
 

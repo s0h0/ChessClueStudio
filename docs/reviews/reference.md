@@ -7,3 +7,7 @@ Mit Node 24, npm ci, npx playwright install --with-deps chromium und npm run bui
 Bilder im PR sind Vorschläge. Alte und neue Ansichten sowie Differenzbild prüfen. Nur die betroffenen Zustände mit expliziter Freigabe über npm run test:visual -- --grep 'Zustand' --update-snapshots=changed austauschen. Keine automatische Übernahme aus CI. Die Freigabe vor dem Merge dokumentieren. Eine manuelle Tastatur- und Screenreaderprüfung bleibt sinnvoll.
 
 Vier unabhängige KI-Prüfungen ohne blockierenden Befund. Die Ansicht Online zeigt die Spielauswahl, die Studio-Ansicht im schmalen Fenster die Katalogfilter. Die Raumtests und die Kartenvorschau laufen separat. Auf dem Desktop ist das Menü bereits geöffnet. Beim Erstellen der Entwürfe mit Playwright Chromium bestanden alle 40 Zustände und der Tastaturtest. System-Chromium wich bei der Darstellung ab. Die visuelle Freigabe steht aus.
+
+## Abgleich mit main 54f9eb0
+
+Der erste CI-Lauf vor Integration der Abenteuer und des neuen Shops war grün. Nach der Integration bestehen lokal 26 von 41 Chromium-Prüfungen. Die 15 Abweichungen betreffen ausschließlich Bildvergleiche. Menü und Shop sind in allen vier Breiten betroffen, Start und Rückkehr ab 390 px sowie Lernen bei 768 px. Keine kritischen axe-Befunde im Lauf. Die ursprünglichen Bildkandidaten bleiben bis zur Prüfung durch den Owner unverändert. Vor einer Übernahme sind die betroffenen Ansichten einzeln zu prüfen und die Checks erneut auszuführen.

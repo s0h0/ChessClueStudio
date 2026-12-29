@@ -19,3 +19,7 @@ Der grüne Lauf 52464139037 ging der Integration der Abenteuer und des Shops vor
 Lokal nach Integration bestanden 162 Tests und der Produktionsbuild. Die 68 funktionalen Chromium-Fälle bestanden einschließlich gezielter Nachprüfung der reduzierten Bewegung. Beide PDF-Formate und die separate Rasterprüfung bestanden. Bei den 41 Referenzprüfungen einschließlich Tastatur bestehen nach Nachprüfung 35. Offen bleiben die vier Shopbreiten sowie Start und Rückkehr bei 768 px. Die unabhängigen Nachprüfungen für Fachlichkeit, Architektur, UX und QA ergaben nach der Korrektur des Abenteuerlinks keine weiteren Blocker. Die UX-Prüfung bestätigte Bildbeschreibungen, reduzierte Bewegung und Abenteuerziel.
 
 Der Logikprüfwert 1f9f7332999dd767fccd5f06eb43827d51be4dfa9a2ab3aad4b8bd30bcfc2cfd steht zur Owner-Prüfung aus. Die übrigen 661 Einträge sind unverändert. Keine Freigabe und kein Deployment.
+
+## Freigabe zur gemeinsamen Veröffentlichung von #51, #35 und #38
+
+Der Owner hat die vier Shopansichten, Start und Rückkehr bei 768 px sowie beide Logikprüfwerte und die Veröffentlichung ohne Langzeittests ausdrücklich freigegeben. Der Zwischenstand #35 ist in docs/reviews/navigation.md dokumentiert. Für die Kombination gilt der oben dokumentierte Wert von #38. Die übrigen 661 Einträge bleiben unverändert. Die neun kurzen Tests für Navigation, Einstieg und Markierungen bestanden. Der öffentliche Demo-Vault bleibt unverändert. Die Normalisierung erfolgt beim Laden.

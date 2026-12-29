@@ -316,7 +316,7 @@ def main():
         'pending': ['Confirm final interior pagination and regenerate the spine',
             'Confirm author, title/subtitle and final matching listing metadata',
             'Check planned back-cover claims against the actual interior',
-            'Confirm rights and KDP AI-image disclosure',
+            'Confirm rights and KDP AI-generated text/image declarations',
             'Approve RGB-to-print colour handling and colour proof',
             'Compare the final KDP calculator template and barcode placement',
             'Pass KDP Previewer and approve a physical proof'],

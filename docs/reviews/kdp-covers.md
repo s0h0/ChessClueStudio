@@ -17,7 +17,7 @@ Acceptance includes 3.175 mm outer bleed, 6.35 mm text safety, a blank 50.8 × 3
 
 ## Artwork and editorial provenance
 
-The 1071 × 1469 px transparent mascot was generated on 2026-12-29 from the repository’s existing unicorn reference, preserving its distinctive knight/horn/face/mane/pedestal. Image SHA-256: `baaa93be05f7c684c7807c3c03811692295e1c131a6cbd02e9e6749a8bcd3587`. It is printed at 100 / 120 mm height (373.1 / 310.9 effective DPI). Existing DejaVu Sans fonts and original vector shapes supply all lettering and decorative rooks; there are no generated chess diagrams or borrowed puzzles. Cover descriptions are proposed German editorial copy. Rights, final interior matching and KDP AI-image disclosure remain explicit owner checks.
+The 1071 × 1469 px transparent mascot was generated on 2026-12-29 from the repository’s existing unicorn reference, preserving its distinctive knight/horn/face/mane/pedestal. Image SHA-256: `baaa93be05f7c684c7807c3c03811692295e1c131a6cbd02e9e6749a8bcd3587`. It is printed at 100 / 120 mm height (373.1 / 310.9 effective DPI). Existing DejaVu Sans fonts and original vector shapes supply all lettering and decorative rooks; there are no generated chess diagrams or borrowed puzzles. Cover descriptions are proposed German editorial copy. The proposed cover-copy wording is also AI-generated. Rights, final interior matching and the applicable KDP image/text declarations remain explicit owner checks.
 
 ## Verification
 

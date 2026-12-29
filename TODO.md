@@ -1,5 +1,10 @@
 # Implementation backlog
 
+## Print Studio · Sammeldruck
+
+- [x] Mehrfachauswahl, gemeinsame A6-Beilage, Prüfung je Deckausgabe und Seitengrößen im PDF. [Prüfprotokoll](docs/reviews/print-selection.md)
+- [ ] Vor Produktion den gemischten A6- und Kartenauftrag mit der Druckerei abstimmen und einen physischen Duplexbogen prüfen.
+
 ## Analyse und Kurzbericht
 
 - [x] Start vereinfachen, geprüfte Hinweise über die Übungen setzen, pausiertes Training bei neuer Analyse erhalten. [Review](docs/reviews/studio-coach.md)

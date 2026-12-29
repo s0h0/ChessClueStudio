@@ -1,5 +1,6 @@
+import type { PrintEntry } from "./printBatch";
 import { face } from "./layout";
-import { issues, type Project, type Card } from "./model";
+import { issues, type Project } from "./model";
 
 export function sheetSize(p: Project) {
   const { width, height, bleed } = p.layout;
@@ -10,9 +11,8 @@ export function sheetSize(p: Project) {
 
 export async function inspectBatch(
   p: Project,
-  cards: Card[],
+  cards: PrintEntry[],
   lang: string,
-  deck: string,
   mode: string,
 ) {
   await Promise.all(
@@ -28,7 +28,16 @@ export async function inspectBatch(
   const paired = p.languages.includes("en") && p.languages.includes("de");
   const languages = paired ? new Set([lang, "de", "en"]) : [lang];
   const decoded = new Map<string, boolean>();
-  for (const c of cards) {
+  const combined = new Set(cards.map((row) => row.deck)).size > 1;
+  const names = new Map(p.decks.map((d) => [d.id, d.name]));
+  for (const { card: c, deck } of cards) {
+    const issue = (problem: string) =>
+      add(
+        c.id,
+        combined
+          ? problem + " · " + (names.get(deck) ?? deck) + " [" + deck + "]"
+          : problem,
+      );
     const artwork = [c.picture, c.reverse, ...c.options.map((o) => o.image)];
     for (const [i, src] of artwork.entries()) {
       if (!src) continue;
@@ -44,14 +53,13 @@ export async function inspectBatch(
         );
       }
       if (!decoded.get(src))
-        add(
-          c.id,
+        issue(
           "Unreadable image · " + (["front", "back"][i] ?? "choice " + (i - 1)),
         );
     }
-    for (const problem of issues(c, p)) add(c.id, problem);
+    for (const problem of issues(c, p)) issue(problem);
     if (!c.editions.some((e) => e.deck === deck)) {
-      add(c.id, "Missing edition");
+      issue("Missing edition");
       continue;
     }
     for (const language of languages)
@@ -59,9 +67,9 @@ export async function inspectBatch(
         const side = back ? "back" : "front";
         try {
           if (face(c, p, language, deck, back).overflow)
-            add(c.id, "Overflow · " + language + " · " + side);
+            issue("Overflow · " + language + " · " + side);
         } catch {
-          add(c.id, "Cannot render " + side + " in " + language);
+          issue("Cannot render " + side + " in " + language);
         }
       }
   }

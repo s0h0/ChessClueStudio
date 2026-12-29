@@ -1,31 +1,38 @@
 import { useState } from "react";
 import { save } from "./exchange";
 import { inspectBatch } from "./preflight";
-import { parse, type Project, type Card } from "./model";
+import type { PrintEntry } from "./printBatch";
+import { parse, type Project } from "./model";
 import { audit } from "./quality/audit";
 
 type Props = {
   p: Project;
-  batch: Card[];
+  batch: PrintEntry[];
   lang: string;
-  deck: string;
+  decks: string[];
   mode: string;
   only: boolean;
   run: (fn: () => Promise<void>) => void;
 };
-export function PrintCheck({ p, batch, lang, deck, mode, only, run }: Props) {
+export function PrintCheck({ p, batch, lang, decks, mode, only, run }: Props) {
   const [report, setReport] = useState<{
     project: Project;
     key: string;
     errors: Awaited<ReturnType<typeof inspectBatch>>;
   }>();
-  const key = JSON.stringify([deck, lang, mode, only, batch.map((c) => c.id)]);
+  const key = JSON.stringify([
+    decks,
+    lang,
+    mode,
+    only,
+    batch.map(({ card, deck }) => [deck, card.id]),
+  ]);
   const errors =
     report?.project === p && report.key === key ? report.errors : undefined;
   function check(download: boolean) {
     run(async () => {
       parse(p);
-      const errors = await inspectBatch(p, batch, lang, deck, mode);
+      const errors = await inspectBatch(p, batch, lang, mode);
       if (only && batch.length)
         for (const f of audit(p).findings)
           if (f.severity === "blocker")
@@ -45,7 +52,7 @@ export function PrintCheck({ p, batch, lang, deck, mode, only, run }: Props) {
         );
       if (download)
         try {
-          await (await import("./pdf")).proof(p, batch, lang, deck, mode);
+          await (await import("./pdf")).proof(p, batch, lang, mode);
         } catch (error) {
           setReport({
             project: p,
@@ -64,7 +71,8 @@ export function PrintCheck({ p, batch, lang, deck, mode, only, run }: Props) {
   }
   return (
     <>
-      {only && !batch.length && (
+      {!decks.length && <p>Select at least one deck.</p>}
+      {decks.length > 0 && only && !batch.length && (
         <p>
           No approved cards match. Uncheck Approved only to validate drafts.
         </p>
@@ -93,11 +101,16 @@ export function PrintCheck({ p, batch, lang, deck, mode, only, run }: Props) {
                       [
                         JSON.stringify(
                           {
-                            deck,
+                            deck: decks.length === 1 ? decks[0] : undefined,
+                            decks,
                             lang,
                             mode,
                             only,
-                            cards: batch.map((c) => c.id),
+                            cards: batch.map(({ card }) => card.id),
+                            editions: batch.map(({ deck, card }) => [
+                              deck,
+                              card.id,
+                            ]),
                             errors,
                           },
                           null,

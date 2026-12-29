@@ -83,10 +83,10 @@ To reproduce the selection from a local copy of the [CC0 puzzle database](https:
 
 ### Öffentliche Kartensammlung
 
-[Studio](https://s0h0.github.io/ChessClueStudio/#studio) lädt bei jedem Start [ChessClueMaster.json](public/ChessClueMaster.json) ohne Passwort. Die Datei enthält auch die Bilder, Lösungen und historischen Importfelder. Alle Inhalte und ihre Git-Historie sind öffentlich. Private Projekte bleiben im lokalen Tresor.
+[Studio](https://s0h0.github.io/ChessClueStudio/#studio) lädt bei jedem Start [ChessClueMaster.json](public/ChessClueMaster.json) ohne Passwort. Die zehn Mini-Decks enthalten 408 deutsche Aufgaben einschließlich Lösungen. Der [XML-Export](public/ChessClueMaster.xml) verwendet die W3C-Darstellung für xml-to-json. Die [332 bisherigen Karten](public/ChessClue-332.json) bleiben als zweisprachiges Archiv verfügbar. Alle Inhalte und ihre Git-Historie sind öffentlich. Private Projekte bleiben im lokalen Tresor.
 
 1. Wähle im Studio eine Karte und die Bearbeitungssprache. Exportiere das geänderte Projekt im Arbeitsbereich als JSON.
-2. Ersetze in einem eigenen Branch nur `public/ChessClueMaster.json` durch den geprüften Export. Bei direkter Bearbeitung der Datei gehören deutsche Fragen in `question.de` und Antworten in `answer.de`. Behalte IDs und Zuordnungen bei. Die alten Felder unter `legacy` dienen der Herkunftsdokumentation.
+2. Ersetze in einem eigenen Branch `public/ChessClueMaster.json` durch den geprüften Export. Bei direkter Bearbeitung der Datei gehören deutsche Fragen in `question.de` und Antworten in `answer.de`. Behalte IDs und Zuordnungen bei. Erzeuge anschließend mit `node scripts/master-xml.mjs` die XML-Datei neu.
 3. Prüfe den Vergleich und die Lerninhalte. Nach dem Merge in `main` veröffentlicht GitHub Pages die Datei und prüft ihre SHA-256-Prüfsumme. Lade Studio neu. Lokales Speichern allein ändert die öffentliche Fassung nicht.
 
 Bei einem Ladefehler zeigt Studio einen Hinweis mit einer Wiederholungsfunktion. Der vorherige verschlüsselte Release bleibt als Archiv erhalten. [Rollback](docs/ROLLBACK.md).

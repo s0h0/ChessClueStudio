@@ -6,7 +6,10 @@ test("validate both languages of every public print edition", async ({
   page,
 }) => {
   const project = parse(
-    JSON.parse(readFileSync("public/ChessClueMaster.json", "utf8")),
+    JSON.parse(readFileSync("public/ChessClue-332.json", "utf8")),
+  );
+  await page.route("**/ChessClueMaster.json", (r) =>
+    r.fulfill({ json: project }),
   );
   await page.goto("/#studio");
   await expect(page.locator("article")).toHaveCount(332);
@@ -39,7 +42,7 @@ test("German print selection also reports English overflow", async ({
   page,
 }) => {
   const project = parse(
-    JSON.parse(readFileSync("public/ChessClueMaster.json", "utf8")),
+    JSON.parse(readFileSync("public/ChessClue-332.json", "utf8")),
   );
   const card = project.cards[0];
   card.question.en = "Overflow ".repeat(250);
@@ -65,6 +68,9 @@ test("German print selection also reports English overflow", async ({
 test("print choices have inner padding on single and wrapped lines", async ({
   page,
 }) => {
+  await page.route("**/ChessClueMaster.json", (r) =>
+    r.fulfill({ path: "public/ChessClue-332.json" }),
+  );
   await page.goto("/#modern");
   await page.getByLabel("Preview card").selectOption("1");
   const front = page.locator(".modern-pair .proof-card").first();

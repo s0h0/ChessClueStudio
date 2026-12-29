@@ -5,7 +5,7 @@ import type { Project } from "../src/model";
 
 // Inspect source before import can silently clean legacy markers.
 const master: Project = JSON.parse(
-  readFileSync("public/ChessClueMaster.json", "utf8"),
+  readFileSync("public/ChessClue-332.json", "utf8"),
 );
 it("checks all public translation pairs before normalization", () => {
   expect(master.languages).toEqual(expect.arrayContaining(["de", "en"]));

@@ -1,5 +1,9 @@
 # Release notes
 
+## Mini-Decks · Standardprojekt
+
+Studio lädt die 408 deutschen Mini-Deck-Aufgaben mit Lösungen automatisch. XML ist ein zusätzlicher Export. Die bisherige Sammlung bleibt als Archiv verfügbar. Die Karten behalten ihren redaktionellen Entwurfsstatus.
+
 ## Mini-Decks · Entwurf
 
 [Zehn eigenständige Farbdecks](docs/mini-decks/README.md) mit getrennten Lernzielen für Brett und Figuren. Der lokale Prototyp umfasst 408 Aufgaben und 40 Zusatzkarten. Die bestehende Sammlung bleibt unverändert. Keine Produktfreigabe.

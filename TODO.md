@@ -1,5 +1,9 @@
 # Implementation backlog
 
+## Mini-Decks · Standardprojekt
+
+- [x] 408 deutsche Aufgaben samt Lösungen als Standardprojekt und XML-Export bereitstellen.
+
 ## Mini-Decks · Konzept
 
 - [x] Zehn Lernziele, Kartenumfang, Farblegende und Testverfahren dokumentiert.

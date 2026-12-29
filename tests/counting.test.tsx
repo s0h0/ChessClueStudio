@@ -4,7 +4,7 @@ import { it, expect } from "vitest";
 import { Diagram, line } from "../src/board";
 import { parse, issues } from "../src/model";
 const p = parse(
-  JSON.parse(readFileSync("public/ChessClueMaster.json", "utf8")),
+  JSON.parse(readFileSync("public/ChessClue-332.json", "utf8")),
 );
 const card = (n: number) =>
   p.cards.find((c) => c.id === "M01-board-" + String(n).padStart(3, "0"))!;

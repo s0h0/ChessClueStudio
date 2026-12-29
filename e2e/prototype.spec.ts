@@ -84,17 +84,17 @@ test.describe("public Studio startup", () => {
     await page.locator(".management").getByText("Card design").click();
     const picker = page.getByLabel("Preview card");
     await expect(picker.locator("option")).toHaveCount(count);
-    await expect(picker).toHaveValue("M01-board-001");
+    await expect(picker).toHaveValue("M01-mini-001");
     await page.getByText("Stile vergleichen").click();
     await page.getByRole("button", { name: "Rückseite", exact: true }).click();
     await page
       .getByRole("button", { name: "Vorderseite", exact: true })
       .click();
     await page.getByLabel("Next card").click();
-    await expect(picker).toHaveValue("M01-board-002");
+    await expect(picker).toHaveValue("M01-mini-002");
     await picker.selectOption({ index: count - 1 });
     await page.getByLabel("Next card").click();
-    await expect(picker).toHaveValue("M01-board-001");
+    await expect(picker).toHaveValue("M01-mini-001");
   });
   test("a delayed master cannot replace a new card", async ({ page }) => {
     let resume!: () => void;

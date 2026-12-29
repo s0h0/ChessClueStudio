@@ -20,6 +20,14 @@ export default function CardSets() {
       <p>
         Jedes Set hat ein eigenes Lernziel. Zusätzlich zu den Aufgaben sind je
         vier Karten für Lernziel, Anleitung, Lernpass und Urkunde vorgesehen.
+        Actioncards gibt es nur im Komplettset.
+      </p>
+      <p>
+        <a href="./Mini-Decks.pdf">Konzept der Mini-Decks (PDF)</a> ·{" "}
+        <a href="./Deck-01.pdf">Deck 01 als Druckmuster (PDF)</a> ·{" "}
+        <a href="./Mini-Decks.pdf#page=9">
+          Lernpass für Deck 01 mit Fantasiefrage
+        </a>
       </p>
       <p className="cg-note">
         Die Mini-Decks sind eine eigene Serie. Der separate Shop-Entwurf „

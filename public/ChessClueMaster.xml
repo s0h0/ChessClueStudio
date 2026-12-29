@@ -22,13 +22,13 @@
         </map>
       </array>
       <map key="question">
-        <string key="de">Ist das Feld im blauen Kreis hell oder dunkel?</string>
+        <string key="de">Schau in den blauen Kreis. Ist das Feld hell oder dunkel?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Hell.]</string>
+        <string key="de">[correct|Hell.]</string>
       </map>
       <map key="explanation">
-        <string key="de">Die vier Felder direkt daneben sind dunkel.</string>
+        <string key="de">Links, rechts, darüber und darunter siehst du dunkle Felder.</string>
       </map>
       <array key="hints">
       </array>
@@ -94,13 +94,13 @@
         </map>
       </array>
       <map key="question">
-        <string key="de">Tippe auf das Feld direkt rechts vom Kreis.</string>
+        <string key="de">Zeig auf das Feld gleich rechts neben dem Kreis.</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Das dunkle Feld rechts daneben.]</string>
+        <string key="de">[correct|Das dunkle Feld rechts daneben.]</string>
       </map>
       <map key="explanation">
-        <string key="de">Bleib auf gleicher Höhe.</string>
+        <string key="de">Bleib auf derselben Höhe.</string>
       </map>
       <array key="hints">
       </array>
@@ -172,13 +172,13 @@
         </map>
       </array>
       <map key="question">
-        <string key="de">Wie viele Felder sind blau gepunktet?</string>
+        <string key="de">Wie viele Felder haben einen blauen Rand?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Acht Felder.]</string>
+        <string key="de">[correct|Acht.]</string>
       </map>
       <map key="explanation">
-        <string key="de">Zähle beide Ecken mit.</string>
+        <string key="de">Du hast eine ganze Reihe gezählt!</string>
       </map>
       <array key="hints">
       </array>
@@ -315,7 +315,7 @@
     </map>
     <map>
       <string key="id">M01-mini-004</string>
-      <string key="kind">knowledge</string>
+      <string key="kind">choice</string>
       <string key="module">M01</string>
       <string key="objective">Hell und dunkel</string>
       <string key="prerequisites"></string>
@@ -330,18 +330,32 @@
         </map>
       </array>
       <map key="question">
-        <string key="de">Lege einen Stein auf ein helles Feld. Schiebe ihn ein Feld zur Seite. Was ändert sich?</string>
+        <string key="de">Leg einen Stein auf ein helles Feld. Schieb ihn ein Feld zur Seite. Wo steht er jetzt?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Die Farbe wechselt zu dunkel.]</string>
+        <string key="de">[correct|B · Auf einem dunklen Feld.]</string>
       </map>
       <map key="explanation">
-        <string key="de">Das klappt auch in der anderen Richtung, solange du auf dem Brett bleibst.</string>
+        <string key="de">Bei jedem Schritt zur Seite wechselt die Farbe.</string>
       </map>
       <array key="hints">
       </array>
       <number key="visible">0</number>
       <array key="options">
+        <map>
+          <string key="id">A</string>
+          <boolean key="correct">false</boolean>
+          <map key="text">
+            <string key="de">Auf einem hellen Feld</string>
+          </map>
+        </map>
+        <map>
+          <string key="id">B</string>
+          <boolean key="correct">true</boolean>
+          <map key="text">
+            <string key="de">Auf einem dunklen Feld</string>
+          </map>
+        </map>
       </array>
       <array key="front">
       </array>
@@ -372,13 +386,13 @@
         </map>
       </array>
       <map key="question">
-        <string key="de">Wo ist die Ecke rechts unten?</string>
+        <string key="de">Welches Brett liegt richtig, A oder B?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Hier gehört beim Spielen das helle Eckfeld hin.]</string>
+        <string key="de">[correct|B · Rechts unten ist das Eckfeld hell.]</string>
       </map>
       <map key="explanation">
-        <string key="de">Prüfe die Ecke an deiner rechten Hand.</string>
+        <string key="de">Schau zum Vergleich bei A nach. Dort ist es dunkel.</string>
       </map>
       <array key="hints">
       </array>
@@ -394,6 +408,18 @@
           <string key="rule">Brett ausrichten</string>
           <array key="marks">
           </array>
+          <string key="label">A</string>
+          <boolean key="inverted">true</boolean>
+        </map>
+        <map>
+          <string key="fen">8/8/8/8/8/8/8/8 w - - 0 1</string>
+          <string key="kind">teaching</string>
+          <string key="orientation">white</string>
+          <boolean key="coordinates">false</boolean>
+          <string key="rule">Brett ausrichten</string>
+          <array key="marks">
+          </array>
+          <string key="label">B</string>
         </map>
       </array>
       <array key="back">
@@ -404,13 +430,25 @@
           <boolean key="coordinates">false</boolean>
           <string key="rule">Brett ausrichten</string>
           <array key="marks">
+          </array>
+          <string key="label">A</string>
+          <boolean key="inverted">true</boolean>
+        </map>
+        <map>
+          <string key="fen">8/8/8/8/8/8/8/8 w - - 0 1</string>
+          <string key="kind">teaching</string>
+          <string key="orientation">white</string>
+          <boolean key="coordinates">false</boolean>
+          <string key="rule">Brett ausrichten</string>
+          <array key="marks">
             <map>
-              <string key="from">h1</string>
               <string key="shape">square</string>
               <string key="role">correct</string>
               <number key="stage">0</number>
+              <string key="from">h1</string>
             </map>
           </array>
+          <string key="label">B</string>
         </map>
       </array>
       <string key="source">ChessClue · M01 · Zeige</string>
@@ -423,7 +461,7 @@
     </map>
     <map>
       <string key="id">M01-mini-006</string>
-      <string key="kind">knowledge</string>
+      <string key="kind">choice</string>
       <string key="module">M01</string>
       <string key="objective">Brett ausrichten</string>
       <string key="prerequisites"></string>
@@ -438,18 +476,32 @@
         </map>
       </array>
       <map key="question">
-        <string key="de">Drehe dein Brett so, dass es richtig liegt.</string>
+        <string key="de">Richte dein Brett aus. Welche Farbe muss die Ecke links unten haben?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Das Feld an deiner rechten Hand ist unten hell.]</string>
+        <string key="de">[correct|A · Dunkel.]</string>
       </map>
       <map key="explanation">
-        <string key="de">Prüfe nur diese Ecke.</string>
+        <string key="de">Schau auch rechts unten nach. Dort muss das Feld hell sein.</string>
       </map>
       <array key="hints">
       </array>
       <number key="visible">0</number>
       <array key="options">
+        <map>
+          <string key="id">A</string>
+          <boolean key="correct">true</boolean>
+          <map key="text">
+            <string key="de">Dunkel</string>
+          </map>
+        </map>
+        <map>
+          <string key="id">B</string>
+          <boolean key="correct">false</boolean>
+          <map key="text">
+            <string key="de">Hell</string>
+          </map>
+        </map>
       </array>
       <array key="front">
       </array>
@@ -465,7 +517,7 @@
     </map>
     <map>
       <string key="id">M01-mini-007</string>
-      <string key="kind">knowledge</string>
+      <string key="kind">choice</string>
       <string key="module">M01</string>
       <string key="objective">Brett ausrichten</string>
       <string key="prerequisites"></string>
@@ -480,18 +532,39 @@
         </map>
       </array>
       <map key="question">
-        <string key="de">Rechts unten liegt ein dunkles Feld. Hilft eine halbe Drehung?</string>
+        <string key="de">Rechts unten ist es dunkel. Wie weit musst du das Brett drehen?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Nein.]</string>
+        <string key="de">[correct|C · Eine Viertelrunde.]</string>
       </map>
       <map key="explanation">
-        <string key="de">Auch die Ecke gegenüber ist dunkel. Drehe das Brett um eine Vierteldrehung.</string>
+        <string key="de">Bei einer halben Runde landet wieder eine dunkle Ecke rechts unten.</string>
       </map>
       <array key="hints">
       </array>
       <number key="visible">0</number>
       <array key="options">
+        <map>
+          <string key="id">A</string>
+          <boolean key="correct">false</boolean>
+          <map key="text">
+            <string key="de">Eine halbe Runde</string>
+          </map>
+        </map>
+        <map>
+          <string key="id">B</string>
+          <boolean key="correct">false</boolean>
+          <map key="text">
+            <string key="de">Eine ganze Runde</string>
+          </map>
+        </map>
+        <map>
+          <string key="id">C</string>
+          <boolean key="correct">true</boolean>
+          <map key="text">
+            <string key="de">Eine Viertelrunde</string>
+          </map>
+        </map>
       </array>
       <array key="front">
       </array>
@@ -507,7 +580,7 @@
     </map>
     <map>
       <string key="id">M01-mini-008</string>
-      <string key="kind">knowledge</string>
+      <string key="kind">choice</string>
       <string key="module">M01</string>
       <string key="objective">Brett ausrichten</string>
       <string key="prerequisites"></string>
@@ -522,18 +595,39 @@
         </map>
       </array>
       <map key="question">
-        <string key="de">Eine Person dreht das Brett, die andere prüft es. Was sagt ihr zur Kontrolle?</string>
+        <string key="de">Setzt euch gegenüber. Das Brett liegt richtig. Wer sieht rechts unten ein helles Feld?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|„Rechts unten hell!“ Beide prüfen das von ihrem eigenen Platz aus.]</string>
+        <string key="de">[correct|B · Ihr beide.]</string>
       </map>
       <map key="explanation">
-        <string key="de">Die Regel gilt für beide Seiten.</string>
+        <string key="de">Die beiden hellen Ecken liegen einander gegenüber.</string>
       </map>
       <array key="hints">
       </array>
       <number key="visible">0</number>
       <array key="options">
+        <map>
+          <string key="id">A</string>
+          <boolean key="correct">false</boolean>
+          <map key="text">
+            <string key="de">Nur du</string>
+          </map>
+        </map>
+        <map>
+          <string key="id">B</string>
+          <boolean key="correct">true</boolean>
+          <map key="text">
+            <string key="de">Ihr beide</string>
+          </map>
+        </map>
+        <map>
+          <string key="id">C</string>
+          <boolean key="correct">false</boolean>
+          <map key="text">
+            <string key="de">Nur dein Gegenüber</string>
+          </map>
+        </map>
       </array>
       <array key="front">
       </array>
@@ -564,13 +658,13 @@
         </map>
       </array>
       <map key="question">
-        <string key="de">Zeige das Feld direkt über dem Kreis.</string>
+        <string key="de">Zeig auf das Feld direkt über dem Kreis.</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Ein Feld nach oben.]</string>
+        <string key="de">[correct|Das helle Feld direkt darüber.]</string>
       </map>
       <map key="explanation">
-        <string key="de">Der Kreis ist der Start.</string>
+        <string key="de">Es berührt den oberen Rand des Startfelds.</string>
       </map>
       <array key="hints">
       </array>
@@ -650,13 +744,13 @@
         </map>
       </array>
       <map key="question">
-        <string key="de">Gehe zwei Felder nach unten. Wo landest du?</string>
+        <string key="de">Starte im Kreis und geh zwei Felder nach unten. Zeig, wo du ankommst.</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Zähle erst das Feld unter dem Kreis.]</string>
+        <string key="de">[correct|Auf dem hellen Feld im grünen Rahmen.]</string>
       </map>
       <map key="explanation">
-        <string key="de">Dann geh noch ein Feld weiter.</string>
+        <string key="de">Dazwischen liegt ein dunkles Feld.</string>
       </map>
       <array key="hints">
       </array>
@@ -736,13 +830,13 @@
         </map>
       </array>
       <map key="question">
-        <string key="de">Welcher gestrichelte Ring liegt links vom Kreis?</string>
+        <string key="de">Berühre den Ring links vom Kreis. Bleib dabei auf derselben Höhe.</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Der Ring auf der linken Seite.]</string>
+        <string key="de">[correct|Der linke Ring.]</string>
       </map>
       <map key="explanation">
-        <string key="de">Dein Finger bleibt auf derselben Höhe.</string>
+        <string key="de">Er liegt nur ein Feld vom Kreis entfernt.</string>
       </map>
       <array key="hints">
       </array>
@@ -840,13 +934,13 @@
         </map>
       </array>
       <map key="question">
-        <string key="de">Starte im Kreis. Jemand sagt „rechts, rechts, hoch“. Zeige das Ziel.</string>
+        <string key="de">Schaut von derselben Seite aufs Brett. Starte im Kreis. Dein Partner sagt „rechts, rechts, hoch“. Wo landest du?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Zwei Felder nach rechts, eines hoch.]</string>
+        <string key="de">[correct|Auf dem dunklen Feld im grünen Rahmen.]</string>
       </map>
       <map key="explanation">
-        <string key="de">Wechselt jetzt die Rollen.</string>
+        <string key="de">Tauscht die Rollen und findet den Rückweg!</string>
       </map>
       <array key="hints">
       </array>
@@ -933,13 +1027,13 @@
         </map>
       </array>
       <map key="question">
-        <string key="de">Welcher Pfeil zeigt nach oben, der blaue oder der orangefarbene?</string>
+        <string key="de">Auf einer Linie liegen die Felder übereinander. Welcher Pfeil folgt einer Linie?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Der blaue, durchgezogene Pfeil.]</string>
+        <string key="de">[correct|Der blaue.]</string>
       </map>
       <map key="explanation">
-        <string key="de">Die Felder übereinander bilden eine Linie.</string>
+        <string key="de">Er führt von unten bis ganz nach oben.</string>
       </map>
       <array key="hints">
       </array>
@@ -1021,13 +1115,13 @@
         </map>
       </array>
       <map key="question">
-        <string key="de">Welcher Pfeil zeigt eine Reihe?</string>
+        <string key="de">Auf einer Reihe liegen die Felder nebeneinander. Welcher Pfeil folgt einer Reihe?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Der orangefarbene, gestrichelte Pfeil.]</string>
+        <string key="de">[correct|Der orangefarbene.]</string>
       </map>
       <map key="explanation">
-        <string key="de">Die Felder liegen nebeneinander.</string>
+        <string key="de">Er führt von links nach rechts.</string>
       </map>
       <array key="hints">
       </array>
@@ -1109,13 +1203,13 @@
         </map>
       </array>
       <map key="question">
-        <string key="de">Welcher Ring liegt auf derselben Linie wie der Kreis?</string>
+        <string key="de">Welcher Ring liegt mit dem blauen Kreis auf einer Linie?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Der obere Ring.]</string>
+        <string key="de">[correct|Der obere.]</string>
       </map>
       <map key="explanation">
-        <string key="de">Gehe gerade nach oben.</string>
+        <string key="de">Zum anderen Ring kommst du auf derselben Reihe.</string>
       </map>
       <array key="hints">
       </array>
@@ -1213,13 +1307,13 @@
         </map>
       </array>
       <map key="question">
-        <string key="de">Fahre mit einem Finger eine ganze Reihe entlang.</string>
+        <string key="de">Such dir eine Reihe aus. Fahr mit dem Finger von einem Brettrand zum anderen.</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Von links nach rechts oder umgekehrt.]</string>
+        <string key="de">[correct|Vom linken zum rechten Rand oder umgekehrt.]</string>
       </map>
       <map key="explanation">
-        <string key="de">Bleibe dabei auf derselben Höhe.</string>
+        <string key="de">Das Bild zeigt eine der acht Reihen.</string>
       </map>
       <array key="hints">
       </array>
@@ -1281,13 +1375,13 @@
         </map>
       </array>
       <map key="question">
-        <string key="de">Welcher Pfeil verläuft schräg?</string>
+        <string key="de">Welcher Pfeil verläuft auf einer Diagonale?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Der blaue Pfeil.]</string>
+        <string key="de">[correct|C · Der graue Pfeil.]</string>
       </map>
       <map key="explanation">
-        <string key="de">So ein Weg heißt Diagonale. Die Felder berühren sich an den Ecken.</string>
+        <string key="de">Er läuft schräg nach rechts oben. Die Felder berühren sich nur an den Ecken.</string>
       </map>
       <array key="hints">
       </array>
@@ -1303,18 +1397,28 @@
           <string key="rule">Diagonalen</string>
           <array key="marks">
             <map>
-              <string key="from">b2</string>
-              <string key="to">f6</string>
               <string key="shape">arrow</string>
-              <string key="role">focus</string>
               <number key="stage">0</number>
+              <string key="role">focus</string>
+              <string key="to">b7</string>
+              <string key="from">b2</string>
+              <string key="letter">A</string>
             </map>
             <map>
-              <string key="from">b7</string>
-              <string key="to">g7</string>
               <string key="shape">arrow</string>
-              <string key="role">candidate</string>
               <number key="stage">0</number>
+              <string key="role">candidate</string>
+              <string key="to">h2</string>
+              <string key="from">d2</string>
+              <string key="letter">B</string>
+            </map>
+            <map>
+              <string key="shape">arrow</string>
+              <number key="stage">0</number>
+              <string key="role">neutral</string>
+              <string key="to">g7</string>
+              <string key="from">c3</string>
+              <string key="letter">C</string>
             </map>
           </array>
         </map>
@@ -1328,18 +1432,28 @@
           <string key="rule">Diagonalen</string>
           <array key="marks">
             <map>
-              <string key="from">b2</string>
-              <string key="to">f6</string>
               <string key="shape">arrow</string>
-              <string key="role">focus</string>
               <number key="stage">0</number>
+              <string key="role">focus</string>
+              <string key="to">b7</string>
+              <string key="from">b2</string>
+              <string key="letter">A</string>
             </map>
             <map>
-              <string key="from">b7</string>
-              <string key="to">g7</string>
               <string key="shape">arrow</string>
-              <string key="role">candidate</string>
               <number key="stage">0</number>
+              <string key="role">candidate</string>
+              <string key="to">h2</string>
+              <string key="from">d2</string>
+              <string key="letter">B</string>
+            </map>
+            <map>
+              <string key="shape">arrow</string>
+              <number key="stage">0</number>
+              <string key="role">neutral</string>
+              <string key="to">g7</string>
+              <string key="from">c3</string>
+              <string key="letter">C</string>
             </map>
           </array>
         </map>
@@ -1369,13 +1483,13 @@
         </map>
       </array>
       <map key="question">
-        <string key="de">Welcher Ring liegt schräg neben dem Kreis?</string>
+        <string key="de">Welcher Ring liegt diagonal direkt neben dem Kreis?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Rechts oben.]</string>
+        <string key="de">[correct|Der Ring rechts oben.]</string>
       </map>
       <map key="explanation">
-        <string key="de">Die Felder teilen sich nur eine Ecke.</string>
+        <string key="de">Die beiden Felder berühren sich nur an einer Ecke.</string>
       </map>
       <array key="hints">
       </array>
@@ -1473,10 +1587,10 @@
         </map>
       </array>
       <map key="question">
-        <string key="de">Welche Farbe haben alle umrandeten Felder?</string>
+        <string key="de">Schau dir die umrandeten Felder an. Welche Farbe hat das nächste Feld auf derselben Diagonale nach rechts oben?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Sie sind dunkel.]</string>
+        <string key="de">[correct|Dunkel.]</string>
       </map>
       <map key="explanation">
         <string key="de">Auf einer Diagonale bleibt die Farbe gleich.</string>
@@ -1554,6 +1668,12 @@
               <string key="role">focus</string>
               <number key="stage">0</number>
             </map>
+            <map>
+              <string key="shape">square</string>
+              <string key="role">correct</string>
+              <number key="stage">0</number>
+              <string key="from">e5</string>
+            </map>
           </array>
           <string key="counting">fields</string>
         </map>
@@ -1583,13 +1703,13 @@
         </map>
       </array>
       <map key="question">
-        <string key="de">Fahre vom Kreis schräg nach rechts unten bis zum Rand.</string>
+        <string key="de">Folge der Diagonale vom Kreis nach rechts unten bis zum Rand. Wie viele Schritte brauchst du?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Du erreichst den unteren Rand.]</string>
+        <string key="de">[correct|Drei Schritte.]</string>
       </map>
       <map key="explanation">
-        <string key="de">Jeder Schritt geht gleich weit zur Seite und nach unten.</string>
+        <string key="de">Dann erreichst du die unterste Reihe.</string>
       </map>
       <array key="hints">
       </array>
@@ -1669,13 +1789,13 @@
         </map>
       </array>
       <map key="question">
-        <string key="de">Welcher Buchstabe steht unter der blauen Linie?</string>
+        <string key="de">Wie heißt die blau markierte Linie?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|c.]</string>
+        <string key="de">[correct|Die c-Linie.]</string>
       </map>
       <map key="explanation">
-        <string key="de">Der Buchstabe gilt für die ganze Linie.</string>
+        <string key="de">Unten am Rand findest du das c.</string>
       </map>
       <array key="hints">
       </array>
@@ -1743,13 +1863,13 @@
         </map>
       </array>
       <map key="question">
-        <string key="de">Welche Zahl steht links neben der markierten Reihe?</string>
+        <string key="de">Welche Reihe zeigt der Pfeil?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|5.]</string>
+        <string key="de">[correct|Die fünfte Reihe.]</string>
       </map>
       <map key="explanation">
-        <string key="de">Die Zahl gilt für die ganze Reihe.</string>
+        <string key="de">Links am Rand steht die 5.</string>
       </map>
       <array key="hints">
       </array>
@@ -1817,13 +1937,13 @@
         </map>
       </array>
       <map key="question">
-        <string key="de">Folge beiden Pfeilen. Wie heißt das Feld am Treffpunkt?</string>
+        <string key="de">Wo treffen sich die Pfeile? Nenn das Feld.</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|c5.]</string>
+        <string key="de">[correct|Auf c5.]</string>
       </map>
       <map key="explanation">
-        <string key="de">Nenne zuerst den Buchstaben und dann die Zahl.</string>
+        <string key="de">Lies zuerst den Buchstaben der Linie, dann die Zahl der Reihe.</string>
       </map>
       <array key="hints">
       </array>
@@ -1911,13 +2031,13 @@
         </map>
       </array>
       <map key="question">
-        <string key="de">Auf e4 liegt dein Schatz. Wo gräbst du?</string>
+        <string key="de">Dein Schatz liegt auf der e-Linie in der vierten Reihe. Wie heißt sein Versteck?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Auf e4.]</string>
+        <string key="de">[correct|e4.]</string>
       </map>
       <map key="explanation">
-        <string key="de">Folge der e-Linie bis zur vierten Reihe.</string>
+        <string key="de">Dort treffen sich die e-Linie und die vierte Reihe.</string>
       </map>
       <array key="hints">
       </array>
@@ -1991,13 +2111,13 @@
         </map>
       </array>
       <map key="question">
-        <string key="de">Was gehört beim Schach rechts unten hin?</string>
+        <string key="de">Welche beiden Ecken sind auf einem richtig ausgerichteten Brett hell?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|A · Ein helles Feld]</string>
+        <string key="de">[correct|B · Rechts unten und links oben.]</string>
       </map>
       <map key="explanation">
-        <string key="de">Ein helles Feld. Das ist euer Startzeichen.</string>
+        <string key="de">Die beiden Ecken verbindet eine helle Diagonale.</string>
       </map>
       <array key="hints">
       </array>
@@ -2005,24 +2125,24 @@
       <array key="options">
         <map>
           <string key="id">A</string>
+          <boolean key="correct">false</boolean>
           <map key="text">
-            <string key="de">Ein helles Feld</string>
+            <string key="de">Beide unteren</string>
           </map>
-          <boolean key="correct">true</boolean>
         </map>
         <map>
           <string key="id">B</string>
+          <boolean key="correct">true</boolean>
           <map key="text">
-            <string key="de">Ein Käsebrot</string>
+            <string key="de">Rechts unten und links oben</string>
           </map>
-          <boolean key="correct">false</boolean>
         </map>
         <map>
           <string key="id">C</string>
-          <map key="text">
-            <string key="de">Ein winziger Parkplatz</string>
-          </map>
           <boolean key="correct">false</boolean>
+          <map key="text">
+            <string key="de">Links unten und rechts oben</string>
+          </map>
         </map>
       </array>
       <array key="front">
@@ -2054,13 +2174,13 @@
         </map>
       </array>
       <map key="question">
-        <string key="de">Wie heißt ein schräger Weg über das Brett?</string>
+        <string key="de">Du gehst von b2 über c3 nach d4. Welchem Weg folgst du?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|B · Diagonale]</string>
+        <string key="de">[correct|A · Einer Diagonale.]</string>
       </map>
       <map key="explanation">
-        <string key="de">Diagonale. Die Felder berühren sich an den Ecken.</string>
+        <string key="de">Bei jedem Schritt gehst du ein Feld nach rechts und eins nach oben.</string>
       </map>
       <array key="hints">
       </array>
@@ -2068,24 +2188,24 @@
       <array key="options">
         <map>
           <string key="id">A</string>
+          <boolean key="correct">true</boolean>
           <map key="text">
-            <string key="de">Rutschbanane</string>
+            <string key="de">Einer Diagonale</string>
           </map>
-          <boolean key="correct">false</boolean>
         </map>
         <map>
           <string key="id">B</string>
+          <boolean key="correct">false</boolean>
           <map key="text">
-            <string key="de">Diagonale</string>
+            <string key="de">Einer Reihe</string>
           </map>
-          <boolean key="correct">true</boolean>
         </map>
         <map>
           <string key="id">C</string>
-          <map key="text">
-            <string key="de">Schachspaghetti</string>
-          </map>
           <boolean key="correct">false</boolean>
+          <map key="text">
+            <string key="de">Einer Linie</string>
+          </map>
         </map>
       </array>
       <array key="front">
@@ -2102,7 +2222,7 @@
     </map>
     <map>
       <string key="id">M01-mini-027</string>
-      <string key="kind">knowledge</string>
+      <string key="kind">choice</string>
       <string key="module">M01</string>
       <string key="objective">Spaß und Wissen</string>
       <string key="prerequisites"></string>
@@ -2117,10 +2237,10 @@
         </map>
       </array>
       <map key="question">
-        <string key="de">Wie viele Felder hat ein Schachbrett insgesamt?</string>
+        <string key="de">Wie viele Felder hat ein Schachbrett?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|64.]</string>
+        <string key="de">[correct|C · 64 Felder.]</string>
       </map>
       <map key="explanation">
         <string key="de">Acht Reihen mit je acht Feldern ergeben 64.</string>
@@ -2129,6 +2249,27 @@
       </array>
       <number key="visible">0</number>
       <array key="options">
+        <map>
+          <string key="id">A</string>
+          <boolean key="correct">false</boolean>
+          <map key="text">
+            <string key="de">16 Felder</string>
+          </map>
+        </map>
+        <map>
+          <string key="id">B</string>
+          <boolean key="correct">false</boolean>
+          <map key="text">
+            <string key="de">32 Felder</string>
+          </map>
+        </map>
+        <map>
+          <string key="id">C</string>
+          <boolean key="correct">true</boolean>
+          <map key="text">
+            <string key="de">64 Felder</string>
+          </map>
+        </map>
       </array>
       <array key="front">
       </array>
@@ -2144,7 +2285,7 @@
     </map>
     <map>
       <string key="id">M01-mini-028</string>
-      <string key="kind">knowledge</string>
+      <string key="kind">choice</string>
       <string key="module">M01</string>
       <string key="objective">Spaß und Wissen</string>
       <string key="prerequisites"></string>
@@ -2159,18 +2300,39 @@
         </map>
       </array>
       <map key="question">
-        <string key="de">In welchem heutigen Land liegen vermutlich die Wurzeln des Schachs?</string>
+        <string key="de">Wo spielte man vermutlich Chaturanga, einen Vorläufer des Schachs?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|In Indien.]</string>
+        <string key="de">[correct|A · Im heutigen Indien.]</string>
       </map>
       <map key="explanation">
-        <string key="de">Dort wurde vor langer Zeit ein Vorläufer namens Chaturanga gespielt. Das Spiel veränderte sich auf seiner Reise.</string>
+        <string key="de">Auf dem Weg in andere Länder veränderten sich die Spielregeln.</string>
       </map>
       <array key="hints">
       </array>
       <number key="visible">0</number>
       <array key="options">
+        <map>
+          <string key="id">A</string>
+          <boolean key="correct">true</boolean>
+          <map key="text">
+            <string key="de">Im heutigen Indien</string>
+          </map>
+        </map>
+        <map>
+          <string key="id">B</string>
+          <boolean key="correct">false</boolean>
+          <map key="text">
+            <string key="de">Im heutigen Italien</string>
+          </map>
+        </map>
+        <map>
+          <string key="id">C</string>
+          <boolean key="correct">false</boolean>
+          <map key="text">
+            <string key="de">Im heutigen Schweden</string>
+          </map>
+        </map>
       </array>
       <array key="front">
       </array>
@@ -2201,13 +2363,13 @@
         </map>
       </array>
       <map key="question">
-        <string key="de">Zeige das helle Eckfeld unten.</string>
+        <string key="de">Welches Brett liegt richtig, A oder B?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Rechts unten.]</string>
+        <string key="de">[correct|A · Das Brett links.]</string>
       </map>
       <map key="explanation">
-        <string key="de">So ist das Brett richtig ausgerichtet.</string>
+        <string key="de">Rechts unten ist das Eckfeld hell.</string>
       </map>
       <array key="hints">
       </array>
@@ -2223,6 +2385,18 @@
           <string key="rule">Abschluss</string>
           <array key="marks">
           </array>
+          <string key="label">A</string>
+        </map>
+        <map>
+          <string key="fen">8/8/8/8/8/8/8/8 w - - 0 1</string>
+          <string key="kind">teaching</string>
+          <string key="orientation">white</string>
+          <boolean key="coordinates">false</boolean>
+          <string key="rule">Abschluss</string>
+          <array key="marks">
+          </array>
+          <string key="label">B</string>
+          <boolean key="inverted">true</boolean>
         </map>
       </array>
       <array key="back">
@@ -2234,12 +2408,24 @@
           <string key="rule">Abschluss</string>
           <array key="marks">
             <map>
-              <string key="from">h1</string>
               <string key="shape">square</string>
               <string key="role">correct</string>
               <number key="stage">0</number>
+              <string key="from">h1</string>
             </map>
           </array>
+          <string key="label">A</string>
+        </map>
+        <map>
+          <string key="fen">8/8/8/8/8/8/8/8 w - - 0 1</string>
+          <string key="kind">teaching</string>
+          <string key="orientation">white</string>
+          <boolean key="coordinates">false</boolean>
+          <string key="rule">Abschluss</string>
+          <array key="marks">
+          </array>
+          <string key="label">B</string>
+          <boolean key="inverted">true</boolean>
         </map>
       </array>
       <string key="source">ChessClue · M01 · Zeige</string>
@@ -2270,10 +2456,10 @@
         <string key="de">Bilden die markierten Felder eine Reihe oder eine Linie?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Eine Linie.]</string>
+        <string key="de">[correct|Eine Linie.]</string>
       </map>
       <map key="explanation">
-        <string key="de">Sie liegen übereinander.</string>
+        <string key="de">Alle acht Felder liegen übereinander.</string>
       </map>
       <array key="hints">
       </array>
@@ -2428,10 +2614,10 @@
         <string key="de">Wie heißt das Feld im Kreis?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|b6.]</string>
+        <string key="de">[correct|b6.]</string>
       </map>
       <map key="explanation">
-        <string key="de">Unten steht b, links die 6.</string>
+        <string key="de">Es liegt auf der b-Linie in der sechsten Reihe.</string>
       </map>
       <array key="hints">
       </array>
@@ -2497,13 +2683,13 @@
         </map>
       </array>
       <map key="question">
-        <string key="de">Deine Schatzkarte zeigt g3. Finde das Feld.</string>
+        <string key="de">Versteck einen Spielstein auf g3.</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|g3.]</string>
+        <string key="de">[correct|Auf g3.]</string>
       </map>
       <map key="explanation">
-        <string key="de">Folge g bis zur dritten Reihe.</string>
+        <string key="de">Folge der g-Linie bis zur dritten Reihe. Dort siehst du den grünen Rahmen.</string>
       </map>
       <array key="hints">
       </array>

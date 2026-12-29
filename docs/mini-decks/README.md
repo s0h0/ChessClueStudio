@@ -26,7 +26,7 @@ Jedes Unterthema hat vier Aufgaben. Kinder zeigen Felder, bauen Stellungen nach,
 
 ### Druckmuster
 
-Die Leseproben zeigen vier Karten je A4-Seite. Doppelseitig in Farbe bei 100 % an der langen Kante wenden. Die Rückseiten sind paarweise vertauscht. Das Muster dient der Redaktion. Beschnitt, Register und Farbproof mit der Druckerei abstimmen.
+Das [Druckmuster für Deck 01](../../public/Deck-01.pdf) und der [Lernpass auf Seite 9 des Konzepts](../../public/Mini-Decks.pdf) sind für die Redaktion bestimmt. Die Leseproben zeigen vier Karten je A4-Seite. Doppelseitig in Farbe bei 100 % an der langen Kante wenden. Die Rückseiten sind paarweise vertauscht. Das Muster dient der Redaktion. Beschnitt, Register und Farbproof mit der Druckerei abstimmen.
 
 ## Zehn Lernziele und Unterthemen
 
@@ -278,7 +278,7 @@ Weiß ist unten. Teilbilder ohne beide Könige zeigen nur die dargestellte Aufga
 - **→ ↱ Violetter Pfeil** (#7833bf) · So verläuft der Lösungsweg. Ein Knick zeigt einen Springersprung.
 - **⇢ Roter Strichpfeil** (#bf2746) · Diese Figur greift an oder droht.
 - **→ Türkiser Pfeil** (#007775) · Diese Figur deckt oder schützt.
-- **→ Grauer Pfeil** (#50586b) · Ein Vorschlag zum Prüfen.
+- **→ Grauer Pfeil** · Ein Vorschlag zum Prüfen. Beim Vergleich dreier Wege ist C grau und gepunktet.
 - **☑ Grüner Rahmen mit Haken** (#087044) · Gesuchtes Feld oder richtige Auswahl. Bei Fehlerjagd ist hier der Fehler. Die richtige Antwort steht auf der Rückseite immer in Grün.
 - **★ Sterne** (#815400) · Übungspunkte für eine selbst gelöste Karte. Die Zahl sagt nichts über die Schwierigkeit.
 - **◆ Abschluss** (#39226b) · Eine Testkarte. Vier Karten ergeben einen Test.

@@ -2,8 +2,9 @@
 
 ## Deck 01 · Redaktion
 
-- [x] [Alle 32 Karten geprüft und Text- und Bildvorschläge dokumentiert](docs/reviews/deck-01.md). Nur Konzept und Review geändert.
-- [ ] Vorschläge redaktionell freigeben, danach Karten und Ausgabe umsetzen. Bildpaare, drei Pfeile, Auswahl bei allen reinen Textfragen, grüne Antworten und Fantasiefrage prüfen. Didaktik, Bildschirmansicht und Druckmuster erneut prüfen.
+- [x] [Alle 32 Karten geprüft und Text- und Bildvorschläge dokumentiert](docs/reviews/deck-01.md).
+- [x] Deck 01 mit acht Auswahlfragen, Brettvergleich, Pfeilvergleich, grünen Lösungen und Lernpass umgesetzt. Kartenansicht und Duplexexport geprüft.
+- [ ] Trainerfreigabe, Erprobung mit Kindern und physische Druckprobe einholen. Die weiteren Lernpässe und Deckredaktionen bleiben offen.
 
 ## Kartenansicht
 

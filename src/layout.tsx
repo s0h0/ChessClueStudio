@@ -123,7 +123,11 @@ export function face(
               y={y}
               fontSize={size}
               fontFamily={title ? "StudioTitle" : "Studio"}
-              fill={palette[role] || color}
+              fill={
+                back && title && role === "solution" && deck.startsWith("mini-")
+                  ? palette.correct
+                  : palette[role] || color
+              }
               textDecoration={match ? "underline" : undefined}
             >
               {word}
@@ -335,7 +339,14 @@ export function face(
   let tallest = 0;
   function choices(minHeight = 8, gap = 1.2) {
     c.options.forEach((o, i) => {
-      if (back && !o.correct) return;
+      if (
+        back &&
+        (!o.correct ||
+          (!o.image &&
+            c.answer[lang] ===
+              "[correct|" + o.id + " · " + o.text[lang] + ".]"))
+      )
+        return;
       const start = y,
         layer = elements.length;
       const visual = o.image && /^(Bild|Diagram) \d+$/.test(o.text[lang]);
@@ -346,7 +357,7 @@ export function face(
         : text(
             o.text[lang] || "",
             size,
-            ink,
+            back ? palette.correct : ink,
             left + labelX,
             span - labelX - inset,
           );
@@ -391,7 +402,14 @@ export function face(
           rx={club ? 0.4 : 1.7}
         />,
       );
-      add(<circle cx={left + 4.5} cy={center} r="2.3" fill={accent} />);
+      add(
+        <circle
+          cx={left + 4.5}
+          cy={center}
+          r="2.3"
+          fill={back ? palette.correct : accent}
+        />,
+      );
       add(
         <text
           x={left + 4.5}
@@ -481,26 +499,41 @@ export function face(
     if (boards.length) {
       const tail = elements.splice(tailStart);
       const tailHeight = y - boardY;
+      const labelRow = boards.some((b) => b.label) ? 5 : 0;
+      const labelHeight = labelRow * Math.ceil(boards.length / 2);
       const area = boardSpace(
         span - 1.2,
-        footer - y - (tailHeight ? 2 : 1),
+        footer - y - labelHeight - (tailHeight ? 2 : 1),
         boards.length,
       );
       const { size, columns, gap } = area;
       const pad = Math.max(
         0,
-        (footer - y - area.height - (tailHeight ? 2 : 1)) * 0.4,
+        (footer - y - labelHeight - area.height - (tailHeight ? 2 : 1)) * 0.4,
       );
       boards.forEach((board, i) => {
         const x =
           left +
           (span - columns * size - (columns - 1) * gap) / 2 +
           (i % columns) * (size + gap);
-        const top = boardY + pad + Math.floor(i / columns) * (size + gap);
+        const top =
+          boardY + pad + Math.floor(i / columns) * (size + gap + labelRow);
         const margin = board.coordinates ? (size * 0.65) / 8.65 : 0;
         const grid = size - margin;
         add(
           <g data-board-mm={size.toFixed(2)}>
+            {board.label && (
+              <text
+                x={x + size / 2}
+                y={top + size + 4}
+                textAnchor="middle"
+                fill={ink}
+                fontFamily="StudioTitle"
+                fontSize="3.2"
+              >
+                {board.label}
+              </text>
+            )}
             <rect
               x={x + margin - 0.45}
               y={top + 0.48}
@@ -533,7 +566,7 @@ export function face(
           </g>,
         );
       });
-      const offset = area.height + pad + (tailHeight ? 2 : 1);
+      const offset = area.height + labelHeight + pad + (tailHeight ? 2 : 1);
       if (tail.length) add(<g transform={`translate(0 ${offset})`}>{tail}</g>);
       y += offset;
     }
@@ -637,10 +670,46 @@ export function face(
         aria-label={back ? "Back" : "Front"}
         aria-description={[
           side,
+          (back ? c.answer : c.question)[lang]?.replace(
+            /\[[a-z]+\|([^\]]+)\]/g,
+            "$1",
+          ),
+          ...(back
+            ? [c.explanation[lang]]
+            : c.options.map((o) => o.id + " " + o.text[lang])),
+          ...boards.flatMap((board) => [
+            board.label &&
+              (de
+                ? `Brett ${board.label}, rechts unten ${board.inverted ? "dunkel" : "hell"}.`
+                : `Board ${board.label}, bottom right ${board.inverted ? "dark" : "light"}.`),
+            ...board.marks
+              .filter((m) => m.letter && m.to && (back || m.stage <= c.visible))
+              .map((m) => {
+                const vertical = m.from[0] === m.to![0];
+                const horizontal = m.from[1] === m.to![1];
+                return (
+                  m.letter +
+                  " " +
+                  (de
+                    ? vertical
+                      ? "senkrecht"
+                      : horizontal
+                        ? "waagerecht"
+                        : "schräg"
+                    : vertical
+                      ? "vertical"
+                      : horizontal
+                        ? "horizontal"
+                        : "slanted")
+                );
+              }),
+          ]),
           edition?.points !== undefined
             ? edition.points + (de ? " Punkte" : " points")
             : "",
-        ].join(" ")}
+        ]
+          .filter(Boolean)
+          .join(" ")}
         viewBox={includeBleed ? `0 0 ${W} ${H}` : `${b} ${b} ${w} ${h}`}
         width={(includeBleed ? W : w) * 4}
         height={(includeBleed ? H : h) * 4}

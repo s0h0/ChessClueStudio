@@ -51,3 +51,39 @@ test("admin pairs both sides, filters and navigates within the deck", async ({
   await expect(dialog).not.toBeVisible();
   await expect(count).toHaveText("1 von 48");
 });
+
+test("Deck 01 shows comparisons and green answers on all 32 cards", async ({
+  page,
+}) => {
+  await page.goto("/#admin");
+  await page.getByLabel("Deck", { exact: true }).selectOption("mini-01");
+  const faces = page.locator("button.proof-card");
+  await expect(faces).toHaveCount(2);
+  await page.evaluate(() => document.fonts.ready);
+  for (let i = 1; i <= 32; i++) {
+    await expect(page.locator(".review-pager b")).toHaveText(i + " von 32");
+    await expect(page.locator(".review-pair .warn")).toHaveCount(0);
+    await expect(
+      faces.last().locator('text[fill="#087044"]').first(),
+    ).toBeVisible();
+    if (i === 5 || i === 29) {
+      const boards = faces.first().locator("[data-board-mm]");
+      await expect(boards).toHaveCount(2);
+      const colours = await boards.evaluateAll((nodes) =>
+        nodes.map((n) =>
+          n.querySelector("rect[width='1']")?.getAttribute("fill"),
+        ),
+      );
+      expect(colours[0]).toBeTruthy();
+      expect(colours[0]).not.toBe(colours[1]);
+    }
+    if (i === 17) {
+      await expect(faces.first().locator("[data-to] text")).toHaveText([
+        "A",
+        "B",
+        "C",
+      ]);
+    }
+    if (i < 32) await page.getByRole("button", { name: "Weiter" }).click();
+  }
+});

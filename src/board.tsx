@@ -138,7 +138,7 @@ export function Diagram({
       {[...cells].map((p, i) => {
         const s = square(i),
           [u, v] = center(s, black),
-          dark = (i + Math.floor(i / 8)) % 2;
+          dark = (i + Math.floor(i / 8) + (b.inverted ? 1 : 0)) % 2;
         return (
           <g key={s} transform={`translate(${u - 0.5} ${v - 0.5})`}>
             <rect width="1" height="1" fill={dark ? style.dark : style.light} />
@@ -251,7 +251,11 @@ export function Diagram({
                   stroke={c}
                   strokeWidth=".1"
                   strokeLinejoin="round"
-                  strokeDasharray={legend[m.role].dash}
+                  strokeDasharray={
+                    m.letter && m.role === "neutral"
+                      ? ".1 .13"
+                      : legend[m.role].dash
+                  }
                 />
                 <path
                   d={
@@ -309,6 +313,20 @@ export function Diagram({
                 fill={c}
                 fillOpacity=".1"
               />
+            )}
+            {m.letter && m.to && (
+              <g transform={`translate(${a} ${d})`}>
+                <circle r=".39" fill="white" stroke={c} strokeWidth=".055" />
+                <text
+                  x="-.18"
+                  y=".17"
+                  fontFamily="StudioTitle"
+                  fontSize=".48"
+                  fill="#211f37"
+                >
+                  {m.letter}
+                </text>
+              </g>
             )}
           </g>
         );

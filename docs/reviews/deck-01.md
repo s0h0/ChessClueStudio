@@ -93,6 +93,14 @@ Für 028 vor Freigabe den historischen Beleg ergänzen. Die Karte prüft Zusatzw
 
 **Testbild für 029.** Zwei Bretter wie bei 005 in vertauschter Reihenfolge zeigen. So müssen die Kinder die Regel selbst abrufen.
 
-## Was noch zu prüfen ist
+## Ursprünglicher Prüfplan
 
 Die vier Testplätze bleiben erhalten. 031 prüft das Lesen, 032 die umgekehrte Richtung vom Namen zum Feld. Die vorgeschlagenen Bildwechsel bei 005, 017, 019 und 029 erfordern neue Vorder- oder Rückseiten. Die Auswahl ohne Diagramm und die grüne Lösung sind in Druck und Bildschirmansicht zu prüfen. Ausstehend sind Umsetzung, Prüfung mit Kindern und Druckprobe.
+
+## Umsetzung und Prüfung
+
+Die 32 öffentlichen Karten verwenden die überarbeiteten Texte mit redaktionellen Kürzungen. Bei 012 schauen beide Kinder von derselben Seite auf das Brett. 017 trägt die Buchstaben direkt am Pfeilanfang, damit der Blick auf dem Brett bleibt. Für 028 bleibt der vorhandene [Geschichtsbeleg](https://www.britannica.com/topic/chess/History) im Master erhalten. Die Fantasiefrage steht auf dem Lernpass im [Konzept](../../public/Mini-Decks.pdf). Das [Duplexmuster](../../public/Deck-01.pdf) enthält nur die 32 Aufgaben.
+
+Die Lernfolge führt vom Erkennen über das Vergleichen zum eigenständigen Benennen und Finden von Feldern. 005 und 029 tauschen die Position der richtigen Auswahl. Die Richtungsaufgaben setzen keine Koordinaten voraus. Die acht Auswahlfragen lassen sich direkt anhand der Erklärungen auflösen. Die vier Abschlussaufgaben bleiben eine Stichprobe. Die neue Auswahl erleichtert das Raten, deshalb sollten Kinder ihren Lösungsweg beim Erproben kurz erklären. Lernziele, Reihenfolge, Punkte und die übrigen 376 Datensätze bleiben unverändert.
+
+Vier unabhängige KI-Prüfungen zu Schach, Architektur, Bedienbarkeit und Qualität/Sicherheit meldeten keine kritischen oder hohen Befunde. Die PDF-Buchstaben der Pfeile wurden nachzentriert, Beschreibungen für die Brett- und Pfeilvergleiche ergänzt und Platz für Beschriftungen pro Brettzeile reserviert. Chromium prüfte alle 64 Seiten auf Überlauf und grüne Antworten. A4-Export mit 16 Seiten, Stichproben zu Bildpaaren und Pfeilen. Die gemeinsame technische Referenz ändert sich nur für die geprüfte Modell- und Diagrammlogik. Der separate Didaktikcheck deckt den öffentlichen Lernpool ab. Er ersetzt keine Trainerprüfung der Mini-Decks. Erprobung mit Kindern, Screenreader-Praxistest und physische Druckabnahme bleiben offen.

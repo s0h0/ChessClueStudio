@@ -146,7 +146,9 @@ it("loads ten complete German mini-decks with equivalent XML", async () => {
   expect(
     project.decks.map((d) => {
       const deck = project.cards.filter((c) => c.editions[0].deck === d.id);
-      expect(deck.filter((c) => c.kind === "choice")).toHaveLength(2);
+      expect(deck.filter((c) => c.kind === "choice")).toHaveLength(
+        d.id === "mini-01" ? 8 : 2,
+      );
       expect(deck.filter((c) => c.objective === "Abschluss")).toEqual(
         deck.slice(-4),
       );
@@ -178,4 +180,41 @@ it("shows the final mating position on all mini-deck mate solutions", () => {
       g.history({ verbose: true }).at(-1)?.to,
     );
   }
+});
+
+it("keeps M01 comparisons, choices and targets consistent", () => {
+  const raw = JSON.parse(readFileSync("public/ChessClueMaster.json", "utf8"));
+  const deck = parse(raw).cards.filter((c) => c.editions[0].deck === "mini-01");
+  for (const card of deck) {
+    expect(card.answer.de).toMatch(/^\[correct\|/);
+    if (!card.front.length) {
+      expect(card.kind).toBe("choice");
+      const correct = card.options.filter((o) => o.correct);
+      expect(correct).toHaveLength(1);
+      expect(card.answer.de).toBe(
+        "[correct|" + correct[0].id + " · " + correct[0].text.de + ".]",
+      );
+    }
+  }
+  for (const index of [4, 28]) {
+    const { front, back } = deck[index];
+    expect(front.map((b) => b.label)).toEqual(["A", "B"]);
+    expect(front.map((b) => !!b.inverted)).toEqual([index === 4, index === 28]);
+    expect(
+      back.find((b) =>
+        b.marks.some((m) => m.from === "h1" && m.role === "correct"),
+      )?.label,
+    ).toBe(index === 4 ? "B" : "A");
+  }
+  expect(
+    deck[16].front[0].marks.map((m) => [m.letter, m.role, m.from, m.to]),
+  ).toEqual([
+    ["A", "focus", "b2", "b7"],
+    ["B", "candidate", "d2", "h2"],
+    ["C", "neutral", "c3", "g7"],
+  ]);
+  expect(deck[18].back[0].marks.at(-1)).toMatchObject({
+    from: "e5",
+    role: "correct",
+  });
 });

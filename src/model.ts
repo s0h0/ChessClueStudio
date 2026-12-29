@@ -31,10 +31,13 @@ const board = z.strictObject({
   kind: z.enum(["teaching", "playable"]),
   orientation: z.enum(["white", "black"]),
   coordinates: z.boolean(),
+  inverted: z.boolean().optional(),
+  label: z.enum(["A", "B"]).optional(),
   rule: str,
   counting: z.enum(["fields", "steps"]).optional(),
   marks: z.array(
     z.strictObject({
+      letter: z.enum(["A", "B", "C"]).optional(),
       from: sq,
       to: sq.optional(),
       shape: z.enum(["arrow", "circle", "square", "bent"]),
@@ -548,6 +551,15 @@ export function issues(c: Card, p: Project) {
         fail("Illegal position or solution move");
       }
     else if (!b.rule.trim()) fail("Specify teaching rule");
+    if (
+      b.inverted &&
+      (b.kind !== "teaching" ||
+        b.coordinates ||
+        !b.fen.startsWith("8/8/8/8/8/8/8/8 "))
+    )
+      fail(
+        "Reversed colours require an empty teaching board without coordinates",
+      );
     const seen = new Set<string>();
     for (const m of b.marks) {
       const key = [m.from, m.to, m.shape, m.stage].join(":");

@@ -1337,11 +1337,11 @@ function App() {
       </aside>
       {play === "#verkaufsplan" ? (
         <SalesPlan />
-      ) : play === "#coach" ? (
+      ) : navTarget(play) === "#coach" ? (
         <div className="studio-play">
           <iframe
             title="KI-Coach"
-            src="./coach/index.html"
+            key={play} src={play === "#coach/berichte" ? "./coach/index.html#berichte" : "./coach/index.html"}
             allow="microphone 'self'"
             className="studio-coach"
           />

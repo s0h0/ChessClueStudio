@@ -163,13 +163,11 @@ test("Coach profiles, opening warning, analysis and queued practice", async ({
   await expect(page.locator("#reason")).toContainText("matt");
   await page.click("#anyway");
   await expect(page.locator("#caption")).toContainText("Mit Hilfe");
-  await page.click("#reset");
-  await page
-    .locator("#setup>details")
-    .last()
-    .locator("summary")
-    .first()
-    .click();
+  await page.click("#openResult");
+  await expect(page.locator("#reportHeading")).toBeFocused();
+  await expect(page.locator("#processing")).toContainText("fertig", {
+    timeout: 12000,
+  });
   await expect(page.locator("#profile")).toContainText("Matt abwehren", {
     timeout: 12000,
   });
@@ -214,4 +212,31 @@ test("Stale tabs cannot overwrite another learner save twice", async ({
   await page.reload();
   await page.click("#resume");
   await expect(page.locator("#goal")).toContainText("zweite Figur");
+});
+
+test("Coach analysis shortcut, reports and challenge XP", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto("./#coach/berichte");
+  const frame = page.frameLocator(".studio-coach");
+  const el = (id: string) => frame.locator("#" + id);
+  await expect(el("reportHeading")).toBeVisible();
+  await expect(el("latest")).toContainText("Noch keine");
+  await el("diagnostic").click();
+  await expect(el("goal")).toContainText("0 / 10");
+  await el("reset").click();
+  await el("showReports").click();
+  await expect(el("reportHeading")).toBeFocused();
+  await el("mode").selectOption("lab");
+  for (const first of [true, false]) {
+    await el("topic").selectOption("mate");
+    await el("start").click();
+    await expect(el("status")).toContainText("Du bist am Zug");
+    for (const s of ["h5", "f7"])
+      await frame.locator('[data-square="' + s + '"]').click();
+    await expect(el("review")).toContainText(first ? "+5 XP" : "schon XP");
+    await el("reset").click();
+    await expect(el("xp")).toContainText("5 Coach-XP");
+  }
+  await page.goto("./#learn");
+  await expect(page.locator(".trail-score")).toContainText("5 XP");
 });

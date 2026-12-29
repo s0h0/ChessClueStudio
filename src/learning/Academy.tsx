@@ -3,6 +3,7 @@ import { pool } from "../pool/catalogue";
 import { FirstMove } from "./FirstMove";
 import { Welcome } from "./Welcome";
 import { Lab } from "./Lab";
+import { selectedCoachXp } from "./coachXp";
 import { getSetting, storeSetting, learningStats, cue, today } from "./profile";
 import { CardText } from "../pool/CardText";
 import { CardFeedback, useClearFeedback } from "../feedback";
@@ -372,8 +373,26 @@ export function Academy({
     [serial, bump] = useState(0);
   const status = states(history);
   const completed = status.filter((s) => s.unlocked && s.complete).length;
-  const stats = learningStats(history, status),
-    xp = stats.xp;
+  const [bonus, setBonus] = useState(0);
+  useEffect(() => {
+    let seq = 0;
+    const refresh = async () => {
+      const request = ++seq;
+      const value = await selectedCoachXp();
+      if (request === seq) setBonus(value);
+    };
+    void refresh();
+    window.addEventListener("focus", refresh);
+    window.addEventListener("storage", refresh);
+    return () => {
+      seq++;
+      window.removeEventListener("focus", refresh);
+      window.removeEventListener("storage", refresh);
+    };
+  }, []);
+  const base = learningStats(history, status);
+  const xp = base.xp + bonus;
+  const stats = { ...base, xp };
   const [sound, toggle] = useState(getSetting("sound") === "on");
   const [quiet, reduce] = useState(getSetting("quiet") === "on");
   const [day, changeDay] = useState(today);
@@ -896,8 +915,8 @@ export function Academy({
             <p>
               {!error &&
                 t(
-                  "Dein Fortschritt bleibt in diesem Browser. Für jedes neue Feldrätsel ohne Hilfe gibt es 5 XP. Sterne gibt es nur für bestandene Prüfungen.",
-                  "Progress stays in this browser. Each new task solved without hints earns 5 XP. Pass a checkpoint for a star.",
+                  "Dein Fortschritt bleibt in diesem Browser. Für jedes neue Feldrätsel und jede neue Coach-Aufgabe ohne Hilfe gibt es 5 XP. Es zählt das gewählte Coach-Profil. Sterne gibt es nur für bestandene Prüfungen.",
+                  "Progress stays in this browser. Each new task solved unaided earns 5 XP, including challenges from the selected coach profile. Pass a checkpoint for a star.",
                 )}
             </p>
             {

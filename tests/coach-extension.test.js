@@ -324,3 +324,37 @@ test("history merge preserves repeated attempts and detects evidence conflicts",
   d.reports[0] = { ...d.reports[0], player: "b" };
   expect(() => imported(d, clone)).toThrow(/Partiekonflikt/);
 });
+
+import { coachXp } from "../src/learning/coachXp.ts";
+test("Coach XP reward independent challenges once per objective and position", () => {
+  const win = {
+    kind: "mate",
+    position: activity("mate", "w", "0").fen,
+    success: true,
+    assisted: false,
+    help: 0,
+    aid: [],
+  };
+  const others = [
+    { ...win, success: false },
+    { ...win, assisted: true },
+    { ...win, help: 1 },
+    { ...win, aid: [{ kind: "hint" }] },
+    { ...win, position: undefined },
+  ];
+  expect(coachXp(others)).toBe(0);
+  expect(
+    coachXp([
+      ...others,
+      win,
+      win,
+      {
+        ...win,
+        position: win.position.split(" ").slice(0, 4).join(" ") + " 3 12",
+      },
+    ]),
+  ).toBe(5);
+  expect(
+    coachXp([win, { ...win, position: activity("mate", "w", "1").fen }]),
+  ).toBe(10);
+});

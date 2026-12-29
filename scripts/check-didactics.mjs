@@ -36,6 +36,7 @@ const files = [
   "src/learning/mastery.ts",
   "src/learning/resume.ts",
   "src/learning/Welcome.tsx",
+  "src/learning/coachXp.ts",
   "src/learning/recall.ts",
   "src/pool/recall.ts",
   "src/solo.ts",

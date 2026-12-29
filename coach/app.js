@@ -1,3 +1,4 @@
+import { coachXp, challengeXp } from "../src/learning/coachXp.ts";
 import { Chess } from "chess.js";
 import { names, answer, end, explain, mateEvidence } from "./tutor.js";
 import { renderBoard, clearBoard } from "./board.js";
@@ -134,7 +135,7 @@ function setup() {
   $("#slot").hidden = !data.active;
   $("#resume").hidden = !data.active || !current(data.active);
   dash.render();
-  mode.focus();
+  $("#diagnostic").focus();
 }
 function fresh(options, player, game, task = null) {
   return {
@@ -247,6 +248,7 @@ function start(saved, branch = null) {
   reading = !!synth && state.options.speech === "1";
   $("#sound").disabled = !synth || state.options.speech === "0";
   $("#session").classList.toggle("animate", state.options.motion === "1");
+  $("#openResult").hidden = true;
   $("#review").textContent = "";
   const history = state.game.history({ verbose: true });
   if (!state.events.length)
@@ -268,6 +270,37 @@ function goal() {
     : "Bringe deinen König in Sicherheit.";
 }
 $("#start").onclick = () => start();
+$("#diagnostic").onclick = () => {
+  if (
+    data.active &&
+    !confirm(
+      "Die neue Analysepartie ersetzt deine gespeicherte Partie. Starten?",
+    )
+  )
+    return;
+  const o = configure({
+    ...options(),
+    mode: "guided",
+    topic: "mixed",
+    length: "10",
+  });
+  const side = $("#side").value;
+  start(
+    fresh(
+      o,
+      side === "random" ? (Math.random() < 0.5 ? "w" : "b") : side,
+      new Chess(),
+    ),
+  );
+};
+function showReports() {
+  if (state) setup();
+  const heading = $("#reportHeading");
+  heading.closest("details").open = true;
+  heading.focus();
+  heading.scrollIntoView({ block: "start" });
+}
+$("#showReports").onclick = $("#openResult").onclick = showReports;
 $("#reset").onclick = setup;
 $("#resume").onclick = () => {
   try {
@@ -329,7 +362,14 @@ function draw() {
     " · " +
     presetTitle(o) +
     (state.book ? " · " + state.book.name + " · " + label("opening") : "");
-  $("#goal").textContent = goal();
+  $("#goal").textContent =
+    goal() +
+    (!task && +o.length && !original && !done
+      ? " · Eigene Züge für den Bericht: " +
+        state.events.filter((m) => m.color === player).length +
+        " / " +
+        o.length
+      : "");
   $("#last").textContent = last
     ? names[last.piece] + " " + last.from + " → " + last.to
     : color(player === "w" ? "b" : "w");
@@ -827,6 +867,7 @@ function complete(success, verdict, assistance, next) {
       state.events.filter((m) => m.color === player).length >= +o.length)
   ) {
     data.jobs.push({ ...snapshot(state), date });
+    $("#openResult").hidden = false;
   }
   persist();
   dash.process();
@@ -888,8 +929,21 @@ function finish(success, message) {
       state.events.filter((m) => m.color === state.player).length < +o.length)
   )
     review.push("Vorzeitig beendet · keine Diagnose.");
+  if (!original) {
+    const before = coachXp(data.attempts);
+    complete(success, verdict, assistance, next);
+    if (task && success) {
+      const total = coachXp(data.attempts);
+      review.unshift(
+        total > before
+          ? "+" + challengeXp + " XP · " + total + " Coach-XP"
+          : help
+            ? "Mit Hilfe geübt. Für diesen Versuch gibt es keine neuen XP."
+            : "Für diese Aufgabe hast du schon XP erhalten.",
+      );
+    }
+  }
   $("#review").textContent = review.join("\n");
-  if (!original) complete(success, verdict, assistance, next);
   draw();
 }
 $("#finish").onclick = () => finish(false, end(state.game));
@@ -1098,6 +1152,7 @@ initialize()
   .then(() => {
     setup();
     $("#setup").inert = false;
+    if (location.hash === "#berichte") showReports();
     dash.process();
   })
   .catch(() => notify("Profile konnten nicht geöffnet werden."));

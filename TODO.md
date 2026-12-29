@@ -5,6 +5,11 @@
 - [x] Review all 420 tasks in play order, explain terms before use, and align A6 instructions and proofs. [Review](docs/reviews/begriffe-01-10.md)
 - [ ] Observe whether beginners can distinguish an attack from a capture and explain check in their own words.
 
+## Coach reports and XP
+
+- [x] Add a ten-move analysis shortcut, direct report access and deduplicated challenge XP to the learning display. [Evidence](docs/reviews/studio-coach.md)
+- [ ] Check with learners whether they can distinguish Coach XP from game points and Academy stars.
+
 ## Decks 04–10
 
 - [x] Apply the mini-deck editorial rules to 296 exercises and add seven duplex proofs. [Review and remaining limits](docs/reviews/decks-04-10.md)

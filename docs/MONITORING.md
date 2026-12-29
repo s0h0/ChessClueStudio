@@ -1,6 +1,6 @@
 # Betrieb der Online-Räume
 
-[Live-Test starten oder prüfen](https://github.com/s0h0/ChessClueStudio/actions/workflows/room-monitor.yml) · „Run workflow“ auf main. Der Zeitplan sieht alle 15 Minuten einen Lauf vor. GitHub kann Läufe verzögern oder bei längerer Repository-Inaktivität aussetzen. Standard-Linux-Runner für das öffentliche Repository, kein eigener Dauerbetrieb. Lokal mit Node 24, npm ci, npx playwright install chromium und node scripts/room-monitor.mjs.
+[Live-Test starten oder prüfen](https://github.com/s0h0/ChessClueStudio/actions/workflows/room-monitor.yml) · „Run workflow“ auf main. Der Zeitplan sieht stündlich einen Lauf vor. GitHub kann Läufe verzögern oder bei längerer Repository-Inaktivität aussetzen. Standard-Linux-Runner für das öffentliche Repository, kein eigener Dauerbetrieb. Lokal mit Node 24, npm ci, npx playwright install chromium und node scripts/room-monitor.mjs.
 
 Zwei getrennte Chromium-Kontexte auf demselben Runner öffnen die öffentliche Spielseite mit 360 Pixel Breite. Die Prüfung umfasst Einladung per Link, beide Bereitschaften, Start, Antworten, Fortschritt, erneuten Beitritt nach Neuladen, fünf Runden, Rangliste und Revanche. Ein grüner Lauf belegt keine Verbindung zwischen zwei Mobilfunknetzen, Safari-Geräten oder hinter restriktiven Firewalls. Auch ein Ausfall der Vermittlung oder geänderte Schaltflächentexte können den Test stoppen.
 

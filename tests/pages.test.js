@@ -40,14 +40,7 @@ function fixture() {
     name: "site-7-1-" + key + "-" + "a".repeat(64),
     expired: false,
   };
-  const jobs = [
-    "build",
-    "browser (chromium)",
-    "browser (firefox)",
-    "browser (webkit)",
-    "rooms",
-    "verify",
-  ].map((name) => ({ name, conclusion: "success" }));
+  const jobs = [{ name: "Quick checks", conclusion: "success" }];
   const artifacts = [artifact];
   function lookup() {
     return findVerified(context, (path) => {
@@ -65,7 +58,7 @@ it("promotes a complete matching PR only", () => {
   const { lookup, artifact } = fixture();
   expect(lookup()).toEqual({ id: 123, name: artifact.name });
 });
-it("requires every browser, multiplayer and final check", () => {
+it("requires a successful quick check job before reusing a PR package", () => {
   const { lookup, jobs } = fixture();
   for (const job of jobs) {
     job.conclusion = "skipped";

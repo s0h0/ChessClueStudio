@@ -5,7 +5,7 @@
 - During development, run a very fast check such as `git diff --check` and only the new or changed tests. For documentation-only edits, check the diff and relevant links.
 - Select individual Vitest files with `npx vitest run tests/adventures.test.ts` or narrow further with `-t`. The current `npm test` script already selects the entire tests directory, so appending a filename can still run everything.
 - For a changed browser flow, run its exact Playwright test with one browser, for example `npx playwright test e2e/release.spec.ts --project=chromium -g "incorrect checkpoint"`. Re-run only the affected cases after fixes. Reviewers follow the same rule.
-- Keep routine feedback to seconds. Avoid full builds, full test suites, repeated cross-browser runs and unrelated checks during iteration. Run a broader local check only when specifically requested or needed to diagnose a concrete issue that a focused check cannot resolve. Leave comprehensive verification to release CI.
+- Keep routine feedback to seconds. Avoid full builds, full test suites, repeated cross-browser runs and unrelated checks during iteration. Run a broader local check only when specifically requested or needed to diagnose a concrete issue that a focused check cannot resolve. Leave comprehensive verification to the nightly regression workflow. Ordinary changes publish automatically on main after the quick checks, artifact validation and public vault checks. Do not wait for a nightly run or ask for manual release approval.
 - Preserve the required didactic audit on content changes and keep publication gates separate. State what was actually checked and what remains unverified.
 
 - Read docs/CONCEPT.md, TODO.md and RELEASE_NOTES.md before changes.

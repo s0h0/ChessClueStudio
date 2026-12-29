@@ -1,5 +1,7 @@
 # Release notes
 
+GitHub Pages veröffentlicht nach erfolgreichen Schnellprüfungen auf main. Die vollständige Regression läuft täglich um 03:00 Uhr deutscher Zeit.
+
 Die aktuelle öffentliche Kartensammlung lädt beim Öffnen der Website im Hintergrund. Auch Direktlinks zu den Karten zeigen die vollständige Sammlung ohne Passworteingabe.
 
 ## Prepared · Six shop product scenes · 2026-12-29

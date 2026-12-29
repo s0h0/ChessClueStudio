@@ -1,0 +1,149 @@
+name: Nightly regression
+on:
+  schedule:
+    - cron: '0 3 * * *'
+      timezone: Europe/Berlin
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: regression-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      artifact: ${{ steps.package.outputs.name }}
+    env:
+      VITE_OIDC_AUTHORITY: ${{ vars.VITE_OIDC_AUTHORITY }}
+      VITE_OIDC_CLIENT: ${{ vars.VITE_OIDC_CLIENT }}
+      VITE_COMMERCE_API: ${{ vars.VITE_COMMERCE_API }}
+      VITE_ROOM_SERVER: ${{ vars.VITE_ROOM_SERVER }}
+      VITE_PEER_SERVER: ${{ vars.VITE_PEER_SERVER }}
+      VITE_ICE_URL: ${{ vars.VITE_ICE_URL }}
+      VITE_ROOM_REPORT_URL: ${{ vars.VITE_ROOM_REPORT_URL }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck:rooms
+      - run: npm run build
+      - run: npm test
+      - run: npm run qa:didactics
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: public-didactics-${{ github.run_attempt }}
+          path: reports/didactics.*
+      - name: Check public artifact and fingerprint files
+        id: package
+        run: node scripts/ci-pages.mjs package
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.package.outputs.name }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+
+  browser:
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/browser
+        with:
+          browser: ${{ matrix.browser }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: ${{ needs.build.outputs.artifact }}
+          path: dist
+      - name: Check build, run browser tests and verify PDF proofs
+        env:
+          SITE: ${{ needs.build.outputs.artifact }}
+          ENGINE: ${{ matrix.browser }}
+        run: |
+          node scripts/ci-pages.mjs check "$SITE"
+          command -v pdftoppm >/dev/null || sudo apt-get install -y poppler-utils
+          npm run e2e -- --project="$ENGINE"
+          node scripts/check-proofs.mjs
+
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: reference-${{ matrix.browser }}
+          path: |
+            test-results/**/*-actual.png
+            test-results/**/*-expected.png
+            test-results/**/*-diff.png
+            test-results/**/axe.json
+          if-no-files-found: ignore
+
+  rooms:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/browser
+        with:
+          browser: chromium
+          restore-only: 'true'
+      - name: Verify tournament and guest recovery
+        run: |
+          ENABLE_PEER=1 ORIGINS=http://127.0.0.1:4177 npm run rooms &
+          VITE_ROOM_SERVER=ws://127.0.0.1:8787/rooms npm run dev -- --host 127.0.0.1 --port 4177 &
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8787/health
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:4177/spiel/ > /dev/null
+          MODE=Turnier DROP=1 RELOAD=1 node scripts/check-rooms.mjs
+          MODE=Team node scripts/check-rooms.mjs
+
+          VITE_PEER_SERVER=http://127.0.0.1:9000 npm run dev -- --host 127.0.0.1 --port 4178 &
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:4178/spiel/ > /dev/null
+          DIRECT=1 SIGNAL_DROP=1 MODE=Blitz ROOM_URL=http://127.0.0.1:4178/spiel/ node scripts/check-rooms.mjs
+          ROOM_URL=http://127.0.0.1:4178/spiel/ node scripts/check-diagnostics.mjs
+
+  report:
+    needs: [build, browser, rooms]
+    if: always() && !cancelled() && github.event_name == 'schedule' && github.repository == 's0h0/ChessClueStudio'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/github-script@v8
+        env:
+          BUILD: ${{ needs.build.result }}
+          BROWSER: ${{ needs.browser.result }}
+          ROOMS: ${{ needs.rooms.result }}
+        with:
+          script: |
+            const {owner, repo} = context.repo
+            const title = '[Nightly] Regression fehlgeschlagen'
+            const open = await github.paginate(github.rest.issues.listForRepo, {
+              owner, repo, state: 'open', creator: 'github-actions[bot]', per_page: 100
+            })
+            const issue = open.find(i => !i.pull_request && i.title === title && i.user.id === 41898282)
+            const results = ['BUILD','BROWSER','ROOMS'].map(k => [k,process.env[k]])
+            const link = context.serverUrl+'/'+owner+'/'+repo+'/actions/runs/'+context.runId
+            const body = '[Letzter Nachtlauf]('+link+')\n\n'+results.map(([k,v])=>'- '+k+' · '+v).join('\n')
+            if (results.every(([,v]) => v === 'success')) {
+              if (issue) await github.rest.issues.update({owner, repo, issue_number:issue.number, state:'closed', body})
+            } else if (issue) {
+              await github.rest.issues.update({owner, repo, issue_number:issue.number, body})
+            } else {
+              await github.rest.issues.create({owner, repo, title, body})
+            }

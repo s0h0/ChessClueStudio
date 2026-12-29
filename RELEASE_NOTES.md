@@ -149,3 +149,6 @@ Die Suite zeigt unter „Shop“ 36 mögliche Produkte, Kurse und Dienstleistung
 
 ## First sale
 - Management & Admin → Erster Verkauf now offers a local checklist with phases, actions, features, blockers, progress and JSON backup. This does not activate purchases.
+
+## Host recovery
+- A temporary invitation service outage no longer ends a browser-hosted room after 90 seconds. Leave the host tab open for automatic recovery. Guest disconnect limits still apply.

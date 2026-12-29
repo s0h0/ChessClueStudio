@@ -43,6 +43,7 @@ export function connectRoom(
     sequence = 0,
     attempt = 0,
     generation = 0,
+    repairs = 0,
     joined = false;
   let release = () => {},
     send = (_m: Command) => {};
@@ -52,6 +53,7 @@ export function connectRoom(
   function restored() {
     clearTimeout(expiry);
     expiry = undefined;
+    repairs = 0;
     joined = true;
     clearTimeout(timeout);
     status("");
@@ -76,6 +78,11 @@ export function connectRoom(
     window.addEventListener("pageshow", resume);
     document.addEventListener("visibilitychange", resume);
   }
+  // The host owns the room. Losing the directory must not evict the host
+  // or tear down established game channels. Back off until restored or closed.
+  const repairDelay = () => Math.min(1500 * 2 ** Math.min(repairs++, 4), 20000);
+  const hasGuests = () =>
+    hub?.game.view(Date.now()).players.some((p, i) => i > 0 && p.online);
   function stop() {
     if (typeof window !== "undefined") {
       window.removeEventListener("online", resume);
@@ -140,7 +147,7 @@ export function connectRoom(
         );
         return;
       }
-      if (joined)
+      if (joined && !hub)
         expiry ??= setTimeout(
           () =>
             connectionFailed(
@@ -158,7 +165,11 @@ export function connectRoom(
               (attempt + 1) +
               (mobileGuest ? " von 24" : " von 5"),
       );
-      const delay = joined ? 1500 : Math.min(1200 * attempt, 4000);
+      const delay = joined
+        ? hub
+          ? repairDelay()
+          : 1500
+        : Math.min(1200 * attempt, 4000);
       trace("retry in " + delay + "ms");
       retry = setTimeout(open, delay);
       wake = () => {
@@ -293,21 +304,24 @@ export function connectRoom(
       function signalLost() {
         if (!current() || guest?.open) return;
         if (!hub || !joined || peer.destroyed) return lost();
-        status("Einladungen kurz pausiert. Wir verbinden dich wieder …");
-        clearTimeout(reconnect);
-        clearTimeout(timeout);
-        expiry ??= setTimeout(
-          () =>
-            connectionFailed(
-              "Die Verbindung ist abgelaufen. Erstelle einen neuen Raum.",
-            ),
-          90000,
+        // PeerJS may report both error and disconnected for the same outage.
+        if (reconnect !== undefined) return;
+        status(
+          "Einladungen pausiert. Tab offen lassen. Wir verbinden automatisch …",
         );
+        clearTimeout(timeout);
         function repair() {
           clearTimeout(reconnect);
+          reconnect = undefined;
           wake = () => {};
           if (!current()) return;
-          timeout = setTimeout(timedOut, 18000);
+          timeout = setTimeout(() => {
+            if (!current()) return;
+            if (!hasGuests() || peer.destroyed) return timedOut();
+            // Cancel only the stalled signaling socket, not the WebRTC games.
+            if (!peer.disconnected) peer.disconnect();
+            else signalLost();
+          }, 18000);
           try {
             if (peer.disconnected) {
               trace("signaling reconnect");
@@ -316,23 +330,17 @@ export function connectRoom(
               wake = () => {
                 if (!current() || peer.open || Date.now() - started < 5000)
                   return;
-                // Keep healthy data channels until the normal timeout.
-                if (
-                  hub?.game
-                    .view(Date.now())
-                    .players.some((p, i) => i > 0 && p.online)
-                )
-                  return;
+                if (hasGuests()) return;
                 lost();
                 wake();
               };
-            } else if (!peer.open) lost();
+            } else if (!peer.open && !hasGuests()) lost();
           } catch {
             lost();
           }
         }
         wake = repair;
-        reconnect = setTimeout(repair, 1500);
+        reconnect = setTimeout(repair, repairDelay());
       }
       peer.on("error", (e) => {
         trace("peer error " + safeType(e.type));
@@ -375,6 +383,7 @@ export function connectRoom(
           };
           trace("host ready");
           clearTimeout(reconnect);
+          reconnect = undefined;
           restored();
           send = (m) => local?.receive(m);
           hub.flush(true);

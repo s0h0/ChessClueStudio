@@ -23,7 +23,7 @@ export function SymbolKey({
                 backgroundColor: colors[role as keyof typeof colors],
               }}
             />{" "}
-            <strong>{de ? style.meaning : role}</strong> ·{" "}
+            <strong>{de ? style.meaning : role}</strong> –{" "}
             {de
               ? style.cue
               : (

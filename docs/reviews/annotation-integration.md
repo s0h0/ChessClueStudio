@@ -41,3 +41,17 @@ Beim Vergleich mit der Ausgangsversion wurde die Beschreibung der falschen Auswa
 - Qualität und Sicherheit: Kartennummern aus dem lokalen Vault wurden aus der Konsolenausgabe entfernt. Der Regressionstest und die unabhängige Nachprüfung bestätigen die Korrektur.
 
 Der Produktionsbuild und die gezielten Prüfungen bestanden. Von 662 technischen Vergleichswerten änderte sich nur die Logik. Der Kandidat `fdb361f480d6f3fabe32058b6a9fb7e7b00958f3eb5bcf2dc995701a1b2c18a1` steht zur Prüfung aus. Die Referenzen wurden nicht automatisch aktualisiert.
+
+## 5 · Testergebnisse nach Integration
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| Produktionsbuild und Unit-Tests | Erfolgreich, 168 Tests in 29 Dateien |
+| Chromium und Firefox | Vollständiger Lauf ab 50947fa, danach gezielte Wiederholungen für Ergebnisansichten, neuen Vault, Shop und Druck |
+| WebKit | Nach Bereitstellung der fehlenden Systembibliotheken 112 von 112 Tests bestanden |
+| Teamspiel | Zwei Browser im selben Raum. Die Legende verwendet einen Gedankenstrich, damit der Eintrag für das Lösungssymbol nicht als Antworttext zählt. Die bestehende Sperrprüfung bis zur zweiten Abgabe besteht unverändert. |
+| PDF | Einzelkarten und Duplexbögen aus Chromium, Firefox und WebKit validiert. Der zusätzliche Chromium-Rastertest prüft vier Seiten des Studio-Exports. |
+| Offene Referenzen | 19 bestehende Bildabweichungen. Start, Rückkehr, Menü und Lernen bei 320, 390, 768 und 1280 px, Aufgabe bei 320 und 390 px sowie Tipp bei 390 px. Die vier Shopbreiten bestehen auch nach #70. |
+| Didaktik | Der Vergleich meldet ausschließlich baseline/logic. Die Änderungsprüfung berücksichtigt nun auch das Diagrammlabor und seine Deckdefinitionen. |
+
+Für den Merge fehlen die Prüfung des technischen Kandidaten und die separate Entscheidung zu den bisherigen Bildreferenzen. Die Freigabe für die frühere Veröffentlichung gilt für deren damaligen Stand.

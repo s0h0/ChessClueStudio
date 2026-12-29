@@ -1,5 +1,7 @@
 # ChessClue corporate design
 
+Für die [Premium-Mini-Decks](mini-decks/README.md) gilt ausschließlich Vollfarbe. Monochrome Varianten und Graustufendruck sind für dieses Produkt ausgeschlossen.
+
 Status: proposed design baseline; final visual approval pending.
 
 ## Brand identity

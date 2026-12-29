@@ -1,5 +1,7 @@
 # ChessClue Studio
 
+[Premium-Mini-Decks · zehn Lernziele, Unterthemen, Legende und Abschlusstests](mini-decks/README.md)
+
 [Business Case · Produkte und Dienstleistungen für Endkunden, Schulen und Vereine](BUSINESS_CASE.md)
 
 One shared quiz and chess rendering engine for physical cards, publishing, digital learning and school chess. The original card scope covers a printable physical quiz deck with a new child-friendly premium design, question front and solution back, configurable layout and interactive review. Later phases are documented, not commitments.

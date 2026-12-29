@@ -1,5 +1,10 @@
 # Implementation backlog
 
+## Mini-Decks · Konzept
+
+- [x] Zehn Lernziele, Kartenumfang, Farblegende und Testverfahren dokumentiert.
+- [ ] Trainerprüfung, Erprobung mit Kindern, Freigabe der Rechte und physischer Farbproof vor Verkaufsstart.
+
 ## M01 · Einstieg
 
 - [x] Add 24-card starter selection, eight optional exercises and original archive.

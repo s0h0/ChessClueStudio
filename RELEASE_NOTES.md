@@ -1,5 +1,9 @@
 # Release notes
 
+## German card revision
+
+The 300-card public collection includes clearer questions, corrected diagrams, individual explanations for the 40 mating puzzles and more evenly distributed correct answers. [Review and validation](docs/reviews/master-de.md).
+
 ## Public Studio master
 
 Studio loads the 300-card public JSON project on startup. Changes to the repository master ship with Pages. Local encrypted saves remain separate. The starting collection includes German wording changes on 125 cards and remains a draft.

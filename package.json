@@ -17,6 +17,8 @@
     "test:visual": "playwright test reference.spec.ts --project=chromium",
     "test:navigation": "playwright test navigation.spec.ts",
     "test:learning": "playwright test academy.spec.ts mate.spec.ts pool.spec.ts navigation.spec.ts",
+    "test:annotations": "node scripts/check-annotations.ts && vitest run tests/annotations.test.tsx tests/card-text.test.tsx && playwright test annotations.spec.ts",
+    "test:print": "playwright test studio.spec.ts annotations.spec.ts --project=chromium && node scripts/check-proofs.mjs",
     "commerce": "tsx server/commerce/start.ts"
   },
   "devDependencies": {

@@ -1,3 +1,4 @@
+import { originalOpacity } from "./annotations";
 import unicorn from "./assets/unicorn.png?inline";
 import { Artwork, UnicornIcon } from "./illustration";
 import { deckCards } from "./order";
@@ -451,6 +452,7 @@ export function face(
               size={size}
               x={x}
               y={top}
+              opacity={originalOpacity(c.legacy, board, back, i)}
               stage={back ? 4 : c.visible}
             />
           </g>,

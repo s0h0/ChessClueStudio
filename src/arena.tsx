@@ -441,6 +441,7 @@ export function Arena({ welcome }: { welcome: ReactNode }) {
                   key={index}
                   board={board}
                   style={{ ...originalLook, pieces }}
+                  stage={done ? 4 : 0}
                   palette={palette}
                   select={
                     mine || lost

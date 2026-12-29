@@ -189,6 +189,7 @@ function Lesson({
         >
           <Diagram
             board={view}
+            stage={reveal ? 4 : hints}
             palette={academy.layout.palette}
             style={{ ...originalLook, pieces: "classic" }}
             select={reveal ? undefined : answer}

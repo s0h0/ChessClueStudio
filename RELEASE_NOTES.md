@@ -1,5 +1,9 @@
 # Release notes
 
+## M01 · Brett und Orientierung
+
+Foundations now opens with 32 bilingual board exercises. The existing 300 cards retain their IDs. Earlier Foundations numbers move forward by 32. See the [diagram guide](docs/M01-Brett.md).
+
 ## Paperback metadata suggestions
 
 Book Publishing now starts with editable German or English copy, keywords, audience and estimated Amazon.de pricing for each plan. Choose **Prefill empty fields** for older settings. Review suggestions before release. Author, identifiers, territories, rights and disclosures remain owner decisions.

@@ -9,7 +9,7 @@ const master: Project = JSON.parse(
 );
 it("checks all public translation pairs before normalization", () => {
   expect(master.languages).toEqual(expect.arrayContaining(["de", "en"]));
-  expect(master.cards).toHaveLength(300);
+  expect(master.cards).toHaveLength(332);
   expect(
     master.cards.flatMap((c) =>
       bilingualIssues(c, true).map((error) => c.id + " " + error),

@@ -1,5 +1,10 @@
 # Implementation backlog
 
+## M01 · Brett und Orientierung
+
+- [x] Add 32 bilingual board exercises at the start of Foundations.
+- [ ] Review transfer, P4 coverage, trainer sign-off and paper proof. See [review](docs/reviews/M01-board.md).
+
 ## Book metadata
 
 - [x] Prefill editable Q1/A1 metadata and retain owner decisions. [Checks and review](docs/reviews/kdp-prefill.md).

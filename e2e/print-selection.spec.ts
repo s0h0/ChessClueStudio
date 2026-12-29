@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { test, expect } from "@playwright/test";
 
 test("Print Studio combines selected mini-decks with one shared insert", async ({
@@ -28,7 +29,18 @@ test("Print Studio combines selected mini-decks with one shared insert", async (
   await page.screenshot({ path: info.outputPath("selection.png") });
   const file = page.waitForEvent("download", { timeout: 60000 });
   await exportPdf.click();
-  await (await file).saveAs(info.outputPath("combined.pdf"));
+  const path = info.outputPath("combined.pdf");
+  await (await file).saveAs(path);
+  const boxesInPdf = [
+    ...readFileSync(path, "latin1").matchAll(
+      /\/MediaBox \[0 0 ([\d.]+) ([\d.]+)\]/g,
+    ),
+  ];
+  expect(boxesInPdf).toHaveLength(134);
+  for (const [i, [, w, h]] of boxesInPdf.entries()) {
+    expect((+w * 25.4) / 72).toBeCloseTo(i < 2 ? 105 : 69, 1);
+    expect((+h * 25.4) / 72).toBeCloseTo(i < 2 ? 148 : 94, 1);
+  }
 });
 
 test("Multiple decks returns to the original single deck", async ({ page }) => {
@@ -43,4 +55,60 @@ test("Multiple decks returns to the original single deck", async ({ page }) => {
   await expect(page.locator(".print-decks input").nth(2)).toBeChecked();
   await multiple.uncheck();
   await expect(deck).toHaveValue("mini-03");
+});
+
+test("Separate and duplex proofs share the insert and validate per edition", async ({
+  page,
+}, info) => {
+  const project = JSON.parse(
+    readFileSync("public/ChessClueMaster.json", "utf8"),
+  );
+  project.decks = project.decks.slice(0, 2);
+  project.cards = project.decks.flatMap(({ id }: { id: string }) =>
+    project.cards
+      .filter(
+        (card: { editions: { deck: string }[] }) =>
+          card.editions[0].deck === id,
+      )
+      .slice(0, 2),
+  );
+  await page.route("**/ChessClueMaster.json", (r) =>
+    r.fulfill({ json: project }),
+  );
+  await page.goto("/#studio");
+  await expect(page.locator("article")).toHaveCount(4);
+  await page.locator(".management:not([open]) summary").click();
+  await page.locator("nav").getByText("Print Studio").click();
+  await page.getByText("Select all decks").click();
+  await page.getByLabel("Approved only").uncheck();
+  await expect(page.getByText(/3 matching cards/)).toBeVisible();
+  await expect(page.locator(".print-decks")).toContainText("prints once");
+  for (const mode of ["Separate", "A4 duplex"]) {
+    await page.getByRole("combobox", { name: "Pages", exact: true }).selectOption(mode);
+    const files = (mode === "Separate" ? ["front", "back"] : ["proof"]).map(
+      (suffix) =>
+        page.waitForEvent("download", (file) =>
+          file.suggestedFilename().endsWith(suffix + ".pdf"),
+        ),
+    );
+    await page.getByText("Export PDF proof").click();
+    for (const file of await Promise.all(files)) {
+      const path = info.outputPath("mini-" + file.suggestedFilename());
+      await file.saveAs(path);
+      expect(
+        readFileSync(path, "latin1").match(/\/Type \/Page\b/g),
+      ).toHaveLength(mode === "Separate" ? 3 : 4);
+    }
+  }
+  project.cards[3].question.de = "Lang ".repeat(120);
+  await page.reload();
+  await expect(page.locator("article")).toHaveCount(4);
+  await page.locator(".management:not([open]) summary").click();
+  await page.locator("nav").getByText("Print Studio").click();
+  await page.getByText("Select all decks").click();
+  await page.getByLabel("Approved only").uncheck();
+  await page.getByText("Validate batch").click();
+  await expect(
+    page.getByRole("region", { name: "Validation report" }),
+  ).toContainText("[mini-02]");
 });

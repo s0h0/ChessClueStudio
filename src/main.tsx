@@ -917,6 +917,9 @@ function App() {
               <legend>
                 Print order · {counts.length} of {p.decks.length} decks
               </legend>
+              {hasInsert && counts.length > 1 && (
+                <p>Deck counts include matching rules cards. The shared A6 card prints once at the start.</p>
+              )}
               {p.decks.map(({ id, name }) => {
                 const match = counts.find((d) => d.id === id);
                 return (

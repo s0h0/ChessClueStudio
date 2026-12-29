@@ -1,5 +1,9 @@
 # Release notes
 
+## Analysepartie und persönliche Übersicht
+
+Die [Analysepartie](https://s0h0.github.io/ChessClueStudio/#analysepartie) steht direkt nach Lernen im Menü und oben auf der Lernseite. [Meine Berichte](https://s0h0.github.io/ChessClueStudio/#coach/berichte) zeigt Partien, eigene Züge, Lernchancen und eine passende Übung. Die obere Leiste zeigt die gesammelten XP.
+
 ## Schachbegriffe in allen zehn Decks
 
 [Deck 03](public/Deck-03.pdf#page=23) zeigt den Unterschied zwischen Angreifen und Schlagen. [Deck 04](public/Deck-04.pdf#page=3) erklärt das Schach am Beispiel eines Turms. Insgesamt wurden 112 Aufgaben überarbeitet. Die Regelkarte empfiehlt für jedes neue Deck die gedruckte Reihenfolge. Mischt erst zum Wiederholen. [Begriffe und Lernschritte je Deck](docs/reviews/begriffe-01-10.md).

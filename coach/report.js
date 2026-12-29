@@ -23,11 +23,18 @@ export function renderOverview(data) {
   const el = (id) => document.getElementById(id);
   for (const key of ["games", "moves", "total"])
     el("count-" + key).textContent = stats[key].toLocaleString("de");
+  for (const [key, one, many] of [
+    ["games", "Partie", "Partien"],
+    ["moves", "Eigener Zug", "Eigene Züge"],
+    ["total", "Lernchance", "Lernchancen"],
+  ])
+    el("count-" + key).nextElementSibling.textContent =
+      stats[key] === 1 ? one : many;
   el("scope").textContent =
     data.name +
     " · " +
     stats.all +
-    " Züge beider Seiten" +
+    (stats.all === 1 ? " Zug insgesamt" : " Züge beider Seiten") +
     (stats.stale
       ? " · Veraltete Berichte ausgelassen (" + stats.stale + ")"
       : "");

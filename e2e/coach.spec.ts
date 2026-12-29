@@ -297,4 +297,15 @@ test("Dashboard from learning and toolbar XP", async ({ page }, info) => {
   for (const square of ["h5", "f7"])
     await frame.locator('[data-square="' + square + '"]').click();
   await expect(page.locator(".toolbar-xp")).toContainText("5 XP");
+  const other = await page.context().newPage();
+  await other.goto("./#analysepartie");
+  await expect(other.locator(".toolbar-xp")).toContainText("5 XP");
+  other.once("dialog", (dialog) => dialog.accept("Ben"));
+  await other.frameLocator(".studio-coach").locator("#newLearner").click();
+  await expect(other.locator(".toolbar-xp")).toContainText("0 XP");
+  await page.bringToFront();
+  await el("reset").click();
+  await expect(el("xp")).toContainText("5 Coach-XP");
+  await expect(page.locator(".toolbar-xp")).toContainText("5 XP");
+  await other.close();
 });

@@ -1,5 +1,10 @@
 # Implementation backlog
 
+## Analysis dashboard
+
+- [x] Add an illustrated analysis-game entry after Lernen and on the learning home, report metrics and live toolbar XP. [Evidence](docs/reviews/studio-coach.md)
+- [ ] Check the chart legend, wording and recommended practice with children and trainers.
+
 ## Vocabulary in Decks 01–10
 
 - [x] Review all 420 tasks in play order, explain terms before use, and align A6 instructions and proofs. [Review](docs/reviews/begriffe-01-10.md)

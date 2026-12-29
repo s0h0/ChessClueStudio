@@ -1238,7 +1238,7 @@ function App() {
           >
             SUITE
           </a>
-          <ToolbarXp />
+          <ToolbarXp key={play} />
         </div>
         <nav
           id="sections"

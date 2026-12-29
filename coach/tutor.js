@@ -1,5 +1,5 @@
 import { Chess } from "chess.js";
-import { suggest } from "./engine.js";
+
 export const names = {
   p: "Bauer",
   r: "Turm",
@@ -107,21 +107,21 @@ export function explain(m) {
   }
   return lines.join(" ");
 }
-export function answer(g, question, best, deferHints = false) {
+export function answer(g, question, best, deferHints = false, player = "w") {
   const q = question.toLowerCase().replace(/([a-h])\s+([1-8])/g, "$1$2");
   const fields = q.match(/[a-h][1-8]/g) || [];
   const s = fields.at(-1),
     p = g.get(s || "a1");
   const history = g.history({ verbose: true });
   const last = /mein|meine/.test(q)
-    ? history.findLast((m) => m.color === "w")
+    ? history.findLast((m) => m.color === player)
     : history.at(-1);
   if (last && s === last.to && /warum|wieso|erklär|bewert/.test(q))
     return label(last) + ". " + explain(last);
   if (/letzt|warum|wieso|mein zug|erklär|bewert/.test(q) && !s)
     return last
       ? label(last) + ". " + explain(last)
-      : "Noch kein Zug. Tippe auf einen weißen Bauern und dann auf ein markiertes Feld.";
+      : "Noch kein Zug. Tippe auf eine eigene Figur und dann auf ein markiertes Feld.";
   if (/rochad/.test(q))
     return (
       "Bei der Rochade zieht der König zwei Felder zum Turm, der Turm überspringt ihn. Beide müssen noch ungezogen und der Weg frei sein. Der König darf weder im Schach stehen noch ein angegriffenes Feld überqueren oder dort landen. " +
@@ -171,17 +171,9 @@ export function answer(g, question, best, deferHints = false) {
         side(g.turn()) +
         " nicht legal. Wähle die Ausgangsfigur auf dem Brett, um ihre möglichen Ziele zu sehen."
       );
-    const trial = new Chess(m.after);
-    const reply = suggest(m.after, 2);
-    return (
-      label(m) +
-      ". " +
-      explain(m) +
-      (reply
-        ? " Eine mögliche Antwort ist " + label(trial.move(reply)) + "."
-        : "")
-    );
+    return label(m) + ". " + explain(m);
   }
+  const enemy = player === "w" ? "b" : "w";
   if (/droh|gefahr|angriff|aufpassen|bedroh/.test(q)) {
     if (g.inCheck())
       return (
@@ -192,20 +184,23 @@ export function answer(g, question, best, deferHints = false) {
     const targets = g
       .board()
       .flat()
-      .filter((p) => p && p.color === "w" && g.isAttacked(p.square, "b"));
+      .filter((p) => p && p.color === player && g.isAttacked(p.square, enemy));
     return targets.length
-      ? "Schwarz greift an: " +
+      ? side(enemy) +
+          " greift an: " +
           list(
             targets.map(
               (p) =>
                 names[p.type] +
                 " " +
                 p.square +
-                (g.isAttacked(p.square, "w") ? " (gedeckt)" : " (ungedeckt)"),
+                (g.isAttacked(p.square, player)
+                  ? " (gedeckt)"
+                  : " (ungedeckt)"),
             ),
           ) +
           ". Prüfe vor dem Wegziehen, ob du zurückschlagen kannst."
-      : "Keine weiße Figur ist direkt angegriffen. Achte auf mögliche Schachgebote im nächsten Zug.";
+      : "Keine eigene Figur ist direkt angegriffen. Achte auf mögliche Schachgebote im nächsten Zug.";
   }
   const piece = Object.keys(names).find((k) =>
     q.includes(names[k].toLowerCase()),
@@ -251,4 +246,51 @@ export function answer(g, question, best, deferHints = false) {
     return "Versuche " + label(m) + ". " + explain(m);
   }
   return "Ich verstehe vor allem Schachfragen. Frag etwa „Was droht?“, „Wer deckt e4?“, „Wie zieht der Springer?“ oder „Was wäre mit e2 e4?“";
+}
+
+// Collect concrete board evidence only after a mating move has been played.
+export function mateEvidence(game) {
+  if (!game.isCheckmate()) return { text: "", lines: [] };
+  const side = game.turn(),
+    other = side === "w" ? "b" : "w";
+  const king = game
+    .board()
+    .flat()
+    .find((p) => p?.type === "k" && p.color === side).square;
+  const attackers = game.attackers(king, other);
+  const lines = attackers.map((a) => [a, king, "threat"]);
+  const blocked = [],
+    covered = [];
+  for (const file of "abcdefgh")
+    for (const rank of "12345678") {
+      const s = file + rank;
+      if (
+        s === king ||
+        Math.abs(file.charCodeAt(0) - king.charCodeAt(0)) > 1 ||
+        Math.abs(+rank - king[1]) > 1
+      )
+        continue;
+      if (game.get(s)?.color === side) {
+        blocked.push(s);
+        continue;
+      }
+      const trial = new Chess(game.fen());
+      trial.remove(king);
+      const guard = trial.attackers(s, other)[0];
+      if (guard) {
+        covered.push(s);
+        if (guard !== attackers[0]) lines.push([guard, s, "defense"]);
+      }
+    }
+  return {
+    lines,
+    text: [
+      "Schach von " + list(attackers) + ".",
+      blocked.length ? "Eigene Figuren versperren " + list(blocked) + "." : "",
+      covered.length ? "Bewacht: " + list(covered) + "." : "",
+      "Kein legaler Schlag und kein Dazwischenziehen rettet den König.",
+    ]
+      .filter(Boolean)
+      .join(" "),
+  };
 }

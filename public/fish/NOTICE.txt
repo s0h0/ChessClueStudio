@@ -1,0 +1,7 @@
+Stockfish.js 19 Lite single-threaded, copyright 2026 Chess.com LLC.
+Based on Stockfish by T. Romstad, M. Costalba, J. Kiiski, G. Linscott and contributors.
+Unmodified bin/stockfish-19-lite-single.{js,wasm} from npm stockfish@19.0.2.
+GPL version 3, without warranty. Full licence alongside this file in Copying.txt.
+Corresponding source and build scripts (v19.0.2):
+https://github.com/nmrugg/stockfish.js/archive/6ab3d63f7fe06d609b113f1caff2eac039542843.tar.gz
+See README.md, Emscripten 6.0.9 and ./build.js --all (select lite-single).

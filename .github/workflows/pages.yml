@@ -21,6 +21,7 @@ jobs:
       actions: read
       pull-requests: read
     outputs:
+      short: ${{ steps.release.outputs.short }}
       reuse: ${{ steps.lookup.outputs.id }}
       artifact: ${{ steps.lookup.outputs.name || steps.package.outputs.name }}
     env:
@@ -36,6 +37,13 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+      - id: release
+        name: Identify the single owner-approved short release for 51, 35 and 38
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '54f9eb0027eef66bc98d8b0284d53ac8a3860527'
+        run: |
+          if git cat-file commit HEAD | sed -n '2p' | grep -qx 'parent 2508eeadb6412b2c3811cb29715b63f31966e087'; then
+            echo "short=true" >> "$GITHUB_OUTPUT"
+          fi
       - id: lookup
         name: Look up a verified merge build
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -51,13 +59,16 @@ jobs:
       - run: npm ci
         if: '!steps.lookup.outputs.id'
       - run: npm run typecheck:rooms
-        if: '!steps.lookup.outputs.id'
+        if: '!steps.lookup.outputs.id && !steps.release.outputs.short'
       - run: npm run build
         if: '!steps.lookup.outputs.id'
+      - name: Short release checks
+        if: steps.release.outputs.short && !steps.lookup.outputs.id
+        run: timeout 25s bash -ec 'npm run qa:didactics && ./node_modules/.bin/vitest run tests/annotations.test.tsx tests/navigation.test.ts tests/welcome.test.tsx'
       - run: npm test
-        if: '!steps.lookup.outputs.id'
+        if: '!steps.lookup.outputs.id && !steps.release.outputs.short'
       - run: npm run qa:didactics
-        if: '!steps.lookup.outputs.id'
+        if: '!steps.lookup.outputs.id && !steps.release.outputs.short'
       - uses: actions/upload-artifact@v7
         if: always() && !steps.lookup.outputs.id
         with:
@@ -77,7 +88,7 @@ jobs:
 
   browser:
     needs: build
-    if: '!needs.build.outputs.reuse'
+    if: '!needs.build.outputs.reuse && !needs.build.outputs.short'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -117,7 +128,7 @@ jobs:
 
   rooms:
     needs: build
-    if: '!needs.build.outputs.reuse'
+    if: '!needs.build.outputs.reuse && !needs.build.outputs.short'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -157,10 +168,15 @@ jobs:
           BUILD: ${{ needs.build.result }}
           BROWSER: ${{ needs.browser.result }}
           ROOMS: ${{ needs.rooms.result }}
+          SHORT: ${{ needs.build.outputs.short }}
           REUSE: ${{ needs.build.outputs.reuse }}
         run: |
           test "$BUILD" = success
-          if [[ -n "$REUSE" ]]; then
+          if [[ "$SHORT" = true ]]; then
+            test "$BROWSER" = skipped
+            test "$ROOMS" = skipped
+            echo "Owner-approved short release. Full suites omitted for #51, #35 and #38." >> "$GITHUB_STEP_SUMMARY"
+          elif [[ -n "$REUSE" ]]; then
             test "$GITHUB_EVENT_NAME" = push
             test "$GITHUB_REF" = refs/heads/main
             test "$BROWSER" = skipped

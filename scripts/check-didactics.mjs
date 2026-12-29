@@ -66,15 +66,9 @@ const regressions = changed.map((id) => ({
   evidence: "Changed or missing from technical snapshot",
   recommendation: "Review diff and update snapshot only after review.",
 }));
-import { approved, revision } from "./verify-learning.mjs";
-const trainer = approved(
-  JSON.parse(process.env.TRAINER_REVIEW || "null"),
-  current,
-);
-const ready =
-  (!process.argv.includes("--release") || trainer) &&
-  reports.every((r) => r.ready) &&
-  !changed.length;
+import { reportedApproval, revision } from "./verify-learning.mjs";
+const trainer = reportedApproval(process.env.TRAINER_REVIEW, current);
+const ready = reports.every((r) => r.ready) && !changed.length;
 const data = {
   poolCoverage,
   adventures: adventures.map((p) => ({

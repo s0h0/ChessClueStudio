@@ -1,5 +1,9 @@
 # Release notes
 
+## Studio · Legacy import and print validation
+
+Workspace now restores local question, answer and option images. Legacy imports convert supported HTML and flag uncertain mappings. Print Studio checks the batch and downloads a private JSON error report. Existing projects retain their edits. Reimport original files to apply automatic conversion. Independent content approval and physical proofing remain pending.
+
 ## Release Journey · Planung für #23
 
 Die Journey verlinkt den [Masterplan](docs/MASTERPLAN_23.md) mit 31 Anforderungen, 63 prüfbaren Aufgaben und acht Etappen. Der Shop bleibt eine Vorschau. Konten, Zahlungsverkehr und Mailversand sind geplant.

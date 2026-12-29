@@ -31,11 +31,17 @@ The last check requires Poppler utilities. The app builds to dist with relative 
 
 Canonical [JSON Schema](public/project.schema.json) is generated from the TypeScript model. The adapter accepts provisional v1 card arrays and v2 projects. CSV and XLSX use a settings record and ordered card records. JSON cells are split into numbered parts to preserve long data and images. Keep the leading tilde on data cells. Edit English or German question columns for bulk changes, retaining the original row order and complete parts. Use a single worksheet. Re-review imported content.
 
-Private legacy import reads CSV or the first workbook sheet, preserves source fields, and flags every record for review. The two trailing PNG paths are optional. Never put source files or output in the checkout. Use a private terminal with shell tracing disabled.
+### Legacy cards and print checks
+
+Back up any edited project before importing. In Workspace, import the original CSV or first XLSX sheet, then return to Workspace and use **Restore legacy images** for the referenced PNGs or JPEGs from assets and assets/images. You can select files in several batches. Matching ignores case, rejects ambiguous names in a batch and fills only empty slots. The importer keeps original fields, converts emphasis and red/blue spans to Studio roles, and uses image options for filename choices. Reimport to convert text from an older migration. No approval is granted.
+
+In Print Studio, choose a deck and language, clear **Approved only** for drafts and select **Validate batch**. Clear any catalogue selection to include the whole deck. Text checks cover every project language. Layout checks use the chosen language and both sides. Download the private JSON report for the affected IDs and fields. Unsupported annotations and malformed formatting need manual review in the editor. A draft can omit a separate legacy explanation. Curriculum still checks explanations before approval.
+
+The private command accepts optional logo and mascot paths followed by local image folders. Use two empty quoted arguments to skip both logos. Folder search is nonrecursive. Never put source files or output in the checkout. Use a private terminal with shell tracing disabled.
 
 ```bash
 read -rs -p 'Vault passphrase: ' secret
-printf '%s' "$secret" | node scripts/migrate.mjs /private/master.csv /private/draft.vault /private/logo_bg_horse.png /private/unicorn_violet.png
+printf '%s' "$secret" | node scripts/migrate.mjs /private/master.csv /private/draft.vault /private/logo_bg_horse.png /private/unicorn_violet.png /private/assets /private/assets/images
 unset secret
 ```
 

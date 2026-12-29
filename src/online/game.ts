@@ -96,7 +96,7 @@ export type Action =
   | { type: "ready" | "start" | "next" | "again" | "leave" }
   | { type: "settings"; value: Settings }
   | { type: "answer"; square: string };
-type Result = { square: string; points: number };
+type Result = { exercise?: string; square: string; points: number };
 type Player = Profile & {
   id: string;
   online: boolean;
@@ -321,7 +321,7 @@ export class Game {
       if (joint && p.pending)
         p.pending.points = solved ? this.tasks[this.round].index + 1 : 0;
       const r = p.pending ?? { square: "", points: 0 };
-      p.history.push(r);
+      p.history.push({ ...r, exercise: exercise.card.id });
       p.score += r.points;
       if (!r.points && this.settings.mode === "Überleben") p.hearts--;
       p.pending = undefined;

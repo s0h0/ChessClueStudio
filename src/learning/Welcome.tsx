@@ -1,3 +1,4 @@
+import { adventures, nextPath, readPaths } from "./adventures";
 import { useState } from "react";
 import { local } from "./mastery";
 import { byId, missions } from "./catalogue";
@@ -12,6 +13,7 @@ export function Welcome() {
     }
   });
   const stats = learningStats(history);
+  const next = stats.done === missions.length ? nextPath(readPaths()) : -1;
   return (
     <div className="clueWelcome">
       <p>
@@ -21,15 +23,27 @@ export function Welcome() {
           : "Lass uns das Brett entdecken."}
       </p>
       <strong>
-        {stats.retry
-          ? "Wiederholen · " +
-            missions.find((m) => m.id === byId.get(stats.retry!)?.objective)
-              ?.title.de
-          : missions[stats.next].title.de}
+        {next >= 0
+          ? adventures[next].group[1]
+          : stats.retry
+            ? "Wiederholen · " +
+              missions.find((m) => m.id === byId.get(stats.retry!)?.objective)
+                ?.title.de
+            : missions[stats.next].title.de}
       </strong>
       <p>
-        {stats.done} / {missions.length} Sterne · {stats.xp} XP
+        {stats.done === missions.length
+          ? next < 0
+            ? "9 / 9 Abenteuer"
+            : 2 + next + " / 9 Abenteuer"
+          : stats.done + " / " + missions.length + " Sterne"}{" "}
+        · {stats.xp} XP
       </p>
+      {stats.done === missions.length && next < 0 && (
+        <p>
+          Alle Abenteuer geschafft! <a href="#spielen">Card Battle online</a>
+        </p>
+      )}
       <a href="#learn/start">
         {history.length ? "Weiterlernen" : "Erste Mission starten"} →
       </a>

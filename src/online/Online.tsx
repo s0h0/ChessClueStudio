@@ -19,7 +19,7 @@ import { AnswerText } from "../pool/CardText";
 import { label, type Exercise } from "../pool/catalogue";
 import { Question } from "../pool/Player";
 import { validResponse, betaPool } from "../pool/engine";
-import { teamRole } from "./game";
+import { catalogue, teamRole } from "./game";
 import { connectRoom, service } from "./transport";
 import {
   roomSetupMs,
@@ -823,6 +823,7 @@ function Room({
             >
               {me.ready ? "Warte auf die anderen …" : "Revanche"}
             </button>
+            <Replay history={me.history} />
             <h3>Alle Antworten</h3>
             <div className="results">
               {s.players.map((p) => (
@@ -833,7 +834,13 @@ function Room({
                   </b>
                   <ol>
                     {p.history.map((r, i) => (
-                      <li key={i}>{outcome(r, mode === "Team")}</li>
+                      <li key={i}>
+                        {outcome(
+                          r,
+                          mode === "Team",
+                          catalogue.get(r.exercise ?? "")?.format,
+                        )}
+                      </li>
                     ))}
                   </ol>
                 </div>
@@ -843,6 +850,52 @@ function Room({
         )}
       </fieldset>
     </div>
+  );
+}
+function Replay({
+  history,
+}: {
+  history: Snapshot["players"][number]["history"];
+}) {
+  const missed = history.flatMap((r) =>
+    !r.points && r.exercise && catalogue.has(r.exercise)
+      ? [catalogue.get(r.exercise)!]
+      : [],
+  );
+  const [index, show] = useState(-1),
+    [response, reveal] = useState<string>();
+  if (!missed.length) return null;
+  const e = missed[index];
+  return e ? (
+    <section>
+      <h3>
+        Wiederholen · {index + 1}/{missed.length}
+      </h3>
+      <Question
+        key={index}
+        e={e}
+        lang="de"
+        submit={reveal}
+        locked={response !== undefined}
+        reveal={response}
+      />
+      <button
+        onClick={() => {
+          reveal(undefined);
+          show(response !== undefined ? index + 1 : -1);
+        }}
+      >
+        {response === undefined
+          ? "Zurück"
+          : index === missed.length - 1
+            ? "Fertig"
+            : "Nächste Aufgabe"}
+      </button>
+    </section>
+  ) : (
+    <button onClick={() => show(0)}>
+      Fehler wiederholen · {missed.length}
+    </button>
   );
 }
 function Round({
@@ -857,11 +910,15 @@ function Round({
   send: Send;
 }) {
   const [picked, pick] = useState("");
+  const sending = useRef(false);
   const t = task(s.current),
     review = s.phase === "review",
     locked = review || me.answered || blocked || !!picked;
   useEffect(() => {
-    if (blocked && !me.answered) pick("");
+    if (blocked && !me.answered) {
+      pick("");
+      sending.current = false;
+    }
   }, [blocked, me.answered]);
   const role = teamRole(s, me.id);
   return (
@@ -897,7 +954,8 @@ function Round({
         help={s.settings.mode === "Training"}
         reveal={review ? me.history[s.round].square : undefined}
         submit={(square) => {
-          if (!validResponse(t.e, square)) return;
+          if (locked || sending.current || !validResponse(t.e, square)) return;
+          sending.current = true;
           pick(square);
           send({ type: "answer", square });
         }}
@@ -934,11 +992,23 @@ function Round({
         ) : (
           <span role="status" className={me.answered ? "sent" : "awaiting"}>
             {me.answered && <Check size={16} aria-hidden="true" />}
-            {me.answered
-              ? "Antwort gesendet"
-              : picked
-                ? "Wird gesendet …"
-                : "Deine Antwort steht noch aus."}
+            {me.answered ? (
+              <>
+                Antwort gesendet
+                {picked && (
+                  <>
+                    {" "}
+                    ·{" "}
+                    <AnswerText value={picked} format={t.e.format} lang="de" />
+                  </>
+                )}{" "}
+                · Warte auf die Auflösung
+              </>
+            ) : picked ? (
+              "Wird gesendet …"
+            ) : (
+              "Deine Antwort steht noch aus."
+            )}
           </span>
         )}
       </div>

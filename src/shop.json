@@ -1,396 +1,76 @@
 [
   {
     "id": 1,
-    "name": "Grundspiel",
+    "name": "Card Game Basics",
+    "price": 2900,
     "format": "Kartenspiele",
     "groups": [
       "Zu Hause",
       "Schule",
       "Verein"
     ],
-    "description": "Nummerierte Fragekarten mit Lösungen auf der Rückseite, Punkteanzeige und Kurzregeln für zwei bis sechs Personen. Ein eigenes Brett ist nicht nötig.",
-    "example": "Beginnt mit Karte 001 und sucht den weißen Springer. Dreht die Karte erst nach der Antwort um und zählt die Glühbirnen."
+    "description": "164 Quizkarten und Regelblatt für die erste gemeinsame Partie.",
+    "example": "Findet heraus, wie der Springer zieht, und vergleicht eure Lösungen."
   },
   {
     "id": 2,
-    "name": "Matt in zwei",
+    "name": "Card Game Advanced",
+    "price": 1900,
     "format": "Kartenspiele",
     "groups": [
       "Zu Hause",
+      "Schule",
       "Verein"
     ],
-    "description": "Ein Taktikstapel mit Aufgaben, die ein Matt im zweiten Zug erzwingen. Die Rückseite zeigt den ersten Zug und die wichtigsten Verteidigungen.",
-    "example": "Eine Person schlägt einen Zug vor. Die andere sucht eine Verteidigung. Prüft gemeinsam, wie das Matt trotzdem gelingt."
+    "description": "100 Karten mit Matt in 1 und Regelblatt für Taktikfans.",
+    "example": "Wer findet den Mattzug, bevor die Karte umgedreht wird?"
   },
   {
     "id": 3,
-    "name": "Wissen & Spaß",
-    "format": "Kartenspiele",
+    "name": "Card Game Book",
+    "price": 19900,
+    "format": "Bücher & Druck",
     "groups": [
       "Zu Hause",
       "Schule",
       "Verein"
     ],
-    "description": "Quizkarten zu Figuren, Schachgeschichte und Fachbegriffen. Auch ohne Brett als eigene Quizrunde spielbar.",
-    "example": "Wie heißt der Springer auf Englisch? Auf der Rückseite steht „knight“. Sammelt die englischen Namen der anderen Figuren."
+    "description": "Schachaufgaben in Buchform für gemeinsames Lernen.",
+    "example": "Besprecht eine Stellung am Brett und vergleicht eure Ideen."
   },
   {
     "id": 4,
-    "name": "Aktionskarten",
-    "format": "Kartenspiele",
+    "name": "Onlinezugang",
+    "price": 99,
+    "format": "Digital",
     "groups": [
       "Zu Hause",
       "Schule",
       "Verein"
     ],
-    "description": "Ein separater Stapel mit Zusatzfragen, Herausforderungen, Teamaktionen und Tipps zum Verschenken.",
-    "example": "Wer „Tipp verschenken“ zieht, darf jemandem helfen. Die vorlesende Person verrät nur den Tipp. Die Lösung bleibt verdeckt."
+    "description": "Monatlicher Zugang zum digitalen Training für Einzelpersonen.",
+    "example": "Wiederhole unterwegs schwierige Aufgaben."
   },
   {
     "id": 5,
-    "name": "Rätselheft",
-    "format": "Bücher & Druck",
+    "name": "Schulverwaltung",
+    "price": 999,
+    "format": "Digital",
     "groups": [
-      "Zu Hause",
       "Schule"
     ],
-    "description": "Ein Arbeitsheft mit Platz für eigene Züge, ansteigenden Aufgaben und Lösungen in einem separaten Teil.",
-    "example": "Zeichne alle Springerzüge von d4 auf einem leeren Brett ein. Vergleiche dein Diagramm mit dem Lösungsbild."
+    "description": "Digitale Klassenübersicht für Lehrkräfte.",
+    "example": "Plane die nächste Stunde anhand der Lernziele deiner Klasse."
   },
   {
     "id": 6,
-    "name": "Schulset",
-    "format": "Sets & Zubehör",
-    "groups": [
-      "Schule"
-    ],
-    "description": "Kartensätze für Kleingruppen, gestufte Arbeitsblätter und ein Leitfaden mit Lösungen für die Lehrkraft.",
-    "example": "Eine Gruppe benennt Felder, eine zweite prüft mögliche Züge. Danach erklären die Kinder ihren Weg am Demonstrationsbrett."
-  },
-  {
-    "id": 7,
-    "name": "Vereinsset",
-    "format": "Sets & Zubehör",
-    "groups": [
-      "Verein"
-    ],
-    "description": "Themenstapel für mehrere Spielstärken, Ablaufpläne und Wertungsbögen für das Jugendtraining.",
-    "example": "Spielt fünf Runden mit je einer Karte jeder Punktstufe. So können alle unabhängig vom Stapel bis zu 15 Punkte erreichen."
-  },
-  {
-    "id": 8,
-    "name": "Taktikwerkstatt",
-    "format": "Kartenspiele",
-    "groups": [
-      "Zu Hause",
-      "Schule",
-      "Verein"
-    ],
-    "description": "Sortierte Karten zu Gabel, Fesselung, Spieß und Abzug. Auf der Rückseite erklären Pfeile die Idee.",
-    "example": "Sortiert gemischte Aufgaben nach Motiv. Zeigt bei einer Gabel am Brett, welche beiden Figuren gleichzeitig angegriffen werden."
-  },
-  {
-    "id": 9,
-    "name": "Endspieltraining",
-    "format": "Kartenspiele",
-    "groups": [
-      "Zu Hause",
-      "Verein"
-    ],
-    "description": "Wenige Figuren, klare Ziele und Lösungswege für Bauernendspiele und einfache Mattführungen.",
-    "example": "Baut eine Stellung auf, tauscht die Farben und versucht abwechselnd, den Bauern umzuwandeln oder zu stoppen."
-  },
-  {
-    "id": 10,
-    "name": "Eröffnungsideen",
-    "format": "Kartenspiele",
-    "groups": [
-      "Zu Hause",
-      "Verein"
-    ],
-    "description": "Positionskarten zu Entwicklung, Zentrum und Königssicherheit. Zu jeder Entscheidung gibt es eine Begründung und eine typische Falle.",
-    "example": "Vergleicht zwei Entwicklungszüge und erklärt, welcher Zug eine eigene Figur ins Spiel bringt."
-  },
-  {
-    "id": 11,
-    "name": "Schachdetektive",
-    "format": "Kartenspiele",
-    "groups": [
-      "Zu Hause",
-      "Schule",
-      "Verein"
-    ],
-    "description": "Fehlersuchkarten mit zwei Diagrammen, versteckten Unterschieden und kurzen Begründungen.",
-    "example": "Findet den Unterschied zwischen zwei Stellungen. Erklärt, ob er eine Drohung verändert."
-  },
-  {
-    "id": 12,
-    "name": "Schach auf Englisch",
-    "format": "Kartenspiele",
-    "groups": [
-      "Zu Hause",
-      "Schule"
-    ],
-    "description": "Zweisprachige Begriffskarten mit Figurenbildern, Zugbeschreibungen und kurzen Sprechaufgaben.",
-    "example": "Ein Kind nennt die Figur auf Deutsch, das andere sucht die englische Karte und zeigt einen passenden Zug."
-  },
-  {
-    "id": 13,
-    "name": "Selbst drucken",
-    "format": "Bücher & Druck",
-    "groups": [
-      "Zu Hause",
-      "Schule",
-      "Verein"
-    ],
-    "description": "Druckdateien für Vorder- und Rückseiten mit Schnittmarken, Testseite und Anleitung für den beidseitigen Druck.",
-    "example": "Druckt zuerst eine Testseite. Prüft die Ausrichtung, bevor ihr den Stapel ausschneidet."
-  },
-  {
-    "id": 14,
-    "name": "Unterrichtsreihe",
-    "format": "Bücher & Druck",
-    "groups": [
-      "Schule"
-    ],
-    "description": "Aufeinander aufbauende Stundenentwürfe mit Lernziel, Einstieg, Partneraufgabe, Differenzierung und Lösungsteil.",
-    "example": "Beginnt mit einer Feldsuche, arbeitet zu zweit und beendet die Stunde mit einer kurzen Aufgabe zur Selbstkontrolle."
-  },
-  {
-    "id": 15,
-    "name": "Trainingsordner",
-    "format": "Bücher & Druck",
-    "groups": [
-      "Schule",
-      "Verein"
-    ],
-    "description": "Lose Blätter für einzelne Trainingseinheiten, mit Aufbauplan, leichten und schweren Varianten sowie einer Abschlussfrage.",
-    "example": "Wählt vor dem Training ein Motiv und verteilt an zwei Tischen unterschiedlich schwierige Varianten."
-  },
-  {
-    "id": 16,
-    "name": "Trainingsjournal",
-    "format": "Bücher & Druck",
-    "groups": [
-      "Zu Hause",
-      "Schule",
-      "Verein"
-    ],
-    "description": "Heft für eigene Partien, kritische Stellungen, persönliche Ziele und eine Wiederholungsübersicht.",
-    "example": "Zeichne eine übersehene Drohung ein. Versuche die Stellung eine Woche später noch einmal ohne Lösung."
-  },
-  {
-    "id": 17,
-    "name": "Reiseset",
-    "format": "Sets & Zubehör",
-    "groups": [
-      "Zu Hause",
-      "Schule",
-      "Verein"
-    ],
-    "description": "Kompaktes Magnetbrett, Figuren, Kartenhalter und eine Auswahl kurzer Aufgaben in einer Tasche.",
-    "example": "Stellt eine Kartenposition im Zug nach und löst sie zu zweit auf dem kleinen Brett."
-  },
-  {
-    "id": 18,
-    "name": "Spielzubehör",
-    "format": "Sets & Zubehör",
-    "groups": [
-      "Zu Hause",
-      "Schule",
-      "Verein"
-    ],
-    "description": "Sortierbox, Trennkarten, Kartenhüllen und ein abwischbarer Punktebogen für häufig genutzte Stapel.",
-    "example": "Trennt offene Aufgaben, gelöste Karten und den Stapel zum Wiederholen nach jeder Partie."
-  },
-  {
-    "id": 19,
-    "name": "Demonstrationsbrett",
-    "format": "Sets & Zubehör",
-    "groups": [
-      "Schule",
-      "Verein"
-    ],
-    "description": "Großes Brett mit gut sichtbaren Koordinaten und Figuren für Gruppen. Dazu gibt es Karten mit passenden Aufbauplänen.",
-    "example": "Eine Person baut die Stellung auf. Die Gruppe zeigt danach verschiedene Lösungswege am selben Brett."
-  },
-  {
-    "id": 20,
-    "name": "Ersatzkarten",
-    "format": "Sets & Zubehör",
-    "groups": [
-      "Zu Hause",
-      "Schule",
-      "Verein"
-    ],
-    "description": "Einzelne Ersatzkarten oder kleine Nachfüllpacks anhand von Ausgabe, Stapel und Kartennummer.",
-    "example": "Fehlt eine Karte, gleicht ihr die Nummer mit der Inhaltsliste ab und ergänzt nur die Lücke."
-  },
-  {
-    "id": 21,
-    "name": "Geschenkbox",
-    "format": "Sets & Zubehör",
-    "groups": [
-      "Zu Hause",
-      "Verein"
-    ],
-    "description": "Grundspiel, Rätselheft und ein frei wählbares Themendeck mit Platz für eine persönliche Widmung.",
-    "example": "Kombiniert das Grundspiel zum Beispiel mit Schachdetektive für einen Familienabend."
-  },
-  {
-    "id": 22,
-    "name": "Academy Plus",
-    "format": "Digital",
-    "groups": [
-      "Zu Hause"
-    ],
-    "description": "Konzept für zusätzliche Lernpfade mit Wochenzielen, Wiederholungen und einer gemeinsamen Familienübersicht.",
-    "example": "Wählt ein Wochenziel und besprecht am Wochenende eine Aufgabe, die beim ersten Mal schwer war."
-  },
-  {
-    "id": 23,
-    "name": "Partieanalyse",
-    "format": "Digital",
-    "groups": [
-      "Zu Hause",
-      "Verein"
-    ],
-    "description": "Ein geplanter Bericht mit markierten Schlüsselstellungen aus einer eigenen Partie und passenden Übungsfragen.",
-    "example": "Wählt eine kritische Stellung. Vergleicht den gespielten Zug mit einer Alternative und übt das Motiv danach separat."
-  },
-  {
-    "id": 24,
-    "name": "Aufgabengenerator",
-    "format": "Digital",
-    "groups": [
-      "Schule",
-      "Verein"
-    ],
-    "description": "Lehrkräfte und Trainer wählen Motiv und Niveau und erhalten einen Vorschlag für ein Arbeitsblatt mit Lösungen.",
-    "example": "Erstellt zwei Fassungen derselben Übung und überprüft vor dem Druck beide Lösungsblätter."
-  },
-  {
-    "id": 25,
-    "name": "Digitale Schullizenz",
-    "format": "Digital",
-    "groups": [
-      "Schule"
-    ],
-    "description": "Konzept für Klassenräume, Aufgabenverteilung, gemeinsame Brettansicht und Lernstandsübersichten mit sparsamer Datenhaltung.",
-    "example": "Die Klasse löst eine Aufgabe gemeinsam. Die Lehrkraft wählt anhand der Antworten die nächste Übung."
-  },
-  {
-    "id": 26,
-    "name": "Vereinslizenz",
+    "name": "Vereinsverwaltung",
+    "price": 199,
     "format": "Digital",
     "groups": [
       "Verein"
     ],
-    "description": "Geplante Gruppenräume für mehrere Trainer mit eigenen Aufgabenlisten und einer Übersicht der Trainingsthemen.",
-    "example": "Eine Vertretung sieht das letzte Thema der Jugendgruppe und setzt die Übungsreihe fort."
-  },
-  {
-    "id": 27,
-    "name": "Turnierpaket",
-    "format": "Digital",
-    "groups": [
-      "Schule",
-      "Verein"
-    ],
-    "description": "Konzept für moderierte Quizturniere mit Teamnamen, Rundenplan, Ergebnistafel und Urkunden zum Ausdrucken.",
-    "example": "Zwei Gruppen tragen ein Freundschaftsspiel aus und besprechen anschließend die schwierigste Stellung."
-  },
-  {
-    "id": 28,
-    "name": "Einzeltraining",
-    "format": "Kurse & Service",
-    "groups": [
-      "Zu Hause"
-    ],
-    "description": "Persönliche Einheit mit einer Trainerin oder einem Trainer, eigener Partie und schriftlichem Übungsplan.",
-    "example": "Bringe eine Stellung mit, besprecht zwei Kandidatenzüge und legt eine Aufgabe für die nächste Woche fest."
-  },
-  {
-    "id": 29,
-    "name": "Familienworkshop",
-    "format": "Kurse & Service",
-    "groups": [
-      "Zu Hause"
-    ],
-    "description": "Moderierter Einstieg für Erwachsene und Kinder mit gemeinsamem Spiel und Übungen für zu Hause.",
-    "example": "Erst probiert ihr die Karten zu zweit aus. Anschließend spielt die Familie gemeinsam gegen ein Punkteziel."
-  },
-  {
-    "id": 30,
-    "name": "Schach-AG",
-    "format": "Kurse & Service",
-    "groups": [
-      "Schule"
-    ],
-    "description": "Begleitete Unterrichtsserie für den Ganztag mit Material, Vertretungsplan und Abschlussturnier.",
-    "example": "Eine AG wechselt zwischen Brett, Karten und Teamquiz. Zum Abschluss zeigen die Kinder eine eigene Aufgabe."
-  },
-  {
-    "id": 31,
-    "name": "Lehrkräftefortbildung",
-    "format": "Kurse & Service",
-    "groups": [
-      "Schule"
-    ],
-    "description": "Praxisworkshop zur Einführung von Schach im Unterricht, inklusive Musterstunde und Material für die erste eigene Einheit.",
-    "example": "Lehrkräfte erproben Partnerarbeit und passen dieselbe Aufgabe an zwei Lernstände an."
-  },
-  {
-    "id": 32,
-    "name": "Projekttag",
-    "format": "Kurse & Service",
-    "groups": [
-      "Schule",
-      "Verein"
-    ],
-    "description": "Betreute Stationen für Schachanfänger und erfahrene Gruppen mit Abschlussquiz, Material und Ablaufplan.",
-    "example": "Kleine Teams wechseln zwischen Feldsuche, Rätselstation und Spielbrett. Zum Abschluss erklären sie einander ihre Lieblingsaufgabe."
-  },
-  {
-    "id": 33,
-    "name": "Trainerwerkstatt",
-    "format": "Kurse & Service",
-    "groups": [
-      "Verein"
-    ],
-    "description": "Fortbildung für das Jugendtraining mit Hospitation, gemeinsamer Planung und Rückmeldung zur nächsten Einheit.",
-    "example": "Bringt ein Trainingsproblem mit und entwickelt dafür eine Aufgabe mit zwei Schwierigkeitsstufen."
-  },
-  {
-    "id": 34,
-    "name": "Vereinsedition",
-    "format": "Kurse & Service",
-    "groups": [
-      "Verein"
-    ],
-    "description": "Individuelle Karten mit Vereinsfarben, Logo und ausgewählten Trainingsstellungen. Vor dem Druck gibt es einen Korrekturabzug.",
-    "example": "Der Verein wählt eine Jubiläumsstellung, prüft die Lösung und gibt die gestaltete Karte frei."
-  },
-  {
-    "id": 35,
-    "name": "Feriencamp",
-    "format": "Kurse & Service",
-    "groups": [
-      "Schule",
-      "Verein"
-    ],
-    "description": "Mehrtägiges Schachprogramm mit Teamaufgaben, Brettspielen und einem Abschlussturnier für Kinder und Jugendliche.",
-    "example": "Ein Vormittag verbindet Taktikstationen mit einer gemeinsamen Partie. Am Nachmittag gestalten die Gruppen eigene Rätsel."
-  },
-  {
-    "id": 36,
-    "name": "Einrichtung & Support",
-    "format": "Kurse & Service",
-    "groups": [
-      "Schule",
-      "Verein"
-    ],
-    "description": "Einführung für die verantwortlichen Personen, Test des Gerätesatzes, Druckprobe und vereinbarte Sprechstunden.",
-    "example": "Vor dem ersten Kurs prüft ihr gemeinsam den Zugang, die Anzeige am Beamer und die Ausgabe der Arbeitsblätter."
+    "description": "Digitale Gruppenverwaltung für Schachtrainer.",
+    "example": "Organisiere die nächste Trainingseinheit im Verein."
   }
 ]

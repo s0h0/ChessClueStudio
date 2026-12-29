@@ -311,7 +311,15 @@ test("public trial handles a rotated board, multiple targets and blocking check"
   await expect(page.getByText("Richtig!")).toBeVisible();
   await button("Noch einmal").click();
   await page.getByText("Regeln", { exact: true }).click();
-  await expect(page.locator("#regeln details")).toHaveCount(5);
+  await expect(page.locator("#regeln #probieren")).toBeVisible();
+  await expect(page.locator("#regeln")).not.toContainText(
+    "Aktionskarten dazumischen",
+  );
+  await page.goto("/spiel/#kaufen");
+  await page.getByText("ClueCards · Spielregeln").first().click();
+  await expect(
+    page.locator("#kaufen article").first().locator("details[open] details"),
+  ).toHaveCount(5);
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(360);
@@ -342,7 +350,7 @@ test("numbered lessons, hint clearance and illustrated choice explanation", asyn
 });
 test("menu, illustrated title bars and five piece sets", async ({ page }) => {
   await expect(
-    page.getByRole("link", { name: "Spielen", exact: true }),
+    page.getByRole("link", { name: "Card Battle online", exact: true }),
   ).toHaveAttribute("href", "#spielen");
   await expect(
     page.getByRole("link", { name: "Regeln", exact: true }),
@@ -404,7 +412,7 @@ test("Studio switches between play and Academy with the editor intact", async ({
   const question = page.getByRole("textbox", { name: "Question", exact: true });
   await question.fill("Keep my unsaved question");
   const nav = page.locator("#sections");
-  await nav.getByText("Spielen", { exact: true }).click();
+  await nav.getByText("Card Battle online", { exact: true }).click();
   await expect(page.locator(".hero")).toBeVisible();
   await page.getByText("Einzelspieler", { exact: true }).click();
   await expect(page.locator(".hero")).toHaveCount(0);
@@ -428,9 +436,9 @@ test("Studio switches between play and Academy with the editor intact", async ({
   await expect(page.locator(".lesson")).toBeVisible();
   await nav.getByText("Lernen", { exact: true }).click();
   await expect(page.locator(".sky")).toBeVisible();
-  await nav.getByText("Üben", { exact: true }).click();
-  await expect(page.locator(".academy")).toBeVisible();
-  await page.goBack();
+  await expect(nav.getByText("Üben", { exact: true })).toHaveCount(0);
+  await page.getByText("Free practice · All topics").click();
+  await expect(page.getByLabel("Topic", { exact: true })).toBeVisible();
   await page.goBack();
   await page.goBack();
   await expect(question).toHaveValue("Keep my unsaved question");
@@ -446,13 +454,11 @@ test("reports all missing images before downloading a proof", async ({
   const rows = ["first", "second"].map(
     (id) => id + ",A,test,Image,2,Pick,Wähle,Yes,Ja,x.png,y.png",
   );
-  await page
-    .getByLabel("Import project")
-    .setInputFiles({
-      name: "local.csv",
-      mimeType: "text/csv",
-      buffer: Buffer.from([header, ...rows].join("\n")),
-    });
+  await page.getByLabel("Import project").setInputFiles({
+    name: "local.csv",
+    mimeType: "text/csv",
+    buffer: Buffer.from([header, ...rows].join("\n")),
+  });
   await expect(page.locator("article")).toHaveCount(2);
   await page.getByText("Print Studio").click();
   await page.getByLabel("Approved only").uncheck();

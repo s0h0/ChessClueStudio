@@ -94,3 +94,49 @@ test("cancelling prototype replacement preserves unsaved edits", async ({
   ).toBeVisible();
   await expect(field).toHaveValue("");
 });
+
+// Run against the explicitly released public demo, without any passphrase.
+test.describe("public Studio startup", () => {
+  const file = process.env.STUDIO_PUBLIC_DEMO;
+  test.skip(
+    !file,
+    "Set STUDIO_PUBLIC_DEMO to the approved 209-card release asset",
+  );
+  const digest =
+    "fd66f48544ab1ec2b022d90fe6d5e8b749bbb5f9d217222f6c8882d6a37d6864";
+  test.beforeEach(async ({ page }) => {
+    await page.route("**/prototype.json", (route) =>
+      route.fulfill({ json: { digest } }),
+    );
+  });
+  test("opens automatically on reload and respects Lock", async ({ page }) => {
+    await page.route("**/*.vault", (route) => route.fulfill({ path: file! }));
+    await page.goto("/#studio");
+    const cards = page.locator("article");
+    await expect(cards).toHaveCount(209, { timeout: 20000 });
+    await page.getByLabel("Lock", { exact: true }).click();
+    await expect(page.getByText("Open public prototype")).toBeVisible();
+    await expect(cards).toHaveCount(0);
+    await page.reload();
+    await expect(cards).toHaveCount(209, { timeout: 20000 });
+  });
+  test("a delayed demo cannot replace a new card", async ({ page }) => {
+    let resume!: () => void;
+    const ready = new Promise<void>((resolve) => {
+      resume = resolve;
+    });
+    await page.route("**/*.vault", async (route) => {
+      await ready;
+      await route.fulfill({ path: file! });
+    });
+    await page.goto("/#studio");
+    await page.getByText("New card", { exact: true }).click();
+    await page.locator(".management:not([open]) summary").click();
+    await page.locator("nav").getByText("Workspace").click();
+    resume();
+    await expect(page.getByText("Open public prototype")).toBeVisible();
+    await expect(
+      page.getByText("Unsaved changes · Save in Workspace"),
+    ).toBeVisible();
+  });
+});

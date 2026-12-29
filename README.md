@@ -83,7 +83,7 @@ To reproduce the selection from a local copy of the [CC0 puzzle database](https:
 
 ### Prototype vault distribution
 
-[Studio](https://s0h0.github.io/ChessClueStudio/#studio) automatically loads the newest encrypted snapshot from the current Pages deployment. Enter its passphrase locally and choose **Unlock prototype** to import. Saved browser projects stay separate. Save edits locally or download a new vault. They are never uploaded automatically.
+[Studio](https://s0h0.github.io/ChessClueStudio/#studio) automatically loads the newest encrypted snapshot from the current Pages deployment. The public 209-card demo opens automatically. Other snapshots require their own passphrase and **Unlock prototype**. Saved browser projects stay separate. Save edits locally or download a new vault. They are never uploaded automatically.
 
 During prototyping, each Pages deployment reads only the designated GitHub release tagged `studio-prototype`. Publish only encrypted files cleared for public download. Upload a uniquely named .vault to that release, then run **Studio checks and Pages** on main. The newest upload wins. Without a published release Studio keeps its normal local workflow. See [security and rollback](docs/SECURITY.md#prototype-distribution).
 

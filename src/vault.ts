@@ -43,7 +43,7 @@ export async function seal(p: Project, pass: string) {
     data: encode(new Uint8Array(data)),
   });
 }
-export async function openVault(text: string, pass: string) {
+export async function openVault(text: string, pass: string | CryptoKey) {
   try {
     const v = JSON.parse(text),
       iv = decode(v.iv),
@@ -57,7 +57,7 @@ export async function openVault(text: string, pass: string) {
       throw Error();
     const bytes = await crypto.subtle.decrypt(
       { name: "AES-GCM", iv },
-      await key(pass, salt),
+      typeof pass === "string" ? await key(pass, salt) : pass,
       decode(v.data),
     );
     return parse(JSON.parse(new TextDecoder().decode(bytes)));

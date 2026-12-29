@@ -4,7 +4,7 @@
 
 [Gemeinsame Lernübersicht](docs/reviews/learning-home.md) · Mobile Bedienung mit Lernenden prüfen.
 
-#38 · [Zeichenschlüssel und lokale Prüfung](docs/reviews/semantic-annotations.md). Offene Übersetzung vor Druck prüfen.
+#38 · [Abnahme von Diagrammen und Hinweisen](docs/reviews/annotation-integration.md). Textwarnungen im korrigierten Prototyp entfallen. Logik, Bildschirmreferenzen und physischen Probedruck prüfen.
 
 #35 · [Navigation und Lernübersicht](docs/reviews/navigation.md). Referenzfreigabe offen.
 

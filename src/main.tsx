@@ -1,3 +1,5 @@
+import { editorialWarnings } from "./annotationAudit";
+import { SymbolKey } from "./SymbolKey";
 import { menu, navTarget, publicRoute } from "./routes";
 import { addMates, diagrams } from "./learning/decks";
 
@@ -379,6 +381,7 @@ function App() {
     (c) =>
       (!selected.length || selected.includes(c.id)) && (!only || approved(c)),
   );
+  const warnings = batch.flatMap((c) => editorialWarnings(c, p.languages));
   const layout = p.layout;
   const deckSelect = (all = false) => (
     <label>
@@ -822,6 +825,14 @@ function App() {
       <div className="work">
         <section className="panel">
           <h2>Proof settings</h2>
+          <details>
+            <summary>Editorial warnings · {warnings.length}</summary>
+            {warnings.map(({ id, problem }) => (
+              <p key={id + problem}>
+                {id} · {problem}
+              </p>
+            ))}
+          </details>
           <div className="row">
             {deckSelect()}
             <Field
@@ -927,6 +938,7 @@ function App() {
               ))}
             </div>
           )}
+          <SymbolKey lang={lang} colors={p.layout.palette} />
         </div>
       </div>
     );

@@ -46,13 +46,100 @@ test("hint, safe text, answer spans and diagram proof", async ({
     page.locator(".right,[data-role=solution],#root script,#root img[onerror]"),
   ).toHaveCount(0);
   await expect(page.locator("#root")).not.toContainText(/##|<script|<img/);
-  await page.getByText("Reveal", { exact: true }).click();
-  await expect(page.locator("section .card-term.right")).toHaveText([
+  await page.getByRole("button", { name: "Next hint" }).click();
+  await expect(hint).toHaveCount(1);
+  await expect(page.locator(".card-hint")).toHaveCount(2);
+  await expect(page.locator(".right,[data-role=solution]")).toHaveCount(0);
+  await page.getByRole("button", { name: "Black", exact: true }).click();
+  await expect(
+    page.locator(".pool-result").first().locator(".answer-token.wrong"),
+  ).toHaveText("Black");
+  await expect(
+    page.locator(".pool-result").first().locator(".answer-token.right"),
+  ).toHaveText("White");
+  await expect(page.locator(".reason .card-term.right")).toHaveText([
     "White",
     "white king",
   ]);
   await expect(page.locator("#root")).not.toContainText(/##|<script|<img/);
   expect(errors).toEqual([]);
+  const fronts = page.locator('#print svg[aria-label="Front"]');
+  const backs = page.locator('#print svg[aria-label="Back"]');
+  await expect(fronts).toHaveCount(2);
+  await expect(
+    fronts.locator("[data-role=solution],[data-print-hint]"),
+  ).toHaveCount(0);
+  await expect(backs.locator("[data-from=e2][data-to=e4]")).toHaveCount(2);
+  await expect(backs.locator("[data-print-hint]")).toHaveCount(2);
+  if (browserName === "chromium") {
+    const download = page.waitForEvent("download");
+    await page.evaluate(() => (window as any).printProof());
+    const file = info.outputPath("studio.pdf");
+    await (await download).saveAs(file);
+    const pages = execFileSync("pdftotext", ["-layout", file, "-"], {
+      encoding: "utf8",
+    }).split("\f");
+    expect(pages).toHaveLength(5);
+    for (let i = 0; i < 4; i++) {
+      const preview = (i % 2 ? backs : fronts).nth(Math.floor(i / 2));
+      const box = await preview.evaluate((svg) => {
+        const board = svg.querySelector("[data-board-mm]")!;
+        const group = board.querySelector("[data-from=d5]")!
+          .parentElement as unknown as SVGGElement;
+        const t = (svg as SVGSVGElement)
+          .getScreenCTM()!
+          .inverse()
+          .multiply(group.getScreenCTM()!);
+        return { x: t.e, y: t.f, cell: t.a };
+      });
+      const base = info.outputPath("side-" + i);
+      execFileSync(
+        "pdftoppm",
+        [
+          "-q",
+          "-singlefile",
+          "-r",
+          "254",
+          "-f",
+          String(i + 1),
+          "-l",
+          String(i + 1),
+          file,
+          base,
+        ],
+        { stdio: "pipe" },
+      );
+      const ppm = readFileSync(base + ".ppm");
+      const header = /^P6\s+(\d+)\s+(\d+)\s+255\s/.exec(
+        ppm.subarray(0, 50).toString(),
+      )!;
+      const width = Number(header[1]);
+      const pixels = ppm.subarray(header[0].length);
+      function hits(file: number, rank: number, color: number[]) {
+        const x = Math.round(
+          (box.x + box.cell * (i < 2 ? file : 8 - file)) * 10,
+        );
+        const y = Math.round(
+          (box.y + box.cell * (i < 2 ? rank : 8 - rank)) * 10,
+        );
+        let count = 0;
+        for (let dy = -6; dy <= 6; dy++)
+          for (let dx = -6; dx <= 6; dx++) {
+            const offset = 3 * ((y + dy) * width + x + dx);
+            if (color.every((v, k) => Math.abs(pixels[offset + k] - v) < 15))
+              count++;
+          }
+        return count;
+      }
+      expect(hits(3.08, 3.5, [18, 102, 171])).toBeGreaterThan(5);
+      const shaft = hits(4.5, 5.5, [87, 50, 160]);
+      if (i % 2) expect(shaft).toBeGreaterThan(10);
+      else expect(shaft).toBe(0);
+
+      if (i % 2) expect(pages[i]).toMatch(/Pawn/);
+      else expect(pages[i]).not.toMatch(/Pawn|e2.?.?e4/);
+    }
+  }
   for (const side of ["white", "black"]) {
     const svg = page.locator("#" + side);
     const arrow = svg.locator("[data-from=e2][data-to=e4]");

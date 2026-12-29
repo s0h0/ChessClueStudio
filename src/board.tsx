@@ -202,18 +202,18 @@ export function Diagram({
                   cy={d}
                   r=".39"
                   fill="none"
-                  stroke="#483105"
+                  stroke="white"
                   strokeWidth=".12"
-                  strokeDasharray=".22 .09"
+                  strokeDasharray={legend[m.role].dash}
                 />
                 <circle
                   cx={a}
                   cy={d}
                   r=".39"
                   fill="none"
-                  stroke="#ffda38"
+                  stroke={c}
                   strokeWidth=".065"
-                  strokeDasharray=".22 .09"
+                  strokeDasharray={legend[m.role].dash}
                 />
               </g>
             ) : m.shape === "circle" ? (

@@ -46,6 +46,7 @@ test("mobile Academy, keyboard, feedback, assisted checkpoint and persistence", 
   await page.keyboard.press("ArrowRight");
   await page.keyboard.press("Enter");
   await expect(page.locator(".again")).toContainText("Reihe");
+  await expect(page.locator(".again .answer-token.wrong")).not.toContainText("Kreis");
   await page.getByText("Weiter", { exact: true }).click();
   await expect(page.locator(".brief small")).toContainText("Neuer Versuch");
   await page.screenshot({ path: info.outputPath("lesson.png") });

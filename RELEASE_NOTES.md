@@ -9,7 +9,7 @@ Die öffentliche Demo enthält 29 korrigierte Basics-Karten. Im Studio unter „
 
 Suite und Lernen zeigen denselben Lernpfad mit neun Stationen. Die Startkarte nennt die nächste Aufgabe. KI-Coach und freies Quiz öffnen sich direkt daneben.
 
-#38 · Getrennte Tippanzeige, mehrteilige Lösungswörter und Zeichenschlüssel für Brett und PDF.
+#38 · Tipps im Übungspool lassen sich schrittweise öffnen. Die Auflösung hebt die richtige Wortgruppe hervor. Studio, Übungen und Card Battle verwenden dieselben Standardfarben. In den Druckeinstellungen zeigt Studio fehlende Übersetzungen und mehrdeutige Antwortoptionen mit Karten-ID.
 
 #35 · Lernen bündelt freie Übungen und Lernpfad. Card Battle online behält bestehende Raumlinks.
 

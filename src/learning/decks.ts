@@ -9,12 +9,7 @@ import {
 } from "../model.ts";
 import rows from "./mates.json" with { type: "json" };
 
-export const colors = {
-  ...empty().layout.palette,
-  threat: "#bd4800",
-  solution: "#116637",
-  candidate: "#9b6800",
-};
+export const colors = empty().layout.palette;
 export function germanMoves(line: string) {
   return line.replace(
     /[KQRBN]/g,

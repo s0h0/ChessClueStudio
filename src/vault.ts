@@ -44,6 +44,14 @@ export async function seal(p: Project, pass: string) {
   });
 }
 export async function openVault(text: string, pass: string | CryptoKey) {
+  return readVault(text, pass);
+}
+// Local migration audits compare the authenticated source with the normalized project.
+export async function readVault(
+  text: string,
+  pass: string | CryptoKey,
+  inspect?: (cards: Project["cards"]) => void,
+) {
   try {
     const v = JSON.parse(text),
       iv = decode(v.iv),
@@ -60,7 +68,14 @@ export async function openVault(text: string, pass: string | CryptoKey) {
       typeof pass === "string" ? await key(pass, salt) : pass,
       decode(v.data),
     );
-    return parse(JSON.parse(new TextDecoder().decode(bytes)));
+    const raw = JSON.parse(new TextDecoder().decode(bytes));
+    const before =
+      inspect && Array.isArray(raw?.cards)
+        ? structuredClone(raw.cards)
+        : undefined;
+    const project = parse(raw);
+    if (before) inspect?.(before);
+    return project;
   } catch {
     throw Error("Cannot unlock. Check the file and passphrase.");
   }

@@ -1,3 +1,4 @@
+import { displayedMarks } from "../annotations";
 import { rememberStep, forgetStep, resumeIndex } from "./resume";
 import { pool } from "../pool/catalogue";
 import { FirstMove } from "./FirstMove";
@@ -107,7 +108,7 @@ function Lesson({
     [focus, setFocus] = useState(b.orientation === "black" ? "h1" : "a8"),
     [hints, show] = useState(step.hinted ? 1 : 0),
     [result, set] = useState<boolean | null>(null);
-  const [help, offer] = useState(false),
+  const [help, offer] = useState(0),
     [retry, retrying] = useState(false);
   const reveal = worked || result !== null;
   const title = useRef<HTMLHeadingElement>(null);
@@ -132,10 +133,13 @@ function Lesson({
     cue(ok);
     save(record(c, retry ? "training" : kind, ok, retry || hints > 0, run));
   }
+  const visibleMarks = displayedMarks(view, reveal ? 4 : Math.min(hints, 3));
   function squareLabel(s: string, p: string) {
     const visualIndex =
       b.orientation === "white" ? position(s) : 63 - position(s);
-    const ring = b.marks[0]?.from === s;
+    const ring = visibleMarks.some(
+      (m) => m.from === s && m.shape === "circle" && m.role === "focus",
+    );
     const feature = pieces[p.toUpperCase()];
     return [
       b.coordinates && !(test && c.learning!.rule === "coordinate")
@@ -171,7 +175,7 @@ function Lesson({
           aria-label={m.title[lang]}
         />
         <h1 ref={title} tabIndex={-1}>
-          <CardText text={c.question[lang]} answers={reveal ? [target] : []} />
+          <CardText text={c.question[lang]} />
         </h1>
         {worked && <p>{m.intro[lang]}</p>}
         <strong>
@@ -198,7 +202,7 @@ function Lesson({
         >
           <Diagram
             board={view}
-            stage={reveal ? 4 : hints}
+            stage={reveal ? 4 : Math.min(hints, 3)}
             palette={academy.layout.palette}
             style={{ ...originalLook, pieces: "classic" }}
             select={reveal ? undefined : answer}
@@ -241,11 +245,18 @@ function Lesson({
                     )}
                   </p>
                   {c.hints.length > 0 && (
-                    <button onClick={() => offer(true)}>
+                    <button
+                      disabled={help >= c.hints.length}
+                      onClick={() => offer(Math.min(help + 1, c.hints.length))}
+                    >
                       {t("Tipp von Clue", "Clue’s hint")}
                     </button>
                   )}
-                  {help && <p>{c.hints[0][lang]}</p>}
+                  {c.hints.slice(0, help).map((h, i) => (
+                    <p key={i}>
+                      <CardText text={h[lang]} />
+                    </p>
+                  ))}
                 </div>
               )}
               {result === false && (
@@ -267,7 +278,7 @@ function Lesson({
             <>
               {hints > 0 && (
                 <p className="explain">
-                  {c.hints[hints - 1][lang]}{" "}
+                  <CardText text={c.hints[hints - 1][lang]} />{" "}
                   {test &&
                     t(
                       "Diese Runde ist jetzt eine Übung.",
@@ -302,7 +313,7 @@ function Lesson({
                     set(null);
                     retrying(true);
                     show(0);
-                    offer(false);
+                    offer(0);
                   }}
                 >
                   {t("Noch einmal üben", "Try again")}

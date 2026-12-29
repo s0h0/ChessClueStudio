@@ -1,3 +1,5 @@
+import { execFileSync } from "node:child_process";
+import { Diagram } from "../src/board";
 import { it, expect } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import {
@@ -7,7 +9,12 @@ import {
   legacyRole,
   pieceOpacity,
 } from "../src/annotations";
-import { inventory } from "../src/annotationAudit";
+import {
+  categoryCounts,
+  inventory,
+  compareAnnotations,
+  editorialWarnings,
+} from "../src/annotationAudit";
 import { roles, parse } from "../src/model";
 import { diagrams, mateProject } from "../src/learning/decks";
 import { academy } from "../src/learning/catalogue";
@@ -134,3 +141,99 @@ it("keeps localized controls and binds opacity only to the original board", () =
     }),
   ).toContain("Unknown border color in QuestionFenStyle");
 });
+
+it("reports changed IDs, positions, endpoints, duplicate losses and opacity by card", () => {
+  const before = diagrams().cards.slice(0, 1);
+  const card = before[0];
+  card.front[0].fen = "8/8/8/8/8/8/8/Q7";
+  card.legacy = {
+    QuestionFEN: card.front[0].fen,
+    QuestionFenStyle: "a1,p,opacity,0.5",
+  };
+  const marks = card.back[0].marks;
+  marks.push({ ...marks[0] });
+  const after = structuredClone(before);
+  expect(compareAnnotations(before, after)).toEqual({ lost: 0, issues: [] });
+  after[0].front[0].orientation = "black";
+  after[0].back[0].marks.pop();
+  after[0].back[0].marks[0].to = "e7";
+  after[0].legacy!.QuestionFenStyle = "a2,p,opacity,0.5";
+  const report = compareAnnotations(before, after);
+  expect(report.lost).toBe(2);
+  expect(report.issues.every((i) => i.id === card.id)).toBe(true);
+  expect(report.issues.map((i) => i.problem)).toEqual(
+    expect.arrayContaining([
+      expect.stringContaining("orientation"),
+      expect.stringContaining("opacity"),
+    ]),
+  );
+  after[0].id = "other";
+  expect(compareAnnotations(before, after).lost).toBe(marks.length);
+});
+it("flags missing localized hints and ambiguous response labels without flagging multi-board exercises", () => {
+  const c = structuredClone(pool.find((e) => e.format === "fact")!.card);
+  c.hints = [{ en: "Think." }];
+  c.options = [
+    { id: "a", text: { en: "Yes", de: "Ja" }, correct: true },
+    { id: "b", text: { en: "Yes", de: "Nein" }, correct: false },
+  ];
+  expect(editorialWarnings(c, ["de", "en"]).map((w) => w.problem)).toEqual([
+    "Missing hint 1 · de",
+    "Ambiguous answer label · en",
+  ]);
+  expect(pool.flatMap((e) => editorialWarnings(e.card, ["de", "en"]))).toEqual(
+    [],
+  );
+});
+it("uses the annotated palette across the exercise decks", () => {
+  for (const project of [diagrams(), mateProject(), academy]) {
+    for (const role of roles)
+      expect(project.layout.palette[role]).toBe(legend[role].color);
+  }
+});
+
+it("keeps local scan summaries anonymous and reports incomplete choices", () => {
+  const c = structuredClone(pool.find((e) => e.format === "fact")!.card);
+  c.answer.de = "";
+  c.options.find((o) => !o.correct)!.text.de = "";
+  const issues = editorialWarnings(c, ["de"]);
+  expect(categoryCounts(issues)).toEqual({
+    "Missing answer": 1,
+    "Missing answer label": 1,
+  });
+  expect(JSON.stringify(categoryCounts(issues))).not.toContain(c.id);
+});
+it("draws candidate rings with the same cue and palette as the key", () => {
+  const board = diagrams().cards[0].front[0];
+  board.marks = [{ role: "candidate", shape: "circle", from: "d5", stage: 1 }];
+  const html = renderToStaticMarkup(
+    <Diagram board={board} palette={academy.layout.palette} stage={1} />,
+  );
+  expect(html).toContain('stroke="' + legend.candidate.color + '"');
+  expect(html).toContain('stroke-dasharray="' + legend.candidate.dash + '"');
+});
+
+it("scans each public catalogue independently and fails on unresolved markers or lost marks", () => {
+  const lines = execFileSync(
+    process.execPath,
+    ["scripts/check-annotations.ts"],
+    { encoding: "utf8", env: { ...process.env, CI: "true" } },
+  )
+    .trim()
+    .split("\n")
+    .map((line) => JSON.parse(line));
+  expect(lines.map((line) => line.name)).toEqual([
+    "academy",
+    "diagrams",
+    "mate",
+    "quiz",
+    "publicSamples",
+    "pool",
+  ]);
+  for (const line of lines) {
+    expect(line.cards).toBeGreaterThan(0);
+    expect(line.unknown).toEqual([]);
+    expect(line.issues).toEqual([]);
+    expect(line.lost).toBe(0);
+  }
+}, 15000);

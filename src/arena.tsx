@@ -20,8 +20,7 @@ import { lesson, score, invite, challenge, rounds } from "./match";
 import { connect } from "./live";
 import { Online, roomPrivacy } from "./online/Online";
 import { PlayBoard } from "./PlayBoard";
-const colors = empty().layout.palette;
-const palette = { ...colors, solution: colors.correct };
+const palette = empty().layout.palette;
 function share(hash: string) {
   return location.href.split("#")[0] + hash;
 }

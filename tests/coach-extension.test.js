@@ -1,0 +1,250 @@
+import { test, expect, vi } from "vitest";
+import { Chess } from "chess.js";
+import { activity, paths } from "../coach/lessons.js";
+import { solve } from "../coach/validate.js";
+import {
+  presets,
+  configure,
+  policy,
+  presetTitle,
+  visible,
+} from "../coach/policy.js";
+import { protect } from "../coach/consequences.js";
+import {
+  repertoire,
+  openingChoices,
+  bookReply,
+  positionKey,
+} from "../coach/opening.js";
+import { newLearner, decode, imported, migration } from "../coach/library.js";
+import {
+  version,
+  revision,
+  batch,
+  profile,
+  diagnose,
+  practiceItem,
+  schedule,
+  repeat,
+  due,
+  removeReport,
+  commitReport,
+  validateItem,
+} from "../coach/evidence.js";
+const start = new Chess().fen();
+const options = configure({
+  level: "1",
+  mode: "free",
+  topic: "mixed",
+  stage: "1",
+  length: "0",
+  frequency: "3",
+  pace: "100",
+  pause: "0",
+  clock: "0",
+  motion: "0",
+});
+const game = {
+  id: "test",
+  started: 1,
+  date: 2,
+  options,
+  player: "w",
+  root: start,
+  moves: ["f2f3", "e7e5", "g2g4", "d8h4"],
+  aid: [],
+  events: [],
+  errors: 0,
+  help: 0,
+  elapsed: 1,
+  version,
+  revision,
+};
+test("assistance rules and feedback release preserve independent strength", () => {
+  for (const preset of Object.keys(presets)) {
+    const o = configure({ ...options, ...presets[preset], preset, level: "3" });
+    expect(o.level).toBe("3");
+    expect(presetTitle(o)).not.toBe("Individuell");
+  }
+  const state = {
+    options: configure({
+      ...options,
+      preset: "check",
+      warning: "1",
+      help: "manual",
+      timing: "now",
+    }),
+  };
+  expect(policy(state)).toMatchObject({
+    hints: false,
+    warning: false,
+    branch: false,
+    undo: false,
+    threats: false,
+    arrows: false,
+  });
+  state.options = configure({ ...options, timing: "reply" });
+  state.events = [{ color: "w" }];
+  state.player = "w";
+  expect(visible(state, 0, 1)).toBe(false);
+  expect(visible(state, 0, 2)).toBe(true);
+  state.options.timing = "end";
+  expect(visible(state, 0, 2)).toBe(false);
+  expect(presetTitle(state.options)).toBe("Individuell");
+  state.done = true;
+  expect(visible(state, 0, 2)).toBe(true);
+});
+test("serious warnings need a concrete avoidable consequence", () => {
+  expect(protect(start, ["f2f3", "e7e5"], "g2g4")).toMatchObject({
+    kind: "mate",
+    reply: "d8h4",
+  });
+  expect(protect(start, [], "a2a3")).toBeNull();
+  expect(protect("6k1/8/8/8/7r/8/8/3Q2K1 w - - 0 1", [], "d1d4")?.kind).toBe(
+    "loss",
+  );
+  expect(protect("6k1/P7/8/8/8/8/8/6K1 w - - 0 1", [], "a7a8q")).toBeNull();
+});
+test("legal branches, transpositions, curated deviation and depth", () => {
+  const book = repertoire(
+    "1. Nf3 d5 2. d4 Nf6 *\n\n1. d4 d5 (1... Nf6) 2. Nf3 e6 *",
+  );
+  const b = new Chess();
+  b.move("d4");
+  const o = { opening: "follow", depth: "8" };
+  expect(openingChoices(o, book, b.fen(), 1)).toContain("g8f6");
+  b.move("d5");
+  b.move("Nf3");
+  expect(book.graph[positionKey(b.fen())].sort()).toEqual(["e7e6", "g8f6"]);
+  expect(bookReply({ ...o, depth: "3" }, book, b.fen(), 3)).toBeUndefined();
+  const g = new Chess();
+  g.move("e4");
+  expect(
+    bookReply(
+      { opening: "deviate", depth: "8", deviations: "1" },
+      repertoire("1. e4 e5 *"),
+      g.fen(),
+      1,
+      () => 0,
+    ),
+  ).toBe("c7c5");
+  expect(() => repertoire("1. e4 e5 (1... e4) *")).toThrow();
+});
+for (const kind of [...paths.defense, "win"])
+  test(
+    "both perspectives and defences · " + kind,
+    () => {
+      for (const side of ["w", "b"])
+        for (const stage of ["0", "1", "2", "3"]) {
+          const task = activity(kind, side, stage),
+            g = new Chess(task.fen),
+            result = solve(task);
+          const other = g
+            .board()
+            .flat()
+            .find((p) => p?.type === "k" && p.color !== side);
+          expect(g.isAttacked(other.square, side)).toBe(false);
+          expect(result.moves.length, task.id).toBeGreaterThan(0);
+          if (["unpin", "savePiece", "stopFork", "defend"].includes(kind)) {
+            expect(Object.keys(result.failures).length).toBeGreaterThan(0);
+            for (const m of Object.keys(result.failures))
+              expect(result.moves).not.toContain(m);
+          }
+          if (kind === "hold" || kind === "win") {
+            expect(result.complete).toEqual([]);
+            const first = result.moves[0];
+            if (kind === "win") expect(result.proven).toBe(true);
+            for (const r of solve(task, [first]).moves) {
+              const last = solve(task, [first, r]).complete;
+              expect(last.length).toBeGreaterThan(0);
+              for (const m of last) {
+                const game = new Chess(task.fen);
+                for (const move of [first, r, m]) game.move(move);
+                expect(
+                  kind === "win" ? game.isCheckmate() : game.isDraw(),
+                ).toBe(true);
+              }
+            }
+          }
+        }
+    },
+    15000,
+  );
+test("reports are idempotent and interrupted jobs never enter summaries", () => {
+  const data = newLearner("Ada");
+  const r = batch(game);
+  expect(r.observations.find((x) => x.kind === "defend")?.outcome).toBe("miss");
+  data.jobs.push({ ...game, offset: 2 });
+  expect(data.summary).toEqual([]);
+  commitReport(data, r);
+  commitReport(data, r);
+  expect(data.reports).toHaveLength(1);
+  expect(data.summary.find((x) => x.kind === "defend").total).toBe(1);
+  expect(validateItem(data.items.find((i) => i.kind === "defend"))).toBe(true);
+  expect(profile([{ ...r, version: 0 }])).toEqual([]);
+  const obs = r.observations.find((o) => o.kind === "defend");
+  const history = [
+    r,
+    {
+      ...r,
+      id: "2",
+      date: 4,
+      observations: [{ ...obs, id: "b", gameId: "2" }],
+    },
+  ];
+  expect(profile(history)[0].advice).toContain("Wiederholt");
+  for (const id of ["3", "4"])
+    history.push({
+      ...r,
+      id,
+      date: 5,
+      observations: [
+        {
+          ...obs,
+          id,
+          gameId: id,
+          fen: id === "3" ? start : obs.fen,
+          outcome: "success",
+        },
+      ],
+    });
+  expect(profile(history)[0].advice).toContain("Fortschritt");
+  removeReport(data, game.id);
+  expect(data.summary).toEqual([]);
+  expect(data.items).toEqual([]);
+});
+test("queue uses completed attempts and protects old revisions", () => {
+  const item = practiceItem("A", activity("fork", "w").fen, "fork", 1);
+  const memory = schedule([item]);
+  repeat(item, { id: "a", success: true, date: 50, assisted: true }, memory);
+  expect(due([item], 51)).toHaveLength(1);
+  repeat(item, { id: "b", success: true, date: 70, assisted: false }, memory);
+  expect(due([item], 71)).toHaveLength(0);
+  expect(due([item], 70 + 86400000)).toHaveLength(1);
+  item.revision--;
+  expect(due([item])).toHaveLength(0);
+  expect(item.attempts).toHaveLength(2);
+});
+test("profile backup recomputes evidence, rejects conflicts, preserves legacy history", () => {
+  const l = newLearner("A");
+  l.reports.push(diagnose(game));
+  const dump = () => decode(JSON.stringify({ ...l, schema: 2 }));
+  const clone = imported(dump());
+  expect(clone.id).not.toBe(l.id);
+  expect(clone.jobs).toHaveLength(1);
+  expect(clone.summary).toHaveLength(0);
+  expect(imported(dump(), clone).jobs).toHaveLength(1);
+  l.reports[0].moves = ["e2e5"];
+  expect(dump).toThrow();
+  const storage = new Map([
+    ["chessclue.coach.v1.history", '["Alt"]'],
+    ["chessclue.academy.progress.v1", "preserved"],
+  ]);
+  vi.stubGlobal("localStorage", { getItem: (k) => storage.get(k) });
+  try {
+    expect(migration().history).toEqual(["Alt"]);
+    expect(storage.size).toBe(2);
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});

@@ -268,5 +268,74 @@
     "Die Könige stehen sich mit einem freien Feld dazwischen gegenüber. Der andere König muss ausweichen.",
     "Diagonal zählt hier nicht. Achte auch auf deinen Bauern.",
     ["Kd3 Pd4 ke6", "Kf4 Pf5 kg7", "Kc5 Pc4 kb7", "Ka4 Pa6 kc5"]
+  ],
+  "stopFork": [
+    "Gabel verhindern",
+    "Verhindere eine gewinnende Schachgabel und direkten Figurenverlust.",
+    "Welche zwei Ziele kann ein Springer angreifen?",
+    "Prüfe die Sprungfelder",
+    "Die Schachgabel gewinnt jetzt keine Figur. Auch ein Gegenangriff kann helfen.",
+    "Ein ruhiger Zug kann dem Springer ein Schach mit Doppelangriff lassen.",
+    [
+      "Ke1 Ra1 Ph2 kg8 nb4",
+      "Kg1 Rd2 Pa2 kf8 ne5",
+      "Kc1 Rg1 Ph2 kb7 nd4",
+      "Kf1 Rc2 Ph2 ka8 nf5"
+    ]
+  ],
+  "savePiece": [
+    "Figur retten",
+    "Verhindere im nächsten Schlagwechsel einen Figurenverlust.",
+    "Welche eigene Figur ist angegriffen?",
+    "Ziehe weg, decke oder schlage zurück",
+    "Beim sofortigen Schlag und Gegenschlag geht keine Figur verloren.",
+    "Eine Deckung hilft nur, wenn du legal und ausreichend zurückschlagen kannst.",
+    [
+      "Kg1 Rb3 Ph2 ke8 rb8",
+      "Kc1 Ne4 Ph2 ka8 re8",
+      "Kh1 Bd4 Pa2 kg8 bg7",
+      "Ka1 Qe3 Pb2 kh8 nf5"
+    ]
+  ],
+  "unpin": [
+    "Auf Fesselung reagieren",
+    "Rette die gefesselte Figur vor direktem Materialverlust.",
+    "Welche Figur steht vor dem König?",
+    "Unterbrich die Linie oder decke die Figur",
+    "Die Fesselung kostet jetzt im direkten Schlagwechsel kein Material.",
+    "Die gefesselte Figur darf den König nicht freigeben.",
+    [
+      "Ke1 Ne3 Ra4 Ph2 kg8 re8",
+      "Kc1 Nc4 Rb2 Ph2 kh8 rc8",
+      "Kg1 Ng3 Rh4 Pa2 ka8 rg8",
+      "Kb1 Nb3 Rd4 Ph2 kh8 rb8"
+    ]
+  ],
+  "checkReply": [
+    "Schach abwehren",
+    "Befreie deinen König aus dem Schach.",
+    "Wer gibt Schach?",
+    "Fliehe, schlage oder ziehe dazwischen",
+    "Der König ist nach deiner Antwort nicht mehr angegriffen.",
+    "Eine Antwort muss jedes Schach aufheben.",
+    ["Ke1 Ra2 kh8 re8", "Kg1 Rf1 ka8 bc5", "Kc2 Qd1 kg8 ne3", "Kf2 Bc3 ka8 rf7"]
+  ],
+  "win": [
+    "Diese Stellung gewinnen",
+    "Gewinne die Partie durch Matt. Spiele bis zum Ende.",
+    "Welche Felder bleiben dem König?",
+    "Setze König und Dame zusammen ein",
+    "Dein letzter Zug nimmt dem König jeden Ausweg. Du hast die Partie gewonnen.",
+    "Schach allein beendet die Partie noch nicht.",
+    ["two:9", "two:10", "two:2", "two:5"]
+  ],
+  "hold": [
+    "Remis erzwingen",
+    "Erreiche spätestens mit deinem zweiten Zug ein Remis.",
+    "Wie weit ist der Bauer noch vom Ziel entfernt?",
+    "Nähere dich dem Bauern",
+    "Dein König hat den Bauern gestoppt. Ohne den Bauern bleibt nur König gegen König.",
+    "Wenn du zu weit weg bleibst, kann der Bauer entkommen.",
+    ["Kc4 pe4 kh8", "Kf5 pd5 ka7", "Kb3 pd4 kg7", "Ke4 pg5 ka2"]
   ]
 }

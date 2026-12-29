@@ -571,3 +571,73 @@ summary {
     scroll-margin: 10px;
   }
 }
+#setup > .settings:first-child {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+#setup input[type="file"],
+#setup select {
+  max-width: 100%;
+  font-size: 16px;
+}
+#setup details details,
+#items article,
+#reports article,
+#latest article,
+#profile article {
+  border-top: 1px solid #ded3ee;
+  padding: 12px 0;
+}
+#setup article,
+#notice,
+#processing,
+#summary,
+#review {
+  overflow-wrap: anywhere;
+}
+#setup h2 {
+  margin: 18px 0 8px;
+  font-size: 19px;
+}
+#setup article p {
+  margin: 4px 0;
+}
+#setup article button {
+  padding: 9px 12px;
+}
+#setup label {
+  display: block;
+  min-width: 0;
+}
+#setup summary {
+  color: #6033a5;
+}
+#warningBox {
+  max-width: min(440px, 94%);
+  border: none;
+  border-radius: 20px;
+  padding: 24px;
+  color: inherit;
+}
+#warningBox::backdrop {
+  background: #291c4180;
+}
+#again,
+#handoff,
+#transfer {
+  background: #6033a5;
+  color: white;
+}
+#notice:not(:empty) {
+  border-left: 4px solid #a45b00;
+  background: #fff4d8;
+  padding: 12px;
+}
+@media (min-width: 481px) and (max-width: 850px) {
+  #setup > .settings:first-child {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+#setup h2,
+#warningBox h2 {
+  color: #35224e;
+}

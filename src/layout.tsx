@@ -1,4 +1,5 @@
 import { a6Face, insertKind, isStory } from "./a6";
+import { Scene, sceneNames } from "./Scene";
 import { rulesCard } from "./rulesCard";
 import { originalOpacity } from "./annotations";
 import unicorn from "./assets/unicorn.png?inline";
@@ -66,7 +67,11 @@ function movementDescription(board: Board, stage: number) {
   for (const m of fields)
     if (m.token)
       pieces.push(
-        (m.token === "star" ? "Stern" : "Bonbon") +
+        (m.token === "disc"
+          ? "Plättchen"
+          : m.token === "star"
+            ? "Stern"
+            : "Bonbon") +
           (board.cutout ? " " : " auf ") +
           spokenSquare(board, m.from) +
           ".",
@@ -104,6 +109,7 @@ export function face(
     span = w - 2 * s,
     edition = c.editions.find((e) => e.deck === deck),
     d = p.decks.find((d) => d.id === deck);
+  const finalTest = deck.startsWith("mini-") && c.objective === "Abschluss";
   const ink = "#211f37",
     accent =
       theme === "Club"
@@ -321,7 +327,10 @@ export function face(
   }
   // All three elements share the centreline within the print-safe title band.
   const icon = mascot ?? (logo ? undefined : unicorn);
-  const ratio = Math.min(0.68, span / ((icon ? 8 : 1) + (logo ? 18 : 23) + 29));
+  const ratio = Math.min(
+    0.68,
+    span / ((icon ? 8 : 1) + (logo ? 18 : 23) + 29 + (c.scene ? 11 : 0)),
+  );
   const mid = left + 4 * ratio;
   add(
     <g
@@ -329,11 +338,18 @@ export function face(
       transform={`translate(${left} ${mid}) scale(${ratio})`}
     >
       <Wordmark x={0} y={0} mascot={icon} logo={logo} />
+      {c.scene && (
+        <g transform={`translate(${(span / ratio - 8) / 2} -4) scale(.333)`}>
+          <Scene place={c.scene} />
+        </g>
+      )}
       {!rules && (
         <Rewards
           right={span / ratio}
           y={0}
-          points={edition?.points}
+          points={edition?.practiceStars ?? edition?.points}
+          test={finalTest}
+          practice={edition?.practiceStars !== undefined}
           action={!!c.action}
         />
       )}
@@ -443,7 +459,13 @@ export function face(
   if (pic) {
     // A companion illustration must leave room for the playable board.
     const pictureHeight =
-      creative && back ? Math.min(span, 48) : boards.length ? 20 : 26;
+      creative && back
+        ? Math.min(span, 48)
+        : boards.length
+          ? 20
+          : !back && c.options.length
+            ? 16
+            : 26;
     picture(pic, left, y, span, pictureHeight);
     y += pictureHeight + 2;
   }
@@ -863,6 +885,7 @@ export function face(
             description ??
             [
               side,
+              c.scene && sceneNames[c.scene],
               rules && !story && !back && d?.target,
               creative && !back && participation,
               (back ? c.answer : c.question)[lang]?.replace(
@@ -920,16 +943,30 @@ export function face(
                     );
                   }),
               ]),
-              edition?.points !== undefined
-                ? edition.points +
-                  (de
-                    ? edition.points === 1
-                      ? " Punkt"
-                      : " Punkte"
-                    : edition.points === 1
-                      ? " point"
-                      : " points")
-                : "",
+              finalTest
+                ? de
+                  ? "Abschlusstest · 1 Treffer"
+                  : "Final test · 1 hit"
+                : edition?.practiceStars !== undefined
+                  ? (de ? "1 Spielpunkt · " : "1 game point · ") +
+                    edition.practiceStars +
+                    (de
+                      ? edition.practiceStars === 1
+                        ? " Übungsstern"
+                        : " Übungssterne"
+                      : edition.practiceStars === 1
+                        ? " practice star"
+                        : " practice stars")
+                  : edition?.points !== undefined
+                    ? edition.points +
+                      (de
+                        ? edition.points === 1
+                          ? " Punkt"
+                          : " Punkte"
+                        : edition.points === 1
+                          ? " point"
+                          : " points")
+                    : "",
             ]
               .filter(Boolean)
               .join(" ")

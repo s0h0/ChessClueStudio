@@ -160,18 +160,18 @@ export async function insert() {
     [
       "Quick rules",
       "One deck is enough for everyone. Play the cards in order. Shuffle only for replay. Play five rounds with one question per player. Keep solutions hidden until the answer is final.",
-      "Collect printed points for a correct answer. A miss or pass scores zero. Explain missed answers together. Highest total wins. Ties are shared.",
-      "Balanced play: draw each point level once per cycle. Leave out scoring actions.",
+      "Each correct answer earns one point. A miss or pass scores zero. Explain missed answers together. Highest total wins. Ties are shared.",
+      "Bulbs count only as practice stars. Each creative contribution earns one point once. Set the four final tests aside.",
       "Cooperative play: agree on a shared target before starting. Count correct answers once. Reach the target by the final round to win together.",
-      "Optional actions: one per player per cycle. Never replace a scheduled turn or stack doubles. Allow one extra hint by agreement. Challenge only after a miss and before revealing the answer. Bonus turns cannot draw more actions.",
+      "Optional actions in the complete set only. Draw one per player per cycle. Never replace a scheduled turn or stack doubles. Allow one extra hint by agreement. Challenge only after a miss and before revealing the answer. Bonus turns cannot draw more actions.",
     ],
     [
       "Kurzregeln",
       "Ein Deck reicht für alle. Spielt die Karten der Reihe nach. Mischt erst zum Wiederholen. Spielt fünf Runden mit je einer Frage pro Person. Verdeckt die Lösung bis zur Antwort.",
-      "Richtige Antworten bringen die aufgedruckten Punkte. Fehler oder Passen ergeben null Punkte. Besprecht die Lösungen. Die höchste Summe gewinnt, bei Gleichstand gemeinsam.",
-      "Ausgewogen spielen: Jede Punktstufe kommt einmal vor. Keine Aktionen mit Punkteänderung.",
+      "Jede richtige Antwort gibt einen Punkt. Fehler oder Passen ergeben null Punkte. Besprecht die Lösungen. Die höchste Summe gewinnt, bei Gleichstand gemeinsam.",
+      "Glühbirnen zählen nur beim Üben. Eine Fantasieidee gibt einmal 1 Punkt. Legt die vier Testkarten beiseite.",
       "Gemeinsam spielen: Vereinbart vorab ein Punkteziel. Zählt richtige Antworten einmal. Erreicht das Ziel bis zum Ende der letzten Runde.",
-      "Optional eine Aktion pro Person und Durchgang. Kein Zug entfällt. Keine mehrfachen Verdopplungen. Zusatztipps nach Absprache. Eine Herausforderung gilt nach einem Fehler vor dem Aufdecken. Keine neue Aktion im Extrazug.",
+      "Nur im Komplettset gibt es optionale Aktionen. Zieht eine pro Person und Durchgang. Kein Zug entfällt. Keine mehrfachen Verdopplungen. Zusatztipps nach Absprache. Eine Herausforderung gilt nach einem Fehler vor dem Aufdecken. Keine neue Aktion im Extrazug.",
     ],
   ];
   pages.forEach(([title, ...body], i) => {

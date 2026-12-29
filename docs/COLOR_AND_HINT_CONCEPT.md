@@ -1,6 +1,14 @@
 # Semantic coloring and progressive hints
 Status: proposed; legacy semantics not yet fully inventoried.
 Legacy evidence: ChessClueCards/ChessQuizCardGenerator/ClientApp/src/js/chessCustom.js implements highlightSquare(square,colorbg,colorBorder) and draw_arrow(squareStart,squareEnd,color,sizeArrow,sizeLine). This confirms configurable backgrounds, borders and arrows, not their pedagogical meanings.
+## Wertung der Mini-Decks
+
+**Ein Punkt pro richtiger Antwort.** In allen zehn Mini-Decks zählt jede vollständig richtige Antwort im Wettkampf genau 1 Punkt. Falsch oder gepasst gibt 0 Punkte. Auch bei mehreren Zielen oder Paaren zählt die ganze Karte einmal. Eine erzählte oder gezeichnete Fantasieidee bringt einmalig 1 Punkt. Bei gleich vielen vollständigen Runden entscheidet die Zahl der richtigen Antworten einschließlich der Fantasiepunkte. Bei Gleichstand teilen sich die Spielenden den Sieg.
+
+**Getrennt üben.** Jede goldene Glühbirne steht für einen Übungsstern. Wer die Übung selbstständig löst, trägt ihre Sterne einmal ein. Sie verändern weder die Spielpunkte noch den Gleichstand. Die Glühbirnen zeigen auch keine Schwierigkeit. Die Regel- und Geschichtenkarte zählen nie. Die letzten vier Karten ergeben ausschließlich Testtreffer. Legt sie vor der Partie beiseite. Spielt den Wettkampf ohne punktverändernde Aktionen. Nur das Komplettset bietet zusätzlich eine freiwillige Aktionsvariante.
+
+Zeigt auf den Spielkarten die gleiche Zahl Glühbirnen vorn und hinten. Alle vier Abschlusskarten tragen auf beiden Seiten das Zeichen TEST. Nennt sie auch im Vorlesetext Übungssterne. Prüft mit Karten verschiedener Sternzahlen, dass eine richtige Antwort stets genau einen Spielpunkt ergibt. In der freien Wiederholung bleiben Merkspruch und Bildhinweise verdeckt. [Beispiel aus Deck 05](reviews/deck-05.md)
+
 ## Inventory gate
 Read original master CSV, text markup, templates, styles and rendering code privately. Map actual color values, text spans, squares, arrows, question/answer rows, hint stages and exceptions to semantic roles. Preserve original behavior until reviewed; flag ambiguous mappings. Do not publish confidential examples or data.
 ## Verbindliche Regeln für Mini-Decks

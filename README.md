@@ -1,5 +1,10 @@
 # ChessClue Studio
 
+## Wettkampf und Üben
+
+In den [zehn Mini-Decks](docs/mini-decks/README.md) zählt jede richtige Antwort im Wettkampf einen Punkt. Glühbirnen zeigen Übungssterne. [Regelkarte](public/ChessClue-Regelkarte-A6.pdf) · [Deck 05](public/Deck-05.pdf)
+
+
 [Demo-Shop](https://s0h0.github.io/ChessClueStudio/#kaufen) · [Business Case](docs/BUSINESS_CASE.md)
 
 Browser-based authoring for printable chess cards. Open the [Suite](https://s0h0.github.io/ChessClueStudio/), [Card Studio](https://s0h0.github.io/ChessClueStudio/#studio) or [Release Journey](https://s0h0.github.io/ChessClueStudio/journey/). Use only synthetic exercises on a public demonstration computer.

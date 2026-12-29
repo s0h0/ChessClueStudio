@@ -29,6 +29,10 @@ export default function CardSets({ actions }: { actions: string[][] }) {
         Originalgröße und wendet an der langen Kante. Die Fantasiekarte liegt
         mitten im Spielstapel. Erzähle oder zeichne deine Idee für einen Punkt.
       </p>
+      <p>
+        <b>Wettkampf</b> · Jede richtige Antwort gibt 1 Punkt. Falsch oder gepasst? 0 Punkte.
+        Die goldenen Glühbirnen zählen nur beim Üben. Jede steht für einen Übungsstern.
+      </p>
       <section className="sets-package">
         <DeckProduct />
         <div>

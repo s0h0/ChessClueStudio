@@ -372,7 +372,12 @@ export function Diagram({
                 strokeWidth=".038"
                 strokeLinejoin="round"
               >
-                {m.token === "star" ? (
+                {m.token === "disc" ? (
+                  <g fill="#efa438" stroke="#49283f">
+                    <rect x="-.29" y="-.27" width=".58" height=".58" rx=".08" />
+                    <path d="M-.2 -.12H.2M-.2 .03H.2M-.2 .18H.2" />
+                  </g>
+                ) : m.token === "star" ? (
                   <path
                     fill="#ffce34"
                     stroke="#632b32"

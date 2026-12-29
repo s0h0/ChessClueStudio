@@ -153,7 +153,7 @@ const steps = [
   ],
   [
     "Auflösen",
-    "Dreht die Karte zum Häkchen um und lest die Erklärung. Wer richtig liegt, behält die Karte. Jede Glühbirne zählt einen Punkt. Fehler oder Passen bringen null Punkte. Legt diese Karten zum Üben beiseite.",
+    "Dreht die Karte zum Häkchen um und lest die Erklärung. Wer richtig liegt, behält die Karte. Jede richtige Antwort zählt 1 Punkt, eine eigene Fantasieidee ebenfalls. Bei einem Fehler oder beim Passen gibt es 0 Punkte. Die Glühbirnen zählen nur beim Üben.",
   ],
   [
     "Auswerten",
@@ -163,7 +163,7 @@ const steps = [
 const actions = [
   [
     "Doppelte Punkte",
-    "Verdopple die nächste richtige Antwort auf eine eigene Frage einmal. Das gilt auch für eine Zusatzfrage, aber nie für eine Herausforderung. Aus drei Punkten werden sechs. Zwei Verdopplungen lassen sich nicht kombinieren.",
+    "Verdopple die nächste richtige Antwort auf eine eigene Frage einmal. Das gilt auch für eine Zusatzfrage, aber nie für eine Herausforderung. Aus einem Punkt werden zwei. Fantasieideen zählen immer nur einmal. Zwei Verdopplungen lassen sich nicht kombinieren.",
   ],
   [
     "Zusatzfrage",
@@ -290,18 +290,18 @@ function Product({ route, embedded }: { route: string; embedded: boolean }) {
                 <h3>Gemeinsam gegen das Punkteziel</h3>
                 <p>
                   Legt vorher ein Ziel fest. Versucht zum Beispiel zu viert in
-                  fünf Runden 40 Punkte zu sammeln. Jede richtige Antwort zählt
-                  für euch alle. Erreicht ihr das Ziel bis zum Ende, gewinnt ihr
-                  gemeinsam.
+                  fünf Runden 15 von 20 möglichen Punkten zu sammeln. Jede
+                  richtige Antwort zählt für euch alle. Erreicht ihr das Ziel
+                  bis zum Ende, gewinnt ihr gemeinsam.
                 </p>
                 <h3>Unterschiedliche Spielstärken</h3>
                 <p>
-                  In der ausgeglichenen Variante sortiert ihr jedes Deck in fünf
-                  Punktestapel. Jede Person löst in fünf Runden je eine Karte
-                  mit einem bis fünf Punkten. Alle können 15 Punkte erreichen.
-                  Lasst Aktionen mit Punktewirkung weg.
+                  Wählt passende Themen und spielt reihum. In fünf vollen Runden
+                  kann jede Person fünf Punkte erreichen. Lasst dafür Aktionen
+                  mit Punktewirkung weg. Beim Üben gibt jede goldene Glühbirne
+                  einmalig einen Übungsstern für die selbst gelöste Karte.
                 </p>
-                <h3>Aktionskarten dazumischen</h3>
+                <h3>Aktionskarten im Komplettset</h3>
                 <p>
                   Optional zieht jede Person zu Beginn jedes Fünf-Runden-Blocks
                   eine Aktion aus einem separaten Stapel. Sie ersetzt keine

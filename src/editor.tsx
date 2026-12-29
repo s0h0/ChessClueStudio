@@ -3,6 +3,7 @@ import { CardFeedback } from "./feedback";
 import { Field, BoardTools, ImageField } from "./controls";
 import {
   scene,
+  newEdition,
   effects,
   reviews,
   uid,
@@ -292,7 +293,24 @@ export function Editor({
                   key={k}
                   label={k}
                   value={c[k]}
-                  edit={(v) => change((d) => (d[k] = v))}
+                  edit={(v) =>
+                    change((d) => {
+                      if (
+                        k === "objective" &&
+                        d.kind !== "rules" &&
+                        !d.action &&
+                        (v === "Abschluss" || d.objective === "Abschluss")
+                      ) {
+                        for (const e of d.editions)
+                          if (e.deck.startsWith("mini-")) {
+                            e.points = 1;
+                            if (v === "Abschluss") delete e.practiceStars;
+                            else e.practiceStars = 1;
+                          }
+                      }
+                      d[k] = v;
+                    })
+                  }
                 />
               ))}
               <div className="row">
@@ -326,13 +344,9 @@ export function Editor({
                       change((a) =>
                         i >= 0
                           ? a.editions.splice(i, 1)
-                          : a.editions.push({
-                              deck: d.id,
-                              level: 1,
-                              ...(c.action || c.kind === "rules"
-                                ? {}
-                                : { points: 1 }),
-                            }),
+                          : a.editions.push(
+                              newEdition(d.id, c.kind, c.objective),
+                            ),
                       )
                     }
                   />
@@ -340,12 +354,24 @@ export function Editor({
                 </label>
                 {i >= 0 && !c.action && c.kind !== "rules" && (
                   <div className="row">
-                    {(["level", "points"] as const).map((k) => (
+                    {(
+                      [
+                        "level",
+                        c.editions[i].practiceStars === undefined
+                          ? "points"
+                          : "practiceStars",
+                      ] as const
+                    ).map((k) => (
                       <Field
                         key={k}
-                        label={"Deck " + k}
+                        label={
+                          k === "practiceStars" ? "Übungssterne" : "Deck " + k
+                        }
                         options={
-                          c.kind === "creative" && k === "points"
+                          (c.kind === "creative" ||
+                            (d.id.startsWith("mini-") &&
+                              c.objective === "Abschluss")) &&
+                          k !== "level"
                             ? [1]
                             : ratings
                         }

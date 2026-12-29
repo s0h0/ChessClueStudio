@@ -27,8 +27,8 @@ export function Practice() {
       : scores.length;
   const turn = turns[index];
   const card = deck.cards.find((c) => c.id === turn.id)!;
-  const value = card.editions.find((e) => e.deck === "basics")!.points!;
-  const earned = answer === turn.correct ? value : 0;
+  const bulbs = card.editions.find((e) => e.deck === "basics")!.points;
+  const earned = answer === turn.correct ? 1 : 0;
   const back = ["count", "result", "finish"].includes(stage);
   const total = scores.reduce((a, b) => a + b, 0);
   function go(next: Stage) {
@@ -52,7 +52,7 @@ export function Practice() {
       ? "Richtig! Du behältst die Karte."
       : "Lege die Karte zum Üben beiseite.",
     result: points(earned) + " für diese Karte",
-    finish: total + " von 3 Punkten",
+    finish: total + " von " + turns.length + " Punkten",
   };
   return (
     <section id="proberunde" aria-label="Interaktive Kartenanleitung">
@@ -61,7 +61,9 @@ export function Practice() {
         role="img"
         aria-label={
           back
-            ? points(value)
+            ? bulbs === 1
+              ? "Eine Glühbirne"
+              : bulbs + " Glühbirnen"
             : index === 0
               ? "Brett mit einem weißen Springer auf der vierten Linie und vierten Reihe"
               : "Frage mit vier Antworten"
@@ -149,9 +151,7 @@ export function Practice() {
             <div role="status">
               {retry &&
                 (earned
-                  ? "Jede Glühbirne zählt einen Punkt. Auf dieser Karte sind es " +
-                    points(value) +
-                    "."
+                  ? "Jede richtige Antwort bringt 1 Punkt. Die Glühbirnen zählen nur beim Üben."
                   : "Für Passen oder eine falsche Antwort gibt es keine Punkte.")}
             </div>
           </>
@@ -160,7 +160,7 @@ export function Practice() {
           <>
             <p>
               {earned
-                ? "Jede Glühbirne zählt einen Punkt."
+                ? "Richtig gibt immer 1 Punkt. Die Glühbirnen zeigen die Übungssterne."
                 : "Nur richtige Antworten zählen."}{" "}
               Am Tisch ist jetzt die nächste Person dran. Wenn alle einmal
               regulär dran waren, endet die Runde.

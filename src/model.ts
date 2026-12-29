@@ -26,6 +26,7 @@ export const roles = [
   "neutral",
 ] as const;
 const sq = str.regex(/^[a-h][1-8]$/);
+const storyPlace = z.enum(["moat", "bridge", "gate"]).optional();
 const board = z.strictObject({
   fen: str,
   kind: z.enum(["teaching", "playable"]),
@@ -39,7 +40,7 @@ const board = z.strictObject({
   counting: z.enum(["fields", "steps"]).optional(),
   marks: z.array(
     z.strictObject({
-      token: z.enum(["star", "candy"]).optional(),
+      token: z.enum(["star", "candy", "disc"]).optional(),
       letter: z.enum(["A", "B", "C"]).optional(),
       from: sq,
       to: sq.optional(),
@@ -83,6 +84,7 @@ const illustration = z.discriminatedUnion("type", [
         z.strictObject({
           piece: str.regex(/^[KQRBNP]{1,2}$/),
           caption: local,
+          scene: storyPlace,
         }),
       )
       .min(3)
@@ -151,6 +153,7 @@ const card = z.strictObject({
       level,
       order: z.int().nonnegative().optional(),
       points: level.optional(),
+      practiceStars: z.int().min(1).max(5).optional(),
     }),
   ),
   question: local,
@@ -169,6 +172,7 @@ const card = z.strictObject({
   ),
   front: z.array(board),
   back: z.array(board),
+  scene: storyPlace,
   picture: image.optional(),
   visual: illustration.optional(),
   solutionVisual: illustration.optional(),
@@ -297,6 +301,22 @@ export function scene(fen = "8/8/8/8/8/8/8/8 w - - 0 1"): Board {
     marks: [],
   };
 }
+export function newEdition(
+  deck: string,
+  kind: Card["kind"],
+  objective = "",
+): Card["editions"][number] {
+  const base = { deck, level: 1 };
+  if (kind === "action" || kind === "rules") return base;
+  return {
+    ...base,
+    points: 1,
+    ...(deck.startsWith("mini-") && objective !== "Abschluss"
+      ? { practiceStars: 1 }
+      : {}),
+  };
+}
+
 export function create(kind: Card["kind"], deck = "basics"): Card {
   const action = kind === "action";
   return {
@@ -307,9 +327,7 @@ export function create(kind: Card["kind"], deck = "basics"): Card {
     prerequisites: "",
     difficulty: 1,
     stage: "",
-    editions: [
-      { deck, level: 1, ...(action || kind === "rules" ? {} : { points: 1 }) },
-    ],
+    editions: [newEdition(deck, kind)],
     question: {},
     answer: {},
     explanation: {},
@@ -477,6 +495,14 @@ export function issues(c: Card, p: Project) {
       c.learning)
   )
     fail("Rules cards cannot score or require a response");
+  if (
+    c.editions.some(
+      (e) =>
+        e.practiceStars !== undefined &&
+        (e.points !== 1 || (c.kind === "creative" && e.practiceStars !== 1)),
+    )
+  )
+    fail("Separate practice stars require one game point");
   if (c.kind === "creative") {
     if (c.editions.some((e) => e.points !== 1))
       fail("Creative cards award one point");

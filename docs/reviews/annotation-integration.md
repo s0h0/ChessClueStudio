@@ -1,6 +1,6 @@
 # #38 · Abnahme von Diagrammen und Hinweisen
 
-Ausgangspunkt ist der Stand 50947fa. [Zeichenschlüssel und Prüfbeispiele](../COLOR_AND_HINT_CONCEPT.md) · [erster Migrationsnachweis](semantic-annotations.md)
+Ausgangspunkt ist der Stand 50947fa. Die Änderungen aus #72 und #70 wurden bis 74bb551 integriert. [Zeichenschlüssel und Prüfbeispiele](../COLOR_AND_HINT_CONCEPT.md) · [erster Migrationsnachweis](semantic-annotations.md)
 
 ## 1 · Inventar und Migration
 
@@ -14,11 +14,12 @@ Mit Node 24 prüft `node scripts/check-annotations.ts` sechs getrennte Bestände
 | Quiz | 13 | 29 | 0 | 0 |
 | Studio-Beispiele | 11 | 3 | 0 | 0 |
 | Übungspool | 550 | 20 | 0 | 0 |
-| Freigegebener Prototyp, lokal | 209 | 808 | 0 | 0 |
+| Erster Prototyp fd66f48544ab, lokal | 209 | 808 | 0 | 0 |
+| Korrigierter Prototyp 9f1df103a624, lokal | 209 | 807 | 0 | 0 |
 
 Beim lokalen Vault werden die authentifizierten Originalkarten mit dem geladenen Projekt verglichen. Ein zweiter Vergleich prüft das erneute Einlesen nach der JSON-Ausgabe. IDs, Stellungen, Orientierung, Reihenfolge, Anfangs- und Endfelder, Form, Rolle, Stufe und fünf Transparenzangaben blieben erhalten. Die Konsole enthält für Vault-Prüfungen nur Summen und Fehlerkategorien. Die Quelldatei bleibt unverändert.
 
-Die deutsche Fassung benötigt einen Tipp und eine Optionsbeschriftung. Die Karten sind im Studio unter den redaktionellen Warnungen der jeweiligen Druckauswahl auffindbar. Die fachliche Freigabe und ein physischer Probedruck bleiben gesonderte Schritte.
+Die ältere deutsche Fassung benötigt einen Tipp und eine Optionsbeschriftung. Die Korrektur aus #72 enthält bereits 807 Markierungen vor dem Laden. Alle 807 bleiben erhalten, beide Textwarnungen entfallen. Die automatische Öffnung, die Auswahl aller 209 Kartennummern und der Wechsel von 209 zurück zu 1 wurden mit der neuen Ausgabe geprüft. Die fachliche Freigabe und ein physischer Probedruck bleiben gesonderte Schritte.
 
 ## 2 · Stufen, Text und Bedienung
 
@@ -30,6 +31,8 @@ Der Browserfall wählt absichtlich Black und prüft die korrekte Antwort White s
 
 `npm run test:annotations` verbindet Katalogscan, Komponententests und Browserbeispiele. Der Chromium-Fall führt dieselben Referenzstellungen über die reguläre Vorschau, die Exportprüfung und den PDF-Download. Poppler rastert vier Druckseiten. d5 muss auf beiden Seiten markiert sein. Der Pfeil e2–e4 und der zurückgehaltene Tipp erscheinen jeweils nur auf der Rückseite. Die separate Diagrammprüfung kontrolliert zusätzlich Pfeilspitzen, gegenläufige Pfeile und Graustufenkontrast. `npm run test:print` ergänzt Einzelkarten und Duplexbögen.
 
+Beim Vergleich mit der Ausgangsversion wurde die Beschreibung der falschen Auswahl korrigiert. Nur der Ausgangskreis trägt den Namen „Kreis“. Alle vier Ergebnisansichten bestehen nach dem Fix. Von den ursprünglichen 21 Bildabweichungen waren 19 pixelgenau auch auf 50947fa reproduzierbar.
+
 ## 4 · Unabhängige Prüfung und Freigabe
 
 - Fachlichkeit: Die Prüfung erfasst auch fehlende Antworten und unübersetzte falsche Optionen. Hinweisringe übernehmen Farbe und Strichmuster aus dem Register. Nachprüfung bestanden.
@@ -37,4 +40,4 @@ Der Browserfall wählt absichtlich Black und prüft die korrekte Antwort White s
 - Bedienung: Die Farbe der Legende ist vom Text getrennt. Der Text bleibt bei hellen benutzerdefinierten Paletten lesbar. Nachprüfung bestanden.
 - Qualität und Sicherheit: Kartennummern aus dem lokalen Vault wurden aus der Konsolenausgabe entfernt. Der Regressionstest und die unabhängige Nachprüfung bestätigen die Korrektur.
 
-Der Produktionsbuild und die gezielten Prüfungen bestanden. Von 662 technischen Vergleichswerten änderte sich nur die Logik. Der Kandidat `48700590c9dbccba389b8f18eeb2b1b406140594ebc4d09ee9b829924677251a` steht zur Prüfung aus. Die Referenzen wurden nicht automatisch aktualisiert.
+Der Produktionsbuild und die gezielten Prüfungen bestanden. Von 662 technischen Vergleichswerten änderte sich nur die Logik. Der Kandidat `fdb361f480d6f3fabe32058b6a9fb7e7b00958f3eb5bcf2dc995701a1b2c18a1` steht zur Prüfung aus. Die Referenzen wurden nicht automatisch aktualisiert.

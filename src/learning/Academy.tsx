@@ -137,7 +137,9 @@ function Lesson({
   function squareLabel(s: string, p: string) {
     const visualIndex =
       b.orientation === "white" ? position(s) : 63 - position(s);
-    const ring = visibleMarks.some((m) => m.from === s && m.shape === "circle");
+    const ring = visibleMarks.some(
+      (m) => m.from === s && m.shape === "circle" && m.role === "focus",
+    );
     const feature = pieces[p.toUpperCase()];
     return [
       b.coordinates && !(test && c.learning!.rule === "coordinate")

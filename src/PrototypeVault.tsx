@@ -4,11 +4,11 @@ import type { Project } from "./model";
 
 // Public demo only. A different snapshot requires a separate release decision.
 const publicDigest =
-  "fd66f48544ab1ec2b022d90fe6d5e8b749bbb5f9d217222f6c8882d6a37d6864";
+  "9f1df103a624b49ccb8c69d38655779a4971f75bf4ed6d588f18bfe6ad156fe0";
 async function openDemo(text: string) {
   const key = await crypto.subtle.importKey(
     "raw",
-    Uint8Array.from(atob("Pw6LUe+DOv7MQSpIVxGUzUqKwW7bMQPj1vlEuQEvklE="), (c) =>
+    Uint8Array.from(atob("S+DlPfacI2Dy1Qs/aTWyzGSYLAXVV2KXCUFLh7PzkQ8="), (c) =>
       c.charCodeAt(0),
     ),
     "AES-GCM",

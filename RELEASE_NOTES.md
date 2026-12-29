@@ -1,5 +1,7 @@
 # Release notes
 
+Die öffentliche Demo enthält 29 korrigierte Basics-Karten. Im Studio unter „Management & Admin“ → „Card design“ stehen alle 209 Karten zum Durchblättern bereit.
+
 Suite und Lernen zeigen denselben Lernpfad mit neun Stationen. Die Startkarte nennt die nächste Aufgabe. KI-Coach und freies Quiz öffnen sich direkt daneben.
 
 #38 · Getrennte Tippanzeige, mehrteilige Lösungswörter und Zeichenschlüssel für Brett und PDF.

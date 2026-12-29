@@ -1,5 +1,7 @@
 # Implementation backlog
 
+[Korrigierte Basics](docs/reviews/public-start.md) · Separate didaktische Freigabe und Druckfreigabe bleiben offen.
+
 [Gemeinsame Lernübersicht](docs/reviews/learning-home.md) · Mobile Bedienung mit Lernenden prüfen.
 
 #38 · [Zeichenschlüssel und lokale Prüfung](docs/reviews/semantic-annotations.md). Offene Übersetzung vor Druck prüfen.

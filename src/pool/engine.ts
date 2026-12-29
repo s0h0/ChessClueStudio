@@ -59,15 +59,22 @@ export function draw(
   previous: Exercise[] = [],
   random = Math.random,
   items = available(theme),
+  preference?: (e: Exercise, slot: number, normalCost: number) => number,
 ) {
   const old = new Set(previous.map((e) => e.family));
-  const candidates = items.map((e) => ({ e, r: random() }));
+  const candidates = items.map((e) => ({
+    e,
+    r: random(),
+  }));
   const chosen: Exercise[] = [];
   const used = new Set<string>(),
     boards = new Set<string>(),
     formats = new Map<string, number>();
-  const cost = ({ e, r }: (typeof candidates)[number]) =>
-    Number(old.has(e.family)) * 100 + (formats.get(e.format) ?? 0) + r;
+  const cost = ({ e, r }: (typeof candidates)[number]) => {
+    const normal =
+      Number(old.has(e.family)) * 100 + (formats.get(e.format) ?? 0) + r;
+    return preference ? preference(e, chosen.length, normal) : normal;
+  };
   for (let i = 0; i < count; i++) {
     let best = Infinity,
       pick: Exercise | undefined;

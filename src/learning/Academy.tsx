@@ -275,16 +275,21 @@ function Lesson({
     </div>
   );
 }
+import { Overview } from "./Overview";
+import { cardMemory } from "../pool/recall";
+import { soloMemory } from "../solo";
 import { Practice } from "../pool/Player";
 export function Academy({
+  embedded,
   train,
   mapRequest,
 }: {
+  embedded: boolean;
   train: boolean;
   mapRequest: number;
 }) {
   const clearFeedback = useClearFeedback();
-  const [poolOpen, openPool] = useState(false);
+  const [poolOpen, openPool] = useState<false | "free" | "review">(false);
   useEffect(() => openPool(false), [train, mapRequest]);
   const [lang, setLang] = useState<Lang>("de");
   const t = (de: string, en: string) => (lang === "de" ? de : en);
@@ -430,10 +435,15 @@ export function Academy({
             {t("Inhalte werden geprüft.", "Lessons under review.")}
           </p>
         ) : train && poolOpen ? (
-          <Practice training lang={lang} close={() => openPool(false)} />
+          <Practice
+            training
+            review={poolOpen === "review"}
+            lang={lang}
+            close={() => openPool(false)}
+          />
         ) : active < 0 ? (
           <>
-            <section className="sky">
+            <section className={train ? "sky training-sky" : "sky"}>
               <div>
                 <small>ChessClue Academy · Beta</small>
                 <h1>
@@ -444,8 +454,8 @@ export function Academy({
                 <p>
                   {train
                     ? t(
-                        "Übe ohne Prüfung. Beginne mit den Aufgaben, bei denen du Hilfe brauchtest.",
-                        "Practise without a test. Start with tasks where you needed help.",
+                        "Fehler kommen früher wieder. Sichere Karten siehst du seltener.",
+                        "Missed cards come back sooner. Correct cards appear less often.",
                       )
                     : t(
                         "Vom ersten Feld bis zu allen sechs Figuren. In deinem Tempo.",
@@ -466,9 +476,14 @@ export function Academy({
               <img src={unicorn} alt="" />
             </section>
             {train && (
-              <button className="cta" onClick={() => openPool(true)}>
-                {t("Freies Üben · Alle Themen", "Free practice · All topics")}
-              </button>
+              <Overview
+                lang={lang}
+                embedded={embedded}
+                open={(review) => {
+                  openPool(review ? "review" : "free");
+                  window.scrollTo(0, 0);
+                }}
+              />
             )}
             <div className="islands">
               {groups.map(([module, de, en], i) => {
@@ -553,6 +568,26 @@ export function Academy({
                   "Progress stays in this browser. Each new task solved without hints earns 5 XP. Pass a checkpoint for a star.",
                 )}
             </p>
+            {train && (
+              <button
+                onClick={() => {
+                  if (
+                    confirm(
+                      t(
+                        "Ergebnisse für freies Üben, Entdeckerrunden und Einzelspiel in diesem Browser löschen?",
+                        "Clear free practice, discovery and solo results in this browser?",
+                      ),
+                    )
+                  ) {
+                    cardMemory.clear();
+                    soloMemory.clear();
+                    bump((x) => x + 1);
+                  }
+                }}
+              >
+                {t("Kartenverlauf löschen", "Clear card history")}
+              </button>
+            )}
             <button
               onClick={() => {
                 if (

@@ -281,3 +281,7 @@ Studio automatically retrieves the latest deployed encrypted prototype when avai
 
 ## Development prototype
 Studio can import legacy Text cards as bilingual knowledge drafts. D0 identifies unrated records. Review is required before approval. Prototype updates use the designated development source and keep the unlock key off the site.
+
+## Card packaging and quick-rules examples · 2026-12-29
+
+Added the requested product-family image and single-sided German core-game rules card under [design examples](design/examples/card-packaging-2026-12-29/README.md), using the original ChessClue logo as the reference. These are archived visual examples; the shop, game rules implementation and learning data are unchanged. Manufacturing specifications and physical proof remain pending.

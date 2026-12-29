@@ -314,6 +314,27 @@ it("keeps all 32 Deck 02 exercises answerable and shows the solved position", ()
     if (i >= 28) expect(c.visible).toBe(0);
   }
   const rows = (n: number) => deck[n - 1].back[0].fen.split(" ")[0].split("/");
+  // First encounters need an actionable clue, even within a familiar topic.
+  for (const n of [
+    1, 2, 3, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24,
+    27, 28,
+  ]) {
+    const card = deck[n - 1];
+    expect(
+      card.hints.slice(0, card.visible).map((h) => h.de),
+      card.id,
+    ).toEqual([expect.stringMatching(/\S/)]);
+  }
+  // 19 of 34 is exercise 17 after the rules and imagination inserts.
+  expect(deck[16].editions[0].order).toBe(18);
+  expect(rows(17).join("/")).toBe("8/pppppppp/8/8/8/8/PPPPPPPP/R6R");
+  for (const n of [14, 16, 17, 18, 19, 20, 21, 22, 24]) {
+    const previous = n === 24 ? 22 : n - 1;
+    expect(deck[n - 1].front[0].fen, deck[n - 1].id).toBe(
+      deck[previous - 1].back[0].fen,
+    );
+  }
+  expect(rows(24).join("/")).toBe(new Chess().fen().split(" ")[0]);
   expect(rows(10).slice(3, 5)).toEqual(["1kqrbnp1", "1KQRBNP1"]);
   expect(rows(11)[7]).toBe("RN4NR");
   expect(rows(15)[6]).toBe("PPPPPPPP");

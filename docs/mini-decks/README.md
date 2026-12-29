@@ -56,7 +56,7 @@ Formen · Schau, Zeige, Zähle, Lege, Mach vor, Fehlerjagd, Partner, Spur, Vergl
 
 Ich erkenne alle sechs Figurenarten und baue die Startstellung auf.
 
-[Druckmuster mit A6-Regelkarte](../../public/Deck-02.pdf) · Bei Aufgabe 10 stehen sechs Figurenpaare übereinander. Aufgabe 11 zeigt die zwei Springer und zwei Türme von Weiß. Bei Aufgabe 23 vergleichst du zwei Bretter. Alle 32 Lösungen sind bebildert.
+[Druckmuster mit A6-Regelkarte](../../public/Deck-02.pdf) · Bei Aufgabe 10 stehen sechs Figurenpaare übereinander. Aufgabe 11 zeigt die zwei Springer und zwei Türme von Weiß. Bei Aufgabe 23 vergleichst du zwei Bretter. Alle 32 Lösungen sind bebildert. 23 Übungen geben einen sichtbaren Tipp. Beim ersten Abfragen eines Merkmals oder Startplatzes lenkt er den Blick auf die entscheidende Stelle. Auf Karte 19 von 34 stehen beide Bauernreihen. Auf der Rückseite kommen die weißen Türme hinzu. Die fünf Wiederholungen und die vier Testaufgaben bleiben ohne Tipp.
 
 32 Aufgaben + 1 Fantasiekarte · 37 Karten · 82 Übungssterne
 

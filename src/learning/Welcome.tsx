@@ -1,71 +1,247 @@
-import { resumeIndex } from "./resume";
-import { adventures, nextPath, readPaths } from "./adventures";
 import { useState } from "react";
-import { local } from "./mastery";
-import { byId, missions } from "./catalogue";
+import {
+  ArrowRight,
+  Bot,
+  Check,
+  Lock,
+  MapPinned,
+  Shapes,
+  Star,
+  Flag,
+  Trophy,
+} from "lucide-react";
+import unicorn from "../assets/unicorn.png";
+import { groups, missions } from "./catalogue";
+import { adventures } from "./adventures";
+import { type Attempt, plan } from "./mastery";
 import { getSetting, storeSetting, learningStats } from "./profile";
-export function Welcome() {
+import type { Lang } from "../pool/catalogue";
+
+export function Welcome({
+  lang,
+  embedded,
+  history,
+  stats,
+  next,
+  pathStep,
+  resume,
+  proceed,
+  begin,
+  quiz,
+  choosePath,
+}: {
+  lang: Lang;
+  embedded: boolean;
+  history: Attempt[];
+  stats: ReturnType<typeof learningStats>;
+  next: number;
+  pathStep: number;
+  resume?: number;
+  proceed: () => void;
+  begin: (index: number) => void;
+  quiz: () => void;
+  choosePath: (index: number) => void;
+}) {
   const [name, set] = useState(() => getSetting("nickname"));
-  const [history] = useState(() => {
-    try {
-      return local.read();
-    } catch {
-      return [];
-    }
-  });
-  const stats = learningStats(history);
-  const active = resumeIndex(history);
-  const next = stats.done === missions.length ? nextPath(readPaths()) : -1;
+  const t = (de: string, en: string) => (lang === "de" ? de : en);
+  const first = missions[resume ?? stats.next];
+  const finished = stats.done === missions.length && next < 0;
+  const current = finished ? groups.length : next >= 0 ? next + 2 : first.group;
+  const stage = finished
+    ? { index: 0, total: 0 }
+    : next >= 0
+      ? { index: pathStep, total: adventures[next].tasks.length }
+      : plan(first, history);
+  const title = finished
+    ? t("Alle Abenteuer geschafft!", "All adventures complete!")
+    : next >= 0
+      ? t(groups[current][1], groups[current][2])
+      : first.title[lang];
+  const progress = finished
+    ? t(
+        "Wähle ein Abenteuer zum Wiederholen.",
+        "Choose an adventure to replay.",
+      )
+    : t("Aufgabe ", "Task ") + (stage.index + 1) + " / " + stage.total;
+  const fresh = resume === undefined && !history.length && current === 0;
+  function enter(i: number) {
+    if (i > current) return;
+    if (i === current) proceed();
+    else if (i >= 2) choosePath(i - 2);
+    else begin(missions.findIndex((m) => m.group === i));
+    window.scrollTo(0, 0);
+  }
   return (
-    <div className="clueWelcome">
-      <p>
-        Hallo{name ? ", " + name : ""}! Ich bin Clue.{" "}
-        {history.length
-          ? "Willkommen zurück."
-          : "Lass uns das Brett entdecken."}
-      </p>
-      <strong>
-        {active !== undefined
-          ? missions[active].title.de
-          : next >= 0
-            ? adventures[next].group[1]
-            : stats.retry
-              ? "Wiederholen · " +
-                missions.find((m) => m.id === byId.get(stats.retry!)?.objective)
-                  ?.title.de
-              : missions[stats.next].title.de}
-      </strong>
-      <p>
-        {stats.done === missions.length
-          ? next < 0
-            ? "9 / 9 Abenteuer"
-            : 2 + next + " / 9 Abenteuer"
-          : stats.done + " / " + missions.length + " Sterne"}{" "}
-        · {stats.xp} XP
-      </p>
-      {stats.done === missions.length && next < 0 && (
-        <p>
-          Alle Abenteuer geschafft! <a href="#spielen">Card Battle online</a>
-        </p>
-      )}
-      <a href="#learn/start">
-        {next >= 0 || active !== undefined
-          ? "Weiterlernen"
-          : stats.retry
-            ? "Fehler wiederholen"
-            : stats.done === missions.length
-              ? "Wissen festigen"
-              : history.length
-                ? "Weiterlernen"
-                : "Erste Mission starten"}{" "}
-        →
-      </a>
-      <details>
-        <summary>Spitzname auf diesem Gerät</summary>
+    <div className="learning-home suite-start">
+      <section className="sky trail-hero welcome">
+        <div className="trail-intro">
+          <small>ChessClue Academy · Beta</small>
+          <h1>{t("Dein Lernpfad", "Your learning path")}</h1>
+          <p>
+            {name && t("Hallo, ", "Hello, ")}
+            {name && name + "! "}
+            {finished
+              ? title
+              : fresh
+                ? t(
+                    "Bereit für dein erstes Abenteuer?",
+                    "Ready for your first adventure?",
+                  )
+                : t(
+                    "Möchtest du hier weitermachen?",
+                    "Continue where you left off?",
+                  )}
+          </p>
+          <div className="trail-score">
+            <Flag aria-hidden="true" size={16} />
+            {current} / 9 {t("geschafft", "complete")}
+            <Star aria-hidden="true" size={16} fill="currentColor" />
+            {stats.xp} XP
+          </div>
+        </div>
+        <svg
+          className="trail-land"
+          aria-hidden="true"
+          viewBox="0 0 640 220"
+          preserveAspectRatio="xMaxYMax slice"
+        >
+          <circle cx="479" cy="111" r="95" fill="#ffe5ab" />
+          <path
+            fill="#9678e1"
+            d="M0 220L144 170L230 193L351 80L430 157L514 112L640 169V220Z"
+          />
+          <path
+            fill="#eee7ff"
+            d="M301 127L351 80L391 119L355 106L342 121L331 114Z"
+          />
+          <path
+            fill="#6643b4"
+            d="M0 220Q136 190 259 200T457 165T640 177V220Z"
+          />
+          <path
+            fill="#392176"
+            d="M0 220Q250 204 354 183T570 189L640 146V220Z"
+          />
+          <path
+            fill="#352063"
+            d="M545 182V85h-6V67h9v8h8v-8h9v8h8v-8h9v18h-6v26h18V94h-6V78h8v6h7v-6h8v6h7v-6h8v16h-5v84Z"
+          />
+          <path
+            fill="#ffdb85"
+            d="M556 96h7v12h-7zm46 14h6v10h-6zM560 65V34l28 8-24 9v14Z"
+          />
+          <path
+            fill="#fff3cd"
+            d="M242 43l3 9 9 3-9 3-3 9-3-9-9-3 9-3zm84-30 2 6 6 2-6 2-2 6-2-6-6-2 6-2zm281 23 2 6 6 2-6 2-2 6-2-6-6-2 6-2z"
+          />
+        </svg>
+        <img className="clue-badge" src={unicorn} alt="" />
+      </section>
+      <div className="trail-actions">
+        <div className="clueWelcome">
+          <button className="trail-go" onClick={() => enter(current)}>
+            <MapPinned />
+            <span>
+              <b>
+                {finished
+                  ? t("Lernpfad wiederholen", "Replay trail")
+                  : fresh
+                    ? t("Lernpfad starten", "Start learning")
+                    : t("Lernpfad fortsetzen", "Continue learning")}
+              </b>
+              <span>{finished ? t("Abenteuer 1", "Adventure 1") : title}</span>
+              <em>{progress}</em>
+            </span>
+            <ArrowRight />
+          </button>
+        </div>
+        <a href={embedded ? "#coach" : "../#coach"}>
+          <Bot />
+          <span>
+            <b>{t("KI-Coach starten", "Start AI coach")}</b>
+            <span>
+              {t(
+                "Spiele mit Clue und besprich deine Züge.",
+                "Play with Clue and explore your moves.",
+              )}
+            </span>
+          </span>
+          <ArrowRight />
+        </a>
+        <button onClick={quiz}>
+          <Shapes />
+          <span>
+            <b>{t("Freies Quiz", "Free quiz")}</b>
+            <span>
+              {t(
+                "Wähle ein Thema und löse 5 oder 10 Karten.",
+                "Choose a topic and solve 5 or 10 cards.",
+              )}
+            </span>
+          </span>
+          <ArrowRight />
+        </button>
+      </div>
+      <section
+        className="trail-map"
+        aria-label={t("Abenteuerkarte", "Adventure map")}
+      >
+        <div className="trail-heading">
+          <h2>{t("Deine Abenteuer", "Your adventures")}</h2>
+          <span>
+            {finished
+              ? t("Alle abgeschlossen", "All complete")
+              : t("Du bist bei ", "You are at ") + (current + 1) + " / 9"}
+          </span>
+        </div>
+        <ol>
+          {groups.map(([, de, en], i) => {
+            const locked = i > current,
+              done = i < current;
+            const label = done
+              ? t("Geschafft", "Complete")
+              : t("Gesperrt", "Locked");
+            return (
+              <li
+                key={de}
+                className={done ? "done" : locked ? "locked" : "here"}
+              >
+                <button
+                  disabled={locked}
+                  aria-current={i === current ? "step" : undefined}
+                  aria-label={
+                    i === current
+                      ? undefined
+                      : i + 1 + ". " + t(de, en) + " · " + label
+                  }
+                  onClick={() => enter(i)}
+                >
+                  <span>
+                    {done ? (
+                      <Check size={20} />
+                    ) : locked ? (
+                      <Lock size={15} />
+                    ) : i === 8 ? (
+                      <Trophy size={18} />
+                    ) : (
+                      i + 1
+                    )}
+                  </span>
+                  <b>{t(de, en)}</b>
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+      <details className="trail-name">
+        <summary>
+          {t("Spitzname auf diesem Gerät", "Nickname on this device")}
+        </summary>
         <input
-          aria-label="Spitzname"
-          value={name}
+          aria-label={t("Spitzname", "Nickname")}
           maxLength={24}
+          value={name}
           onChange={(e) => {
             set(e.target.value);
             storeSetting("nickname", e.target.value);

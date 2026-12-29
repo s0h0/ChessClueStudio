@@ -5,6 +5,7 @@
 - All six existing offers now use coordinated ChessClue product scenes, including Advanced Cards, Book and three digital services. Responsive WebP exports keep complete compositions visible on mobile and desktop.
 - Captions distinguish packaging/book drafts and illustrative service concepts. Catalogue prices, non-orderable preview behavior and existing learning data are preserved.
 - [Asset provenance and release checks](docs/reviews/shop-product-scenes.md).
+Suite und Lernen zeigen denselben Lernpfad mit neun Stationen. Die Startkarte nennt die nächste Aufgabe. KI-Coach und freies Quiz öffnen sich direkt daneben.
 
 #38 · Getrennte Tippanzeige, mehrteilige Lösungswörter und Zeichenschlüssel für Brett und PDF.
 

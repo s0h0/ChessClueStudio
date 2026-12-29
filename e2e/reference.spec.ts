@@ -75,7 +75,7 @@ for (const [width, height] of sizes) {
         if (state === "menu")
           await expect(page.locator("#sections")).toBeVisible();
         if (state === "return")
-          await expect(page.getByText(/Weiterlernen/).first()).toBeVisible();
+          await expect(page.getByText(/Lernpfad fortsetzen/).first()).toBeVisible();
         if (state === "online")
           await expect(
             page.getByRole("button", { name: "An einem Gerät" }),

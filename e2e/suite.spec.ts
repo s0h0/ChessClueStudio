@@ -1,10 +1,11 @@
 import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
 test("Public Suite, collapsed management, illustrated practice and PDF", async ({
   page,
 }) => {
   await page.goto("/");
   await expect(
-    page.getByRole("heading", { name: "ChessClue Suite" }),
+    page.getByRole("heading", { name: "Dein Lernpfad" }),
   ).toBeVisible();
   await expect(page.locator(".management button").first()).toBeHidden();
   await expect(page.locator(".suite-admin a").first()).toBeHidden();
@@ -52,4 +53,41 @@ test("Card Studio returns from design to catalogue via Suite", async ({
   await page.locator(".suite-admin summary").click();
   await page.locator(".suite-admin [href='#studio']").click();
   await expect(page.getByLabel("Search cards")).toBeVisible();
+});
+test("Suite and Lernen share the current lesson and all three actions", async ({
+  page,
+}) => {
+  await page.goto("/#suite");
+  const map = page.locator(".trail-map");
+  await expect(map.locator("button")).toHaveCount(9);
+  await expect(map.locator("button:disabled")).toHaveCount(8);
+  await expect(map.locator("[aria-current=step]")).toContainText(
+    "Das Brett erkunden",
+  );
+  await expect(map.locator("[aria-current=step]")).toHaveAccessibleName(
+    /1\s*Das Brett erkunden/,
+  );
+  const audit = await new AxeBuilder({ page })
+    .withRules(["label-content-name-mismatch"])
+    .analyze();
+  expect(audit.violations).toEqual([]);
+  await page.getByText("Freies Quiz", { exact: true }).click();
+  await page
+    .locator(".pool-panel")
+    .getByText(/Schließen/)
+    .click();
+  await page.locator(".trail-go").click();
+  await page.getByText("Weiter", { exact: true }).click();
+  await expect(page.locator('[data-square="a8"]')).toBeVisible();
+  await page.locator(".suite-home").click();
+  await expect(page.locator(".trail-go")).toContainText("Aufgabe 2 / 11");
+  await page.goto("/#learn");
+  await expect(page.locator(".trail-hero")).toContainText(
+    "Möchtest du hier weitermachen?",
+  );
+  await page.getByText("Lernpfad fortsetzen").click();
+  await expect(page.locator('[data-square="a8"]')).toBeVisible();
+  await page.locator(".suite-home").click();
+  await page.getByText("KI-Coach starten").click();
+  await expect(page.locator("iframe.studio-coach")).toBeVisible();
 });

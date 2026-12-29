@@ -370,11 +370,13 @@ function Routes({
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [route]);
-  return route === "#learn" ||
+  return (embedded && (route === "" || route === "#suite")) ||
+    route === "#learn" ||
     route === "#learn/start" ||
     route === "#train" ? (
     <Suspense fallback={<p role="status">ChessClue Academy …</p>}>
       <Academy
+        key={route === "#suite" || !route ? "home" : "academy"}
         embedded={embedded}
         train={route === "#train"}
         mapRequest={mapRequest}

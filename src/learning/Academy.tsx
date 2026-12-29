@@ -1,5 +1,7 @@
 import { rememberStep, forgetStep, resumeIndex } from "./resume";
 import { pool } from "../pool/catalogue";
+import { FirstMove } from "./FirstMove";
+import { Welcome } from "./Welcome";
 import { Lab } from "./Lab";
 import { getSetting, storeSetting, learningStats, cue, today } from "./profile";
 import { CardText } from "../pool/CardText";
@@ -16,6 +18,7 @@ import {
   BookOpen,
   Gamepad2,
   Dumbbell,
+  ShoppingBag,
   Trophy,
 } from "lucide-react";
 import unicorn from "../assets/unicorn.png";
@@ -46,7 +49,13 @@ import {
 } from "./mastery";
 
 import { Adventure, AdventureMap } from "./Adventure";
-import { adventures, nextPath, clearPaths, readPaths } from "./adventures";
+import {
+  advance,
+  adventures,
+  pathKey,
+  clearPaths,
+  readPaths,
+} from "./adventures";
 const valid = audit(academy, "academy", missions).ready;
 type Lang = "de" | "en";
 const labels: Record<string, [string, string]> = {
@@ -380,8 +389,14 @@ export function Academy({
     };
   }, []);
   const [path, choosePath] = useState(-1);
+  const log = !train && completed === missions.length ? readPaths() : [];
+  const paths = log.length ? adventures.map((p) => advance(p, log)) : [];
   const next =
-    !train && completed === missions.length ? nextPath(readPaths()) : -1;
+    !train && completed === missions.length
+      ? paths.length
+        ? paths.findIndex((p) => !p.complete)
+        : 0
+      : -1;
   const [lab, openLab] = useState(false);
   const [quick, quickSet] = useState(false);
   const [launch] = useState(() => location.hash === "#learn/start");
@@ -407,8 +422,7 @@ export function Academy({
     if (train) begin(resume ?? stats.next, true);
     else if (next >= 0) choosePath(next);
     else if (resume !== undefined) begin(resume, false);
-    else if (stats.retry) extra(stats.retry);
-    else if (completed === missions.length) begin(stats.next, true);
+    else if (completed === missions.length) begin(0, true);
     else begin(stats.next, false);
   }
   useEffect(() => {
@@ -433,6 +447,7 @@ export function Academy({
     t("Figurenprofi", "Piece expert"),
   ];
   function map() {
+    openPool(false);
     choosePath(-1);
     show(undefined);
     quickSet(false);
@@ -445,6 +460,11 @@ export function Academy({
       set(local.read());
       ready(true);
       const sync = (e: StorageEvent) => {
+        if (e.key === pathKey) {
+          map();
+          bump((x) => x + 1);
+          return;
+        }
         if (e.key === progressKey || e.key === null) {
           try {
             set(local.read());
@@ -610,64 +630,59 @@ export function Academy({
           />
         ) : active < 0 ? (
           <>
-            <section className={train ? "sky training-sky" : "sky"}>
-              <div>
-                <small>ChessClue Academy · Beta</small>
-                <h1>
-                  {train
-                    ? t("Dein Trainingsplatz", "Your training ground")
-                    : t("Dein Schachpfad", "Your chess trail")}
-                </h1>
-                <p>
-                  {train
-                    ? t(
-                        "Fehler kommen früher wieder. Sichere Karten siehst du seltener.",
-                        "Missed cards come back sooner. Correct cards appear less often.",
-                      )
-                    : t(
-                        "Vom ersten Feld bis zu allen sechs Figuren. In deinem Tempo.",
-                        "From the first square to all six pieces. At your own pace.",
-                      )}
-                </p>
-                <div className="stats">
-                  <Star fill="#ffca59" />
-                  {completed} / {missions.length} {t("Sterne", "stars")} · {xp}{" "}
-                  XP
+            {!train ? (
+              <Welcome
+                history={history}
+                stats={stats}
+                next={next}
+                pathStep={paths[next]?.step ?? 0}
+                resume={resume}
+                proceed={continuePath}
+                lang={lang}
+                begin={begin}
+                choosePath={choosePath}
+                embedded={embedded}
+                quiz={() => {
+                  pickSingle("");
+                  openPool("free");
+                  window.scrollTo(0, 0);
+                }}
+              />
+            ) : (
+              <section className="sky training-sky">
+                <div>
+                  <small>ChessClue Academy · Beta</small>
+                  <h1>{t("Dein Trainingsplatz", "Your training ground")}</h1>
+                  <p>
+                    {t(
+                      "Fehler kommen früher wieder. Sichere Karten siehst du seltener.",
+                      "Missed cards come back sooner. Correct cards appear less often.",
+                    )}
+                  </p>
+                  <div className="stats">
+                    <Star fill="#ffca59" />
+                    {completed} / {missions.length} {t("Sterne", "stars")} ·{" "}
+                    {xp} XP
+                  </div>
+                  <progress
+                    max={missions.length}
+                    value={completed}
+                    aria-label={t("Fortschritt", "Progress")}
+                  />
                 </div>
-                <progress
-                  max={missions.length}
-                  value={completed}
-                  aria-label={t("Fortschritt", "Progress")}
-                />
-              </div>
-              <img src={unicorn} alt="" />
-            </section>
+                <img src={unicorn} alt="" />
+              </section>
+            )}
             <section className="cluepanel">
               <div>
-                <small>{t("CLUES TIPP", "CLUE’S PICK")}</small>
-                <h2>
-                  {next >= 0
-                    ? adventures[next].group[lang === "de" ? 1 : 2]
-                    : missions[resume ?? stats.next].title[lang]}
-                </h2>
-                <p>
-                  {next >= 0
-                    ? t(
-                        "Entdecke das nächste Abenteuer.",
-                        "Explore the next adventure.",
-                      )
-                    : missions[resume ?? stats.next].intro[lang]}
-                </p>
+                <h2>{t("Training", "Practice")}</h2>
+                {embedded && !train && <FirstMove key={String(quiet)} />}
                 <div className="controls">
-                  <button className="cta" onClick={continuePath}>
-                    {train
-                      ? t("Jetzt trainieren", "Start training")
-                      : resume !== undefined
-                        ? t("Weiterlernen", "Continue learning")
-                        : history.length
-                          ? t("Weiterlernen", "Continue learning")
-                          : t("Erste Mission starten", "Start first mission")}
-                  </button>
+                  {train && (
+                    <button className="cta" onClick={continuePath}>
+                      {t("Jetzt trainieren", "Start training")}
+                    </button>
+                  )}
                   {stats.retry && (
                     <button onClick={() => extra(stats.retry!)}>
                       {t("Noch einmal trainieren", "Practise again")}
@@ -765,7 +780,36 @@ export function Academy({
                 {t("Einzelaufgabe starten", "Start exercise")}
               </button>
             </details>
-            <h2>{t("Lernpfad", "Learning path")}</h2>
+
+            {!train && (
+              <>
+                {" "}
+                <div className="destinations">
+                  <a href="#spielen">
+                    <Gamepad2 /> Card Battle online
+                  </a>
+                  <a href="#regeln">
+                    <BookOpen /> {t("Regeln", "Rules")}
+                  </a>
+                  <a href="#kaufen">
+                    <ShoppingBag /> Shop
+                  </a>
+                </div>
+                {embedded && (
+                  <details className="suite-admin">
+                    <summary>Management &amp; Admin</summary>
+                    <div className="destinations">
+                      <a href="#studio">Card Studio</a>
+                      <a href="#verkaufsplan">
+                        {t("Erster Verkauf", "First sale")}
+                      </a>
+                      <a href="#modern">{t("Kartendesign", "Card design")}</a>
+                    </div>
+                  </details>
+                )}
+              </>
+            )}
+            <h2>{t("Alle Missionen", "All missions")}</h2>
             <div className="islands">
               {groups.map(([module, de, en], i) => {
                 const entries = missions

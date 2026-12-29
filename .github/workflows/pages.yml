@@ -38,10 +38,10 @@ jobs:
         with:
           persist-credentials: false
       - id: release
-        name: Identify the single owner-approved short release for 51, 35 and 38
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '54f9eb0027eef66bc98d8b0284d53ac8a3860527'
+        name: Identify the single owner-approved release without tests for PR 71
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == 'b2cf3612b185b33832529a9463e5015b9d39cb99'
         run: |
-          if git cat-file commit HEAD | sed -n '2p' | grep -qx 'parent 2508eeadb6412b2c3811cb29715b63f31966e087'; then
+          if git cat-file commit HEAD | sed -n '3p' | grep -qx 'parent 39af4230c52b5adfd666c1a4006ed32715623ce0'; then
             echo "short=true" >> "$GITHUB_OUTPUT"
           fi
       - id: lookup
@@ -62,9 +62,6 @@ jobs:
         if: '!steps.lookup.outputs.id && !steps.release.outputs.short'
       - run: npm run build
         if: '!steps.lookup.outputs.id'
-      - name: Short release checks
-        if: steps.release.outputs.short && !steps.lookup.outputs.id
-        run: timeout 25s bash -ec 'npm run qa:didactics && ./node_modules/.bin/vitest run tests/annotations.test.tsx tests/navigation.test.ts tests/welcome.test.tsx'
       - run: npm test
         if: '!steps.lookup.outputs.id && !steps.release.outputs.short'
       - run: npm run qa:didactics
@@ -175,7 +172,7 @@ jobs:
           if [[ "$SHORT" = true ]]; then
             test "$BROWSER" = skipped
             test "$ROOMS" = skipped
-            echo "Owner-approved short release. Full suites omitted for #51, #35 and #38." >> "$GITHUB_STEP_SUMMARY"
+            echo "Owner requested publication of PR #71 without tests. Artifact integrity checks retained." >> "$GITHUB_STEP_SUMMARY"
           elif [[ -n "$REUSE" ]]; then
             test "$GITHUB_EVENT_NAME" = push
             test "$GITHUB_REF" = refs/heads/main

@@ -20,7 +20,7 @@ for (const [width, height] of [
     await expect
       .poll(() => img.evaluate((i) => (i as HTMLImageElement).naturalWidth))
       .toBeGreaterThan(0);
-    const start = page.locator(".clueWelcome a");
+    const start = page.locator(".trail-go");
     await expect(start).toBeInViewport({ ratio: 1 });
     await start.click();
     await expect(page.locator(".lesson")).toHaveAttribute(
@@ -58,7 +58,7 @@ test("demo changes and can be stopped", async ({ page }) => {
 });
 test("shared exercise index and mission resume", async ({ page }) => {
   await page.goto("/#suite");
-  await page.locator(".clueWelcome a").click();
+  await page.locator(".trail-go").click();
   await page.getByText("Weiter", { exact: true }).click();
   const lesson = page.locator(".lesson");
   await expect(lesson).toHaveAttribute("data-task", tasks(missions[0])[1].id);
@@ -88,10 +88,10 @@ test("shared exercise index and mission resume", async ({ page }) => {
   expect(await turns()).toBe(1);
   await page.reload();
   expect(await turns()).toBe(1);
-  await page.getByText("Weiterlernen", { exact: true }).click();
+  await page.getByText("Lernpfad fortsetzen", { exact: true }).click();
   await expect(lesson).toHaveAttribute("data-task", tasks(missions[0])[1].id);
   await page.goto("/#suite");
-  await page.locator(".clueWelcome a").click();
+  await page.locator(".trail-go").click();
   await expect(lesson).toHaveAttribute("data-task", tasks(missions[0])[1].id);
 });
 test("previous training and room links retain their destinations", async ({

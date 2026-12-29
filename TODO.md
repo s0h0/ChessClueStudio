@@ -1,5 +1,10 @@
 # Implementation backlog
 
+## Card packaging and quick-rules examples
+
+- [x] Archive the requested product-family image and one-page rules PDF as [design examples](design/examples/card-packaging-2026-12-29/README.md).
+- [ ] Confirm final deck labels, card/box dimensions, actual-size legibility and supplier proof before adopting the packaging concept.
+
 ## Mini-Decks · Standardprojekt
 
 - [x] 408 deutsche Aufgaben samt Lösungen als Standardprojekt und XML-Export bereitstellen.

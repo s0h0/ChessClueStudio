@@ -31,6 +31,12 @@ The key chessclue.academy.progress.v1 contains public task references, semantic 
 ## Card feedback
 Votes and notes live only in the mounted application’s memory. Reload, Studio lock and project replacement clear them. Resetting progress in Academy also clears Academy feedback in that tab after confirmation. Quiz and trial feedback are separate. Reload before handing over a shared device. Nothing is appended to local storage, vaults, reports, PDF proofs or WebRTC messages. Copy is an explicit action. It includes the card identifier, locale, optional vote and comment. Clipboard history may survive a lock. Keep private details out of comments. No recipient is configured.
 
+## Public Studio master
+
+The owner cleared the 300-card public collection for plaintext publication in `public/ChessClueMaster.json`. This file and all its history are readable by anyone. Publish no private material, keys or browser backups. Pages verifies the master against the repository and checks the deployed bytes. Local vault storage remains encrypted.
+
+The following prototype distribution, refresh and key instructions are historical only. They do not control current startup or deployments.
+
 ## Prototype distribution
 
 Only a vault explicitly approved for **public encrypted distribution** belongs in the published GitHub release tagged `studio-prototype`. Private backups remain local. The release asset, its filename and the Pages copy are public. Use a neutral unique name, a strong unique passphrase and only licensed content. Anyone who obtains a copy can retain it. Never send the passphrase to GitHub or include it in a link. No passphrase is needed for deployment.

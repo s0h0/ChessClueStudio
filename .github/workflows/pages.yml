@@ -113,7 +113,7 @@ jobs:
     needs: build
     outputs:
       index: ${{ steps.content.outputs.index }}
-      prototype: ${{ steps.prototype.outputs.digest }}
+      master: ${{ steps.content.outputs.master }}
     runs-on: ubuntu-latest
     permissions:
       actions: read
@@ -135,15 +135,8 @@ jobs:
         run: |
           node scripts/ci-pages.mjs check "$SITE"
           echo "index=$(sha256sum dist/index.html | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
-      - name: Include the latest approved encrypted prototype
-        id: prototype
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          node scripts/prototype-vault.mjs
-          digest=$(jq -r .digest dist/prototype.json)
-          echo "digest=$digest" >> "$GITHUB_OUTPUT"
-          echo "Prototype snapshot · $digest" >> "$GITHUB_STEP_SUMMARY"
+          cmp public/ChessClueMaster.json dist/ChessClueMaster.json
+          echo "master=$(sha256sum dist/ChessClueMaster.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
@@ -173,7 +166,7 @@ jobs:
         env:
           SITE: ${{ steps.deploy.outputs.page_url }}
           EXPECTED: ${{ needs.verify.outputs.index }}
-          PROTOTYPE: ${{ needs.verify.outputs.prototype }}
+          MASTER: ${{ needs.verify.outputs.master }}
         run: |
           for attempt in {1..10}; do
             if curl -fsSL "${SITE}?release=$GITHUB_SHA" -o index.html &&
@@ -184,13 +177,8 @@ jobs:
           grep -q 'ChessClue Studio' index.html
           curl -fsSL --retry 5 --retry-all-errors "${SITE}journey/" | grep -q 'Release Journey'
           for attempt in {1..10}; do
-            if curl -fsSL "${SITE}prototype.json?release=$GITHUB_RUN_ID-$attempt" -o manifest.json &&
-               jq -e --arg expected "$PROTOTYPE" 'has("digest") and ((.digest == null and $expected == "null") or (.digest == $expected and $expected != "null"))' manifest.json >/dev/null; then
-              if [[ "$PROTOTYPE" == null ]]; then exit 0; fi
-              if [[ "$PROTOTYPE" =~ ^[0-9a-f]{64}$ ]] &&
-                 curl -fsSL "${SITE}prototype/$PROTOTYPE.vault" -o snapshot &&
-                 echo "$PROTOTYPE  snapshot" | sha256sum --check; then exit 0; fi
-            fi
+            if curl -fsSL "${SITE}ChessClueMaster.json?release=$GITHUB_RUN_ID-$attempt" -o master.json &&
+               echo "$MASTER  master.json" | sha256sum --check; then exit 0; fi
             sleep 5
           done
           exit 1

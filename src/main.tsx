@@ -1,7 +1,7 @@
 import { menu, navTarget, publicRoute } from "./routes";
 import { addMates, diagrams } from "./learning/decks";
 
-import { usePrototype } from "./PrototypeVault";
+import { useMaster } from "./Master";
 import SalesPlan from "./SalesPlan";
 import { Flag } from "lucide-react";
 import { FeedbackSession, useClearFeedback } from "./feedback";
@@ -267,7 +267,7 @@ function App() {
     });
   }
   const [startupProject, cancelStartup] = useState<Project | null>(p);
-  const [loadedDigest, setDigest] = useState("");
+  const [masterLoaded, setMasterLoaded] = useState(false);
   const autoStart =
     p === startupProject &&
     !dirty &&
@@ -276,20 +276,19 @@ function App() {
     !text &&
     !selected.length &&
     !deck;
-  const prototype = usePrototype({
+  const master = useMaster({
     // Fetch on every entry. Only parse and audit the collection when Studio is visible.
     autoStart: autoStart && !play,
-    loadedDigest,
-    project: p,
+    loaded: masterLoaded,
     disabled: busy,
-    load: (next, digest) => load(next, digest, autoStart),
+    load: (next) => load(next, true, autoStart),
   });
-  function load(d: Project, digest = "", startup = false) {
+  function load(d: Project, fromMaster = false, startup = false) {
     if (dirty && !confirm("Discard unsaved changes and replace this project?"))
       return false;
     if (!startup) clearFeedback();
     resetAudit();
-    setDigest(digest);
+    setMasterLoaded(fromMaster);
     set(d);
     remember([]);
     pick("");
@@ -492,7 +491,7 @@ function App() {
     </div>
   );
   let body: ReactNode;
-  if (play || prototype.loading) body = null;
+  if (play || master.loading) body = null;
   else if (card)
     body = (
       <Editor
@@ -1261,7 +1260,7 @@ function App() {
               revokeDownloads();
               clearFeedback();
               resetAudit();
-              setDigest("");
+              setMasterLoaded(false);
               set(empty());
               remember([]);
               password("");
@@ -1316,9 +1315,9 @@ function App() {
             (tab === 0 ||
               tab === 5 ||
               tab === 6 ||
-              prototype.failed ||
-              prototype.loading) &&
-            prototype.controls}
+              master.failed ||
+              master.loading) &&
+            master.controls}
           {dirty && (
             <button className="unsaved" onClick={() => nav(5)}>
               Unsaved changes · Save in Workspace

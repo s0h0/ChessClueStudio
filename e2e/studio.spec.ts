@@ -1,5 +1,9 @@
 import { test, expect } from "@playwright/test";
+import { samples } from "../src/samples";
 test.beforeEach(async ({ page }) => {
+  await page.route("**/ChessClueMaster.json", (route) =>
+    route.fulfill({ json: samples() }),
+  );
   page.on("pageerror", (e) => console.error(e.message));
   page.on("dialog", (d) => d.accept());
   await page.goto("/#studio");

@@ -1,5 +1,9 @@
 # Implementation backlog
 
+## Public master review
+
+Studio audit compared all 300 cards against release 329328766699. The same 543 blockers and 456 warnings remain, with no added or resolved finding IDs. Missing separate explanations account for 520 blockers. The wording pass keeps objectives, order, rewards and deck membership unchanged. Independent review remains open for comprehension, hints, transfer, prerequisites and difficulty. Check bilingual alignment after rewritten questions, diagram turns, legal moves and missing progression coverage before educational sign-off. The Academy and quiz curricula are unchanged.
+
 ## KDP book export · specification prepared
 
 - [x] Document the dedicated paperback export, metadata, cover geometry and scoped verification in [KDP_EXPORT.md](docs/KDP_EXPORT.md), with an [implementation prompt](docs/prompts/IMPLEMENT_KDP_BOOK_EXPORT.md).

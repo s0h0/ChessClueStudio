@@ -228,7 +228,7 @@ svg {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-button[aria-pressed="true"],
+.head button[aria-pressed="true"],
 form button:last-child {
   background: #723bc4;
   color: white;

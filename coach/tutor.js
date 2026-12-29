@@ -107,7 +107,7 @@ export function explain(m) {
   }
   return lines.join(" ");
 }
-export function answer(g, question, best) {
+export function answer(g, question, best, deferHints = false) {
   const q = question.toLowerCase().replace(/([a-h])\s+([1-8])/g, "$1$2");
   const fields = q.match(/[a-h][1-8]/g) || [];
   const s = fields.at(-1),
@@ -245,6 +245,7 @@ export function answer(g, question, best) {
       q,
     )
   ) {
+    if (deferHints) return null;
     if (!best) return "Ich berechne einen Vorschlag. Frag gleich noch einmal.";
     const m = new Chess(g.fen()).move(best);
     return "Versuche " + label(m) + ". " + explain(m);

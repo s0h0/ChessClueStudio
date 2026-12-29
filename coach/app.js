@@ -36,6 +36,7 @@ function comment(title, text) {
   $("#reply").hidden = true;
   speak(title + ". " + text);
 }
+let cursor = "e2";
 function draw() {
   const focused = document.activeElement.dataset.square;
   const legal = selected ? game.moves({ square: selected, verbose: true }) : [];
@@ -45,6 +46,23 @@ function draw() {
       button = document.createElement("button");
     const target = legal.some((m) => m.to === s);
     button.dataset.square = s;
+    button.tabIndex = s === cursor ? 0 : -1;
+    button.setAttribute("aria-pressed", String(selected === s));
+    button.onfocus = () => {
+      const previous = board.querySelector('[tabindex="0"]');
+      if (previous) previous.tabIndex = -1;
+      cursor = s;
+      button.tabIndex = 0;
+    };
+    button.onkeydown = (event) => {
+      const delta = { ArrowUp: -8, ArrowDown: 8, ArrowLeft: -1, ArrowRight: 1 }[
+        event.key
+      ];
+      if (!delta) return;
+      event.preventDefault();
+      if ((delta === -1 && i % 8 === 0) || (delta === 1 && i % 8 === 7)) return;
+      board.children[i + delta]?.focus();
+    };
     button.className = [
       (i + (i >> 3)) % 2 ? "dark" : "",
       last && [last.from, last.to].includes(s) ? "moved" : "",
@@ -150,6 +168,7 @@ function showHint() {
       answer(game, "Tipp", best),
     ];
   }
+  $("#reply").hidden = true;
   hint.hidden = false;
   hint.textContent =
     "Hinweis " +
@@ -211,17 +230,11 @@ function ask(q) {
       return reply("Aktiviere Hinweise oben, um einen Tipp zu erhalten.");
     return showHint();
   }
-  reply(
-    game.turn() === "b" && !end(game)
-      ? "Ich überlege noch. Frag mich nach meinem Zug noch einmal."
-      : answer(
-          game,
-          q,
-          pending()
-            ? { from: task.move.slice(0, 2), to: task.move.slice(2) }
-            : best,
-        ),
-  );
+  if (game.turn() === "b" && !end(game))
+    return reply("Ich überlege noch. Frag mich nach meinem Zug noch einmal.");
+  const text = answer(game, q, best, true);
+  if (text === null) return ask("Tipp");
+  reply(text);
 }
 $(".compose form").onsubmit = (e) => {
   e.preventDefault();

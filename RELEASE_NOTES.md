@@ -111,3 +111,7 @@ Record version, date, user-visible changes, fixes, known limitations and verific
 
 ## Room connection diagnostics
 - Open the connection log in any room or use the debug page. Copy, save or clear UTC events locally. Room negotiation now allows more time on slow devices.
+
+## KI-Coach in Studio
+- Open KI-Coach from Studio or use #coach. Play White at three CPU levels or practise six tactical positions with optional hints. The current comment and one answer replace the previous messages.
+- The German tutor uses local rules and chess search. Dictation is optional and may use a browser speech service. No API account is needed. Leaving the coach resets its game.

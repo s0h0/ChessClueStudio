@@ -9,6 +9,12 @@ test("Studio coach preserves edits and offers hints and local play", async ({
   await page.locator('#sections a[href="#coach"]').click();
   const coach = page.frameLocator(".studio-coach");
   await coach.locator("#topic").selectOption("trap");
+  await coach.locator("#help").selectOption("off");
+  await coach.locator("#question").fill("Welcher Zug ist der beste?");
+  await coach.locator("#question").press("Enter");
+  await expect(coach.locator("#reply")).toContainText("Aktiviere Hinweise");
+  await expect(coach.locator("#hint")).toBeHidden();
+  await coach.locator("#help").selectOption("manual");
   await coach.locator("#tip").click();
   await expect(coach.locator("#hint")).toContainText("Hinweis 1");
   for (const square of ["h5", "f7"])
@@ -31,6 +37,9 @@ test("Coach deep link fits narrow screens", async ({ page }) => {
   await page.goto("./#coach");
   const coach = page.frameLocator(".studio-coach");
   await expect(coach.locator("#board button")).toHaveCount(64);
+  await expect(coach.locator('#board button[tabindex="0"]')).toHaveCount(1);
+  await coach.locator('[data-square="e2"]').press("ArrowUp");
+  await expect(coach.locator('[data-square="e3"]')).toBeFocused();
   expect(
     await coach.locator("body").evaluate((el) => el.scrollWidth),
   ).toBeLessThanOrEqual(360);

@@ -562,3 +562,12 @@ summary {
     margin: 8px 0;
   }
 }
+@media (max-width: 480px) {
+  .settings {
+    display: flex;
+    flex-direction: column;
+  }
+  #summary {
+    scroll-margin: 10px;
+  }
+}

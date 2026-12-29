@@ -1,5 +1,5 @@
 import { Chess } from "chess.js";
-import { names, answer, end, explain } from "./tutor.js";
+import { names, answer, end, explain, mateEvidence } from "./tutor.js";
 import { renderBoard, clearBoard } from "./board.js";
 import { analyse, cancel } from "./analysis.js";
 import { topics, lesson } from "./lessons.js";
@@ -26,8 +26,7 @@ let state,
   original,
   view,
   analysis,
-  lines = [],
-  busy = false;
+  lines = [];
 const mode = $("#mode"),
   topic = $("#topic");
 mode.onchange = () => {
@@ -118,7 +117,7 @@ function start(saved) {
       "Prüfe vor jedem Zug: Was greift die andere Seite an?",
   );
   advance();
-  $("#tip").focus();
+  focusBoard();
 }
 $("#start").onclick = () => start();
 $("#reset").onclick = setup;
@@ -131,6 +130,13 @@ setInterval(() => {
       $("#elapsed").textContent = state.elapsed + " s";
   }
 }, 1000);
+function focusBoard() {
+  $("#summary").focus({ preventScroll: true });
+  $("#summary").scrollIntoView({ block: "start" });
+}
+function training() {
+  return !!state.task && !state.done;
+}
 function draw() {
   const { game, player, options: o, task, done } = state;
   const moves = game.history({ verbose: true });
@@ -142,7 +148,11 @@ function draw() {
   const mine = current.turn() === player;
   const looking = view != null;
   const locked =
-    looking || done || !mine || task?.choices || (!!task && !analysis);
+    looking ||
+    done ||
+    !mine ||
+    task?.choices ||
+    ((!!task || o.mode === "guided") && !analysis);
   $("#session").dataset.player = player;
   $("#summary").textContent =
     (original
@@ -178,6 +188,8 @@ function draw() {
             : game.inCheck()
               ? "Schach!"
               : "Du bist am Zug");
+  if (!looking && !done && mine && locked && !task?.choices)
+    $("#status").textContent = "Clue prüft …";
   $("#undo").disabled =
     looking ||
     done ||
@@ -189,6 +201,8 @@ function draw() {
     o.help === "off" ||
     hintIndex >= 4 ||
     (!!task && o.stage === "3");
+  $("#example").hidden =
+    !task || o.stage !== "0" || $("#tip").disabled || !analysis;
   $("#danger").disabled = looking || done || !mine;
   $("#why").disabled =
     looking || !moves.slice(state.base || 0).some((m) => m.color === player);
@@ -200,7 +214,7 @@ function draw() {
     : "Diesen Moment üben";
   $("#branch").disabled =
     !original && (current.isGameOver() || (!!task && !done));
-  $("#live").disabled = !looking && !!analysis;
+  $("#live").disabled = !looking && (!!analysis || done);
   $("#back").disabled = !(view ?? moves.length);
   $("#timeline").replaceChildren(
     ...moves.map((m, i) => {
@@ -214,13 +228,19 @@ function draw() {
         " · " +
         m.san +
         " · " +
-        explain(m);
+        (training() ? "Erklärung nach der Aufgabe" : cachedExplanation(m, i));
       b.onclick = () => inspect(i + 1);
       li.append(b);
       return li;
     }),
   );
   renderBoard({ game: current, player, last, locked, play, lines });
+}
+function cachedExplanation(m, i) {
+  const cache = (state.explanations ??= []);
+  if (cache[i]?.after !== m.after || cache[i]?.from !== m.from)
+    cache[i] = { after: m.after, from: m.from, text: explain(m) };
+  return cache[i].text;
 }
 function inspect(index) {
   cancel();
@@ -230,16 +250,20 @@ function inspect(index) {
   $("#hint").hidden = $("#reply").hidden = true;
   $("#choices").replaceChildren();
   draw();
+  focusBoard();
 }
 $("#back").onclick = () => inspect((view ?? state.game.history().length) - 1);
-$("#live").onclick = () => advance(false);
+$("#live").onclick = () => {
+  advance(false);
+  focusBoard();
+};
 function advance(resetHints = true) {
   cancel();
   clearBoard();
   lines = [];
   analysis = null;
   view = null;
-  busy = false;
+
   $("#engine").textContent = $("#elapsed").textContent = "";
   $("#hint").hidden = $("#reply").hidden = true;
   if (resetHints) hintIndex = 0;
@@ -251,11 +275,10 @@ function advance(resetHints = true) {
     return finish(!game.isDraw() && game.turn() !== player, end(game));
   draw();
   const mine = game.turn() === player;
-  busy = true;
+
   analyse(
     state,
     (result) => {
-      busy = false;
       analysis = result;
       if (!analysis.moves.length) {
         $("#engine").textContent =
@@ -271,10 +294,6 @@ function advance(resetHints = true) {
           $("#choices").append(b);
         }
       draw();
-      if (task && o.help !== "off" && o.stage === "0" && !hintIndex) {
-        hintIndex = 3;
-        showHint();
-      }
     },
     (text) => ($("#engine").textContent = text),
   );
@@ -290,21 +309,36 @@ function play(move) {
     state.errors++;
     state.miss = task.title;
     save(state);
-    comment("Noch ein Versuch", task.instead);
-    reply(task.instead);
+    const feedback =
+      o.stage === "3" || o.help === "off"
+        ? "Das Ziel ist noch nicht erreicht. Versuche es erneut."
+        : task.instead;
+    comment("Noch ein Versuch", feedback);
+    reply(feedback);
     draw();
     return;
   }
-  if (task?.choices) return finish(true, task.why);
+  if (task?.choices) return finish(true, task.choices[code] + ". " + task.why);
   const m = game.move(move);
   if (mine) {
-    state.idea = explain(m);
-    if (analysis?.opportunity && !analysis.moves.includes(code)) {
+    if (analysis?.opportunity && analysis.moves.includes(code))
+      state.idea = "Gefunden · " + analysis.opportunity + " (" + m.san + ")";
+    else if (m.isKingsideCastle() || m.isQueensideCastle())
+      state.idea = "Du hast rochiert.";
+    else if (m.promotion) state.idea = "Du hast einen Bauern umgewandelt.";
+    if (
+      !game.isGameOver() &&
+      analysis?.opportunity &&
+      !analysis.moves.includes(code)
+    ) {
       state.miss = analysis.opportunity;
       state.moment = m.before;
       state.motif = analysis.motif;
     }
-    comment("Dein Zug · " + m.san, state.idea);
+    comment(
+      "Dein Zug · " + m.san,
+      task ? "Spiele die Aufgabe zu Ende." : explain(m),
+    );
   } else
     $("#caption").textContent = "Clue · " + m.san + " · Dein letzter Gedanke";
   if (task) {
@@ -339,7 +373,7 @@ function reply(text) {
   $("#reply").textContent = text;
   speak(text);
 }
-function showHint() {
+function showHint(example = false) {
   if ($("#tip").disabled) return reply("Hinweise sind gerade aus.");
   const { task, game } = state;
   if (!analysis) return reply("Ich prüfe die Stellung noch.");
@@ -359,33 +393,41 @@ function showHint() {
         "Prüfe das Feld " + b + ".",
         a + " → " + b + (code[4] ? " · " + names[code[4]] : ""),
       ];
-  if (hintIndex === 3 && !confirmExample() && !confirm("Lösung zeigen?"))
-    return;
+  if (hintIndex === 3 && example !== true && !confirm("Lösung zeigen?")) return;
   const text = "Hinweis " + (hintIndex + 1) + " von 4 · " + steps[hintIndex++];
   state.help++;
   $("#hint").hidden = false;
   $("#hint").textContent = text;
   $("#reply").hidden = true;
   if (!task?.choices && hintIndex === 4) lines = [[a, b, "solution"]];
-  if (!original) save(state);
+  if (!original && !state.done) save(state);
   speak(text);
   draw();
 }
-function confirmExample() {
-  return state.task && state.options.stage === "0";
-}
+$("#example").onclick = () => {
+  hintIndex = 3;
+  showHint(true);
+};
 $("#tip").onclick = showHint;
 function ask(q) {
   const { task, game, player } = state;
   if (view != null) return reply("Kehre zur aktuellen Stellung zurück.");
+  if (training() && /mein zug/i.test(q))
+    return reply("Die Erklärung kommt nach der Aufgabe.");
   if (/mein zug/i.test(q))
     return reply(answer(game, "mein zug", null, true, player));
+  if (task && !state.done && state.options.stage === "3")
+    return reply("Hier übst du selbstständig. Hinweise bleiben aus.");
+  if (task && !state.done && state.options.help === "off")
+    return reply("Hinweise sind ausgeschaltet.");
   if (task && !state.done)
     return /tipp|hinweis|lösung|best/i.test(q)
       ? showHint()
       : reply("Versuche es selbst oder nutze den Tipp.");
   if (game.turn() !== player) return reply("Bitte warte auf deinen Zug.");
   if (/tipp|hinweis|lösung/i.test(q)) return showHint();
+  if (!state.done && state.options.help === "off")
+    return reply("Hinweise sind ausgeschaltet.");
   const text = answer(game, q, null, true, player);
   if (text === null) return showHint();
   if (!original && !state.done) {
@@ -434,7 +476,9 @@ function finish(success, message) {
         " · " +
         ["Üben", "Weiter üben", "Selbst versuchen"][o.stage]
       : miss || "Matt in einem Zug";
-  const text = verdict + " " + message;
+  const proof = mateEvidence(game);
+  lines = proof.lines;
+  const text = verdict + " " + message + " " + proof.text;
   comment(assistance, text);
   $("#review").textContent = [
     "Gelungen · " +
@@ -486,6 +530,7 @@ $("#branch").onclick = () => {
     $("#review").textContent = state.summaryText;
     comment("Zurück", state.previous);
     advance();
+    focusBoard();
     return;
   }
   const { game, options } = state;
@@ -511,9 +556,21 @@ $("#branch").onclick = () => {
   $("#review").textContent = "";
   comment("Übungszweig", "Teste andere Züge. Deine Partie bleibt erhalten.");
   advance();
+  focusBoard();
 };
 $("#export").onclick = () => {
   const a = document.createElement("a");
+  const game = state.game;
+  game.setHeader(
+    "Result",
+    game.isCheckmate()
+      ? game.turn() === "w"
+        ? "0-1"
+        : "1-0"
+      : game.isDraw()
+        ? "1/2-1/2"
+        : "*",
+  );
   a.href = URL.createObjectURL(
     new Blob([state.game.pgn()], { type: "application/x-chess-pgn" }),
   );
@@ -525,6 +582,7 @@ $("#sound").disabled = !synth;
 $("#sound").onclick = () => {
   reading = !reading;
   $("#sound").setAttribute("aria-pressed", reading);
+  state.options.speech = reading ? "1" : "0";
   if (reading) speak($("#comment").textContent);
   else synth.cancel();
 };

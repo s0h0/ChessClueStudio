@@ -18,7 +18,15 @@ export const paths = {
     "mate",
   ],
   opening: ["centre", "open", "queenPawn", "castle", "queen", "threat"],
-  ending: ["support", "draw", "race", "queenMate", "rook", "stale"],
+  ending: [
+    "opposition",
+    "support",
+    "draw",
+    "race",
+    "queenMate",
+    "rook",
+    "stale",
+  ],
   lab: ["status", "mate", "back", "supported", "rook", "two", "defend"],
 };
 export function topics(mode) {
@@ -92,13 +100,13 @@ export function lesson({ topic: id, stage, mode }, player) {
         : null;
   return {
     id: "coach." + id + "." + stage + "." + player,
-    revision: 1,
+    revision: 2,
     kind: id,
     fen,
     player,
     title,
     goal,
-    whyStart: direction,
+    whyStart: goal,
     why,
     instead,
     objectiveId:
@@ -107,6 +115,7 @@ export function lesson({ topic: id, stage, mode }, player) {
         fork: "M05.fork",
         status: "M03.status",
         draw: "M03.save",
+        opposition: "M07.promote",
         support: "M07.promote",
         race: "M07.promote",
         defend: "M03.save",
@@ -128,7 +137,12 @@ export function lesson({ topic: id, stage, mode }, player) {
     instructionalStage: ["P1", "P2", "P3", "P5"][stage],
     choices,
     hints: [direction, relationship, "Prüfe noch einmal alle Auswege."],
-    provenance: key.includes(":") ? key : "ChessClue synthetic",
+    provenance:
+      player === "b" && black[id]
+        ? "moves:" + black[id][stage]
+        : key.includes(":")
+          ? key
+          : "ChessClue synthetic",
     policy: id,
     defence: "all legal replies within horizon",
     review: "preview",

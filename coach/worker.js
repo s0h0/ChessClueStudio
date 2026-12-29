@@ -8,7 +8,8 @@ self.onmessage = ({ data }) => {
     fish = false;
   if (task) result = solve(task, history);
   else if (mine && !fallback) {
-    const found = tactics(fen, o.topic);
+    const mates = tactics(fen, "mate");
+    const found = mates.length ? mates : tactics(fen, o.topic);
     if (found.length)
       result = {
         moves: found.map((x) => x.move),

@@ -73,7 +73,7 @@
     "Entwickle eine Leichtfigur vom Startfeld, ohne sie einfach herzugeben.",
     "Welche Figur wartet noch hinten?",
     "Bringe Springer oder Läufer ins Spiel",
-    "Eine neue Figur hilft im Zentrum. Das Prinzip zählt, keine feste Zugfolge.",
+    "Eine weitere Figur spielt mit. Prüfe, ob sie auch die Mitte erreicht.",
     "Eine frühe Dame kann mit Tempo angegriffen werden.",
     [
       "moves:e4 e5",
@@ -87,7 +87,7 @@
     "Entwickle eine Leichtfigur sicher.",
     "Nach d4 und d5 ist die Mitte besetzt.",
     "Hole Verstärkung vom Startfeld",
-    "Springer und Läufer helfen, um die Mitte zu kämpfen.",
+    "Springer und Läufer sind entwickelt, wenn sie ihre Startfelder verlassen und mitspielen.",
     "Noch ein Zug mit derselben Figur lässt andere Figuren warten.",
     [
       "moves:d4 d5",
@@ -135,7 +135,7 @@
   ],
   "support": [
     "König hilft",
-    "Verwandle mit Hilfe deines Königs in höchstens drei eigenen Zügen.",
+    "Verwandle innerhalb von drei eigenen Zügen sicher. Vermeide Patt und sofortigen Verlust der neuen Figur.",
     "Wer kontrolliert das Umwandlungsfeld?",
     "Prüfe, wer das nächste Feld sichert",
     "Dein König sichert den Weg. Bei der Opposition stehen die Könige einander mit einem Feld Abstand gegenüber.",
@@ -153,7 +153,7 @@
   ],
   "race": [
     "Bauernrennen",
-    "Verwandle zuerst, spätestens mit deinem zweiten Zug.",
+    "Verwandle zuerst und sicher, spätestens mit deinem zweiten Zug.",
     "Zähle die Schritte beider Bauern.",
     "Denke auch an Schach",
     "Der erste umgewandelte Bauer verändert das Material. Prüfe danach weiter die gegnerische Drohung.",
@@ -233,7 +233,7 @@
     "Setze in höchstens zwei eigenen Zügen matt.",
     "Welche Fluchtfelder bleiben?",
     "Beschränke zuerst den König",
-    "Nach jeder Antwort ist spätestens das nächste Schach matt.",
+    "Nach jeder Antwort gibt es mindestens einen Mattzug.",
     "Rechne auch mit einer anderen Antwort.",
     ["two:5", "two:6", "two:7", "two:8"]
   ],
@@ -247,8 +247,8 @@
     [
       "Kg1 Pf2 Pg2 Ph2 ka8 re8",
       "Kb1 Pa2 Pb2 Pc2 kg8 rf8",
-      "Ke1 Pd2 Pe2 Pf2 kh7 ra8",
-      "Kh1 Pg2 Ph2 kb6 rc8"
+      "Ke1 Pd2 Pe2 Pf2 Pb2 kh7 ra8",
+      "Kh1 Pg2 Ph2 Pe2 kb6 rc8"
     ]
   ],
   "recognise": [
@@ -259,5 +259,14 @@
     "Die Gabel greift zwei Ziele an. Bei der Fesselung steht eine Figur vor dem König.",
     "Überlege, welche Figur sich bewegen darf.",
     ["Ke1 Ra1 nc2 kh8", "Ke1 Ne3 re8 ka8", "Kc1 Qg1 ne2 kb8", "Kg1 Nf2 bc5 ka8"]
+  ],
+  "opposition": [
+    "Opposition",
+    "Stelle deinen König dem anderen mit einem freien Feld dazwischen gegenüber und decke deinen Bauern.",
+    "Wo muss der andere König ausweichen?",
+    "Suche dieselbe Reihe oder Linie",
+    "Die Könige stehen sich mit einem freien Feld dazwischen gegenüber. Der andere König muss ausweichen.",
+    "Diagonal zählt hier nicht. Achte auch auf deinen Bauern.",
+    ["Kd3 Pd4 ke6", "Kf4 Pf5 kg7", "Kc5 Pc6 kb7", "Ka4 Pb4 kc5"]
   ]
 }

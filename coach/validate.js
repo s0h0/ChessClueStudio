@@ -31,7 +31,8 @@ function promotes(g, n) {
     .filter((m) => {
       g.move(m);
       const yes = m.promotion
-        ? !g.isDraw() && !g.moves().some((s) => s.endsWith("#"))
+        ? !g.isDraw() &&
+          !moves(g).some((r) => r.to === m.to || r.san.endsWith("#"))
         : n > 1 &&
           !g.isGameOver() &&
           g.moves().every((r) => {
@@ -78,7 +79,29 @@ export function solve(task, history = []) {
             : "free",
     ]);
   if (id === "recognise") {
-    return single([g.inCheck() ? "fork" : "pin"]);
+    const own = g
+      .board()
+      .flat()
+      .filter((p) => p?.color === g.turn());
+    const k = own.find((p) => p.type === "k").square;
+    const enemy = g.turn() === "w" ? "b" : "w";
+    for (const p of own.filter((p) => p.type !== "k")) {
+      if (
+        g
+          .attackers(k, enemy)
+          .some((a) => g.attackers(p.square, enemy).includes(a))
+      )
+        return single(["fork"]);
+      const copy = new Chess(fen);
+      copy.remove(p.square);
+      if (
+        !g.inCheck() &&
+        copy.inCheck() &&
+        !legal.some((m) => m.from === p.square)
+      )
+        return single(["pin"]);
+    }
+    return single([]);
   }
   if (ply % 2) return single(legal.map(lan));
   if (["loose", "fork", "pin", "skewer", "discovery"].includes(id)) {
@@ -124,6 +147,23 @@ export function solve(task, history = []) {
             return !checkmates(new Chess(m.after));
           case "threat":
             return safe(m);
+          case "opposition": {
+            if (m.piece !== "k") return false;
+            const next = new Chess(m.after);
+            const pieces = next.board().flat().filter(Boolean);
+            const k = pieces.find(
+              (p) => p.type === "k" && p.color !== m.color,
+            ).square;
+            const dx = Math.abs(k.charCodeAt(0) - m.to.charCodeAt(0)),
+              dy = Math.abs(k[1] - m.to[1]);
+            const pawn = pieces.find((p) => p.type === "p").square;
+            return (
+              dx + dy === 2 &&
+              dx * dy === 0 &&
+              next.attackers(pawn, m.color).includes(m.to) &&
+              !next.isGameOver()
+            );
+          }
           case "draw":
             return new Chess(m.after).isDraw();
           case "supported":
@@ -136,6 +176,11 @@ export function solve(task, history = []) {
             return m.san.endsWith("#");
         }
       })
+      .sort((a, b) => development(b) - development(a))
       .map(lan),
   );
+}
+
+function development(m) {
+  return ["f3", "c3", "f6", "c6", "c4", "c5"].includes(m.to) ? 1 : 0;
 }

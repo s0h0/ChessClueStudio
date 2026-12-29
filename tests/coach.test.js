@@ -119,3 +119,91 @@ test("old worker cannot reply after replacement at identical FEN", () => {
     vi.unstubAllGlobals();
   }
 });
+import { archive, save, restore, missed } from "../coach/store.js";
+import { pool } from "../src/pool/catalogue.ts";
+import { accepts, example } from "../src/pool/engine.ts";
+test("pool status and mate paths agree with shared validator", () => {
+  for (const topic of ["status", "two", "queenMate"])
+    for (const stage of ["0", "1", "2", "3"]) {
+      const task = lesson({ mode: "lab", topic, stage }, "w");
+      const row = pool.find(
+        (e) =>
+          e.format === task.provenance.split(":")[0] &&
+          e.card.front[0].fen === task.fen,
+      );
+      expect(row).toBeTruthy();
+      const response = topic === "status" ? solve(task).moves[0] : example(row);
+      expect(accepts(row, response)).toBe(true);
+      if (topic !== "status")
+        expect(solve(task).moves).toContain(
+          response.slice(0, 5).replace(" ", ""),
+        );
+    }
+});
+test("safe promotion against every legal reply, meaningful mate defence", () => {
+  for (const stage of ["0", "1", "2", "3"])
+    for (const player of ["w", "b"]) {
+      const task = lesson({ mode: "ending", topic: "support", stage }, player);
+      function visit(history) {
+        const { moves, complete } = solve(task, history);
+        expect(moves.length).toBeGreaterThan(0);
+        for (const m of moves) {
+          if (history.length % 2 === 0 && complete.includes(m)) {
+            const g = new Chess(task.fen);
+            for (const move of [...history, m]) g.move(move);
+            expect(g.isDraw()).toBe(false);
+            expect(
+              g.moves({ verbose: true }).some((r) => r.to === m.slice(2, 4)),
+            ).toBe(false);
+          } else visit([...history, m]);
+        }
+      }
+      visit([]);
+      const defence = lesson({ mode: "lab", topic: "defend", stage }, player);
+      expect(solve(defence).moves.length).toBeLessThan(
+        new Chess(defence.fen).moves().length,
+      );
+    }
+}, 30000);
+test("missed tactic survives reload and stays separate from Academy", () => {
+  const data = new Map([["academy", "kept"]]);
+  vi.stubGlobal("localStorage", {
+    setItem: (k, v) => data.set(k, v),
+    getItem: (k) => data.get(k),
+    removeItem: (k) => data.delete(k),
+  });
+  try {
+    const options = {
+      mode: "guided",
+      topic: "mixed",
+      stage: "1",
+      level: "1",
+      help: "manual",
+      motion: "0",
+      speech: "0",
+      clock: "0",
+      length: "0",
+      pace: "800",
+      pause: "0",
+      frequency: "3",
+    };
+    const moment = drills.fork[0].fen;
+    save({
+      options,
+      player: "w",
+      game: new Chess(),
+      moment,
+      motif: "fork",
+      help: 0,
+      errors: 0,
+      elapsed: 0,
+    });
+    archive(restore(), "Test");
+    expect(solve(missed().task).moves).toContain("b5c7");
+    expect(data.get("academy")).toBe("kept");
+    data.set("chessclue.coach.v1.active", "{");
+    expect(restore()).toBeNull();
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});

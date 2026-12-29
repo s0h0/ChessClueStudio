@@ -1,3 +1,4 @@
+import { motifs } from "./tactics.js";
 import { Chess } from "chess.js";
 import { paths, lesson } from "./lessons.js";
 const prefix = "chessclue.coach.v1.";
@@ -35,6 +36,7 @@ export function save(state, key = "active") {
     miss,
     idea,
     moment,
+    motif,
     practice,
   } = state;
   const moves = game.history({ verbose: true });
@@ -47,6 +49,7 @@ export function save(state, key = "active") {
     miss,
     idea,
     moment,
+    motif,
     practice,
     root: moves[0]?.before || game.fen(),
     moves: moves.map((m) => m.lan),
@@ -63,6 +66,7 @@ export function restore(key = "active") {
       miss,
       idea,
       moment,
+      motif,
       root,
       moves,
       practice,
@@ -91,7 +95,27 @@ export function restore(key = "active") {
       ![help, errors, elapsed].every((v) => Number.isSafeInteger(v) && v >= 0)
     )
       return null;
+    if (
+      ![idea, miss, moment, practice].every(
+        (v) => v == null || (typeof v === "string" && v.length < 1000),
+      )
+    )
+      return null;
+    if (
+      moment &&
+      (!Object.hasOwn(motifs, motif) || new Chess(moment).turn() !== player)
+    )
+      return null;
     const task = lesson(options, player);
+    if (
+      practice &&
+      (!task ||
+        !Object.hasOwn(motifs, task.kind) ||
+        new Chess(practice).turn() !== player)
+    )
+      return null;
+    if (task && (moves.length > 4 || new Chess(root).turn() !== player))
+      return null;
     if (practice && task) task.fen = new Chess(practice).fen();
     if (task && root !== task.fen) return null;
     const game = new Chess(root);
@@ -115,6 +139,7 @@ export function restore(key = "active") {
       miss,
       idea,
       moment,
+      motif,
       practice,
     };
   } catch {

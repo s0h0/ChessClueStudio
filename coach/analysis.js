@@ -89,7 +89,14 @@ export function analyse(state, receive, status) {
           for (const cmd of ["setoption name Hash value 8", "isready"])
             worker.postMessage(cmd);
         } else if (data === "readyok") {
-          worker.postMessage("position fen " + fen);
+          const history = game.history({ verbose: true });
+          worker.postMessage(
+            "position fen " +
+              (history[0]?.before || fen) +
+              (history.length
+                ? " moves " + history.map((m) => m.lan).join(" ")
+                : ""),
+          );
           worker.postMessage("go nodes 14000");
         } else if (data.startsWith("bestmove ")) {
           const move = data.split(" ")[1];

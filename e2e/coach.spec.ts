@@ -13,6 +13,10 @@ test("Studio coach preserves edits and offers hints and local play", async ({
   await coach.locator("#mode").selectOption("lab");
   await coach.locator("#topic").selectOption("mate");
   await coach.locator("#start").click();
+  await expect(coach.locator("#example")).toBeVisible();
+  await expect(coach.locator("#hint")).toBeHidden();
+  await expect(coach.locator("#arrows polyline")).toHaveCount(0);
+  await coach.locator("#example").click();
   await expect(coach.locator("#hint")).toContainText("h5 → f7");
   for (const square of ["h5", "f7"])
     await coach.locator('[data-square="' + square + '"]').click();
@@ -59,6 +63,7 @@ test("Black, resume, branch and stable timeline", async ({ page }) => {
     "h1",
   );
   await expect(page.locator("#timeline button")).toHaveCount(1);
+  await expect(page.locator("#status")).toContainText("Du bist am Zug");
   for (const s of ["e7", "e5"]) await page.click('[data-square="' + s + '"]');
   await expect(page.locator("#timeline button")).toHaveCount(3);
   await page.click("#back");
@@ -75,8 +80,10 @@ test("Fork requires follow-up, transfer withholds hints", async ({ page }) => {
   await page.selectOption("#mode", "tactics");
   await page.selectOption("#topic", "fork");
   await page.click("#start");
+  await page.click("#example");
   await expect(page.locator("#hint")).toContainText("b5 → c7");
   for (const s of ["b5", "c7"]) await page.click('[data-square="' + s + '"]');
+  await page.click("#example");
   await expect(page.locator("#hint")).toContainText("c7 → a8");
   for (const s of ["c7", "a8"]) await page.click('[data-square="' + s + '"]');
   await expect(page.locator("#caption")).toContainText("Mit Hilfe");
@@ -86,6 +93,28 @@ test("Fork requires follow-up, transfer withholds hints", async ({ page }) => {
   await page.click("#start");
   await expect(page.locator("#tip")).toBeDisabled();
   await page.click("#danger");
+  await expect(page.locator("#reply")).toContainText("selbstständig");
   await expect(page.locator("#hint")).toBeHidden();
   await expect(page.locator("#arrows polyline")).toHaveCount(0);
+});
+test("Unassisted transfer does not reveal the next move in comments, chat or timeline", async ({
+  page,
+}) => {
+  await page.goto("./coach/");
+  await page.selectOption("#mode", "tactics");
+  await page.selectOption("#topic", "fork");
+  await page.locator("#setup summary").first().click();
+  await page.selectOption("#stage", "3");
+  await page.selectOption("#help", "off");
+  await page.selectOption("#pace", "100");
+  await page.click("#start");
+  await expect(page.locator("#status")).toContainText("Du bist am Zug");
+  await expect(page.locator("#comment")).not.toContainText("Suche zwei Ziele");
+  for (const s of ["f4", "e6"]) await page.click('[data-square="' + s + '"]');
+  await expect(page.locator("#timeline button")).toHaveCount(2);
+  await page.click("#why");
+  for (const id of ["comment", "reply", "timeline"])
+    await expect(page.locator("#" + id)).not.toContainText("c7");
+  await expect(page.locator("#hint")).toBeHidden();
+  await expect(page.locator("#example")).toBeHidden();
 });

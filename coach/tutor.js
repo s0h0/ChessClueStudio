@@ -247,3 +247,50 @@ export function answer(g, question, best, deferHints = false, player = "w") {
   }
   return "Ich verstehe vor allem Schachfragen. Frag etwa „Was droht?“, „Wer deckt e4?“, „Wie zieht der Springer?“ oder „Was wäre mit e2 e4?“";
 }
+
+// Collect concrete board evidence only after a mating move has been played.
+export function mateEvidence(game) {
+  if (!game.isCheckmate()) return { text: "", lines: [] };
+  const side = game.turn(),
+    other = side === "w" ? "b" : "w";
+  const king = game
+    .board()
+    .flat()
+    .find((p) => p?.type === "k" && p.color === side).square;
+  const attackers = game.attackers(king, other);
+  const lines = attackers.map((a) => [a, king, "threat"]);
+  const blocked = [],
+    covered = [];
+  for (const file of "abcdefgh")
+    for (const rank of "12345678") {
+      const s = file + rank;
+      if (
+        s === king ||
+        Math.abs(file.charCodeAt(0) - king.charCodeAt(0)) > 1 ||
+        Math.abs(+rank - king[1]) > 1
+      )
+        continue;
+      if (game.get(s)?.color === side) {
+        blocked.push(s);
+        continue;
+      }
+      const trial = new Chess(game.fen());
+      trial.remove(king);
+      const guard = trial.attackers(s, other)[0];
+      if (guard) {
+        covered.push(s);
+        if (guard !== attackers[0]) lines.push([guard, s, "defense"]);
+      }
+    }
+  return {
+    lines,
+    text: [
+      "Schach von " + list(attackers) + ".",
+      blocked.length ? "Eigene Figuren versperren " + list(blocked) + "." : "",
+      covered.length ? "Bewacht: " + list(covered) + "." : "",
+      "Kein legaler Schlag und kein Dazwischenziehen rettet den König.",
+    ]
+      .filter(Boolean)
+      .join(" "),
+  };
+}

@@ -346,11 +346,15 @@ export function Diagram({
       {marks.map((m, i) => {
         if (steps && m.role === "correct") {
           const [x, y] = center(m.from, black);
+          const [fromX, fromY] = center(arrows[arrows.length - 1].from, black);
+          // Keep the check clear of the incoming tip and the step numeral.
+          const checkX = x + (fromX > x ? -0.24 : 0.24);
+          const checkY = y + (fromY > y ? -0.24 : 0.24);
           return (
             <path
               key={"check" + i}
               data-count-check={m.from}
-              transform={`translate(${x + 0.24} ${y + 0.24})`}
+              transform={`translate(${checkX} ${checkY})`}
               d="M-.135 0 L-.045 .095 L.135 -.115"
               stroke={palette.correct}
               strokeWidth=".078"

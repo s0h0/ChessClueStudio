@@ -70,3 +70,11 @@ it("requires counted fields behind a green total", () => {
   c.back[0].marks = [];
   expect(issues(c, p).join()).toContain("missing board role");
 });
+it("places the check away from the incoming vertical arrowhead", () => {
+  expect(show(10)).toContain(
+    'data-count-check="f5" transform="translate(5.74 3.26)"',
+  );
+  expect(show(12)).toContain(
+    'data-count-check="c4" transform="translate(2.74 4.74)"',
+  );
+});

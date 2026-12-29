@@ -1,0 +1,123 @@
+main.card-admin {
+  margin: 0 auto;
+  width: min(100%, 1120px);
+  padding: 18px clamp(12px, 3vw, 36px);
+  text-align: center;
+  position: relative;
+}
+.card-admin > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  position: absolute;
+  left: 20px;
+  top: 44px;
+  font-weight: 600;
+  color: #57329d;
+  text-decoration: none;
+}
+.card-admin > a:hover {
+  text-decoration: underline;
+}
+.review-filters,
+.review-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 2.4vw, 32px);
+  margin: auto;
+}
+.review-filters {
+  max-width: min(680px, calc(100% - 180px));
+  text-align: left;
+}
+.review-filters label,
+.review-pair figcaption {
+  font-size: 13px;
+  font-weight: 600;
+  color: #504467;
+}
+.review-filters select {
+  margin-top: 4px;
+  width: 100%;
+  background: white;
+  height: 42px;
+  text-overflow: ellipsis;
+}
+.review-pair {
+  margin: 16px auto 22px;
+  max-width: min(934px, max(440px, calc((100dvh - 228px) * 1.43 + 22px)));
+}
+.review-pair figcaption {
+  margin-bottom: 8px;
+}
+.review-pager {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  max-width: 680px;
+  margin: auto;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.review-pager small {
+  display: block;
+  color: #544c65;
+  overflow-wrap: anywhere;
+}
+.review-pager button {
+  height: 44px;
+  min-width: 106px;
+  gap: 4px;
+  color: #fff;
+  background: #57329d;
+  border: 0;
+  border-radius: 12px;
+}
+.review-pager button:enabled:hover {
+  background: #402076;
+}
+@media (max-width: 740px) {
+  .card-admin > a {
+    position: static;
+    display: flex;
+    width: fit-content;
+    margin-bottom: 12px;
+  }
+  .review-filters {
+    max-width: none;
+  }
+  .review-pager button {
+    min-width: 0;
+    padding: 6px 9px;
+  }
+  .review-pager small {
+    font-size: 11px;
+  }
+}
+.review-pair button.proof-card {
+  display: block;
+  padding: 0;
+  border: none;
+  width: 100%;
+  cursor: zoom-in;
+  font: inherit;
+  background: white;
+}
+.review-pair figcaption svg {
+  vertical-align: middle;
+}
+.review-zoom {
+  border: none;
+  background: transparent;
+  padding: 0 6px 12px;
+  max-width: 100%;
+  width: min(100%, max(350px, calc((100dvh - 87px) * 0.716)));
+  max-height: 100dvh;
+}
+.review-zoom::backdrop {
+  background: #160f2bd9;
+}
+.review-zoom button {
+  margin: 4px auto 10px;
+  min-height: 44px;
+}

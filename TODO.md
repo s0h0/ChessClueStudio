@@ -1,5 +1,9 @@
 # Implementation backlog
 
+## Kartenansicht
+
+- [x] Kartenansicht mit beiden Seiten, Deck- und Lernzielfilter sowie Vergrößerung.
+
 ## Kartensets
 
 - [x] Link the Basics tile to a dedicated overview of the ten mini-decks.

@@ -1,5 +1,9 @@
 # Release notes
 
+## Kartenansicht
+
+Unter Management & Admin öffnet „Kartenansicht“ beide Seiten nebeneinander. Nach Deck und Lernziel filtern, mit Pfeiltasten blättern und einzelne Seiten antippen, um sie zu vergrößern.
+
 ## Kartensets
 
 Card Game Basics opens a dedicated mini-deck catalogue with expandable topics in both the shop and the Card Game page.

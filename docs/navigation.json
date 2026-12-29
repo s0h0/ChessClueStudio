@@ -18,5 +18,6 @@
  ["admin",1,"#studio","Card Studio","Verwaltung","Beibehalten"],
  ["admin",2,"#verkaufsplan","Erster Verkauf","Verwaltung","Beibehalten"],
  ["admin",3,"#modern","Kartendesign","Verwaltung","Beibehalten"],
- ["admin",4,"#design","Design","Alter Link","Alias erhalten"]
+ ["admin",4,"#design","Design","Alter Link","Alias erhalten"],
+ ["admin",5,"#admin","Kartenansicht","Vorder- und Rückseite","Nach Deck und Lernziel filtern"]
 ]

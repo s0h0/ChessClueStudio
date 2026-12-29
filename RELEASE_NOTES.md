@@ -1,5 +1,9 @@
 # Release notes
 
+## ChessClue Starter Set · 49,95 €
+
+Der [Shop](https://s0h0.github.io/ChessClueStudio/#kaufen) zeigt das Starter Set mit dem neuen geschlossenen Kartonbild. Enthalten sind die Lernpfade 01–05 mit 242 Karten und zehn zusätzliche Aktionskarten: insgesamt 252 Karten, für 1–8 Spieler ab 5 Jahren. Der Shop bleibt eine Produktvorschau; Bestellungen sind weiterhin nicht freigeschaltet.
+
 ## Print Studio · Decks gemeinsam drucken
 
 Im [Studio](https://s0h0.github.io/ChessClueStudio/#studio) unter **Print Studio** mit **Multiple decks** einzelne Decks auswählen oder mit **Select all decks** die ganze Sammlung übernehmen. **Export PDF proof** erzeugt im Modus **Alternating** eine PDF mit Vorder- und Rückseiten. Die gemeinsame A6-Regelkarte steht einmal ganz vorn. Die Fantasiekarte bleibt in der Mitte ihres Decks. Die Katalogauswahl und **Approved only** gelten weiterhin. Für einen Entwurfsdruck der öffentlichen Mini-Decks den Freigabefilter ausschalten.

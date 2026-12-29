@@ -23,7 +23,9 @@ const guest = (value?: string) =>
     .update(key.parse(value?.replace(/^Bearer /, "")))
     .digest("hex");
 const inquiry = z.strictObject({
-  product: z.int().min(1).max(6),
+  product: z
+    .int()
+    .refine((id) => products.some((product) => product.id === id)),
   email: z.email().max(254),
   message: z.string().trim().min(1).max(2000),
 });
@@ -244,7 +246,7 @@ export function commerce({
           q,
           id,
           support,
-          products[v.product - 1].name,
+          products.find((product) => product.id === v.product)!.name,
           v.message,
           v.email,
         );

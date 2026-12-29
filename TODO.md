@@ -1,5 +1,10 @@
 # Implementation backlog
 
+## Starter Set im Shop
+
+- [x] Starter Set für 49,95 € mit dem freigegebenen geschlossenen Kartonbild, fünf Lernpfaden und zehn Aktionskarten ergänzen. [Umfang und Prüfung](docs/reviews/starter-set-shop.md)
+- [ ] Vor Bestellfreigabe Verpackung, Aktionskarten-Druckdateien, Lagerbestand und Versand bestätigen. Bei Nutzung des Commerce-Dienstes Migration 002 und den aktualisierten Katalog gemeinsam bereitstellen.
+
 ## Print Studio · Sammeldruck
 
 - [x] Mehrfachauswahl, gemeinsame A6-Beilage, Prüfung je Deckausgabe und Seitengrößen im PDF. [Prüfprotokoll](docs/reviews/print-selection.md)

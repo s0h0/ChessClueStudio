@@ -1,0 +1,272 @@
+{
+  "loose": [
+    "Ungedeckte Figur",
+    "Schlage eine ungedeckte Figur und behalte den Vorteil beim direkten Gegenschlag.",
+    "Welche Figur steht allein?",
+    "Suche einen sicheren Schlag",
+    "Eine ungedeckte Figur hat keinen direkten Beschützer.",
+    "Prüfe auch Gegenschläge auf anderen Feldern.",
+    [
+      "Kg1 Rd1 kg8 bd6",
+      "Kc1 Bb2 kh8 rf6 Pa2",
+      "Kh1 Nf3 ka8 qe5 Pb3",
+      "Kb1 Qc2 kg7 nc6"
+    ]
+  ],
+  "fork": [
+    "Gabel",
+    "Gib Schach und gewinne danach die zweite Figur.",
+    "Suche zwei Ziele.",
+    "Prüfe einen Doppelangriff",
+    "Der König braucht sofort Hilfe. Danach kannst du das zweite Ziel schlagen.",
+    "Kann dein Angreifer geschlagen werden?",
+    [
+      "fork:0",
+      "Kf1 Ne4 kg8 rd7 Pa2",
+      "Kb2 Nd5 kc8 rg8 Pa3",
+      "Ka1 Nf4 kf8 rc7 Pa2"
+    ]
+  ],
+  "pin": [
+    "Fesselung",
+    "Fessle eine Figur so an den König, dass sie keinen Zug hat.",
+    "Suche eine Linie zum König.",
+    "Greife entlang der Linie an",
+    "Die Figur darf nicht aus der Linie ziehen. Sonst stünde ihr König im Schach.",
+    "Ein Angriff allein reicht noch nicht. Steht der König dahinter?",
+    ["Kh1 Ra1 ke8 ne6", "Kg1 Bf1 ke8 nc6", "Kb1 Rh2 kc8 nc5", "Ka1 Bf1 kg8 ne6"]
+  ],
+  "skewer": [
+    "Spieß",
+    "Gib Schach und schlage danach die Figur dahinter.",
+    "Wo stehen König und Ziel in einer Linie?",
+    "Nutze eine lange Linie",
+    "Der König musste die Linie räumen. Dahinter stand das zweite Ziel.",
+    "Prüfe, ob der König den Angreifer schlagen oder die Figur decken kann.",
+    ["Kh1 Ra1 ke5 qe8", "Ka2 Rh2 kc5 qc8", "Kh2 Ra3 kd5 qd8", "Ka1 Rb1 kf4 qf8"]
+  ],
+  "discovery": [
+    "Abzug",
+    "Öffne eine Schachlinie und schlage mit der weggezogenen Figur ein Ziel.",
+    "Welche eigene Figur steht im Weg?",
+    "Räume die Linie mit Tempo",
+    "Eine Figur öffnet den Angriff der anderen und greift selbst ein zweites Ziel an.",
+    "Die hintere Figur soll Schach geben.",
+    [
+      "Kh1 Re1 Ne4 ke8 nb7",
+      "Ka1 Rd1 Nd3 kd8 nh5",
+      "Kh2 Rc2 Nc4 kc8 nf5",
+      "Ka2 Rf2 Nf5 kf8 nc8"
+    ]
+  ],
+  "centre": [
+    "Zentrum",
+    "Besetze mit einem Bauern ein sicheres Zentrumsfeld.",
+    "Wo treffen sich die vier mittleren Felder?",
+    "Öffne Raum für deine Figuren",
+    "Ein Bauer im Zentrum nimmt Raum und öffnet Wege für andere Figuren.",
+    "Ein Randbauer wirkt hier nicht auf die Mitte.",
+    ["moves:", "moves:Nf3 d5", "moves:Nc3 e5", "moves:c4 e6"]
+  ],
+  "open": [
+    "Offenes Spiel",
+    "Entwickle eine Leichtfigur vom Startfeld, ohne sie einfach herzugeben.",
+    "Welche Figur wartet noch hinten?",
+    "Bringe Springer oder Läufer ins Spiel",
+    "Eine weitere Figur spielt mit. Prüfe, ob sie auch die Mitte erreicht.",
+    "Eine frühe Dame kann mit Tempo angegriffen werden.",
+    [
+      "moves:e4 e5",
+      "moves:e4 e5 Nf3 Nc6",
+      "moves:e4 e5 Bc4 d6",
+      "moves:e4 e5 Nc3 Nf6"
+    ]
+  ],
+  "queenPawn": [
+    "Damenbauernspiel",
+    "Entwickle eine Leichtfigur sicher.",
+    "Nach d4 und d5 ist die Mitte besetzt.",
+    "Hole Verstärkung vom Startfeld",
+    "Springer und Läufer sind entwickelt, wenn sie ihre Startfelder verlassen und mitspielen.",
+    "Noch ein Zug mit derselben Figur lässt andere Figuren warten.",
+    [
+      "moves:d4 d5",
+      "moves:d4 d5 c4 e6",
+      "moves:d4 d5 Nf3 c6",
+      "moves:d4 d5 Bf4 Nf6"
+    ]
+  ],
+  "castle": [
+    "König in Sicherheit",
+    "Rochiere jetzt.",
+    "Ist der Weg frei und sicher?",
+    "Ziehe den König zwei Felder",
+    "König und Turm kommen mit einem Zug ins Spiel.",
+    "Ein einzelner Königszug kostet das Recht zu rochieren.",
+    [
+      "moves:e4 e5 Nf3 Nc6 Bc4 Bc5",
+      "moves:d4 d5 Nf3 Nf6 g3 e6 Bg2 Be7",
+      "moves:e4 c5 Nf3 d6 Be2 Nc6",
+      "moves:c4 e5 Nc3 Nf6 g3 d5 cxd5 Nxd5 Bg2 Be6 Nf3 Nc6"
+    ]
+  ],
+  "queen": [
+    "Dame bleibt zu Hause",
+    "Entwickle eine leichte Figur vom Startfeld auf ein sicheres Feld statt der Dame.",
+    "Welche Figur kostet bei einem Angriff weniger Zeit?",
+    "Lass die Dame warten",
+    "Die Dame hat viele Möglichkeiten, ist aber ein wertvolles Angriffsziel.",
+    "Ein früher Damenausflug gibt dem Gegner Gelegenheit zur Entwicklung.",
+    ["moves:e4 c5", "moves:d4 Nf6", "moves:e3 d5", "moves:c4 c5"]
+  ],
+  "threat": [
+    "Frühe Damendrohung",
+    "Verhindere das drohende Matt in einem Zug, ohne eine Figur einzustellen.",
+    "Dame und Läufer zielen auf denselben Bauern.",
+    "Blockiere oder decke",
+    "Erst das Matt verhindern, dann weiter entwickeln.",
+    "Ein Angriff auf die Dame hilft nicht, wenn sie sofort mattsetzt.",
+    [
+      "moves:e4 e5 Bc4 Nc6 Qh5",
+      "moves:e4 e5 Qf3 Nc6 Bc4",
+      "moves:e4 e5 Bc4 d6 Qh5",
+      "moves:e4 e5 Bc4 Bc5 Qf3"
+    ]
+  ],
+  "support": [
+    "König hilft",
+    "Verwandle innerhalb von drei eigenen Zügen sicher. Vermeide Patt und sofortigen Verlust der neuen Figur.",
+    "Wer kontrolliert das Umwandlungsfeld?",
+    "Prüfe, wer das nächste Feld sichert",
+    "Dein König sichert den Weg. Bei der Opposition stehen die Könige einander mit einem Feld Abstand gegenüber.",
+    "Ein zu früher Bauernzug kann den Weg versperren oder pattsetzen.",
+    ["Kc6 Pd6 kd8", "Ke6 Pf6 kh8", "Kd6 Pe6 kf8", "Kd6 Pc6 ka8"]
+  ],
+  "draw": [
+    "Remis halten",
+    "Erreiche sofort ein Remis.",
+    "Kannst du den letzten Bauern entfernen?",
+    "Prüfe einen Königszug",
+    "Zwei Könige allein können nicht mattsetzen.",
+    "Ein wartender Zug lässt den Bauern weiterlaufen.",
+    ["Ke3 pd3 ka6", "Kg2 pf3 kc5", "Kc1 pc2 kg3", "Kb5 pc5 ke4"]
+  ],
+  "race": [
+    "Bauernrennen",
+    "Verwandle zuerst und sicher, spätestens mit deinem zweiten Zug.",
+    "Zähle die Schritte beider Bauern.",
+    "Denke auch an Schach",
+    "Der erste umgewandelte Bauer verändert das Material. Prüfe danach weiter die gegnerische Drohung.",
+    "Verliere kein Tempo im Rennen.",
+    ["Kh1 Pa6 kh8 pc4", "Kc1 Pf6 kb8 pb4", "Ka3 Pd6 kg8 ph4", "Kb2 Pg6 kc8 pe4"]
+  ],
+  "queenMate": [
+    "Dame und König",
+    "Verwerte den Vorteil mit Matt in höchstens zwei Zügen.",
+    "Dränge den König an den Rand.",
+    "Dein König nimmt Fluchtfelder",
+    "Der eigene König kontrolliert Auswege. Die Dame gibt das letzte Schach.",
+    "Ohne Schach und ohne Ausweg wäre es Patt.",
+    ["two:1", "two:2", "two:3", "two:4"]
+  ],
+  "rook": [
+    "Turm und König",
+    "Setze mit dem Turm in einem Zug matt.",
+    "Der eigene König bildet eine Mauer.",
+    "Schließe die letzte Reihe oder Linie",
+    "Der Turm gibt aus sicherer Entfernung Schach. Dein König nimmt die Fluchtfelder.",
+    "Ein Schach direkt neben dem König kann den Turm kosten.",
+    ["Ke6 Ra1 ke8", "Kc4 Rh2 ka4", "Kf6 Rb3 kf8", "Kf3 Ra5 kh3"]
+  ],
+  "stale": [
+    "Patt vermeiden",
+    "Vermeide Patt und setze direkt matt.",
+    "Der andere König braucht entweder einen Zug oder Schach.",
+    "Schließe die Auswege mit Schach",
+    "Ohne legalen Zug entscheidet das Schach zwischen Matt und Patt.",
+    "Kein Schach? Prüfe, ob noch ein Zug bleibt.",
+    ["Kc6 Qd7 ka8", "Ke6 Qh6 ke8", "Kc3 Qb5 ka1", "Kf3 Qd2 kh1"]
+  ],
+  "status": [
+    "Schach, Matt oder Patt?",
+    "Was gilt für deine Seite?",
+    "Ist der König angegriffen?",
+    "Suche legale Züge.",
+    "Matt braucht Schach und keinen Ausweg. Patt bedeutet keinen Zug ohne Schach.",
+    "Prüfe Flucht, Schlagen und Blockieren.",
+    ["status:3", "status:1", "status:4", "status:7"]
+  ],
+  "mate": [
+    "Matt in einem Zug",
+    "Setze mit einem Zug matt.",
+    "Suche Schachgebote.",
+    "Nimm alle Auswege",
+    "Der König kann weder fliehen noch den Angriff abwehren.",
+    "Nur Schach reicht noch nicht.",
+    ["trap:0", "academy:004iZ", "academy:001KR", "trap:1"]
+  ],
+  "back": [
+    "Grundreihenmatt",
+    "Setze auf der Grundreihe matt.",
+    "Welche Bauern stehen ihrem König im Weg?",
+    "Nutze eine offene Linie",
+    "Die eigenen Bauern versperren die Flucht. Ein Schach auf der letzten Reihe entscheidet.",
+    "Achte auf mögliche Verteidiger der letzten Reihe.",
+    [
+      "mate:0",
+      "mate:1",
+      "Kh1 Qc2 ke8 pd7 pe7 pf7",
+      "Ka2 Re3 kg8 pf7 pg7 ph7 re8"
+    ]
+  ],
+  "supported": [
+    "Geschützte Dame",
+    "Setze mit einer gedeckten Dame direkt neben dem König matt.",
+    "Wer kann die Dame schützen?",
+    "Prüfe den Schutz durch deinen König",
+    "Der König darf die gedeckte Dame nicht schlagen. Sie kontrolliert die Nachbarfelder.",
+    "Eine ungeschützte Dame könnte geschlagen werden.",
+    ["Kc6 Qb3 ka8", "Ke6 Qg5 ke8", "Kf4 Qg2 kh4", "Kc3 Qe2 ka1"]
+  ],
+  "two": [
+    "Fluchtfelder",
+    "Setze in höchstens zwei eigenen Zügen matt.",
+    "Welche Fluchtfelder bleiben?",
+    "Beschränke zuerst den König",
+    "Nach jeder Antwort gibt es mindestens einen Mattzug.",
+    "Rechne auch mit einer anderen Antwort.",
+    ["two:5", "two:6", "two:7", "two:8"]
+  ],
+  "defend": [
+    "Matt abwehren",
+    "Verhindere jedes gegnerische Matt im nächsten Zug.",
+    "Dein König hat wenig Platz.",
+    "Schaffe Luft oder schütze die Grundreihe",
+    "Der Gegner hat jetzt kein sofortiges Matt.",
+    "Prüfe nach deinem Zug jedes gegnerische Schach.",
+    [
+      "Kg1 Pf2 Pg2 Ph2 ka8 re8",
+      "Kb1 Pa2 Pb2 Pc2 kg8 rf8",
+      "Ke1 Pd2 Pe2 Pf2 Pb2 kh7 ra8",
+      "Kh1 Pg2 Ph2 Pe2 kb6 rc8"
+    ]
+  ],
+  "recognise": [
+    "Motiv erkennen",
+    "Gabel oder Fesselung gegen deinen König?",
+    "Stehst du im Schach?",
+    "Sieh dir die Linie zum König an.",
+    "Die Gabel greift zwei Ziele an. Bei der Fesselung steht eine Figur vor dem König.",
+    "Überlege, welche Figur sich bewegen darf.",
+    ["Ke1 Ra1 nc2 kh8", "Ke1 Ne3 re8 ka8", "Kc1 Qg1 ne2 kb8", "Kg1 Nf2 bc5 ka8"]
+  ],
+  "opposition": [
+    "Opposition",
+    "Stelle deinen König dem anderen mit einem freien Feld dazwischen gegenüber und decke deinen Bauern.",
+    "Wo muss der andere König ausweichen?",
+    "Suche dieselbe Reihe oder Linie",
+    "Die Könige stehen sich mit einem freien Feld dazwischen gegenüber. Der andere König muss ausweichen.",
+    "Diagonal zählt hier nicht. Achte auch auf deinen Bauern.",
+    ["Kd3 Pd4 ke6", "Kf4 Pf5 kg7", "Kc5 Pc4 kb7", "Ka4 Pa6 kc5"]
+  ]
+}

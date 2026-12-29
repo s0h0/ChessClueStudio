@@ -27,7 +27,7 @@ test("dashboard, learning and shop fit four widths with reduced motion", async (
           "animation-name",
           "none",
         );
-        const demo = page.locator(".welcome .first-move img");
+        const demo = page.locator(".first-move img");
         await expect(demo).toHaveCSS("animation-name", "none");
         await expect(demo).toHaveAttribute("src", /first-move\.png$/);
       }
@@ -74,10 +74,13 @@ test("adventures 3–9 play through with persistence", async ({ page }) => {
       ),
     ],
   );
+  await page.reload();
   await page.setViewportSize({ width: 390, height: 844 });
   for (const p of adventures) {
-    // Wait for the dashboard to mount its hash listener after each reload.
-    await page.locator('.clueWelcome a[href="#learn/start"]').click();
+    await expect(page.locator(".trail-map [aria-current=step]")).toContainText(
+      p.group[1],
+    );
+    await page.locator(".trail-go").click();
     const path = page.locator(".adventure");
     await expect(path.locator("h1")).toContainText(p.group[1]);
     for (const [j, e] of p.tasks.entries()) {
@@ -103,7 +106,7 @@ test("adventures 3–9 play through with persistence", async ({ page }) => {
       await path.getByRole("button", { name: "Weiter", exact: true }).click();
     }
     await expect(path.getByRole("status")).toContainText("Geschafft");
-    await page.goto("/#suite");
+    await page.locator(".suite-home").click();
     await expect(page.locator(".clueWelcome")).toBeVisible();
     await page.reload();
   }
@@ -141,7 +144,8 @@ test("an incorrect checkpoint persists before revealing the answer", async ({
       ),
     },
   );
-  await page.locator('.clueWelcome a[href="#learn/start"]').click();
+  await page.reload();
+  await page.locator(".trail-go").click();
   const q = page.locator(".adventure .pool-question");
   await q.locator('[data-square="a1"]').click();
   await q.getByText("Prüfen", { exact: true }).click();
@@ -150,6 +154,6 @@ test("an incorrect checkpoint persists before revealing the answer", async ({
     "review",
   );
   await page.reload();
-  await page.locator(".cluepanel .cta").first().click();
+  await page.locator(".trail-go").click();
   await expect(q).toHaveAttribute("data-id", p.alternate[0].family);
 });

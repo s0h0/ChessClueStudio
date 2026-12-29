@@ -1,6 +1,4 @@
 import { menu, navTarget, publicRoute } from "./routes";
-import { FirstMove } from "./learning/FirstMove";
-import { Welcome } from "./learning/Welcome";
 import { addMates, diagrams } from "./learning/decks";
 
 import { PrototypeVault } from "./PrototypeVault";
@@ -27,7 +25,6 @@ import {
   Gamepad2,
   ShoppingBag,
   GraduationCap,
-  Dumbbell,
   Layers,
   LayoutGrid,
   BookOpen,
@@ -1162,7 +1159,14 @@ function App() {
               ChessClue
             </span>
           )}
-          <a className="suite-home" href="#suite" onClick={() => expand(false)}>
+          <a
+            className="suite-home"
+            href="#suite"
+            onClick={() => {
+              requestMap((v) => v + 1);
+              expand(false);
+            }}
+          >
             SUITE
           </a>
         </div>
@@ -1179,7 +1183,11 @@ function App() {
               <a
                 key={href}
                 href={href}
-                aria-current={navTarget(play) === href ? "page" : undefined}
+                aria-current={
+                  navTarget(play === "#suite" ? "#learn" : play) === href
+                    ? "page"
+                    : undefined
+                }
                 onClick={() => {
                   if (location.hash === href && href === "#learn")
                     requestMap((v) => v + 1);
@@ -1248,80 +1256,7 @@ function App() {
           <span>Lock</span>
         </button>
       </aside>
-      {play === "#suite" ? (
-        <main className="suite-start" lang="de">
-          <div className="welcome">
-            <div>
-              <small>
-                <img className="clue-badge" src={unicorn} alt="" />
-                SCHACH ENTDECKEN
-              </small>
-              <h1>ChessClue Suite</h1>
-              <Welcome />
-            </div>
-            <FirstMove />
-          </div>
-          <div className="destinations">
-            {(
-              [
-                [
-                  "learn",
-                  "Lernen",
-                  "Erkunde neun Abenteuer, übe frei und wiederhole Fehler.",
-                  GraduationCap,
-                ],
-                [
-                  "spielen",
-                  "Card Battle online",
-                  "Löse Schachrätsel allein oder mit anderen.",
-                  Gamepad2,
-                ],
-                [
-                  "coach",
-                  "KI-Coach",
-                  "Spiele gegen Clue und stelle Fragen zu deinen Zügen.",
-                  Bot,
-                ],
-                [
-                  "regeln",
-                  "Regeln",
-                  "Teste eine Runde und lerne die Online-Regeln kennen.",
-                  BookOpen,
-                ],
-                [
-                  "kaufen",
-                  "Shop",
-                  "Entdecke Spiele, Lernmaterial und digitale Angebote für zu Hause, Schule und Verein.",
-                  ShoppingBag,
-                ],
-              ] as const
-            ).map(([route, label, description, Icon]) => (
-              <a key={route} href={"#" + route}>
-                <Icon />
-                <strong>{label}</strong>
-                <span>{description}</span>
-              </a>
-            ))}
-          </div>
-          <details className="suite-admin">
-            <summary>Management &amp; Admin</summary>
-            <div className="destinations">
-              <a href="#studio">
-                <LayoutGrid />
-                Card Studio
-              </a>
-              <a href="#verkaufsplan">
-                <Flag />
-                Erster Verkauf
-              </a>
-              <a href="#modern">
-                <Palette />
-                Kartendesign
-              </a>
-            </div>
-          </details>
-        </main>
-      ) : play === "#verkaufsplan" ? (
+      {play === "#verkaufsplan" ? (
         <SalesPlan />
       ) : play === "#coach" ? (
         <div className="studio-play">

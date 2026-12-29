@@ -1,5 +1,7 @@
 # Release notes
 
+Suite und Lernen zeigen denselben Lernpfad mit neun Stationen. Die Startkarte nennt die nächste Aufgabe. KI-Coach und freies Quiz öffnen sich direkt daneben.
+
 #38 · Getrennte Tippanzeige, mehrteilige Lösungswörter und Zeichenschlüssel für Brett und PDF.
 
 #35 · Lernen bündelt freie Übungen und Lernpfad. Card Battle online behält bestehende Raumlinks.

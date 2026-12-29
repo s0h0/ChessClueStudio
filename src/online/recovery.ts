@@ -1,27 +1,3 @@
-// Count foreground time only. Repeated visibility events cannot extend the budget.
-export function foregroundDeadline(expire: () => void, budget = 90000) {
-  let remaining = budget;
-  let started: number | undefined;
-  let timer: ReturnType<typeof setTimeout>;
-  function sync() {
-    if (document.hidden) {
-      if (started === undefined) return;
-      clearTimeout(timer);
-      remaining = Math.max(0, remaining - (performance.now() - started));
-      started = undefined;
-    } else if (started === undefined) {
-      started = performance.now();
-      timer = setTimeout(expire, remaining);
-    }
-  }
-  document.addEventListener("visibilitychange", sync);
-  sync();
-  return () => {
-    clearTimeout(timer);
-    document.removeEventListener("visibilitychange", sync);
-  };
-}
-
 // Preserve existing UDP endpoints and credentials. Only the built-in PeerJS
 // config passes here, never a deployment's custom ICE response.
 export function withTcp(servers: RTCIceServer[]) {

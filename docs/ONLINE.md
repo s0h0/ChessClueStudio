@@ -65,6 +65,6 @@ Run `ROOM_URL=http://127.0.0.1:4178/spiel/ node scripts/check-group.mjs` to test
 
 ## Mobilen Beitritt prüfen
 
-Die 90 Sekunden für eine verlorene Vermittlung einer bereits angemeldeten WebRTC-Spielleitung zählen nur im Vordergrund. Bei Ausfall im Hintergrund wartet die Wiederanmeldung auf die Rückkehr. Nach dem Teilen also gleich ins Spiel zurückkehren. Ein geschlossener oder vom Betriebssystem entladener Gastgeber-Tab verliert weiterhin seinen lokalen Raum. Gastfristen und Spieluhren laufen unabhängig davon.
+Eine bereits angemeldete WebRTC-Spielleitung versucht bei Verlust der Vermittlung die Anmeldung ohne feste Ablauffrist erneut. Im Hintergrund kann das Handy diese Versuche aussetzen. Nach dem Teilen also gleich ins Spiel zurückkehren. Ein geschlossener oder vom Betriebssystem entladener Gastgeber-Tab verliert weiterhin seinen lokalen Raum. Gastfristen und Spieluhren laufen unabhängig davon.
 
 Bei der Standardkonfiguration versucht der Browser die vorhandenen PeerJS-TURN-Adressen auch über TCP. Eigene ICE-Konfigurationen bleiben unverändert. Ein Fehler 701 allein zeigt keine gescheiterte Partie. Wenn nach dem Angebot der Kanal scheitert oder 20 Sekunden lang nicht öffnet, erscheint eine zeitlich begrenzte Hilfe. Ein erfolgreicher Weg über ein Relay ist erst durch einen ausgewählten Pfad mit relay belegt. Für Netze, die diese Wege blockieren, bleibt ein eigener WebSocket-Dienst oder TURN mit TLS auf Port 443 erforderlich.

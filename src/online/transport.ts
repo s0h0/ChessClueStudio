@@ -1,4 +1,4 @@
-import { foregroundDeadline, lobbyNotice, withTcp } from "./recovery";
+import { lobbyNotice, withTcp } from "./recovery";
 import { reportFailure } from "./report";
 import { heartbeat } from "./heartbeat";
 import { decoder, sendSnapshot } from "./frames";
@@ -46,35 +46,17 @@ export function connectRoom(
     sequence = 0,
     attempt = 0,
     generation = 0,
+    repairs = 0,
     joined = false;
   let release = () => {},
     send = (_m: Command) => {};
   let retry: ReturnType<typeof setTimeout>,
     timeout: ReturnType<typeof setTimeout>;
   let expiry: ReturnType<typeof setTimeout> | undefined;
-  let cancelHostDeadline: (() => void) | undefined;
-  function expectReconnect() {
-    if (hosting) {
-      cancelHostDeadline ??= foregroundDeadline(() =>
-        connectionFailed(
-          "Die Verbindung ist abgelaufen. Erstelle einen neuen Raum.",
-        ),
-      );
-    } else {
-      expiry ??= setTimeout(
-        () =>
-          connectionFailed(
-            "Die Verbindung ist abgelaufen. Bitte um eine neue Einladung.",
-          ),
-        90000,
-      );
-    }
-  }
   function restored() {
-    cancelHostDeadline?.();
-    cancelHostDeadline = undefined;
     clearTimeout(expiry);
     expiry = undefined;
+    repairs = 0;
     joined = true;
     clearTimeout(timeout);
     status("");
@@ -99,6 +81,11 @@ export function connectRoom(
     window.addEventListener("pageshow", resume);
     document.addEventListener("visibilitychange", resume);
   }
+  // The host owns the room. Losing the directory must not evict the host
+  // or tear down established game channels. Back off until restored or closed.
+  const repairDelay = () => Math.min(1500 * 2 ** Math.min(repairs++, 4), 20000);
+  const hasGuests = () =>
+    hub?.game.view(Date.now()).players.some((p, i) => i > 0 && p.online);
   function stop() {
     if (typeof window !== "undefined") {
       window.removeEventListener("online", resume);
@@ -113,7 +100,6 @@ export function connectRoom(
     clearTimeout(timeout);
     clearTimeout(retry);
     clearTimeout(expiry);
-    cancelHostDeadline?.();
     clearInterval(clock);
     send = () => {};
     release();
@@ -165,7 +151,14 @@ export function connectRoom(
         );
         return;
       }
-      if (joined) expectReconnect();
+      if (joined && !hub)
+        expiry ??= setTimeout(
+          () =>
+            connectionFailed(
+              "Die Verbindung ist abgelaufen. Bitte um eine neue Einladung.",
+            ),
+          90000,
+        );
       status(
         joined
           ? "Verbindung unterbrochen. Wir verbinden dich wieder …"
@@ -178,13 +171,13 @@ export function connectRoom(
               (attempt + 1) +
               (mobileGuest ? " von 24" : " von 5"),
       );
-      const delay = joined ? 1500 : Math.min(1200 * attempt, 4000);
-      if (hosting && joined && document.hidden) {
-        trace("retry on foreground");
-      } else {
-        trace("retry in " + delay + "ms");
-        retry = setTimeout(open, delay);
-      }
+      const delay = joined
+        ? hub
+          ? repairDelay()
+          : 1500
+        : Math.min(1200 * attempt, 4000);
+      trace("retry in " + delay + "ms");
+      retry = setTimeout(open, delay);
       wake = () => {
         if (stopped) return;
         clearTimeout(retry);
@@ -324,15 +317,24 @@ export function connectRoom(
       function signalLost() {
         if (!current() || guest?.open) return;
         if (!hub || !joined || peer.destroyed) return lost();
-        status("Einladungen kurz pausiert. Wir verbinden dich wieder …");
-        clearTimeout(reconnect);
+        // PeerJS may report both error and disconnected for the same outage.
+        if (reconnect !== undefined) return;
+        status(
+          "Einladungen pausiert. Tab offen lassen. Wir verbinden automatisch …",
+        );
         clearTimeout(timeout);
-        expectReconnect();
         function repair() {
           clearTimeout(reconnect);
+          reconnect = undefined;
           wake = () => {};
           if (!current()) return;
-          timeout = setTimeout(timedOut, 18000);
+          timeout = setTimeout(() => {
+            if (!current()) return;
+            if (!hasGuests() || peer.destroyed) return timedOut();
+            // Cancel only the stalled signaling socket, not the WebRTC games.
+            if (!peer.disconnected) peer.disconnect();
+            else signalLost();
+          }, 18000);
           try {
             if (peer.disconnected) {
               trace("signaling reconnect");
@@ -341,24 +343,17 @@ export function connectRoom(
               wake = () => {
                 if (!current() || peer.open || Date.now() - started < 5000)
                   return;
-                // Keep healthy data channels until the normal timeout.
-                if (
-                  hub?.game
-                    .view(Date.now())
-                    .players.some((p, i) => i > 0 && p.online)
-                )
-                  return;
+                if (hasGuests()) return;
                 lost();
                 wake();
               };
-            } else if (!peer.open) lost();
+            } else if (!peer.open && !hasGuests()) lost();
           } catch {
             lost();
           }
         }
         wake = repair;
-        if (document.hidden) trace("signaling retry on foreground");
-        else reconnect = setTimeout(repair, 1500);
+        reconnect = setTimeout(repair, repairDelay());
       }
       peer.on("error", (e) => {
         trace("peer error " + safeType(e.type));
@@ -405,6 +400,7 @@ export function connectRoom(
           };
           trace("host ready");
           clearTimeout(reconnect);
+          reconnect = undefined;
           restored();
           send = (m) => local?.receive(m);
           hub.flush(true);

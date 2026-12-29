@@ -134,4 +134,4 @@ Der öffentliche Adminbereich enthält unter #verkaufsplan eine bearbeitbare Vor
 
 ## Mobilen Raum nach dem Teilen behalten
 
-Nach dem App-Wechsel soll eine bereits registrierte Spielleitung ihren Raum behalten. Die Wiederverbindungsfrist für die Vermittlung zählt nur im Vordergrund. Für schwierige Netze darf der Browser zusätzlich TCP bei denselben PeerJS-Relays ausprobieren. Ein fehlgeschlagener Kanal soll in der Lobby eine konkrete Hilfe auslösen, ohne andere Gäste zu blockieren.
+Nach dem App-Wechsel soll eine bereits registrierte Spielleitung ihren Raum behalten. Die Spielleitung versucht die Vermittlung ohne feste Ablauffrist erneut. Für schwierige Netze darf der Browser zusätzlich TCP bei denselben PeerJS-Relays ausprobieren. Ein fehlgeschlagener Kanal soll in der Lobby eine konkrete Hilfe auslösen, ohne andere Gäste zu blockieren.

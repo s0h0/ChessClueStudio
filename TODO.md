@@ -173,6 +173,10 @@ Card dimensions, manufacturer, artwork rights, authoritative dataset, print colo
 - [x] Local editable checklist for the physical game under Management & Admin.
 - [ ] Owner to validate demand, price, rights, print proof, sales terms, payment and fulfilment. No shop destination confirmed.
 
+## Browser host recovery
+- [x] Keep an open host alive through invitation service interruptions. See [recovery review](docs/reviews/host-signaling.md).
+- [ ] Check resuming a suspended host tab on physical phones.
+
 ## Wiederverbindung nach App-Wechsel
 - [x] Zeit im Hintergrund bei der Wiederanmeldung der Spielleitung ausnehmen. Abbruch nach 105 simulierten Sekunden und anschließenden Beitritt prüfen. Fehlgeschlagene Kanäle in der Lobby erklären.
 - [ ] Relay-Verbindung zwischen getrennten Mobilfunknetzen nachweisen. Eigenen TURN- oder Raumdienst mit Betreiberzugang testen.

@@ -147,5 +147,8 @@ The project URL opens the Suite. Expand Management & Admin to open Card Studio, 
 ## First sale
 - Management & Admin → Erster Verkauf now offers a local checklist with phases, actions, features, blockers, progress and JSON backup. This does not activate purchases.
 
+## Host recovery
+- A temporary invitation service outage no longer ends a browser-hosted room after 90 seconds. Leave the host tab open for automatic recovery. Guest disconnect limits still apply.
+
 ## Mobiler Online-Beitritt
-Die Wiederverbindungsfrist des registrierten WebRTC-Gastgebers pausiert im Hintergrund. Die Lobby erklärt fehlgeschlagene Gastverbindungen. Der Browser versucht bei den Standard-Relays zusätzlich TCP.
+Der Beitritt nach einem längeren App-Wechsel wird automatisch getestet. Die Lobby erklärt fehlgeschlagene Gastverbindungen. Der Browser versucht bei den Standard-Relays zusätzlich TCP.

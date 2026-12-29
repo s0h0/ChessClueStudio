@@ -1,0 +1,7 @@
+# Browser host recovery
+
+On 5e65c2f a directory outage could end an already hosted room after 90 seconds. Reproduced with fake time before the change. Preserve the local hub, seat, invitation and live data channels. Bound retry frequency and stop on exit. Initial creation, guest/server expiry, genuine game disconnects and explicit closes retain their existing rules. A closed host tab cannot recover a room. No changes to learning, scoring or protocol.
+
+Independent AI reviews after initial tests found no Critical or High defects. R1 recommended checking readiness before guest admission. The room script now waits for restored lobby controls and checks the code. R2 flagged duplicate loss events. A guarded retry and regression cover that case. R3 requested explicit retry and tab guidance, now displayed. R4 required verification outside the local browser environment. Rechecks of the changes completed before release.
+
+Local checks include npm test (112 passed), npm run build, npm run typecheck:rooms and npm run qa:didactics. Simulations cover a prolonged outage with and without a responsive guest, the original host seat, cleanup and ordinary server expiry. In Chromium with local PeerJS the host lobby and code survived 96 seconds, but guest admission timed out. A separate local trace showed no ICE candidates. Require GitHub's room job (SIGNAL_DROP=1, DIRECT=1, Blitz) before merge and run the live monitor after deployment. Real phone suspension and carrier restrictions remain unverified.

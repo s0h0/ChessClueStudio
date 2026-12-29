@@ -35,7 +35,7 @@ try {
     document.dispatchEvent(new Event("visibilitychange"));
     window.directory.close();
   });
-  await host.getByText(/Einladungen kurz pausiert/).waitFor();
+  await host.getByText(/Einladungen pausiert/).waitFor();
   await host.clock.fastForward(105000);
   await host.evaluate(() => {
     delete document.hidden;

@@ -9,4 +9,4 @@ Independent AI reviews after initial tests and Playwright recovery. No release b
 - R3 rechecked neutral guest wording before host acknowledgement and the 20-second notice expiry.
 - R4 rechecked the silent pre-open timeout and regression test. No new credential storage or logging.
 
-The timer and channel event tests are synthetic. Chromium with public signaling connected directly despite 701 events. Neither successful TCP relay nor separate physical mobile networks verified. Human acceptance and independent network tests pending.
+Integration with #21 supersedes the proposed paused timer with unbounded host recovery and bounded backoff. Its tests and the synthetic channel and background checks cover the combined behavior. Chromium with public signaling connected directly despite 701 events. Neither successful TCP relay nor separate physical mobile networks verified. Human acceptance and independent network tests pending.

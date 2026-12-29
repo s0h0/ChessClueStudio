@@ -7,39 +7,6 @@ import {
 import { observe } from "../src/online/trace";
 import type { DataConnection } from "peerjs";
 
-test("host can resume after a long app switch, with a bounded visible budget", () => {
-  vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "performance"] });
-  const doc = Object.assign(new EventTarget(), { hidden: false });
-  vi.stubGlobal("document", doc);
-  function change(hidden: boolean) {
-    doc.hidden = hidden;
-    doc.dispatchEvent(new Event("visibilitychange"));
-  }
-  try {
-    const expire = vi.fn();
-    const cancel = foregroundDeadline(expire);
-    vi.advanceTimersByTime(12000);
-    change(true);
-    vi.advanceTimersByTime(110000);
-    change(false);
-    vi.advanceTimersByTime(77999);
-    change(false);
-    expect(expire).not.toHaveBeenCalled();
-    vi.advanceTimersByTime(1);
-    expect(expire).toHaveBeenCalledOnce();
-    cancel();
-    change(true);
-    const stop = foregroundDeadline(expire);
-    stop();
-    change(false);
-    vi.advanceTimersByTime(120000);
-    expect(expire).toHaveBeenCalledOnce();
-  } finally {
-    vi.unstubAllGlobals();
-    vi.useRealTimers();
-  }
-});
-
 test("adds TCP without changing STUN, credentials or PeerJS defaults", () => {
   const servers = [
     { urls: "stun:example.org" },

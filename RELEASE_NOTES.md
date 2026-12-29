@@ -129,3 +129,7 @@ Record version, date, user-visible changes, fixes, known limitations and verific
 
 ## Online-Räume · Betriebsüberwachung
 Geplanter Live-Test über den Einladungslink bis zur Revanche. Automatischer Vorfall nach zwei Fehlern und getrennte Reparaturprüfung. Die freiwillige Meldung echter Geräte bleibt ohne konfigurierten Dienst ausgeschaltet. Siehe [Betrieb](docs/MONITORING.md).
+
+## An einem Gerät
+- Play with two to six people on a single device. Choose individual topics, five or ten rounds, free hints and a competition or team goal. Each handoff hides the next task. A rematch changes the starter.
+- Local matches run in memory. Reloading, leaving the page or using browser history can discard a match. No personal data is sent to the room service. The existing online modes are separate.

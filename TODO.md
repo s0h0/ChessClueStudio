@@ -152,3 +152,7 @@ Card dimensions, manufacturer, artwork rights, authoritative dataset, print colo
 ## Betrieb der Online-Räume
 - [x] Synthetische Partie, Wiederholungsversuch, gemeinsamer Vorfall, freiwilliger Fehlerzähler und separate Reparaturaufgabe implementiert.
 - [ ] Cloudflare-Zugang, Datenschutzprüfung, Empfänger und Test auf zwei echten Mobilfunknetzen. Ersten echten Störungsfall bis zum Reparatur-PR nachverfolgen.
+
+## Pass and play
+- [x] One-device groups, individual topics, concealed turns, scoring, shared target, rematch and public rules.
+- [ ] Observe real family handoffs and compare topic balance with different skill levels. Test screen readers and Android system back navigation on devices.

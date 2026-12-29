@@ -19,6 +19,8 @@ const files = [
   "src/pool/engine.ts",
   "src/pool/Player.tsx",
   "src/online/game.ts",
+  "src/local/game.ts",
+  "src/local/LocalPlay.tsx",
   "scripts/check-pool.mjs",
   "src/match.ts",
   "src/trial.ts",

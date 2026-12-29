@@ -1,8 +1,10 @@
 import { soloMemory, soloSeed, soloId } from "./solo";
+import { LocalPlay } from "./local/LocalPlay";
 import { Practice } from "./pool/Player";
 import { CardFeedback } from "./feedback";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import {
+  Smartphone,
   UserRound,
   Users,
   Copy,
@@ -148,6 +150,7 @@ export function Arena({ welcome }: { welcome: ReactNode }) {
       },
     );
   }
+  if (hash === "#spielen/lokal") return <LocalPlay close={exit} />;
   if (mode === "room" || hash.startsWith("#spielen/raum"))
     return (
       <section id="spielen" className="arena">
@@ -235,6 +238,17 @@ export function Arena({ welcome }: { welcome: ReactNode }) {
                 <button className="cta" onClick={() => change("discovery")}>
                   <Puzzle />
                   Entdeckerrunde
+                </button>
+              )}
+              {!guest && !rival && (
+                <button
+                  className="cta"
+                  onClick={() => {
+                    location.hash = "spielen/lokal";
+                  }}
+                >
+                  <Smartphone />
+                  An einem Gerät
                 </button>
               )}
               {!rival && !guest && (

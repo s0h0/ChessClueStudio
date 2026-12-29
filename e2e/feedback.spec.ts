@@ -83,7 +83,7 @@ test("quiz and trial have separate feedback and explicit copy", async ({
     .locator("#probieren")
     .getByRole("button", { name: "Daumen hoch" })
     .click();
-  await page.getByRole("link", { name: "Spielen", exact: true }).click();
+  await page.getByRole("link", { name: "Card Battle online", exact: true }).click();
   await page.getByText("Einzelspieler", { exact: true }).click();
   const arena = page.locator("#spielen");
   await arena.locator('[aria-label^="a1 "]').click();
@@ -115,7 +115,7 @@ test("Academy reset erases only Academy notes, not trial feedback", async ({
   await page.getByText("Fortschritt zurücksetzen").click();
   await page.locator("[data-mission]").first().click();
   await expect(down).toHaveAttribute("aria-pressed", "false");
-  await page.getByRole("link", { name: "Spielen", exact: true }).click();
+  await page.getByRole("link", { name: "Card Battle online", exact: true }).click();
   await page.getByRole("link", { name: "Probekarten" }).click();
   await expect(up).toHaveAttribute("aria-pressed", "true");
   await trial.getByRole("button", { name: "Kommentar" }).click();

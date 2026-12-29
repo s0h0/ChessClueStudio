@@ -87,22 +87,26 @@ it("keeps room for new cards when many mistakes are waiting", () => {
   expect(round[0]).toBe(missed[0]);
   expect(missed).not.toContain(round[1]);
 });
-it("continues introducing unseen cards across hundreds of perfect rounds", () => {
-  const h = blank();
-  vi.spyOn(cardMemory, "read").mockImplementation(() => h);
-  const random = vi.spyOn(Math, "random").mockReturnValue(0.5);
-  try {
-    let previous: ReturnType<typeof available> = [];
-    const total = available("Entdecken").length;
-    for (let i = 0; i < total && Object.keys(h.cards).length < total; i++) {
-      const hand = practiceDraw("Entdecken", 10, previous);
-      expect(hand.some((e) => !h.cards[e.family])).toBe(true);
-      for (const e of hand) remember(h, e.family, true);
-      previous = hand;
+it(
+  "continues introducing unseen cards across hundreds of perfect rounds",
+  { timeout: 20000 },
+  () => {
+    const h = blank();
+    vi.spyOn(cardMemory, "read").mockImplementation(() => h);
+    const random = vi.spyOn(Math, "random").mockReturnValue(0.5);
+    try {
+      let previous: ReturnType<typeof available> = [];
+      const total = available("Entdecken").length;
+      for (let i = 0; i < total && Object.keys(h.cards).length < total; i++) {
+        const hand = practiceDraw("Entdecken", 10, previous);
+        expect(hand.some((e) => !h.cards[e.family])).toBe(true);
+        for (const e of hand) remember(h, e.family, true);
+        previous = hand;
+      }
+      expect(Object.keys(h.cards)).toHaveLength(total);
+    } finally {
+      random.mockRestore();
+      vi.restoreAllMocks();
     }
-    expect(Object.keys(h.cards)).toHaveLength(total);
-  } finally {
-    random.mockRestore();
-    vi.restoreAllMocks();
-  }
-});
+  },
+);

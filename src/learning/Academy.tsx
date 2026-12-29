@@ -43,6 +43,8 @@ import {
   type Attempt,
 } from "./mastery";
 
+import { Adventure, AdventureMap } from "./Adventure";
+import { adventures, nextPath, clearPaths, readPaths } from "./adventures";
 const valid = audit(academy, "academy", missions).ready;
 type Lang = "de" | "en";
 const labels: Record<string, [string, string]> = {
@@ -370,6 +372,9 @@ export function Academy({
       window.removeEventListener("focus", refresh);
     };
   }, []);
+  const [path, choosePath] = useState(-1);
+  const next =
+    !train && completed === missions.length ? nextPath(readPaths()) : -1;
   const [lab, openLab] = useState(false);
   const [quick, quickSet] = useState(false);
   const [launch] = useState(() => location.hash === "#learn/start");
@@ -379,7 +384,8 @@ export function Academy({
     if (launch && loaded && valid && !train && !started.current) {
       started.current = true;
       window.history.replaceState(window.history.state, "", "#learn");
-      if (stats.retry) extra(stats.retry);
+      if (next >= 0) choosePath(next);
+      else if (stats.retry) extra(stats.retry);
       else begin(stats.next, false);
     }
   }, [launch, loaded, train]);
@@ -391,6 +397,7 @@ export function Academy({
     t("Figurenprofi", "Piece expert"),
   ];
   function map() {
+    choosePath(-1);
     show(undefined);
     quickSet(false);
     openLab(false);
@@ -504,7 +511,7 @@ export function Academy({
           </a>
           <a href="#spielen">
             <Gamepad2 />
-            {t("Spielen", "Play")}
+            {"Card Battle online"}
           </a>
         </nav>
         <select
@@ -518,6 +525,13 @@ export function Academy({
       </header>
       <main>
         <div className="clueprefs">
+          {import.meta.env.VITE_COMMERCE_API &&
+            import.meta.env.VITE_OIDC_AUTHORITY &&
+            import.meta.env.VITE_OIDC_CLIENT && (
+              <a href={embedded ? "./account/" : "../account/"}>
+                {t("Lernkonto", "Learning account")}
+              </a>
+            )}
           <button
             aria-pressed={sound}
             onClick={() => {
@@ -557,7 +571,9 @@ export function Academy({
             </button>
             <Lab lang={lang} />
           </>
-        ) : train && poolOpen ? (
+        ) : path >= 0 ? (
+          <Adventure index={path} lang={lang} close={map} />
+        ) : poolOpen ? (
           <Practice
             training
             review={poolOpen === "review"}
@@ -601,12 +617,25 @@ export function Academy({
             <section className="cluepanel">
               <div>
                 <small>{t("CLUES TIPP", "CLUE’S PICK")}</small>
-                <h2>{missions[stats.next].title[lang]}</h2>
-                <p>{missions[stats.next].intro[lang]}</p>
+                <h2>
+                  {next >= 0
+                    ? adventures[next].group[lang === "de" ? 1 : 2]
+                    : missions[stats.next].title[lang]}
+                </h2>
+                <p>
+                  {next >= 0
+                    ? t(
+                        "Entdecke das nächste Abenteuer.",
+                        "Explore the next adventure.",
+                      )
+                    : missions[stats.next].intro[lang]}
+                </p>
                 <div className="controls">
                   <button
                     className="cta"
-                    onClick={() => begin(stats.next, train)}
+                    onClick={() =>
+                      next >= 0 ? choosePath(next) : begin(stats.next, train)
+                    }
                   >
                     {train
                       ? t("Jetzt trainieren", "Start training")
@@ -674,7 +703,7 @@ export function Academy({
                 )}
               </div>
             </section>
-            {train && (
+            {
               <Overview
                 lang={lang}
                 embedded={embedded}
@@ -683,7 +712,7 @@ export function Academy({
                   window.scrollTo(0, 0);
                 }}
               />
-            )}
+            }
             <div className="islands">
               {groups.map(([module, de, en], i) => {
                 const entries = missions
@@ -758,16 +787,14 @@ export function Academy({
               )}
             </p>
             {!train && (
-              <section className="future">
-                <h2>
-                  {t("Weitere Abenteuer in Planung", "More adventures planned")}
-                </h2>
-                {groups.slice(2).map(([mod, de, en], i) => (
-                  <p key={de}>
-                    <Lock size={16} /> {i + 3}. {t(de, en)} · {mod}
-                  </p>
-                ))}
-              </section>
+              <AdventureMap
+                ready={completed === missions.length}
+                lang={lang}
+                open={(i) => {
+                  choosePath(i);
+                  window.scrollTo(0, 0);
+                }}
+              />
             )}
             <p>
               {!error &&
@@ -809,6 +836,7 @@ export function Academy({
                 )
                   try {
                     local.clear();
+                    clearPaths();
                     clearFeedback(academy);
                     set([]);
                     warn(false);

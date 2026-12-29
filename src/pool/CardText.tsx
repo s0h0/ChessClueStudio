@@ -3,6 +3,15 @@ import { label, sets, type Exercise, type Lang } from "./catalogue";
 const references =
   /\b(?:[a-h][1-8]|König|Dame|Turm|Läufer|Springer|Bauer|Bauern|Matt|Patt|Könige|king|queen|rook|bishop|knight|pawn|pawns|checkmate|stalemate)\b/giu;
 
+export function splitCopy(raw: string) {
+  const clean = (s: string) =>
+    s
+      .replace(/<[^>]*>/g, "")
+      .replace(/##x?T/g, "")
+      .trim();
+  const [question, tail = ""] = raw.split("##T");
+  return { question: clean(question), hint: clean(tail.split("##xT")[0]) };
+}
 // Highlight only references already present in the copy. Never infer the
 // truth of a statement from its words (especially on true/false cards).
 export function CardText({
@@ -13,9 +22,23 @@ export function CardText({
   answers?: string[];
 }) {
   const correct = new Set(answers.map((s) => s.toLowerCase()));
+  text = splitCopy(text).question;
+  const phrases = answers
+    .filter(Boolean)
+    .sort((a, b) => b.length - a.length)
+    .map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  const pattern = phrases.length
+    ? new RegExp(
+        "(?<![\\p{L}\\p{N}])(?:" +
+          phrases.join("|") +
+          ")(?![\\p{L}\\p{N}])|" +
+          references.source,
+        "giu",
+      )
+    : references;
   const parts = [];
   let at = 0;
-  for (const match of text.matchAll(references)) {
+  for (const match of text.matchAll(pattern)) {
     const word = match[0],
       i = match.index;
     parts.push(text.slice(at, i));

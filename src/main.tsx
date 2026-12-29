@@ -1173,8 +1173,8 @@ function App() {
           {(
             [
               ["#learn", "Lernen", GraduationCap],
-              ["#spielen", "Spielen", Gamepad2],
-              ["#train", "Üben", Dumbbell],
+              ["#spielen", "Card Battle online", Gamepad2],
+
               ["#coach", "KI-Coach", Bot],
               ["#regeln", "Regeln", BookOpen],
               ["#kaufen", "Shop", ShoppingBag],
@@ -1183,12 +1183,13 @@ function App() {
             <a
               key={href}
               href={href}
-              aria-current={play.split("/")[0] === href ? "page" : undefined}
+              aria-current={
+                (play === "#train" ? "#learn" : play.split("/")[0]) === href
+                  ? "page"
+                  : undefined
+              }
               onClick={() => {
-                if (
-                  location.hash === href &&
-                  (href === "#learn" || href === "#train")
-                )
+                if (location.hash === href && href === "#learn")
                   requestMap((v) => v + 1);
                 expand(false);
               }}
@@ -1270,14 +1271,8 @@ function App() {
                 [
                   "learn",
                   "Lernen",
-                  "Entdecke das Brett und die Figuren Schritt für Schritt.",
+                  "Erkunde neun Abenteuer, übe frei und wiederhole Fehler.",
                   GraduationCap,
-                ],
-                [
-                  "train",
-                  "Üben",
-                  "Trainiere ein Thema oder wiederhole schwierige Aufgaben.",
-                  Dumbbell,
                 ],
                 [
                   "coach",
@@ -1287,20 +1282,20 @@ function App() {
                 ],
                 [
                   "spielen",
-                  "Spielen",
+                  "Card Battle online",
                   "Löse Schachrätsel allein oder mit anderen.",
                   Gamepad2,
                 ],
                 [
                   "regeln",
                   "Regeln",
-                  "Probiere zwei Karten aus oder lade die Anleitung als PDF herunter.",
+                  "Teste eine Runde und lerne die Online-Regeln kennen.",
                   BookOpen,
                 ],
                 [
                   "kaufen",
                   "Shop",
-                  "Entdecke Spiele, Lernmaterial und Kurse für zu Hause, Schule und Verein.",
+                  "Entdecke Spiele, Lernmaterial und digitale Angebote für zu Hause, Schule und Verein.",
                   ShoppingBag,
                 ],
               ] as const

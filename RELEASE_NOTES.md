@@ -1,5 +1,9 @@
 # Release notes
 
+## M01 · König, Dame und Turm
+
+Foundations 033–037 introduce the three silhouettes through pictures and search tasks. Earlier cards from position 033 move forward by five. Existing IDs and M01 · Start are unchanged. The printed cards support illustrated charts. Book export excludes the charts on 033 and 037. Recheck existing book selections after the master update. [Review](docs/reviews/M01-kqr.md)
+
 ## M01 · Einstieg
 
 The first 32 bilingual exercises now teach one beginner skill at a time. Select M01 · Start for 24 cards with the same rewards. Each fourth Foundations card is a checkpoint. Existing book projects referencing revised IDs need a selection review. The previous edition remains a separate [archive](docs/archive/M01-original.json).

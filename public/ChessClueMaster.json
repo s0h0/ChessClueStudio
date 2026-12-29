@@ -3137,6 +3137,367 @@
       "mapped": true
     },
     {
+      "id": "M01-kqr-001",
+      "kind": "image",
+      "module": "M01",
+      "objective": "M01.kqr",
+      "prerequisites": "M01.review",
+      "difficulty": 1,
+      "stage": "P1",
+      "editions": [
+        {
+          "deck": "basics",
+          "level": 1,
+          "points": 1,
+          "order": 33
+        }
+      ],
+      "question": {
+        "de": "Welche Figur trägt ein kleines Kreuz?",
+        "en": "Which piece has a little cross?"
+      },
+      "answer": {
+        "de": "Der [solution|König].",
+        "en": "The [solution|king]."
+      },
+      "explanation": {
+        "de": "Schau ganz oben. Am Kreuz erkennst du den König.",
+        "en": "Look at the very top. The cross tells you it’s the king."
+      },
+      "hints": [],
+      "visible": 0,
+      "options": [],
+      "front": [],
+      "back": [],
+      "source": "ChessClue · M01",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true,
+      "visual": {
+        "type": "pieces",
+        "items": [
+          {
+            "piece": "R",
+            "caption": {
+              "de": "Turm",
+              "en": "Rook"
+            }
+          },
+          {
+            "piece": "K",
+            "caption": {
+              "de": "König",
+              "en": "King"
+            }
+          },
+          {
+            "piece": "Q",
+            "caption": {
+              "de": "Dame",
+              "en": "Queen"
+            }
+          }
+        ]
+      },
+      "solutionVisual": {
+        "type": "pieces",
+        "items": [
+          {
+            "piece": "K",
+            "caption": {
+              "de": "König",
+              "en": "King"
+            }
+          },
+          {
+            "piece": "k",
+            "caption": {
+              "de": "König",
+              "en": "King"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "M01-kqr-002",
+      "kind": "diagram",
+      "module": "M01",
+      "objective": "M01.kqr",
+      "prerequisites": "M01.review",
+      "difficulty": 1,
+      "stage": "P2",
+      "editions": [
+        {
+          "deck": "basics",
+          "level": 1,
+          "points": 2,
+          "order": 34
+        }
+      ],
+      "question": {
+        "de": "Die Dame trägt eine Krone mit Spitzen. Zeige sie!",
+        "en": "The queen wears a pointed crown. Point to her!"
+      },
+      "answer": {
+        "de": "Die [correct|Dame] steht rechts.",
+        "en": "The [correct|queen] is on the right."
+      },
+      "explanation": {
+        "de": "Die Dame hat mehrere Spitzen. Der König links trägt ein Kreuz.",
+        "en": "The queen has several points on her crown. The king on the left has a cross."
+      },
+      "hints": [],
+      "visible": 0,
+      "options": [],
+      "front": [
+        {
+          "fen": "8/8/8/8/2k2q2/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Recognize pieces by shape. No moves.",
+          "marks": []
+        }
+      ],
+      "back": [
+        {
+          "fen": "8/8/8/8/2k2q2/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Recognize pieces by shape. No moves.",
+          "marks": [
+            {
+              "shape": "square",
+              "role": "correct",
+              "stage": 4,
+              "from": "f4"
+            }
+          ]
+        }
+      ],
+      "source": "ChessClue · M01",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
+      "id": "M01-kqr-003",
+      "kind": "diagram",
+      "module": "M01",
+      "objective": "M01.kqr",
+      "prerequisites": "M01.review",
+      "difficulty": 1,
+      "stage": "P3",
+      "editions": [
+        {
+          "deck": "basics",
+          "level": 1,
+          "points": 3,
+          "order": 35
+        }
+      ],
+      "question": {
+        "de": "Welche Figur hat oben Lücken wie eine Burgmauer?",
+        "en": "Which piece has gaps at the top like a castle wall?"
+      },
+      "answer": {
+        "de": "Der [correct|Turm] steht links.",
+        "en": "The [correct|rook] is on the left."
+      },
+      "explanation": {
+        "de": "Oben siehst du kleine Lücken wie bei einer Burgmauer.",
+        "en": "Look at the gaps along the top, just like a castle wall."
+      },
+      "hints": [],
+      "visible": 0,
+      "options": [],
+      "front": [
+        {
+          "fen": "8/8/8/1R2Q1K1/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Recognize pieces by shape. No moves.",
+          "marks": []
+        }
+      ],
+      "back": [
+        {
+          "fen": "8/8/8/1R2Q1K1/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Recognize pieces by shape. No moves.",
+          "marks": [
+            {
+              "shape": "square",
+              "role": "correct",
+              "stage": 4,
+              "from": "b5"
+            }
+          ]
+        }
+      ],
+      "source": "ChessClue · M01",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
+      "id": "M01-kqr-004",
+      "kind": "diagram",
+      "module": "M01",
+      "objective": "M01.kqr",
+      "prerequisites": "M01.review",
+      "difficulty": 2,
+      "stage": "P4",
+      "editions": [
+        {
+          "deck": "basics",
+          "level": 1,
+          "points": 4,
+          "order": 36
+        }
+      ],
+      "question": {
+        "de": "Ein weißer und ein schwarzer Turm verstecken sich. Zeige beide!",
+        "en": "One white rook and one black rook are hiding. Find both!"
+      },
+      "answer": {
+        "de": "Die [correct|Türme] stehen links unten und rechts oben.",
+        "en": "The [correct|rooks] are at the bottom left and top right."
+      },
+      "explanation": {
+        "de": "Beide haben oben die gleichen Lücken. Nur die Farbe ist anders.",
+        "en": "Both have the same gaps at the top. Only the color is different."
+      },
+      "hints": [],
+      "visible": 0,
+      "options": [],
+      "front": [
+        {
+          "fen": "8/8/3q2r1/8/8/1R3K2/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Recognize pieces by shape. No moves.",
+          "marks": []
+        }
+      ],
+      "back": [
+        {
+          "fen": "8/8/3q2r1/8/8/1R3K2/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Recognize pieces by shape. No moves.",
+          "marks": [
+            {
+              "shape": "square",
+              "role": "correct",
+              "stage": 4,
+              "from": "b3"
+            },
+            {
+              "shape": "square",
+              "role": "correct",
+              "stage": 4,
+              "from": "g6"
+            }
+          ]
+        }
+      ],
+      "source": "ChessClue · M01",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
+      "id": "M01-kqr-005",
+      "kind": "diagram",
+      "module": "M01",
+      "objective": "M01.kqr",
+      "prerequisites": "M01.review",
+      "difficulty": 3,
+      "stage": "P5",
+      "editions": [
+        {
+          "deck": "basics",
+          "level": 1,
+          "points": 5,
+          "order": 37
+        }
+      ],
+      "question": {
+        "de": "Wie heißen die drei Figuren von links nach rechts?",
+        "en": "Name the three pieces from left to right."
+      },
+      "answer": {
+        "de": "[solution|Dame, König, Turm].",
+        "en": "[solution|Queen, king, rook]."
+      },
+      "explanation": {
+        "de": "Schau auf die Spitzen, das Kreuz und die Lücken.",
+        "en": "Look for the pointed crown, the cross and the gaps."
+      },
+      "hints": [],
+      "visible": 0,
+      "options": [],
+      "front": [
+        {
+          "fen": "8/8/8/8/1q1k2r1/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Recognize pieces by shape. No moves.",
+          "marks": []
+        }
+      ],
+      "back": [],
+      "source": "ChessClue · M01",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true,
+      "solutionVisual": {
+        "type": "pieces",
+        "items": [
+          {
+            "piece": "q",
+            "caption": {
+              "de": "Links · Dame",
+              "en": "Left · Queen"
+            }
+          },
+          {
+            "piece": "k",
+            "caption": {
+              "de": "Mitte · König",
+              "en": "Middle · King"
+            }
+          },
+          {
+            "piece": "r",
+            "caption": {
+              "de": "Rechts · Turm",
+              "en": "Right · Rook"
+            }
+          }
+        ]
+      }
+    },
+    {
       "id": "1",
       "kind": "choice",
       "module": "Basic",

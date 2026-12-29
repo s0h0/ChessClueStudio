@@ -9,7 +9,7 @@ test("validate both languages of every public print edition", async ({
     JSON.parse(readFileSync("public/ChessClueMaster.json", "utf8")),
   );
   await page.goto("/#studio");
-  await expect(page.locator("article")).toHaveCount(332);
+  await expect(page.locator("article")).toHaveCount(337);
   await expect(
     page.locator("article b").filter({ hasText: /\[[a-z]+\|/ }),
   ).toHaveCount(0);

@@ -1,5 +1,10 @@
 # Implementation backlog
 
+## M01 · Figuren erkennen
+
+- [x] Add five bilingual recognition exercises for king, queen and rook after 032.
+- [ ] Review silhouettes with children and a trainer. Check print legibility of the small check marks.
+
 ## M01 · Einstieg
 
 - [x] Add 24-card starter selection, eight optional exercises and original archive.

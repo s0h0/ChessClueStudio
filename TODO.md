@@ -1,5 +1,9 @@
 # Implementation backlog
 
+## Mini-Decks · Standardprojekt
+
+- [x] 408 deutsche Aufgaben samt Lösungen als Standardprojekt und XML-Export bereitstellen.
+
 ## Card Game
 
 - [x] Add physical deck comparison, worked examples, interactive rules and curriculum map.

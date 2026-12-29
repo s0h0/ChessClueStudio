@@ -1,5 +1,9 @@
 # Release notes
 
+## Mini-Decks · Standardprojekt
+
+Studio lädt die 408 deutschen Mini-Deck-Aufgaben mit Lösungen automatisch. XML ist ein zusätzlicher Export. Die bisherige Sammlung bleibt als Archiv verfügbar. Die Karten behalten ihren redaktionellen Entwurfsstatus.
+
 ## Card Game
 
 The German Card Game page at `#kartenspiele` compares the two shop drafts and offers two practice formats, a rules walkthrough and an overview of M01–M08 plus knowledge. Public demonstration pending trainer review.

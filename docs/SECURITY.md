@@ -33,7 +33,7 @@ Votes and notes live only in the mounted application’s memory. Reload, Studio 
 
 ## Public Studio master
 
-The owner cleared the 300-card public collection for plaintext publication in `public/ChessClueMaster.json`. This file and all its history are readable by anyone. Publish no private material, keys or browser backups. Pages verifies the master against the repository and checks the deployed bytes. Local vault storage remains encrypted.
+The owner requested publication of the 408 German mini-deck questions and solutions as the default public JSON and XML master. The prior 332 public cards remain archived. This file and all its history are readable by anyone. Publish no private material, keys or browser backups. Pages verifies the master against the repository and checks the deployed bytes. Local vault storage remains encrypted.
 
 The following prototype distribution, refresh and key instructions are historical only. They do not control current startup or deployments.
 

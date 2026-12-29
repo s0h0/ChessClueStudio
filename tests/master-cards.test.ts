@@ -4,7 +4,7 @@ import { expect, it } from "vitest";
 import { parse } from "../src/model";
 
 const { cards } = parse(
-  JSON.parse(readFileSync("public/ChessClueMaster.json", "utf8")),
+  JSON.parse(readFileSync("public/ChessClue-332.json", "utf8")),
 );
 const get = (id: number) => cards.find((c) => c.id === String(id))!;
 it("keeps the reviewed diagrams in sync with the legal solution", () => {
@@ -130,4 +130,52 @@ it("keeps the short course playable and preserves the original 32 cards separate
   );
   expect(short).toHaveLength(24);
   expect(new Set(short.map((e) => e.points))).toEqual(new Set([1, 2, 3, 4, 5]));
+});
+
+it("loads ten complete German mini-decks with equivalent XML", async () => {
+  const { masterXml } = await import("../scripts/master-xml.mjs");
+  const { issues } = await import("../src/model");
+  const raw = JSON.parse(readFileSync("public/ChessClueMaster.json", "utf8"));
+  expect(readFileSync("public/ChessClueMaster.xml", "utf8")).toBe(
+    masterXml(raw),
+  );
+  const project = parse(raw);
+  expect(project.languages).toEqual(["de"]);
+  expect(project.cards).toHaveLength(408);
+  expect(project.cards.flatMap((c) => issues(c, project))).toEqual([]);
+  expect(
+    project.decks.map((d) => {
+      const deck = project.cards.filter((c) => c.editions[0].deck === d.id);
+      expect(deck.filter((c) => c.kind === "choice")).toHaveLength(2);
+      expect(deck.filter((c) => c.objective === "Abschluss")).toEqual(
+        deck.slice(-4),
+      );
+      return deck.length;
+    }),
+  ).toEqual([32, 32, 48, 48, 40, 48, 48, 32, 40, 40]);
+});
+
+it("shows the final mating position on all mini-deck mate solutions", () => {
+  const p = parse(
+    JSON.parse(readFileSync("public/ChessClueMaster.json", "utf8")),
+  );
+  const puzzles = p.cards.filter((c) =>
+    c.source.startsWith("https://lichess.org/training/"),
+  );
+  expect(puzzles).toHaveLength(36);
+  const pieces: Record<string, string> = { S: "N", L: "B", T: "R", D: "Q" };
+  for (const c of puzzles) {
+    const g = new Chess(c.front[0].fen);
+    for (const san of c.answer.de.replace(/\[solution\||\]/g, "").split(" ")) {
+      g.move(
+        san.replace(/^[SLTD]/, (s) => pieces[s]),
+        { strict: true },
+      );
+    }
+    expect(g.isCheckmate(), c.id).toBe(true);
+    expect(c.back[0].fen, c.id).toBe(g.fen());
+    expect(c.back[0].marks[0].from).toBe(
+      g.history({ verbose: true }).at(-1)?.to,
+    );
+  }
 });

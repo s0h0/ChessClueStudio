@@ -280,6 +280,13 @@
                 "rule": {
                   "type": "string"
                 },
+                "counting": {
+                  "type": "string",
+                  "enum": [
+                    "fields",
+                    "steps"
+                  ]
+                },
                 "marks": {
                   "type": "array",
                   "items": {
@@ -370,6 +377,13 @@
                 },
                 "rule": {
                   "type": "string"
+                },
+                "counting": {
+                  "type": "string",
+                  "enum": [
+                    "fields",
+                    "steps"
+                  ]
                 },
                 "marks": {
                   "type": "array",

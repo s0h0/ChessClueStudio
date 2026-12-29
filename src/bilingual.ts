@@ -55,6 +55,22 @@ export function bilingualIssues(c: Card, requireBoardColors = false) {
           if (
             !refs.length &&
             role !== "solution" &&
+            // The answer names the total, not a particular highlighted square.
+            !(
+              name === "answer" &&
+              role === "correct" &&
+              c.back.some(
+                (b) =>
+                  b.kind === "teaching" &&
+                  b.counting === "fields" &&
+                  b.marks.some(
+                    (m) =>
+                      m.stage === 4 &&
+                      m.role === "focus" &&
+                      m.shape === "square",
+                  ),
+              )
+            ) &&
             (back ? c.back : c.front).length &&
             !marks.some((m) => m.role === role)
           )

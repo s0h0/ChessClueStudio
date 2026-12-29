@@ -1,5 +1,15 @@
 # Implementation backlog
 
+## M01 · Einstieg
+
+- [x] Add 24-card starter selection, eight optional exercises and original archive.
+- [ ] Observe first-time learners and calibrate the 1–5 point rewards. Revisit Black’s perspective after fluent White-side naming.
+
+## M01 · Zählfelder
+
+- [x] Separate counting from move numbering on M01 diagrams.
+- [ ] Check the two arrow colors and dotted borders on paper.
+
 ## M01 · Brett und Orientierung
 
 - [x] Add 32 bilingual board exercises at the start of Foundations.

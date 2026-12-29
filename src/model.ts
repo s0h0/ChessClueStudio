@@ -1,3 +1,5 @@
+import { defaultPalette } from "./annotations.ts";
+import { normalizeLegacy } from "./legacyCopy.ts";
 import { annotationProblems } from "./legacyChecks.ts";
 import { mediaSlots } from "./legacyMedia.ts";
 import { wording } from "./language.ts";
@@ -255,17 +257,7 @@ export function empty(): Project {
       font: 3.2,
       theme: "Modern",
       brand: "#673eb4",
-      palette: {
-        focus: "#1266ab",
-        candidate: "#a45b00",
-        legal: "#00685b",
-        threat: "#ba2042",
-        defense: "#7232ad",
-        correct: "#197337",
-        incorrect: "#af301b",
-        solution: "#5732a0",
-        neutral: "#384553",
-      },
+      palette: { ...defaultPalette },
     },
   };
 }
@@ -409,7 +401,7 @@ export function parse(input: unknown): Project {
     )
       throw Error("Invalid membership, option IDs or action scoring");
   }
-  return p;
+  return { ...p, cards: p.cards.map(normalizeLegacy) };
 }
 export function squares(fen: string) {
   const rows = fen.trim().split(/\s/)[0].split("/");

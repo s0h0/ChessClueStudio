@@ -1,5 +1,9 @@
 # ChessClue — Game Rules
 Draft v0.1, 2026-12-28; proposed defaults pending owner review and playtests. See SCORING_AND_GAMEPLAY.md.
+## Mini-deck imagination card
+
+Each mini-deck includes one open-ended creative card before its four final assessment tasks. A spoken or drawn idea earns one participation point, once per card. No answer key, correctness check or score multiplier applies. The reverse illustrates one possibility. The learning pass is optional drawing space for the same point.
+
 ## Core game
 2–6 players suggested; no board or dice required. Each player chooses a suitable deck before play (e.g. Basics or Mate in Two), each offering relative 1–5 point cards. For the first Foundations pass, use the numbered order starting at 001. Shuffle other decks separately and shuffle Foundations for replay. Keep the question side up; keep solutions concealed. Agree on 5 or 10 rounds, with one turn per player per round. Another player presents the top question without revealing its reverse; active player answers, then reviewer checks accepted solutions and explains. Correct: collect card and its printed points. Incorrect/pass: zero, show explanation and put card in separate review pile. No negative points. Rotate clockwise. Highest sum after equal turns wins; ties shared. If a deck runs out finish the last complete round. Do not change deck mid-game except by unanimous agreement before a new round/game.
 ## Balanced competition variant

@@ -9,7 +9,7 @@ test("admin pairs both sides, filters and navigates within the deck", async ({
   const goal = page.getByLabel("Lernziel", { exact: true });
   const prev = page.getByRole("button", { name: "Zurück" });
   const next = page.getByRole("button", { name: "Weiter" });
-  await expect(count).toHaveText("1 von 408");
+  await expect(count).toHaveText("1 von 409");
   await expect(page.locator("figcaption")).toHaveText([
     "Vorderseite",
     "Rückseite",
@@ -52,7 +52,7 @@ test("admin pairs both sides, filters and navigates within the deck", async ({
   await expect(count).toHaveText("1 von 48");
 });
 
-test("Deck 01 shows comparisons and green answers on all 32 cards", async ({
+test("Deck 01 shows 32 exercises and a one-point imagination card", async ({
   page,
 }) => {
   await page.goto("/#admin");
@@ -61,7 +61,9 @@ test("Deck 01 shows comparisons and green answers on all 32 cards", async ({
   await expect(faces).toHaveCount(2);
   await page.evaluate(() => document.fonts.ready);
   for (let i = 1; i <= 32; i++) {
-    await expect(page.locator(".review-pager b")).toHaveText(i + " von 32");
+    await expect(page.locator(".review-pager b")).toHaveText(
+      (i >= 29 ? i + 1 : i) + " von 33",
+    );
     await expect(page.locator(".review-pair .warn")).toHaveCount(0);
     await expect(
       faces.last().locator('text[text-decoration="underline"]'),
@@ -110,6 +112,21 @@ test("Deck 01 shows comparisons and green answers on all 32 cards", async ({
         "C",
       ]);
     }
-    if (i < 32) await page.getByRole("button", { name: "Weiter" }).click();
+    const next = page.getByRole("button", { name: "Weiter" });
+    if (i < 32) await next.click();
+    if (i === 28) {
+      await expect(page.locator(".review-pager b")).toHaveText("29 von 33");
+      await expect(faces.first()).toContainText("Traumschachbrett");
+      await expect(faces.first()).toContainText(/1\s*Punkt/);
+      await expect(faces.last()).toContainText("Bonbons");
+      await expect(
+        faces.last().locator('[data-side="inspiration"]'),
+      ).toHaveCount(1);
+      await expect(
+        faces.last().locator('image[href^="data:image/jpeg"]'),
+      ).toHaveCount(1);
+      await expect(page.locator(".review-pair .warn")).toHaveCount(0);
+      await next.click();
+    }
   }
 });

@@ -159,21 +159,31 @@ export function face(
   const detail = club ? "#bc904e" : fantasy ? "#d39b46" : "#ac91f6";
   const right = W - left;
   const de = lang === "de";
-  const side = back
-    ? c.action
-      ? de
-        ? "WIRKUNG"
-        : "EFFECT"
-      : de
-        ? "LÖSUNG"
-        : "SOLUTION"
-    : c.action
-      ? de
-        ? "AKTION"
-        : "ACTION"
-      : de
-        ? "FRAGE"
-        : "QUESTION";
+  const creative = c.kind === "creative";
+  const creativeLabel = de ? "Fantasiekarte" : "Imagination";
+  const participation = de
+    ? "Erzähl oder zeichne deine Idee. Dafür bekommst du 1 Punkt."
+    : "Share or draw your idea to earn 1 point.";
+  const inspiration = de ? "Eine Idee von vielen" : "One of many ideas";
+  const side = creative
+    ? back
+      ? inspiration
+      : creativeLabel
+    : back
+      ? c.action
+        ? de
+          ? "WIRKUNG"
+          : "EFFECT"
+        : de
+          ? "LÖSUNG"
+          : "SOLUTION"
+      : c.action
+        ? de
+          ? "AKTION"
+          : "ACTION"
+        : de
+          ? "FRAGE"
+          : "QUESTION";
   const modern = theme === "Modern";
   const barBottom = left + 5.9;
   if (modern)
@@ -241,6 +251,7 @@ export function face(
   const bodyStart = elements.length;
   const inset = 2;
   y = barBottom + 3.1;
+  if (creative) text(side, f * 0.9, accent, left, span, true, true);
   const visual = back ? c.solutionVisual : c.visual;
   const feature =
     !visual && !c.front.length && !c.picture && !c.options.length && !back;
@@ -286,7 +297,7 @@ export function face(
     y += 25;
   }
   text(
-    (back ? c.answer : c.question)[lang] || "…",
+    (back ? (creative ? c.explanation : c.answer) : c.question)[lang] || "…",
     f * (feature ? 1.14 : 1),
     ink,
     left + inset,
@@ -295,11 +306,22 @@ export function face(
     true,
   );
   y += 1.35;
+  if (creative && !back)
+    text(
+      participation,
+      f * 0.9,
+      ink,
+      left + inset,
+      span - 2 * inset,
+      false,
+      true,
+    );
   const boards = back ? c.back : c.front;
   const pic = back ? c.reverse : c.picture;
   if (pic) {
     // A companion illustration must leave room for the playable board.
-    const pictureHeight = boards.length ? 20 : 26;
+    const pictureHeight =
+      creative && back ? Math.min(span, 48) : boards.length ? 20 : 26;
     picture(pic, left, y, span, pictureHeight);
     y += pictureHeight + 2;
   }
@@ -433,7 +455,7 @@ export function face(
   choices();
   const afterChoices = elements.length;
   const choicesBottom = y;
-  if (back && c.explanation[lang]) {
+  if (back && !creative && c.explanation[lang]) {
     if (!boards.length && !pic && !visual) {
       y += 2;
       add(<rect x={left} y={y} width="7" height=".65" rx=".3" fill={detail} />);
@@ -621,7 +643,7 @@ export function face(
     add(
       <g
         transform={`translate(${right - 2} ${footer + 2.2})`}
-        data-side={back ? "solution" : "question"}
+        data-side={back ? (creative ? "inspiration" : "solution") : "question"}
         aria-label={side}
       >
         <circle r="2" fill={accent} />
@@ -632,7 +654,7 @@ export function face(
           fontFamily="StudioTitle"
           fill="white"
         >
-          {back ? "✓" : "?"}
+          {creative ? "★" : back ? "✓" : "?"}
         </text>
       </g>,
     );
@@ -677,6 +699,7 @@ export function face(
         aria-label={back ? "Back" : "Front"}
         aria-description={[
           side,
+          creative && !back && participation,
           (back ? c.answer : c.question)[lang]?.replace(
             /\[[a-z]+\|([^\]]+)\]/g,
             "$1",

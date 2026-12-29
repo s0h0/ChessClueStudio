@@ -9,6 +9,9 @@ assert.match(concept[0], /Nur das Lösungswort ist fett und grün/);
 assert.match(concept[7], /Blau gestrichelter Rahmen/);
 assert.match(concept[7], /Gelber Rahmen/);
 assert.match(concept[8], /Mein Traumschachbrett/);
+assert.match(concept[0], /genau 1 Punkt/);
+assert.match(concept[1], /1 Fantasiekarte/);
+assert.match(concept[8], /einmal 1 Punkt/);
 for (const [file, count, width, height] of [
   ["proof", 10, 69, 94],
   ["duplex", 4, 210, 297],

@@ -8,6 +8,9 @@
 
 ## Deck 01 · Redaktion
 
+- [x] Eigene Fantasiekarte mit Bonbonbrett und einem Punkt vor dem Abschlusstest ergänzt.
+- [ ] Für Deck 02 bis 10 je eine eigene thematische Fantasiekarte ausarbeiten.
+
 - [x] Feldrahmen, markierte Lösungswörter, Bildauswahl, Hilfen und vereinfachte Aufgabe 007 für alle 32 Karten geprüft. Konzept und Legende aktualisiert.
 
 - [x] [Alle 32 Karten geprüft und Text- und Bildvorschläge dokumentiert](docs/reviews/deck-01.md).

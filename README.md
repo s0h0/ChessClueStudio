@@ -83,7 +83,7 @@ To reproduce the selection from a local copy of the [CC0 puzzle database](https:
 
 ### Öffentliche Kartensammlung
 
-[Studio](https://s0h0.github.io/ChessClueStudio/#studio) lädt bei jedem Start [ChessClueMaster.json](public/ChessClueMaster.json) ohne Passwort. Die zehn Mini-Decks enthalten 408 deutsche Aufgaben einschließlich Lösungen. Der [XML-Export](public/ChessClueMaster.xml) verwendet die W3C-Darstellung für xml-to-json. Die [332 bisherigen Karten](public/ChessClue-332.json) bleiben als zweisprachiges Archiv verfügbar. Alle Inhalte und ihre Git-Historie sind öffentlich. Private Projekte bleiben im lokalen Tresor.
+[Studio](https://s0h0.github.io/ChessClueStudio/#studio) lädt bei jedem Start [ChessClueMaster.json](public/ChessClueMaster.json) ohne Passwort. Die zehn Mini-Decks enthalten 408 deutsche Aufgaben mit Lösungen und eine offene Fantasiekarte für Deck 01. Der [XML-Export](public/ChessClueMaster.xml) verwendet die W3C-Darstellung für xml-to-json. Die [332 bisherigen Karten](public/ChessClue-332.json) bleiben als zweisprachiges Archiv verfügbar. Alle Inhalte und ihre Git-Historie sind öffentlich. Private Projekte bleiben im lokalen Tresor.
 
 1. Wähle im Studio eine Karte und die Bearbeitungssprache. Exportiere das geänderte Projekt im Arbeitsbereich als JSON.
 2. Ersetze in einem eigenen Branch `public/ChessClueMaster.json` durch den geprüften Export. Bei direkter Bearbeitung der Datei gehören deutsche Fragen in `question.de` und Antworten in `answer.de`. Behalte IDs und Zuordnungen bei. Erzeuge anschließend mit `node scripts/master-xml.mjs` die XML-Datei neu.

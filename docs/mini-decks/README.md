@@ -24,13 +24,15 @@ Vorne stehen Kennung, Thema, Aktionswort, Punkte oder Testzeichen und ein kurzer
 
 ### Vom Entdecken zum Anwenden
 
-Ein Unterthema beginnt in der Regel mit vier Aufgaben. Für jedes Deck sind passende Bildzuordnungen und gemischte Wiederholungen vorgesehen. Deck 03 enthält bereits sechs Bildzuordnungen. Verbindet die Zahlen und Buchstaben durch Zeigen oder nennt die Paare. Wenn alle Paare stimmen, zählt die Karte einmal. Kinder zeigen Felder, bauen Stellungen nach, merken sich Figuren, suchen Fehler, verfolgen Wege oder spielen im Wechsel. Es folgen zwei Quizfragen mit je drei Möglichkeiten, zwei Fragen zum Schachwissen und vier Testaufgaben. Jede geschlossene Frage ohne Diagramm hat Antwortmöglichkeiten, auch außerhalb des Quiz. Bei Bildfragen können Kinder zwischen zwei Brettern oder drei unterschiedlich gefärbten und gezeichneten Pfeilen wählen. In der Mitte liegt eine eigene Fantasiekarte zum Deckthema. Wer eine eigene Idee erzählt oder zeichnet, erhält dafür einmalig 1 Punkt. Jede Idee zählt. Es gibt keine Musterlösung und keine Antwortvorgaben. Das Bild auf der Rückseite dient als Anregung. Siehe [Redaktionsvorgaben](../CONCEPT.md#redaktion-der-mini-decks). Spaß und Wissen zählen zur Übung.
+Ein Unterthema beginnt in der Regel mit vier Aufgaben. Deck 03 enthält sechs Bildzuordnungen, Deck 04 bis 10 jeweils eine. In den sieben Decks wechseln sich Zuordnen, Vergleichen, Nachspielen und gemischte Wiederholungen ab. Verbindet die Zahlen und Buchstaben durch Zeigen oder nennt die Paare. Wenn alle Paare stimmen, zählt die Karte einmal. Kinder zeigen Felder, bauen Stellungen nach, merken sich Figuren, suchen Fehler, verfolgen Wege oder spielen im Wechsel. Es folgen zwei Quizfragen mit je drei Möglichkeiten, zwei Fragen zum Schachwissen und vier Testaufgaben. Jede geschlossene Frage ohne Diagramm hat Antwortmöglichkeiten, auch außerhalb des Quiz. Bei Bildfragen können Kinder zwischen zwei Brettern oder drei unterschiedlich gefärbten und gezeichneten Pfeilen wählen. In der Mitte liegt eine eigene Fantasiekarte zum Deckthema. Wer eine eigene Idee erzählt oder zeichnet, erhält dafür einmalig 1 Punkt. Jede Idee zählt. Es gibt keine Musterlösung und keine Antwortvorgaben. Das Bild auf der Rückseite dient als Anregung. Siehe [Redaktionsvorgaben](../CONCEPT.md#redaktion-der-mini-decks). Spaß und Wissen zählen zur Übung.
 
 ### Druckmuster
 
-Der [gemeinsame Druckbogen](../../public/Regel-und-Fantasiekarten.pdf) enthält beide Karten für alle zehn Decks. Die Druckmuster für Deck 01, [Deck 02](../../public/Deck-02.pdf) und [Deck 03](../../public/Deck-03.pdf) enthalten bereits die jeweilige Regel- und Fantasiekarte. Das [Druckmuster für Deck 01](../../public/Deck-01.pdf) und der [Lernpass auf Seite 9 des Konzepts](../../public/Mini-Decks.pdf) sind für die Redaktion bestimmt. Die Leseproben zeigen vier Karten je A4-Seite. Doppelseitig in Farbe bei 100 % an der langen Kante wenden. Die Rückseiten sind paarweise vertauscht. Das Muster dient der Redaktion. Beschnitt, Register und Farbproof mit der Druckerei abstimmen.
+Der [gemeinsame Druckbogen](../../public/Regel-und-Fantasiekarten.pdf) enthält beide Karten für alle zehn Decks. [Deck 04 bis 10 mit allen sieben Druckmustern und Lernzielen](../reviews/decks-04-10.md). Die Druckmuster für Deck 01, [Deck 02](../../public/Deck-02.pdf) und [Deck 03](../../public/Deck-03.pdf) enthalten bereits die jeweilige Regel- und Fantasiekarte. Das [Druckmuster für Deck 01](../../public/Deck-01.pdf) und der [Lernpass auf Seite 9 des Konzepts](../../public/Mini-Decks.pdf) sind für die Redaktion bestimmt. Die Leseproben zeigen vier Karten je A4-Seite. Doppelseitig in Farbe bei 100 % an der langen Kante wenden. Die Rückseiten sind paarweise vertauscht. Das Muster dient der Redaktion. Beschnitt, Register und Farbproof mit der Druckerei abstimmen.
 
 ## Zehn Lernziele und Unterthemen
+
+Bei Deck 04 bis 10 empfiehlt sich zum Einstieg die gedruckte Reihenfolge. Die ersten Tipps führen neue Regeln ein. Danach könnt ihr zum Wiederholen mischen. Die vier Testkarten bleiben bis zum Schluss beiseite.
 
 ### 01 · Entdecke das Schachbrett
 
@@ -109,6 +111,8 @@ Formen · Zuordnen, Spur, Zeige, Fehlerjagd, Baue, Vergleiche, Experiment, Partn
 
 Ich erkenne Schach, wähle eine sichere Antwort und kenne die Sonderzüge.
 
+[Druckmuster Deck 04](../../public/Deck-04.pdf)
+
 48 Aufgaben + 1 Fantasiekarte · 53 Karten · 131 Übungssterne
 
 Vorkenntnisse · Zugregeln　/　Material · Brett und Figuren. Für die Beispiele mit Schach gilt die angegebene Zugfarbe.
@@ -133,6 +137,8 @@ Formen · Schau, Vergleiche, Spur, Entscheide, Zeige, Fehlerjagd, Paar, Partner,
 
 Ich finde bedrohte Figuren und zeige, wie ich sie retten kann.
 
+[Druckmuster Deck 05](../../public/Deck-05.pdf)
+
 40 Aufgaben + 1 Fantasiekarte · 45 Karten · 107 Übungssterne
 
 Vorkenntnisse · Zugregeln und Schach　/　Material · Brett, Figuren und zwei verschiedenfarbige Plättchen
@@ -154,6 +160,8 @@ Formen · Spur, Zeige, Paar, Fehlerjagd, Vergleiche, Lege, Partner, Entscheide, 
 ### 06 · Werde ein Taktikfuchs
 
 Ich entdecke Doppelangriffe, Fesselungen und kurze Kombinationen.
+
+[Druckmuster Deck 06](../../public/Deck-06.pdf)
 
 48 Aufgaben + 1 Fantasiekarte · 53 Karten · 131 Übungssterne
 
@@ -179,6 +187,8 @@ Formen · Paar, Zeige, Erkläre, Baue, Spur, Entscheide, Lege, Partner, Schau, F
 
 Ich erkenne Mattbilder und löse Matt in einem oder zwei eigenen Zügen.
 
+[Druckmuster Deck 07](../../public/Deck-07.pdf)
+
 48 Aufgaben + 1 Fantasiekarte · 53 Karten · 131 Übungssterne
 
 Vorkenntnisse · Schach und Matt　/　Material · Brett und Figuren. Spiele die Züge aus Sicht der angegebenen Farbe.
@@ -203,6 +213,8 @@ Formen · Erkläre, Schau, Fehlerjagd, Baue, Mach vor, Entscheide, Partner, Zug,
 
 Ich entwickle meine Figuren, kämpfe um die Mitte und bringe den König in Sicherheit.
 
+[Druckmuster Deck 08](../../public/Deck-08.pdf)
+
 32 Aufgaben + 1 Fantasiekarte · 37 Karten · 82 Übungssterne
 
 Vorkenntnisse · Zugregeln und Rochade　/　Material · Brett und Figuren in der Grundstellung
@@ -222,6 +234,8 @@ Formen · Lege, Vergleiche, Spur, Partner, Zeige, Fehlerjagd, Paar, Entscheide, 
 ### 09 · Meistere das Endspiel
 
 Ich aktiviere den König, begleite Freibauern und unterscheide Gewinn, Patt und Remis.
+
+[Druckmuster Deck 09](../../public/Deck-09.pdf)
 
 40 Aufgaben + 1 Fantasiekarte · 45 Karten · 107 Übungssterne
 
@@ -244,6 +258,8 @@ Formen · Vergleiche, Spur, Zeige, Partner, Erkläre, Lege, Baue, Entscheide, Na
 ### 10 · Denke wie ein Schachmeister
 
 Ich vergleiche Pläne, beachte die Antwort der Gegenseite und begründe meine Wahl.
+
+[Druckmuster Deck 10](../../public/Deck-10.pdf)
 
 40 Aufgaben + 1 Fantasiekarte · 45 Karten · 107 Übungssterne
 
@@ -287,7 +303,7 @@ Die HTML-Datei lokal im Browser öffnen. Über „Alle Decks“ wählt ihr ein Z
 
 ### Schachbilder und Quellen
 
-Weiß ist unten. Teilbilder ohne beide Könige zeigen nur die dargestellte Aufgabe. Vollständige Mattstellungen nennt Deck 07 mit Zugfarbe. 36 Mattfolgen stammen aus der freien Lichess-Puzzledatenbank (CC0). Einzelverweise und Wissensquellen stehen im Katalog. Regelgrundlage sind die FIDE-Schachregeln 2023.
+In den Lehrbildern ist Weiß unten. Bei den 36 Mattfolgen in Deck 07 sitzt die ziehende Farbe unten. Teilbilder ohne beide Könige zeigen nur die dargestellte Aufgabe. Vollständige Mattstellungen nennt Deck 07 mit Zugfarbe. 36 Mattfolgen stammen aus der freien Lichess-Puzzledatenbank (CC0). Einzelverweise und Wissensquellen stehen im Katalog. Regelgrundlage sind die FIDE-Schachregeln 2023.
 
 ## Legende
 

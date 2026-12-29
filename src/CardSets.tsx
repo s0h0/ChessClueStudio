@@ -18,9 +18,6 @@ export default function CardSets({ actions }: { actions: string[][] }) {
       <p>
         <a href="./Mini-Decks.pdf">Konzept der Mini-Decks (PDF)</a> ·{" "}
         <a href="./ChessClue-Regelkarte-A6.pdf">Regelkarte A6 (PDF)</a> ·{" "}
-        <a href="./Deck-01.pdf">Deck 01 als Druckmuster (PDF)</a> ·{" "}
-        <a href="./Deck-02.pdf">Deck 02 als Druckmuster (PDF)</a> ·{" "}
-        <a href="./Deck-03.pdf">Deck 03 als Druckmuster (PDF)</a> ·{" "}
         <a href="./Regel-und-Fantasiekarten.pdf">
           Alle Regel- und Fantasiekarten (PDF)
         </a>{" "}
@@ -75,6 +72,9 @@ export default function CardSets({ actions }: { actions: string[][] }) {
               <div className="sets-info">
                 <h3>{title}</h3>
                 <p>{set.target}</p>
+                <a href={`./Deck-${number}.pdf`}>
+                  Deck {number} als Druckmuster (PDF)
+                </a>
                 <p>
                   <b>Vorkenntnisse</b> · {set.required}
                 </p>

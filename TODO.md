@@ -1,5 +1,10 @@
 # Implementation backlog
 
+## Decks 04–10
+
+- [x] Apply the mini-deck editorial rules to 296 exercises and add seven duplex proofs. [Review and remaining limits](docs/reviews/decks-04-10.md)
+- [ ] Validate hints, difficulty, transfer and legibility of the comparison boards with children, trainers and a physical print proof.
+
 - [x] Make [one focused verification pass](docs/DEVELOPMENT_WORKFLOW.md#verify-once-per-affected-scope) the repository default. Share evidence and check static PDF text early.
 
 ## Coach practice preview

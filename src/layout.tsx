@@ -391,6 +391,7 @@ export function face(
       true,
     );
   const boards = back ? c.back : c.front;
+  const describeMoves = /^mini-(?:0[3-9]|10)$/.test(deck);
   // A pair of results from a single starting position can name each action.
   const boardLabel = (board: Board) =>
     back &&
@@ -838,18 +839,18 @@ export function face(
                   (de
                     ? `Brett ${boardLabel(board)}, rechts unten ${board.inverted ? "dunkel" : "hell"}.`
                     : `Board ${board.label}, bottom right ${board.inverted ? "dark" : "light"}.`),
-                ...(de && deck === "mini-03"
+                ...(de && describeMoves
                   ? movementDescription(board, back ? 4 : c.visible)
                   : []),
                 ...board.marks
                   .filter(
                     (m) =>
-                      (m.letter || (deck === "mini-03" && !back)) &&
+                      (m.letter || (describeMoves && !back)) &&
                       m.to &&
                       (back || m.stage <= c.visible),
                   )
                   .map((m) => {
-                    if (deck === "mini-03")
+                    if (describeMoves)
                       return (
                         (m.letter || (de ? "Pfeil" : "Arrow")) +
                         " " +

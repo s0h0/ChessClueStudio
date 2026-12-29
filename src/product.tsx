@@ -283,8 +283,7 @@ function Product({ route, embedded }: { route: string; embedded: boolean }) {
           <span>Chess</span>Clue
         </a>
         <a href="#learn">Lernen</a>
-        <a href="#train">Üben</a>
-        <a href="#spielen">Spielen</a>
+        <a href="#spielen">Card Battle online</a>
         <a href="#regeln">
           <BookOpen size={17} /> Regeln
         </a>
@@ -303,7 +302,7 @@ function Product({ route, embedded }: { route: string; embedded: boolean }) {
               <>
                 <section className="hero">
                   <div>
-                    <small>Das Schachkartenspiel</small>
+                    <small>Card Battle online</small>
                     <h1>
                       Ein Brett.
                       <br />

@@ -1,3 +1,5 @@
+import { menu, navTarget, publicRoute } from "./routes";
+import { FirstMove } from "./learning/FirstMove";
 import { Welcome } from "./learning/Welcome";
 import { addMates, diagrams } from "./learning/decks";
 
@@ -106,18 +108,17 @@ function historyURL(hash: string) {
 }
 const StudioPlay = lazy(() => import("./StudioPlay"));
 function playRoute() {
-  if (location.hash === "#learn/start") return "#learn";
-  if (!location.hash || location.hash === "#suite") return "#suite";
-  return /^#(spielen(?:\/.*)?|learn|train|coach|probieren|regeln|start|kaufen|verkaufsplan)$/.test(
-    location.hash,
-  )
-    ? location.hash
-    : "";
+  return publicRoute(location.hash);
 }
 function App() {
   const [play, openPlay] = useState(playRoute);
   useEffect(() => {
     document.documentElement.lang = play ? "de" : "en";
+  }, [play]);
+  useEffect(() => {
+    document.title =
+      (menu.find(([hash]) => hash === navTarget(play))?.[1] ??
+        (play ? "Suite" : "Studio")) + " · ChessClue";
   }, [play]);
   const [mapRequest, requestMap] = useState(0);
   useEffect(() => {
@@ -1170,33 +1171,26 @@ function App() {
           aria-label="Studio"
           className={expanded ? "expanded" : ""}
         >
-          {(
-            [
-              ["#learn", "Lernen", GraduationCap],
-              ["#spielen", "Spielen", Gamepad2],
-              ["#train", "Üben", Dumbbell],
-              ["#coach", "KI-Coach", Bot],
-              ["#regeln", "Regeln", BookOpen],
-              ["#kaufen", "Shop", ShoppingBag],
-            ] as const
-          ).map(([href, label, Icon]) => (
-            <a
-              key={href}
-              href={href}
-              aria-current={play.split("/")[0] === href ? "page" : undefined}
-              onClick={() => {
-                if (
-                  location.hash === href &&
-                  (href === "#learn" || href === "#train")
-                )
-                  requestMap((v) => v + 1);
-                expand(false);
-              }}
-            >
-              <Icon />
-              {label}
-            </a>
-          ))}
+          {menu.map(([href, label], i) => {
+            const Icon = [GraduationCap, Gamepad2, Bot, BookOpen, ShoppingBag][
+              i
+            ];
+            return (
+              <a
+                key={href}
+                href={href}
+                aria-current={navTarget(play) === href ? "page" : undefined}
+                onClick={() => {
+                  if (location.hash === href && href === "#learn")
+                    requestMap((v) => v + 1);
+                  expand(false);
+                }}
+              >
+                <Icon />
+                {label}
+              </a>
+            );
+          })}
           <details className="management">
             <summary>Management &amp; Admin</summary>
             <div>
@@ -1258,11 +1252,14 @@ function App() {
         <main className="suite-start" lang="de">
           <div className="welcome">
             <div>
-              <small>SCHACH ENTDECKEN</small>
+              <small>
+                <img className="clue-badge" src={unicorn} alt="" />
+                SCHACH ENTDECKEN
+              </small>
               <h1>ChessClue Suite</h1>
               <Welcome />
             </div>
-            <img src={unicorn} alt="" />
+            <FirstMove />
           </div>
           <div className="destinations">
             {(
@@ -1274,22 +1271,16 @@ function App() {
                   GraduationCap,
                 ],
                 [
-                  "train",
-                  "Üben",
-                  "Trainiere ein Thema oder wiederhole schwierige Aufgaben.",
-                  Dumbbell,
+                  "spielen",
+                  "Card Battle online",
+                  "Löse Schachrätsel allein oder mit anderen.",
+                  Gamepad2,
                 ],
                 [
                   "coach",
                   "KI-Coach",
                   "Spiele gegen Clue und stelle Fragen zu deinen Zügen.",
                   Bot,
-                ],
-                [
-                  "spielen",
-                  "Spielen",
-                  "Löse Schachrätsel allein oder mit anderen.",
-                  Gamepad2,
                 ],
                 [
                   "regeln",

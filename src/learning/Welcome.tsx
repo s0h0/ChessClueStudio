@@ -1,3 +1,4 @@
+import { resumeIndex } from "./resume";
 import { useState } from "react";
 import { local } from "./mastery";
 import { byId, missions } from "./catalogue";
@@ -12,6 +13,7 @@ export function Welcome() {
     }
   });
   const stats = learningStats(history);
+  const active = resumeIndex(history);
   return (
     <div className="clueWelcome">
       <p>
@@ -21,17 +23,28 @@ export function Welcome() {
           : "Lass uns das Brett entdecken."}
       </p>
       <strong>
-        {stats.retry
-          ? "Wiederholen · " +
-            missions.find((m) => m.id === byId.get(stats.retry!)?.objective)
-              ?.title.de
-          : missions[stats.next].title.de}
+        {active !== undefined
+          ? missions[active].title.de
+          : stats.retry
+            ? "Wiederholen · " +
+              missions.find((m) => m.id === byId.get(stats.retry!)?.objective)
+                ?.title.de
+            : missions[stats.next].title.de}
       </strong>
       <p>
         {stats.done} / {missions.length} Sterne · {stats.xp} XP
       </p>
       <a href="#learn/start">
-        {history.length ? "Weiterlernen" : "Erste Mission starten"} →
+        {active !== undefined
+          ? "Weiterlernen"
+          : stats.retry
+            ? "Fehler wiederholen"
+            : stats.done === missions.length
+              ? "Wissen festigen"
+              : history.length
+                ? "Weiterlernen"
+                : "Erste Mission starten"}{" "}
+        →
       </a>
       <details>
         <summary>Spitzname auf diesem Gerät</summary>

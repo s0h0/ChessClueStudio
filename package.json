@@ -14,7 +14,9 @@
     "typecheck:rooms": "tsc --noEmit -p server/tsconfig.json",
     "qa:didactics": "node scripts/check-didactics.mjs",
     "test:a11y": "playwright test reference.spec.ts --project=chromium",
-    "test:visual": "playwright test reference.spec.ts --project=chromium"
+    "test:visual": "playwright test reference.spec.ts --project=chromium",
+    "test:navigation": "playwright test navigation.spec.ts",
+    "test:learning": "playwright test academy.spec.ts mate.spec.ts pool.spec.ts navigation.spec.ts"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

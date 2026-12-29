@@ -345,6 +345,7 @@ export function Question({
     <div
       className="pool-question"
       data-id={e.family}
+      data-exercise={e.card.id}
       data-format={f}
       lang={lang}
     >
@@ -576,21 +577,25 @@ export function Practice({
   lang,
   close,
   training = false,
+  initial,
   review = false,
 }: {
   lang: Lang;
   close: () => void;
   training?: boolean;
+  initial?: Exercise;
   review?: boolean;
 }) {
   const t = (de: string, en: string) => (lang === "de" ? de : en);
   const [theme, topic] = useState("Entdecken"),
-    [items, deal] = useState<Exercise[]>(() => (review ? mistakes() : [])),
+    [items, deal] = useState<Exercise[]>(() =>
+      initial ? [initial] : review ? mistakes() : [],
+    ),
     [retry, setRetry] = useState(review),
     [i, next] = useState(0),
     [answer, choose] = useState<string>(),
     [points, score] = useState(0),
-    [size, length] = useState(5);
+    [size, length] = useState(initial ? 1 : 5);
   const capacity = capacityFor(available(theme));
   function start() {
     setRetry(false);

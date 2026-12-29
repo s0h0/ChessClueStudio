@@ -342,7 +342,7 @@ test("numbered lessons, hint clearance and illustrated choice explanation", asyn
 });
 test("menu, illustrated title bars and five piece sets", async ({ page }) => {
   await expect(
-    page.getByRole("link", { name: "Spielen", exact: true }),
+    page.getByRole("link", { name: "Card Battle online", exact: true }),
   ).toHaveAttribute("href", "#spielen");
   await expect(
     page.getByRole("link", { name: "Regeln", exact: true }),
@@ -404,7 +404,7 @@ test("Studio switches between play and Academy with the editor intact", async ({
   const question = page.getByRole("textbox", { name: "Question", exact: true });
   await question.fill("Keep my unsaved question");
   const nav = page.locator("#sections");
-  await nav.getByText("Spielen", { exact: true }).click();
+  await nav.getByText("Card Battle online", { exact: true }).click();
   await expect(page.locator(".hero")).toBeVisible();
   await page.getByText("Einzelspieler", { exact: true }).click();
   await expect(page.locator(".hero")).toHaveCount(0);
@@ -428,9 +428,8 @@ test("Studio switches between play and Academy with the editor intact", async ({
   await expect(page.locator(".lesson")).toBeVisible();
   await nav.getByText("Lernen", { exact: true }).click();
   await expect(page.locator(".sky")).toBeVisible();
-  await nav.getByText("Üben", { exact: true }).click();
+  await page.getByText("Free practice · All topics").click();
   await expect(page.locator(".academy")).toBeVisible();
-  await page.goBack();
   await page.goBack();
   await page.goBack();
   await expect(question).toHaveValue("Keep my unsaved question");

@@ -1,0 +1,7 @@
+# #35 · Navigation und Wiedereinstieg
+
+Die [Routentabelle](../navigation.json) hält Menü, Position, bisherigen Einstieg, Zielbezeichnung, Befund und Maßnahme fest. Der Vorbestand in tests/exercises-before.json stammt aus main da0819b. 550 Einzelübungen sind im aufklappbaren Verzeichnis unter Lernen erreichbar. Missionen und Mattaufgaben behalten ihre bisherigen fachlichen Freischaltungen und IDs. #train bleibt als Einstieg zum freien Üben bestehen.
+
+Die lokale Einstellung clue.mission.resume.v1 enthält Missions-ID, Aufgabe, Phase und Durchlauf. Vor dem Fortsetzen werden Freischaltung und nächster Schritt aus dem aktuellen Lernverlauf geprüft. Die freie Übung bleibt im separaten Wiederholungsspeicher. Die Animation zeigt den legalen Eröffnungszug e2–e4 mit DejaVu Sans. Bei reduzierter Bewegung lädt nur das Standbild.
+
+Lokale Prüfung mit npm run test:navigation, npm run test:learning und npm test. Die vier unabhängigen KI-Reviews fanden einen Konflikt der Trainingsaktion mit dem bewerteten Lernpfad. Korrigiert und per Regressionstest und Nachprüfung bestätigt. Die geänderten Bildreferenzen sind Vorschläge zur Freigabe. Die nächste fachliche Erweiterung der Abenteuer verbleibt in #40.

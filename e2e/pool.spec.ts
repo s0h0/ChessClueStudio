@@ -111,7 +111,7 @@ test("missed discovery card survives reload and repeats until corrected without 
     q.locator('[data-response="' + v + '"]').click();
   await select(wrong);
   await page.reload();
-  await page.locator('#sections a[href="#train"]').click();
+  await page.locator('#sections a[href="#learn"]').click();
   await page.getByRole("button", { name: /Fehler üben · 1/ }).click();
   await expect(q).toHaveAttribute("data-id", id!);
   await select(wrong);
@@ -126,7 +126,7 @@ test("missed discovery card survives reload and repeats until corrected without 
   await expect(
     page.getByRole("button", { name: /Fehler üben · 0/ }),
   ).toBeDisabled();
-  await expect(page.locator(".training-grid > *")).toHaveCount(6);
+  await expect(page.locator(".training-grid > *")).toHaveCount(5);
   expect(
     await page.evaluate((key) => localStorage.getItem(key), progressKey),
   ).toBeNull();

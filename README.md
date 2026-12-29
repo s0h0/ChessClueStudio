@@ -1,5 +1,9 @@
 # ChessClue Studio
 
+## Deck 06 · Clue und die zwei Glocken
+
+[Werde ein Taktikfuchs](public/Deck-06.pdf) · [Drei Züge nachspielen](public/Deck-06.pdf#page=23) · [Lernweg und Test](docs/reviews/deck-06.md)
+
 ## Wettkampf und Üben
 
 In den [zehn Mini-Decks](docs/mini-decks/README.md) zählt jede richtige Antwort im Wettkampf einen Punkt. Glühbirnen zeigen Übungssterne. [Regelkarte](public/ChessClue-Regelkarte-A6.pdf) · [Deck 05](public/Deck-05.pdf)

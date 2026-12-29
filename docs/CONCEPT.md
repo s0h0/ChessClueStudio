@@ -55,6 +55,8 @@ In [Deck 04](reviews/deck-04.md) beginnt die Königsrettung am Burgtor. Erst zei
 
 In [Deck 05](reviews/deck-05.md) erzählt „Die Wache am Burgtor“ über mehrere Aufgaben hinweg, wie der Turm ausweicht, der Bauer den Angreifer schlägt und der Läufer den Weg sperrt. Die Geschichte gehört zu den Aufgaben. Die gemeinsame A6-Geschichtenkarte bleibt direkt hinter der Regelkarte. Drei Bildzeichen verbinden Graben, Brücke und Tor mit den Taten der Wachen. Die Kinder ordnen die Rettungen zu. Danach zeigen sie auf einer neuen Stellung ohne Tipp eine Rettung und erklären ihre Wirkung. Der Merkspruch für bedrohte Figuren lautet „Wegziehen, schlagen, Weg versperren. Kann mich jetzt noch jemand schnappen?“ Die vier Testaufgaben prüfen das Erkennen und jede der drei Handlungen.
 
+In [Deck 06](reviews/deck-06.md) läutet für jedes Angriffsziel eine Glocke. Erst zwei Türme zeigen, dann mit einem Bauern beide retten. Bei „Clue und die zwei Glocken“ bleibt die Stellung über drei Aufgaben stehen. Weiß beginnt, Schwarz antwortet, Weiß spielt weiter. Sprecht danach gemeinsam „Ich ziehe. Du ziehst. Was kann ich jetzt?“ Im [vierten Test](../public/Deck-06.pdf#page=29) finden die Kinder beide weißen Züge selbst. Die Antwort von Schwarz ist vorgegeben.
+
 #### Zwölf Aufgabenformen für die Serie
 
 | Aufgabenform | Was das Kind tut | Beispiel in Deck 03 |

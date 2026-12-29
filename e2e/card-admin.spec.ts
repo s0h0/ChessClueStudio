@@ -332,3 +332,25 @@ test("Deck 05 shows the gate, the recapture and four unaided tasks", async ({
   }
   await expect(faces.last()).toHaveAccessibleDescription(/b6.*f5.*c2/);
 });
+
+test("Deck 06 follows the two bells from cutout to unaided combination", async ({ page }) => {
+  await page.goto("/#admin");
+  await page.getByLabel("Deck", { exact: true }).selectOption("mini-06");
+  const next = page.getByRole("button", { name: "Weiter" });
+  const faces = page.locator("button.proof-card");
+  await next.click();
+  await next.click();
+  await expect(faces.first().locator('[data-cutout="5"]')).toHaveCount(1);
+  await expect(faces.last()).toHaveAccessibleDescription(/zwei Glocken/);
+  const goal = page.getByLabel("Lernziel", { exact: true });
+  await goal.selectOption({ label: "Kombinationen" });
+  await expect(faces.first()).toHaveAccessibleDescription(/Clue und die zwei Glocken/);
+  await next.click();
+  await expect(faces.first()).toHaveAccessibleDescription(/Darf er nach d8/);
+  await next.click();
+  await expect(faces.last()).toHaveAccessibleDescription(/Ich ziehe. Du ziehst/);
+  await goal.selectOption({ label: "Abschluss" });
+  for (let i = 0; i < 3; i++) await next.click();
+  await expect(faces.first().locator("[data-print-hint]")).toHaveCount(0);
+  await expect(faces.last()).toHaveAccessibleDescription(/Dame.*d4.*e8/);
+});

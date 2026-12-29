@@ -49,6 +49,10 @@ Legt die doppelseitige [Geschichtenkarte](../public/ChessClue-Geschichtenkarte-A
 - Der Ausschnitt zeigt einen Teil des normalen Bretts. Keine Figur, Markierung oder Pfeilspitze abschneiden. Keine Aussagen über die Reichweite auf dem Gesamtbrett aus den Kanten des Ausschnitts ableiten. Vorlesetexte beschreiben die Lage. Ein Bonbon oder Stern steht auf einem leeren Zielfeld. Bei mehreren Bonbons beginnt jeder Versuch wieder auf dem Startfeld.
 - Alle [zwölf Aufgabenformen](CONCEPT.md#zwölf-aufgabenformen-für-die-serie) stehen zur Auswahl. Wählt pro Karte eine klare Handlung. Wiederholt jeden Spruch im Lernweg. Ordnet zum Schluss die bekannten Sprüche den passenden Figuren zu, drei Paare pro Karte. Die Zuordnung ersetzt keine selbst ausgeführten Züge. Danach folgen vier Aufgaben ohne Hilfen.
 
+### Kurze Kombinationen
+
+Zeigt erst den Angriff, dann die Antwort der anderen Seite und zuletzt die Fortsetzung. Die Stellung nach jedem Zug entspricht dem nächsten Startbild. Ein Angriff allein verspricht noch keinen Gewinn. Zeigt auch eine Stellung, in der die angegriffene Figur selbst schlagen kann. Bei der freien Anwendung alle passenden Züge anerkennen und die Wertung der Teilaufgaben nennen. Beispiel aus [Deck 06](reviews/deck-06.md) mit einem Vergleich auf 35 und 36 und der Zugfolge auf 37 bis 39.
+
 ### Zuordnungen und gemischte Wiederholungen
 
 Plant für jedes Deck zum Lernziel passende Bildzuordnungen und Übungen ein, die mehrere bekannte Themen verbinden. Linke Bilder oder kleine Bretter tragen Zahlen, die Auswahl trägt Buchstaben. Jedes Paar muss ohne Farberkennung eindeutig sein. Auf der Rückseite bleiben Zahlen und Buchstaben erhalten. Die Paare stehen zusammen und die Lösung ist grün. Bei gleichem Wert werden Läufer und Springer zusammen gezeigt. Der Wert gilt für jede Figur einzeln. Der König ist unbezahlbar.

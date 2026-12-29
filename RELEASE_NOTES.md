@@ -1,5 +1,9 @@
 # Release notes
 
+## Decks 04 bis 10
+
+296 Aufgaben führen von der ersten Schachabwehr bis zum eigenen Plan. 164 sichtbare Tipps helfen beim Einstieg. Kinder vergleichen Stellungen, ordnen Figuren zu, prüfen Gegenzüge und spielen Mattfolgen zu zweit. Die vier letzten Karten jedes Decks bleiben ohne Hilfe. [Alle sieben Druckmuster und Lernziele](docs/reviews/decks-04-10.md).
+
 ## KI-Coach · Training mit Clue
 
 - Starte auf Leicht, spiele mit beiden Farben und sieh frühere Züge samt Erklärung an.

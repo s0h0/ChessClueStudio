@@ -147,7 +147,7 @@ it("loads ten complete German mini-decks with equivalent XML", async () => {
     project.decks.map((d) => {
       const deck = project.cards.filter((c) => c.editions[0].deck === d.id);
       expect(deck.filter((c) => c.kind === "choice")).toHaveLength(
-        d.id === "mini-03" ? 9 : ["mini-01", "mini-02"].includes(d.id) ? 8 : 2,
+        [8, 8, 9, 14, 7, 11, 4, 6, 6, 7][Number(d.id.slice(-2)) - 1],
       );
       expect(deck.filter((c) => c.objective === "Abschluss")).toEqual(
         deck.slice(-4),
@@ -168,7 +168,10 @@ it("shows the final mating position on all mini-deck mate solutions", () => {
   const pieces: Record<string, string> = { S: "N", L: "B", T: "R", D: "Q" };
   for (const c of puzzles) {
     const g = new Chess(c.front[0].fen);
-    for (const san of c.answer.de.replace(/\[solution\||\]/g, "").split(" ")) {
+    const line = c.answer.de.match(/\[correct\|([^\]]+)\]/)?.[1];
+    expect(line, c.id).toBeTruthy();
+    for (const [i, san] of line!.split(" ").entries()) {
+      if (i === 1) expect(g.moves(), c.id).toHaveLength(1);
       g.move(
         san.replace(/^[SLTD]/, (s) => pieces[s]),
         { strict: true },
@@ -491,4 +494,100 @@ it("shows every reachable square within each movement cutout", async () => {
         );
       }
   }
+});
+
+it("scaffolds each mini-deck from the first hint to four unaided transfers", () => {
+  const { cards, decks } = parse(
+    JSON.parse(readFileSync("public/ChessClueMaster.json", "utf8")),
+  );
+  for (const { id } of decks.slice(3)) {
+    const stack = cards.filter((c) => c.editions[0].deck === id);
+    expect(stack[0].kind).toBe("rules");
+    expect(stack[stack.length / 2].kind).toBe("creative");
+    const tasks = stack.filter((c) => !["creative", "rules"].includes(c.kind));
+    expect(
+      tasks.some((c) => c.visual?.type === "matching"),
+      id,
+    ).toBe(true);
+    expect(
+      tasks.some((c) => c.front.length === 2),
+      id,
+    ).toBe(true);
+    const topics = new Set<string>();
+    for (const c of tasks) {
+      if (c.objective === "Abschluss") expect(c.visible, c.id).toBe(0);
+      else if (!topics.has(c.objective) && c.objective !== "Spaß und Wissen")
+        expect(c.visible, c.id).toBe(1);
+      topics.add(c.objective);
+      expect(
+        c.answer.de.match(/\[(correct|candidate|focus)\|[^\]]+\]/g),
+        c.id,
+      ).toHaveLength(1);
+      expect(c.question.de + c.answer.de + c.explanation.de, c.id).not.toMatch(
+        /\bRing|eingekreist|\[solution\|/,
+      );
+      if (c.front.length) {
+        expect(c.back, c.id).toHaveLength(c.front.length);
+        expect(
+          c.back.some((b) => b.marks.length > 0),
+          c.id,
+        ).toBe(true);
+        for (const b of [...c.front, ...c.back])
+          expect(
+            b.marks.some((m) => m.shape === "circle"),
+            c.id,
+          ).toBe(false);
+        if (c.front.length === 2) {
+          const correct = c.back.filter((b) =>
+            b.marks.some((m) => m.role === "correct"),
+          );
+          expect(correct, c.id).toHaveLength(1);
+          expect(c.answer.de).toContain(
+            correct[0].label === "A" ? "[focus|A]" : "[candidate|B]",
+          );
+        }
+      } else if (c.visual?.type !== "matching") {
+        expect(c.kind, c.id).toBe("choice");
+        expect(c.options, c.id).toHaveLength(3);
+        const right = c.options.filter((o) => o.correct);
+        expect(right, c.id).toHaveLength(1);
+        expect(c.answer.de.startsWith(right[0].id + " · "), c.id).toBe(true);
+      }
+    }
+  }
+});
+
+it("keeps arrow choices distinct and the forced block separate from the mating attack", () => {
+  const { cards } = parse(
+    JSON.parse(readFileSync("public/ChessClueMaster.json", "utf8")),
+  );
+  for (const id of ["M05-mini-017", "M06-mini-007", "M10-mini-026"]) {
+    const c = cards.find((c) => c.id === id)!;
+    const paths = c.front[0].marks.filter((m) => m.letter);
+    expect(paths.map((m) => m.letter)).toEqual(["A", "B", "C"]);
+    const directions = paths.map((m) =>
+      Math.atan2(
+        Number(m.to![1]) - Number(m.from[1]),
+        m.to!.charCodeAt(0) - m.from.charCodeAt(0),
+      ),
+    );
+    expect(new Set(directions).size, id).toBe(3);
+    const chosen = paths.find((m) =>
+      c.answer.de.includes(m.letter + " nach " + m.to),
+    );
+    expect(chosen, id).toBeDefined();
+    expect(c.back[0].marks).toContainEqual(
+      expect.objectContaining({ role: "correct", from: chosen!.to }),
+    );
+    expect(
+      squares(c.back[0].fen)![
+        8 * (8 - Number(chosen!.to![1])) + "abcdefgh".indexOf(chosen!.to![0])
+      ],
+    ).toBe(id.startsWith("M05") ? "Q" : id.startsWith("M06") ? "N" : "R");
+  }
+  const task = cards.find((c) => c.id === "M07-mini-038")!;
+  const mate = new Chess(task.back[0].fen);
+  expect(mate.attackers("f7", "w")).toContain("f1");
+  expect(mate.attackers("e7", "w")).toContain("f7");
+  expect(task.explanation.de).toMatch(/d5 .*e7.*f7.*Turm.*f1/);
 });

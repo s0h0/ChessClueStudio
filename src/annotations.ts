@@ -13,13 +13,13 @@ export const legend: Record<Role, Style> = {
   focus: {
     meaning: "Fokus",
     color: "#1266ab",
-    cue: "Innenrahmen",
+    cue: "Blau gestrichelter Feldrahmen",
     migration: "Blau → Fokus",
   },
   candidate: {
     meaning: "Hinweis",
     color: "#a45b00",
-    cue: "gestrichelter Ring",
+    cue: "Gelber Feldrahmen oder orangefarbener Pfeil",
     dash: ".18 .09",
     migration: "Orange → Hinweis",
   },

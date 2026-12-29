@@ -269,6 +269,23 @@ export function Diagram({
                   transform={`translate(${l.tip.join(" ")}) rotate(${l.angle})`}
                 />
               </>
+            ) : m.shape === "square" && m.role === "candidate" ? (
+              <g transform={`translate(${a - 0.41} ${d - 0.41})`}>
+                <rect
+                  width=".82"
+                  height=".82"
+                  fill="none"
+                  stroke="#483105"
+                  strokeWidth=".135"
+                />
+                <rect
+                  width=".82"
+                  height=".82"
+                  fill="none"
+                  stroke="#ffda38"
+                  strokeWidth=".085"
+                />
+              </g>
             ) : m.role === "candidate" ? (
               <g>
                 <circle
@@ -309,8 +326,10 @@ export function Diagram({
                 height={m.role === "focus" ? ".83" : ".92"}
                 stroke={c}
                 strokeWidth=".08"
-                strokeDasharray={legend[m.role].dash}
-                fill={c}
+                strokeDasharray={
+                  m.role === "focus" ? ".13 .0775" : legend[m.role].dash
+                }
+                fill={m.role === "focus" ? "none" : c}
                 fillOpacity=".1"
               />
             )}

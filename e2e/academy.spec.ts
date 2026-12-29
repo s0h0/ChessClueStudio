@@ -163,7 +163,6 @@ test("storage failure is visible without promising persistence", async ({
   await page.addInitScript(
     (k) => localStorage.setItem(k, "not JSON"),
     progressKey,
-    "clue.mission.resume.v1",
   );
   await page.goto(path);
   await expect(page.getByRole("alert")).toBeVisible();

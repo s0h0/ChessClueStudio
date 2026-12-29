@@ -270,7 +270,10 @@ function goal() {
     ? "Achte auf Angriffe und sichere deine Figuren."
     : "Bringe deinen König in Sicherheit.";
 }
-$("#start").onclick = () => start();
+$("#start").onclick = () => {
+  if (!data.active || confirm("Das neue Training ersetzt deine gespeicherte Partie. Starten?"))
+    start();
+};
 $("#diagnostic").onclick = () => {
   if (
     data.active &&

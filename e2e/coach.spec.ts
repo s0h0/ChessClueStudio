@@ -152,6 +152,7 @@ test("Coach profiles, opening warning, analysis and queued practice", async ({
   await expect(page.locator("#opening")).toHaveValue("follow", {
     timeout: 10000,
   });
+  page.once("dialog", dialog => dialog.accept());
   await page.click("#start");
   await move("f2", "f3");
   await move("g2", "g4");
@@ -240,6 +241,7 @@ test("Stale tabs cannot overwrite another learner save twice", async ({
   await other.click("#start");
   await expect(other.locator("#notice")).toContainText("anderen Tab");
   await other.click("#reset");
+  other.once("dialog", dialog => dialog.accept());
   await other.click("#start");
   await expect(other.locator("#engine")).toContainText("Stockfish");
   await page.reload();
@@ -268,6 +270,7 @@ test("Coach analysis shortcut, reports and challenge XP", async ({ page }) => {
   await el("mode").selectOption("lab");
   for (const first of [true, false]) {
     await el("topic").selectOption("mate");
+    if (first) page.once("dialog", dialog => dialog.accept());
     await el("start").click();
     await expect(el("status")).toContainText("Du bist am Zug");
     for (const s of ["h5", "f7"])
@@ -310,6 +313,10 @@ test("Dashboard from learning and toolbar XP", async ({ page }, info) => {
   await page.locator('#sections [href="#coach"]').click();
   await expect(el("start")).toBeVisible();
   await page.screenshot({path:info.outputPath("coach.png")});
+  page.once("dialog", dialog => dialog.dismiss());
+  await el("start").press("Enter");
+  await expect(el("resume")).toBeVisible();
+  page.once("dialog", dialog => dialog.accept());
   await el("mode").selectOption("lab");
   await el("topic").selectOption("mate");
   await el("start").click();
@@ -391,6 +398,9 @@ test("Analysis game continues beyond ten and the cockpit replays the saved game"
 
 test("Daily practice stays due until an answer is saved", async ({ page }) => {
   await page.goto("./#learn");
+  const other = await page.context().newPage();
+  await other.goto("./#learn");
+  await expect(other.locator(".day-card")).toBeVisible();
   const daily = page.getByRole("button", { name: /Tagesaufgabe/ });
   await daily.click();
   await expect(page.locator(".lesson")).toBeVisible();
@@ -401,4 +411,9 @@ test("Daily practice stays due until an answer is saved", async ({ page }) => {
   await page.reload();
   await expect(page.locator(".trail-go")).toBeVisible();
   await expect(daily).toHaveCount(0);
+  await expect(other.locator(".day-card")).toHaveCount(0);
+  page.once("dialog", dialog => dialog.accept());
+  await page.getByText("Fortschritt zurücksetzen", {exact:true}).click();
+  await expect(other.locator(".day-card")).toBeVisible();
+  await other.close();
 });

@@ -399,7 +399,8 @@ export function Academy({
   const [quiet, reduce] = useState(getSetting("quiet") === "on");
   const [day, changeDay] = useState(today);
   const [skipped, hide] = useState(getSetting("skip"));
-  const skip = skipped === day;
+  const [answered, setAnswered] = useState(getSetting("dailyAnswered"));
+  const skip = skipped === day || answered === day;
   useEffect(() => {
     const refresh = () => changeDay(today());
     const timer = window.setInterval(refresh, 30000);
@@ -498,6 +499,9 @@ export function Academy({
       set(local.read());
       ready(true);
       const sync = (e: StorageEvent) => {
+        if (e.key === "clue.skip" || e.key === null) hide(getSetting("skip"));
+        if (e.key === "clue.dailyAnswered" || e.key === null)
+          setAnswered(getSetting("dailyAnswered"));
         if (e.key === pathKey) {
           map();
           bump((x) => x + 1);
@@ -538,7 +542,8 @@ export function Academy({
         }
         local.save(h);
         if (daily.current === day && a.kind === "training") {
-          skipDaily();
+          storeSetting("dailyAnswered", day);
+          setAnswered(day);
           daily.current = "";
         }
         window.postMessage("chessclue:xp", location.origin);
@@ -966,6 +971,8 @@ export function Academy({
                 )
                   try {
                     local.clear();
+                    storeSetting("dailyAnswered", "");
+                    setAnswered("");
                     window.postMessage("chessclue:xp", location.origin);
                     forgetStep();
                     clearPaths();

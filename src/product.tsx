@@ -360,9 +360,9 @@ function Product({ route, embedded }: { route: string; embedded: boolean }) {
       </main>
       {!embedded && (
         <footer>
-        <a href="#regeln">
-          <BookOpen size={17} /> Regeln
-        </a>
+          <a href="#regeln">
+            <BookOpen size={17} /> Regeln
+          </a>
           <a href="#start">ChessClue ↑</a>
           <a href="../#modern">Card Studio</a>
         </footer>

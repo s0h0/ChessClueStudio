@@ -147,8 +147,23 @@ test("every mini-deck has a rules insert and its own middle illustration", async
       /letzten vier Karten für den Test beiseite[\s\S]*Mischt/,
     );
     await expect(page.locator('[data-side="rules"]').last()).toContainText(
-      "Dein Lernziel · Deck " + String(n).padStart(2, "0"),
+      "Spielmodi · Deck " + String(n).padStart(2, "0"),
     );
+    for (const mode of [
+      "Wettkampf",
+      "Teamspiel",
+      "Gemeinsam",
+      "Solo",
+      "Lernmodus",
+      "Fantasiekarte",
+      "Abschlusstest",
+    ])
+      await expect(
+        page
+          .locator('[data-side="rules"]')
+          .last()
+          .getByText(mode, { exact: true }),
+      ).toHaveCount(1);
     await expect(page.locator('[data-side="rules"] [data-step]')).toHaveCount(
       6,
     );

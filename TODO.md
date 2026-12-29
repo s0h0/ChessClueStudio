@@ -2,6 +2,8 @@
 
 ## Mini-deck rules
 
+- [x] Put five playable modes on all ten rules backs. Keep the six steps on the front.
+
 - [x] Apply six-step rules to all ten inserts and both public print sheets.
 - [ ] Check the 63 × 88 mm print at actual size with children and a trainer before production.
 

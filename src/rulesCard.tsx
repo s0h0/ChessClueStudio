@@ -21,7 +21,11 @@ export function rulesCard(
 ) {
   const target = deck?.target ?? "";
   const number = deck?.name.match(/^(\d{2}) · /)?.[1];
-  const title = number ? `Dein Lernziel · Deck ${number}` : "Dein Lernziel";
+  const modes = c.answer.de?.split("\n").map((line) => line.split(" – "));
+  const hasModes =
+    modes?.length === 5 && modes.every((parts) => parts.length === 2);
+  const heading = hasModes ? "Spielmodi" : "Dein Lernziel";
+  const title = number ? `${heading} · Deck ${number}` : heading;
   const steps = c.question.de?.split("\n").map((line) => line.split(" – "));
   // Retain the free-text layout for earlier imports and unfinished edits.
   if (steps?.length !== 6 || steps.some((parts) => parts.length !== 2)) return;
@@ -66,7 +70,40 @@ export function rulesCard(
     }
     print();
   }
-  if (back) {
+  if (back && hasModes) {
+    paragraph(title, 3.8, true);
+    for (const [label, body] of modes) {
+      y += 0.8;
+      paragraph(label, 2.52, true, 2.6);
+      nodes.push(
+        <rect
+          key={nodes.length}
+          x={x}
+          y={y - 2.27}
+          width="1.65"
+          height="1.65"
+          rx=".33"
+          fill={blue}
+        />,
+      );
+      paragraph(body, 2.07, false, 2.6);
+    }
+    y += 1.3;
+    nodes.push(
+      <path
+        key="line"
+        d={`M${x} ${y}h${span}`}
+        stroke="#95a7c3"
+        strokeWidth=".2"
+      />,
+    );
+    y += 0.7;
+    paragraph("Fantasiekarte", 2.4, true);
+    paragraph(idea, 2.04);
+    y += 0.6;
+    paragraph("Abschlusstest", 2.4, true);
+    paragraph(c.explanation.de ?? "", 2.04);
+  } else if (back) {
     paragraph(title, 3.6, true);
     paragraph(target, 2.52);
     for (const [heading, body] of [
@@ -126,7 +163,7 @@ export function rulesCard(
   const description = back
     ? [
         title,
-        target,
+        hasModes ? "" : target,
         c.answer.de,
         "Fantasiekarte",
         idea,

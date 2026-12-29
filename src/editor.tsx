@@ -70,7 +70,7 @@ export function Editor({
                   c.kind === "rules"
                     ? [
                         "How to play (6 lines, heading – text)",
-                        "Before play and after a turn (2 lines)",
+                        "Game modes (5 lines, heading – text)",
                         "Final test",
                       ][i]
                     : c.kind === "creative"

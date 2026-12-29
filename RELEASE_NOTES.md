@@ -1,5 +1,9 @@
 # Release notes
 
+## Spielmodi auf der Rückseite
+
+Auf jeder Regelkarte stehen jetzt fünf Spielmodi mit Decknummer, Fantasiepunkt und Abschlusstest. Die sechs Schritte vorn bleiben gleich. [Druckbogen mit allen zehn Decks](public/Regel-und-Fantasiekarten.pdf#page=2)
+
 ## Spielregeln in sechs Schritten
 
 Alle zehn Regelkarten zeigen den blauen ChessClue-Kopf und sechs nummerierte Schritte. Die Testkarten legt ihr vor dem Mischen beiseite. Decknummer, Lernziel, Fantasiepunkt und Abschlusstest stehen auf der Rückseite.

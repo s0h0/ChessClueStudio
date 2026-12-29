@@ -8,7 +8,7 @@ Status: proposed design baseline; final visual approval pending.
 
 ## Mini-deck rules insert
 
-Use the [approved packaging reference](../design/examples/card-packaging-2026-12-29/README.md) for the blue banner, six numbered steps and separated footer. The bundled rules-logo.png is the original logo_bg_horse.png from that reference. The 63 × 88 mm insert uses shorter copy. Check 2 mm body type on paper before approving production. In German, enter six lines as “Heading – body” and two paragraphs for setup and follow-up. Older free-text inserts retain their original layout.
+Use the [approved packaging reference](../design/examples/card-packaging-2026-12-29/README.md) for the blue banner, six numbered steps and separated footer. The bundled rules-logo.png is the original logo_bg_horse.png from that reference. The 63 × 88 mm insert uses shorter copy. Check 2 mm body type on paper before approving production. In German, enter six lines as “Heading – body” on the front and five lines in the same format for the modes on the reverse. Older free-text inserts retain their original layout.
 
 ## Brand identity
 - Preserve the existing ChessClue logo and purple unicorn mascot as the starting identity. Inventory original assets, exact colors, typography, provenance and usage rights before adopting or modifying them. Do not invent a replacement logo or claim exact brand colors before inspection.

@@ -10,7 +10,7 @@ Ein Mini-Deck vermittelt genau ein Lernziel. Jedes Deck kann einzeln oder als Te
 
 Zu den 32, 40 oder 48 Aufgaben eines Decks kommen eine Fantasiekarte und vier Zusatzkarten für Lernziel, Regelkarte, Lernpass und Urkunde. Eine Farblegende liegt jeder Schachtel bei. Der öffentliche Stand enthält 408 Aufgaben, zehn Fantasiekarten und zehn Regelkarten. Das ergibt 428 Karten im Studio. Lernzielkarte, Lernpass und Urkunde sind in den Schachtelzahlen zusätzlich mitgerechnet.
 
-Die Regelkarte ist die Anleitung. Sie liegt obenauf und bleibt ohne Punkte. Legt sie neben den Stapel. Die sechs Schritte der [Regelkarte](../CONCEPT.md) beginnen mit der Deckwahl. Legt die letzten vier Karten vor dem Mischen für den Test beiseite. Spielt Deck 01 beim ersten Mal in der gedruckten Reihenfolge. Zählt für die Mitte alle Aufgaben einschließlich der vier Abschlussaufgaben. Die Fantasiekarte steht bei 32, 40 oder 48 Aufgaben an Spielposition 17, 21 oder 25. Im Studio liegt davor noch die Regelkarte.
+Die Regelkarte ist die Anleitung. Sie liegt obenauf und bleibt ohne Punkte. Legt sie neben den Stapel. Wählt auf der Rückseite einen Spielmodus aus Wettkampf, Teamspiel, Gemeinsam, Solo und Lernmodus. Die sechs Schritte der [Regelkarte](../CONCEPT.md) beginnen mit der Deckwahl. Legt die letzten vier Karten vor dem Mischen für den Test beiseite. Spielt Deck 01 beim ersten Mal in der gedruckten Reihenfolge. Zählt für die Mitte alle Aufgaben einschließlich der vier Abschlussaufgaben. Die Fantasiekarte steht bei 32, 40 oder 48 Aufgaben an Spielposition 17, 21 oder 25. Im Studio liegt davor noch die Regelkarte.
 
 Actioncards liegen ausschließlich dem Komplettset als eigener Stapel bei. Die vier Zusatzkarten jedes Einzeldecks bleiben davon unberührt.
 

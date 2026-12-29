@@ -1,4 +1,8 @@
-import { splitCopy } from "../legacyCopy";
+import { splitCopy as parseCopy } from "../legacyCopy";
+export function splitCopy(raw: string) {
+  const { question, hints } = parseCopy(raw);
+  return { question, hint: hints[0] ?? "" };
+}
 import { label, sets, type Exercise, type Lang } from "./catalogue";
 
 const references =

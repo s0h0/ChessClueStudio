@@ -1267,7 +1267,7 @@ function App() {
                 [
                   "learn",
                   "Lernen",
-                  "Entdecke das Brett und die Figuren Schritt für Schritt.",
+                  "Erkunde neun Abenteuer, übe frei und wiederhole Fehler.",
                   GraduationCap,
                 ],
                 [
@@ -1285,13 +1285,13 @@ function App() {
                 [
                   "regeln",
                   "Regeln",
-                  "Probiere zwei Karten aus oder lade die Anleitung als PDF herunter.",
+                  "Teste eine Runde und lerne die Online-Regeln kennen.",
                   BookOpen,
                 ],
                 [
                   "kaufen",
                   "Shop",
-                  "Entdecke Spiele, Lernmaterial und Kurse für zu Hause, Schule und Verein.",
+                  "Entdecke Spiele, Lernmaterial und digitale Angebote für zu Hause, Schule und Verein.",
                   ShoppingBag,
                 ],
               ] as const

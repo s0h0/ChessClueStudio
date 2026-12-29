@@ -989,3 +989,6 @@ figcaption {
  .welcome .clue-badge {width:32px;height:32px}
  .welcome small {font-size:11px}
 }
+.adventure{max-width:58rem;margin:auto;padding:1rem}
+.adventure .cta{margin:1rem 0}
+.adventure h1,.island h2{overflow-wrap:anywhere}

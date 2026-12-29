@@ -5,6 +5,7 @@ export default {
       input: [
         "index.html",
         "journey/index.html",
+        "account/index.html",
         "spiel/index.html",
         "coach/index.html",
       ],

@@ -36,8 +36,11 @@ test("mobile discovery across response types", async ({ page }, info) => {
     await expect(
       q.locator(".pool-result .answer-token.right").first(),
     ).toHaveCSS("color", "rgb(8, 99, 62)");
+    await expect(q.locator("h2 .card-term.right")).toHaveCount(0);
     if (f === "locate")
-      await expect(q.locator("h2 .card-term.right")).toHaveText(answer);
+      await expect(
+        q.locator(".pool-result .answer-token.right").first(),
+      ).toHaveText(answer);
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(360);

@@ -1,34 +1,37 @@
-import { useState, useRef } from "react";
-import {
-  ArrowRight,
-  BookOpen,
-  GraduationCap,
-  Layers,
-  Monitor,
-  Package,
-  Swords,
-} from "lucide-react";
-import unicorn from "./assets/unicorn.png";
+import { Checkout, root } from "./Checkout";
+import { useEffect, useState, useRef } from "react";
+import { ArrowRight } from "lucide-react";
+import { Inquiry } from "./Inquiry";
+import { Practice } from "./Practice";
 import items from "./shop.json";
 
 const categories = [...new Set(items.map((item) => item.format))];
-const icons: Record<string, typeof Layers> = {
-  Kartenspiele: Swords,
-  "Bücher & Druck": BookOpen,
-  "Sets & Zubehör": Package,
-  Digital: Monitor,
-  "Kurse & Service": GraduationCap,
-};
-const colors = [
-  "#6139a8",
-  "#a43d46",
-  "#15605e",
-  "#903b78",
-  "#325795",
-  "#166346",
-  "#73401f",
-];
-export function Shop() {
+export function Shop({ rules }: { rules: React.ReactNode }) {
+  const [online, setOnline] = useState(false),
+    [checkout, setCheckout] = useState(false);
+  useEffect(() => {
+    if (!root) return;
+    const controller = new AbortController();
+    fetch(root + "/api/v1/products", {
+      signal: AbortSignal.any([controller.signal, AbortSignal.timeout(8000)]),
+    })
+      .then(async (r) => {
+        if (!r.ok) return;
+        const data = await r.json();
+        if (
+          data.version !== 1 ||
+          JSON.stringify(data.products) !== JSON.stringify(items)
+        )
+          return;
+        setOnline(data.inquiries===true);
+        setCheckout(
+          data.checkout === true &&
+            import.meta.env.VITE_TEST_CHECKOUT === "true",
+        );
+      })
+      .catch(() => setOnline(false));
+    return () => controller.abort();
+  }, []);
   const [audience, select] = useState("Alle");
   const [category, choose] = useState("");
   const field = useRef<HTMLInputElement>(null);
@@ -48,12 +51,12 @@ export function Shop() {
         <small>ChessClue · Produktvorschau</small>
         <h1 id="shop-title">Shop</h1>
         <p>
-          Entdecke Spielideen, Lernmaterial und Kurse für zu Hause, Schule und
-          Verein. Alle Angebote sind Entwürfe. Bestellungen sind derzeit nicht
-          möglich.
+          Entdecke Spielideen, Lernmaterial und digitale Angebote für zu Hause,
+          Schule und Verein. Alle Angebote sind Entwürfe. Bestellungen sind
+          derzeit nicht möglich.
         </p>
         <a href="#regeln">
-          Zwei Karten ausprobieren <ArrowRight size={18} />
+          Online-Regeln ausprobieren <ArrowRight size={18} />
         </a>
       </div>
       <div className="shop-controls">
@@ -107,41 +110,56 @@ export function Shop() {
         )}
       </div>
       <div className="shop-grid">
-        {visible.map(({ id, name, format, description, example, groups }) => {
-          const Icon = icons[format] ?? Layers;
-          return (
-            <article key={id}>
-              <div className="shop-stage" aria-hidden="true">
-                <div
-                  className="shop-box"
-                  style={{
-                    backgroundColor: colors[(id - 1) % colors.length],
-                  }}
-                >
-                  <span>ChessClue</span>
-                  {id === 1 ? (
-                    <img src={unicorn} alt="" width="58" height="58" />
-                  ) : (
-                    <Icon size={48} strokeWidth={1.6} />
+        {visible.map(
+          ({ id, name, format, description, example, groups, price }) => {
+            return (
+              <article key={id}>
+                <img
+                  src={
+                    (location.pathname.includes("/spiel/") ? "../" : "./") +
+                    "products/" +
+                    id +
+                    ".svg"
+                  }
+                  width="960"
+                  height="600"
+                  style={{ width: "100%", height: "auto" }}
+                  alt={name + " · Produktentwurf"}
+                />
+                <div className="shop-info">
+                  <small>{format}</small>
+                  <h2>{name}</h2>
+                  <strong>
+                    {(price / 100).toFixed(2).replace(".", ",")} €
+                    {id === 4 ? " monatlich" : ""}
+                  </strong>
+                  <p>{description}</p>
+                  <p className="shop-audience">{groups.join(" · ")}</p>
+                  <details>
+                    <summary aria-label={`Beispiel ansehen – ${name}`}>
+                      Beispiel ansehen
+                    </summary>
+                    <p>{example}</p>
+                  </details>
+                  {id <= 2 && (
+                    <details>
+                      <summary>ClueCards · Spielregeln</summary>
+                      {rules}
+                    </details>
                   )}
-                  <b>{name}</b>
+                  {id === 1 && (
+                    <details>
+                      <summary>Proberunde am Tisch</summary>
+                      <Practice />
+                    </details>
+                  )}
+                  {checkout && id === 1 && <Checkout />}
+                  <Inquiry online={online} id={id} name={name} />
                 </div>
-              </div>
-              <div className="shop-info">
-                <small>{format}</small>
-                <h2>{name}</h2>
-                <p>{description}</p>
-                <p className="shop-audience">{groups.join(" · ")}</p>
-                <details>
-                  <summary aria-label={`Beispiel ansehen – ${name}`}>
-                    Beispiel ansehen
-                  </summary>
-                  <p>{example}</p>
-                </details>
-              </div>
-            </article>
-          );
-        })}
+              </article>
+            );
+          },
+        )}
       </div>
     </section>
   );

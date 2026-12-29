@@ -25,6 +25,10 @@ const player = z.object({
       z.object({
         square: z.union([z.literal(""), z.string().max(192).regex(wire)]),
         points: index(6),
+        exercise: z
+          .string()
+          .refine((id) => catalogue.has(id))
+          .optional(),
       }),
     )
     .max(10),

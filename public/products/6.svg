@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600">
+ <defs><pattern id="grid" width="120" height="120" patternUnits="userSpaceOnUse"><path fill="#fff" opacity=".08" d="M0 0h60v60H0zM60 60h60v60H60z"/></pattern></defs>
+ <rect width="960" height="600" fill="#14604e"/><rect width="960" height="600" fill="url(#grid)"/>
+ <circle cx="790" cy="270" r="290" fill="#ffffff15"/>
+ <g transform="translate(590 90) rotate(10 132 200)"><rect x="22" y="12" width="264" height="400" rx="28" fill="#ffcd64"/><rect width="264" height="400" rx="28" fill="#fffbf3"/><text x="132" y="270" font-size="215" text-anchor="middle" fill="#14604e">♚</text></g>
+ <g font-family="sans-serif" font-weight="bold"><text x="50" y="205" font-size="44" fill="#ffda76">ChessClue</text><text x="50" y="312" font-size="82" fill="white">VEREIN</text><text x="50" y="385" font-size="30" fill="white">Gruppen</text></g></svg>

@@ -143,3 +143,6 @@ The project URL opens the Suite. Expand Management & Admin to open Card Studio, 
 ## Online play and card feedback
 - Redesigned room entry, lobby, player progress and round results for phones and desktops.
 - Chess terms and squares appear in blue. After reveal, correct answers turn green and incorrect selections appear in red with text labels. Unordered sets use commas.
+
+## Host recovery
+- A temporary invitation service outage no longer ends a browser-hosted room after 90 seconds. Leave the host tab open for automatic recovery. Guest disconnect limits still apply.

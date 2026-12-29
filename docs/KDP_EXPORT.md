@@ -1,6 +1,16 @@
 # Dedicated KDP book export
 
-Status: implementation specification, not an implemented exporter or a print approval. Requested 2026-12-29. [Implementation prompt](prompts/IMPLEMENT_KDP_BOOK_EXPORT.md) · [Existing KDP product/cost model](KDP.md).
+Status · Implemented in Print Studio for local edition preparation. [Technical verification and limitations](reviews/kdp-publication.md). [Implementation prompt](prompts/IMPLEMENT_KDP_BOOK_EXPORT.md) · [Existing KDP product/cost model](KDP.md).
+
+## Using Book Publishing
+
+1. Open Management & Admin → Print Studio → Book Publishing. Choose one language, plan, finish and bleed setting. Check individual exercises in reading order or start with all and remove unwanted items. The selection is independent of the card proof filter.
+2. Enter metadata and cover text. The title, subtitle, author and series are shared with the interior. Use one keyword or category path per line. Leave undecided fields pending for drafts. The listing uses plain text. The back reserves white space for KDP placement.
+3. Validate and preview. Check each physical page, including the answer key, the wrap and the reported dimensions. Incorrect IDs, unsupported content, visible answers and overflow require correction before download. Short drafts include ruled notes to reach 24 pages. The A1 register includes its first index on page 8. Complex answers get separate solution pages.
+4. Save settings explicitly to an encrypted `.book` file before closing, locking or replacing a project. Reopen with the passphrase and the matching source. Inspect changed IDs before rebinding. Remove or restore missing IDs deliberately. Review references expire on edits and must be entered again.
+5. The release candidate requires current Studio approvals, a valid selected sequence, completed required fields and independent review evidence. Record a reference only after review. Studio cannot authenticate a human sign-off. The ZIP is private plaintext. Follow the enclosed checklist and keep both PDFs local until ready for manual submission.
+
+V1 accepts text, text choices, knowledge questions and vector board scenes. Image choices, illustrations, translucent legacy pieces and actions fail visibly. The cover uses a vector knight and ChessClue name. No raster print assets are accepted, so print DPI checks do not apply to the preview PNGs. Confirm categories, prices, ISBN, rights and current marketplace rules manually. The provider may revise limits.
 
 ## Outcome and boundaries
 

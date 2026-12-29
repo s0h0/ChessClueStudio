@@ -58,6 +58,10 @@ export function plan(files, present = () => true) {
     files.includes("public/ChessClueMaster.json")
   )
     browser.add("prototype\\.spec\\.ts ");
+  if (has(/^src\/publishing\//)) {
+    unit.add("tests/publication.test.ts");
+    browser.add("publication\\.spec\\.ts ");
+  }
   if (pdf) {
     unit.add("tests/annotations.test.tsx");
     browser.add(

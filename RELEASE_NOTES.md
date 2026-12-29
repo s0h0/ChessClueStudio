@@ -1,5 +1,9 @@
 # Release notes
 
+## Bilingual Studio master
+
+All 300 German and English cards now share checked notation and semantic colors. Print Studio validates both languages on every batch and identifies overflow by card, language and side. [Editing rules and review](docs/reviews/bilingual-master.md).
+
 ## Online learning game cards · 2026-12-29
 
 Learning questions now use a compact question panel beside a raised chessboard on a dark game stage. Phone and tablet layouts stack the question, board and feedback. Shared practice cards use the same presentation, with readable repair instructions and distinct answer buttons. Existing exercises, hints, keyboard input, saved learning progress, game points and invitation links are preserved. [Review and verification](docs/reviews/learning-game-cards.md).

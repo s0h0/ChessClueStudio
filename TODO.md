@@ -1,5 +1,10 @@
 # Implementation backlog
 
+## Bilingual Studio master
+
+- [x] Align the public German and English card pairs and add automated notation, markup, board role and print checks. See [review](docs/reviews/bilingual-master.md).
+- [ ] Review remaining Studio curriculum findings, localize embedded picture labels separately and obtain human training and paper proof approval.
+
 ## Online learning game cards
 
 - [x] Simplify Academy question/answer cards and shared practice cards with a raised board, compact question panel and responsive game stage.

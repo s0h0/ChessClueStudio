@@ -1,0 +1,23 @@
+name: Append approved public demo 329328766699
+on:
+  push:
+    branches: [publish/demo-329328766699]
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Append the approved public Studio copy and its dedicated public key
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          digest=329328766699e1dee3b819bf0dacde4dc9ad6d42778619b8e23038deda86e125
+          echo "$digest  snapshot-329328766699.vault" | sha256sum --check
+          echo "9bbb95134cfdc7a6b5ea241a024958b5bb6773d86eecf7333455d424739c1bd3  $digest.public-key" | sha256sum --check
+          test "$(gh api repos/$GITHUB_REPOSITORY/releases/tags/studio-prototype --jq '.assets|map(select(.name|endswith(".vault")))|sort_by(.created_at)|last|.digest')" = sha256:9f1df103a624b49ccb8c69d38655779a4971f75bf4ed6d588f18bfe6ad156fe0
+          gh release upload studio-prototype "$digest.public-key"
+          gh release upload studio-prototype snapshot-329328766699.vault

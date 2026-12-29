@@ -1,6 +1,14 @@
 # Output format concept
 Status: proposed.
 
+## Print Studio card batches
+
+Under Proof settings choose Multiple decks or Select all decks. Clear decks disables export until at least one match remains. Approved only and catalogue selections filter each edition before the common rules insert is chosen. Clear catalogue selection removes the card filter. Per-deck counts include shared inserts. The export count reflects the final stack.
+
+The print list follows project deck order and the existing sequence within each deck, including the creative midpoint and final tests. Each entry retains its own point value and deck label. Only German inserts using the fixed A6 artwork share one front and back at the beginning. Custom rules remain in their own editions. No rules are added to a filtered selection with no eligible insert.
+
+Alternating places both A6 faces before the card pairs. Separate starts the front and back files with the corresponding A6 face. A4 duplex uses a dedicated sheet for the insert before the long-edge mirrored playing sheets. Print at actual size. Check mixed paper sizes with the supplier. KDP book settings are independent.
+
 ## Authorized worksheet preview · 2026-12-29
 
 The requested first-topic pack implements five A4 learner sheets, separate answers, a one-page A4 topic guide and a public preview/download menu at `#arbeitsblaetter`. It is independent of the future school-management product. Its explicit capabilities cover empty-board orientation, square shades, route tracing, lines/rows/diagonals, coordinate reading/marking, whole-line colouring and open explanation. It does not adapt piece-move or forced-mate exercises. [Shared concept and authoring guidelines](WORKSHEET_GUIDELINES.md) · [Coverage and analysis](worksheets/README.md).

@@ -1,5 +1,9 @@
 # Release notes
 
+## Print Studio · Decks gemeinsam drucken
+
+Im [Studio](https://s0h0.github.io/ChessClueStudio/#studio) unter **Print Studio** mit **Multiple decks** einzelne Decks auswählen oder mit **Select all decks** die ganze Sammlung übernehmen. **Export PDF proof** erzeugt im Modus **Alternating** eine PDF mit Vorder- und Rückseiten. Die gemeinsame A6-Regelkarte steht einmal ganz vorn. Die Fantasiekarte bleibt in der Mitte ihres Decks. Die Katalogauswahl und **Approved only** gelten weiterhin. Für einen Entwurfsdruck der öffentlichen Mini-Decks den Freigabefilter ausschalten.
+
 ## Analysepartie und Kurzbericht
 
 Die [Analysepartie](https://s0h0.github.io/ChessClueStudio/#analysepartie) startet mit einem Klick. Eine neue Analyse ersetzt die pausierte Analyse ohne Rückfrage. Dein Coach-Training und abgeschlossene Berichte bleiben erhalten. Beide Spielstände kannst du im KI-Coach öffnen.

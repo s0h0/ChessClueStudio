@@ -1,3 +1,4 @@
+import type { PrintEntry } from "./printBatch";
 import { isA6, ruleArt } from "./a6";
 import { jsPDF } from "jspdf";
 import "svg2pdf.js";
@@ -6,17 +7,16 @@ import { face, slot } from "./layout";
 import { encode } from "./vault";
 import { save } from "./exchange";
 import { inspectBatch, sheetSize } from "./preflight";
-import { type Project, type Card } from "./model";
+import { type Project } from "./model";
 export async function proof(
   p: Project,
-  cards: Card[],
+  cards: PrintEntry[],
   lang: string,
-  deck: string,
   mode: string,
 ) {
-  const inserts = cards.filter((c) => isA6(c, lang));
-  const playing = cards.filter((c) => !isA6(c, lang));
-  const errors = await inspectBatch(p, cards, lang, deck, mode);
+  const inserts = cards.filter(({ card }) => isA6(card, lang));
+  const playing = cards.filter(({ card }) => !isA6(card, lang));
+  const errors = await inspectBatch(p, cards, lang, mode);
   if (errors.length)
     throw Error(errors.map((e) => e.card + " · " + e.problem).join("\n"));
   const bold = encode(
@@ -56,7 +56,7 @@ export async function proof(
     function page(width: number, height: number) {
       if (pages++) doc.addPage([width, height], width > height ? "l" : "p");
     }
-    for (const insert of inserts) {
+    for (const { card: insert } of inserts) {
       for (const back of sides) {
         page(sheet ? 210 : 105, sheet ? 297 : 148);
         const x = sheet ? 52.5 : 0,
@@ -86,7 +86,9 @@ export async function proof(
     for (let start = 0; start < playing.length; start += step)
       for (const back of sides) {
         page(sheet ? 210 : w, sheet ? 297 : h);
-        for (const [index, c] of playing.slice(start, start + step).entries()) {
+        for (const [index, { card: c, deck }] of playing
+          .slice(start, start + step)
+          .entries()) {
           const [col, row] = slot(index, cols, back);
           const x = sheet ? (210 - cols * (w + 4)) / 2 + 2 + col * (w + 4) : 0,
             y = sheet ? (297 - rows * (h + 4)) / 2 + 2 + row * (h + 4) : 0;

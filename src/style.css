@@ -972,3 +972,26 @@ figcaption {
 }
 .word .brand-line { display:flex; }
 @media(max-width:1000px) { .word .brand-line { justify-content:center; } }
+
+.print-decks {
+  margin: 14px 0;
+  min-width: 0;
+  border: 1px solid #ded5ee;
+  border-radius: 14px;
+  padding: 6px;
+}
+.print-decks legend { padding: 0 8px; font-weight: 700; }
+.print-decks label {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  margin: 2px 0;
+  padding: 6px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.print-decks label:has(:checked) { background: #f3edff; }
+.print-decks label:hover { background: #e9dfff; }
+.print-decks small { color: #56456d; }

@@ -58,3 +58,5 @@ Wählt Klassisch, Blitz, Team, Überleben, Turnier oder Training. Wenn alle bere
 ## Veröffentlichung und Rollback
 
 Nach erfolgreichen Prüfungen werden abgeschlossene Änderungen über einen Pull Request auf GitHub Pages veröffentlicht. Der letzte geprüfte Live-Stand bleibt als Git-Tag erhalten. [Anleitung zur Rückkehr auf eine frühere Version](docs/ROLLBACK.md)
+
+**Probleme beim Beitritt?** Öffne auf beiden Geräten im Raum „Verbindungsdiagnose“ oder beginne über [die Diagnoseseite](https://s0h0.github.io/ChessClueStudio/spiel/#spielen/raum/debug). Erstelle einen Raum, tritt vom zweiten Handy bei und speichere beide Protokolle vor dem Neuladen. Die App sendet keine Protokolle automatisch.

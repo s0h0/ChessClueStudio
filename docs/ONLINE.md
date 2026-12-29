@@ -45,3 +45,8 @@ Missing rooms are retried up to five total attempts within 45 seconds. Reopening
 For a reproducible browser test with the local signaling service above, run
 `SIGNAL_DROP=1 MODE=Blitz ROOM_URL=http://127.0.0.1:4178/spiel/ node scripts/check-rooms.mjs`.
 This closes the signaling socket immediately before a guest joins and again in a timed round. The host must still be able to answer. The script checks progress before reveal, results and rematch.
+
+## Connection log
+Open `/spiel/#spielen/raum/debug` on both devices, create a room and enter its code on the other phone. “Zum Protokoll” jumps to the log. On other room links expand “Verbindungsdiagnose” below the room. Keep each page open. Save both logs before reloading. The last 2,000 events in this tab are available. An omission count identifies a truncated log. It contains UTC times, browser family and major version, pool version, role, attempts, signaling, candidate types, channel lifecycle, room acknowledgement and snapshot counts. It excludes payloads, names, credentials, codes, URLs, SDP and IP addresses. No telemetry endpoint is used.
+
+A missing peer before an incoming offer points to room visibility or signaling. A received offer with no data channel and failed ICE points to network traversal. A rejected handshake or invalid snapshot after a channel opens points to room state or incompatible clients. A failed candidate alone does not imply the connection failed. Run `MISSING=1 ROOM_URL=http://127.0.0.1:4178/spiel/ node scripts/check-diagnostics.mjs` with the local signaling setup for successful and missing-room cases.

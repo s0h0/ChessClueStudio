@@ -1,3 +1,4 @@
+import { trace, observe, safeType } from "./trace";
 import { incoming } from "./protocol";
 import type { DataConnection, PeerOptions, Peer as Client } from "peerjs";
 import { mismatch, Hub, type Hello, type Message, type Command } from "./hub";
@@ -14,9 +15,11 @@ async function options(): Promise<PeerOptions> {
       }
     : { secure: true };
   if (import.meta.env.VITE_ICE_URL) {
+    trace("ICE config requested");
     const response = await fetch(import.meta.env.VITE_ICE_URL, {
       signal: AbortSignal.timeout(6000),
     });
+    trace("ICE config HTTP " + response.status);
     if (!response.ok) throw Error("TURN");
     config.config = { iceServers: await response.json() };
   } else if (u?.hostname === "127.0.0.1") config.config = { iceServers: [] };
@@ -27,7 +30,14 @@ export function connectRoom(
   update: (m: Message) => void,
   status: (s: string) => void,
 ) {
+  trace(
+    "session start " +
+      (hello.create ? "host" : "guest") +
+      " " +
+      (service ? "WebSocket" : "WebRTC"),
+  );
   let stopped = false,
+    sequence = 0,
     attempt = 0,
     generation = 0,
     joined = false;
@@ -56,6 +66,7 @@ export function connectRoom(
   const clock = hub ? setInterval(() => hub.flush(), 250) : undefined;
   function stop() {
     if (stopped) return;
+    trace("session stopped");
     stopped = true;
     generation++;
     clearTimeout(timeout);
@@ -66,16 +77,25 @@ export function connectRoom(
     release();
   }
   function fail(error: string) {
+    trace("session failed");
     stop();
     update({ error });
   }
   async function open() {
     if (stopped) return;
     const key = ++generation;
+    trace("attempt " + ++sequence + (joined ? " reconnect" : " initial"));
+    let stage = service ? "WebSocket" : "signaling";
+    function timedOut() {
+      if (!current()) return;
+      trace(stage + " timeout");
+      lost();
+    }
     const current = () => !stopped && generation === key;
     function lost(reason?: unknown) {
       const missing = reason === "missing";
       if (!current()) return;
+      trace(missing ? "peer-unavailable" : "connection lost");
       generation++;
       clearTimeout(timeout);
       release();
@@ -106,11 +126,26 @@ export function connectRoom(
               (attempt + 1) +
               " von 5",
       );
-      retry = setTimeout(open, joined ? 1500 : Math.min(1200 * attempt, 4000));
+      const delay = joined ? 1500 : Math.min(1200 * attempt, 4000);
+      trace("retry in " + delay + "ms");
+      retry = setTimeout(open, delay);
     }
     function receive(m: Message) {
       if (!current() || !m || typeof m !== "object") return;
       if ("error" in m) {
+        if (typeof m.error !== "string") return fail("Ungültige Spieldaten.");
+        trace(
+          "room rejected " +
+            (m.error === mismatch
+              ? "version"
+              : m.error === "Der Raum ist voll."
+                ? "full"
+                : m.error.startsWith("Die Partie läuft")
+                  ? "running"
+                  : m.error.startsWith("Raum nicht gefunden")
+                    ? "missing"
+                    : "unavailable"),
+        );
         if (
           service &&
           !hello.create &&
@@ -138,18 +173,31 @@ export function connectRoom(
       }
       const parsed = incoming.safeParse(m);
       if (!parsed.success) {
+        trace("invalid room snapshot");
         fail("Ungültige Spieldaten. Bitte um eine neue Einladung.");
         return;
       }
+      if (stage !== "active") trace("room accepted");
+      stage = "active";
+      trace(
+        "snapshot " +
+          parsed.data.state.phase +
+          " players=" +
+          parsed.data.state.players.length +
+          " revision=" +
+          parsed.data.state.revision,
+      );
       restored();
       update(parsed.data);
     }
-    timeout = setTimeout(lost, 14000);
+    timeout = setTimeout(timedOut, 18000);
     try {
       if (service) {
         const ws = new WebSocket(service);
         release = () => ws.close();
         ws.onopen = () => {
+          trace("WebSocket open, sending hello");
+          stage = "room response";
           if (current())
             ws.send(
               JSON.stringify({ ...hello, create: hello.create && !joined }),
@@ -164,13 +212,26 @@ export function connectRoom(
             }
           }
         };
-        ws.onclose = lost;
-        ws.onerror = lost;
+        ws.onclose = (e) => {
+          trace("WebSocket close " + (e?.code ?? "unknown"));
+          lost();
+        };
+        ws.onerror = () => {
+          trace("WebSocket error");
+          lost();
+        };
         send = (m) => {
           if (ws.readyState === 1) ws.send(JSON.stringify(m));
         };
         return;
       }
+      if (typeof RTCPeerConnection === "undefined") {
+        trace("WebRTC unsupported");
+        return fail(
+          "WebRTC fehlt. Öffne den Link direkt in einem aktuellen Browser.",
+        );
+      }
+      trace("signaling start " + (signal ? "custom" : "PeerJS Cloud"));
       const [{ Peer }, config] = await Promise.all([
         import("peerjs"),
         options(),
@@ -200,16 +261,19 @@ export function connectRoom(
         );
         reconnect = setTimeout(() => {
           if (!current()) return;
-          timeout = setTimeout(lost, 14000);
+          timeout = setTimeout(timedOut, 18000);
           try {
-            if (peer.disconnected) peer.reconnect();
-            else if (!peer.open) lost();
+            if (peer.disconnected) {
+              trace("signaling reconnect");
+              peer.reconnect();
+            } else if (!peer.open) lost();
           } catch {
             lost();
           }
         }, 1500);
       }
       peer.on("error", (e) => {
+        trace("peer error " + safeType(e.type));
         if (!current() || guest?.open) return;
         if (e.type === "peer-unavailable") {
           if (!hub) lost("missing");
@@ -222,7 +286,10 @@ export function connectRoom(
         }
         signalLost();
       });
-      peer.on("disconnected", signalLost);
+      peer.on("disconnected", () => {
+        if (current() && !guest?.open) trace("signaling disconnected");
+        signalLost();
+      });
       peer.on("connection", (c) => {
         if (
           !hub ||
@@ -233,25 +300,37 @@ export function connectRoom(
           c.close();
           return;
         }
+        trace("incoming offer");
+        observe(c);
         serve(hub, c);
       });
       peer.on("open", () => {
         if (!current()) return;
+        trace("signaling open");
         if (hub) {
+          trace("host ready");
           clearTimeout(reconnect);
           restored();
           send = (m) => local?.receive(m);
           hub.flush(true);
           return;
         }
+        stage = "RTC";
+        clearTimeout(timeout);
+        timeout = setTimeout(timedOut, 18000);
         const c = peer.connect(address, {
           label: "room-v2",
           serialization: "json",
           reliable: true,
         });
         guest = c;
+        observe(c);
         c.on("open", () => {
-          if (current()) c.send(hello);
+          if (current()) {
+            stage = "room response";
+            trace("sending hello");
+            c.send(hello);
+          }
         });
         c.on("data", (m) => receive(m as Message));
         c.on("close", lost);
@@ -261,6 +340,7 @@ export function connectRoom(
         };
       });
     } catch {
+      trace("connection setup failed");
       lost();
     }
   }
@@ -282,7 +362,10 @@ export function connectRoom(
 }
 function serve(hub: Hub, c: DataConnection) {
   let client: ReturnType<Hub["attach"]>;
-  const timer = setTimeout(() => c.close(), 10000);
+  const timer = setTimeout(() => {
+    trace("channel timeout");
+    c.close();
+  }, 20000);
   function drop() {
     clearTimeout(timer);
     client?.drop();
@@ -294,12 +377,14 @@ function serve(hub: Hub, c: DataConnection) {
       client.receive(raw as Command);
       return;
     }
+    trace("received hello");
     client = hub.attach(raw as Hello, {
       send: (m) => {
         if (c.open) c.send(m);
       },
       close: () => c.close(),
     });
+    trace(client ? "guest accepted" : "guest rejected");
     if (client) clearTimeout(timer);
   });
 }

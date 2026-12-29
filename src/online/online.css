@@ -342,3 +342,37 @@
 .online .options label:first-child {
   grid-column: 1/-1;
 }
+.online.diagnostics {
+  margin: 14px 0;
+  text-align: left;
+  min-width: 0;
+}
+.online.diagnostics summary {
+  cursor: pointer;
+  padding: 12px 0;
+  font-weight: 700;
+  color: var(--violet);
+}
+.online.diagnostics textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: min(42vh, 340px);
+  resize: vertical;
+  border: 0;
+  border-radius: 12px;
+  background: #211936;
+  color: #e4ffeb;
+  padding: 12px;
+  font: 13px/1.6 monospace;
+}
+.online.diagnostics label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+.online.diagnostics input[type="checkbox"] {
+  width: 20px;
+  min-height: 20px;
+  margin: 0;
+}

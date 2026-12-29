@@ -45,6 +45,7 @@ jobs:
           VITE_PEER_SERVER=http://127.0.0.1:9000 npm run dev -- --host 127.0.0.1 --port 4178 &
           curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:4178/spiel/ > /dev/null
           DIRECT=1 SIGNAL_DROP=1 MODE=Blitz ROOM_URL=http://127.0.0.1:4178/spiel/ node scripts/check-rooms.mjs
+          ROOM_URL=http://127.0.0.1:4178/spiel/ node scripts/check-diagnostics.mjs
       - run: sudo apt-get install -y poppler-utils
       - run: node scripts/check-proofs.mjs
       - name: Check public artifact

@@ -1,5 +1,9 @@
 # Implementation backlog
 
+## Learning navigation
+
+- [x] Open discovery and classic solo play from Lernen and label the shared game menu Mehrspieler. Preserve links, scores and learning history.
+
 ## Analysis dashboard
 
 - [x] Add an illustrated analysis-game entry after Lernen and on the learning home, report metrics and live toolbar XP. [Evidence](docs/reviews/studio-coach.md)

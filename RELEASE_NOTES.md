@@ -1,5 +1,9 @@
 # Release notes
 
+## Spielarten unter Lernen
+
+[Lernen](https://s0h0.github.io/ChessClueStudio/#learn) öffnet jetzt auch die [Entdeckerrunde](https://s0h0.github.io/ChessClueStudio/#learn/entdeckerrunde) und den [Einzelspieler](https://s0h0.github.io/ChessClueStudio/#learn/einzelspieler). „Card Battle online“ heißt jetzt [Mehrspieler](https://s0h0.github.io/ChessClueStudio/#spielen). Alle bestehenden Spiel- und Einladungslinks bleiben gültig.
+
 ## Analysepartie und persönliche Übersicht
 
 Die [Analysepartie](https://s0h0.github.io/ChessClueStudio/#analysepartie) steht direkt nach Lernen im Menü und oben auf der Lernseite. [Meine Berichte](https://s0h0.github.io/ChessClueStudio/#coach/berichte) zeigt Partien, eigene Züge, Lernchancen und eine passende Übung. Die obere Leiste zeigt die gesammelten XP.

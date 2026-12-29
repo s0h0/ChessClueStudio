@@ -146,6 +146,8 @@ Alle sechs Raummodi unterstützen bis zu zwölf Personen einschließlich Spielle
 
 ### Kartenwiederholung im Browser
 
+Die Lernseite bietet direkte Einstiege in die Entdeckerrunde und das klassische Einzelspiel. Beide Spielarten bleiben auch unter Mehrspieler erreichbar. Die Spielpunkte zählen weiterhin getrennt von XP und Akademie-Sternen.
+
 Freies Üben und Entdeckerrunden teilen eine lokale Kartei für die öffentliche Poolversion. Sie speichert je Familie nur die Nummer des letzten Versuchs und die aktuelle Serie richtiger Antworten. Eine falsche Antwort setzt die Serie zurück. Ältere offene Fehler kommen zuerst. In gemischten Runden bleibt ein Platz für eine neue Karte, sofern verfügbar. Richtige Karten werden nach 10, 20, 40, 80 und danach 160 weiteren Antworten bevorzugt wiederholt. Diese Abstände sind Richtwerte. Bei begrenzter Auswahl haben Rundengröße und unterschiedliche Aufgaben Vorrang.
 
 Die Fehlerrunde wiederholt offene Karten ohne Punkte. Nach einer falschen Antwort geht die Karte ans Ende der Warteschlange. Nach einer richtigen verlässt sie die Warteschlange. Die Academy nutzt beim freien Missionstraining die bestehende gültige Historie innerhalb der empfohlenen Fertigkeit. Prüfaufgaben, Freischaltung, XP und Sterne bleiben getrennt. Das klassische Einzelspiel wählt für jede seiner fünf Aufgaben bevorzugt die noch unsichere Spiegelvariante. Vergleiche, Einladungen und Online-Spiele behalten die gemeinsame Auswahl.

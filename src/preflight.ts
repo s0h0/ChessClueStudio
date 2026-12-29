@@ -25,6 +25,8 @@ export async function inspectBatch(
   if (!cards.length) add("Batch", "No matching cards");
   if (mode === "A4 duplex" && !sheetSize(p).count)
     add("Batch", "Card too large for A4");
+  const paired = p.languages.includes("en") && p.languages.includes("de");
+  const languages = paired ? new Set([lang, "de", "en"]) : [lang];
   const decoded = new Map<string, boolean>();
   for (const c of cards) {
     const artwork = [c.picture, c.reverse, ...c.options.map((o) => o.image)];
@@ -52,15 +54,16 @@ export async function inspectBatch(
       add(c.id, "Missing edition");
       continue;
     }
-    for (const back of [false, true]) {
-      const side = back ? "back" : "front";
-      try {
-        if (face(c, p, lang, deck, back).overflow)
-          add(c.id, "Overflow · " + lang + " · " + side);
-      } catch {
-        add(c.id, "Cannot render " + side + " in " + lang);
+    for (const language of languages)
+      for (const back of [false, true]) {
+        const side = back ? "back" : "front";
+        try {
+          if (face(c, p, language, deck, back).overflow)
+            add(c.id, "Overflow · " + language + " · " + side);
+        } catch {
+          add(c.id, "Cannot render " + side + " in " + language);
+        }
       }
-    }
   }
   return errors;
 }

@@ -1,5 +1,10 @@
 # Implementation backlog
 
+## Analysis cockpit
+
+- [x] Make ten learner moves a minimum for voluntary analysis. Add position replay, report selection, learning charts and links to practice.
+- [ ] Check the chart and move explanations with children, including keyboard and screen-reader users. Evaluate longer games on low-memory devices.
+
 ## Learning navigation
 
 - [x] Open discovery and classic solo play from Lernen and label the shared game menu Mehrspieler. Preserve links, scores and learning history.

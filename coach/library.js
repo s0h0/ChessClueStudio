@@ -1,3 +1,4 @@
+import { gameProgress } from "./progress.js";
 import { z } from "zod";
 import { solve } from "./validate.js";
 import { Chess } from "chess.js";
@@ -322,10 +323,12 @@ export function decode(raw) {
     if (
       r !== d.active &&
       (r.kind ||
-        (!g.isGameOver() &&
-          (!+r.options.length ||
-            g.history({ verbose: true }).filter((m) => m.color === r.player)
-              .length < +r.options.length)))
+        !gameProgress(
+          r.options.length,
+          g.history({ verbose: true }).filter((m) => m.color === r.player)
+            .length,
+          g.isGameOver(),
+        ).ready)
     )
       throw Error("Keine vollständige Partie");
     if (

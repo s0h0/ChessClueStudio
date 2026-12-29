@@ -1,5 +1,7 @@
 # ChessClue corporate design
 
+Für Mini-Decks gelten die [Regeln für Feldrahmen, Bildwahl und Lösungstext](COLOR_AND_HINT_CONCEPT.md#verbindliche-regeln-für-mini-decks).
+
 Für die [Premium-Mini-Decks](mini-decks/README.md) gilt ausschließlich Vollfarbe. Monochrome Varianten und Graustufendruck sind für dieses Produkt ausgeschlossen.
 
 Status: proposed design baseline; final visual approval pending.

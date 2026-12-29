@@ -1,6 +1,14 @@
 import { execFileSync } from "node:child_process";
 import { globSync } from "node:fs";
 import assert from "node:assert/strict";
+// A reused subset font can leave a newly inserted paragraph unreadable.
+const concept = execFileSync("pdftotext", ["public/Mini-Decks.pdf", "-"], {
+  encoding: "utf8",
+}).split("\f");
+assert.match(concept[0], /Nur das Lösungswort ist fett und grün/);
+assert.match(concept[7], /Blau gestrichelter Rahmen/);
+assert.match(concept[7], /Gelber Rahmen/);
+assert.match(concept[8], /Mein Traumschachbrett/);
 for (const [file, count, width, height] of [
   ["proof", 10, 69, 94],
   ["duplex", 4, 210, 297],

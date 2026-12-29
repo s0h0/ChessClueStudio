@@ -8,6 +8,8 @@
 
 ## Deck 01 · Redaktion
 
+- [x] Feldrahmen, markierte Lösungswörter, Bildauswahl, Hilfen und vereinfachte Aufgabe 007 für alle 32 Karten geprüft. Konzept und Legende aktualisiert.
+
 - [x] [Alle 32 Karten geprüft und Text- und Bildvorschläge dokumentiert](docs/reviews/deck-01.md).
 - [x] Deck 01 mit acht Auswahlfragen, Brettvergleich, Pfeilvergleich, grünen Lösungen und Lernpass umgesetzt. Kartenansicht und Duplexexport geprüft.
 - [ ] Trainerfreigabe, Erprobung mit Kindern und physische Druckprobe einholen. Die weiteren Lernpässe und Deckredaktionen bleiben offen.

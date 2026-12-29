@@ -186,15 +186,36 @@ it("keeps M01 comparisons, choices and targets consistent", () => {
   const raw = JSON.parse(readFileSync("public/ChessClueMaster.json", "utf8"));
   const deck = parse(raw).cards.filter((c) => c.editions[0].deck === "mini-01");
   for (const card of deck) {
-    expect(card.answer.de).toMatch(/^\[correct\|/);
+    expect(
+      card.answer.de.match(/\[(correct|candidate|focus)\|[^\]]+\]/g),
+    ).toHaveLength(1);
+    expect(card.question.de + card.answer.de + card.explanation.de).not.toMatch(
+      /Kreis|\bRing/,
+    );
+    for (const b of [...card.front, ...card.back])
+      expect(b.marks.some((m) => m.shape === "circle")).toBe(false);
     if (!card.front.length) {
       expect(card.kind).toBe("choice");
       const correct = card.options.filter((o) => o.correct);
       expect(correct).toHaveLength(1);
-      expect(card.answer.de).toBe(
-        "[correct|" + correct[0].id + " · " + correct[0].text.de + ".]",
-      );
+      expect(card.answer.de.startsWith(correct[0].id + " · ")).toBe(true);
     }
+  }
+  for (const i of [4, 20])
+    expect(deck[i].hints.slice(0, deck[i].visible)).toHaveLength(1);
+  expect(deck[28].visible).toBe(0);
+  expect(deck[6].options.map((o) => o.text.de)).toEqual(["Ja", "Nein"]);
+  for (const [i, targets] of [
+    [3, ["d4"]],
+    [5, ["a1"]],
+    [6, ["h1"]],
+    [7, ["h1", "a8"]],
+  ] as const) {
+    expect(
+      deck[i].back[0].marks
+        .filter((m) => m.role === "correct")
+        .map((m) => m.from),
+    ).toEqual(targets);
   }
   for (const index of [4, 28]) {
     const { front, back } = deck[index];

@@ -9,6 +9,14 @@ Wenn ein Inhalt zum ersten Mal abgefragt wird, bekommt die Frage einen sichtbare
 
 Die [Redaktionsregeln](CONCEPT.md#redaktion-der-mini-decks) und die [Farblegende](mini-decks/README.md) gelten für Entwurf, Vorschau und Druck. Für Felder die Form `square` wählen. `focus` zeichnet einen blau gestrichelten Rahmen, `candidate` eine durchgehend gelbe Kontur mit dunklem Rand. Für Brettvergleiche gilt A blau, B orange. Auf der Rückseite das richtige Brett ganz grün einrahmen. Im Antwortsatz nur den Lösungskern grün und fett setzen, bei der Brettwahl den farbigen Buchstaben. Keine Unterstreichung. Ältere Diagramme behalten ihre explizit gespeicherten Formen bis zur jeweiligen redaktionellen Überarbeitung.
 
+### Schachbegriffe einführen
+
+1. Geht die Karten in Spielreihenfolge durch. Prüft zuerst, was die angegebenen Vorkenntnisse abdecken. Lest auch Überschriften, Auswahlwörter, Bildtexte, Hinweise und Rückseiten. Vorwissen aus anderen Decks darf nur im angegebenen Umfang vorausgesetzt werden.
+2. Zeigt zuerst eine Handlung oder Stellung. Nennt dann den Begriff und erklärt ihn mit vertrauten Wörtern. Beispiel für Deck 03 · „Kannst du eine gegnerische Figur schlagen, greifst du sie an.“ Beim bloßen Angriff bleiben beide Figuren auf dem Brett. Erst der ausgeführte Schlag verändert die Stellung.
+3. Gebt beim ersten Abfragen einen sichtbaren Tipp, der den Blick auf das Merkmal lenkt. Die Erklärung darf nicht erst nach der benötigten Entscheidung auftauchen. Wird ein Wort erst auf der Rückseite benannt, muss die Aufgabe vollständig ohne dieses Wort lösbar sein. Vermeidet unbekannte Fachbegriffe auch in falschen Antworten.
+4. Greift den Begriff in einer anderen Stellung wieder auf. Trennt ähnliche Wörter wie Angriff und Schlag oder Schach und Matt. Erklärt auch Zeichen und Abkürzungen vor der ersten Anwendung. Führt im Test keine neuen Wörter ein.
+5. Haltet die erste Begegnung und die spätere Anwendung im Review fest. Nach einer Umstellung auch die betroffenen Folgekarten prüfen. Ein Glossar oder ein späterer Treffer in der Suche ersetzt die Erklärung auf der Karte nicht.
+
 ### Zuordnungen und gemischte Wiederholungen
 
 Plant für jedes Deck zum Lernziel passende Bildzuordnungen und Übungen ein, die mehrere bekannte Themen verbinden. Linke Bilder oder kleine Bretter tragen Zahlen, die Auswahl trägt Buchstaben. Jedes Paar muss ohne Farberkennung eindeutig sein. Auf der Rückseite bleiben Zahlen und Buchstaben erhalten. Die Paare stehen zusammen und die Lösung ist grün. Bei gleichem Wert werden Läufer und Springer zusammen gezeigt. Der Wert gilt für jede Figur einzeln. Der König ist unbezahlbar.

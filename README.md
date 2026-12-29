@@ -68,3 +68,9 @@ Nach erfolgreichen Prüfungen werden abgeschlossene Änderungen über einen Pull
 Der [Live-Test](https://github.com/s0h0/ChessClueStudio/actions/workflows/room-monitor.yml) prüft den Weg vom Erstellen bis zur Rangliste mit zwei Browserkontexten. Bei zwei Fehlschlägen im selben Lauf entsteht ein gemeinsamer GitHub-Bericht. Vollständige Diagnoseprotokolle bleiben lokal. [Betrieb, freiwillige Fehlerzähler und Reparatur-Agent](docs/MONITORING.md)
 
 Nach einem App-Wechsel meldet die Spielleitung einen bestehenden WebRTC-Raum automatisch wieder an, solange der Tab aktiv bleiben kann. Kehrt nach dem Teilen direkt ins Spiel zurück. Bei Problemen mit dem Datenkanal probiert dasselbe private WLAN. Der Browser kann die PeerJS-Relays auch über TCP anfragen. Die Verfügbarkeit dieser Dienste hängt vom Netz ab.
+
+## Mate and diagram practice
+
+Open Lernen → Matt & Diagramme for the bilingual exercise board. The Studio Workspace button **Add Mate · Lichess CC0** adds two decks without replacing the current project. **Load diagram examples** opens a separate project. Save edited projects first. Choose a deck in Print Studio and clear Approved only for a draft proof. Print at actual size on A4, duplex, long edge.
+
+To reproduce the selection from a local copy of the [CC0 puzzle database](https://database.lichess.org/#puzzles), run `zstd -dc lichess_db_puzzle.csv.zst | node scripts/import-mates.mjs` with Node 24. A newer dump can change the selection. Review the diff, rerun the tests and retain the prior data until reviewed. The checked-in subset preserves IDs, source positions, setup moves and solutions. No live Lichess connection is required to play.

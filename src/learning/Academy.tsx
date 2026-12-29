@@ -1,3 +1,12 @@
+import { Lab } from "./Lab";
+import {
+  getSetting,
+  storeSetting,
+  learningStats,
+  consumeLesson,
+  cue,
+  today,
+} from "./profile";
 import { CardText } from "../pool/CardText";
 import { CardFeedback, useClearFeedback } from "../feedback";
 import { useEffect, useState, useRef } from "react";
@@ -92,6 +101,8 @@ function Lesson({
     [focus, setFocus] = useState(b.orientation === "black" ? "h1" : "a8"),
     [hints, show] = useState(step.hinted ? 1 : 0),
     [result, set] = useState<boolean | null>(null);
+  const [help, offer] = useState(false),
+    [retry, retrying] = useState(false);
   const reveal = worked || result !== null;
   const title = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
@@ -112,7 +123,8 @@ function Lesson({
     const ok = correct(c, [square]);
     select(square);
     set(ok);
-    save(record(c, kind, ok, hints > 0, run));
+    cue(ok);
+    save(record(c, retry ? "training" : kind, ok, retry || hints > 0, run));
   }
   function squareLabel(s: string, p: string) {
     const visualIndex =
@@ -213,6 +225,23 @@ function Lesson({
                 </p>
               )}
               {result === false && (
+                <div>
+                  <p>
+                    Clue ·{" "}
+                    {t(
+                      "Du kannst es noch einmal probieren.",
+                      "You can try again.",
+                    )}
+                  </p>
+                  {c.hints.length > 0 && (
+                    <button onClick={() => offer(true)}>
+                      {t("Tipp von Clue", "Clue’s hint")}
+                    </button>
+                  )}
+                  {help && <p>{c.hints[0][lang]}</p>}
+                </div>
+              )}
+              {result === false && (
                 <p>
                   {t("Deine Wahl", "Your choice")} ·{" "}
                   <span className="answer-token wrong">
@@ -239,6 +268,14 @@ function Lesson({
                     )}
                 </p>
               )}
+              {retry && (
+                <p>
+                  {t(
+                    "Wiederholung nach Auflösung · zählt als Übung mit Hilfe.",
+                    "Retry after reveal · counts as assisted practice.",
+                  )}
+                </p>
+              )}
               <p>
                 {t(
                   "Tippen oder Enter gibt deine Antwort sofort ab.",
@@ -250,15 +287,30 @@ function Lesson({
         </div>
         <div className="controls">
           {reveal ? (
-            <button
-              autoFocus={!worked}
-              className="cta"
-              onClick={() => {
-                next();
-              }}
-            >
-              {t("Weiter", "Next")} <ChevronRight />
-            </button>
+            <>
+              {result === false && (
+                <button
+                  onClick={() => {
+                    select("");
+                    set(null);
+                    retrying(true);
+                    show(0);
+                    offer(false);
+                  }}
+                >
+                  {t("Noch einmal üben", "Try again")}
+                </button>
+              )}
+              <button
+                autoFocus={!worked}
+                className="cta"
+                onClick={() => {
+                  next();
+                }}
+              >
+                {t("Weiter", "Next")} <ChevronRight />
+              </button>
+            </>
           ) : (
             <>
               <button
@@ -269,7 +321,8 @@ function Lesson({
                 title={t("Tipp", "Hint")}
                 disabled={hints >= c.hints.length}
                 onClick={() => {
-                  if (!hints && test) save(record(c, "hint", false, true, run));
+                  if (!hints && test && !retry)
+                    save(record(c, "hint", false, true, run));
                   show(hints + 1);
                 }}
               >
@@ -308,9 +361,34 @@ export function Academy({
     [serial, bump] = useState(0);
   const status = states(history);
   const completed = status.filter((s) => s.unlocked && s.complete).length;
-  const xp =
-    new Set(history.filter((a) => a.correct && !a.hinted).map((a) => a.id))
-      .size * 5;
+  const stats = learningStats(history, status),
+    xp = stats.xp;
+  const [sound, toggle] = useState(getSetting("sound") === "on");
+  const [quiet, reduce] = useState(getSetting("quiet") === "on");
+  const [day, changeDay] = useState(today);
+  const [skipped, hide] = useState(getSetting("skip"));
+  const skip = skipped === day;
+  useEffect(() => {
+    const refresh = () => changeDay(today());
+    const timer = window.setInterval(refresh, 30000);
+    window.addEventListener("focus", refresh);
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener("focus", refresh);
+    };
+  }, []);
+  const [lab, openLab] = useState(false);
+  const [quick, quickSet] = useState(false);
+  const [launch] = useState(consumeLesson);
+  const [loaded, ready] = useState(false);
+  const started = useRef(false);
+  useEffect(() => {
+    if (launch && loaded && valid && !train && !started.current) {
+      started.current = true;
+      if (stats.retry) extra(stats.retry);
+      else begin(stats.next, false);
+    }
+  }, [launch, loaded, train]);
   const badge = [
     t("Pfadfinder", "Explorer"),
     t("Feldprofi", "Square scout"),
@@ -320,12 +398,15 @@ export function Academy({
   ];
   function map() {
     show(undefined);
+    quickSet(false);
+    openLab(false);
     start(-1);
     window.scrollTo(0, 0);
   }
   useEffect(() => {
     try {
       set(local.read());
+      ready(true);
       const sync = (e: StorageEvent) => {
         if (e.key === progressKey || e.key === null) {
           try {
@@ -340,6 +421,7 @@ export function Academy({
       return () => window.removeEventListener("storage", sync);
     } catch {
       warn(true);
+      ready(true);
     }
   }, []);
   useEffect(() => {
@@ -364,7 +446,18 @@ export function Academy({
         warn(true);
       }
   }
+  function extra(id: string) {
+    const c = byId.get(id);
+    const i = missions.findIndex((m) => m.items.includes(id));
+    if (!c || !status[i]?.unlocked) return;
+    quickSet(true);
+    start(i);
+    bump((n) => n + 1);
+    show({ c, index: 0, total: 1, kind: "training", run: 0, hinted: false });
+    window.scrollTo(0, 0);
+  }
   function begin(i: number, practice = train) {
+    quickSet(false);
     if (!status[i].unlocked) return;
     start(i);
     bump((n) => n + 1);
@@ -391,7 +484,7 @@ export function Academy({
   const success = info && passed(missions[active], history, info.run - 1);
   const weak = (m: Mission) => !!weakness(m, history);
   return (
-    <div className="academy" lang={lang}>
+    <div className={"academy" + (quiet ? " still" : "")} lang={lang}>
       <header>
         <a className="logo" href="#start">
           <img src={unicorn} alt="" />
@@ -430,6 +523,27 @@ export function Academy({
         </select>
       </header>
       <main>
+        <div className="clueprefs">
+          <button
+            aria-pressed={sound}
+            onClick={() => {
+              storeSetting("sound", sound ? "off" : "on");
+              toggle(!sound);
+              if (!sound) cue(true);
+            }}
+          >
+            {t("Ton", "Sound")} · {sound ? t("an", "on") : t("aus", "off")}
+          </button>
+          <button
+            aria-pressed={quiet}
+            onClick={() => {
+              storeSetting("quiet", quiet ? "off" : "on");
+              reduce(!quiet);
+            }}
+          >
+            {t("Bewegung reduzieren", "Reduce motion")}
+          </button>
+        </div>
         {error && (
           <p role="alert">
             {t(
@@ -442,6 +556,13 @@ export function Academy({
           <p role="alert">
             {t("Inhalte werden geprüft.", "Lessons under review.")}
           </p>
+        ) : lab ? (
+          <>
+            <button onClick={() => openLab(false)}>
+              {t("Zurück zur Übersicht", "Back to overview")}
+            </button>
+            <Lab lang={lang} />
+          </>
         ) : train && poolOpen ? (
           <Practice
             training
@@ -483,6 +604,82 @@ export function Academy({
               </div>
               <img src={unicorn} alt="" />
             </section>
+            <section className="cluepanel">
+              <div>
+                <small>{t("CLUES TIPP", "CLUE’S PICK")}</small>
+                <h2>{missions[stats.next].title[lang]}</h2>
+                <p>{missions[stats.next].intro[lang]}</p>
+                <div className="controls">
+                  <button
+                    className="cta"
+                    onClick={() => begin(stats.next, train)}
+                  >
+                    {train
+                      ? t("Jetzt trainieren", "Start training")
+                      : history.length
+                        ? t("Weiterlernen", "Continue learning")
+                        : t("Erste Mission starten", "Start first mission")}
+                  </button>
+                  {stats.retry && (
+                    <button onClick={() => extra(stats.retry!)}>
+                      {t("Noch einmal trainieren", "Practise again")}
+                    </button>
+                  )}
+                  <button
+                    onClick={() => {
+                      openLab(true);
+                      window.scrollTo(0, 0);
+                    }}
+                  >
+                    {t("Matt & Diagramme", "Mate & diagrams")}
+                  </button>
+                </div>
+              </div>
+              <div>
+                <strong>{t("Dein Fortschritt", "Your progress")}</strong>
+                <p>
+                  {stats.independent} {t("selbstständig", "independent")} ·{" "}
+                  {stats.assisted} {t("mit Hilfe", "assisted")}
+                </p>
+                <p>
+                  {t(
+                    "Spielpunkte · letztes Solospiel",
+                    "Game points · last solo game",
+                  )}{" "}
+                  {getSetting("soloScore") || "–"}
+                </p>
+                {!skip && (
+                  <div className="controls">
+                    <button
+                      onClick={() => {
+                        const choices = missions[stats.next].items.filter(
+                          (id) =>
+                            byId.get(id)?.learning?.activity === "practice",
+                        );
+                        extra(
+                          choices[
+                            day
+                              .split("-")
+                              .reduce((v, n) => v * 31 + Number(n), 0) %
+                              choices.length
+                          ],
+                        );
+                      }}
+                    >
+                      {t("Tagesaufgabe", "Daily puzzle")}
+                    </button>
+                    <button
+                      onClick={() => {
+                        storeSetting("skip", today());
+                        hide(today());
+                      }}
+                    >
+                      {t("Heute überspringen", "Skip today")}
+                    </button>
+                  </div>
+                )}
+              </div>
+            </section>
             {train && (
               <Overview
                 lang={lang}
@@ -510,6 +707,10 @@ export function Academy({
                     <h2>{t(de, en)}</h2>
                     {entries.map(({ m, j }) => {
                       const s = status[j],
+                        position =
+                          s.unlocked && !s.complete && !train
+                            ? plan(m, history)
+                            : null,
                         Icon = !s.unlocked
                           ? Lock
                           : s.complete
@@ -540,6 +741,11 @@ export function Academy({
                                 " · " +
                                   t("Nach ", "After ") +
                                   missions[j - 1].title[lang]}
+                              {position &&
+                                " · " +
+                                  (position.index + 1) +
+                                  "/" +
+                                  position.total}
                               {s.complete && s.unlocked && " · ★ " + badge[j]}
                             </small>
                           </div>
@@ -589,6 +795,7 @@ export function Academy({
                   ) {
                     cardMemory.clear();
                     soloMemory.clear();
+                    storeSetting("soloScore", "");
                     bump((x) => x + 1);
                   }
                 }}
@@ -637,6 +844,10 @@ export function Academy({
                 lang={lang}
                 save={save}
                 next={() => {
+                  if (quick) {
+                    map();
+                    return;
+                  }
                   if (step.index === step.total - 1) {
                     show(undefined);
                     window.scrollTo(0, 0);

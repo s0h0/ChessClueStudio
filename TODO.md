@@ -17,24 +17,24 @@
 
 ## M2 · Diagramme und Markierungen · 4–6 PT
 
-- [ ] **VIS-01** · P1 · 1 PT · benötigt UI-02 · **Legende anlegen** — Im Farbkonzept alle sieben Bedeutungen an derselben Stellung zeigen, Fokus und Auswahl zugleich sichtbar.
-- [ ] **VIS-02** · P1 · 1 PT · benötigt VIS-01 · **Pfeile zeichnen** — Zugrichtung, Angriff, Verteidigung und Springerknick sind in beiden Orientierungen ohne Farbe erkennbar.
-- [ ] **VIS-03** · P1 · 0,5 PT · benötigt VIS-02, UI-04 · **Text mit Brett verbinden** — Fokus auf eine Koordinate hebt das passende Feld hervor, auch bei Schwarz unten.
-- [ ] **VIS-04** · P1 · 0,5 PT · benötigt VIS-03 · **Hinweise staffeln** — Erster Hinweis grenzt ein, zweiter erklärt das Motiv. Erst die Auflösung zeigt den ganzen Weg.
-- [ ] **VIS-05** · P1 · 0,5 PT · benötigt VIS-02 · **Überlagerungen regeln** — Bei einer Gabel bleiben beide Ziele, Figuren und Koordinaten trotz kreuzender Pfeile lesbar.
-- [ ] **VIS-06** · P1 · 0,5 PT · benötigt VIS-04, VIS-05 · **Ausgaben vergleichen** — Fünf Referenzfälle je Orientierung in Browser, Karte, Vorschau und Graustufen-PDF stimmen überein.
+- [ ] **VIS-01** · P1 · 1 PT · benötigt UI-02 · **Legende anlegen** — Im Farbkonzept alle sieben Bedeutungen an derselben Stellung zeigen, Fokus und Auswahl zugleich sichtbar. [In Prüfung](docs/reviews/mate-map.md)
+- [ ] **VIS-02** · P1 · 1 PT · benötigt VIS-01 · **Pfeile zeichnen** — Zugrichtung, Angriff, Verteidigung und Springerknick sind in beiden Orientierungen ohne Farbe erkennbar. [In Prüfung](docs/reviews/mate-map.md)
+- [ ] **VIS-03** · P1 · 0,5 PT · benötigt VIS-02, UI-04 · **Text mit Brett verbinden** — Fokus auf eine Koordinate hebt das passende Feld hervor, auch bei Schwarz unten. [In Prüfung](docs/reviews/mate-map.md)
+- [ ] **VIS-04** · P1 · 0,5 PT · benötigt VIS-03 · **Hinweise staffeln** — Erster Hinweis grenzt ein, zweiter erklärt das Motiv. Erst die Auflösung zeigt den ganzen Weg. [In Prüfung](docs/reviews/mate-map.md)
+- [ ] **VIS-05** · P1 · 0,5 PT · benötigt VIS-02 · **Überlagerungen regeln** — Bei einer Gabel bleiben beide Ziele, Figuren und Koordinaten trotz kreuzender Pfeile lesbar. [In Prüfung](docs/reviews/mate-map.md)
+- [ ] **VIS-06** · P1 · 0,5 PT · benötigt VIS-04, VIS-05 · **Ausgaben vergleichen** — Fünf Referenzfälle je Orientierung in Browser, Karte, Vorschau und Graustufen-PDF stimmen überein. [In Prüfung](docs/reviews/mate-map.md)
 
 ## M3 · Dashboard und Lernwelt · 10–15 PT
 
-- [ ] **GAME-01** · P1 · 1 PT · benötigt – · **Einstieg mit Clue** — Persönliche Begrüßung und Erste Mission starten führen in höchstens zwei Aktionen zur Aufgabe. Alle Suite-Ziele erreichbar, Verwaltung zu.
-- [ ] **GAME-02** · P1 · 1 PT · benötigt GAME-01 · **Weiterlernen anbieten** — Leeres Profil erhält Empfehlung, Rückkehr öffnet nach Neuladen die letzte sinnvolle Aufgabe inklusive offener Fehler.
-- [ ] **GAME-03** · P1 · 2 PT · benötigt GAME-02 · **Spielbare Lernkarte** — Eine Mission zeigt Ziel, Position, Fortschritt, Abschluss und nächste spielbare Aufgabe.
-- [ ] **GAME-04** · P1 · 1 PT · benötigt GAME-03, VIS-04 · **Clue als Begleiter** — Nach Fehler bietet Clue freiwilligen Hinweis und neuen Versuch, nach Erfolg den nächsten Schritt.
-- [ ] **GAME-05** · P1 · 1 PT · benötigt GAME-03 · **XP und Abzeichen** — Erfolg wird einmal verbucht. Spielpunkte verändern weder Lernnachweis noch Freischaltungen.
-- [ ] **GAME-06** · P1 · 1 PT · benötigt GAME-05 · **Tagesaufgabe anbieten** — Überspringen und pausierte Tage kosten weder Fortschritt noch Zugang.
-- [ ] **GAME-07** · P1 · 1 PT · benötigt GAME-04 · **Feedback anpassen** — Ton bleibt nach Abschalten aus, reduzierte Bewegung unterdrückt Animationen ohne Informationsverlust.
-- [ ] **GAME-08** · P1 · 1 PT · benötigt GAME-04 · **Fehler wiederholen** — Eine falsche Aufgabe erscheint erneut, selbstständige Lösung aktualisiert die Wiederholung gemäß bestehender Lernlogik.
-- [ ] **GAME-09** · P1 · 1 PT · benötigt GAME-05, GAME-08 · **Fortschritt anzeigen** — Mit Hilfe und selbstständig gelöst sowie Spielpunkte sind getrennt und stimmen mit lokalem Stand nach Neustart überein.
+- [ ] **GAME-01** · P1 · 1 PT · benötigt – · **Einstieg mit Clue** — Persönliche Begrüßung und Erste Mission starten führen in höchstens zwei Aktionen zur Aufgabe. Alle Suite-Ziele erreichbar, Verwaltung zu. [In Prüfung](docs/reviews/mate-map.md)
+- [ ] **GAME-02** · P1 · 1 PT · benötigt GAME-01 · **Weiterlernen anbieten** — Leeres Profil erhält Empfehlung, Rückkehr öffnet nach Neuladen die letzte sinnvolle Aufgabe inklusive offener Fehler. [In Prüfung](docs/reviews/mate-map.md)
+- [ ] **GAME-03** · P1 · 2 PT · benötigt GAME-02 · **Spielbare Lernkarte** — Eine Mission zeigt Ziel, Position, Fortschritt, Abschluss und nächste spielbare Aufgabe. [In Prüfung](docs/reviews/mate-map.md)
+- [ ] **GAME-04** · P1 · 1 PT · benötigt GAME-03, VIS-04 · **Clue als Begleiter** — Nach Fehler bietet Clue freiwilligen Hinweis und neuen Versuch, nach Erfolg den nächsten Schritt. [In Prüfung](docs/reviews/mate-map.md)
+- [ ] **GAME-05** · P1 · 1 PT · benötigt GAME-03 · **XP und Abzeichen** — Erfolg wird einmal verbucht. Spielpunkte verändern weder Lernnachweis noch Freischaltungen. [In Prüfung](docs/reviews/mate-map.md)
+- [ ] **GAME-06** · P1 · 1 PT · benötigt GAME-05 · **Tagesaufgabe anbieten** — Überspringen und pausierte Tage kosten weder Fortschritt noch Zugang. [In Prüfung](docs/reviews/mate-map.md)
+- [ ] **GAME-07** · P1 · 1 PT · benötigt GAME-04 · **Feedback anpassen** — Ton bleibt nach Abschalten aus, reduzierte Bewegung unterdrückt Animationen ohne Informationsverlust. [In Prüfung](docs/reviews/mate-map.md)
+- [ ] **GAME-08** · P1 · 1 PT · benötigt GAME-04 · **Fehler wiederholen** — Eine falsche Aufgabe erscheint erneut, selbstständige Lösung aktualisiert die Wiederholung gemäß bestehender Lernlogik. [In Prüfung](docs/reviews/mate-map.md)
+- [ ] **GAME-09** · P1 · 1 PT · benötigt GAME-05, GAME-08 · **Fortschritt anzeigen** — Mit Hilfe und selbstständig gelöst sowie Spielpunkte sind getrennt und stimmen mit lokalem Stand nach Neustart überein. [In Prüfung](docs/reviews/mate-map.md)
 
 ## M4 · Katalog und Produktseiten · 6–10 PT
 

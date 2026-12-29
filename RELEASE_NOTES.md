@@ -1,5 +1,9 @@
 # Release notes
 
+## In Prüfung · M2 und M3
+
+Clue bietet einen persönlichen Einstieg, lokale Wiederholungen und eine freiwillige Tagesaufgabe. Unter Lernen → Matt & Diagramme gibt es zehn Diagrammbeispiele und 40 Mattaufgaben aus der freien Lichess-Datenbank. Im Studio fügt Workspace → Add Mate die beiden Kartenstapel hinzu. [Prüfstand](docs/reviews/mate-map.md)
+
 ## Release Journey · Planung für #23
 
 Die Journey verlinkt den [Masterplan](docs/MASTERPLAN_23.md) mit 31 Anforderungen, 63 prüfbaren Aufgaben und acht Etappen. Der Shop bleibt eine Vorschau. Konten, Zahlungsverkehr und Mailversand sind geplant.

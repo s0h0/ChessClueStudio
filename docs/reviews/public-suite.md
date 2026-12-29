@@ -10,3 +10,5 @@ Four independent AI reviews inspected the integration and local evidence. No cri
 - QA and privacy. No private content in the checked build. Two existing tests assumed a fresh page after a hash change. Reset the isolated Academy fixture and check disclosure state before clicking. Added Practice to the deterministic logic snapshot. The reviewed diff changed only logic, with no changed questions, missions, dependencies or policy. This demo feeds no learning or mastery history.
 
 Local evidence includes the production build, 99 unit tests, deterministic audit and a Chromium run through the PDF download, incorrect tally, pass, final score and restart. The full cross-browser and release checks are recorded by GitHub Actions. Independent human teaching approval, physical-device evaluation and print proof remain separate and pending.
+
+Integration with d69217e retains the local game and its audit inputs. Only the combined logic digest changed relative to that revision. The additional route test covers design → Suite → Studio.

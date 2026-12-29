@@ -132,3 +132,7 @@ Geplanter Live-Test über den Einladungslink bis zur Revanche. Automatischer Vor
 
 ## ChessClue Suite
 The project URL opens the Suite. Expand Management & Admin to open Card Studio, or bookmark `#studio`. The German rules at `#regeln` include a printable PDF and a two-card walkthrough with scoring practice. Collapsing the menu is a navigation preference and grants no additional access control.
+
+## An einem Gerät
+- Play with two to six people on a single device. Choose individual topics, five or ten rounds, free hints and a competition or team goal. Each handoff hides the next task. A rematch changes the starter.
+- Local matches run in memory. Reloading, leaving the page or using browser history can discard a match. No personal data is sent to the room service. The existing online modes are separate.

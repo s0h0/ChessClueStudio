@@ -179,6 +179,18 @@ function Rules() {
         Anleitung herunterladen (PDF)
       </a>
       <Practice />
+
+      <h3>An einem Gerät</h3>
+      <p>
+        Zwei bis sechs Personen spielen abwechselnd. Wählt pro Person ein Thema
+        und reicht das Gerät erst nach der Auflösung weiter. Die nächste Aufgabe
+        bleibt bis zum Antippen verborgen. Jede Runde ist für alle gleich viel
+        wert, von einem bis zu fünf Punkten. Nach fünf Runden beginnt die
+        Wertung wieder bei eins. Falsch oder übersprungen ergibt null Punkte.
+        Erlaubte Tipps kosten nichts. Im Wettkampf teilen Punktgleiche den
+        Platz. Im Team sammelt ihr gemeinsam mindestens 60 Prozent der möglichen
+        Punkte. <a href="#spielen/lokal">Lokale Partie einrichten</a>
+      </p>
       <h3>Online spielen</h3>
       <p>
         „Online-Duell erstellen“ öffnet direkt die Lobby für bis zu zwölf

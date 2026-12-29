@@ -1,7 +1,7 @@
 export const menu = [
   ["#learn", "Lernen"],
   ["#analysepartie", "Analysepartie"],
-  ["#spielen", "Card Battle online"],
+  ["#spielen", "Mehrspieler"],
   ["#coach", "KI-Coach"],
   ["#kartenspiele", "Card Game"],
   ["#regeln", "Regeln"],
@@ -13,6 +13,8 @@ export const routes = [
   ...menu.map(([href]) => href),
   "#kartenspiele/basics",
   "#learn/start",
+  "#learn/entdeckerrunde",
+  "#learn/einzelspieler",
   "#coach/berichte",
   "#train",
   "#start",

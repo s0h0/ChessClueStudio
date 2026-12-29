@@ -244,7 +244,7 @@ function Product({ route, embedded }: { route: string; embedded: boolean }) {
           <span>Chess</span>Clue
         </a>
         <a href="#learn">Lernen</a>
-        <a href="#spielen">Card Battle online</a>
+        <a href="#spielen">Mehrspieler</a>
         <a href="#kartenspiele">Card Game</a>
         <a href="#arbeitsblaetter">Arbeitsblätter</a>
         <a href="#regeln">
@@ -334,7 +334,7 @@ function Product({ route, embedded }: { route: string; embedded: boolean }) {
               <>
                 <section className="hero">
                   <div>
-                    <small>Card Battle online</small>
+                    <small>Mehrspieler</small>
                     <h1>
                       Ein Brett.
                       <br />

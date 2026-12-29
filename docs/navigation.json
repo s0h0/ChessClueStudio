@@ -1,7 +1,7 @@
 [
  ["main",1,"#learn","Lernen","Getrennte Übersichten","Lernpfad und Übungskatalog vereinen"],
  ["main",2,"#analysepartie","Analysepartie","Einstieg","Kurze Partie und Berichte"],
- ["main",3,"#spielen","Card Battle online","Spielen ist mehrdeutig","Titel und Link vereinheitlichen"],
+ ["main",3,"#spielen","Mehrspieler","Spielen ist mehrdeutig","Titel und Link vereinheitlichen"],
  ["main",4,"#coach","KI-Coach","Direktlink","Beibehalten"],
  ["coach",1,"#coach/berichte","Meine Berichte","KI-Coach","Lokale Partieberichte des gewählten Profils"],
  ["main",5,"#kartenspiele","Card Game","Kartenspiele","Decks und Lernziele"],
@@ -12,6 +12,8 @@
  ["home",1,"#suite","Suite","Start und Logo","Gemeinsame Lernübersicht mit #learn"],
  ["learning",1,"#learn/start","Lernpfad fortsetzen","Verlauf","Gespeicherte Aufgabe prüfen"],
  ["learning",2,"#train","Freies Üben","Zweiter Einstieg","Kompatibler Einstieg unter Lernen"],
+ ["learning",3,"#learn/entdeckerrunde","Entdeckerrunde","Lernen","Thema und Rundengröße wählen"],
+ ["learning",4,"#learn/einzelspieler","Einzelspieler","Lernen","Klassisches Einzelspiel starten"],
  ["game",1,"#start","Spielstart","Altes Logo","Link erhalten"],
  ["game",2,"#probieren","Probe","Regeln","Beibehalten"],
  ["game",3,"#spielen/lokal","Lokal","Spielauswahl","Beibehalten"],

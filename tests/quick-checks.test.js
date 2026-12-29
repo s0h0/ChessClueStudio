@@ -1,0 +1,87 @@
+import { it, expect } from "vitest";
+import { plan } from "../scripts/quick-checks.mjs";
+it("selects changed tests and skips deleted paths", () => {
+  const scope = plan(
+    [
+      "tests/new.test.ts",
+      "tests/deleted.test.ts",
+      "e2e/new.spec.ts",
+      "e2e/old.spec.ts",
+    ],
+    (p) => p.includes("new"),
+  );
+  expect(scope.unit).toContain("tests/new.test.ts");
+  expect(scope.unit).not.toContain("tests/deleted.test.ts");
+  expect(scope.browser).toEqual(["new\\.spec\\.ts "]);
+});
+it("reserves expensive regressions for the night", () => {
+  expect(plan(["README.md", "e2e/reference.spec.ts"]).browser).toEqual([]);
+  const ui = plan(["src/style.css"]);
+  expect(ui).toMatchObject({ rooms: false, server: false, pdf: false });
+  expect(ui.browser).toHaveLength(1);
+  expect(plan(["server/commerce/start.ts"])).toMatchObject({
+    server: true,
+    rooms: false,
+  });
+  expect(plan(["src/online/game.ts"]).rooms).toBe(true);
+  expect(plan(["server/index.ts"]).rooms).toBe(true);
+  const pdf = plan(["src/layout.tsx"]);
+  expect(pdf.pdf).toBe(true);
+  for (const name of ["proof", "duplex and screenshots"])
+    expect("chromium studio.spec.ts " + name).toMatch(
+      new RegExp(pdf.browser.join("|")),
+    );
+});
+
+it("keeps all main pushes eligible and scheduled regressions isolated from Pages", async () => {
+  const { readFileSync } = await import("node:fs");
+  const workflow = (name) =>
+    readFileSync(".github/workflows/" + name + ".yml", "utf8");
+  expect(
+    workflow("pages").split("\n  push:\n")[1].split("  workflow_dispatch:")[0],
+  ).not.toContain("paths");
+  const nightly = workflow("nightly");
+  expect(nightly).toContain("cron: '0 3 * * *'");
+  expect(nightly).toContain("timezone: Europe/Berlin");
+  expect(nightly).toContain("[chromium, firefox, webkit]");
+  expect(nightly).not.toMatch(
+    /deploy-pages|pages: write|id-token: write|prototype-vault/,
+  );
+  expect(workflow("room-monitor")).toContain('cron: "7 * * * *"');
+});
+it("reports one nightly issue, updates on recurrence and closes on recovery", async () => {
+  const { readFileSync } = await import("node:fs");
+  const script = readFileSync(".github/workflows/nightly.yml", "utf8").split(
+    "script: |\n",
+  )[1];
+  const execute = new Function(
+    "github",
+    "context",
+    "process",
+    "return (async()=>{" + script + "})()",
+  );
+  const created = [],
+    updated = [];
+  const issues = {
+    create: async (x) =>
+      created.push({ ...x, number: 8, user: { id: 41898282 } }),
+    update: async (x) => updated.push(x),
+  };
+  const run = (browser, runId) =>
+    execute(
+      { paginate: async () => created, rest: { issues } },
+      {
+        repo: { repo: "studio", owner: "org" },
+        serverUrl: "https://github.com",
+        runId,
+      },
+      { env: { BUILD: "success", BROWSER: browser, ROOMS: "success" } },
+    );
+  await run("failure", 1);
+  await run("failure", 2);
+  await run("success", 3);
+  expect(created).toHaveLength(1);
+  expect(updated[0].issue_number).toBe(8);
+  expect(updated[0].body).toContain("/runs/2");
+  expect(updated[1]).toMatchObject({ state: "closed", issue_number: 8 });
+});

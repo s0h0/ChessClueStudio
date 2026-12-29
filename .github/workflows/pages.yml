@@ -2,6 +2,7 @@ name: Studio checks and Pages
 on:
   pull_request:
     branches: [main]
+    paths-ignore: ["**/*.md", "LICENSE"]
   push:
     branches: [main]
   workflow_dispatch:
@@ -15,16 +16,18 @@ concurrency:
 
 jobs:
   build:
+    name: Quick checks
+    timeout-minutes: 12
     runs-on: ubuntu-latest
     permissions:
       contents: read
       actions: read
       pull-requests: read
     outputs:
-      short: ${{ steps.release.outputs.short }}
       reuse: ${{ steps.lookup.outputs.id }}
       artifact: ${{ steps.lookup.outputs.name || steps.package.outputs.name }}
     env:
+      BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
       PR_NUMBER: ${{ github.event.pull_request.number }}
       VITE_OIDC_AUTHORITY: ${{ vars.VITE_OIDC_AUTHORITY }}
       VITE_OIDC_CLIENT: ${{ vars.VITE_OIDC_CLIENT }}
@@ -37,13 +40,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - id: release
-        name: Identify the single owner-approved release without tests for PR 71
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == 'b2cf3612b185b33832529a9463e5015b9d39cb99'
-        run: |
-          if git cat-file commit HEAD | sed -n '3p' | grep -qx 'parent 39af4230c52b5adfd666c1a4006ed32715623ce0'; then
-            echo "short=true" >> "$GITHUB_OUTPUT"
-          fi
+          fetch-depth: ${{ github.event_name == 'push' && '0' || '2' }}
       - id: lookup
         name: Look up a verified merge build
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -58,14 +55,42 @@ jobs:
           cache-dependency-path: package-lock.json
       - run: npm ci
         if: '!steps.lookup.outputs.id'
+      - name: Select focused checks
+        if: '!steps.lookup.outputs.id'
+        id: scope
+        run: node scripts/quick-checks.mjs select
       - run: npm run typecheck:rooms
-        if: '!steps.lookup.outputs.id && !steps.release.outputs.short'
+        if: steps.scope.outputs.server == 'true'
       - run: npm run build
         if: '!steps.lookup.outputs.id'
-      - run: npm test
-        if: '!steps.lookup.outputs.id && !steps.release.outputs.short'
+      - name: Run changed and relevant unit tests
+        if: '!steps.lookup.outputs.id'
+        run: node scripts/quick-checks.mjs unit
       - run: npm run qa:didactics
-        if: '!steps.lookup.outputs.id && !steps.release.outputs.short'
+        if: '!steps.lookup.outputs.id'
+      - uses: actions/cache@v5
+        if: steps.scope.outputs.browser == 'true'
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-v1-${{ runner.os }}-${{ runner.arch }}-chromium-${{ hashFiles('package-lock.json') }}
+      - name: Focused Chromium checks
+        if: steps.scope.outputs.browser == 'true'
+        run: |
+          npx --no-install playwright install --only-shell chromium
+          node scripts/quick-checks.mjs browser
+      - name: Check PDF proofs
+        if: steps.scope.outputs.pdf == 'true'
+        run: |
+          command -v pdftoppm >/dev/null || sudo apt-get install -y poppler-utils
+          node scripts/check-proofs.mjs
+      - name: Smoke test an online room
+        if: steps.scope.outputs.rooms == 'true'
+        run: |
+          ORIGINS=http://127.0.0.1:4177 npm run rooms &
+          VITE_ROOM_SERVER=ws://127.0.0.1:8787/rooms npm run dev -- --host 127.0.0.1 --port 4177 &
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8787/health
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:4177/spiel/ > /dev/null
+          MODE=Team node scripts/check-rooms.mjs
       - uses: actions/upload-artifact@v7
         if: always() && !steps.lookup.outputs.id
         with:
@@ -83,75 +108,9 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-  browser:
-    needs: build
-    if: '!needs.build.outputs.reuse && !needs.build.outputs.short'
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        browser: [chromium, firefox, webkit]
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-      - uses: ./.github/actions/browser
-        with:
-          browser: ${{ matrix.browser }}
-      - uses: actions/download-artifact@v8
-        with:
-          name: ${{ needs.build.outputs.artifact }}
-          path: dist
-      - name: Check build, run browser tests and verify PDF proofs
-        env:
-          SITE: ${{ needs.build.outputs.artifact }}
-          ENGINE: ${{ matrix.browser }}
-        run: |
-          node scripts/ci-pages.mjs check "$SITE"
-          command -v pdftoppm >/dev/null || sudo apt-get install -y poppler-utils
-          npm run e2e -- --project="$ENGINE"
-          node scripts/check-proofs.mjs
-
-      - uses: actions/upload-artifact@v5
-        if: always()
-        with:
-          name: reference-${{ matrix.browser }}
-          path: |
-            test-results/**/*-actual.png
-            test-results/**/*-expected.png
-            test-results/**/*-diff.png
-            test-results/**/axe.json
-          if-no-files-found: ignore
-
-  rooms:
-    needs: build
-    if: '!needs.build.outputs.reuse && !needs.build.outputs.short'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-      - uses: ./.github/actions/browser
-        with:
-          browser: chromium
-          restore-only: 'true'
-      - name: Verify tournament and guest recovery
-        run: |
-          ENABLE_PEER=1 ORIGINS=http://127.0.0.1:4177 npm run rooms &
-          VITE_ROOM_SERVER=ws://127.0.0.1:8787/rooms npm run dev -- --host 127.0.0.1 --port 4177 &
-          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8787/health
-          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:4177/spiel/ > /dev/null
-          MODE=Turnier DROP=1 RELOAD=1 node scripts/check-rooms.mjs
-          MODE=Team node scripts/check-rooms.mjs
-
-          VITE_PEER_SERVER=http://127.0.0.1:9000 npm run dev -- --host 127.0.0.1 --port 4178 &
-          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:4178/spiel/ > /dev/null
-          DIRECT=1 SIGNAL_DROP=1 MODE=Blitz ROOM_URL=http://127.0.0.1:4178/spiel/ node scripts/check-rooms.mjs
-          ROOM_URL=http://127.0.0.1:4178/spiel/ node scripts/check-diagnostics.mjs
-
   verify:
-    if: always() && !cancelled()
-    needs: [build, browser, rooms]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
     outputs:
       index: ${{ steps.content.outputs.index }}
       prototype: ${{ steps.prototype.outputs.digest }}
@@ -160,36 +119,10 @@ jobs:
       actions: read
       contents: read
     steps:
-      - name: Require all checks or an exact verified PR build
-        env:
-          BUILD: ${{ needs.build.result }}
-          BROWSER: ${{ needs.browser.result }}
-          ROOMS: ${{ needs.rooms.result }}
-          SHORT: ${{ needs.build.outputs.short }}
-          REUSE: ${{ needs.build.outputs.reuse }}
-        run: |
-          test "$BUILD" = success
-          if [[ "$SHORT" = true ]]; then
-            test "$BROWSER" = skipped
-            test "$ROOMS" = skipped
-            echo "Owner requested publication of PR #71 without tests. Artifact integrity checks retained." >> "$GITHUB_STEP_SUMMARY"
-          elif [[ -n "$REUSE" ]]; then
-            test "$GITHUB_EVENT_NAME" = push
-            test "$GITHUB_REF" = refs/heads/main
-            test "$BROWSER" = skipped
-            test "$ROOMS" = skipped
-            echo "Reusing the exact package from [verified PR run $REUSE]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$REUSE). Browser and room jobs already passed there." >> "$GITHUB_STEP_SUMMARY"
-          else
-            test "$BROWSER" = success
-            test "$ROOMS" = success
-            echo "Full verification passed in this run, including three browsers, PDF proofs and rooms." >> "$GITHUB_STEP_SUMMARY"
-          fi
       - uses: actions/checkout@v6
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
           persist-credentials: false
       - uses: actions/download-artifact@v8
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
           name: ${{ needs.build.outputs.artifact }}
           path: dist
@@ -197,7 +130,6 @@ jobs:
           github-token: ${{ github.token }}
       - name: Verify the exact tested bytes before publication
         id: content
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         env:
           SITE: ${{ needs.build.outputs.artifact }}
         run: |
@@ -205,7 +137,6 @@ jobs:
           echo "index=$(sha256sum dist/index.html | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
       - name: Include the latest approved encrypted prototype
         id: prototype
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -214,7 +145,6 @@ jobs:
           echo "digest=$digest" >> "$GITHUB_OUTPUT"
           echo "Prototype snapshot · $digest" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-pages-artifact@v5
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
           path: dist
 

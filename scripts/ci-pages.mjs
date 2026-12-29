@@ -89,18 +89,8 @@ export function findVerified({ repo, commit, parents, key }, api) {
     );
     if (matches.length !== 1) continue;
     const { jobs } = api(path + "/jobs");
-    const required = [
-      "build",
-      "browser (chromium)",
-      "browser (firefox)",
-      "browser (webkit)",
-      "rooms",
-      "verify",
-    ];
     if (
-      required.every((name) =>
-        jobs.some((j) => j.name === name && j.conclusion === "success"),
-      )
+      jobs.some((j) => j.name === "Quick checks" && j.conclusion === "success")
     )
       return { id: run.id, name: matches[0].name };
   }
@@ -165,14 +155,15 @@ function processBuild(command) {
       );
     } catch {
       console.warn(
-        "Could not verify prior CI evidence. Running all checks locally in this workflow.",
+        "Could not verify prior CI evidence. Running quick checks locally in this workflow.",
       );
     }
     if (candidate) {
       console.log("Using verified PR artifact from run " + candidate.id);
       output("id", candidate.id);
       output("name", candidate.name);
-    } else console.log("No exact verified PR build found. Running all checks.");
+    } else
+      console.log("No exact verified PR build found. Running quick checks.");
   } else throw Error("Unknown CI command");
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)

@@ -1,5 +1,7 @@
 # Implementation backlog
 
+[Automatische Veröffentlichung und Nachtlauf](docs/ROLLBACK.md) · Laufzeit und ersten geplanten Bericht kontrollieren.
+
 [Automatischer Start](docs/reviews/public-start.md) · Bei künftigen öffentlichen Sammlungen die separate Freigabe des Demo-Schlüssels dokumentieren.
 
 [Korrigierte Basics](docs/reviews/public-start.md) · Separate didaktische Freigabe und Druckfreigabe bleiben offen.

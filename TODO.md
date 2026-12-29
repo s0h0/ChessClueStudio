@@ -1,5 +1,10 @@
 # Implementation backlog
 
+## Lernstart und Spielerprofil
+
+- Umsetzung ab 9d43b3e in drei Schritten. Coach und Analyse trennen, Tagesaufgabe und Abenteuerfortschritt zusammenführen, danach Profilrang und Übungsauswahl auf vorhandene Daten stützen. Prüfung und offene Punkte im [Coach-Review](docs/reviews/studio-coach.md).
+- Mit Kindern prüfen, ob sie den Sammelrang und die freiwilligen Übungen verstehen und die Profilverwaltung finden. Trainerprüfung für die Lerninhalte bleibt offen.
+
 ## Analysis cockpit
 
 - [x] Make ten learner moves a minimum for voluntary analysis. Add position replay, report selection, learning charts and links to practice.

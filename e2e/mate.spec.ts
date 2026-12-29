@@ -101,3 +101,28 @@ test("keyboard and print preview agree for all diagram examples", async ({
     await lab.getByText("Nächste Karte").click();
   }
 });
+test("append both Lichess decks once and validate each print batch", async ({
+  page,
+}) => {
+  await page.goto("/#studio");
+  await page.locator(".management:not([open]) summary").click();
+  const nav = page.locator("nav");
+  await nav.getByText("Workspace").click();
+  await page.getByText("Add Mate · Lichess CC0").click();
+  await expect(page.locator("article")).toHaveCount(20);
+  await expect(page.getByRole("status")).toContainText(
+    "40 Lichess cards added",
+  );
+  await nav.getByText("Workspace").click();
+  await page.getByText("Add Mate · Lichess CC0").click();
+  await expect(page.getByRole("status")).toContainText("0 Lichess cards added");
+  await nav.getByText("Print Studio").click();
+  await page.getByLabel("Approved only").uncheck();
+  for (const n of [1, 2]) {
+    await page.getByRole("combobox", { name: "Deck" }).selectOption("mate" + n);
+    await page.getByText("Validate batch").click();
+    await expect(
+      page.getByRole("region", { name: "Validation report" }),
+    ).toContainText("20 cards · 0 export issues");
+  }
+});

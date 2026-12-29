@@ -10,7 +10,7 @@ Ein Mini-Deck vermittelt genau ein Lernziel. Jedes Deck kann einzeln oder als Te
 
 Zu den 32, 40, 48 oder 60 Aufgaben eines Decks kommen eine Fantasiekarte und vier Zusatzkarten für Lernziel, Regelkarte, Lernpass und Urkunde. Eine Farblegende liegt jeder Schachtel bei. Der öffentliche Stand enthält 420 Aufgaben, zehn Fantasiekarten und zehn Regelkarten. Das ergibt 440 Karten im Studio. Lernzielkarte, Lernpass und Urkunde sind in den Schachtelzahlen zusätzlich mitgerechnet.
 
-Die [Regelkarte im Format A6](../../public/ChessClue-Regelkarte-A6.pdf) ist die gemeinsame Anleitung für alle zehn Decks. Druckt sie beidseitig in Originalgröße und wendet an der langen Kante. Sie liegt obenauf und bleibt ohne Punkte. Legt sie neben den Stapel. Wählt auf der Rückseite einen Spielmodus aus Wettkampf, Teamspiel, Gemeinsam, Solo und Lernmodus. Die sechs Schritte der [Regelkarte](../CONCEPT.md) beginnen mit der Deckwahl. Legt die letzten vier Karten vor dem Mischen für den Test beiseite. Spielt Deck 01 und Deck 03 beim ersten Mal in der gedruckten Reihenfolge. Zählt für die Mitte alle Aufgaben einschließlich der vier Abschlussaufgaben. Die Fantasiekarte steht bei 32, 40, 48 oder 60 Aufgaben an Spielposition 17, 21, 25 oder 31. Im Studio liegt davor noch die Regelkarte.
+Die [Regelkarte im Format A6](../../public/ChessClue-Regelkarte-A6.pdf) ist die gemeinsame Anleitung für alle zehn Decks. Druckt sie beidseitig in Originalgröße und wendet an der langen Kante. Sie liegt obenauf und bleibt ohne Punkte. Legt sie neben den Stapel. Wählt auf der Rückseite einen Spielmodus aus Wettkampf, Teamspiel, Gemeinsam, Solo und Lernmodus. Die sechs Schritte der [Regelkarte](../CONCEPT.md) beginnen mit der Deckwahl. Legt die letzten vier Karten vor dem Mischen für den Test beiseite. Spielt neue Decks der Reihe nach. Mischt jedes Deck erst zum Wiederholen. Zählt für die Mitte alle Aufgaben einschließlich der vier Abschlussaufgaben. Die Fantasiekarte steht bei 32, 40, 48 oder 60 Aufgaben an Spielposition 17, 21, 25 oder 31. Im Studio liegt davor noch die Regelkarte.
 
 Actioncards liegen ausschließlich dem Komplettset als eigener Stapel bei. Die vier Zusatzkarten jedes Einzeldecks bleiben davon unberührt.
 
@@ -22,6 +22,14 @@ Nur Vollfarbe. Schwarz-Weiß und Graustufen werden nicht unterstützt. Violett u
 
 Vorne stehen Kennung, Thema, Aktionswort, Punkte oder Testzeichen und ein kurzer Auftrag. Ein Diagramm zeigt nur nötige Hinweise. Hinten folgen Lösung, Begründung oder Prüfkriterium und bei Bedarf ein Lösungsbild. Keine Schrittzahlen, Zählkreise oder Pfeilnummern. Koordinaten stehen nur am Rand.
 
+### Neue Schachwörter
+
+Spielt ein neues Thema zuerst in Reihenfolge. Eine Karte zeigt, was passiert, und erklärt das passende Wort. Bei der ersten Aufgabe hilft ein sichtbarer Tipp. Zum Wiederholen könnt ihr mischen. Die vier Testkarten bleiben bis zum Schluss beiseite.
+
+Beim Angriff in [Deck 03, Aufgabe 42](../../public/Deck-03.pdf#page=23) stehen Turm und Läufer noch auf dem Brett. Erst beim Schlagen wird der Läufer weggenommen. In [Deck 04, Aufgabe 1](../../public/Deck-04.pdf#page=3) greift der Turm den König an. Das ist Schach. Den König darf niemand schlagen.
+
+[Begriffe und Lernschritte in allen zehn Decks](../reviews/begriffe-01-10.md)
+
 ### Vom Entdecken zum Anwenden
 
 Ein Unterthema beginnt in der Regel mit vier Aufgaben. Deck 03 enthält sechs Bildzuordnungen, Deck 04 bis 10 jeweils eine. In den sieben Decks wechseln sich Zuordnen, Vergleichen, Nachspielen und gemischte Wiederholungen ab. Verbindet die Zahlen und Buchstaben durch Zeigen oder nennt die Paare. Wenn alle Paare stimmen, zählt die Karte einmal. Kinder zeigen Felder, bauen Stellungen nach, merken sich Figuren, suchen Fehler, verfolgen Wege oder spielen im Wechsel. Es folgen zwei Quizfragen mit je drei Möglichkeiten, zwei Fragen zum Schachwissen und vier Testaufgaben. Jede geschlossene Frage ohne Diagramm hat Antwortmöglichkeiten, auch außerhalb des Quiz. Bei Bildfragen können Kinder zwischen zwei Brettern oder drei unterschiedlich gefärbten und gezeichneten Pfeilen wählen. In der Mitte liegt eine eigene Fantasiekarte zum Deckthema. Wer eine eigene Idee erzählt oder zeichnet, erhält dafür einmalig 1 Punkt. Jede Idee zählt. Es gibt keine Musterlösung und keine Antwortvorgaben. Das Bild auf der Rückseite dient als Anregung. Siehe [Redaktionsvorgaben](../CONCEPT.md#redaktion-der-mini-decks). Spaß und Wissen zählen zur Übung.
@@ -31,8 +39,6 @@ Ein Unterthema beginnt in der Regel mit vier Aufgaben. Deck 03 enthält sechs Bi
 Der [gemeinsame Druckbogen](../../public/Regel-und-Fantasiekarten.pdf) enthält beide Karten für alle zehn Decks. [Deck 04 bis 10 mit allen sieben Druckmustern und Lernzielen](../reviews/decks-04-10.md). Die Druckmuster für Deck 01, [Deck 02](../../public/Deck-02.pdf) und [Deck 03](../../public/Deck-03.pdf) enthalten bereits die jeweilige Regel- und Fantasiekarte. Das [Druckmuster für Deck 01](../../public/Deck-01.pdf) und der [Lernpass auf Seite 9 des Konzepts](../../public/Mini-Decks.pdf) sind für die Redaktion bestimmt. Die Leseproben zeigen vier Karten je A4-Seite. Doppelseitig in Farbe bei 100 % an der langen Kante wenden. Die Rückseiten sind paarweise vertauscht. Das Muster dient der Redaktion. Beschnitt, Register und Farbproof mit der Druckerei abstimmen.
 
 ## Zehn Lernziele und Unterthemen
-
-Bei Deck 04 bis 10 empfiehlt sich zum Einstieg die gedruckte Reihenfolge. Die ersten Tipps führen neue Regeln ein. Danach könnt ihr zum Wiederholen mischen. Die vier Testkarten bleiben bis zum Schluss beiseite.
 
 ### 01 · Entdecke das Schachbrett
 

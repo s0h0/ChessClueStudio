@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 const concept = execFileSync("pdftotext", ["public/Mini-Decks.pdf", "-"], {
   encoding: "utf8",
 }).split("\f");
+assert.match(concept[0], /Erklärt neue Schachwörter vor der ersten Aufgabe/);
 assert.match(concept[0], /Nur das Lösungswort ist fett und grün/);
 assert.match(concept[7], /Blau gestrichelter Rahmen/);
 assert.match(concept[7], /Gelber Rahmen/);
@@ -13,6 +14,13 @@ assert.match(concept[0], /Regelkarte/);
 assert.match(concept[0], /Fantasiekarte liegt in der Mitte/);
 for (const page of concept.slice(1, 6))
   assert.equal(page.match(/1 Fantasiekarte/g)?.length, 2);
+const rules = execFileSync(
+  "pdftotext",
+  ["public/ChessClue-Regelkarte-A6.pdf", "-"],
+  { encoding: "utf8" },
+);
+assert.ok(rules.includes("Spielt neue Decks der Reihe nach."));
+assert.ok(rules.includes("Mischt jedes Deck erst zum Wiederholen."));
 const pairs = execFileSync(
   "pdftotext",
   ["public/Regel-und-Fantasiekarten.pdf", "-"],
@@ -23,6 +31,8 @@ for (let i = 0; i < 20; i += 2) {
     "Spielregeln",
     "Wählt euer Deck",
     "Bereitet die Runde vor",
+    "Spielt neue Decks der Reihe nach.",
+    "Mischt jedes Deck erst zum Wiederholen.",
     "Jetzt bist du dran!",
     "Dreht die Karte um",
     "Sammelt Punkte",

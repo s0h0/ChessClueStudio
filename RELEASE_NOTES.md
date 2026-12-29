@@ -1,5 +1,9 @@
 # Release notes
 
+## Schachbegriffe in allen zehn Decks
+
+[Deck 03](public/Deck-03.pdf#page=23) zeigt den Unterschied zwischen Angreifen und Schlagen. [Deck 04](public/Deck-04.pdf#page=3) erklärt das Schach am Beispiel eines Turms. Insgesamt wurden 112 Aufgaben überarbeitet. Die Regelkarte empfiehlt für jedes neue Deck die gedruckte Reihenfolge. Mischt erst zum Wiederholen. [Begriffe und Lernschritte je Deck](docs/reviews/begriffe-01-10.md).
+
 ## KI-Coach · Analysepartie und XP
 
 [Analysepartie starten](https://s0h0.github.io/ChessClueStudio/#coach) und zehn eigene Züge oder bis zum Partieende spielen. Unter [Meine Berichte](https://s0h0.github.io/ChessClueStudio/#coach/berichte) findest du deine Auswertungen. Für jede neue Coach-Aufgabe, die du selbstständig löst, bekommst du einmal 5 XP.

@@ -1,5 +1,10 @@
 # Implementation backlog
 
+## Vocabulary in Decks 01–10
+
+- [x] Review all 420 tasks in play order, explain terms before use, and align A6 instructions and proofs. [Review](docs/reviews/begriffe-01-10.md)
+- [ ] Observe whether beginners can distinguish an attack from a capture and explain check in their own words.
+
 ## Coach reports and XP
 
 - [x] Add a ten-move analysis shortcut, direct report access and deduplicated challenge XP to the learning display. [Evidence](docs/reviews/studio-coach.md)

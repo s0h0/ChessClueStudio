@@ -1,3 +1,4 @@
+import { blank, remember, priority } from "./recall";
 import { z } from "zod";
 import { hash } from "../quality/audit.ts";
 import type { Card } from "../model.ts";
@@ -239,8 +240,18 @@ export function training(m: Mission, h: Attempt[]) {
     (c) =>
       c.learning!.activity === "practice" && (!weak || weak === skill(m, c)),
   );
-  const recent = h.filter((a) => a.objective === m.id).map((a) => a.id);
+  const memory = blank();
+  for (const a of h) {
+    if (
+      a.kind === "example" ||
+      a.kind === "hint" ||
+      a.version !== policy.version ||
+      !valid(a, m)
+    )
+      continue;
+    remember(memory, a.id, a.correct);
+  }
   return practice.sort(
-    (a, b) => recent.lastIndexOf(a.id) - recent.lastIndexOf(b.id),
+    (a, b) => priority(memory, a.id) - priority(memory, b.id),
   )[0];
 }

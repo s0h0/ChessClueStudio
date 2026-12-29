@@ -184,3 +184,6 @@ Card dimensions, manufacturer, artwork rights, authoritative dataset, print colo
 ## Wiederverbindung nach App-Wechsel
 - [x] Zeit im Hintergrund bei der Wiederanmeldung der Spielleitung ausnehmen. Abbruch nach 105 simulierten Sekunden und anschließenden Beitritt prüfen. Fehlgeschlagene Kanäle in der Lobby erklären.
 - [ ] Relay-Verbindung zwischen getrennten Mobilfunknetzen nachweisen. Eigenen TURN- oder Raumdienst mit Betreiberzugang testen.
+
+## Room timeouts
+- [x] Align setup retries and disconnected seats with the three-minute setup and five-minute recovery windows. [Review](docs/reviews/room-timeouts.md)

@@ -12,3 +12,5 @@ Independent AI reviews after initial tests and Playwright recovery. No release b
 Integration with #21 supersedes the proposed paused timer with unbounded host recovery and bounded backoff. Its tests and the synthetic channel and background checks cover the combined behavior. Chromium with public signaling connected directly despite 701 events. Neither successful TCP relay nor separate physical mobile networks verified. Human acceptance and independent network tests pending.
 
 R1 independently rechecked the combined logic digest 35306600c74be5e1654c03f3589de520cffb850ef1db97106b1f44530bce6e58 after #19. Only the lobby changed among audited inputs relative to a839615.
+
+After #24, R1 confirmed cbdbfff8e2d02bd627a658bba2d8849e10d55aefdcc387d56f59dd11a43924c4 against 98b8c73. The three-minute setup and five-minute seat recovery limits are preserved.

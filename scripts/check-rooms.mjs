@@ -187,6 +187,13 @@ try {
           )
           .waitFor();
         assert.equal(await guest.getByText(/Lösung ·/).count(), 0);
+        for (const player of [host, guest])
+          assert.equal(
+            await player
+              .locator(".pool-question .right, .pool-question .wrong")
+              .count(),
+            0,
+          );
         if (i === 1 && process.env.DROP) {
           await guest.evaluate(() => window.roomSocket.close());
           await guest.getByText(/Verbindung unterbrochen/).waitFor();
@@ -202,6 +209,7 @@ try {
     }
     for (const p of pages) {
       await p.getByText(/Lösung ·/).waitFor();
+      await p.locator(".pool-result .answer-token.right").first().waitFor();
       await fits(p);
       await btn(
         p,

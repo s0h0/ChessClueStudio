@@ -1,3 +1,4 @@
+import { CardText } from "../pool/CardText";
 import { CardFeedback, useClearFeedback } from "../feedback";
 import { useEffect, useState, useRef } from "react";
 import {
@@ -152,7 +153,7 @@ function Lesson({
           aria-label={m.title[lang]}
         />
         <h1 ref={title} tabIndex={-1}>
-          {c.question[lang]}
+          <CardText text={c.question[lang]} answers={reveal ? [target] : []} />
         </h1>
         {worked && <p>{m.intro[lang]}</p>}
         <strong>
@@ -200,22 +201,29 @@ function Lesson({
                     ? t("Richtig!", "Well done!")
                     : t("Fast! Schau noch einmal.", "Take another look.")}
               </strong>
-              <p>{c.explanation[lang]}</p>
+              <p>
+                <CardText text={c.explanation[lang]} answers={[target]} />
+              </p>
               {c.learning!.rule === "direction" && (
                 <p>
                   {squareLabel(b.marks[0].from, ".")} → {t("Ziel", "Goal")}{" "}
-                  {squareLabel(target, ".")}
+                  <span className="answer-token right">
+                    {squareLabel(target, ".")}
+                  </span>
                 </p>
               )}
               {result === false && (
                 <p>
                   {t("Deine Wahl", "Your choice")} ·{" "}
-                  {squareLabel(selected, ".")}
+                  <span className="answer-token wrong">
+                    {squareLabel(selected, ".")}
+                  </span>
                 </p>
               )}
               {c.learning!.rule !== "direction" && (
                 <span>
-                  {t("Zielfeld", "Target")} {target}
+                  {t("Zielfeld", "Target")}{" "}
+                  <span className="answer-token right">{target}</span>
                 </span>
               )}
             </div>

@@ -18,7 +18,9 @@ const baseline = JSON.parse(readFileSync("docs/quality-baseline.json", "utf8"));
 const files = [
   "src/pool/engine.ts",
   "src/pool/Player.tsx",
+  "src/pool/CardText.tsx",
   "src/online/game.ts",
+  "src/online/Online.tsx",
   "src/local/game.ts",
   "src/local/LocalPlay.tsx",
   "scripts/check-pool.mjs",

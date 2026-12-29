@@ -14,6 +14,7 @@ test("mobile discovery across response types", async ({ page }, info) => {
     await button("Runde starten").click();
     const q = page.locator(".pool-question");
     await expect(q).toHaveAttribute("data-format", f);
+    await expect(q.locator(".right, .wrong")).toHaveCount(0);
     const id = await q.getAttribute("data-id");
     const e = pool.find((e) => e.family === id)!;
     const answer = example(e);
@@ -32,6 +33,11 @@ test("mobile discovery across response types", async ({ page }, info) => {
       if (sets.includes(f) || f === "unicorn") await button("Prüfen").click();
     }
     await expect(q.locator(".pool-result strong")).toHaveText("Richtig!");
+    await expect(
+      q.locator(".pool-result .answer-token.right").first(),
+    ).toHaveCSS("color", "rgb(8, 99, 62)");
+    if (f === "locate")
+      await expect(q.locator("h2 .card-term.right")).toHaveText(answer);
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(360);

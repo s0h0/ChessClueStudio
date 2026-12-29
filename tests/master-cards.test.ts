@@ -141,7 +141,7 @@ it("loads ten complete German mini-decks with equivalent XML", async () => {
   );
   const project = parse(raw);
   expect(project.languages).toEqual(["de"]);
-  expect(project.cards).toHaveLength(409);
+  expect(project.cards).toHaveLength(428);
   expect(project.cards.flatMap((c) => issues(c, project))).toEqual([]);
   expect(
     project.decks.map((d) => {
@@ -154,7 +154,7 @@ it("loads ten complete German mini-decks with equivalent XML", async () => {
       );
       return deck.length;
     }),
-  ).toEqual([33, 32, 48, 48, 40, 48, 48, 32, 40, 40]);
+  ).toEqual([34, 34, 50, 50, 42, 50, 50, 34, 42, 42]);
 });
 
 it("shows the final mating position on all mini-deck mate solutions", () => {
@@ -185,7 +185,9 @@ it("shows the final mating position on all mini-deck mate solutions", () => {
 it("keeps M01 comparisons, choices and targets consistent", () => {
   const raw = JSON.parse(readFileSync("public/ChessClueMaster.json", "utf8"));
   const deck = parse(raw).cards.filter(
-    (c) => c.editions[0].deck === "mini-01" && c.kind !== "creative",
+    (c) =>
+      c.editions[0].deck === "mini-01" &&
+      !["creative", "rules"].includes(c.kind),
   );
   for (const card of deck) {
     expect(
@@ -249,17 +251,35 @@ it("awards exactly one participation point before the four Deck 01 tests", async
     JSON.parse(readFileSync("public/ChessClueMaster.json", "utf8")),
   );
   const deck = deckCards(p, "mini-01");
-  const prompt = deck[28];
+  for (const d of p.decks) {
+    const [rules, ...play] = deckCards(p, d.id);
+    expect(rules.kind).toBe("rules");
+    expect(rules.editions[0].points).toBeUndefined();
+    expect(play.some((c) => c.kind === "rules")).toBe(false);
+    expect(play.filter((c) => c.kind === "creative")).toEqual([
+      play[(play.length - 1) / 2],
+    ]);
+    expect(play.at(-4)?.objective).toBe("Abschluss");
+    expect([rules, ...play].map((c) => c.editions[0].order)).toEqual(
+      Array.from({ length: play.length + 1 }, (_, i) => i),
+    );
+  }
+  const edited = structuredClone(p);
+  edited.cards = edited.cards.filter(
+    (c) => !["M01-mini-001", "M01-mini-002"].includes(c.id),
+  );
+  expect(deckCards(edited, "mini-01")[16].kind).toBe("creative");
+  const prompt = deck[17];
   expect(deck.filter((c) => c.kind === "creative")).toEqual([prompt]);
   expect(prompt.editions[0].points).toBe(1);
   expect(prompt.answer).toEqual({});
   expect(prompt.options).toEqual([]);
   expect(prompt.reverse?.startsWith("data:image/jpeg;base64,")).toBe(true);
-  expect(deck.slice(29).map((c) => c.objective)).toEqual(
+  expect(deck.slice(-4).map((c) => c.objective)).toEqual(
     Array(4).fill("Abschluss"),
   );
   expect(
-    deck.slice(0, 29).reduce((sum, c) => sum + c.editions[0].points!, 0),
+    deck.slice(1, -4).reduce((sum, c) => sum + c.editions[0].points!, 0),
   ).toBe(82);
   expect(issues({ ...prompt, answer: { de: "Bonbons" } }, p)).toContain(
     "Creative cards have no correct answer",

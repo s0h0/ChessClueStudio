@@ -159,31 +159,40 @@ export function face(
   const detail = club ? "#bc904e" : fantasy ? "#d39b46" : "#ac91f6";
   const right = W - left;
   const de = lang === "de";
+  const rules = c.kind === "rules";
   const creative = c.kind === "creative";
   const creativeLabel = de ? "Fantasiekarte" : "Imagination";
   const participation = de
     ? "Erzähl oder zeichne deine Idee. Dafür bekommst du 1 Punkt."
     : "Share or draw your idea to earn 1 point.";
   const inspiration = de ? "Eine Idee von vielen" : "One of many ideas";
-  const side = creative
+  const side = rules
     ? back
-      ? inspiration
-      : creativeLabel
-    : back
-      ? c.action
-        ? de
-          ? "WIRKUNG"
-          : "EFFECT"
-        : de
-          ? "LÖSUNG"
-          : "SOLUTION"
-      : c.action
-        ? de
-          ? "AKTION"
-          : "ACTION"
-        : de
-          ? "FRAGE"
-          : "QUESTION";
+      ? de
+        ? "Punkte und Abschlusstest"
+        : "Scoring and final test"
+      : de
+        ? "Regelkarte"
+        : "Rules"
+    : creative
+      ? back
+        ? inspiration
+        : creativeLabel
+      : back
+        ? c.action
+          ? de
+            ? "WIRKUNG"
+            : "EFFECT"
+          : de
+            ? "LÖSUNG"
+            : "SOLUTION"
+        : c.action
+          ? de
+            ? "AKTION"
+            : "ACTION"
+          : de
+            ? "FRAGE"
+            : "QUESTION";
   const modern = theme === "Modern";
   const barBottom = left + 5.9;
   if (modern)
@@ -238,12 +247,14 @@ export function face(
       transform={`translate(${left} ${mid}) scale(${ratio})`}
     >
       <Wordmark x={0} y={0} mascot={icon} logo={logo} />
-      <Rewards
-        right={span / ratio}
-        y={0}
-        points={edition?.points}
-        action={!!c.action}
-      />
+      {!rules && (
+        <Rewards
+          right={span / ratio}
+          y={0}
+          points={edition?.points}
+          action={!!c.action}
+        />
+      )}
     </g>,
   );
   // Dimensions are millimetres. Keep copy clear of the header trim and
@@ -251,10 +262,27 @@ export function face(
   const bodyStart = elements.length;
   const inset = 2;
   y = barBottom + 3.1;
+  if (rules) {
+    text(side, f * 1.15, accent, left, span, true);
+    y += 1;
+    if (!back && d?.target) {
+      text(d.target, f, ink, left, span);
+      y += 2;
+      add(
+        <rect x={left} y={y} width="12" height=".65" rx=".3" fill={detail} />,
+      );
+      y += 2;
+    }
+  }
   if (creative) text(side, f * 0.9, accent, left, span, true, true);
   const visual = back ? c.solutionVisual : c.visual;
   const feature =
-    !visual && !c.front.length && !c.picture && !c.options.length && !back;
+    !rules &&
+    !visual &&
+    !c.front.length &&
+    !c.picture &&
+    !c.options.length &&
+    !back;
   if (feature) {
     const [iw, ih, , , path] = (c.action ? faBolt : faChessKnight).icon;
     const scale = 13 / ih;
@@ -298,12 +326,12 @@ export function face(
   }
   text(
     (back ? (creative ? c.explanation : c.answer) : c.question)[lang] || "…",
-    f * (feature ? 1.14 : 1),
+    f * (feature ? 1.14 : rules ? 0.91 : 1),
     ink,
     left + inset,
     span - 2 * inset,
-    true,
-    true,
+    !rules,
+    !rules,
   );
   y += 1.35;
   if (creative && !back)
@@ -643,7 +671,15 @@ export function face(
     add(
       <g
         transform={`translate(${right - 2} ${footer + 2.2})`}
-        data-side={back ? (creative ? "inspiration" : "solution") : "question"}
+        data-side={
+          rules
+            ? "rules"
+            : back
+              ? creative
+                ? "inspiration"
+                : "solution"
+              : "question"
+        }
         aria-label={side}
       >
         <circle r="2" fill={accent} />
@@ -654,7 +690,7 @@ export function face(
           fontFamily="StudioTitle"
           fill="white"
         >
-          {creative ? "★" : back ? "✓" : "?"}
+          {rules ? "i" : creative ? "★" : back ? "✓" : "?"}
         </text>
       </g>,
     );
@@ -699,6 +735,7 @@ export function face(
         aria-label={back ? "Back" : "Front"}
         aria-description={[
           side,
+          rules && !back && d?.target,
           creative && !back && participation,
           (back ? c.answer : c.question)[lang]?.replace(
             /\[[a-z]+\|([^\]]+)\]/g,

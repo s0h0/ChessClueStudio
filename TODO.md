@@ -8,8 +8,7 @@
 
 ## Deck 01 · Redaktion
 
-- [x] Eigene Fantasiekarte mit Bonbonbrett und einem Punkt vor dem Abschlusstest ergänzt.
-- [ ] Für Deck 02 bis 10 je eine eigene thematische Fantasiekarte ausarbeiten.
+- [x] Jedes der zehn Decks beginnt mit der Regelkarte und enthält eine thematische Fantasiekarte in der Mitte des Spielstapels.
 
 - [x] Feldrahmen, markierte Lösungswörter, Bildauswahl, Hilfen und vereinfachte Aufgabe 007 für alle 32 Karten geprüft. Konzept und Legende aktualisiert.
 

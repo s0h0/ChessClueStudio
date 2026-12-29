@@ -1,8 +1,12 @@
 # Release notes
 
+## Zehn Regelkarten und zehn Fantasiekarten
+
+Jedes Deck beginnt mit einer Regelkarte ohne Punkte. Die Fantasiekarte liegt in der Mitte der Spielkarten und bringt einen Punkt für die eigene Idee. Die vier Testkarten bleiben am Ende. [Gemeinsamer Druckbogen](public/Regel-und-Fantasiekarten.pdf) und [Deck 01](public/Deck-01.pdf) enthalten beide das Kartenpaar für Deck 01.
+
 ## Deck 01 · Mein Traumschachbrett
 
-Karte 29 lädt zum Erzählen oder Zeichnen ein. Eine eigene Idee bringt einen Punkt. Die Rückseite zeigt ein Schachbrett aus Bonbons. Die vier Testkarten folgen unverändert. Der [Lernpass](public/Mini-Decks.pdf#page=9) bietet Platz für dieselbe Idee.
+Die Fantasiekarte lädt zum Erzählen oder Zeichnen ein. Eine eigene Idee bringt einen Punkt. Die Rückseite zeigt ein Schachbrett aus Bonbons. Die vier Testkarten folgen unverändert. Der [Lernpass](public/Mini-Decks.pdf#page=9) bietet Platz für dieselbe Idee.
 
 ## Worksheets · 2026-12-29
 

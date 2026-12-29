@@ -67,13 +67,15 @@ export function Editor({
               <Field
                 key={k}
                 label={
-                  c.kind === "creative"
-                    ? k === "question"
-                      ? "Creative prompt"
-                      : "Example caption"
-                    : (c.action
-                        ? ["Title", "Effect", "Additional rules"]
-                        : ["Question", "Answer", "Explanation"])[i]
+                  c.kind === "rules"
+                    ? ["How to play", "Points", "Final test"][i]
+                    : c.kind === "creative"
+                      ? k === "question"
+                        ? "Creative prompt"
+                        : "Example caption"
+                      : (c.action
+                          ? ["Title", "Effect", "Additional rules"]
+                          : ["Question", "Answer", "Explanation"])[i]
                 }
                 area
                 value={c[k][lang] || ""}
@@ -96,7 +98,7 @@ export function Editor({
                 }
               />
             ))}
-          {!c.action && (
+          {!c.action && c.kind !== "rules" && (
             <>
               {c.options.map((o, i) => (
                 <div key={o.id} className="inset">
@@ -230,7 +232,7 @@ export function Editor({
             </>
           )}
         </details>
-        {!c.action && (
+        {!c.action && c.kind !== "rules" && (
           <>
             <details>
               <summary>Chessboards & annotations</summary>
@@ -317,14 +319,16 @@ export function Editor({
                           : a.editions.push({
                               deck: d.id,
                               level: 1,
-                              ...(c.action ? {} : { points: 1 }),
+                              ...(c.action || c.kind === "rules"
+                                ? {}
+                                : { points: 1 }),
                             }),
                       )
                     }
                   />
                   {d.name}
                 </label>
-                {i >= 0 && !c.action && (
+                {i >= 0 && !c.action && c.kind !== "rules" && (
                   <div className="row">
                     {(["level", "points"] as const).map((k) => (
                       <Field

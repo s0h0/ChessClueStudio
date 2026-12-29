@@ -1,3 +1,4 @@
+import { prompts, prefill, editMetadata } from "./defaults";
 import { questionLabel } from "../language";
 import { useState, useMemo, useRef } from "react";
 import { hash } from "../quality/audit";
@@ -124,8 +125,9 @@ export default function BookPublishing({
     const label =
       (labels[k] ?? k.replace(/[A-Z]/g, (c) => " " + c.toLowerCase())) +
       (required.some((v) => v === k) ? " *" : "");
-    const edit = (value: string) => change({ metadata: { ...m, [k]: value } });
+    const edit = (value: string) => change(editMetadata(b, k, value));
     const schema = listing.shape[k];
+    const suggestion = b.automatic?.includes(k) ? "suggestion-" + k : undefined;
     return (
       <div key={k}>
         {"options" in schema ? (
@@ -143,13 +145,25 @@ export default function BookPublishing({
             ].includes(k) ? (
               <textarea
                 rows={3}
+                aria-describedby={suggestion}
+                placeholder={prompts[k]}
                 value={m[k]}
                 onChange={(e) => edit(e.target.value)}
               />
             ) : (
-              <input value={m[k]} onChange={(e) => edit(e.target.value)} />
+              <input
+                aria-describedby={suggestion}
+                placeholder={prompts[k]}
+                value={m[k]}
+                onChange={(e) => edit(e.target.value)}
+              />
             )}
           </label>
+        )}
+        {suggestion && (
+          <small id={suggestion}>
+            {b.suggestionsAccepted ? "Accepted suggestion" : "Draft suggestion"}
+          </small>
         )}
       </div>
     );
@@ -171,10 +185,18 @@ export default function BookPublishing({
           "Plan · Q1 6 × 9 in / A1 8.5 × 11 in",
           b.plan,
           ["Q1", "A1"],
-          (plan) => change({ plan: plan as BookPublication["plan"] }),
+          (plan) =>
+            change(
+              prefill(b, {
+                plan: plan as BookPublication["plan"],
+                language: b.language,
+              }),
+            ),
         )}
         {select("Edition language", b.language, ["en", "de"], (language) =>
-          change({ language: language as "en" | "de" }),
+          change(
+            prefill(b, { language: language as "en" | "de", plan: b.plan }),
+          ),
         )}
         {select("Cover finish", b.finish, ["matte", "glossy"], (finish) =>
           change({ finish: finish as BookPublication["finish"] }),
@@ -286,6 +308,25 @@ export default function BookPublishing({
           await KDP assignment. Enter plain text only, no account, banking or
           tax details.
         </p>
+        <p>
+          Suggestions follow the plan and language until edited. Recheck your
+          own entries when switching editions. The suggested listing and cover
+          text is AI-generated. Amazon.de prices exclude VAT and are estimates.
+          Check all credits and add sources for your exercises and any
+          AI-generated material. Pending and optional hints stay out of print.
+        </p>
+        <button
+          onClick={() =>
+            change(prefill(b, { plan: b.plan, language: b.language }, true))
+          }
+        >
+          Prefill empty fields
+        </button>
+        {!!b.automatic?.length && !b.suggestionsAccepted && (
+          <button onClick={() => change({ suggestionsAccepted: true })}>
+            Accept suggestions for this edition
+          </button>
+        )}
         <div className="book-grid">{listing.keyof().options.map(field)}</div>
       </details>
       <details>

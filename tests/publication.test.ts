@@ -1,3 +1,9 @@
+import {
+  defaults,
+  prefill,
+  prompts,
+  editMetadata,
+} from "../src/publishing/defaults";
 import { it, expect } from "vitest";
 import { samples } from "../src/samples";
 import { hash } from "../src/quality/audit";
@@ -138,4 +144,59 @@ it("retains the last exercise at the profile limit and rejects excess pages", ()
   expect(plan.pages).toHaveLength(828);
   expect(plan.refs.at(-1)).toMatchObject({ id: "item407", solution: 819 });
   expect(() => paginate(b, cards)).toThrow(/page count/);
+});
+it("covers every field without inventing rights, authors, identifiers or disclosures", () => {
+  for (const plan of ["Q1", "A1"] as const)
+    for (const language of ["de", "en"] as const) {
+      const m = defaults({ plan, language });
+      for (const [k, v] of Object.entries(m))
+        expect(v || prompts[k as keyof typeof m]).toBeTruthy();
+      expect(m.listPrice).toBe(plan === "Q1" ? "10.00" : "13.00");
+      expect(m.title).toContain(language === "de" ? "Schach" : "Chess ");
+      expect([m.author, m.isbn, m.categories, m.rights, m.territories]).toEqual(
+        ["", "", "", "", ""],
+      );
+      expect(m.aiImages).toBe("pending");
+      expect(metadataIssues(m)).toContain("Complete rights");
+    }
+});
+it("updates only automatic fields and fills gaps in older settings on request", () => {
+  const a = {
+    ...b,
+    metadata: { ...b.metadata, title: "Custom", subtitle: "" },
+    automatic: b.automatic?.filter((k) => k !== "title" && k !== "subtitle"),
+  };
+  const edition = { plan: "A1", language: "de" } as const;
+  const switched = prefill(a, edition);
+  expect(switched.metadata.title).toBe("Custom");
+  expect(switched.metadata.subtitle).toBe("");
+  expect(switched.metadata.listPrice).toBe("13.00");
+  const old = publication.parse({ ...a, automatic: undefined });
+  expect(prefill(old, edition).metadata).toEqual(old.metadata);
+  const filled = prefill(old, edition, true);
+  expect(filled.metadata.subtitle).toBe("Das Arbeitsheft");
+  expect(filled.metadata.title).toBe("Custom");
+  expect(filled.automatic).toEqual(["subtitle"]);
+});
+it("renews draft suggestions and approval after switching an accepted edition", () => {
+  const updated = prefill(
+    { ...b, suggestionsAccepted: true },
+    { language: "en", plan: "A1" },
+  );
+  expect(updated.suggestionsAccepted).toBe(false);
+  expect(updated.metadata.backDescription).toContain("second section");
+  expect(updated.metadata.listPrice).toBe("13.00");
+});
+it("never translates a German price into a different market or currency", () => {
+  for (const key of ["marketplace", "currency", "priceBasis"] as const) {
+    const changed = { ...b, ...editMetadata(b, key, "custom") };
+    expect(changed.metadata.listPrice).toBe("");
+    expect(
+      prefill(changed, { plan: "A1", language: "en" }, true).metadata.listPrice,
+    ).toBe("");
+    const priced = { ...b, ...editMetadata(b, "listPrice", "19.95") };
+    expect(editMetadata(priced, key, "custom").metadata.listPrice).toBe(
+      "19.95",
+    );
+  }
 });

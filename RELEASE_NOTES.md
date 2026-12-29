@@ -1,5 +1,9 @@
 # Release notes
 
+## Paperback metadata suggestions
+
+Book Publishing now starts with editable German or English copy, keywords, audience and estimated Amazon.de pricing for each plan. Choose **Prefill empty fields** for older settings. Review suggestions before release. Author, identifiers, territories, rights and disclosures remain owner decisions.
+
 ## KDP cover designs · 2026-12-29
 
 Added coordinated front/back designs and exact-size wrap drafts for the planned 6 × 9-inch Q1 puzzle book and 8.5 × 11-inch A1 workbook. The [cover gallery](https://s0h0.github.io/ChessClueStudio/kdp/) provides 300 DPI flat artwork, flattened wrap PDFs, vector source PDFs and production-status details. Editable inputs and the scoped compositor are in [design/kdp](design/kdp/README.md). Final page counts, author/ISBN, colour approval and physical proof remain pending. The book-export module and existing app behavior are unchanged.

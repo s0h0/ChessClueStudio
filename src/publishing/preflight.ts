@@ -111,6 +111,10 @@ export async function inspect(
     }
   });
   const blockers = [...metadataIssues(b.metadata), ...orderIssues(cards, p)];
+  if (b.automatic?.length && !b.suggestionsAccepted)
+    blockers.push(
+      "Review and accept draft metadata suggestions before release",
+    );
   if (!review.trim())
     blockers.push(
       "Record independent review of the selected sequence, answers, rights and cover template",

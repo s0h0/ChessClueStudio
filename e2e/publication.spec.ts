@@ -37,6 +37,12 @@ test("configure, inspect both paperbacks, download and reopen privately", async 
   await ui.getByLabel("Move up Q1", { exact: true }).click();
   await ui.getByText("2 · Metadata and cover").click();
   const title = ui.getByLabel(/^title \*/i);
+  await expect(title).toHaveValue("ChessClue Chess Quiz");
+  await expect(ui.getByLabel(/^list price/i)).toHaveValue("10.00");
+  await expect(ui.getByLabel(/^author/i)).toHaveAttribute(
+    "placeholder",
+    /Pending/,
+  );
   await title.fill("Knight practice");
   await ui
     .getByLabel("Back description")
@@ -55,6 +61,11 @@ test("configure, inspect both paperbacks, download and reopen privately", async 
       await expect(ui.getByText("Download draft ZIP")).toHaveCount(0);
       await ui.getByLabel("Interior bleed").check();
       await ui.getByLabel("Edition language").selectOption("de");
+      await expect(title).toHaveValue("Knight practice");
+      await expect(ui.getByLabel(/^list price/i)).toHaveValue("13.00");
+      await expect(ui.getByLabel(/^subtitle/i)).toHaveValue(
+        "Das Arbeitsheft",
+      );
     }
     await ui.getByText("Validate and preview").click();
     await expect(
@@ -139,6 +150,10 @@ test("release candidate requires current approvals and a separate review referen
     release = ui.getByText("Download release candidate ZIP");
   await validate.click();
   await expect(release).toBeDisabled();
+  await expect(ui.getByText(/Review and accept draft metadata/)).toBeVisible();
+  await ui.getByText("2 · Metadata and cover").click();
+  await ui.getByText("Accept suggestions for this edition").click();
+  await expect(release).toHaveCount(0);
   await ui
     .getByLabel(/Independent review reference/)
     .fill("Synthetic test only");

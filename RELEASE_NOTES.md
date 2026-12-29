@@ -1,5 +1,9 @@
 # Release notes
 
+## Planning · Dedicated KDP book export · 2026-12-29
+
+Added the [export specification](docs/KDP_EXPORT.md) and [Codex implementation prompt](docs/prompts/IMPLEMENT_KDP_BOOK_EXPORT.md). The module remains planned; current card export, KDP cost assumptions and learning/game behavior are unchanged. Documentation-only validation uses diff/link checks.
+
 GitHub Pages veröffentlicht nach erfolgreichen Schnellprüfungen auf main. Die vollständige Regression läuft täglich um 03:00 Uhr deutscher Zeit.
 
 Die aktuelle öffentliche Kartensammlung lädt beim Öffnen der Website im Hintergrund. Auch Direktlinks zu den Karten zeigen die vollständige Sammlung ohne Passworteingabe.

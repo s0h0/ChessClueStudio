@@ -1,5 +1,10 @@
 # Implementation backlog
 
+## Print card spacing
+
+- [x] Reduce display type and check inner spacing across the bilingual master.
+- [ ] Review the new spacing on a 100% duplex print, including cards 017, 073, 096 and 099. Confirm legibility and registration with the supplier.
+
 ## Bilingual Studio master
 
 - [x] Align the public German and English card pairs and add automated notation, markup, board role and print checks. See [review](docs/reviews/bilingual-master.md).

@@ -4,6 +4,10 @@
 
 In Management & Admin → Print Studio → Book Publishing, select exercises, edit the listing and cover, and preview a German or English quiz book or workbook. Download encrypted settings separately. The private ZIP includes the interior, full cover, previews, setup sheet, checksums and manual upload steps. Drafts can retain open decisions. See [supported material and approval limits](docs/KDP_EXPORT.md).
 
+## Print card spacing
+
+Questions and answers use smaller type with wider side margins. Choice badges align with wrapped labels, and hints have more inner space. The three themes share the revised layout in preview and PDF. Trim, bleed and deck numbering are unchanged. Physical proof pending.
+
 ## Bilingual Studio master
 
 All 300 German and English cards now share checked notation and semantic colors. Print Studio validates both languages on every batch and identifies overflow by card, language and side. [Editing rules and review](docs/reviews/bilingual-master.md).

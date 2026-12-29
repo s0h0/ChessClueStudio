@@ -78,6 +78,7 @@ export function face(
     title = false,
     centered = false,
   ) {
+    const top = y;
     let pos = x;
     let line: ReactNode[] = [];
     let end = x;
@@ -97,7 +98,7 @@ export function face(
       pos = x;
       end = x;
     }
-    const leading = centered ? 1.19 : 1.35;
+    const leading = centered ? 1.27 : 1.35;
     y += size;
     for (const part of value.split(/(\[[a-z]+\|[^\]]+\])/g)) {
       const match = part.match(/^\[([a-z]+)\|(.+)\]$/);
@@ -133,7 +134,9 @@ export function face(
       }
     }
     flush();
+    const height = y - top;
     y += size * (leading - 1) + 1;
+    return height;
   }
   const club = theme === "Club",
     fantasy = theme === "Fantasy";
@@ -225,7 +228,11 @@ export function face(
       />
     </g>,
   );
-  y = left + (fantasy ? 8.3 : 7.6);
+  // Dimensions are millimetres. Keep copy clear of the header trim and
+  // give text a narrower measure than diagrams and choice panels.
+  const bodyStart = elements.length;
+  const inset = 2;
+  y = barBottom + 3.1;
   const visual = back ? c.solutionVisual : c.visual;
   const feature =
     !visual && !c.front.length && !c.picture && !c.options.length && !back;
@@ -272,18 +279,21 @@ export function face(
   }
   text(
     (back ? c.answer : c.question)[lang] || "…",
-    f * (feature ? 1.38 : 1.15),
+    f * (feature ? 1.14 : 1),
     ink,
-    left,
-    span,
+    left + inset,
+    span - 2 * inset,
     true,
     true,
   );
-  y += 1;
+  y += 1.35;
+  const boards = back ? c.back : c.front;
   const pic = back ? c.reverse : c.picture;
   if (pic) {
-    picture(pic, left, y, span, 26);
-    y += 28;
+    // A companion illustration must leave room for the playable board.
+    const pictureHeight = boards.length ? 20 : 26;
+    picture(pic, left, y, span, pictureHeight);
+    y += pictureHeight + 2;
   }
   if (visual) {
     const scale = span / 55;
@@ -319,26 +329,52 @@ export function face(
     );
     y += scale * height + 1;
   }
-  const boards = back ? c.back : c.front;
   const boardY = y,
     tailStart = elements.length;
   c.options.forEach((o, i) => {
     if (back && !o.correct) return;
     const start = y,
       layer = elements.length;
-    y += 1;
     const visual = o.image && /^(Bild|Diagram) \d+$/.test(o.text[lang]);
+    const labelX = o.image ? 17 : 9;
+    const size = f * 0.88;
+    const copyHeight = visual
+      ? 0
+      : text(
+          o.text[lang] || "",
+          size,
+          ink,
+          left + labelX,
+          span - labelX - inset,
+        );
+    // Centre the measured lines, badge and optional picture as one row.
+    const height = Math.max(8, copyHeight + 3, visual ? 12 : o.image ? 10 : 0);
+    const center = start + height / 2;
+    const lines = elements.splice(layer);
     if (o.image)
-      picture(o.image, left + 8, y, visual ? span - 9 : 8, visual ? 10 : 7);
-    const inset = o.image ? 17 : 9;
-    if (!visual)
-      text(o.text[lang] || "", f * 0.94, ink, left + inset, span - inset - 1);
-    y = Math.max(y, start + (visual ? 12 : o.image ? 9 : 7.7));
+      picture(
+        o.image,
+        left + 8,
+        center - (visual ? 5 : 3.5),
+        visual ? span - 10 : 7,
+        visual ? 10 : 7,
+      );
+    if (lines.length)
+      add(
+        <g
+          data-option-copy=""
+          transform={`translate(0 ${(height - copyHeight) / 2 - size * 0.12})`}
+        >
+          {lines}
+        </g>,
+      );
+    y = start + height;
     elements.splice(
       layer,
       0,
       <rect
         key={"option" + i}
+        data-option-panel=""
         x={left}
         y={start}
         width={span}
@@ -347,11 +383,11 @@ export function face(
         rx={club ? 0.4 : 1.7}
       />,
     );
-    add(<circle cx={left + 4} cy={start + 3.75} r="2.45" fill={accent} />);
+    add(<circle cx={left + 4.5} cy={center} r="2.3" fill={accent} />);
     add(
       <text
-        x={left + 4}
-        y={start + 4.6}
+        x={left + 4.5}
+        y={center + 0.84}
         fontSize="2.35"
         fontFamily="StudioTitle"
         textAnchor="middle"
@@ -360,7 +396,7 @@ export function face(
         {String.fromCharCode(i + 65)}
       </text>,
     );
-    y += 1.2;
+    y += visual ? 1 : 1.2;
   });
   if (back && c.explanation[lang]) {
     if (!boards.length && !pic && !visual) {
@@ -368,16 +404,16 @@ export function face(
       add(<rect x={left} y={y} width="7" height=".65" rx=".3" fill={detail} />);
       y += 2;
     }
-    text(c.explanation[lang], f * 0.94);
+    text(c.explanation[lang], f * 0.88, ink, left + inset, span - 2 * inset);
   }
   c.hints.forEach((hint, i) => {
     if (!back && i >= c.visible) return;
     if (back && i < c.visible) return;
     const start = y,
       layer = elements.length;
-    y += 0.58;
-    text(hint[lang] || "", f * 0.82, "#452963", left + 6, span - 7);
-    y = Math.max(y, start + 5.5);
+    y += 1.25;
+    text(hint[lang] || "", f * 0.8, "#452963", left + 7, span - 9);
+    y = Math.max(y, start + 6.5);
     elements.splice(
       layer,
       0,
@@ -394,7 +430,9 @@ export function face(
           rx="1.25"
           fill="#efe9fc"
         />
-        <g transform={`translate(${left + 0.8} ${start + 0.55}) scale(.18)`}>
+        <g
+          transform={`translate(${left + 1.4} ${(start + y) / 2 - 2.15}) scale(.18)`}
+        >
           <UnicornIcon />
         </g>
       </g>,
@@ -461,6 +499,11 @@ export function face(
       const offset = area.height + pad + (tailHeight ? 2 : 1);
       if (tail.length) add(<g transform={`translate(0 ${offset})`}>{tail}</g>);
       y += offset;
+    }
+    // Distribute unused space on sparse cards while keeping the footer fixed.
+    if (footer > y) {
+      const body = elements.splice(bodyStart);
+      add(<g transform={`translate(0 ${(footer - y) * 0.42})`}>{body}</g>);
     }
     if (y > footer + 0.001) overflow = true;
     const codeColor = d?.color || accent;

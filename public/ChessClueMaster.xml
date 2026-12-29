@@ -21,10 +21,16 @@
         </map>
       </array>
       <map key="question">
-        <string key="de">Legt die vier Testkarten vom Ende beiseite. Spielt reihum. Lest die Frage vor und antwortet, bevor ihr umdreht.</string>
+        <string key="de">Deck wählen – Wählt je ein Deck. Legt die letzten vier Karten für den Test beiseite.
+Start vorbereiten – Mischt jedes Deck für sich. Spielt Deck 01 beim ersten Mal ungemischt.
+Reihum antworten – Jemand liest die Frage vor. Du antwortest oder passt. Alle sind einmal pro Runde dran.
+Lösung ansehen – Dreht die Karte erst dann um. Lest Lösung und Erklärung gemeinsam.
+Punkte sammeln – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 Punkt. Sonst gibt es 0.
+Gewinnen – Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg.</string>
       </map>
       <map key="answer">
-        <string key="de">Bei einer richtigen Antwort zählt jede Glühbirne einen Punkt. Für eine erzählte oder gezeichnete Fantasieidee gibt es einmalig 1 Punkt.</string>
+        <string key="de">Einigt euch auf 5 oder 10 Runden und auf Hilfen. Legt die Karten mit der Frage nach oben.
+Falsch oder gepasst? Leg die Karte zum Üben beiseite. Geht ein Deck aus, zählen nur vollständige Runden.</string>
       </map>
       <map key="explanation">
         <string key="de">Löst die vier Testkarten ohne Hilfe. Prüft erst danach. Mit drei Treffern ist das Deck geschafft, mit vier gibt es einen Meisterstern.</string>
@@ -2961,10 +2967,16 @@
         </map>
       </array>
       <map key="question">
-        <string key="de">Legt die vier Testkarten vom Ende beiseite. Spielt reihum. Lest die Frage vor und antwortet, bevor ihr umdreht.</string>
+        <string key="de">Deck wählen – Wählt je ein Deck. Legt die letzten vier Karten für den Test beiseite.
+Start vorbereiten – Mischt jedes Deck für sich. Spielt Deck 01 beim ersten Mal ungemischt.
+Reihum antworten – Jemand liest die Frage vor. Du antwortest oder passt. Alle sind einmal pro Runde dran.
+Lösung ansehen – Dreht die Karte erst dann um. Lest Lösung und Erklärung gemeinsam.
+Punkte sammeln – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 Punkt. Sonst gibt es 0.
+Gewinnen – Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg.</string>
       </map>
       <map key="answer">
-        <string key="de">Bei einer richtigen Antwort zählt jede Glühbirne einen Punkt. Für eine erzählte oder gezeichnete Fantasieidee gibt es einmalig 1 Punkt.</string>
+        <string key="de">Einigt euch auf 5 oder 10 Runden und auf Hilfen. Legt die Karten mit der Frage nach oben.
+Falsch oder gepasst? Leg die Karte zum Üben beiseite. Geht ein Deck aus, zählen nur vollständige Runden.</string>
       </map>
       <map key="explanation">
         <string key="de">Löst die vier Testkarten ohne Hilfe. Prüft erst danach. Mit drei Treffern ist das Deck geschafft, mit vier gibt es einen Meisterstern.</string>
@@ -5018,10 +5030,16 @@
         </map>
       </array>
       <map key="question">
-        <string key="de">Legt die vier Testkarten vom Ende beiseite. Spielt reihum. Lest die Frage vor und antwortet, bevor ihr umdreht.</string>
+        <string key="de">Deck wählen – Wählt je ein Deck. Legt die letzten vier Karten für den Test beiseite.
+Start vorbereiten – Mischt jedes Deck für sich. Spielt Deck 01 beim ersten Mal ungemischt.
+Reihum antworten – Jemand liest die Frage vor. Du antwortest oder passt. Alle sind einmal pro Runde dran.
+Lösung ansehen – Dreht die Karte erst dann um. Lest Lösung und Erklärung gemeinsam.
+Punkte sammeln – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 Punkt. Sonst gibt es 0.
+Gewinnen – Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg.</string>
       </map>
       <map key="answer">
-        <string key="de">Bei einer richtigen Antwort zählt jede Glühbirne einen Punkt. Für eine erzählte oder gezeichnete Fantasieidee gibt es einmalig 1 Punkt.</string>
+        <string key="de">Einigt euch auf 5 oder 10 Runden und auf Hilfen. Legt die Karten mit der Frage nach oben.
+Falsch oder gepasst? Leg die Karte zum Üben beiseite. Geht ein Deck aus, zählen nur vollständige Runden.</string>
       </map>
       <map key="explanation">
         <string key="de">Löst die vier Testkarten ohne Hilfe. Prüft erst danach. Mit drei Treffern ist das Deck geschafft, mit vier gibt es einen Meisterstern.</string>
@@ -8549,10 +8567,16 @@
         </map>
       </array>
       <map key="question">
-        <string key="de">Legt die vier Testkarten vom Ende beiseite. Spielt reihum. Lest die Frage vor und antwortet, bevor ihr umdreht.</string>
+        <string key="de">Deck wählen – Wählt je ein Deck. Legt die letzten vier Karten für den Test beiseite.
+Start vorbereiten – Mischt jedes Deck für sich. Spielt Deck 01 beim ersten Mal ungemischt.
+Reihum antworten – Jemand liest die Frage vor. Du antwortest oder passt. Alle sind einmal pro Runde dran.
+Lösung ansehen – Dreht die Karte erst dann um. Lest Lösung und Erklärung gemeinsam.
+Punkte sammeln – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 Punkt. Sonst gibt es 0.
+Gewinnen – Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg.</string>
       </map>
       <map key="answer">
-        <string key="de">Bei einer richtigen Antwort zählt jede Glühbirne einen Punkt. Für eine erzählte oder gezeichnete Fantasieidee gibt es einmalig 1 Punkt.</string>
+        <string key="de">Einigt euch auf 5 oder 10 Runden und auf Hilfen. Legt die Karten mit der Frage nach oben.
+Falsch oder gepasst? Leg die Karte zum Üben beiseite. Geht ein Deck aus, zählen nur vollständige Runden.</string>
       </map>
       <map key="explanation">
         <string key="de">Löst die vier Testkarten ohne Hilfe. Prüft erst danach. Mit drei Treffern ist das Deck geschafft, mit vier gibt es einen Meisterstern.</string>
@@ -11573,10 +11597,16 @@
         </map>
       </array>
       <map key="question">
-        <string key="de">Legt die vier Testkarten vom Ende beiseite. Spielt reihum. Lest die Frage vor und antwortet, bevor ihr umdreht.</string>
+        <string key="de">Deck wählen – Wählt je ein Deck. Legt die letzten vier Karten für den Test beiseite.
+Start vorbereiten – Mischt jedes Deck für sich. Spielt Deck 01 beim ersten Mal ungemischt.
+Reihum antworten – Jemand liest die Frage vor. Du antwortest oder passt. Alle sind einmal pro Runde dran.
+Lösung ansehen – Dreht die Karte erst dann um. Lest Lösung und Erklärung gemeinsam.
+Punkte sammeln – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 Punkt. Sonst gibt es 0.
+Gewinnen – Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg.</string>
       </map>
       <map key="answer">
-        <string key="de">Bei einer richtigen Antwort zählt jede Glühbirne einen Punkt. Für eine erzählte oder gezeichnete Fantasieidee gibt es einmalig 1 Punkt.</string>
+        <string key="de">Einigt euch auf 5 oder 10 Runden und auf Hilfen. Legt die Karten mit der Frage nach oben.
+Falsch oder gepasst? Leg die Karte zum Üben beiseite. Geht ein Deck aus, zählen nur vollständige Runden.</string>
       </map>
       <map key="explanation">
         <string key="de">Löst die vier Testkarten ohne Hilfe. Prüft erst danach. Mit drei Treffern ist das Deck geschafft, mit vier gibt es einen Meisterstern.</string>
@@ -14367,10 +14397,16 @@
         </map>
       </array>
       <map key="question">
-        <string key="de">Legt die vier Testkarten vom Ende beiseite. Spielt reihum. Lest die Frage vor und antwortet, bevor ihr umdreht.</string>
+        <string key="de">Deck wählen – Wählt je ein Deck. Legt die letzten vier Karten für den Test beiseite.
+Start vorbereiten – Mischt jedes Deck für sich. Spielt Deck 01 beim ersten Mal ungemischt.
+Reihum antworten – Jemand liest die Frage vor. Du antwortest oder passt. Alle sind einmal pro Runde dran.
+Lösung ansehen – Dreht die Karte erst dann um. Lest Lösung und Erklärung gemeinsam.
+Punkte sammeln – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 Punkt. Sonst gibt es 0.
+Gewinnen – Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg.</string>
       </map>
       <map key="answer">
-        <string key="de">Bei einer richtigen Antwort zählt jede Glühbirne einen Punkt. Für eine erzählte oder gezeichnete Fantasieidee gibt es einmalig 1 Punkt.</string>
+        <string key="de">Einigt euch auf 5 oder 10 Runden und auf Hilfen. Legt die Karten mit der Frage nach oben.
+Falsch oder gepasst? Leg die Karte zum Üben beiseite. Geht ein Deck aus, zählen nur vollständige Runden.</string>
       </map>
       <map key="explanation">
         <string key="de">Löst die vier Testkarten ohne Hilfe. Prüft erst danach. Mit drei Treffern ist das Deck geschafft, mit vier gibt es einen Meisterstern.</string>
@@ -17541,10 +17577,16 @@
         </map>
       </array>
       <map key="question">
-        <string key="de">Legt die vier Testkarten vom Ende beiseite. Spielt reihum. Lest die Frage vor und antwortet, bevor ihr umdreht.</string>
+        <string key="de">Deck wählen – Wählt je ein Deck. Legt die letzten vier Karten für den Test beiseite.
+Start vorbereiten – Mischt jedes Deck für sich. Spielt Deck 01 beim ersten Mal ungemischt.
+Reihum antworten – Jemand liest die Frage vor. Du antwortest oder passt. Alle sind einmal pro Runde dran.
+Lösung ansehen – Dreht die Karte erst dann um. Lest Lösung und Erklärung gemeinsam.
+Punkte sammeln – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 Punkt. Sonst gibt es 0.
+Gewinnen – Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg.</string>
       </map>
       <map key="answer">
-        <string key="de">Bei einer richtigen Antwort zählt jede Glühbirne einen Punkt. Für eine erzählte oder gezeichnete Fantasieidee gibt es einmalig 1 Punkt.</string>
+        <string key="de">Einigt euch auf 5 oder 10 Runden und auf Hilfen. Legt die Karten mit der Frage nach oben.
+Falsch oder gepasst? Leg die Karte zum Üben beiseite. Geht ein Deck aus, zählen nur vollständige Runden.</string>
       </map>
       <map key="explanation">
         <string key="de">Löst die vier Testkarten ohne Hilfe. Prüft erst danach. Mit drei Treffern ist das Deck geschafft, mit vier gibt es einen Meisterstern.</string>
@@ -20750,10 +20792,16 @@
         </map>
       </array>
       <map key="question">
-        <string key="de">Legt die vier Testkarten vom Ende beiseite. Spielt reihum. Lest die Frage vor und antwortet, bevor ihr umdreht.</string>
+        <string key="de">Deck wählen – Wählt je ein Deck. Legt die letzten vier Karten für den Test beiseite.
+Start vorbereiten – Mischt jedes Deck für sich. Spielt Deck 01 beim ersten Mal ungemischt.
+Reihum antworten – Jemand liest die Frage vor. Du antwortest oder passt. Alle sind einmal pro Runde dran.
+Lösung ansehen – Dreht die Karte erst dann um. Lest Lösung und Erklärung gemeinsam.
+Punkte sammeln – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 Punkt. Sonst gibt es 0.
+Gewinnen – Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg.</string>
       </map>
       <map key="answer">
-        <string key="de">Bei einer richtigen Antwort zählt jede Glühbirne einen Punkt. Für eine erzählte oder gezeichnete Fantasieidee gibt es einmalig 1 Punkt.</string>
+        <string key="de">Einigt euch auf 5 oder 10 Runden und auf Hilfen. Legt die Karten mit der Frage nach oben.
+Falsch oder gepasst? Leg die Karte zum Üben beiseite. Geht ein Deck aus, zählen nur vollständige Runden.</string>
       </map>
       <map key="explanation">
         <string key="de">Löst die vier Testkarten ohne Hilfe. Prüft erst danach. Mit drei Treffern ist das Deck geschafft, mit vier gibt es einen Meisterstern.</string>
@@ -22949,10 +22997,16 @@
         </map>
       </array>
       <map key="question">
-        <string key="de">Legt die vier Testkarten vom Ende beiseite. Spielt reihum. Lest die Frage vor und antwortet, bevor ihr umdreht.</string>
+        <string key="de">Deck wählen – Wählt je ein Deck. Legt die letzten vier Karten für den Test beiseite.
+Start vorbereiten – Mischt jedes Deck für sich. Spielt Deck 01 beim ersten Mal ungemischt.
+Reihum antworten – Jemand liest die Frage vor. Du antwortest oder passt. Alle sind einmal pro Runde dran.
+Lösung ansehen – Dreht die Karte erst dann um. Lest Lösung und Erklärung gemeinsam.
+Punkte sammeln – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 Punkt. Sonst gibt es 0.
+Gewinnen – Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg.</string>
       </map>
       <map key="answer">
-        <string key="de">Bei einer richtigen Antwort zählt jede Glühbirne einen Punkt. Für eine erzählte oder gezeichnete Fantasieidee gibt es einmalig 1 Punkt.</string>
+        <string key="de">Einigt euch auf 5 oder 10 Runden und auf Hilfen. Legt die Karten mit der Frage nach oben.
+Falsch oder gepasst? Leg die Karte zum Üben beiseite. Geht ein Deck aus, zählen nur vollständige Runden.</string>
       </map>
       <map key="explanation">
         <string key="de">Löst die vier Testkarten ohne Hilfe. Prüft erst danach. Mit drei Treffern ist das Deck geschafft, mit vier gibt es einen Meisterstern.</string>
@@ -25547,10 +25601,16 @@
         </map>
       </array>
       <map key="question">
-        <string key="de">Legt die vier Testkarten vom Ende beiseite. Spielt reihum. Lest die Frage vor und antwortet, bevor ihr umdreht.</string>
+        <string key="de">Deck wählen – Wählt je ein Deck. Legt die letzten vier Karten für den Test beiseite.
+Start vorbereiten – Mischt jedes Deck für sich. Spielt Deck 01 beim ersten Mal ungemischt.
+Reihum antworten – Jemand liest die Frage vor. Du antwortest oder passt. Alle sind einmal pro Runde dran.
+Lösung ansehen – Dreht die Karte erst dann um. Lest Lösung und Erklärung gemeinsam.
+Punkte sammeln – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 Punkt. Sonst gibt es 0.
+Gewinnen – Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg.</string>
       </map>
       <map key="answer">
-        <string key="de">Bei einer richtigen Antwort zählt jede Glühbirne einen Punkt. Für eine erzählte oder gezeichnete Fantasieidee gibt es einmalig 1 Punkt.</string>
+        <string key="de">Einigt euch auf 5 oder 10 Runden und auf Hilfen. Legt die Karten mit der Frage nach oben.
+Falsch oder gepasst? Leg die Karte zum Üben beiseite. Geht ein Deck aus, zählen nur vollständige Runden.</string>
       </map>
       <map key="explanation">
         <string key="de">Löst die vier Testkarten ohne Hilfe. Prüft erst danach. Mit drei Treffern ist das Deck geschafft, mit vier gibt es einen Meisterstern.</string>

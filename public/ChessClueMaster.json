@@ -20,10 +20,10 @@
         }
       ],
       "question": {
-        "de": "Legt die vier Testkarten vom Ende beiseite. Spielt reihum. Lest die Frage vor und antwortet, bevor ihr umdreht."
+        "de": "Deck wählen – Wählt je ein Deck. Legt die letzten vier Karten für den Test beiseite.\nStart vorbereiten – Mischt jedes Deck für sich. Spielt Deck 01 beim ersten Mal ungemischt.\nReihum antworten – Jemand liest die Frage vor. Du antwortest oder passt. Alle sind einmal pro Runde dran.\nLösung ansehen – Dreht die Karte erst dann um. Lest Lösung und Erklärung gemeinsam.\nPunkte sammeln – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 Punkt. Sonst gibt es 0.\nGewinnen – Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg."
       },
       "answer": {
-        "de": "Bei einer richtigen Antwort zählt jede Glühbirne einen Punkt. Für eine erzählte oder gezeichnete Fantasieidee gibt es einmalig 1 Punkt."
+        "de": "Einigt euch auf 5 oder 10 Runden und auf Hilfen. Legt die Karten mit der Frage nach oben.\nFalsch oder gepasst? Leg die Karte zum Üben beiseite. Geht ein Deck aus, zählen nur vollständige Runden."
       },
       "explanation": {
         "de": "Löst die vier Testkarten ohne Hilfe. Prüft erst danach. Mit drei Treffern ist das Deck geschafft, mit vier gibt es einen Meisterstern."
@@ -2844,10 +2844,10 @@
         }
       ],
       "question": {
-        "de": "Legt die vier Testkarten vom Ende beiseite. Spielt reihum. Lest die Frage vor und antwortet, bevor ihr umdreht."
+        "de": "Deck wählen – Wählt je ein Deck. Legt die letzten vier Karten für den Test beiseite.\nStart vorbereiten – Mischt jedes Deck für sich. Spielt Deck 01 beim ersten Mal ungemischt.\nReihum antworten – Jemand liest die Frage vor. Du antwortest oder passt. Alle sind einmal pro Runde dran.\nLösung ansehen – Dreht die Karte erst dann um. Lest Lösung und Erklärung gemeinsam.\nPunkte sammeln – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 Punkt. Sonst gibt es 0.\nGewinnen – Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg."
       },
       "answer": {
-        "de": "Bei einer richtigen Antwort zählt jede Glühbirne einen Punkt. Für eine erzählte oder gezeichnete Fantasieidee gibt es einmalig 1 Punkt."
+        "de": "Einigt euch auf 5 oder 10 Runden und auf Hilfen. Legt die Karten mit der Frage nach oben.\nFalsch oder gepasst? Leg die Karte zum Üben beiseite. Geht ein Deck aus, zählen nur vollständige Runden."
       },
       "explanation": {
         "de": "Löst die vier Testkarten ohne Hilfe. Prüft erst danach. Mit drei Treffern ist das Deck geschafft, mit vier gibt es einen Meisterstern."
@@ -4750,10 +4750,10 @@
         }
       ],
       "question": {
-        "de": "Legt die vier Testkarten vom Ende beiseite. Spielt reihum. Lest die Frage vor und antwortet, bevor ihr umdreht."
+        "de": "Deck wählen – Wählt je ein Deck. Legt die letzten vier Karten für den Test beiseite.\nStart vorbereiten – Mischt jedes Deck für sich. Spielt Deck 01 beim ersten Mal ungemischt.\nReihum antworten – Jemand liest die Frage vor. Du antwortest oder passt. Alle sind einmal pro Runde dran.\nLösung ansehen – Dreht die Karte erst dann um. Lest Lösung und Erklärung gemeinsam.\nPunkte sammeln – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 Punkt. Sonst gibt es 0.\nGewinnen – Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg."
       },
       "answer": {
-        "de": "Bei einer richtigen Antwort zählt jede Glühbirne einen Punkt. Für eine erzählte oder gezeichnete Fantasieidee gibt es einmalig 1 Punkt."
+        "de": "Einigt euch auf 5 oder 10 Runden und auf Hilfen. Legt die Karten mit der Frage nach oben.\nFalsch oder gepasst? Leg die Karte zum Üben beiseite. Geht ein Deck aus, zählen nur vollständige Runden."
       },
       "explanation": {
         "de": "Löst die vier Testkarten ohne Hilfe. Prüft erst danach. Mit drei Treffern ist das Deck geschafft, mit vier gibt es einen Meisterstern."
@@ -8080,10 +8080,10 @@
         }
       ],
       "question": {
-        "de": "Legt die vier Testkarten vom Ende beiseite. Spielt reihum. Lest die Frage vor und antwortet, bevor ihr umdreht."
+        "de": "Deck wählen – Wählt je ein Deck. Legt die letzten vier Karten für den Test beiseite.\nStart vorbereiten – Mischt jedes Deck für sich. Spielt Deck 01 beim ersten Mal ungemischt.\nReihum antworten – Jemand liest die Frage vor. Du antwortest oder passt. Alle sind einmal pro Runde dran.\nLösung ansehen – Dreht die Karte erst dann um. Lest Lösung und Erklärung gemeinsam.\nPunkte sammeln – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 Punkt. Sonst gibt es 0.\nGewinnen – Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg."
       },
       "answer": {
-        "de": "Bei einer richtigen Antwort zählt jede Glühbirne einen Punkt. Für eine erzählte oder gezeichnete Fantasieidee gibt es einmalig 1 Punkt."
+        "de": "Einigt euch auf 5 oder 10 Runden und auf Hilfen. Legt die Karten mit der Frage nach oben.\nFalsch oder gepasst? Leg die Karte zum Üben beiseite. Geht ein Deck aus, zählen nur vollständige Runden."
       },
       "explanation": {
         "de": "Löst die vier Testkarten ohne Hilfe. Prüft erst danach. Mit drei Treffern ist das Deck geschafft, mit vier gibt es einen Meisterstern."
@@ -10883,10 +10883,10 @@
         }
       ],
       "question": {
-        "de": "Legt die vier Testkarten vom Ende beiseite. Spielt reihum. Lest die Frage vor und antwortet, bevor ihr umdreht."
+        "de": "Deck wählen – Wählt je ein Deck. Legt die letzten vier Karten für den Test beiseite.\nStart vorbereiten – Mischt jedes Deck für sich. Spielt Deck 01 beim ersten Mal ungemischt.\nReihum antworten – Jemand liest die Frage vor. Du antwortest oder passt. Alle sind einmal pro Runde dran.\nLösung ansehen – Dreht die Karte erst dann um. Lest Lösung und Erklärung gemeinsam.\nPunkte sammeln – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 Punkt. Sonst gibt es 0.\nGewinnen – Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg."
       },
       "answer": {
-        "de": "Bei einer richtigen Antwort zählt jede Glühbirne einen Punkt. Für eine erzählte oder gezeichnete Fantasieidee gibt es einmalig 1 Punkt."
+        "de": "Einigt euch auf 5 oder 10 Runden und auf Hilfen. Legt die Karten mit der Frage nach oben.\nFalsch oder gepasst? Leg die Karte zum Üben beiseite. Geht ein Deck aus, zählen nur vollständige Runden."
       },
       "explanation": {
         "de": "Löst die vier Testkarten ohne Hilfe. Prüft erst danach. Mit drei Treffern ist das Deck geschafft, mit vier gibt es einen Meisterstern."
@@ -13500,10 +13500,10 @@
         }
       ],
       "question": {
-        "de": "Legt die vier Testkarten vom Ende beiseite. Spielt reihum. Lest die Frage vor und antwortet, bevor ihr umdreht."
+        "de": "Deck wählen – Wählt je ein Deck. Legt die letzten vier Karten für den Test beiseite.\nStart vorbereiten – Mischt jedes Deck für sich. Spielt Deck 01 beim ersten Mal ungemischt.\nReihum antworten – Jemand liest die Frage vor. Du antwortest oder passt. Alle sind einmal pro Runde dran.\nLösung ansehen – Dreht die Karte erst dann um. Lest Lösung und Erklärung gemeinsam.\nPunkte sammeln – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 Punkt. Sonst gibt es 0.\nGewinnen – Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg."
       },
       "answer": {
-        "de": "Bei einer richtigen Antwort zählt jede Glühbirne einen Punkt. Für eine erzählte oder gezeichnete Fantasieidee gibt es einmalig 1 Punkt."
+        "de": "Einigt euch auf 5 oder 10 Runden und auf Hilfen. Legt die Karten mit der Frage nach oben.\nFalsch oder gepasst? Leg die Karte zum Üben beiseite. Geht ein Deck aus, zählen nur vollständige Runden."
       },
       "explanation": {
         "de": "Löst die vier Testkarten ohne Hilfe. Prüft erst danach. Mit drei Treffern ist das Deck geschafft, mit vier gibt es einen Meisterstern."
@@ -16455,10 +16455,10 @@
         }
       ],
       "question": {
-        "de": "Legt die vier Testkarten vom Ende beiseite. Spielt reihum. Lest die Frage vor und antwortet, bevor ihr umdreht."
+        "de": "Deck wählen – Wählt je ein Deck. Legt die letzten vier Karten für den Test beiseite.\nStart vorbereiten – Mischt jedes Deck für sich. Spielt Deck 01 beim ersten Mal ungemischt.\nReihum antworten – Jemand liest die Frage vor. Du antwortest oder passt. Alle sind einmal pro Runde dran.\nLösung ansehen – Dreht die Karte erst dann um. Lest Lösung und Erklärung gemeinsam.\nPunkte sammeln – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 Punkt. Sonst gibt es 0.\nGewinnen – Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg."
       },
       "answer": {
-        "de": "Bei einer richtigen Antwort zählt jede Glühbirne einen Punkt. Für eine erzählte oder gezeichnete Fantasieidee gibt es einmalig 1 Punkt."
+        "de": "Einigt euch auf 5 oder 10 Runden und auf Hilfen. Legt die Karten mit der Frage nach oben.\nFalsch oder gepasst? Leg die Karte zum Üben beiseite. Geht ein Deck aus, zählen nur vollständige Runden."
       },
       "explanation": {
         "de": "Löst die vier Testkarten ohne Hilfe. Prüft erst danach. Mit drei Treffern ist das Deck geschafft, mit vier gibt es einen Meisterstern."
@@ -19458,10 +19458,10 @@
         }
       ],
       "question": {
-        "de": "Legt die vier Testkarten vom Ende beiseite. Spielt reihum. Lest die Frage vor und antwortet, bevor ihr umdreht."
+        "de": "Deck wählen – Wählt je ein Deck. Legt die letzten vier Karten für den Test beiseite.\nStart vorbereiten – Mischt jedes Deck für sich. Spielt Deck 01 beim ersten Mal ungemischt.\nReihum antworten – Jemand liest die Frage vor. Du antwortest oder passt. Alle sind einmal pro Runde dran.\nLösung ansehen – Dreht die Karte erst dann um. Lest Lösung und Erklärung gemeinsam.\nPunkte sammeln – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 Punkt. Sonst gibt es 0.\nGewinnen – Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg."
       },
       "answer": {
-        "de": "Bei einer richtigen Antwort zählt jede Glühbirne einen Punkt. Für eine erzählte oder gezeichnete Fantasieidee gibt es einmalig 1 Punkt."
+        "de": "Einigt euch auf 5 oder 10 Runden und auf Hilfen. Legt die Karten mit der Frage nach oben.\nFalsch oder gepasst? Leg die Karte zum Üben beiseite. Geht ein Deck aus, zählen nur vollständige Runden."
       },
       "explanation": {
         "de": "Löst die vier Testkarten ohne Hilfe. Prüft erst danach. Mit drei Treffern ist das Deck geschafft, mit vier gibt es einen Meisterstern."
@@ -21509,10 +21509,10 @@
         }
       ],
       "question": {
-        "de": "Legt die vier Testkarten vom Ende beiseite. Spielt reihum. Lest die Frage vor und antwortet, bevor ihr umdreht."
+        "de": "Deck wählen – Wählt je ein Deck. Legt die letzten vier Karten für den Test beiseite.\nStart vorbereiten – Mischt jedes Deck für sich. Spielt Deck 01 beim ersten Mal ungemischt.\nReihum antworten – Jemand liest die Frage vor. Du antwortest oder passt. Alle sind einmal pro Runde dran.\nLösung ansehen – Dreht die Karte erst dann um. Lest Lösung und Erklärung gemeinsam.\nPunkte sammeln – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 Punkt. Sonst gibt es 0.\nGewinnen – Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg."
       },
       "answer": {
-        "de": "Bei einer richtigen Antwort zählt jede Glühbirne einen Punkt. Für eine erzählte oder gezeichnete Fantasieidee gibt es einmalig 1 Punkt."
+        "de": "Einigt euch auf 5 oder 10 Runden und auf Hilfen. Legt die Karten mit der Frage nach oben.\nFalsch oder gepasst? Leg die Karte zum Üben beiseite. Geht ein Deck aus, zählen nur vollständige Runden."
       },
       "explanation": {
         "de": "Löst die vier Testkarten ohne Hilfe. Prüft erst danach. Mit drei Treffern ist das Deck geschafft, mit vier gibt es einen Meisterstern."
@@ -23919,10 +23919,10 @@
         }
       ],
       "question": {
-        "de": "Legt die vier Testkarten vom Ende beiseite. Spielt reihum. Lest die Frage vor und antwortet, bevor ihr umdreht."
+        "de": "Deck wählen – Wählt je ein Deck. Legt die letzten vier Karten für den Test beiseite.\nStart vorbereiten – Mischt jedes Deck für sich. Spielt Deck 01 beim ersten Mal ungemischt.\nReihum antworten – Jemand liest die Frage vor. Du antwortest oder passt. Alle sind einmal pro Runde dran.\nLösung ansehen – Dreht die Karte erst dann um. Lest Lösung und Erklärung gemeinsam.\nPunkte sammeln – Richtig? Behalte die Karte. Jede goldene Glühbirne zählt 1 Punkt. Sonst gibt es 0.\nGewinnen – Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilt ihr euch den Sieg."
       },
       "answer": {
-        "de": "Bei einer richtigen Antwort zählt jede Glühbirne einen Punkt. Für eine erzählte oder gezeichnete Fantasieidee gibt es einmalig 1 Punkt."
+        "de": "Einigt euch auf 5 oder 10 Runden und auf Hilfen. Legt die Karten mit der Frage nach oben.\nFalsch oder gepasst? Leg die Karte zum Üben beiseite. Geht ein Deck aus, zählen nur vollständige Runden."
       },
       "explanation": {
         "de": "Löst die vier Testkarten ohne Hilfe. Prüft erst danach. Mit drei Treffern ist das Deck geschafft, mit vier gibt es einen Meisterstern."

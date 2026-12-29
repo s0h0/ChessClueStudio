@@ -674,7 +674,11 @@ function App() {
                   }}
                 >
                   {face(c, p, lang, edition?.deck || "").svg}
-                  <b>{questionLabel(c.question[lang] || "Untitled card")}</b>
+                  <b>
+                    {c.kind === "rules"
+                      ? c.objective
+                      : questionLabel(c.question[lang] || "Untitled card")}
+                  </b>
                 </button>
                 <div className="meta">
                   <em>{state(c)}</em>
@@ -784,7 +788,9 @@ function App() {
             </button>
             <button onClick={() => pick(c.id)}>
               {active.id === "basics" && String(i + 1).padStart(3, "0") + " · "}
-              {questionLabel(c.question[lang] || c.id)}
+              {c.kind === "rules"
+                ? c.objective
+                : questionLabel(c.question[lang] || c.id)}
             </button>
             <span>
               {c.editions.find((e) => e.deck === active.id)?.points ??

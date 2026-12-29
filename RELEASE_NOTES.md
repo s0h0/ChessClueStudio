@@ -1,5 +1,9 @@
 # Release notes
 
+## Spielregeln in sechs Schritten
+
+Alle zehn Regelkarten zeigen den blauen ChessClue-Kopf und sechs nummerierte Schritte. Die Testkarten legt ihr vor dem Mischen beiseite. Decknummer, Lernziel, Fantasiepunkt und Abschlusstest stehen auf der Rückseite.
+
 ## Zehn Regelkarten und zehn Fantasiekarten
 
 Jedes Deck beginnt mit einer Regelkarte ohne Punkte. Die Fantasiekarte liegt in der Mitte der Spielkarten und bringt einen Punkt für die eigene Idee. Die vier Testkarten bleiben am Ende. [Gemeinsamer Druckbogen](public/Regel-und-Fantasiekarten.pdf) und [Deck 01](public/Deck-01.pdf) enthalten beide das Kartenpaar für Deck 01.

@@ -20,7 +20,16 @@ const pairs = execFileSync(
   { encoding: "utf8" },
 ).split("\f");
 for (let i = 0; i < 10; i += 2) {
-  assert.equal(pairs[i].match(/Regelkarte/g)?.length, 2);
+  assert.equal(pairs[i].match(/Spielregeln/g)?.length, 2);
+  for (const step of [
+    "Deck wählen",
+    "Start vorbereiten",
+    "Reihum antworten",
+    "Lösung ansehen",
+    "Punkte sammeln",
+    "Gewinnen",
+  ])
+    assert.equal(pairs[i].split(step).length, 3);
   assert.equal(pairs[i].match(/Fantasiekarte/g)?.length, 2);
   assert.equal(pairs[i + 1].match(/Eine Idee von vielen/g)?.length, 2);
 }

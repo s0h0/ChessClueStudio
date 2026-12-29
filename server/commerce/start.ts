@@ -29,7 +29,10 @@ const stripe = env.STRIPE_KEY?.startsWith("sk_test_")
   : undefined;
 const [, , command, id] = process.argv;
 if (command === "migrate") {
-  await db.query(await readFile(new URL("001.sql", import.meta.url), "utf8"));
+  await tx(async (q) => {
+    for (const file of ["001.sql", "002.sql"])
+      await q(await readFile(new URL(file, import.meta.url), "utf8"));
+  });
   await db.end();
 } else if (command === "ship" || command === "refund") {
   if (!stripe || !id) throw Error("Provide test key and order ID");

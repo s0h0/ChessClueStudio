@@ -10,6 +10,8 @@ import school from "./assets/shop/school-scene-1536.webp";
 import schoolSmall from "./assets/shop/school-scene-768.webp";
 import club from "./assets/shop/club-scene-1536.webp";
 import clubSmall from "./assets/shop/club-scene-768.webp";
+import starter from "./assets/shop/starter-set-1536.webp";
+import starterSmall from "./assets/shop/starter-set-768.webp";
 
 const packaging =
   "Produktvisualisierung · Verpackungsentwurf. Schachfiguren dienen der Dekoration.";
@@ -21,6 +23,13 @@ export const shopImages: Record<
   number,
   { src: string; small: string; alt: string; caption: string }
 > = {
+  7: {
+    src: starter,
+    small: starterSmall,
+    alt: "ChessClue Starter Set: geschlossener violetter Karton mit Einhorn für alle fünf Lernpfade, 10 Aktionskarten und insgesamt 257 Karten; 1–8 Spieler, ab 5 Jahren.",
+    caption:
+      "Produktvisualisierung · Verpackungsentwurf. Gezeigt wird nur der geschlossene Karton.",
+  },
   1: {
     src: basics,
     small: basicsSmall,

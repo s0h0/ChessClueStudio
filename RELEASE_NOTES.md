@@ -28,13 +28,17 @@ Spiele [mindestens 10 eigene Züge](https://s0h0.github.io/ChessClueStudio/#anal
 
 Die [Analysepartie](https://s0h0.github.io/ChessClueStudio/#analysepartie) steht direkt nach Lernen im Menü und oben auf der Lernseite. [Meine Berichte](https://s0h0.github.io/ChessClueStudio/#coach/berichte) zeigt Partien, eigene Züge, Lernchancen und eine passende Übung. Die obere Leiste zeigt die gesammelten XP.
 
+## Deck 03 · Sechs Lerngeschichten auf 80 Aufgaben
+
+Der Turm bewacht das Burgtor, die Dame sammelt Bonbons und der Springer hüpft über Hürden. Jede Figur startet mit einem gezeigten Zug auf 5 × 5 Feldern ohne Koordinaten. Zum Schluss ordnet ihr die sechs Merksprüche zu und spielt vier Aufgaben ohne Hilfe. [Deck 03](public/Deck-03.pdf#page=3) · [Zwölf Aufgabenformen im Konzept](public/Mini-Decks.pdf#page=10)
+
 ## Deck 03 · So ziehen die Figuren
 
 Im [Druckmuster](public/Deck-03.pdf#page=3) startet jede Figur mit einer Zugregel und einer Frage zu einem blau umrandeten Feld. Die erste Karte zeigt, warum der Turm vor dem eigenen Bauern anhalten muss. Kinder prüfen auch sichere Königsfelder, schlagen mit dem Springer und unterscheiden beim Bauern Ziehen und Schlagen. Die vier Abschlussaufgaben bleiben ohne Tipp. [Didaktischer Review](docs/reviews/deck-03.md)
 
 ## Schachbegriffe in allen zehn Decks
 
-[Deck 03](public/Deck-03.pdf#page=23) zeigt den Unterschied zwischen Angreifen und Schlagen. [Deck 04](public/Deck-04.pdf#page=3) erklärt das Schach am Beispiel eines Turms. Insgesamt wurden 112 Aufgaben überarbeitet. Die Regelkarte empfiehlt für jedes neue Deck die gedruckte Reihenfolge. Mischt erst zum Wiederholen. [Begriffe und Lernschritte je Deck](docs/reviews/begriffe-01-10.md).
+[Deck 03](public/Deck-03.pdf#page=33) zeigt den Unterschied zwischen Angreifen und Schlagen. [Deck 04](public/Deck-04.pdf#page=3) erklärt das Schach am Beispiel eines Turms. Insgesamt wurden 112 Aufgaben überarbeitet. Die Regelkarte empfiehlt für jedes neue Deck die gedruckte Reihenfolge. Mischt erst zum Wiederholen. [Begriffe und Lernschritte je Deck](docs/reviews/begriffe-01-10.md).
 
 ## KI-Coach · Analysepartie und XP
 

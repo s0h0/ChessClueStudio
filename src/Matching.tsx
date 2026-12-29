@@ -17,6 +17,27 @@ const shapes: Record<string, string> = {
   P: "Runder Kopf",
 };
 
+// Keep the familiar two-line layout for existing sets.
+export function longRules(v: Match, lang: string) {
+  return (
+    v.mode === "rules" &&
+    v.items.length === 3 &&
+    v.items.some(({ caption }) => caption[lang]?.split("\n").length === 3)
+  );
+}
+
+export function cutoutLocation(x: number, y: number) {
+  if (x === 2 && y === 2) return "in der Mitte";
+  const horizontal = ["ganz links", "links", "mittig", "rechts", "ganz rechts"][
+    x
+  ];
+  return (
+    horizontal +
+    " " +
+    ["ganz unten", "unten", "auf halber Höhe", "oben", "ganz oben"][y]
+  );
+}
+
 export function matchingDescription(v: Match, lang: string, back: boolean) {
   const de = lang === "de";
   const images = v.items.map(({ piece, caption }, i) => {
@@ -27,9 +48,12 @@ export function matchingDescription(v: Match, lang: string, back: boolean) {
       const squares = [];
       for (let y = 0; y < 5; y++)
         for (let x = 0; x < 5; x++)
-          if (reaches(piece, x - 2, y - 2)) squares.push("abcde"[x] + (5 - y));
+          if (reaches(piece, x - 2, y - 2))
+            squares.push(de ? cutoutLocation(x, 4 - y) : "abcde"[x] + (5 - y));
       description =
-        (de ? "Von c3 erreichbar" : "From c3") + " " + squares.join(", ");
+        (de ? "Von der Mitte erreichbar" : "From c3") +
+        " " +
+        squares.join(", ");
     }
     return (
       i +
@@ -164,6 +188,8 @@ export function Matching({
 }) {
   const diagram = v.mode === "footprints" || v.mode === "directions";
   const step = 38 / v.items.length;
+  const sayings = longRules(v, lang);
+  const imageWidth = sayings ? 14.6 : 19.6;
   return (
     <g
       data-match={v.mode}
@@ -213,17 +239,20 @@ export function Matching({
             </g>
           );
         const h = step - 1,
-          size = Math.min(h - 0.25, piece.length === 2 ? 6.6 : 10.8);
+          size = Math.min(
+            h - 0.25,
+            piece.length === 2 ? 6.6 : sayings ? 9 : 10.8,
+          );
         return (
           <g key={i} transform={"translate(0 " + (i * step + 0.5) + ")"}>
-            <rect width="19.6" height={h} rx="1.55" fill="#e7eefb" />
+            <rect width={imageWidth} height={h} rx="1.55" fill="#e7eefb" />
             <text x="3.3" y={h / 2 + 1} fontSize="3" fill="#194ca1">
               {i + 1}
             </text>
             <g
               transform={
                 "translate(" +
-                (12.2 - (size * piece.length) / 2) +
+                ((sayings ? 9 : 12.2) - (size * piece.length) / 2) +
                 " " +
                 (h - size) / 2 +
                 ")"
@@ -233,20 +262,20 @@ export function Matching({
             </g>
             {back && (
               <path
-                d={"M19.6 " + h / 2 + "h3"}
+                d={"M" + imageWidth + " " + h / 2 + "h3"}
                 stroke={green}
                 strokeWidth=".55"
               />
             )}
             <rect
-              x="22.5"
-              width="32.5"
+              x={imageWidth + 2.9}
+              width={55 - imageWidth - 2.9}
               height={h}
               rx="1.55"
               fill={back ? "#def2e9" : "#efe9fc"}
             />
             <text
-              x="25.9"
+              x={imageWidth + 6.3}
               y={h / 2 + 1}
               fontSize="3.05"
               fill={back ? green : purple}
@@ -256,7 +285,7 @@ export function Matching({
             {lines.map((l, j) => (
               <text
                 key={j}
-                x="41.4"
+                x={sayings ? 38.9 : 41.4}
                 y={h / 2 + 1 + (j - (lines.length - 1) / 2) * 3.45}
                 fontSize="2.75"
                 fill={back ? green : ink}

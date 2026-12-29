@@ -1,6 +1,10 @@
 # Output format concept
 Status: proposed.
 
+### Teaching cutouts and picture targets
+
+An optional board field `cutout: 5` shows a1–e5 of a standard FEN in either orientation, without coordinates. It is valid only on teaching boards. All pieces and annotations must lie inside the visible area. An optional square annotation `token` of `candy` or `star` belongs on an empty teaching square. It is a visual target, never a FEN occupant. Studio and the card PDF share SVG geometry. An omitted cutout retains the full board. Three-pair rules panels allow three lines for the longer mnemonics.
+
 ## Authorized worksheet preview · 2026-12-29
 
 The requested first-topic pack implements five A4 learner sheets, separate answers, a one-page A4 topic guide and a public preview/download menu at `#arbeitsblaetter`. It is independent of the future school-management product. Its explicit capabilities cover empty-board orientation, square shades, route tracing, lines/rows/diagonals, coordinate reading/marking, whole-line colouring and open explanation. It does not adapt piece-move or forced-mate exercises. [Shared concept and authoring guidelines](WORKSHEET_GUIDELINES.md) · [Coverage and analysis](worksheets/README.md).

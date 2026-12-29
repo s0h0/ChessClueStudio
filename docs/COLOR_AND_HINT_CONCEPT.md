@@ -24,6 +24,13 @@ Die [Redaktionsregeln](CONCEPT.md#redaktion-der-mini-decks) und die [Farblegende
 3. Zeigt bei einem Nein das Hindernis oder den Fehler und mindestens einen erlaubten Weg, sofern es einen gibt. Zeichnet keinen Lösungspfeil durch ein Hindernis. Stellt bei einem Schlag die schlagende Figur auf das Ziel und entfernt die geschlagene. Beim bloßen Angriff bleiben beide stehen.
 4. Ändert danach eine Bedingung, etwa die Richtung oder die Farbe der Figur auf dem Ziel. Fragt nach dem Grund. Prüft vor jeder gemischten Aufgabe auch die Regeln der anderen Figuren. Haltet im Review den Einstieg, das Gegenbeispiel und eine Aufgabe ohne Hilfe fest. Trennt dabei die Prüfung der Karten vom beobachteten Lernerfolg.
 
+### Eine Karte, eine neue Erkenntnis
+
+- Vor dem Schreiben die eine neue Handlung der Karte benennen. Neue Entfernung, neue Richtung und neues Hindernis auf verschiedene Aufgaben verteilen. Wiederholungen dürfen Bekanntes verbinden. Prüft anhand der Spielreihenfolge, ob die Aufgabe ohne Lesen von Buchstaben, Zahlen oder Koordinaten lösbar ist, solange es um erste Zugwege geht.
+- Jede Figur bekommt eine kurze Geschichte, ihr eigenes Figurenbild und einen wiederkehrenden Merkspruch. Erst einen Zug zeigen, dann nachmachen lassen, einen Gegenfall unterscheiden, selbst ausprobieren und schließlich ohne Hilfe anwenden. Zu jeder Figur die erste Frage mit einem Beispielpfeil auf 5 × 5 Feldern ohne Koordinaten zeigen. Danach den Pfeil weglassen. Das volle Brett schrittweise einführen.
+- Der Ausschnitt zeigt einen Teil des normalen Bretts. Keine Figur, Markierung oder Pfeilspitze abschneiden. Keine Aussagen über die Reichweite auf dem Gesamtbrett aus den Kanten des Ausschnitts ableiten. Vorlesetexte beschreiben die Lage. Ein Bonbon oder Stern steht auf einem leeren Zielfeld. Bei mehreren Bonbons beginnt jeder Versuch wieder auf dem Startfeld.
+- Alle [zwölf Aufgabenformen](CONCEPT.md#zwölf-aufgabenformen-für-die-serie) stehen zur Auswahl. Wählt pro Karte eine klare Handlung. Wiederholt jeden Spruch im Lernweg. Ordnet zum Schluss die bekannten Sprüche den passenden Figuren zu, drei Paare pro Karte. Die Zuordnung ersetzt keine selbst ausgeführten Züge. Danach folgen vier Aufgaben ohne Hilfen.
+
 ### Zuordnungen und gemischte Wiederholungen
 
 Plant für jedes Deck zum Lernziel passende Bildzuordnungen und Übungen ein, die mehrere bekannte Themen verbinden. Linke Bilder oder kleine Bretter tragen Zahlen, die Auswahl trägt Buchstaben. Jedes Paar muss ohne Farberkennung eindeutig sein. Auf der Rückseite bleiben Zahlen und Buchstaben erhalten. Die Paare stehen zusammen und die Lösung ist grün. Bei gleichem Wert werden Läufer und Springer zusammen gezeigt. Der Wert gilt für jede Figur einzeln. Der König ist unbezahlbar.

@@ -1,6 +1,37 @@
 # Deck 03 · So ziehen die Figuren
 
-## Erst verstehen, dann ziehen
+## Aktueller Stand · 80 Aufgaben mit sechs Lerngeschichten
+
+Der Vergleich mit 5d1b8e3 umfasst die gesamte Spielreihenfolge aus [Deck 03](../../public/Deck-03.pdf#page=3), Vorder- und Rückseiten sowie den Übergang von Deck 02 zu Deck 04. Die Nummern in diesem Abschnitt zählen nur Aufgaben. Alle bisherigen IDs bleiben erhalten. Die IDs 061–080 sind neue Aufgaben, die zwischen die bisherigen Karten einsortiert wurden. Im Studio liegt vorne die Regelkarte. Die Fantasiekarte nach Aufgabe 40 ist dort Karte 42 von 82. 58 Aufgaben geben einen sichtbaren Tipp. Einschließlich einer eigenen Idee sind 207 Übungssterne möglich.
+
+### Lernweg
+
+Bisher begann der Turm gleich mit einem Hindernis. Ein Kind musste gleichzeitig einen geraden Weg erkennen, die Reichweite einschätzen und einen Bauern berücksichtigen. Jetzt sieht es zuerst einen einzigen Schritt. Es folgt dem Pfeil vom Turm zum Tor. Die nächsten Karten ändern erst die Entfernung, dann die Richtung. Der erste Fehler ist eine schräge Bewegung. Erst nach diesem Vergleich kommen der eigene Bauer und der gegnerische Läufer hinzu.
+
+Jede Geschichte beginnt mit drei koordinatenfreien Aufgaben auf 5 × 5 Feldern. Ein Kind kann auf das Ziel zeigen, einen Weg nachfahren oder mit einer Figur nachspielen. Die volle Reichweite wird am vollständigen Brett gezeigt. Die [zwölf Aufgabenformen und Merksprüche](../CONCEPT.md#zwölf-aufgabenformen-für-die-serie) stehen auch auf [Seite 10 des Konzepts](../../public/Mini-Decks.pdf#page=10).
+
+| Aufgaben | Eine neue Entscheidung pro Schritt | Spätere Anwendung |
+|---|---|---|
+| 1–8 · Turm | Schritt, Entfernung, Seite, Fehler, Pfeile, Hindernis, erster Schlag, alle Richtungen | 60 unterscheidet Angriff und Schlag. 73 führt zum Stern. 77 vergleicht mit dem Läufer. |
+| 10–17 · Läufer | Schräger Schritt, freie Diagonale, gerade als Gegenbeispiel, Feldfarbe, Brettvergleich, Hindernis, Schlag, X nachzeichnen | 62 öffnet die Diagonale. 74 errät die Figur. 77 prüft den Weg. |
+| 18–25 · Dame | Turmweg und Läuferweg nacheinander. Bonbons einzeln prüfen, Abbiegen korrigieren, Wege vergleichen und öffnen, Bewegung erkennen, Richtungen zeigen | 64 erklärt, welche Figur die Dame zuerst schlagen kann. 80 prüft den blockierten Schlag. |
+| 27–34 · König | Schritt, schräge Richtung, zu großes Ziel, Ecke, Vergleich mit der Dame, Gefahr und danach dieselbe Schlagfrage mit und ohne Turm | 35 erkennt Nachbarfelder. 78 grenzt den König vom Springer ab. Deck 04 führt Schach ein. |
+| 36–45 · Springer | Vorgezeichnetes L, Drehung, falsches Ziel, Pfeilwahl, Sprung über Bauern. Nach der Fantasiekarte folgen eigenes und gegnerisches Landefeld, Ecke, zwei Sprünge und ein Stern | 46 ordnet Spuren zu. 59 und 66 vergleichen Figuren. 78 prüft das gedrehte L. |
+| 47–58 · Bauern | Laufrichtung beider Farben, Rückweg, zwei Züge, Doppelschritt, Hindernisse, schwarzer Start, beide Schlagrichtungen, Unterschied zwischen Ziehen und Schlagen | 63 prüft einen blockierten Bauern. 79 kombiniert Schlag und Doppelschritt. |
+
+Die sechs Figurenblöcke enthalten 54 Aufgaben. Sechs Vergleiche (9, 26, 35, 46, 59, 66) und die beiden Merkspruchkarten (75–76) ergeben acht Zuordnungs- und Vergleichsaufgaben. Dazu kommen sechs Hindernisaufgaben (60–65), vier Wertaufgaben (67–69, 71), vier Rätsel und Wissensfragen (70, 72–74) und vier unabhängige Abschlussaufgaben (77–80). Frühere Vergleiche greifen nur eingeführte Zugweisen auf. Bei der Namensaufgabe 9 genügt Deck 02. Die Merksprüche werden vorher jeweils mindestens zweimal verwendet. Eine richtige Zuordnung zählt einmal. Sie ersetzt die vier Aufgaben ohne Hilfe nicht.
+
+### Befunde und Prüfungen
+
+- Das Schachreview prüfte alle 80 Aufgaben. Der erste Damenschlag hat nun einen eigenen Hinweis, das Brett ohne Koordinaten auf 31 eine Antwort ohne Feldnamen. Auf 44 gilt der Pfeil für den ersten Sprung des gewählten Springers. Auf 58 wurde eine missverständliche Aussage zum Erreichen der Grundreihe entfernt.
+- Der Architekturreview führte zu einem gemeinsamen Kriterium für dreizeilige Sprüche. Das Layout der älteren Zuordnungen in den anderen Decks bleibt erhalten. Der UX-Review führte zu Lagebeschreibungen für kleine Felder und Spuren. Der QA-Review führte zum Zurücksetzen des Symbolwerkzeugs beim Moduswechsel und einem Test beider Blickrichtungen. Vier unabhängige KI-Reviews, keine offenen hohen oder kritischen Befunde.
+- [Zugprüfung](deck-03-check.mjs) für alle 66 Aufgaben mit Ausgangsbrett. Lehrstellungen prüfen ausgewählte Bewegungen und Hindernisse. Vollständige Spielstellungen sind nicht erforderlich. Sechs Bildzuordnungen und acht Auswahlaufgaben ergänzen die Diagramme.
+- Zehn gezielte Vitest-Fälle für Schema, XML, Zuordnung, Bildziele, Reihenfolge, Koordinaten und Katalog. Nach dem Review wurden die betroffenen Fälle und die neue Prüfung der schwarzen Perspektive ausgeführt. Chromium hat den Stapel bis zum Test durchlaufen. Alle Texte, sichtbaren Tipps und Antworten wurden im 44-seitigen A4-Druckmuster mit der jeweiligen Kartenposition abgeglichen. Die Seiten mit den Einstiegen, Bildzielen, Gegenbeispielen und Merksprüchen wurden zusätzlich visuell beurteilt.
+- Der allgemeine Didaktiklauf meldete ausschließlich eine geänderte technische Referenz. Geprüft wurden model.ts (optionale Lehrfelder und Gültigkeit), board.tsx (Ausschnitt und Symbole) und Matching.tsx (Sprüche und Beschreibungen). Kein Missions-, Regel- oder Poolwechsel. Nach dem Review wurde nur der Eintrag logic in der technischen Referenz aktualisiert. Der Lauf ist grün.
+
+Trainerprüfung, tatsächliche Screenreader-Nutzung, Papierprobe und Erprobung mit Kindern stehen aus. Nach einer Pause je Figur eine unbekannte Stellung anbieten. Das Kind soll einen erlaubten Zug zeigen, ein falsches Ziel erklären und nach Entfernen eines Hindernisses erneut entscheiden. Getrennt erfassen, was ohne Hilfe gelang.
+
+## Historischer Stand · Erst verstehen, dann ziehen
 
 Stand vor der Überarbeitung war e02a153. Die Nummern in diesem Abschnitt zählen die 60 Aufgaben ohne Regel- und Fantasiekarte. [Deck 03 zum Durchblättern](../../public/Deck-03.pdf#page=3) · [Leitfaden](../COLOR_AND_HINT_CONCEPT.md#zugregeln-vor-der-ersten-anwendung).
 

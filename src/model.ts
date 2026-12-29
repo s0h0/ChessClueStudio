@@ -32,11 +32,14 @@ const board = z.strictObject({
   orientation: z.enum(["white", "black"]),
   coordinates: z.boolean(),
   inverted: z.boolean().optional(),
+  // Show only a1–e5 of a teaching position. Keep full FEN coordinates.
+  cutout: z.literal(5).optional(),
   label: z.enum(["A", "B"]).optional(),
   rule: str,
   counting: z.enum(["fields", "steps"]).optional(),
   marks: z.array(
     z.strictObject({
+      token: z.enum(["star", "candy"]).optional(),
       letter: z.enum(["A", "B", "C"]).optional(),
       from: sq,
       to: sq.optional(),
@@ -608,7 +611,25 @@ export function issues(c: Card, p: Project) {
         fail("Invalid role span in " + l);
   }
   for (const b of [...c.front, ...c.back]) {
-    if (!squares(b.fen)) fail("Invalid board placement");
+    const cells = squares(b.fen);
+    if (!cells) fail("Invalid board placement");
+    if (b.cutout) {
+      if (b.kind !== "teaching" || b.coordinates)
+        fail("Use a teaching board without coordinates for a cutout");
+      if (
+        cells &&
+        [...cells].some((p, i) => p !== "." && (i % 8 >= 5 || i < 24))
+      )
+        fail("Piece outside teaching cutout");
+      if (
+        b.marks.some(
+          (m) =>
+            !/^[a-e][1-5]$/.test(m.from) ||
+            (m.to && !/^[a-e][1-5]$/.test(m.to)),
+        )
+      )
+        fail("Annotation outside teaching cutout");
+    }
     if (b.kind === "playable" && b.fen.trim().split(/\s+/).length !== 6)
       fail("Playable FEN needs all six fields");
     if (b.kind === "playable")
@@ -654,6 +675,14 @@ export function issues(c: Card, p: Project) {
       );
     const seen = new Set<string>();
     for (const m of b.marks) {
+      if (
+        m.token &&
+        (m.shape !== "square" ||
+          b.kind !== "teaching" ||
+          cells?.[(8 - Number(m.from[1])) * 8 + m.from.charCodeAt(0) - 97] !==
+            ".")
+      )
+        fail("Use tokens on empty teaching squares");
       const key = [m.from, m.to, m.shape, m.stage].join(":");
       if (seen.has(key)) fail("Duplicate annotation");
       seen.add(key);

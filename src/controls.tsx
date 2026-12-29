@@ -97,6 +97,13 @@ export function BoardTools({
     [role, color] = useState<(typeof roles)[number]>("focus"),
     [stage, show] = useState(0);
   function click(s: string) {
+    if (tool === "star" || tool === "candy")
+      return edit({
+        marks: [
+          ...b.marks,
+          { from: s, shape: "square", role: "candidate", token: tool, stage },
+        ],
+      });
     if (tool.length === 1) return edit({ fen: place(b, s, tool) });
     if (tool === "move" || tool === "arrow" || tool === "bent") {
       if (!start) return choose(s);
@@ -141,7 +148,11 @@ export function BoardTools({
           label="Mode"
           value={b.kind}
           options={["teaching", "playable"]}
-          edit={(v) => edit({ kind: v as Board["kind"] })}
+          edit={(v) => {
+            if (tool === "star" || tool === "candy") set("square");
+            choose("");
+            edit({ kind: v as Board["kind"], cutout: undefined });
+          }}
         />
         <Field
           label="Perspective"
@@ -167,6 +178,7 @@ export function BoardTools({
             "square",
             "arrow",
             "bent",
+            ...(b.kind === "teaching" ? ["star", "candy"] : []),
           ]}
           value={tool}
           edit={(t) => {
@@ -201,7 +213,20 @@ export function BoardTools({
         />
       </svg>
       <div className="row">
-        <button onClick={() => edit({ coordinates: !b.coordinates })}>
+        {b.kind === "teaching" && (
+          <button
+            onClick={() => {
+              choose("");
+              edit({ cutout: b.cutout ? undefined : 5, coordinates: false });
+            }}
+          >
+            {b.cutout ? "Show 8×8" : "Show 5×5 (a1–e5)"}
+          </button>
+        )}
+        <button
+          disabled={!!b.cutout}
+          onClick={() => edit({ coordinates: !b.coordinates })}
+        >
           Coordinates
         </button>
         <button onClick={() => edit({ fen: scene().fen, marks: [] })}>
@@ -213,7 +238,7 @@ export function BoardTools({
           key={i}
           onClick={() => edit({ marks: b.marks.filter((_, j) => i !== j) })}
         >
-          {m.from} {m.to} · {m.role} · {m.stage} ×
+          {m.from} {m.to} {m.token} · {m.role} · {m.stage} ×
         </button>
       ))}
     </div>

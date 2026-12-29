@@ -9,7 +9,7 @@ test("admin pairs both sides, filters and navigates within the deck", async ({
   const goal = page.getByLabel("Lernziel", { exact: true });
   const prev = page.getByRole("button", { name: "Zurück" });
   const next = page.getByRole("button", { name: "Weiter" });
-  await expect(count).toHaveText("1 von 440");
+  await expect(count).toHaveText("1 von 460");
   await expect(page.locator("figcaption")).toHaveText([
     "Vorderseite",
     "Rückseite",
@@ -32,7 +32,7 @@ test("admin pairs both sides, filters and navigates within the deck", async ({
   await expect(count).toHaveText("2 von 4");
   await deck.selectOption("mini-03");
   await expect(goal).toHaveValue("");
-  await expect(count).toHaveText("1 von 62");
+  await expect(count).toHaveText("1 von 82");
   await page.setViewportSize({ width: 390, height: 840 });
   const [a, b] = await faces.evaluateAll((nodes) =>
     nodes.map((n) => n.getBoundingClientRect()),
@@ -49,7 +49,7 @@ test("admin pairs both sides, filters and navigates within the deck", async ({
   await page.keyboard.press("ArrowRight");
   await page.keyboard.press("Escape");
   await expect(dialog).not.toBeVisible();
-  await expect(count).toHaveText("1 von 62");
+  await expect(count).toHaveText("1 von 82");
 });
 
 test("Deck 01 shows 32 exercises and a one-point imagination card", async ({
@@ -189,15 +189,15 @@ test("Deck 03 pairs pictures, movement diagrams and values without revealing the
   await page.getByLabel("Deck", { exact: true }).selectOption("mini-03");
   const next = page.getByRole("button", { name: "Weiter" });
   const faces = page.locator("button.proof-card");
-  await expect(page.locator(".review-pager b")).toHaveText("1 von 62");
+  await expect(page.locator(".review-pager b")).toHaveText("1 von 82");
   await page.evaluate(() => document.fonts.ready);
   const modes: string[] = [];
-  for (let n = 1; n <= 61; n++) {
+  for (let n = 1; n <= 81; n++) {
     await next.click();
     await expect(page.locator(".review-pair .warn")).toHaveCount(0);
     const front = faces.first(),
       back = faces.last();
-    if (n === 31)
+    if (n === 41)
       await expect(back.locator("[data-side=inspiration]")).toHaveCount(1);
     const panel = front.locator("[data-match]");
     if (await panel.count()) {
@@ -211,21 +211,34 @@ test("Deck 03 pairs pictures, movement diagrams and values without revealing the
       await expect(back).toHaveAccessibleDescription(/1[A-E], 2[A-E]/);
       if (mode === "footprints") {
         await expect(panel.locator("[data-print-square]")).toHaveCount(24);
-        await expect(front).toHaveAccessibleDescription(/Von c3 erreichbar/);
+        await expect(front).toHaveAccessibleDescription(/Von der Mitte erreichbar/);
         await expect(back).toContainText(/1B,\s*2C,\s*3A/);
       }
     }
-    if (n === 26)
+    if ([1, 10, 18, 27, 36, 48].includes(n)) {
+      for (const face of [front, back]) {
+        const board = face.locator("[data-cutout='5']");
+        await expect(
+          board.locator(":scope > g > rect[width='1'][height='1']"),
+        ).toHaveCount(25);
+        await expect(board.locator("text")).toHaveCount(0);
+      }
+    }
+    if (n === 20)
+      await expect(front.locator("[data-token=candy]")).toHaveCount(3);
+    if (n === 74)
+      await expect(front.locator("[data-token=star]")).toHaveCount(1);
+    if (n === 45)
       await expect(front).toHaveAccessibleDescription(/Pfeil d1 – c3/);
-    if (n >= 58)
+    if (n >= 78)
       await expect(front.locator("[data-print-hint]")).toHaveCount(0);
   }
   expect(modes).toEqual([
     "names",
     "directions",
-    "rules",
     "footprints",
     "values",
+    "rules",
     "rules",
   ]);
 });

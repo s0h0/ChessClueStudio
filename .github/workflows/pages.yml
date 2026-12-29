@@ -101,6 +101,17 @@ jobs:
           command -v pdfinfo >/dev/null || sudo apt-get install -y poppler-utils
           node scripts/check-proofs.mjs
 
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: reference-${{ matrix.browser }}
+          path: |
+            test-results/**/*-actual.png
+            test-results/**/*-expected.png
+            test-results/**/*-diff.png
+            test-results/**/axe.json
+          if-no-files-found: ignore
+
   rooms:
     needs: build
     if: '!needs.build.outputs.reuse'

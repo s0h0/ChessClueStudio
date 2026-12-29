@@ -12,9 +12,12 @@
     "e2e": "playwright test",
     "rooms": "tsx server/index.ts",
     "typecheck:rooms": "tsc --noEmit -p server/tsconfig.json",
-    "qa:didactics": "node scripts/check-didactics.mjs"
+    "qa:didactics": "node scripts/check-didactics.mjs",
+    "test:a11y": "playwright test reference.spec.ts --project=chromium",
+    "test:visual": "playwright test reference.spec.ts --project=chromium"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.1",
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.12",

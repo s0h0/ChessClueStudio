@@ -1,5 +1,7 @@
 # Release notes
 
+#51 · Automatisierte Prüfungen für mobile Ansichten, Barrierefreiheit und Bildabweichungen.
+
 [KDP-Kalkulation](docs/KDP.md) für zwei Schachhefte mit vier Ausstattungen, Tarifquellen und reproduzierbarer Vergleichstabelle.
 
 Studio öffnet beim Start die 209 öffentlichen Prototypkarten ohne Eingabe. Gespeicherte Projekte bleiben separat unter Workspace verfügbar. Lock schließt die Ansicht bis zum erneuten Öffnen oder Neuladen.

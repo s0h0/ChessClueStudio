@@ -122,3 +122,6 @@ Record version, date, user-visible changes, fixes, known limitations and verific
 
 ## WebRTC room recovery
 - Guests search for up to 90 seconds. A round trip checks the game channel before readiness. Foreground return accelerates recovery and silent seats trigger the existing pause. Reload older tabs before joining. Keep the host tab open.
+
+## Online-Räume · Betriebsüberwachung
+Geplanter Live-Test über den Einladungslink bis zur Revanche. Automatischer Vorfall nach zwei Fehlern und getrennte Reparaturprüfung. Die freiwillige Meldung echter Geräte bleibt ohne konfigurierten Dienst ausgeschaltet. Siehe [Betrieb](docs/MONITORING.md).

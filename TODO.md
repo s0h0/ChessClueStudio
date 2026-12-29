@@ -144,3 +144,7 @@ Card dimensions, manufacturer, artwork rights, authoritative dataset, print colo
 
 - [x] Check WebRTC reachability before readiness and recover silent channels on mobile return.
 - [ ] Verify carrier-to-carrier traversal and OS suspension on physical phones. No managed relay is configured by this change.
+
+## Betrieb der Online-Räume
+- [x] Synthetische Partie, Wiederholungsversuch, gemeinsamer Vorfall, freiwilliger Fehlerzähler und separate Reparaturaufgabe implementiert.
+- [ ] Cloudflare-Zugang, Datenschutzprüfung, Empfänger und Test auf zwei echten Mobilfunknetzen. Ersten echten Störungsfall bis zum Reparatur-PR nachverfolgen.

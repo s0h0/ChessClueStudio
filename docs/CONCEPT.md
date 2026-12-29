@@ -115,3 +115,7 @@ Auf beiden Geräten lässt sich das Raumprotokoll während des Beitritts öffnen
 ### Gruppengröße
 
 Alle sechs Raummodi unterstützen bis zu zwölf Personen einschließlich Spielleitung. Turnier startet ab drei, alle anderen Modi ab zwei. In großen Gruppen zeigt die Lobby die Anzahl der Bereiten. Auf dem Smartphone bleiben Brett und Aktionen erreichbar. Eine spätere Schulklasse mit 30 Plätzen ist als Testkonfiguration für einen zentral verwalteten Raum vorgesehen. Sie wird im öffentlichen Spiel nicht angeboten. Die Teilnahme bleibt ohne Konto.
+
+## Betrieb der Online-Räume
+
+Bisher prüfen wir Räume beim Build lokal. Ein geplanter Browserlauf soll auf Pages alle 15 Minuten zwei getrennte Gäste- und Gastgeberkontexte durch fünf Runden, erneuten Beitritt und Rangliste führen. Erst ein zweiter Fehlschlag erzeugt einen öffentlichen technischen Bericht. Ein Reparatur-Agent prüft den Fehler unabhängig und legt bei reproduzierbaren Programmfehlern einen getesteten Änderungsvorschlag vor. Keine Eingriffe in laufende Partien. Freiwillige Meldungen echter Geräte beschränken sich auf einen Fehlerzähler je Phase und Zeitfenster. Sie dürfen allein keine Codeänderung auslösen.

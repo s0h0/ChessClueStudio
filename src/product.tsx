@@ -1,6 +1,6 @@
 import { Shop } from "./Shop";
 import { CardText } from "./pool/CardText";
-import { Practice } from "./Practice";
+
 import guide from "./ChessClue-Spielanleitung.pdf?url";
 import { FeedbackSession, CardFeedback } from "./feedback";
 import { lazy, Suspense } from "react";
@@ -181,11 +181,8 @@ function Rules() {
   return (
     <article id="regeln">
       <small>Spielanleitung · Testfassung</small>
-      <h2>So spielt ihr ChessClue</h2>
-      <a className="cta" href={guide} download="ChessClue-Spielanleitung.pdf">
-        Anleitung herunterladen (PDF)
-      </a>
-      <Practice />
+      <h2>So spielt ihr ChessClue online</h2>
+      <Try />
 
       <h3>An einem Gerät</h3>
       <p>
@@ -220,47 +217,6 @@ function Rules() {
         dieselben Aufgaben und sieht am Ende beide Ergebnisse. Zum Üben gibt es{" "}
         <a href="#probieren">drei Probekarten mit Tipps</a>.
       </p>
-      <h3>Mit gedruckten Karten</h3>
-      <div className="steps">
-        {steps.map(([h, s], i) => (
-          <section key={h}>
-            <b>0{i + 1}</b>
-            <h3>{h}</h3>
-            <p>{s}</p>
-          </section>
-        ))}
-      </div>
-      <h3>Gemeinsam gegen das Punkteziel</h3>
-      <p>
-        Legt vorher ein Ziel fest. Versucht zum Beispiel zu viert in fünf Runden
-        40 Punkte zu sammeln. Jede richtige Antwort zählt für euch alle.
-        Erreicht ihr das Ziel bis zum Ende, gewinnt ihr gemeinsam.
-      </p>
-      <h3>Unterschiedliche Spielstärken</h3>
-      <p>
-        In der ausgeglichenen Variante sortiert ihr jedes Deck in fünf
-        Punktestapel. Jede Person löst in fünf Runden je eine Karte mit einem
-        bis fünf Punkten. Alle können 15 Punkte erreichen. Lasst Aktionen mit
-        Punktewirkung weg.
-      </p>
-      <h3>Aktionskarten dazumischen</h3>
-      <p>
-        Optional zieht jede Person zu Beginn jedes Fünf-Runden-Blocks eine
-        Aktion aus einem separaten Stapel. Sie ersetzt keine Frage. Reicht der
-        Stapel nicht für alle, lasst die Aktionen in diesem Block aus. Legt
-        benutzte Aktionen ab. Unbenutzte verfallen am Spielende.
-      </p>
-      {actions.map(([h, s]) => (
-        <details key={h}>
-          <summary>{h}</summary>
-          <p>{s}</p>
-        </details>
-      ))}
-      <h3>Allein üben</h3>
-      <p>
-        Verdecke die Rückseite, löse fünf Karten und prüfe dich selbst.
-        Wiederhole später die Aufgaben, bei denen du einen Tipp gebraucht hast.
-      </p>
       <a className="cta" href="#probieren">
         Aufgaben ausprobieren <ArrowRight />
       </a>
@@ -294,7 +250,64 @@ function Product({ route, embedded }: { route: string; embedded: boolean }) {
         ) : route === "#regeln" ? (
           <Rules />
         ) : route === "#kaufen" ? (
-          <Shop />
+          <Shop
+            rules={
+              <>
+                {" "}
+                <a
+                  className="cta"
+                  href={guide}
+                  download="ChessClue-Spielanleitung.pdf"
+                >
+                  Anleitung herunterladen (PDF)
+                </a>
+                <h3>Mit gedruckten Karten</h3>
+                <div className="steps">
+                  {steps.map(([h, s], i) => (
+                    <section key={h}>
+                      <b>0{i + 1}</b>
+                      <h3>{h}</h3>
+                      <p>{s}</p>
+                    </section>
+                  ))}
+                </div>
+                <h3>Gemeinsam gegen das Punkteziel</h3>
+                <p>
+                  Legt vorher ein Ziel fest. Versucht zum Beispiel zu viert in
+                  fünf Runden 40 Punkte zu sammeln. Jede richtige Antwort zählt
+                  für euch alle. Erreicht ihr das Ziel bis zum Ende, gewinnt ihr
+                  gemeinsam.
+                </p>
+                <h3>Unterschiedliche Spielstärken</h3>
+                <p>
+                  In der ausgeglichenen Variante sortiert ihr jedes Deck in fünf
+                  Punktestapel. Jede Person löst in fünf Runden je eine Karte
+                  mit einem bis fünf Punkten. Alle können 15 Punkte erreichen.
+                  Lasst Aktionen mit Punktewirkung weg.
+                </p>
+                <h3>Aktionskarten dazumischen</h3>
+                <p>
+                  Optional zieht jede Person zu Beginn jedes Fünf-Runden-Blocks
+                  eine Aktion aus einem separaten Stapel. Sie ersetzt keine
+                  Frage. Reicht der Stapel nicht für alle, lasst die Aktionen in
+                  diesem Block aus. Legt benutzte Aktionen ab. Unbenutzte
+                  verfallen am Spielende.
+                </p>
+                {actions.map(([h, s]) => (
+                  <details key={h}>
+                    <summary>{h}</summary>
+                    <p>{s}</p>
+                  </details>
+                ))}
+                <h3>Allein üben</h3>
+                <p>
+                  Verdecke die Rückseite, löse fünf Karten und prüfe dich
+                  selbst. Wiederhole später die Aufgaben, bei denen du einen
+                  Tipp gebraucht hast.
+                </p>
+              </>
+            }
+          />
         ) : (
           <Arena
             key={route}

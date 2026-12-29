@@ -3,6 +3,9 @@
 #35 · [Navigation und Lernübersicht](docs/reviews/navigation.md). Referenzfreigabe offen.
 
 #51 · [Referenzprüfung](docs/reviews/reference.md) mit 40 Ansichten. Bildfreigabe im PR offen.
+Pages · Trainerprüfung separat dokumentieren. Automatische Inhaltsprüfung und Rollback bleiben erforderlich.
+
+[Suite #23 · Umsetzung und Prüfstand](docs/reviews/suite-23.md) · #35–55 und #57–63. Die sechs Produkte aus #43 ersetzen die frühere Demoauswahl. Trainerprüfung, Betriebsfreigabe und unabhängige Nutzertests bleiben offen.
 
 [KDP-Vergleich #33](docs/KDP.md) · Vier Varianten kalkuliert. Offen bleiben Probedrucke, Kopierrechte und Nachfrage bei Familien und Schulen.
 

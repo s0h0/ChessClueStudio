@@ -51,8 +51,9 @@ it("only shows correct tokens at reveal across every pool format in DE and EN", 
       const result = show(example(e));
       expect(result).toContain('data-result="right"');
       expect(result).toContain("answer-token right");
-      if (format === "identify" || format === "locate")
-        expect(result).toContain("card-term right");
+      expect(result.match(/<h2[^>]*>(.*?)<\/h2>/)?.[1]).not.toContain(
+        "card-term right",
+      );
       if (format === "fact") expect(result).toContain(label(example(e), lang));
     }
   }
@@ -74,8 +75,30 @@ it("distinguishes mistakes, missing answers and shared solutions", () => {
   }
   const task = pool.find((e) => e.format === "locate")!;
   const wrong = example(task) === "a1" ? "h8" : "a1";
-  expect(show("locate", wrong)).toContain('class="answer-token wrong">' + wrong);
+  expect(show("locate", wrong)).toContain(
+    'class="answer-token wrong">' + wrong,
+  );
   expect(show("locate", "")).not.toContain("answer-token wrong");
   expect(show("team", "a1")).toContain('data-result="team"');
   expect(show("team", "a1")).not.toContain("answer-token wrong");
+});
+import { splitCopy } from "../src/pool/CardText";
+it("keeps embedded tips out of the question and marks exact phrases", () => {
+  expect(
+    splitCopy(
+      "Who starts a game of chess with the first move?  ##T Think about the two colors of the chess pieces. ##xT",
+    ),
+  ).toEqual({
+    question: "Who starts a game of chess with the first move?",
+    hint: "Think about the two colors of the chess pieces.",
+  });
+  const html = renderToStaticMarkup(
+    <CardText
+      text="<b>white king</b> and white kingside"
+      answers={["white king"]}
+    />,
+  );
+  expect(html).toBe(
+    '<span class="card-term right">white king</span> and white kingside',
+  );
 });

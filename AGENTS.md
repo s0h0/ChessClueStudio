@@ -1,5 +1,13 @@
 # Agent instructions
 
+## Fast verification by default
+
+- During development, run a very fast check such as `git diff --check` and only the new or changed tests. For documentation-only edits, check the diff and relevant links.
+- Select individual Vitest files with `npx vitest run tests/adventures.test.ts` or narrow further with `-t`. The current `npm test` script already selects the entire tests directory, so appending a filename can still run everything.
+- For a changed browser flow, run its exact Playwright test with one browser, for example `npx playwright test e2e/release.spec.ts --project=chromium -g "incorrect checkpoint"`. Re-run only the affected cases after fixes. Reviewers follow the same rule.
+- Keep routine feedback to seconds. Avoid full builds, full test suites, repeated cross-browser runs and unrelated checks during iteration. Run a broader local check only when specifically requested or needed to diagnose a concrete issue that a focused check cannot resolve. Leave comprehensive verification to release CI.
+- Preserve the required didactic audit on content changes and keep publication gates separate. State what was actually checked and what remains unverified.
+
 - Read docs/CONCEPT.md, TODO.md and RELEASE_NOTES.md before changes.
 - Current scope: Card Studio only. Preserve future roadmap; do not implement later phases without approval.
 - Never modify the original ChessClueCards repository or publish plaintext quiz data, secrets or unlicensed assets. Use synthetic fixtures. Encrypt private payloads with authenticated encryption and local passphrase handling.
@@ -37,7 +45,7 @@
 - Update backlog, relevant documentation, release notes for user-visible changes, and Journey/progress status. Distinguish technical implementation, test evidence, independent AI review, human approval and deployment. Use a feature branch and pull request for substantive changes unless the owner explicitly requests another workflow.
 
 ## Authorized Academy preview
-The owner authorized Learning Academy, Train and shared deterministic QA alongside the existing approved web matches. This supersedes the older phase limit only for these features. Maintain the M01–M08 taxonomy, preserve v2 compatibility and isolate local progress from Studio. Run npm run qa:didactics, npm test, npm run build and the relevant browser checks. Inspect changed fingerprints, review order and downstream scope. Never auto-accept baseline updates. Version material learning changes and policy changes separately. See docs/ARCHITECTURE.md ADR 001. Trainer, learner and owner review and production authorization remain distinct gates.
+The owner authorized Learning Academy, Train and shared deterministic QA alongside the existing approved web matches. This supersedes the older phase limit only for these features. Maintain the M01–M08 taxonomy, preserve v2 compatibility and isolate local progress from Studio. Run `npm run qa:didactics` for relevant changes and follow the fast verification guidance above. Inspect changed fingerprints, review order and downstream scope. Never auto-accept baseline updates. Version material learning changes and policy changes separately. See docs/ARCHITECTURE.md ADR 001. Trainer, learner and owner review and production authorization remain distinct gates.
 
 ## Pages release preference
 

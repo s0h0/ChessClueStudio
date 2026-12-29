@@ -1,5 +1,5 @@
 {
   "extends": "../tsconfig.json",
   "compilerOptions": { "types": ["node"], "skipLibCheck": true },
-  "include": ["index.ts"]
+  "include": ["index.ts","commerce/*.ts"]
 }

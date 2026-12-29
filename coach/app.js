@@ -131,12 +131,13 @@ function setup() {
   input.value = "";
   $("#session").hidden = $("#reset").hidden = true;
   $("#profiles").hidden = $("#setup").hidden = false;
+  $("#paused").hidden = true;
   $("#level").value = "1";
   mode.onchange();
-  $("#slot").hidden = !data.active;
+  $("#slot").hidden = location.hash === "#analyse" || !data.active;
   $("#resume").hidden = !data.active || !current(data.active);
   dash.render();
-  $(location.hash === "#analyse" ? "#diagnostic" : "#start").focus();
+  $(location.hash === "#analyse" ? "h1" : "#start").focus();
 }
 function fresh(options, player, game, task = null) {
   return {
@@ -271,31 +272,22 @@ function goal() {
     : "Bringe deinen König in Sicherheit.";
 }
 $("#start").onclick = () => {
-  if (!data.active || confirm("Das neue Training ersetzt deine gespeicherte Partie. Starten?"))
+  if (
+    !data.active ||
+    confirm("Das neue Training ersetzt deine gespeicherte Partie. Starten?")
+  )
     start();
 };
 $("#diagnostic").onclick = () => {
-  if (
-    data.active &&
-    !confirm(
-      "Die neue Analysepartie ersetzt deine gespeicherte Partie. Starten?",
-    )
-  )
-    return;
   const o = configure({
     ...options(),
+    ...defaults,
     mode: "guided",
     topic: "mixed",
+    level: "1",
     length: "10",
   });
-  const side = $("#side").value;
-  start(
-    fresh(
-      o,
-      side === "random" ? (Math.random() < 0.5 ? "w" : "b") : side,
-      new Chess(),
-    ),
-  );
+  start(fresh(o, "w", new Chess()));
 };
 function showReports(event) {
   if (state) setup();
@@ -956,7 +948,10 @@ $("#finish").onclick = () => {
   if (!state.task && progressFor(state).pause) {
     save(state);
     setup();
-    $("#resume").focus();
+    if (location.hash === "#analyse") {
+      $("#paused").hidden = false;
+      $("#paused").focus();
+    } else $("#resume").focus();
     return;
   }
   finish(false, end(state.game) || (state.task ? "" : "Partie abgeschlossen."));
@@ -1165,13 +1160,8 @@ window.addEventListener("pagehide", () => {
 if (location.hash === "#analyse") {
   document.body.classList.add("analysis-page");
   $("h1").textContent = "Analysepartie";
-  $("#setup > .settings").append($("#side").closest("label"));
   $("#training").open = true;
-  $("#newAnalysis").onclick = (event) => {
-    event.preventDefault();
-    $("#diagnostic").focus();
-    $(".quick").scrollIntoView();
-  };
+  $("h1").tabIndex = -1;
 }
 initialize()
   .then(() => {

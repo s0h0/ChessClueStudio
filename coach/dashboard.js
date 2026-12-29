@@ -1,5 +1,5 @@
 import { renderGame, showTrend } from "./cockpit.js";
-import { ownMoves, renderOverview, suggestions } from "./report.js";
+import { ownMoves, renderOverview, suggestions, takeaways } from "./report.js";
 import { coachXp } from "../src/learning/coachXp.ts";
 import {
   data,
@@ -225,22 +225,37 @@ export function dashboard({
         return el;
       }),
     );
+    const [strength, focus] = takeaways(data.summary, title);
+    $("strength").textContent = strength;
+    $("practiceFocus").textContent = focus;
     $("profile").replaceChildren();
-    for (const s of suggestions(data.summary)) {
-      const { add } = panel(
-        $("profile"),
-        title(s.kind) + " · " + s.advice,
-        s.tip ??
-          s.total +
-            (s.total === 1 ? " Chance · " : " Chancen · ") +
-            s.independent +
-            " selbstständig · " +
-            s.assisted +
-            " mit Hilfe · " +
-            s.misses +
-            " verpasst",
-      );
-      add("Üben · " + title(s.kind), () => exercise(s.kind, "1"));
+    $("morePractice").replaceChildren();
+    const topics = suggestions(data.summary);
+    $("moreTopics").hidden = topics.length <= 3;
+    for (const [i, s] of topics.entries()) {
+      const row = document.createElement("li");
+      const button = document.createElement("button");
+      const label = document.createElement("b");
+      const detail = document.createElement("span");
+      const action = document.createElement("strong");
+      label.textContent = title(s.kind);
+      detail.textContent = s.tip ?? s.advice;
+      if (!s.tip) {
+        const counts = document.createElement("small");
+        counts.textContent =
+          s.independent +
+          " selbstständig · " +
+          s.assisted +
+          " mit Hilfe · " +
+          s.misses +
+          " verpasst";
+        detail.append(counts);
+      }
+      action.textContent = "Start →";
+      button.append(label, detail, action);
+      button.onclick = () => exercise(s.kind, "1");
+      row.append(button);
+      $(i < 3 ? "profile" : "morePractice").append(row);
     }
     renderOverview(data);
     showTrend(data, choose);

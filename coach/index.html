@@ -74,11 +74,15 @@
           >
         </div>
       </div>
-      <p class="reward">
+      <p id="paused" tabindex="-1" hidden>
+        Partie pausiert. Im
+        <a href="../#coach" target="_top">KI-Coach</a> kannst du weiterspielen.
+      </p>
+      <p class="reward coach-only">
         <strong id="xp"></strong> · 5 XP für jede neue Aufgabe, die du ohne
         Hilfe löst.
       </p>
-      <div class="settings">
+      <div class="settings coach-only">
         <label
           >Modus<select id="mode">
             <option value="guided">Spielen &amp; lernen</option>
@@ -106,7 +110,7 @@
           </select></label
         ><strong id="custom" hidden>Individuell</strong>
       </div>
-      <details>
+      <details class="coach-only">
         <summary>Weitere Optionen</summary>
         <div class="settings">
           <label
@@ -245,7 +249,7 @@
           </p>
         </div>
       </details>
-      <div class="actions">
+      <div class="actions coach-only">
         <button id="resume" hidden>Fortsetzen</button
         ><button id="retry" hidden>Fällige Aufgaben</button>
       </div>
@@ -267,11 +271,23 @@
               ></progress
               ><span id="rankNext"></span>
             </div>
-            <a id="newAnalysis" href="../#analysepartie" target="_top"
-              ><img src="../src/assets/analysis-board.svg" alt="" />Weitere
-              Analysepartie →</a
-            >
           </div>
+          <div class="takeaways">
+            <div>
+              <b>Was schon klappt</b>
+              <p id="strength"></p>
+            </div>
+            <div>
+              <b>Was du üben kannst</b>
+              <p id="practiceFocus"></p>
+            </div>
+          </div>
+          <h3 id="recommend">Deine nächsten Übungen</h3>
+          <ol id="profile" aria-labelledby="recommend"></ol>
+          <details id="moreTopics" hidden>
+            <summary>Weitere Themen</summary>
+            <ol id="morePractice" start="4"></ol>
+          </details>
           <p id="scope"></p>
           <div class="metrics">
             <div>
@@ -329,8 +345,6 @@
             </div>
             <div id="trend" hidden></div>
           </div>
-          <h3 id="recommend">Deine nächsten Übungen</h3>
-          <div id="profile"></div>
         </section>
         <section class="single-report" aria-labelledby="gameHeading">
           <small>ZUG FÜR ZUG</small>

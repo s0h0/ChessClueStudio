@@ -177,6 +177,8 @@ test("Coach profiles, opening warning, analysis and queued practice", async ({
   await expect(page.locator("#count-moves")).toHaveText("2");
   await expect(page.locator("#breakdown")).toBeVisible();
   await expect(page.locator("#recommend")).toBeVisible();
+  await expect(page.locator("#practiceFocus")).toContainText("verpasst");
+  await expect(page.locator("#strength")).toContainText("noch keine");
   for (const width of [360, 1040]) {
     await page.setViewportSize({ width, height: 820 });
     const metric = page.locator("#count-moves");
@@ -198,7 +200,7 @@ test("Coach profiles, opening warning, analysis and queued practice", async ({
   }
   await page.setViewportSize({ width: 360, height: 740 });
   await expect(page.locator("#count-average")).toHaveText("2");
-  await expect(page.locator("#profile article")).toHaveCount(3);
+  await expect(page.locator("#profile li")).toHaveCount(3);
   await page.goto("./#learn");
   await expect(page.locator('.learning-rounds [href="#coach/berichte"]')).toContainText("1");
   await expect(page.locator(".analysis-invite")).toHaveCount(0);
@@ -207,7 +209,12 @@ test("Coach profiles, opening warning, analysis and queued practice", async ({
   await page.click("#finish");
   page.once("dialog", (dialog) => dialog.dismiss());
   await page.locator("#profile button").first().click();
-  await expect(page.locator("#resume")).toBeVisible();
+  await expect(page.locator("#resume")).toBeHidden();
+  await expect(page.locator("#paused")).toBeVisible();
+  await page.click("#diagnostic");
+  await expect(page.locator("#goal")).toContainText("0 / 10");
+  await page.click("#finish");
+  await expect(page.locator("#count-games")).toHaveText("1");
   const id = await page.locator("#learner").inputValue();
   page.once("dialog", (d) => d.accept("Mia"));
   await page.click("#profiles > summary");
@@ -221,6 +228,9 @@ test("Coach profiles, opening warning, analysis and queued practice", async ({
   await page.selectOption("#learner", id);
   await expect(page.locator("#latest")).toContainText("Matt abwehren");
   page.once("dialog", (dialog) => dialog.accept());
+  await expect(page.locator("#retry")).toBeHidden();
+  await page.goto("./coach/");
+  await page.reload();
   await page.click("#retry");
   await expect(page.locator("#goal")).toContainText("Matt");
 });
@@ -257,7 +267,9 @@ test("Coach analysis shortcut, reports and challenge XP", async ({ page }) => {
   await expect(el("reportHeading")).toBeVisible();
   await expect(el("latest")).toContainText("Noch keine");
   await expect(el("rankTitle")).toHaveText("Brettentdecker");
-  await el("newAnalysis").click();
+  await expect(el("newAnalysis")).toHaveCount(0);
+  await expect(el("strength")).toContainText("zu wenige");
+  await page.goto("./#analysepartie");
   await expect(page).toHaveURL(/#analysepartie$/);
   await el("diagnostic").click();
   await expect(el("goal")).toContainText("0 / 10");
@@ -296,7 +308,8 @@ test("Dashboard from learning and toolbar XP", async ({ page }, info) => {
   const el = (id: string) => frame.locator("#" + id);
   await expect(el("count-games")).toHaveText("0");
   await expect(el("mode")).toBeHidden();
-  await expect(el("side")).toBeVisible();
+  for (const id of ["side","level","preset","xp","resume","retry","slot"])
+    await expect(el(id)).toBeHidden();
   expect(
     await frame.locator("body").evaluate((b) => b.scrollWidth),
   ).toBeLessThanOrEqual(320);

@@ -18,3 +18,5 @@ Acht gezielte Chromium-Fälle bestanden nach Integration der Navigation aus #35.
 Vier unabhängige KI-Prüfungen für Didaktik, Architektur, Bedienbarkeit und Sicherheit fanden nach der Integration keine blockierenden Probleme. Der anfängliche Konflikt mit der neuen Navigation ist behoben. Der Direktlink und die Startkarte verwenden dieselbe Fortsetzungslogik. Erledigte Abenteuer und aktuelle Position sind getrennt beschriftet. Die ausführliche Missionsliste bleibt unterhalb des Trainings für die Einzelauswahl verfügbar.
 
 Der technische Vergleich änderte nur den Logik-Fingerabdruck für Welcome, Academy und die Routenwahl. Lerninhalte, Bewertung und Freischaltregeln blieben unverändert. Die visuelle Freigabe nach [#51](reference.md) und die Veröffentlichung sind separat zu prüfen.
+
+Der Vergleich mit den bisherigen Ansichten zeigte bei allen 16 betroffenen Kombinationen erwartete Bildabweichungen. Die Prüfung mit axe meldete außerdem einen Unterschied zwischen der sichtbaren und der vorgelesenen Beschriftung der aktiven Station. Sie nutzt jetzt ihren sichtbaren Text als Namen. Die gezielte Wiederholungsprüfung einschließlich dieser axe-Regel bestand.

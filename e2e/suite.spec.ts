@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
 test("Public Suite, collapsed management, illustrated practice and PDF", async ({
   page,
 }) => {
@@ -63,6 +64,13 @@ test("Suite and Lernen share the current lesson and all three actions", async ({
   await expect(map.locator("[aria-current=step]")).toContainText(
     "Das Brett erkunden",
   );
+  await expect(map.locator("[aria-current=step]")).toHaveAccessibleName(
+    /1\s*Das Brett erkunden/,
+  );
+  const audit = await new AxeBuilder({ page })
+    .withRules(["label-content-name-mismatch"])
+    .analyze();
+  expect(audit.violations).toEqual([]);
   await page.getByText("Freies Quiz", { exact: true }).click();
   await page
     .locator(".pool-panel")

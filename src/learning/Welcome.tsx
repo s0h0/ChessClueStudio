@@ -200,9 +200,7 @@ export function Welcome({
               done = i < current;
             const label = done
               ? t("Geschafft", "Complete")
-              : locked
-                ? t("Gesperrt", "Locked")
-                : t("Hier bist du", "You are here");
+              : t("Gesperrt", "Locked");
             return (
               <li
                 key={de}
@@ -211,7 +209,11 @@ export function Welcome({
                 <button
                   disabled={locked}
                   aria-current={i === current ? "step" : undefined}
-                  aria-label={i + 1 + ". " + t(de, en) + " · " + label}
+                  aria-label={
+                    i === current
+                      ? undefined
+                      : i + 1 + ". " + t(de, en) + " · " + label
+                  }
                   onClick={() => enter(i)}
                 >
                   <span>

@@ -2,6 +2,11 @@ import { pool } from "../src/pool/catalogue.ts";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 const url = process.env.ROOM_URL || "http://127.0.0.1:4177/spiel/";
+import { writeFileSync } from "node:fs";
+function phase(name) {
+  if (process.env.MONITOR_PHASE) writeFileSync(process.env.MONITOR_PHASE, name);
+}
+phase("browser");
 const browser = await chromium.launch();
 const pages = [];
 const mode = process.env.MODE || "Klassisch";
@@ -23,7 +28,7 @@ async function mobile() {
     });
   pages.push(p);
   p.on("pageerror", (e) => errors.push(e.message));
-  p.setDefaultTimeout(14000);
+  p.setDefaultTimeout(process.env.MONITOR_PHASE ? 52000 : 14000);
   return p;
 }
 async function fits(p) {
@@ -53,7 +58,9 @@ try {
       (await host.locator(".match").count()) ? "during round" : "before join",
     );
   }
+  phase("load");
   await host.goto(url + "#spielen");
+  phase("create");
   if (process.env.DIRECT) {
     await btn(host, "Online-Duell erstellen").click();
     await host.locator(".roster .self").waitFor();
@@ -80,6 +87,7 @@ try {
   await fits(host);
   if (process.env.DIRECT && process.env.DUEL_DELAY)
     await host.waitForTimeout(Number(process.env.DUEL_DELAY));
+  phase("join");
   const guest = await mobile();
   if (process.env.DROP)
     await guest.addInitScript(() => {
@@ -91,11 +99,16 @@ try {
         }
       };
     });
-  await guest.goto(url + "#spielen/raum");
-  const input = guest.getByLabel("Raumcode");
-  await input.fill(host.url());
-  assert.equal(await input.inputValue(), code);
-  await input.fill(code.toLowerCase());
+  if (process.env.MONITOR_PHASE) {
+    await guest.goto(host.url());
+    assert.equal(await guest.getByLabel("Raumcode").inputValue(), code);
+  } else {
+    await guest.goto(url + "#spielen/raum");
+    const input = guest.getByLabel("Raumcode");
+    await input.fill(host.url());
+    assert.equal(await input.inputValue(), code);
+    await input.fill(code.toLowerCase());
+  }
   await guest.getByLabel("Dein Spielname").fill("Löwe!");
   assert.ok(await btn(guest, "Raum beitreten").isDisabled());
   await guest.getByLabel("Dein Spielname").fill("Löwe 7");
@@ -124,11 +137,14 @@ try {
       .nth(pages.length - 1)
       .waitFor();
     await fits(p);
+    phase("ready");
     await btn(p, "Ich bin bereit").click();
   }
+  phase("start");
   await btn(host, "Spiel starten").click();
   for (let i = 0; i < 5; i++) {
     for (const p of pages) {
+      phase("round");
       const id = await p.locator(".match [data-id]").getAttribute("data-id");
       const question = pool.find((e) => e.family === id);
       const wrong =
@@ -178,6 +194,7 @@ try {
           await host.locator(".match").getByText("Antwort gesendet").waitFor();
         }
         if (!i && process.env.RELOAD) {
+          phase("reconnect");
           await guest.reload();
           await guest.locator(".match").waitFor();
         }
@@ -194,6 +211,7 @@ try {
     if (mode === "Überleben" && i === 2) break;
   }
   for (const p of pages) {
+    phase("ranking");
     await p.locator(".results").waitFor();
     const rows = p
       .getByRole("table", { name: "Rangliste" })
@@ -209,6 +227,7 @@ try {
     await fits(p);
     await btn(p, "Revanche").click();
   }
+  phase("rematch");
   for (const p of pages) await p.locator(".match").waitFor();
   if (process.env.RELAY_ONLY)
     for (const p of pages)
@@ -216,14 +235,15 @@ try {
   assert.deepEqual(errors, []);
   console.log(mode, "OK", pages.length);
 } finally {
-  for (const p of pages)
-    console.log(
-      (
-        await p
-          .locator("#spielen")
-          .innerText()
-          .catch(() => "")
-      ).slice(0, 240),
-    );
+  if (!process.env.MONITOR_PHASE)
+    for (const p of pages)
+      console.log(
+        (
+          await p
+            .locator("#spielen")
+            .innerText()
+            .catch(() => "")
+        ).slice(0, 240),
+      );
   await browser.close();
 }

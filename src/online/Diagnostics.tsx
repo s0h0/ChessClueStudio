@@ -1,3 +1,4 @@
+import { endpoint, allowReports, reportsEnabled } from "./report";
 import {
   type ReactNode,
   useEffect,
@@ -148,6 +149,26 @@ function Log() {
         Nur in diesem Tab. Vor dem Neuladen speichern. Keine Spielnamen,
         Raumcodes, IP-Adressen oder Antworten.
       </p>
+      {endpoint && (
+        <div>
+          <label>
+            <input
+              type="checkbox"
+              aria-describedby="report-note"
+              defaultChecked={reportsEnabled()}
+              onChange={(e) => allowReports(e.currentTarget.checked)}
+            />
+            Verbindungsfehler automatisch melden
+          </label>
+          <p id="report-note" className="fine">
+            Freiwillig, bis zum Neuladen. Frag zuerst einen Erwachsenen. An{" "}
+            {new URL(endpoint).hostname} geht nur der Schritt (Erstellen,
+            Beitreten oder Wiederverbinden). Der Dienst sieht dabei technisch
+            deine IP-Adresse. Das Protokoll bleibt hier. Häkchen entfernen zum
+            Ausschalten.
+          </p>
+        </div>
+      )}
       <textarea
         ref={ref}
         readOnly

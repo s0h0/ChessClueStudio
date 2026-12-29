@@ -148,3 +148,7 @@ Card dimensions, manufacturer, artwork rights, authoritative dataset, print colo
 ## Local card recall
 - [x] Add adaptive practice, a no-points retry queue, solo variants and a bilingual training overview.
 - [ ] Validate spacing and transfer with learners. Revisit concurrent writes if supporting simultaneous training tabs or multiple learner profiles.
+
+## Betrieb der Online-Räume
+- [x] Synthetische Partie, Wiederholungsversuch, gemeinsamer Vorfall, freiwilliger Fehlerzähler und separate Reparaturaufgabe implementiert.
+- [ ] Cloudflare-Zugang, Datenschutzprüfung, Empfänger und Test auf zwei echten Mobilfunknetzen. Ersten echten Störungsfall bis zum Reparatur-PR nachverfolgen.

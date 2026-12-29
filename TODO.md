@@ -19,6 +19,11 @@
 - [x] Add an illustrated analysis-game entry after Lernen and on the learning home, report metrics and live toolbar XP. [Evidence](docs/reviews/studio-coach.md)
 - [ ] Check the chart legend, wording and recommended practice with children and trainers.
 
+## Deck 03 · Zugregeln
+
+- [x] Alle 60 Aufgaben in Spielreihenfolge durchgehen. Sechs Einstiege, Gegenbeispiele und die Abfolge gemischter Aufgaben absichern. [Review](docs/reviews/deck-03.md)
+- [ ] Mit Kindern nach einer Pause je Figur eine unbekannte Stellung ausprobieren. Können sie selbst ziehen und einen verbotenen Zug begründen? Trainerprüfung und Papierprobe stehen aus.
+
 ## Vocabulary in Decks 01–10
 
 - [x] Review all 420 tasks in play order, explain terms before use, and align A6 instructions and proofs. [Review](docs/reviews/begriffe-01-10.md)

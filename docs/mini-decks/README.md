@@ -94,6 +94,8 @@ Vorkenntnisse · Figuren erkennen und Felder finden　/　Material · Brett, Fig
 
 Spielt die Übungen beim ersten Mal der Reihe nach. Wer noch keine Feldnamen kennt, darf auf die Felder zeigen. Für die Tauschaufgabe mit Dame und Turm könnt ihr neun Plättchen hinlegen und fünf wegnehmen.
 
+Jede Figur beginnt mit einem blau umrandeten Ziel. Lies die Zugregel vor und lass das Kind entscheiden, ob die Figur dorthin ziehen darf. Lass es den Weg mit dem Finger zeigen. Bei der ersten Karte steht auf d6 ein weißer Bauer. Nimm ihn nach der Auflösung weg und frage noch einmal, ob der Turm jetzt nach d8 kommt. Lass das Kind erklären, was sich geändert hat.
+
 Die vier Testkarten vergleichen Turm und Läufer sowie Springer und König, fragen nach Bauernschlag und Doppelschritt und prüfen den blockierten Weg der Dame. Für einen Treffer müssen alle Teile einer Karte stimmen. Haltet fest, wobei ihr noch Hilfe gebraucht habt.
 
 - Der Turm fährt gerade

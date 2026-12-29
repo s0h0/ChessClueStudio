@@ -5422,8 +5422,8 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
       <string key="module">M03</string>
       <string key="objective">Der Turm fährt gerade</string>
       <string key="prerequisites"></string>
-      <number key="difficulty">2</number>
-      <string key="stage">P2</string>
+      <number key="difficulty">1</number>
+      <string key="stage">P1</string>
       <array key="editions">
         <map>
           <string key="deck">mini-03</string>
@@ -5433,17 +5433,17 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Zieh den Turm gerade nach oben bis zum Rand. Wo landet er?</string>
+        <string key="de">Der Turm zieht immer gerade. Kommt er aufs blau umrandete Feld?</string>
       </map>
       <map key="answer">
-        <string key="de">Der Turm landet auf [correct|d8].</string>
+        <string key="de">[correct|Nein], der Bauer steht im Weg.</string>
       </map>
       <map key="explanation">
-        <string key="de">Er bleibt auf der d-Linie. Nur die Zahl ändert sich.</string>
+        <string key="de">Der Turm kann nicht über andere Figuren springen. Vor dem eigenen Bauern kommt er höchstens bis d5.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Ein Zug führt vom Startfeld zum Ziel. Lies unten den Buchstaben und links die Zahl ab.</string>
+          <string key="de">Er zieht nach oben, unten, links oder rechts. Nur über freie Felder. Fahr den Weg mit dem Finger nach.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -5451,7 +5451,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
       </array>
       <array key="front">
         <map>
-          <string key="fen">8/8/8/8/8/3R4/8/8 w - - 0 1</string>
+          <string key="fen">8/8/3P4/8/8/3R4/8/8 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
@@ -5461,14 +5461,14 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
               <number key="stage">0</number>
               <string key="shape">square</string>
               <string key="role">focus</string>
-              <string key="from">d3</string>
+              <string key="from">d8</string>
             </map>
           </array>
         </map>
       </array>
       <array key="back">
         <map>
-          <string key="fen">3R4/8/8/8/8/8/8/8 w - - 0 1</string>
+          <string key="fen">8/8/3P4/3R4/8/8/8/8 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
@@ -5484,19 +5484,25 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
               <number key="stage">0</number>
               <string key="role">solution</string>
               <string key="shape">arrow</string>
-              <string key="to">d8</string>
+              <string key="to">d5</string>
               <string key="from">d3</string>
             </map>
             <map>
               <number key="stage">0</number>
               <string key="shape">square</string>
               <string key="role">correct</string>
-              <string key="from">d8</string>
+              <string key="from">d5</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">incorrect</string>
+              <string key="from">d6</string>
             </map>
           </array>
         </map>
       </array>
-      <string key="source">ChessClue · M03 · Spur</string>
+      <string key="source">ChessClue · M03 · Entscheide</string>
       <string key="asOf"></string>
       <string key="move"></string>
       <array key="checks">
@@ -5521,17 +5527,17 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Welches gelb umrandete Feld erreicht der Turm in einem Zug?</string>
+        <string key="de">Jetzt ist der Weg frei. Welches gelbe Feld erreicht der Turm in einem Zug?</string>
       </map>
       <map key="answer">
         <string key="de">Er kann nach [correct|g4] ziehen.</string>
       </map>
       <map key="explanation">
-        <string key="de">Der Turm bleibt in der vierten Reihe. Für f7 müsste er schräg ziehen.</string>
+        <string key="de">Auf der vierten Reihe darf er bis h4 ziehen oder vorher anhalten. Nach f7 müsste er schräg ziehen.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Der Turm darf gerade nach oben, unten, links oder rechts ziehen.</string>
+          <string key="de">Ein Zug führt vom Startfeld zum Ziel. Bleib auf derselben Reihe oder Linie. Du darfst auch früher anhalten.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -5621,13 +5627,13 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Schafft es der Turm in einem Zug von a1 nach d4?</string>
+        <string key="de">Kann der Turm in einem Zug von a1 nach d4 ziehen?</string>
       </map>
       <map key="answer">
-        <string key="de">Er braucht [correct|zwei Züge].</string>
+        <string key="de">[correct|Nein], er braucht zwei Züge.</string>
       </map>
       <map key="explanation">
-        <string key="de">Zieh zum Beispiel erst nach a4 und dann nach d4.</string>
+        <string key="de">Zieh erst nach a4 und dann nach d4. Du kannst auch über d1 gehen.</string>
       </map>
       <array key="hints">
         <map>
@@ -5712,7 +5718,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
       <string key="objective">Der Turm fährt gerade</string>
       <string key="prerequisites"></string>
       <number key="difficulty">2</number>
-      <string key="stage">P2</string>
+      <string key="stage">P3</string>
       <array key="editions">
         <map>
           <string key="deck">mini-03</string>
@@ -5722,13 +5728,13 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Zeig alle Richtungen, in die der Turm ziehen kann. Wie viele sind es?</string>
+        <string key="de">Zeig alle Richtungen, in die der Turm von hier aus ziehen kann. Wie viele sind es?</string>
       </map>
       <map key="answer">
         <string key="de">Es sind [correct|vier Richtungen].</string>
       </map>
       <map key="explanation">
-        <string key="de">Er kann nach oben, unten, links und rechts ziehen.</string>
+        <string key="de">Nach oben, unten, links und rechts. Auf jedem freien Feld unterwegs darf der Turm anhalten.</string>
       </map>
       <array key="hints">
       </array>
@@ -5916,8 +5922,8 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
       <string key="module">M03</string>
       <string key="objective">Der Läufer zieht schräg</string>
       <string key="prerequisites"></string>
-      <number key="difficulty">2</number>
-      <string key="stage">P2</string>
+      <number key="difficulty">1</number>
+      <string key="stage">P1</string>
       <array key="editions">
         <map>
           <string key="deck">mini-03</string>
@@ -5927,17 +5933,17 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Zieh den Läufer schräg nach rechts oben bis zum Rand. Wo hält er an?</string>
+        <string key="de">Der Läufer zieht schräg. Kommt er aufs blau umrandete Feld?</string>
       </map>
       <map key="answer">
-        <string key="de">Der Läufer kommt bis [correct|h6].</string>
+        <string key="de">[correct|Ja], er kommt bis h6.</string>
       </map>
       <map key="explanation">
-        <string key="de">Die Felder auf seinem Weg bilden eine Diagonale. Sie sind alle dunkel.</string>
+        <string key="de">Von c1 geht es über d2, e3, f4 und g5 nach h6. Alle Felder auf dieser Diagonale sind dunkel.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Geh immer ein Feld schräg weiter. Die Felder berühren sich nur an einer Ecke.</string>
+          <string key="de">Fahr von Ecke zu Ecke. Du darfst so weit ziehen, wie die Diagonale frei ist. Der Läufer kann nicht springen.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -5955,7 +5961,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
               <number key="stage">0</number>
               <string key="shape">square</string>
               <string key="role">focus</string>
-              <string key="from">c1</string>
+              <string key="from">h6</string>
             </map>
           </array>
         </map>
@@ -5990,7 +5996,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           </array>
         </map>
       </array>
-      <string key="source">ChessClue · M03 · Spur</string>
+      <string key="source">ChessClue · M03 · Entscheide</string>
       <string key="asOf"></string>
       <string key="move"></string>
       <array key="checks">
@@ -6015,13 +6021,13 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Auf welches gelb umrandete Feld kann der Läufer ziehen?</string>
+        <string key="de">Welches gelbe Feld erreicht der Läufer in einem Zug?</string>
       </map>
       <map key="answer">
         <string key="de">Er erreicht [correct|b6].</string>
       </map>
       <map key="explanation">
-        <string key="de">Von d4 geht es über c5 nach b6. Das Feld d7 liegt gerade über dem Läufer.</string>
+        <string key="de">Über c5 kommt er nach b6. Nach d7 müsste er gerade ziehen. Das darf ein Läufer nicht.</string>
       </map>
       <array key="hints">
       </array>
@@ -6118,7 +6124,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         <string key="de">Er bleibt immer auf [correct|dunklen Feldern].</string>
       </map>
       <map key="explanation">
-        <string key="de">Erst zieht er nach d4, dann nach b6. Auch beim Richtungswechsel bleibt er auf dunklen Feldern.</string>
+        <string key="de">Auch wenn er nach d4 und dann nach b6 zieht, bleibt er auf dunklen Feldern. Ein Läufer auf einem hellen Feld bleibt immer auf hellen Feldern.</string>
       </map>
       <array key="hints">
         <map>
@@ -6197,7 +6203,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
       <string key="objective">Der Läufer zieht schräg</string>
       <string key="prerequisites"></string>
       <number key="difficulty">2</number>
-      <string key="stage">P2</string>
+      <string key="stage">P3</string>
       <array key="editions">
         <map>
           <string key="deck">mini-03</string>
@@ -6213,7 +6219,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         <string key="de">Du erreichst [correct|a8, h7, b1 und h1].</string>
       </map>
       <map key="explanation">
-        <string key="de">Zwei Wege enden genau in einer Ecke. Die anderen beiden treffen vorher auf den Rand.</string>
+        <string key="de">Nur a8 und h1 sind Ecken. Auch auf den beiden kürzeren Wegen geht es immer schräg weiter.</string>
       </map>
       <array key="hints">
         <map>
@@ -6323,8 +6329,8 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
       <string key="module">M03</string>
       <string key="objective">Die Dame verbindet zwei Wege</string>
       <string key="prerequisites"></string>
-      <number key="difficulty">2</number>
-      <string key="stage">P2</string>
+      <number key="difficulty">1</number>
+      <string key="stage">P1</string>
       <array key="editions">
         <map>
           <string key="deck">mini-03</string>
@@ -6334,17 +6340,17 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Zeig, wie die Dame einmal wie ein Turm und einmal wie ein Läufer zieht.</string>
+        <string key="de">Die Dame zieht gerade oder schräg. Kommt sie in einem Zug aufs blaue Feld?</string>
       </map>
       <map key="answer">
-        <string key="de">Zum Beispiel [correct|d8 und g7].</string>
+        <string key="de">[correct|Nein], f5 liegt neben der Diagonale.</string>
       </map>
       <map key="explanation">
-        <string key="de">Nach d8 zieht sie gerade wie ein Turm, nach g7 schräg wie ein Läufer.</string>
+        <string key="de">Schräg nach rechts oben geht es über e5 und f6 nach g7. Auch auf der Reihe und der Linie der Dame liegt f5 nicht.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Zieh einmal gerade und einmal schräg. Starte beide Male auf d4.</string>
+          <string key="de">Sie zieht wie ein Turm oder ein Läufer, so weit der Weg frei ist. Sie darf weder abbiegen noch springen.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -6362,7 +6368,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
               <number key="stage">0</number>
               <string key="shape">square</string>
               <string key="role">focus</string>
-              <string key="from">d4</string>
+              <string key="from">f5</string>
             </map>
           </array>
         </map>
@@ -6407,10 +6413,16 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
               <string key="role">correct</string>
               <string key="from">g7</string>
             </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">incorrect</string>
+              <string key="from">f5</string>
+            </map>
           </array>
         </map>
       </array>
-      <string key="source">ChessClue · M03 · Mach vor</string>
+      <string key="source">ChessClue · M03 · Entscheide</string>
       <string key="asOf"></string>
       <string key="move"></string>
       <array key="checks">
@@ -6435,13 +6447,13 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Nur eines der drei gelb umrandeten Felder erreicht die Dame in einem Zug. Welches?</string>
+        <string key="de">Nur eines der drei gelben Felder erreicht die Dame in einem Zug. Welches?</string>
       </map>
       <map key="answer">
         <string key="de">Die Dame erreicht [correct|g7].</string>
       </map>
       <map key="explanation">
-        <string key="de">Auf der Diagonale geht es über e5 und f6 nach g7.</string>
+        <string key="de">Von d4 führt die Diagonale über e5 und f6 nach g7. Die anderen beiden Felder liegen neben der Diagonale.</string>
       </map>
       <array key="hints">
       </array>
@@ -6528,7 +6540,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
       <string key="objective">Die Dame verbindet zwei Wege</string>
       <string key="prerequisites"></string>
       <number key="difficulty">2</number>
-      <string key="stage">P2</string>
+      <string key="stage">P3</string>
       <array key="editions">
         <map>
           <string key="deck">mini-03</string>
@@ -6544,7 +6556,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         <string key="de">Sie hat [correct|acht Richtungen] zur Wahl.</string>
       </map>
       <map key="explanation">
-        <string key="de">Vier Wege führen geradeaus und vier schräg.</string>
+        <string key="de">Vier Wege führen gerade und vier schräg bis zum Rand. In jedem Zug wählt die Dame nur einen Weg.</string>
       </map>
       <array key="hints">
         <map>
@@ -6707,7 +6719,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
       <string key="objective">Die Dame verbindet zwei Wege</string>
       <string key="prerequisites"></string>
       <number key="difficulty">2</number>
-      <string key="stage">P2</string>
+      <string key="stage">P3</string>
       <array key="editions">
         <map>
           <string key="deck">mini-03</string>
@@ -6917,8 +6929,8 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
       <string key="module">M03</string>
       <string key="objective">Der König geht einen Schritt</string>
       <string key="prerequisites"></string>
-      <number key="difficulty">2</number>
-      <string key="stage">P2</string>
+      <number key="difficulty">1</number>
+      <string key="stage">P1</string>
       <array key="editions">
         <map>
           <string key="deck">mini-03</string>
@@ -6928,17 +6940,17 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Welches gelb umrandete Feld erreicht der König mit einem Schritt?</string>
+        <string key="de">Der König geht einen Schritt. Darf er aufs blau umrandete Feld?</string>
       </map>
       <map key="answer">
-        <string key="de">Er kann nach [correct|e5] gehen.</string>
+        <string key="de">[correct|Ja], er darf nach e5.</string>
       </map>
       <map key="explanation">
-        <string key="de">Das Feld e5 liegt gleich schräg neben ihm. Bis f4 wären es zwei Schritte.</string>
+        <string key="de">Ein Schritt schräg reicht. Auf einem leeren Brett hat der König in der Mitte acht Ziele.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Der König geht nur ein Feld. Er darf sich dabei nicht in Gefahr bringen.</string>
+          <string key="de">Er darf ein Feld gerade oder schräg gehen. Das Ziel muss sicher sein. Hier ist er allein.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -6956,19 +6968,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
               <number key="stage">0</number>
               <string key="shape">square</string>
               <string key="role">focus</string>
-              <string key="from">d4</string>
-            </map>
-            <map>
-              <number key="stage">0</number>
-              <string key="shape">square</string>
-              <string key="role">candidate</string>
               <string key="from">e5</string>
-            </map>
-            <map>
-              <number key="stage">0</number>
-              <string key="shape">square</string>
-              <string key="role">candidate</string>
-              <string key="from">f4</string>
             </map>
           </array>
         </map>
@@ -7003,7 +7003,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           </array>
         </map>
       </array>
-      <string key="source">ChessClue · M03 · Zeige</string>
+      <string key="source">ChessClue · M03 · Entscheide</string>
       <string key="asOf"></string>
       <string key="move"></string>
       <array key="checks">
@@ -7028,13 +7028,13 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Wie viele Felder liegen direkt neben dem König in der Ecke?</string>
+        <string key="de">Der König steht in der Ecke. Wie viele Felder kann er in einem Zug erreichen?</string>
       </map>
       <map key="answer">
         <string key="de">Er hat [correct|drei Nachbarfelder].</string>
       </map>
       <map key="explanation">
-        <string key="de">Auch das Feld schräg daneben zählt. Alle Felder, die den Platz des Königs berühren, heißen Nachbarfelder.</string>
+        <string key="de">Er kann nach oben, nach rechts oder schräg nach rechts oben gehen. Das sind seine drei Nachbarfelder.</string>
       </map>
       <array key="hints">
       </array>
@@ -7118,17 +7118,17 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Leg je ein Plättchen auf die vier Felder, die schräg neben dem König liegen.</string>
+        <string key="de">Auf welchem gelben Feld ist der weiße König sicher?</string>
       </map>
       <map key="answer">
-        <string key="de">Die Plättchen liegen auf [correct|c3, c5, e3 und e5].</string>
+        <string key="de">Auf [correct|e5] ist er sicher.</string>
       </map>
       <map key="explanation">
-        <string key="de">Jedes dieser Felder berührt d4 nur an einer Ecke.</string>
+        <string key="de">Der Turm erreicht c5 auf der c-Linie. Deshalb darf der König dort nicht hin. Auf e5 ist er außer Reichweite.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Schau dir die vier Ecken des blauen Rahmens an.</string>
+          <string key="de">Der König darf nie auf ein Feld ziehen, das eine gegnerische Figur bedroht. Folge dem schwarzen Turm nach unten.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -7136,7 +7136,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
       </array>
       <array key="front">
         <map>
-          <string key="fen">8/8/8/8/3K4/8/8/8 w - - 0 1</string>
+          <string key="fen">2r5/8/8/8/3K4/8/8/8 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
@@ -7147,13 +7147,25 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
               <string key="shape">square</string>
               <string key="role">focus</string>
               <string key="from">d4</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">candidate</string>
+              <string key="from">c5</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">candidate</string>
+              <string key="from">e5</string>
             </map>
           </array>
         </map>
       </array>
       <array key="back">
         <map>
-          <string key="fen">8/8/8/8/3K4/8/8/8 w - - 0 1</string>
+          <string key="fen">2r5/8/8/4K3/8/8/8/8 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
@@ -7167,27 +7179,29 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
             </map>
             <map>
               <number key="stage">0</number>
-              <string key="shape">square</string>
-              <string key="role">correct</string>
-              <string key="from">c3</string>
-            </map>
-            <map>
-              <number key="stage">0</number>
-              <string key="shape">square</string>
-              <string key="role">correct</string>
-              <string key="from">c5</string>
-            </map>
-            <map>
-              <number key="stage">0</number>
-              <string key="shape">square</string>
-              <string key="role">correct</string>
-              <string key="from">e3</string>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="to">e5</string>
+              <string key="from">d4</string>
             </map>
             <map>
               <number key="stage">0</number>
               <string key="shape">square</string>
               <string key="role">correct</string>
               <string key="from">e5</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">threat</string>
+              <string key="shape">arrow</string>
+              <string key="to">c5</string>
+              <string key="from">c8</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">incorrect</string>
+              <string key="from">c5</string>
             </map>
           </array>
         </map>
@@ -7207,7 +7221,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
       <string key="objective">Der König geht einen Schritt</string>
       <string key="prerequisites"></string>
       <number key="difficulty">2</number>
-      <string key="stage">P2</string>
+      <string key="stage">P3</string>
       <array key="editions">
         <map>
           <string key="deck">mini-03</string>
@@ -7416,8 +7430,8 @@ nur gerade</string>
       <string key="module">M03</string>
       <string key="objective">Der Springer springt</string>
       <string key="prerequisites"></string>
-      <number key="difficulty">2</number>
-      <string key="stage">P2</string>
+      <number key="difficulty">1</number>
+      <string key="stage">P1</string>
       <array key="editions">
         <map>
           <string key="deck">mini-03</string>
@@ -7427,17 +7441,17 @@ nur gerade</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Der Springer hüpft zwei Felder nach oben und eins nach rechts. Wo landet er?</string>
+        <string key="de">Der Springer springt im L. Landet er mit einem Sprung auf dem blauen Feld?</string>
       </map>
       <map key="answer">
-        <string key="de">Er landet auf [correct|c3].</string>
+        <string key="de">[correct|Ja], er landet auf c3.</string>
       </map>
       <map key="explanation">
-        <string key="de">Das ganze L zählt als ein Sprung. Der Springer hält unterwegs nirgends an.</string>
+        <string key="de">Von b1 sind es zwei Felder nach oben und eins nach rechts. Das ganze L zählt als ein Sprung.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Zeichne mit dem Finger ein L. Fang auf b1 an.</string>
+          <string key="de">Geh zwei Felder gerade und dann eins zur Seite. Zeichne das L mit dem Finger nach.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -7455,7 +7469,7 @@ nur gerade</string>
               <number key="stage">0</number>
               <string key="shape">square</string>
               <string key="role">focus</string>
-              <string key="from">b1</string>
+              <string key="from">c3</string>
             </map>
           </array>
         </map>
@@ -7490,7 +7504,7 @@ nur gerade</string>
           </array>
         </map>
       </array>
-      <string key="source">ChessClue · M03 · Spur</string>
+      <string key="source">ChessClue · M03 · Entscheide</string>
       <string key="asOf"></string>
       <string key="move"></string>
       <array key="checks">
@@ -7525,7 +7539,7 @@ nur gerade</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Das L darf auch liegen. Geh zwei Felder zur Seite und eins nach oben.</string>
+          <string key="de">Du darfst das L drehen. Probier zwei Felder nach rechts und eins nach oben.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -7727,17 +7741,17 @@ nur gerade</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Die Bauern stehen dicht an dicht. Kommt der Springer trotzdem nach f3?</string>
+        <string key="de">Kann der Springer über die Bauern nach f3 springen?</string>
       </map>
       <map key="answer">
         <string key="de">[correct|Ja], er springt über die Bauern.</string>
       </map>
       <map key="explanation">
-        <string key="de">Auf f3 ist Platz. Die drei Bauern bleiben einfach stehen.</string>
+        <string key="de">Auf f3 ist Platz. Die drei Bauern bleiben stehen. Auf einer eigenen Figur darf der Springer nicht landen.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Beim Springer zählt, wo er landet. Schau dir das Zielfeld an.</string>
+          <string key="de">Der Springer darf über Figuren hüpfen. Prüfe, ob dein L auf einem freien Feld endet.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -7811,7 +7825,7 @@ nur gerade</string>
       <string key="objective">Der Springer springt</string>
       <string key="prerequisites"></string>
       <number key="difficulty">2</number>
-      <string key="stage">P2</string>
+      <string key="stage">P3</string>
       <array key="editions">
         <map>
           <string key="deck">mini-03</string>
@@ -7827,7 +7841,7 @@ nur gerade</string>
         <string key="de">Er kann nach [correct|b3 oder c2] springen.</string>
       </map>
       <map key="explanation">
-        <string key="de">Probier das L einmal nach oben und einmal nach rechts. Alle anderen Sprünge führen vom Brett.</string>
+        <string key="de">Dreh das L einmal nach oben und einmal nach rechts. Die anderen Sprünge würden über den Brettrand führen.</string>
       </map>
       <array key="hints">
       </array>
@@ -7993,7 +8007,7 @@ nur gerade</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Welche Spur führt nach d5? Folge jedem Pfeil und spring noch einmal.</string>
+        <string key="de">Jeder Springer folgt seinem Pfeil. Welcher kommt mit dem nächsten Sprung nach d5?</string>
       </map>
       <map key="answer">
         <string key="de">Der Springer von [correct|d1] schafft es.</string>
@@ -8003,7 +8017,7 @@ nur gerade</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Starte für den zweiten Sprung jeweils an der Pfeilspitze.</string>
+          <string key="de">Setz den Finger auf jede Pfeilspitze und probiere von dort ein neues L.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -8116,8 +8130,8 @@ nur gerade</string>
       <string key="module">M03</string>
       <string key="objective">Bauern laufen vorwärts</string>
       <string key="prerequisites"></string>
-      <number key="difficulty">2</number>
-      <string key="stage">P2</string>
+      <number key="difficulty">1</number>
+      <string key="stage">P1</string>
       <array key="editions">
         <map>
           <string key="deck">mini-03</string>
@@ -8127,17 +8141,17 @@ nur gerade</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Der weiße Bauer geht einen Schritt vor. Wo steht er jetzt?</string>
+        <string key="de">Der weiße Bauer geht gerade vor. Kommt er in einem Zug aufs blaue Feld?</string>
       </map>
       <map key="answer">
-        <string key="de">Jetzt steht er auf [correct|e4].</string>
+        <string key="de">[correct|Nein], er kommt nur bis e4.</string>
       </map>
       <map key="explanation">
-        <string key="de">Er bleibt auf der e-Linie. Aus der 3 wird eine 4.</string>
+        <string key="de">Von e3 geht es genau ein Feld nach oben. Erst im nächsten Zug könnte der Bauer e5 erreichen.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Weiß zieht im Bild nach oben. Bauern gehen gerade vorwärts.</string>
+          <string key="de">Weiß zieht hier nach oben. Dieser Bauer ist schon losgelaufen. Er darf nur noch ein Feld vor, wenn es frei ist.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -8155,7 +8169,7 @@ nur gerade</string>
               <number key="stage">0</number>
               <string key="shape">square</string>
               <string key="role">focus</string>
-              <string key="from">e3</string>
+              <string key="from">e5</string>
             </map>
           </array>
         </map>
@@ -8187,10 +8201,16 @@ nur gerade</string>
               <string key="role">correct</string>
               <string key="from">e4</string>
             </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">incorrect</string>
+              <string key="from">e5</string>
+            </map>
           </array>
         </map>
       </array>
-      <string key="source">ChessClue · M03 · Zeige</string>
+      <string key="source">ChessClue · M03 · Entscheide</string>
       <string key="asOf"></string>
       <string key="move"></string>
       <array key="checks">
@@ -8215,7 +8235,7 @@ nur gerade</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Der schwarze Bauer zieht von c6 ein Feld vor. Wo landet er?</string>
+        <string key="de">Jetzt zieht Schwarz. Zeig, wo der Bauer von c6 nach einem Schritt steht.</string>
       </map>
       <map key="answer">
         <string key="de">Er zieht nach [correct|c5].</string>
@@ -8225,7 +8245,7 @@ nur gerade</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Für Schwarz geht es im Bild nach unten.</string>
+          <string key="de">Schwarze Bauern ziehen im Bild nach unten. Auch vor ihnen muss das Feld frei sein.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -8313,7 +8333,7 @@ nur gerade</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Such die Richtung, in der die Zahlen für Weiß größer werden.</string>
+          <string key="de">Ein Bauer darf nur vorwärts ziehen. Bei Weiß wird die Zahl dabei größer.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -8393,7 +8413,7 @@ nur gerade</string>
       <string key="objective">Bauern laufen vorwärts</string>
       <string key="prerequisites"></string>
       <number key="difficulty">2</number>
-      <string key="stage">P2</string>
+      <string key="stage">P3</string>
       <array key="editions">
         <map>
           <string key="deck">mini-03</string>
@@ -8543,11 +8563,11 @@ nur gerade</string>
         <string key="de">Er darf nach [correct|d3 oder d4] ziehen.</string>
       </map>
       <map key="explanation">
-        <string key="de">Er darf ein Feld gehen oder beide freien Felder auf einmal. Das nennt man Doppelschritt.</string>
+        <string key="de">Ein Schritt führt nach d3. Geht der Bauer gleich bis d4, heißt das Doppelschritt.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Vom Startfeld darf ein Bauer auch zwei Felder vor, wenn der Weg frei ist.</string>
+          <string key="de">Beim ersten Zug darf ein Bauer ein oder zwei Felder vor. Für zwei Schritte müssen beide Felder frei sein.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -8634,7 +8654,7 @@ nur gerade</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Prüf beide Felder vor dem Bauern. Sind sie frei?</string>
+          <string key="de">Auch beim Doppelschritt darf der Bauer keine Figur überspringen. Schau auf das Feld direkt vor ihm.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -8798,7 +8818,7 @@ nur gerade</string>
       <string key="objective">Der erste Doppelschritt</string>
       <string key="prerequisites"></string>
       <number key="difficulty">2</number>
-      <string key="stage">P2</string>
+      <string key="stage">P3</string>
       <array key="editions">
         <map>
           <string key="deck">mini-03</string>
@@ -8808,13 +8828,13 @@ nur gerade</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Der schwarze Springer steht auf f4. Wie weit darf der weiße Bauer vor?</string>
+        <string key="de">Wie weit kommt der weiße Bauer beim ersten Zug, wenn auf f4 ein schwarzer Springer steht?</string>
       </map>
       <map key="answer">
         <string key="de">Er kommt bis [correct|f3].</string>
       </map>
       <map key="explanation">
-        <string key="de">Ein Schritt ist möglich. Für zwei Schritte müsste auch f4 frei sein.</string>
+        <string key="de">Das erste Feld ist frei. Das zweite ist besetzt. Ein Bauer darf geradeaus nur auf freie Felder ziehen.</string>
       </map>
       <array key="hints">
       </array>
@@ -9162,7 +9182,7 @@ nur gerade</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Schlagen heißt, eine gegnerische Figur vom Brett zu nehmen. Der Bauer schlägt ein Feld schräg nach vorn.</string>
+          <string key="de">Beim Schlagen nimmst du eine gegnerische Figur vom Brett und stellst deine dort hin. Bauern schlagen ein Feld schräg vorwärts.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -9262,7 +9282,7 @@ nur gerade</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Schau von d5 aus schräg nach links unten und nach rechts unten.</string>
+          <string key="de">Auch Schwarz schlägt ein Feld schräg nach vorn. Für Schwarz ist vorn im Bild unten.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -9376,7 +9396,7 @@ nur gerade</string>
         <string key="de">[correct|Nein], der Turm steht im Weg.</string>
       </map>
       <map key="explanation">
-        <string key="de">Der Turm versperrt dem Bauern den Weg nach vorn. Er blockiert ihn. Der Bauer kann nur schräg schlagen.</string>
+        <string key="de">Ein Bauer kann geradeaus nur auf ein freies Feld ziehen. Der Turm blockiert ihn. Schlagen kann der Bauer nur schräg nach vorn.</string>
       </map>
       <array key="hints">
       </array>
@@ -9438,7 +9458,7 @@ nur gerade</string>
       <string key="objective">Schlagen mit Bauern</string>
       <string key="prerequisites"></string>
       <number key="difficulty">2</number>
-      <string key="stage">P2</string>
+      <string key="stage">P3</string>
       <array key="editions">
         <map>
           <string key="deck">mini-03</string>
@@ -9451,10 +9471,10 @@ nur gerade</string>
         <string key="de">Wohin kann der Bauer ziehen, ohne zu schlagen? Wo kann er schlagen?</string>
       </map>
       <map key="answer">
-        <string key="de">Er hat die Wahl zwischen [correct|b4 und c4].</string>
+        <string key="de">Die Ziele sind [correct|b4 und c4].</string>
       </map>
       <map key="explanation">
-        <string key="de">Links zieht er gerade nach b4. Rechts schlägt er den Springer auf c4.</string>
+        <string key="de">Auf b4 ist Platz. Auf c4 steht der schwarze Springer. Nur wenn der Bauer ihn schlägt, geht er schräg.</string>
       </map>
       <array key="hints">
         <map>
@@ -9566,7 +9586,7 @@ nur gerade</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Wie weit kann der weiße Turm nach oben ziehen?</string>
+        <string key="de">Wie weit kommt der weiße Turm nach oben?</string>
       </map>
       <map key="answer">
         <string key="de">Er kommt bis [correct|a4].</string>
@@ -9576,7 +9596,7 @@ nur gerade</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Der Turm kann nicht über andere Figuren springen.</string>
+          <string key="de">Auf einem Feld mit einer eigenen Figur darfst du nicht landen. Über sie springen darf der Turm auch nicht.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -9664,7 +9684,7 @@ nur gerade</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Kannst du eine gegnerische Figur schlagen, greifst du sie an.</string>
+          <string key="de">Der Turm schlägt so, wie er zieht. Kannst du eine gegnerische Figur schlagen, greifst du sie an.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -9742,17 +9762,17 @@ nur gerade</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Darf der weiße Läufer den weißen Springer auf d2 schlagen?</string>
+        <string key="de">Kann der Läufer den schwarzen Turm hinter dem weißen Springer schlagen?</string>
       </map>
       <map key="answer">
-        <string key="de">[correct|Nein], beide gehören zu Weiß.</string>
+        <string key="de">[correct|Nein], der eigene Springer steht im Weg.</string>
       </map>
       <map key="explanation">
-        <string key="de">Der eigene Springer versperrt dem Läufer den Weg.</string>
+        <string key="de">Der Läufer darf seinen eigenen Springer weder schlagen noch überspringen. Nimm den Springer weg. Jetzt ist der Weg frei.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Schau auf die Farben. Du kannst nur Figuren der anderen Seite schlagen.</string>
+          <string key="de">Auch der Läufer schlägt so, wie er zieht. Was steht auf dem ersten Feld seiner Diagonale?</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -9760,7 +9780,7 @@ nur gerade</string>
       </array>
       <array key="front">
         <map>
-          <string key="fen">8/8/8/8/8/8/3N4/2B5 w - - 0 1</string>
+          <string key="fen">8/8/8/8/8/4r3/3N4/2B5 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
@@ -9772,12 +9792,18 @@ nur gerade</string>
               <string key="role">focus</string>
               <string key="from">c1</string>
             </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">candidate</string>
+              <string key="from">e3</string>
+            </map>
           </array>
         </map>
       </array>
       <array key="back">
         <map>
-          <string key="fen">8/8/8/8/8/8/3N4/2B5 w - - 0 1</string>
+          <string key="fen">8/8/8/8/8/4r3/3N4/2B5 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
@@ -9813,7 +9839,7 @@ nur gerade</string>
       <string key="objective">Frei, besetzt oder blockiert</string>
       <string key="prerequisites"></string>
       <number key="difficulty">2</number>
-      <string key="stage">P2</string>
+      <string key="stage">P3</string>
       <array key="editions">
         <map>
           <string key="deck">mini-03</string>
@@ -9823,17 +9849,17 @@ nur gerade</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Wo kannst du der Dame mit einem Bauern den Weg nach d6 versperren?</string>
+        <string key="de">Wo zwischen d1 und d6 kannst du einen Bauern aufstellen, um die Dame zu stoppen?</string>
       </map>
       <map key="answer">
         <string key="de">Das geht auf [correct|d2, d3, d4 oder d5].</string>
       </map>
       <map key="explanation">
-        <string key="de">Auf jedem dieser Felder versperrt der Bauer den Weg.</string>
+        <string key="de">Die Dame kann nicht springen. Schon ein Bauer auf einem dieser Felder versperrt ihr den Weg.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Such die Felder zwischen der Dame und dem Ziel. Zähl d6 nicht mit.</string>
+          <string key="de">Zeig alle Möglichkeiten. Stell dir vor, du setzt den Bauern jedes Mal auf ein anderes Feld.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -10041,7 +10067,7 @@ nur gerade</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Bei einem Tausch schlagen beide Seiten eine Figur. Wer kann gerade und schräg weit ziehen?</string>
+          <string key="de">Bei einem Tausch schlagen beide Seiten eine Figur. Ein Bauer zählt eins, ein Turm fünf und eine Dame neun.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -10130,7 +10156,7 @@ nur gerade</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Schau beim Aufbau zwischen den Turm auf a1 und die Dame auf d1.</string>
+          <string key="de">Ein Springer zählt etwa drei Bauern. Welche Figur zieht nur schräg und zählt ebenfalls drei?</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -10193,7 +10219,7 @@ nur gerade</string>
       <string key="objective">Figurenwerte als Faustregel</string>
       <string key="prerequisites"></string>
       <number key="difficulty">2</number>
-      <string key="stage">P2</string>
+      <string key="stage">P3</string>
       <array key="editions">
         <map>
           <string key="deck">mini-03</string>
@@ -10292,7 +10318,7 @@ nur gerade</string>
         <string key="de">A · [correct|Nein], der König bleibt auf dem Brett.</string>
       </map>
       <map key="explanation">
-        <string key="de">Der König bleibt immer auf dem Brett. Er darf nie geschlagen werden.</string>
+        <string key="de">Du musst deinen König schützen. Er darf nie geschlagen werden und hat deshalb keinen Tauschwert.</string>
       </map>
       <array key="hints">
         <map>
@@ -10549,36 +10575,39 @@ nur gerade</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Wer kann über eine ganze Reihe Bauern springen?</string>
+        <string key="de">Dein Springer steht auf g1, vor ihm eine Reihe weißer Bauern. Darf er den schwarzen Bauern auf f3 schlagen?</string>
       </map>
       <map key="answer">
-        <string key="de">B · Das kann der [correct|Springer].</string>
+        <string key="de">B · [correct|Ja], er schlägt den Bauern auf f3.</string>
       </map>
       <map key="explanation">
-        <string key="de">Er springt von g1 über die Bauern nach f3. Die Bauern bleiben stehen.</string>
+        <string key="de">Zwei Felder nach oben, eins nach links. Nimm nur den schwarzen Bauern weg und setz den Springer auf f3.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Der Springer schlägt auf dem Feld, auf dem er landet. Die Figuren dazwischen bleiben stehen.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
         <map>
           <string key="id">A</string>
           <map key="text">
-            <string key="de">Der Läufer</string>
+            <string key="de">Nein, die Bauern versperren den Weg</string>
           </map>
           <boolean key="correct">false</boolean>
         </map>
         <map>
           <string key="id">B</string>
           <map key="text">
-            <string key="de">Der Springer</string>
+            <string key="de">Ja, der Sprung endet auf f3</string>
           </map>
           <boolean key="correct">true</boolean>
         </map>
         <map>
           <string key="id">C</string>
           <map key="text">
-            <string key="de">Die Dame</string>
+            <string key="de">Nein, er schlägt nur geradeaus</string>
           </map>
           <boolean key="correct">false</boolean>
         </map>
@@ -10640,7 +10669,7 @@ nur gerade</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Ein Turm blockiert deinen weißen Bauern auf d3. Beide Felder schräg vor ihm sind frei. Kann er ziehen?</string>
+        <string key="de">Dein weißer Bauer steht auf d3. Vor ihm steht ein Turm. Beide Felder schräg vor ihm sind frei. Kann der Bauer ziehen?</string>
       </map>
       <map key="answer">
         <string key="de">C · Er kann [correct|nicht ziehen].</string>
@@ -10724,17 +10753,17 @@ nur gerade</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Welche Figur heißt auf Englisch „bishop“?</string>
+        <string key="de">Der weiße König steht auf d4. Wann darf er den schwarzen Bauern auf e5 schlagen?</string>
       </map>
       <map key="answer">
-        <string key="de">A · Das ist der [correct|Läufer].</string>
+        <string key="de">A · Nur wenn das Feld [correct|sicher] ist.</string>
       </map>
       <map key="explanation">
-        <string key="de">Das englische Wort „bishop“ heißt Bischof. Der Schlitz oben erinnert an eine Bischofsmütze.</string>
+        <string key="de">Hier ist e5 sicher. Könnte ein schwarzer Turm das Feld erreichen, dürfte der König den Bauern dort nicht schlagen.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Denk an die Figur mit dem Schlitz in der Mütze.</string>
+          <string key="de">Der König schlägt mit einem Schritt. Auch danach muss er sicher stehen.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -10742,21 +10771,21 @@ nur gerade</string>
         <map>
           <string key="id">A</string>
           <map key="text">
-            <string key="de">Der Läufer</string>
+            <string key="de">Wenn kein Gegner das Feld bedroht</string>
           </map>
           <boolean key="correct">true</boolean>
         </map>
         <map>
           <string key="id">B</string>
           <map key="text">
-            <string key="de">Der König</string>
+            <string key="de">Immer, weil der Bauer neben ihm steht</string>
           </map>
           <boolean key="correct">false</boolean>
         </map>
         <map>
           <string key="id">C</string>
           <map key="text">
-            <string key="de">Der Turm</string>
+            <string key="de">Nie, der König darf nicht schlagen</string>
           </map>
           <boolean key="correct">false</boolean>
         </map>
@@ -10764,25 +10793,42 @@ nur gerade</string>
       <array key="front">
       </array>
       <array key="back">
+        <map>
+          <string key="fen">8/8/8/4K3/8/8/8/8 w - - 0 1</string>
+          <string key="kind">teaching</string>
+          <string key="orientation">white</string>
+          <boolean key="coordinates">true</boolean>
+          <string key="rule">Spaß und Wissen</string>
+          <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">d4</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="to">e5</string>
+              <string key="from">d4</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">correct</string>
+              <string key="from">e5</string>
+            </map>
+          </array>
+        </map>
       </array>
-      <string key="source">https://www.chess.com/terms/chess-bishop</string>
+      <string key="source">https://handbook.fide.com/chapter/E012023</string>
       <string key="asOf"></string>
       <string key="move"></string>
       <array key="checks">
       </array>
       <boolean key="approved">false</boolean>
       <boolean key="mapped">true</boolean>
-      <map key="solutionVisual">
-        <string key="type">pieces</string>
-        <array key="items">
-          <map>
-            <string key="piece">B</string>
-            <map key="caption">
-              <string key="de">Läufer</string>
-            </map>
-          </map>
-        </array>
-      </map>
     </map>
     <map>
       <string key="id">M03-mini-044</string>
@@ -10791,7 +10837,7 @@ nur gerade</string>
       <string key="objective">Spaß und Wissen</string>
       <string key="prerequisites"></string>
       <number key="difficulty">2</number>
-      <string key="stage">P2</string>
+      <string key="stage">P3</string>
       <array key="editions">
         <map>
           <string key="deck">mini-03</string>
@@ -10801,13 +10847,13 @@ nur gerade</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Deine Dame will an einem eigenen Bauern vorbei. Darf sie über ihn springen?</string>
+        <string key="de">Deine Dame will über einen eigenen Bauern springen. Darf sie das?</string>
       </map>
       <map key="answer">
         <string key="de">B · [correct|Nein], der Bauer steht im Weg.</string>
       </map>
       <map key="explanation">
-        <string key="de">Auf dem Bild kommt die Dame höchstens bis d3. Auf d4 steht ihr Bauer.</string>
+        <string key="de">Die Dame schlägt gerade oder schräg, aber nur gegnerische Figuren. Vor ihrem eigenen Bauern auf d4 muss sie spätestens auf d3 anhalten.</string>
       </map>
       <array key="hints">
       </array>
@@ -10971,13 +11017,13 @@ und Läufer</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Welches gelbe Feld erreicht der Turm? Und welches ein Läufer an seiner Stelle?</string>
+        <string key="de">Welches gelbe Feld erreicht der Turm? Welches erreicht ein Läufer an seiner Stelle?</string>
       </map>
       <map key="answer">
-        <string key="de">Ihre Ziele sind [correct|b7 und f6].</string>
+        <string key="de">Turm und Läufer erreichen [correct|b7 und f6].</string>
       </map>
       <map key="explanation">
-        <string key="de">Der Turm zieht gerade nach oben. Der Läufer folgt der Diagonale von b2 nach f6.</string>
+        <string key="de">Der Turm zieht auf der b-Linie gerade nach b7. Der Läufer folgt der Diagonale von b2 nach f6.</string>
       </map>
       <array key="hints">
       </array>
@@ -11098,13 +11144,13 @@ und Läufer</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Welches gelbe Feld erreicht der Springer? Welches ein König von e4 aus?</string>
+        <string key="de">Welches gelbe Feld erreicht der Springer? Welches erreicht ein König an seiner Stelle?</string>
       </map>
       <map key="answer">
         <string key="de">Ihre Ziele sind [correct|c5 und f5].</string>
       </map>
       <map key="explanation">
-        <string key="de">Der Springer hüpft im L nach c5. Der König geht einen Schritt schräg nach f5.</string>
+        <string key="de">Der Springer hüpft zwei Felder nach links und eins nach oben bis c5. Der König geht einen Schritt schräg nach f5.</string>
       </map>
       <array key="hints">
       </array>
@@ -11352,7 +11398,7 @@ und Läufer</string>
         <string key="de">[correct|Nein], der eigene Bauer steht im Weg.</string>
       </map>
       <map key="explanation">
-        <string key="de">Die Diagonale von c2 nach g6 ist auf e4 blockiert. Die Dame kommt nur bis d3.</string>
+        <string key="de">Wie der Läufer schlägt die Dame auf der Diagonale. Auf e4 steht aber ihr eigener Bauer. Sie kommt nur bis d3.</string>
       </map>
       <array key="hints">
       </array>

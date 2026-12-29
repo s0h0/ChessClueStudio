@@ -1,3 +1,4 @@
+import { Shop } from "./Shop";
 import { CardText } from "./pool/CardText";
 import { Practice } from "./Practice";
 import guide from "./ChessClue-Spielanleitung.pdf?url";
@@ -294,20 +295,7 @@ function Product({ route, embedded }: { route: string; embedded: boolean }) {
         ) : route === "#regeln" ? (
           <Rules />
         ) : route === "#kaufen" ? (
-          <section id="kaufen">
-            <small>Die gedruckte Ausgabe</small>
-            <h2>Schach für den Spieltisch</h2>
-            <p>
-              Frage vorn, Erklärung hinten. Spielt mit verschiedenen
-              Schwierigkeitsstufen und sammelt gemeinsam oder gegeneinander
-              Punkte. Ein zusätzliches Schachbrett braucht ihr dafür nicht.
-            </p>
-            <strong>Noch nicht erhältlich</strong>
-            <p>
-              Die Karten im Format 63 × 88 mm werden zurzeit getestet. Preis und
-              Verkaufsstart stehen noch nicht fest.
-            </p>
-          </section>
+          <Shop />
         ) : (
           <Arena
             key={route}

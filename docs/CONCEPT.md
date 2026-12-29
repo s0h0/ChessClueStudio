@@ -105,3 +105,5 @@ Die Verteilung entspricht dem ersten technischen Stand. Trainerprüfung und Erpr
 
 ### Raumbeitritt und Lobby
 Ein Link aus Studio oder Spielseite, ein QR-Code und die manuelle Eingabe führen in denselben Raum. Einladungen werden erst nach erfolgreicher Anmeldung des Raums angezeigt. Bei kurzen Ausfällen wartet der Gast und versucht es automatisch erneut. Nach einem Fehler bleiben Spielname und Code zur Korrektur erhalten. Die Lobby zeigt freie Plätze, Bereitschaft und die nächste Aktion. Bei browsergeführten Räumen bleibt die Spielleitung auf der Seite.
+
+„Online-Duell erstellen“ überspringt die Namenseingabe der Spielleitung und öffnet direkt die gemeinsame Lobby mit einem generierten Namen und dem Modus Klassisch. Gäste wählen wie bisher ihren Spielnamen. Beide bestätigen ihre Bereitschaft, dann startet die Spielleitung.

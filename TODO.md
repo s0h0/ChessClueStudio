@@ -127,3 +127,5 @@ Card dimensions, manufacturer, artwork rights, authoritative dataset, print colo
 ## Online room entry
 - [x] Repair temporary lookup failure and pasted invitations. Check lobby, reconnection, results and rematch. [Review](docs/reviews/room-entry.md)
 - [ ] Repeat tests on physical phones on different networks, including background suspension and restrictive Wi-Fi.
+
+- [x] Open the shared lobby directly for a new online duel. Retain the guest path for existing live links.

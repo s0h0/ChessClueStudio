@@ -87,6 +87,7 @@ test("print choices have inner padding on single and wrapped lines", async ({
     );
   });
   expect(rows.some((row) => row.height > 9)).toBe(true);
+  for (const row of rows) expect(row.height).toBeCloseTo(rows[0].height, 2);
   for (const row of rows) {
     expect(row.top).toBeGreaterThan(0.75);
     expect(row.bottom).toBeGreaterThan(0.75);

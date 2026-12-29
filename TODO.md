@@ -7,6 +7,7 @@
 - [ ] Confirm final interiors/page counts, author/ISBN, copy/rights and AI disclosure; regenerate against the final KDP template, complete colour approval, Previewer and physical proof.
 
 ## Print card spacing
+- [x] Align answer rows on text-only questions with spare height.
 
 - [x] Reduce display type and check inner spacing across the bilingual master.
 - [ ] Review the new spacing on a 100% duplex print, including cards 017, 073, 096 and 099. Confirm legibility and registration with the supplier.

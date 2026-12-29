@@ -9,6 +9,7 @@ Added coordinated front/back designs and exact-size wrap drafts for the planned 
 In Management & Admin → Print Studio → Book Publishing, select exercises, edit the listing and cover, and preview a German or English quiz book or workbook. Download encrypted settings separately. The private ZIP includes the interior, full cover, previews, setup sheet, checksums and manual upload steps. Drafts can retain open decisions. See [supported material and approval limits](docs/KDP_EXPORT.md).
 
 ## Print card spacing
+Text-only multiple-choice questions now share spare space between equal-height rows when all choices fit. Diagram layouts stay unchanged.
 
 Questions and answers use smaller type with wider side margins. Choice badges align with wrapped labels, and hints have more inner space. The three themes share the revised layout in preview and PDF. Trim, bleed and deck numbering are unchanged. Physical proof pending.
 

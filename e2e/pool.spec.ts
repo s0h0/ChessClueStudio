@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { pool, sets } from "../src/pool/catalogue";
+import { progressKey } from "../src/learning/mastery";
 import { example } from "../src/pool/engine";
 test("mobile discovery across response types", async ({ page }, info) => {
   test.setTimeout(150000);
@@ -53,11 +54,16 @@ test("English free practice is isolated from Academy evidence", async ({
   await page.getByLabel("Sprache / Language").selectOption("en");
   await page.getByText("Free practice · All topics").click();
   await page.getByLabel("Topic", { exact: true }).selectOption("fact");
-  const before = await page.evaluate(() => JSON.stringify(localStorage));
+  const before = await page.evaluate(
+    (key) => localStorage.getItem(key),
+    progressKey,
+  );
   await page.getByText("Start round", { exact: true }).click();
   await page.locator("[data-response]").first().click();
   await expect(page.locator(".pool-result")).toContainText("Source");
-  expect(await page.evaluate(() => JSON.stringify(localStorage))).toBe(before);
+  expect(
+    await page.evaluate((key) => localStorage.getItem(key), progressKey),
+  ).toBe(before);
 });
 test("all ten combinations wait for both clicks and every defence", async ({
   page,
@@ -82,4 +88,40 @@ test("all ten combinations wait for both clicks and every defence", async ({
     await btn(i === 9 ? "Ergebnis" : "Weiter").click();
   }
   expect(multiple).toBe(true);
+});
+test("missed discovery card survives reload and repeats until corrected without points", async ({
+  page,
+}) => {
+  await page.goto("/#spielen");
+  await page.getByRole("button", { name: "Entdeckerrunde" }).click();
+  await page.getByLabel("Thema", { exact: true }).selectOption("fact");
+  await page.getByRole("button", { name: "Runde starten" }).click();
+  const q = page.locator(".pool-question");
+  const id = await q.getAttribute("data-id");
+  const task = pool.find((e) => e.family === id)!;
+  const right = example(task);
+  const wrong = task.card.options.find((o) => o.id !== right)!.id;
+  const select = (v: string) =>
+    q.locator('[data-response="' + v + '"]').click();
+  await select(wrong);
+  await page.reload();
+  await page.locator('#sections a[href="#train"]').click();
+  await page.getByRole("button", { name: /Fehler üben · 1/ }).click();
+  await expect(q).toHaveAttribute("data-id", id!);
+  await select(wrong);
+  await page.getByRole("button", { name: "Weiter", exact: true }).click();
+  await expect(q).toHaveAttribute("data-id", id!);
+  await select(right);
+  await page.getByRole("button", { name: "Ergebnis", exact: true }).click();
+  await expect(
+    page.getByText("Alle Fehler dieser Runde gelöst!"),
+  ).toBeVisible();
+  await page.reload();
+  await expect(
+    page.getByRole("button", { name: /Fehler üben · 0/ }),
+  ).toBeDisabled();
+  await expect(page.locator(".training-grid > *")).toHaveCount(6);
+  expect(
+    await page.evaluate((key) => localStorage.getItem(key), progressKey),
+  ).toBeNull();
 });

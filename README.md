@@ -60,3 +60,7 @@ Wählt Klassisch, Blitz, Team, Überleben, Turnier oder Training. Alle Modi erla
 Nach erfolgreichen Prüfungen werden abgeschlossene Änderungen über einen Pull Request auf GitHub Pages veröffentlicht. Der letzte geprüfte Live-Stand bleibt als Git-Tag erhalten. [Anleitung zur Rückkehr auf eine frühere Version](docs/ROLLBACK.md)
 
 **Probleme beim Beitritt?** Öffne auf beiden Geräten im Raum „Verbindungsdiagnose“ oder beginne über [die Diagnoseseite](https://s0h0.github.io/ChessClueStudio/spiel/#spielen/raum/debug). Erstelle einen Raum, tritt vom zweiten Handy bei und speichere beide Protokolle vor dem Neuladen. Die App sendet keine Protokolle automatisch.
+
+### Online-Räume überwachen
+
+Der [Live-Test](https://github.com/s0h0/ChessClueStudio/actions/workflows/room-monitor.yml) prüft den Weg vom Erstellen bis zur Rangliste mit zwei Browserkontexten. Bei zwei Fehlschlägen im selben Lauf entsteht ein gemeinsamer GitHub-Bericht. Vollständige Diagnoseprotokolle bleiben lokal. [Betrieb, freiwillige Fehlerzähler und Reparatur-Agent](docs/MONITORING.md)

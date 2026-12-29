@@ -699,6 +699,7 @@ header .logo {
 .pool-question .pool-boards > .pool-actions {
   flex-basis: 100%;
 }
+.pool-panel .retry-cards{margin-bottom:16px}
 
 /* Pass and play, shared by Studio's shadow root and the product page */
 .local-play {

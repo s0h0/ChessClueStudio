@@ -14,14 +14,8 @@ import {
   type Lang,
   type Exercise,
 } from "./catalogue";
-import {
-  accepts,
-  branches,
-  draw,
-  example,
-  capacityFor,
-  available,
-} from "./engine";
+import { accepts, branches, example, capacityFor, available } from "./engine";
+import { cardMemory, mistakes, practiceDraw } from "./recall";
 import { Lightbulb, RotateCcw, ArrowRight } from "lucide-react";
 
 const palette = empty().layout.palette;
@@ -524,50 +518,84 @@ export function Practice({
   lang,
   close,
   training = false,
+  review = false,
 }: {
   lang: Lang;
   close: () => void;
   training?: boolean;
+  review?: boolean;
 }) {
   const t = (de: string, en: string) => (lang === "de" ? de : en);
   const [theme, topic] = useState("Entdecken"),
-    [items, deal] = useState<Exercise[]>([]),
+    [items, deal] = useState<Exercise[]>(() => (review ? mistakes() : [])),
+    [retry, setRetry] = useState(review),
     [i, next] = useState(0),
     [answer, choose] = useState<string>(),
     [points, score] = useState(0),
     [size, length] = useState(5);
   const capacity = capacityFor(available(theme));
   function start() {
-    deal(draw(theme, size, items));
+    setRetry(false);
+    deal(practiceDraw(theme, size, items));
     next(0);
     choose(undefined);
     score(0);
   }
   const e = items[i];
+  const pending = e ? [] : mistakes(theme);
+  function repeat() {
+    setRetry(true);
+    deal(pending);
+    choose(undefined);
+    next(0);
+    score(0);
+  }
   return (
     <section className="pool-panel" lang={lang}>
       <div className="pool-actions">
         <strong>
-          {training
-            ? t("Freies Üben", "Free practice")
-            : t("Entdeckerrunde", "Discovery round")}
+          {retry
+            ? t("Fehlerrunde", "Retry mistakes")
+            : training
+              ? t("Freies Üben", "Free practice")
+              : t("Entdeckerrunde", "Discovery round")}
         </strong>
         <button onClick={close}>{t("Schließen", "Close")} ×</button>
       </div>
+      {cardMemory.temporary && (
+        <p role="status">
+          {t(
+            "Karten werden nur in diesem Tab gemerkt.",
+            "Cards are remembered in this tab only.",
+          )}
+        </p>
+      )}
       {e ? (
         <>
-          <p>
-            {i + 1} / {size} · {points}{" "}
-            {training ? t("richtig", "correct") : t("Punkte", "points")}
-          </p>
+          {retry ? (
+            <p aria-live="polite">
+              {t("Noch offen", "Remaining")} ·{" "}
+              {items.length -
+                Number(answer !== undefined && accepts(e, answer))}{" "}
+              · {t("Ohne Punkte", "No points")}
+            </p>
+          ) : (
+            <p>
+              {i + 1} / {size} · {points}{" "}
+              {training ? t("richtig", "correct") : t("Punkte", "points")}
+            </p>
+          )}
           <Question
-            key={e.family}
+            key={retry ? e.family + ":" + points : e.family}
             e={e}
             lang={lang}
             reveal={answer}
             submit={(s) => {
+              if (answer !== undefined) return;
               choose(s);
-              if (accepts(e, s)) score(points + (training ? 1 : (i % 5) + 1));
+              const right = accepts(e, s);
+              cardMemory.record(e.family, right);
+              if (!retry && right) score(points + (training ? 1 : (i % 5) + 1));
             }}
           />
           {answer !== undefined && (
@@ -575,16 +603,37 @@ export function Practice({
               className="cta"
               onClick={() => {
                 choose(undefined);
-                next(i + 1);
+                if (retry) {
+                  deal(
+                    accepts(e, answer)
+                      ? items.slice(1)
+                      : [...items.slice(1), e],
+                  );
+                  score(points + 1);
+                } else next(i + 1);
               }}
             >
-              {i + 1 === size ? t("Ergebnis", "Result") : t("Weiter", "Next")}{" "}
+              {(
+                retry
+                  ? items.length === 1 && accepts(e, answer)
+                  : i + 1 === size
+              )
+                ? t("Ergebnis", "Result")
+                : t("Weiter", "Next")}{" "}
               <ArrowRight />
             </button>
           )}
         </>
       ) : (
         <>
+          {retry && (
+            <h2>
+              {t(
+                "Alle Fehler dieser Runde gelöst!",
+                "All mistakes in this round corrected!",
+              )}
+            </h2>
+          )}
           {items.length > 0 && (
             <h2>
               {t("Geschafft!", "Complete!")} {points} /{" "}
@@ -593,10 +642,16 @@ export function Practice({
           )}
           <p>
             {t(
-              "Wähle dein Thema. Jede Aufgabe kommt nur einmal vor.",
-              "Choose a topic. Each exercise appears once.",
+              "Falsche Karten kommen früher wieder, richtige seltener. Du kannst den Kartenverlauf unter „Üben“ löschen.",
+              "Missed cards return sooner, correct cards less often. Clear your card history under “Train”.",
             )}
           </p>
+          {pending.length > 0 && (
+            <button className="retry-cards" onClick={repeat}>
+              <RotateCcw aria-hidden="true" />
+              {t("Fehler üben", "Retry mistakes")} · {pending.length}
+            </button>
+          )}
           {capacity < size && (
             <p role="alert">
               {t(

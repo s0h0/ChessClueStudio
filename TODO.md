@@ -145,6 +145,14 @@ Card dimensions, manufacturer, artwork rights, authoritative dataset, print colo
 - [x] Check WebRTC reachability before readiness and recover silent channels on mobile return.
 - [ ] Verify carrier-to-carrier traversal and OS suspension on physical phones. No managed relay is configured by this change.
 
+## Local card recall
+- [x] Add adaptive practice, a no-points retry queue, solo variants and a bilingual training overview.
+- [ ] Validate spacing and transfer with learners. Revisit concurrent writes if supporting simultaneous training tabs or multiple learner profiles.
+
+## Betrieb der Online-Räume
+- [x] Synthetische Partie, Wiederholungsversuch, gemeinsamer Vorfall, freiwilliger Fehlerzähler und separate Reparaturaufgabe implementiert.
+- [ ] Cloudflare-Zugang, Datenschutzprüfung, Empfänger und Test auf zwei echten Mobilfunknetzen. Ersten echten Störungsfall bis zum Reparatur-PR nachverfolgen.
+
 ## Pass and play
 - [x] One-device groups, individual topics, concealed turns, scoring, shared target, rematch and public rules.
 - [ ] Observe real family handoffs and compare topic balance with different skill levels. Test screen readers and Android system back navigation on devices.

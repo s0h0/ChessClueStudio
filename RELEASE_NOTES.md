@@ -123,6 +123,13 @@ Record version, date, user-visible changes, fixes, known limitations and verific
 ## WebRTC room recovery
 - Guests search for up to 90 seconds. A round trip checks the game channel before readiness. Foreground return accelerates recovery and silent seats trigger the existing pause. Reload older tabs before joining. Keep the host tab open.
 
+## Adaptive practice
+- Open Üben for six illustrated training choices. Free practice and discovery remember mistakes in this browser. Use Fehler üben to retry them without points until correct.
+- Correct answers return at longer intervals. Academy practice and classic solo prioritise missed variants within their own rules. Clear card history from Üben. Academy progress has a separate reset.
+
+## Online-Räume · Betriebsüberwachung
+Geplanter Live-Test über den Einladungslink bis zur Revanche. Automatischer Vorfall nach zwei Fehlern und getrennte Reparaturprüfung. Die freiwillige Meldung echter Geräte bleibt ohne konfigurierten Dienst ausgeschaltet. Siehe [Betrieb](docs/MONITORING.md).
+
 ## An einem Gerät
 - Play with two to six people on a single device. Choose individual topics, five or ten rounds, free hints and a competition or team goal. Each handoff hides the next task. A rematch changes the starter.
 - Local matches run in memory. Reloading, leaving the page or using browser history can discard a match. No personal data is sent to the room service. The existing online modes are separate.

@@ -116,5 +116,15 @@ Auf beiden Geräten lässt sich das Raumprotokoll während des Beitritts öffnen
 
 Alle sechs Raummodi unterstützen bis zu zwölf Personen einschließlich Spielleitung. Turnier startet ab drei, alle anderen Modi ab zwei. In großen Gruppen zeigt die Lobby die Anzahl der Bereiten. Auf dem Smartphone bleiben Brett und Aktionen erreichbar. Eine spätere Schulklasse mit 30 Plätzen ist als Testkonfiguration für einen zentral verwalteten Raum vorgesehen. Sie wird im öffentlichen Spiel nicht angeboten. Die Teilnahme bleibt ohne Konto.
 
+### Kartenwiederholung im Browser
+
+Freies Üben und Entdeckerrunden teilen eine lokale Kartei für die öffentliche Poolversion. Sie speichert je Familie nur die Nummer des letzten Versuchs und die aktuelle Serie richtiger Antworten. Eine falsche Antwort setzt die Serie zurück. Ältere offene Fehler kommen zuerst. In gemischten Runden bleibt ein Platz für eine neue Karte, sofern verfügbar. Richtige Karten werden nach 10, 20, 40, 80 und danach 160 weiteren Antworten bevorzugt wiederholt. Diese Abstände sind Richtwerte. Bei begrenzter Auswahl haben Rundengröße und unterschiedliche Aufgaben Vorrang.
+
+Die Fehlerrunde wiederholt offene Karten ohne Punkte. Nach einer falschen Antwort geht die Karte ans Ende der Warteschlange. Nach einer richtigen verlässt sie die Warteschlange. Die Academy nutzt beim freien Missionstraining die bestehende gültige Historie innerhalb der empfohlenen Fertigkeit. Prüfaufgaben, Freischaltung, XP und Sterne bleiben getrennt. Das klassische Einzelspiel wählt für jede seiner fünf Aufgaben bevorzugt die noch unsichere Spiegelvariante. Vergleiche, Einladungen und Online-Spiele behalten die gemeinsame Auswahl.
+
+## Betrieb der Online-Räume
+
+Bisher prüfen wir Räume beim Build lokal. Ein geplanter Browserlauf soll auf Pages alle 15 Minuten zwei getrennte Gäste- und Gastgeberkontexte durch fünf Runden, erneuten Beitritt und Rangliste führen. Erst ein zweiter Fehlschlag erzeugt einen öffentlichen technischen Bericht. Ein Reparatur-Agent prüft den Fehler unabhängig und legt bei reproduzierbaren Programmfehlern einen getesteten Änderungsvorschlag vor. Keine Eingriffe in laufende Partien. Freiwillige Meldungen echter Geräte beschränken sich auf einen Fehlerzähler je Phase und Zeitfenster. Sie dürfen allein keine Codeänderung auslösen.
+
 ## Zusammen an einem Gerät
 Zwei bis sechs Personen reichen ein Smartphone oder Tablet weiter. Der Einstieg „An einem Gerät“ öffnet die Spielrunde ohne Raumcode. Große Namensfelder und Tierbilder helfen beim Wiedererkennen. Jede Person wählt ihr Thema. Der Wechselbildschirm zeigt nur den nächsten Namen, das Thema und den Rundenwert. Erst „Aufgabe zeigen“ öffnet die Karte. Eine Auswertung mit Lösung bleibt sichtbar, bis die Person das Gerät weitergibt. Nach gleichen Zugzahlen zeigt eine Rundentafel den Zwischenstand. Im Team ersetzt ein gemeinsames Ziel die Rangfolge. Kein Zeitdruck, keine Übermittlung der Züge, keine Änderung des Lernfortschritts.

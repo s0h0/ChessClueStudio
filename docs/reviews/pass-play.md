@@ -15,3 +15,5 @@ Four independent, read-only AI reviewers assessed the implementation, tests and 
 Two reviewers separately checked all 410 unordered combinations of themes, group sizes and round counts. The two oversubscribed combinations were rejected. The others dealt unique families. No new server, private cards or mastery evidence.
 
 QA-01 Medium was an initial Firefox timeout at a custom 22-second limit. At repository defaults all six journeys passed across Chromium, Firefox and WebKit. Local WebKit used installed supplemental libraries. Build, 89 unit tests and deterministic QA passed before integration. All four reviewers rechecked their fixes and found no remaining release blockers.
+
+After integration with the recall and monitor releases the architecture reviewer independently verified the combined logic digest. Only that field changed relative to the integrated baseline.

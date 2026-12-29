@@ -1,3 +1,4 @@
+import { reportFailure } from "./report";
 import { heartbeat } from "./heartbeat";
 import { decoder, sendSnapshot } from "./frames";
 import { trace, observe, safeType } from "./trace";
@@ -92,6 +93,11 @@ export function connectRoom(
     send = () => {};
     release();
   }
+  function connectionFailed(error: string) {
+    if (stopped) return;
+    void reportFailure(joined ? "reconnect" : hello.create ? "create" : "join");
+    fail(error);
+  }
   function fail(error: string) {
     trace("session failed");
     stop();
@@ -126,7 +132,7 @@ export function connectRoom(
           ? "Raum nicht gefunden. Prüft den Code und lasst die Spielleitung den Raum im Vordergrund öffnen."
           : "Der Spielkanal antwortet nicht. Probiert dasselbe WLAN oder ein anderes Netz.";
       if (!joined && ++attempt >= (mobileGuest ? 24 : 5)) {
-        fail(
+        connectionFailed(
           failure ||
             (missing
               ? "Raum nicht gefunden. Prüfe den Code und ob der Raum noch offen ist."
@@ -137,7 +143,7 @@ export function connectRoom(
       if (joined)
         expiry ??= setTimeout(
           () =>
-            fail(
+            connectionFailed(
               "Die Verbindung ist abgelaufen. Bitte um eine neue Einladung.",
             ),
           90000,
@@ -262,7 +268,7 @@ export function connectRoom(
       }
       if (typeof RTCPeerConnection === "undefined") {
         trace("WebRTC unsupported");
-        return fail(
+        return connectionFailed(
           "WebRTC fehlt. Öffne den Link direkt in einem aktuellen Browser.",
         );
       }
@@ -292,7 +298,9 @@ export function connectRoom(
         clearTimeout(timeout);
         expiry ??= setTimeout(
           () =>
-            fail("Die Verbindung ist abgelaufen. Erstelle einen neuen Raum."),
+            connectionFailed(
+              "Die Verbindung ist abgelaufen. Erstelle einen neuen Raum.",
+            ),
           90000,
         );
         function repair() {
@@ -435,7 +443,7 @@ export function connectRoom(
   }
   expiry = setTimeout(
     () =>
-      fail(
+      connectionFailed(
         failure ||
           "Keine Verbindung. Prüft, ob der Raum offen ist und beide Geräte online sind.",
       ),

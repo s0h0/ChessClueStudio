@@ -251,7 +251,7 @@ function Product({ route, embedded }: { route: string; embedded: boolean }) {
       <main id="start">
         {route === "#kartenspiele/basics" ? (
           <Suspense fallback={<p role="status">Kartensets …</p>}>
-            <CardSets />
+            <CardSets actions={actions} />
           </Suspense>
         ) : route === "#kartenspiele" ? (
           <Suspense fallback={<p role="status">Card Game …</p>}>

@@ -11,6 +11,12 @@ test("Card Game catalogue, examples, rules and learning map", async ({
     "Card Game Basics",
     "Card Game Advanced",
   ]);
+  await expect(game.locator(".cg-gallery .deck-product")).toBeVisible();
+  await game.getByLabel("Nächstes Produktbild").click();
+  await expect(game.locator(".cg-gallery img")).toHaveAttribute(
+    "alt",
+    /Lernkarten/,
+  );
   await game.getByLabel("Nächstes Produktbild").click();
   await expect
     .poll(() =>
@@ -65,12 +71,14 @@ test("Basics tiles open a standalone set catalogue", async ({ page }) => {
     ["#kartenspiele", ".cg-gallery"],
   ]) {
     await page.goto("/" + path);
+    if (tile === ".cg-gallery")
+      await page.getByLabel("Nächstes Produktbild").click();
     const image = page.locator(tile + " img");
     await image.scrollIntoViewIfNeeded();
     const box = (await image.boundingBox())!;
     await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
     await expect(page).toHaveURL(/#kartenspiele\/basics$/);
-    await expect(page.locator(".sets-grid h2")).toHaveCount(10);
+    await expect(page.locator(".sets-grid h3")).toHaveCount(10);
     await expect(
       page.locator(".cg-rules,#proberunde,.cg-mate,.cg-map,#kaufen"),
     ).toHaveCount(0);
@@ -91,4 +99,38 @@ test("Basics tiles open a standalone set catalogue", async ({ page }) => {
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(320);
+});
+
+test("Ten individual product designs and the collection with action cards", async ({
+  page,
+}) => {
+  await page.goto("/#kartenspiele");
+  await page.locator(".cg-nav a").click();
+  const products = page.locator(".sets-grid .deck-product");
+  await expect(products).toHaveCount(10);
+  await expect(products).toContainText([
+    "Schachbrett",
+    "Figuren",
+    "Zugregeln",
+    "Königsschutz",
+    "Verteidigung",
+    "Taktik",
+    "Schachmatt",
+    "Eröffnung",
+    "Endspiel",
+    "Strategie",
+  ]);
+  expect(
+    new Set(
+      await products.evaluateAll((nodes) =>
+        nodes.map((n) => n.getAttribute("aria-label")),
+      ),
+    ).size,
+  ).toBe(10);
+  await expect(page.locator(".sets-package")).toContainText("408 Aufgaben");
+  await page.getByText("Die fünf Aktionsarten").click();
+  await expect(page.locator(".sets-package details p")).toHaveCount(5);
+  await expect(page.locator(".sets-package details")).toContainText(
+    "Herausforderung",
+  );
 });

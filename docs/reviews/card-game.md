@@ -24,3 +24,9 @@ The sole changed key was logic. Reviewed the added route, the inclusion of CardG
 ## Basics catalogue navigation
 
 This small read-only navigation change reuses the ten public mini-decks without changes to questions, objectives, sequence or answer logic. Compared metadata and task counts to the default master, and prerequisites to the mini-deck concept. The separate 164-card shop draft is labelled separately. The sole technical snapshot change covers links in CardGame and route selection in product. Accepted after diff inspection and independent QA review with no blockers. No change to trainer approval. Focused Chromium checks verified all three tile links, back navigation, topic disclosure and mobile reload. The existing image filename test requires production assets and is checked in Pages CI.
+
+## Individual packs and collection
+
+Compared the ten pack motifs, titles and colours with the public deck list. The total counts exercises only. The five existing action types are shown without promising quantities or prices. All artwork is a web concept using the existing mascot and Lucide icons. No print or sales approval.
+
+Independent domain, architecture, UX and QA reviews found no high or critical issues. Clarified the two separate shop concepts and the relationship between the curriculum and the decks. Placed the collection first, moved the action cards off the tenth spine, keyed artwork by deck ID and tested each title. Inspected desktop and mobile layouts. All three targeted Chromium cases passed. Reviewed and accepted only the technical logic fingerprint for the gallery, links and passing existing action descriptions into the catalogue. No changes to exercise content, progression, scoring or trainer approval.

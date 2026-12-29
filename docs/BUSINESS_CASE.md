@@ -1,5 +1,7 @@
 # ChessClue · Geschäftsmodell und Sortiment
 
+[KDP-Vergleich für Quizkartenheft und Arbeitsblättermappe](KDP.md) · Vier Ausstattungen, Druckkosten und Gewinnschwellen für Amazon.de.
+
 **Empfehlung für den ersten Test**  
 Mit dem Grundspiel, einem Schulset und einem Vereinsset starten. Alle drei nutzen dieselben Aufgabentypen. Familien können das Spiel selbst ausprobieren, Schulen und Vereine können eine fertige Stunde testen. Erst nach diesem Vergleich lohnt die Entscheidung über Druckauflage, Lizenzen und Personal.
 

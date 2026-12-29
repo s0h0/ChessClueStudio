@@ -1,5 +1,6 @@
 # Release notes
-n## KI-Coach · Training mit Clue
+
+## KI-Coach · Training mit Clue
 
 - Starte auf Leicht, spiele mit beiden Farben und sieh frühere Züge samt Erklärung an.
 - Übe Taktik, Eröffnung, Endspiel und Matt in eigenen Stellungen. Die lokale Auswertung trennt Hilfe und selbstständige Versuche.

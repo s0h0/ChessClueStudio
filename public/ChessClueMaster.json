@@ -13175,7 +13175,7 @@
       "objective": "Schach entdecken",
       "prerequisites": "",
       "difficulty": 2,
-      "stage": "P2",
+      "stage": "P1",
       "editions": [
         {
           "deck": "mini-04",
@@ -13185,63 +13185,72 @@
         }
       ],
       "question": {
-        "de": "Welche schwarze Figur greift den weißen König an?"
+        "de": "Alarm am Burgtor! Steht der weiße König im Schach?"
       },
       "answer": {
-        "de": "Der [correct|Turm auf e8] gibt Schach."
+        "de": "[correct|Ja], der Turm gibt Schach."
       },
       "explanation": {
-        "de": "Auf der e-Linie ist der Weg bis zum König frei. Weiß muss ihn jetzt retten. Der König wird nie geschlagen."
+        "de": "Der Weg ist frei. Weiß muss den König jetzt retten. Geschlagen wird der König nie."
       },
       "hints": [
         {
-          "de": "Wenn eine Figur das Feld des Königs angreift, steht er im Schach. Schau, wer freie Bahn zu ihm hat."
+          "de": "Greift eine Figur das Feld des Königs an, steht er im Schach. Fahr den Pfeil nach."
         }
       ],
       "visible": 1,
       "options": [],
       "front": [
         {
-          "fen": "k3r3/8/8/8/8/8/8/4K3 w - - 0 1",
+          "fen": "8/8/8/k1r5/8/8/8/2K5 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
-          "coordinates": true,
+          "coordinates": false,
+          "cutout": 5,
           "rule": "Schach entdecken",
           "marks": [
             {
               "stage": 0,
               "role": "focus",
               "shape": "square",
-              "from": "e1"
+              "from": "c1"
+            },
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "arrow",
+              "from": "c5",
+              "to": "c1"
             }
           ]
         }
       ],
       "back": [
         {
-          "fen": "k3r3/8/8/8/8/8/8/4K3 w - - 0 1",
+          "fen": "8/8/8/k1r5/8/8/8/2K5 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
-          "coordinates": true,
+          "coordinates": false,
+          "cutout": 5,
           "rule": "Schach entdecken",
           "marks": [
             {
               "stage": 0,
               "role": "solution",
               "shape": "arrow",
-              "from": "e8",
-              "to": "e1"
+              "from": "c5",
+              "to": "c1"
             },
             {
               "stage": 0,
               "role": "correct",
               "shape": "square",
-              "from": "e8"
+              "from": "c5"
             }
           ]
         }
       ],
-      "source": "ChessClue · M04 · Schau",
+      "source": "ChessClue · M04 · Spur",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -13265,63 +13274,71 @@
         }
       ],
       "question": {
-        "de": "Der Läufer kommt dazu. Steht Weiß noch im Schach?"
+        "de": "Der Läufer stellt sich vor das Tor. Steht der König noch im Schach?"
       },
       "answer": {
-        "de": "Der König ist [correct|sicher]."
+        "de": "[correct|Nein], der Läufer hält den Turm auf."
       },
       "explanation": {
-        "de": "Der weiße Läufer versperrt dem Turm den Weg."
+        "de": "Der Turm kann nicht über den Läufer springen. Der König ist sicher."
       },
       "hints": [
         {
-          "de": "Ein Turm kann nicht über andere Figuren springen."
+          "de": "Lass den Finger wieder beim Turm starten. Wo musst du anhalten?"
         }
       ],
       "visible": 1,
       "options": [],
       "front": [
         {
-          "fen": "k3r3/8/8/8/8/4B3/8/4K3 w - - 0 1",
+          "fen": "8/8/8/k1r5/8/8/2B5/2K5 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
-          "coordinates": true,
+          "coordinates": false,
+          "cutout": 5,
           "rule": "Schach entdecken",
           "marks": [
             {
               "stage": 0,
               "role": "focus",
               "shape": "square",
-              "from": "e1"
+              "from": "c1"
             }
           ]
         }
       ],
       "back": [
         {
-          "fen": "k3r3/8/8/8/8/4B3/8/4K3 w - - 0 1",
+          "fen": "8/8/8/k1r5/8/8/2B5/2K5 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
-          "coordinates": true,
+          "coordinates": false,
+          "cutout": 5,
           "rule": "Schach entdecken",
           "marks": [
             {
               "stage": 0,
               "role": "solution",
               "shape": "arrow",
-              "from": "e8",
-              "to": "e3"
+              "from": "c5",
+              "to": "c2"
             },
             {
               "stage": 0,
               "role": "correct",
               "shape": "square",
-              "from": "e3"
+              "from": "c2"
+            },
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "c1"
             }
           ]
         }
       ],
-      "source": "ChessClue · M04 · Vergleiche",
+      "source": "ChessClue · M04 · Was hat sich verändert?",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -13345,75 +13362,65 @@
         }
       ],
       "question": {
-        "de": "Der Läufer gibt Schach. Über welche Felder führt sein Angriff?"
+        "de": "Der Läufer gibt Schach. Zeig das Feld zwischen ihm und dem König."
       },
       "answer": {
-        "de": "Dazwischen liegen [correct|c3 und d2]."
+        "de": "Es liegt [correct|schräg links über dem König]."
       },
       "explanation": {
-        "de": "Die Diagonale führt von b4 bis zum König auf e1. Ein Schach vom Läufer heißt Läuferschach."
+        "de": "Fahr die Diagonale nach. Schon nach dem ersten Schritt bist du auf dem gesuchten Feld."
       },
       "hints": [
         {
-          "de": "Folge den Ecken der Felder von b4 bis zum König."
+          "de": "Folge dem Läufer von Ecke zu Ecke."
         }
       ],
       "visible": 1,
       "options": [],
       "front": [
         {
-          "fen": "k7/8/8/8/1b6/8/8/4K3 w - - 0 1",
+          "fen": "8/8/8/k7/8/b7/8/2K5 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
-          "coordinates": true,
+          "coordinates": false,
+          "cutout": 5,
           "rule": "Schach entdecken",
           "marks": [
             {
               "stage": 0,
               "role": "focus",
               "shape": "square",
-              "from": "b4"
-            },
-            {
-              "stage": 0,
-              "role": "focus",
-              "shape": "square",
-              "from": "e1"
+              "from": "c1"
             }
           ]
         }
       ],
       "back": [
         {
-          "fen": "k7/8/8/8/1b6/8/8/4K3 w - - 0 1",
+          "fen": "8/8/8/k7/8/b7/8/2K5 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
-          "coordinates": true,
+          "coordinates": false,
+          "cutout": 5,
           "rule": "Schach entdecken",
           "marks": [
             {
               "stage": 0,
               "role": "solution",
               "shape": "arrow",
-              "from": "b4",
-              "to": "e1"
+              "from": "a3",
+              "to": "c1"
             },
             {
               "stage": 0,
               "role": "correct",
               "shape": "square",
-              "from": "c3"
-            },
-            {
-              "stage": 0,
-              "role": "correct",
-              "shape": "square",
-              "from": "d2"
+              "from": "b2"
             }
           ]
         }
       ],
-      "source": "ChessClue · M04 · Spur",
+      "source": "ChessClue · M04 · Zeige",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -13427,7 +13434,7 @@
       "objective": "Schach entdecken",
       "prerequisites": "",
       "difficulty": 2,
-      "stage": "P2",
+      "stage": "P3",
       "editions": [
         {
           "deck": "mini-04",
@@ -13437,17 +13444,17 @@
         }
       ],
       "question": {
-        "de": "Du stehst im Schach. Was muss dein nächster Zug schaffen?"
+        "de": "Dein König steht im Schach. Was ist jetzt am wichtigsten?"
       },
       "answer": {
-        "de": "C · Er muss das [correct|Schach abwehren]."
+        "de": "C · Du musst das [correct|Schach abwehren]."
       },
       "explanation": {
-        "de": "Solange der eigene König angegriffen bleibt, ist der Zug verboten."
+        "de": "Abwehren heißt, den König aus der Gefahr zu retten. Das geht vor."
       },
       "hints": [
         {
-          "de": "Wer jetzt ziehen muss, ist am Zug. Prüfe, ob dein König nach dem Zug sicher ist."
+          "de": "Du bist am Zug. Das heißt, du ziehst jetzt. Danach muss dein König sicher sein."
         }
       ],
       "visible": 1,
@@ -13455,14 +13462,14 @@
         {
           "id": "A",
           "text": {
-            "de": "Die Dame retten"
+            "de": "Einen Bauern vorziehen"
           },
           "correct": false
         },
         {
           "id": "B",
           "text": {
-            "de": "Den Gegner angreifen"
+            "de": "Die Dame retten"
           },
           "correct": false
         },
@@ -13490,7 +13497,7 @@
       "objective": "Wegziehen",
       "prerequisites": "",
       "difficulty": 2,
-      "stage": "P2",
+      "stage": "P1",
       "editions": [
         {
           "deck": "mini-04",
@@ -13500,87 +13507,78 @@
         }
       ],
       "question": {
-        "de": "Der Turm gibt Schach. Wohin kann Weiß fliehen, nach d1 oder e2?"
+        "de": "Der Turm gibt Schach. Ist der König am Ende des Pfeils sicher?"
       },
       "answer": {
-        "de": "Der König flieht nach [correct|d1]."
+        "de": "[correct|Ja], links ist er sicher."
       },
       "explanation": {
-        "de": "Auf e2 greift der Turm den König weiter an. Auf d1 ist er sicher. Das ist ein Fluchtfeld."
+        "de": "Er steht neben dem Weg des Turms. So ein sicheres Ziel heißt Fluchtfeld."
       },
       "hints": [
         {
-          "de": "Verfolge die Linie des Turms bis zum Brettrand."
+          "de": "Der Turm greift gerade nach unten an. Geh mit dem König einen Schritt zur Seite."
         }
       ],
       "visible": 1,
       "options": [],
       "front": [
         {
-          "fen": "k3r3/8/8/8/8/8/8/4K3 w - - 0 1",
+          "fen": "8/8/8/k1r5/8/8/8/2K5 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
-          "coordinates": true,
+          "coordinates": false,
+          "cutout": 5,
           "rule": "Wegziehen",
           "marks": [
             {
               "stage": 0,
               "role": "focus",
               "shape": "square",
-              "from": "e1"
+              "from": "b1"
             },
             {
               "stage": 0,
-              "role": "candidate",
-              "shape": "square",
-              "from": "d1"
-            },
-            {
-              "stage": 0,
-              "role": "candidate",
-              "shape": "square",
-              "from": "e2"
+              "role": "focus",
+              "shape": "arrow",
+              "from": "c1",
+              "to": "b1"
             }
           ]
         }
       ],
       "back": [
         {
-          "fen": "k3r3/8/8/8/8/8/8/3K4 b - - 0 1",
+          "fen": "8/8/8/k1r5/8/8/8/1K6 b - - 1 1",
           "kind": "teaching",
           "orientation": "white",
-          "coordinates": true,
+          "coordinates": false,
+          "cutout": 5,
           "rule": "Wegziehen",
           "marks": [
             {
               "stage": 0,
               "role": "focus",
               "shape": "square",
-              "from": "e1"
+              "from": "c1"
             },
             {
               "stage": 0,
               "role": "solution",
               "shape": "arrow",
-              "from": "e1",
-              "to": "d1"
+              "from": "c1",
+              "to": "b1"
             },
             {
               "stage": 0,
               "role": "correct",
               "shape": "square",
-              "from": "d1"
-            },
-            {
-              "stage": 0,
-              "role": "incorrect",
-              "shape": "square",
-              "from": "e2"
+              "from": "b1"
             }
           ]
         }
       ],
-      "source": "ChessClue · M04 · Zeige",
+      "source": "ChessClue · M04 · Mach vor",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -13604,64 +13602,79 @@
         }
       ],
       "question": {
-        "de": "Darf der weiße König auf e2 näher an den schwarzen heran?"
+        "de": "Der weiße König will zum blauen Feld. Darf er so nah an den schwarzen König?"
       },
       "answer": {
-        "de": "Das Feld e2 ist [correct|tabu]."
+        "de": "[correct|Nein], die Könige wären Nachbarn."
       },
       "explanation": {
-        "de": "Könige dürfen nicht nebeneinander stehen."
+        "de": "Der schwarze König bewacht das Feld. Ein Schritt nach links ist sicher."
       },
       "hints": [
         {
-          "de": "Der König greift jedes Feld direkt neben sich an, auch schräg."
+          "de": "Ein König bewacht alle Felder direkt neben sich, auch die schrägen."
         }
       ],
       "visible": 1,
       "options": [],
       "front": [
         {
-          "fen": "8/8/8/8/8/4k3/8/4K3 w - - 0 1",
+          "fen": "8/8/8/8/p7/2k5/8/2K5 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
-          "coordinates": true,
+          "coordinates": false,
+          "cutout": 5,
           "rule": "Wegziehen",
           "marks": [
             {
               "stage": 0,
               "role": "focus",
               "shape": "square",
-              "from": "e1"
-            },
-            {
-              "stage": 0,
-              "role": "candidate",
-              "shape": "square",
-              "from": "e2"
+              "from": "c2"
             }
           ]
         }
       ],
       "back": [
         {
-          "fen": "8/8/8/8/8/4k3/8/4K3 w - - 0 1",
+          "fen": "8/8/8/8/p7/2k5/8/1K6 b - - 1 1",
           "kind": "teaching",
           "orientation": "white",
-          "coordinates": true,
+          "coordinates": false,
+          "cutout": 5,
           "rule": "Wegziehen",
           "marks": [
             {
               "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "c1"
+            },
+            {
+              "stage": 0,
               "role": "solution",
               "shape": "arrow",
-              "from": "e3",
-              "to": "e2"
+              "from": "c1",
+              "to": "b1"
+            },
+            {
+              "stage": 0,
+              "role": "correct",
+              "shape": "square",
+              "from": "b1"
             },
             {
               "stage": 0,
               "role": "incorrect",
               "shape": "square",
-              "from": "e2"
+              "from": "c2"
+            },
+            {
+              "stage": 0,
+              "role": "threat",
+              "shape": "arrow",
+              "from": "c3",
+              "to": "c2"
             }
           ]
         }
@@ -13680,7 +13693,7 @@
       "objective": "Wegziehen",
       "prerequisites": "",
       "difficulty": 2,
-      "stage": "P2",
+      "stage": "P3",
       "editions": [
         {
           "deck": "mini-04",
@@ -13690,17 +13703,17 @@
         }
       ],
       "question": {
-        "de": "Der Turm gibt Schach. Finde beide Auswege aus der Ecke."
+        "de": "Jetzt sitzt der König in der Ecke. Leg auf jedes Fluchtfeld ein Plättchen."
       },
       "answer": {
-        "de": "Weiß kann nach [correct|b1 oder b2]."
+        "de": "Er kann nach [correct|b1 oder b2] fliehen."
       },
       "explanation": {
-        "de": "Die a-Linie ist angegriffen."
+        "de": "Rechts vom König liegt b1, schräg rechts darüber b2. Auf a2 droht weiter der Turm."
       },
       "hints": [
         {
-          "de": "Prüfe alle drei Nachbarfelder von a1."
+          "de": "Prüfe die drei Nachbarfelder. Wo kommt der Turm hin?"
         }
       ],
       "visible": 1,
@@ -13751,7 +13764,7 @@
           ]
         }
       ],
-      "source": "ChessClue · M04 · Paar",
+      "source": "ChessClue · M04 · Lege",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -13765,7 +13778,7 @@
       "objective": "Wegziehen",
       "prerequisites": "",
       "difficulty": 2,
-      "stage": "P2",
+      "stage": "P3",
       "editions": [
         {
           "deck": "mini-04",
@@ -13775,10 +13788,10 @@
         }
       ],
       "question": {
-        "de": "Weiß steht im Schach. Welches gelbe Feld ist eine Falle?"
+        "de": "Clue hat drei Auswege markiert. Welches gelbe Feld ist eine Falle?"
       },
       "answer": {
-        "de": "Auf [correct|d2] steht der König weiter im Schach."
+        "de": "Auf [correct|d2] bleibt der König im Schach."
       },
       "explanation": {
         "de": "Der Läufer erreicht d2 auf seiner Diagonale. Auf f1 und f2 ist der König sicher."
@@ -13857,7 +13870,7 @@
           ]
         }
       ],
-      "source": "ChessClue · M04 · Partner",
+      "source": "ChessClue · M04 · Fehlerjagd",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -13871,7 +13884,7 @@
       "objective": "Schlagen oder blockieren",
       "prerequisites": "",
       "difficulty": 2,
-      "stage": "P2",
+      "stage": "P1",
       "editions": [
         {
           "deck": "mini-04",
@@ -13881,136 +13894,53 @@
         }
       ],
       "question": {
-        "de": "Wie kann sich der König mit einem Schlag retten?"
+        "de": "Der Turm steht direkt vor dem Tor. Kann der König ihn schlagen?"
       },
       "answer": {
-        "de": "Er schlägt den [correct|Turm auf e2]."
+        "de": "[correct|Ja], der König schlägt den Turm."
       },
       "explanation": {
-        "de": "Kein anderer schwarzer Stein schützt den Turm. Er ist ungedeckt. Auf e2 ist der König sicher."
+        "de": "Nimm den Turm weg. Stell den König auf sein Feld. Der schwarze König ist zu weit weg."
       },
       "hints": [
         {
-          "de": "Schau, ob eine andere schwarze Figur das Feld des Turms angreift."
+          "de": "Der König darf den Angreifer schlagen, wenn er danach sicher steht."
         }
       ],
       "visible": 1,
       "options": [],
       "front": [
         {
-          "fen": "k7/8/8/8/8/8/4r3/4K3 w - - 0 1",
+          "fen": "8/8/8/k7/8/8/2r5/2K5 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
-          "coordinates": true,
+          "coordinates": false,
+          "cutout": 5,
           "rule": "Schlagen oder blockieren",
           "marks": [
             {
               "stage": 0,
               "role": "focus",
               "shape": "square",
-              "from": "e1"
-            }
-          ]
-        }
-      ],
-      "back": [
-        {
-          "fen": "k7/8/8/8/8/8/4K3/8 b - - 0 1",
-          "kind": "teaching",
-          "orientation": "white",
-          "coordinates": true,
-          "rule": "Schlagen oder blockieren",
-          "marks": [
-            {
-              "stage": 0,
-              "role": "focus",
-              "shape": "square",
-              "from": "e1"
+              "from": "c2"
             },
             {
               "stage": 0,
-              "role": "solution",
+              "role": "focus",
               "shape": "arrow",
-              "from": "e1",
-              "to": "e2"
-            },
-            {
-              "stage": 0,
-              "role": "correct",
-              "shape": "square",
-              "from": "e2"
-            }
-          ]
-        }
-      ],
-      "source": "ChessClue · M04 · Zeige",
-      "asOf": "",
-      "move": "",
-      "checks": [],
-      "approved": false,
-      "mapped": true
-    },
-    {
-      "id": "M04-mini-010",
-      "kind": "diagram",
-      "module": "M04",
-      "objective": "Schlagen oder blockieren",
-      "prerequisites": "",
-      "difficulty": 2,
-      "stage": "P2",
-      "editions": [
-        {
-          "deck": "mini-04",
-          "level": 2,
-          "points": 5,
-          "order": 11
-        }
-      ],
-      "question": {
-        "de": "Schiebe den Läufer vor den König. Wo stoppt er das Turmschach?"
-      },
-      "answer": {
-        "de": "Der Läufer zieht nach [correct|e3]."
-      },
-      "explanation": {
-        "de": "Der Läufer steht jetzt zwischen Turm und König. So blockiert er den Angriff."
-      },
-      "hints": [
-        {
-          "de": "Wo kreuzt seine Diagonale die e-Linie?"
-        }
-      ],
-      "visible": 1,
-      "options": [],
-      "front": [
-        {
-          "fen": "k3r3/8/8/8/8/8/8/2B1K3 w - - 0 1",
-          "kind": "teaching",
-          "orientation": "white",
-          "coordinates": true,
-          "rule": "Schlagen oder blockieren",
-          "marks": [
-            {
-              "stage": 0,
-              "role": "focus",
-              "shape": "square",
-              "from": "c1"
-            },
-            {
-              "stage": 0,
-              "role": "focus",
-              "shape": "square",
-              "from": "e1"
+              "from": "c1",
+              "to": "c2"
             }
           ]
         }
       ],
       "back": [
         {
-          "fen": "k3r3/8/8/8/8/4B3/8/4K3 b - - 0 1",
+          "fen": "8/8/8/k7/8/8/2K5/8 b - - 0 1",
           "kind": "teaching",
           "orientation": "white",
-          "coordinates": true,
+          "coordinates": false,
+          "cutout": 5,
           "rule": "Schlagen oder blockieren",
           "marks": [
             {
@@ -14024,98 +13954,18 @@
               "role": "solution",
               "shape": "arrow",
               "from": "c1",
-              "to": "e3"
+              "to": "c2"
             },
             {
               "stage": 0,
               "role": "correct",
               "shape": "square",
-              "from": "e3"
+              "from": "c2"
             }
           ]
         }
       ],
-      "source": "ChessClue · M04 · Lege",
-      "asOf": "",
-      "move": "",
-      "checks": [],
-      "approved": false,
-      "mapped": true
-    },
-    {
-      "id": "M04-mini-011",
-      "kind": "diagram",
-      "module": "M04",
-      "objective": "Schlagen oder blockieren",
-      "prerequisites": "",
-      "difficulty": 2,
-      "stage": "P2",
-      "editions": [
-        {
-          "deck": "mini-04",
-          "level": 2,
-          "points": 1,
-          "order": 12
-        }
-      ],
-      "question": {
-        "de": "Hilft es hier, etwas zwischen Springer und König zu stellen?"
-      },
-      "answer": {
-        "de": "Der Sprung lässt sich [correct|nicht blockieren]."
-      },
-      "explanation": {
-        "de": "Der Springer überspringt Hindernisse. Hier kann der König nur ausweichen."
-      },
-      "hints": [
-        {
-          "de": "Denk an den Weg des Springers über andere Figuren."
-        }
-      ],
-      "visible": 1,
-      "options": [],
-      "front": [
-        {
-          "fen": "k7/8/8/8/8/5n2/8/4K3 w - - 0 1",
-          "kind": "teaching",
-          "orientation": "white",
-          "coordinates": true,
-          "rule": "Schlagen oder blockieren",
-          "marks": [
-            {
-              "stage": 0,
-              "role": "focus",
-              "shape": "square",
-              "from": "e1"
-            }
-          ]
-        }
-      ],
-      "back": [
-        {
-          "fen": "k7/8/8/8/8/5n2/8/4K3 w - - 0 1",
-          "kind": "teaching",
-          "orientation": "white",
-          "coordinates": true,
-          "rule": "Schlagen oder blockieren",
-          "marks": [
-            {
-              "stage": 0,
-              "role": "solution",
-              "shape": "bent",
-              "from": "f3",
-              "to": "e1"
-            },
-            {
-              "stage": 0,
-              "role": "correct",
-              "shape": "square",
-              "from": "f3"
-            }
-          ]
-        }
-      ],
-      "source": "ChessClue · M04 · Fehlerjagd",
+      "source": "ChessClue · M04 · Mach vor",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -14135,54 +13985,56 @@
           "deck": "mini-04",
           "level": 2,
           "points": 3,
-          "order": 13
+          "order": 11
         }
       ],
       "question": {
-        "de": "Auf welchem Brett darf der König den Turm schlagen?"
+        "de": "Wo darf der König den Turm schlagen? Zeig auf das passende Brett."
       },
       "answer": {
-        "de": "Das klappt auf Brett [focus|A]."
+        "de": "Auf Brett [focus|A] geht es."
       },
       "explanation": {
-        "de": "Auf B deckt der Läufer den Turm. Auf A führt seine Diagonale an e2 vorbei."
+        "de": "Auf A zieht der König sicher vor. Auf B deckt der Läufer den Turm."
       },
       "hints": [
         {
-          "de": "Eine Figur ist gedeckt, wenn ein anderer Stein ihrer Farbe ihr Feld schützt."
+          "de": "Bewacht der Läufer das Feld des Turms, deckt er ihn. Folge der Diagonale."
         }
       ],
       "visible": 1,
       "options": [],
       "front": [
         {
-          "fen": "k7/b7/8/8/8/8/4r3/4K3 w - - 0 1",
+          "fen": "8/8/8/k3b3/8/8/2r5/2K5 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": false,
+          "cutout": 5,
           "rule": "Schlagen oder blockieren",
           "marks": [
             {
               "stage": 0,
               "role": "focus",
               "shape": "square",
-              "from": "e2"
+              "from": "c2"
             }
           ],
           "label": "A"
         },
         {
-          "fen": "k7/8/8/1b6/8/8/4r3/4K3 w - - 0 1",
+          "fen": "8/8/8/k7/4b3/8/2r5/2K5 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": false,
+          "cutout": 5,
           "rule": "Schlagen oder blockieren",
           "marks": [
             {
               "stage": 0,
               "role": "focus",
               "shape": "square",
-              "from": "e2"
+              "from": "c2"
             }
           ],
           "label": "B"
@@ -14190,33 +14042,49 @@
       ],
       "back": [
         {
-          "fen": "k7/b7/8/8/8/8/4r3/4K3 w - - 0 1",
+          "fen": "8/8/8/k3b3/8/8/2K5/8 b - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": false,
+          "cutout": 5,
           "rule": "Schlagen oder blockieren",
           "marks": [
             {
               "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "c1",
+              "to": "c2"
+            },
+            {
+              "stage": 0,
               "role": "correct",
               "shape": "square",
-              "from": "e2"
+              "from": "c2"
             }
           ],
           "label": "A"
         },
         {
-          "fen": "k7/8/8/1b6/8/8/4r3/4K3 w - - 0 1",
+          "fen": "8/8/8/k7/4b3/8/2r5/2K5 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": false,
+          "cutout": 5,
           "rule": "Schlagen oder blockieren",
           "marks": [
             {
               "stage": 0,
-              "role": "focus",
+              "role": "threat",
+              "shape": "arrow",
+              "from": "e4",
+              "to": "c2"
+            },
+            {
+              "stage": 0,
+              "role": "incorrect",
               "shape": "square",
-              "from": "e2"
+              "from": "c2"
             }
           ],
           "label": "B"
@@ -14230,62 +14098,176 @@
       "mapped": true
     },
     {
-      "id": "M04-mini-013",
-      "kind": "choice",
+      "id": "M04-mini-010",
+      "kind": "diagram",
       "module": "M04",
-      "objective": "Schachmatt",
+      "objective": "Schlagen oder blockieren",
       "prerequisites": "",
       "difficulty": 2,
-      "stage": "P2",
+      "stage": "P1",
       "editions": [
         {
           "deck": "mini-04",
           "level": 2,
-          "points": 2,
-          "order": 14
+          "points": 5,
+          "order": 12
         }
       ],
       "question": {
-        "de": "Wann ist der König schachmatt, kurz matt?"
+        "de": "Der König bleibt am Tor. Wohin kann der Läufer ziehen, um ihn zu retten?"
       },
       "answer": {
-        "de": "B · Er steht [correct|ohne Rettung im Schach]."
+        "de": "Er zieht [correct|zwei Felder schräg nach rechts oben]."
       },
       "explanation": {
-        "de": "Greift eine Figur den König an und hilft keine der drei Rettungen, ist die Partie verloren."
+        "de": "Dort steht er zwischen Turm und König. So stoppt er das Schach."
       },
       "hints": [
         {
-          "de": "Prüfe alle drei Rettungen. Kann der König fliehen? Kann jemand den Angreifer schlagen oder stoppen?"
+          "de": "Stell den Läufer zwischen Turm und König. So blockierst du den Angriff."
         }
       ],
       "visible": 1,
-      "options": [
+      "options": [],
+      "front": [
         {
-          "id": "A",
-          "text": {
-            "de": "Bei jedem Schach"
-          },
-          "correct": false
-        },
-        {
-          "id": "B",
-          "text": {
-            "de": "Bei Schach ohne Rettung"
-          },
-          "correct": true
-        },
-        {
-          "id": "C",
-          "text": {
-            "de": "Wenn er allein ist"
-          },
-          "correct": false
+          "fen": "8/8/8/1kr5/8/8/8/B1K5 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "cutout": 5,
+          "rule": "Schlagen oder blockieren",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "a1"
+            }
+          ]
         }
       ],
-      "front": [],
-      "back": [],
-      "source": "https://handbook.fide.com/chapter/E012023",
+      "back": [
+        {
+          "fen": "8/8/8/1kr5/8/2B5/8/2K5 b - - 1 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "cutout": 5,
+          "rule": "Schlagen oder blockieren",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "a1"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "a1",
+              "to": "c3"
+            },
+            {
+              "stage": 0,
+              "role": "correct",
+              "shape": "square",
+              "from": "c3"
+            }
+          ]
+        }
+      ],
+      "source": "ChessClue · M04 · Stell dich dazwischen",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
+      "id": "M04-mini-011",
+      "kind": "diagram",
+      "module": "M04",
+      "objective": "Schlagen oder blockieren",
+      "prerequisites": "",
+      "difficulty": 2,
+      "stage": "P3",
+      "editions": [
+        {
+          "deck": "mini-04",
+          "level": 2,
+          "points": 1,
+          "order": 13
+        }
+      ],
+      "question": {
+        "de": "Der Springer gibt Schach. Hilft es wieder, den Läufer dazwischenzustellen?"
+      },
+      "answer": {
+        "de": "[correct|Nein], der Springer springt darüber."
+      },
+      "explanation": {
+        "de": "Hier hilft ein Schritt nach links. Denk an die drei Ideen. Fliehen, schlagen, blockieren."
+      },
+      "hints": [
+        {
+          "de": "Denk an die Hürden auf dem Reitplatz."
+        }
+      ],
+      "visible": 1,
+      "options": [],
+      "front": [
+        {
+          "fen": "8/8/8/k7/8/1n6/8/B1K5 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "cutout": 5,
+          "rule": "Schlagen oder blockieren",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "bent",
+              "from": "b3",
+              "to": "c1"
+            }
+          ]
+        }
+      ],
+      "back": [
+        {
+          "fen": "8/8/8/k7/8/1n6/8/BK6 b - - 1 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "cutout": 5,
+          "rule": "Schlagen oder blockieren",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "c1"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "c1",
+              "to": "b1"
+            },
+            {
+              "stage": 0,
+              "role": "correct",
+              "shape": "square",
+              "from": "b1"
+            }
+          ]
+        }
+      ],
+      "source": "ChessClue · M04 · Vergleiche",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -14305,21 +14287,21 @@
           "deck": "mini-04",
           "level": 2,
           "points": 4,
-          "order": 15
+          "order": 14
         }
       ],
       "question": {
-        "de": "Schwarz ist am Zug. Wer schützt die Dame auf g7?"
+        "de": "Die Dame gibt Schach. Wer bewacht sie?"
       },
       "answer": {
-        "de": "Der [correct|weiße König] schützt sie."
+        "de": "Der [correct|weiße König] deckt die Dame."
       },
       "explanation": {
-        "de": "Der König auf f6 bewacht g7. Schwarz darf die Dame deshalb nicht schlagen."
+        "de": "Er steht schräg neben ihr. Darum darf der schwarze König die Dame nicht schlagen."
       },
       "hints": [
         {
-          "de": "Schau auf die Nachbarfelder der Dame."
+          "de": "Schwarz ist am Zug. Schau, welche weiße Figur das Feld der Dame erreichen kann."
         }
       ],
       "visible": 1,
@@ -14365,7 +14347,7 @@
           ]
         }
       ],
-      "source": "ChessClue · M04 · Schau",
+      "source": "ChessClue · M04 · Detektiv",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -14373,53 +14355,40 @@
       "mapped": true
     },
     {
-      "id": "M04-mini-015",
+      "id": "M04-mini-013",
       "kind": "diagram",
       "module": "M04",
       "objective": "Schachmatt",
       "prerequisites": "",
       "difficulty": 2,
-      "stage": "P2",
+      "stage": "P1",
       "editions": [
         {
           "deck": "mini-04",
           "level": 2,
-          "points": 5,
-          "order": 16
+          "points": 2,
+          "order": 15
         }
       ],
       "question": {
-        "de": "„Matt!“, ruft Weiß. Zeig mit Schwarz, wieso das zu früh ist."
+        "de": "Ist der schwarze König gefangen? Prüfe die drei gelben Felder."
       },
       "answer": {
-        "de": "Der König entkommt etwa nach [correct|h7]."
+        "de": "Er ist [correct|schachmatt], kurz matt."
       },
       "explanation": {
-        "de": "Der König kann nach h7 oder g7 ausweichen. Schach allein reicht nicht."
+        "de": "Die Dame sperrt beide freien Felder. Sie ist gedeckt. Dazwischen passt niemand. Weiß gewinnt."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Im Schach kannst du fliehen, schlagen oder blockieren. Hilft nichts davon, bist du matt."
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
-          "fen": "R6k/8/8/8/8/8/8/K7 b - - 0 1",
-          "kind": "teaching",
-          "orientation": "white",
-          "coordinates": true,
-          "rule": "Schachmatt",
-          "marks": [
-            {
-              "stage": 0,
-              "role": "focus",
-              "shape": "square",
-              "from": "h8"
-            }
-          ]
-        }
-      ],
-      "back": [
-        {
-          "fen": "R7/7k/8/8/8/8/8/K7 w - - 0 1",
+          "fen": "7k/6Q1/5K2/8/8/8/8/8 b - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -14433,68 +14402,21 @@
             },
             {
               "stage": 0,
-              "role": "solution",
-              "shape": "arrow",
-              "from": "h8",
-              "to": "h7"
+              "role": "candidate",
+              "shape": "square",
+              "from": "g8"
             },
             {
               "stage": 0,
-              "role": "correct",
+              "role": "candidate",
               "shape": "square",
               "from": "h7"
-            }
-          ]
-        }
-      ],
-      "source": "ChessClue · M04 · Entscheide",
-      "asOf": "",
-      "move": "",
-      "checks": [],
-      "approved": false,
-      "mapped": true
-    },
-    {
-      "id": "M04-mini-016",
-      "kind": "diagram",
-      "module": "M04",
-      "objective": "Schachmatt",
-      "prerequisites": "",
-      "difficulty": 2,
-      "stage": "P2",
-      "editions": [
-        {
-          "deck": "mini-04",
-          "level": 2,
-          "points": 1,
-          "order": 17
-        }
-      ],
-      "question": {
-        "de": "Schwarz ist dran. Warum hilft keines der drei Nachbarfelder?"
-      },
-      "answer": {
-        "de": "Der König ist [correct|matt]."
-      },
-      "explanation": {
-        "de": "Die Dame gibt Schach und sperrt g8 und h7. Der weiße König deckt sie auf g7."
-      },
-      "hints": [],
-      "visible": 0,
-      "options": [],
-      "front": [
-        {
-          "fen": "7k/6Q1/5K2/8/8/8/8/8 b - - 0 1",
-          "kind": "teaching",
-          "orientation": "white",
-          "coordinates": true,
-          "rule": "Schachmatt",
-          "marks": [
+            },
             {
               "stage": 0,
-              "role": "focus",
+              "role": "candidate",
               "shape": "square",
-              "from": "h8"
+              "from": "g7"
             }
           ]
         }
@@ -14505,7 +14427,7 @@
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
-          "rule": "Schachmatt",
+          "rule": "Eine Partie spielen",
           "marks": [
             {
               "stage": 0,
@@ -14549,7 +14471,188 @@
           ]
         }
       ],
-      "source": "ChessClue · M04 · Mach vor",
+      "source": "ChessClue · M04 · Lege",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
+      "id": "M04-mini-015",
+      "kind": "diagram",
+      "module": "M04",
+      "objective": "Schachmatt",
+      "prerequisites": "",
+      "difficulty": 2,
+      "stage": "P3",
+      "editions": [
+        {
+          "deck": "mini-04",
+          "level": 2,
+          "points": 5,
+          "order": 16
+        }
+      ],
+      "question": {
+        "de": "Der weiße König ist weiter weg. Clue ruft immer noch „Matt!“. Wie rettest du Schwarz?"
+      },
+      "answer": {
+        "de": "Der König [correct|schlägt die Dame]."
+      },
+      "explanation": {
+        "de": "Der weiße König ist zu weit weg von g7. Ein einziger Ausweg genügt."
+      },
+      "hints": [
+        {
+          "de": "Prüfe, wer die Dame jetzt noch deckt."
+        }
+      ],
+      "visible": 1,
+      "options": [],
+      "front": [
+        {
+          "fen": "7k/6Q1/4K3/8/8/8/8/8 b - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Schachmatt",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "h8"
+            }
+          ]
+        }
+      ],
+      "back": [
+        {
+          "fen": "8/6k1/4K3/8/8/8/8/8 w - - 0 2",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Schachmatt",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "h8"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "h8",
+              "to": "g7"
+            },
+            {
+              "stage": 0,
+              "role": "correct",
+              "shape": "square",
+              "from": "g7"
+            }
+          ]
+        }
+      ],
+      "source": "ChessClue · M04 · Was hat sich verändert?",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
+      "id": "M04-mini-016",
+      "kind": "diagram",
+      "module": "M04",
+      "objective": "Schachmatt",
+      "prerequisites": "",
+      "difficulty": 2,
+      "stage": "P4",
+      "editions": [
+        {
+          "deck": "mini-04",
+          "level": 2,
+          "points": 1,
+          "order": 17
+        }
+      ],
+      "question": {
+        "de": "Schwarz ist am Zug. Hat der König noch einen Ausweg oder ist er matt?"
+      },
+      "answer": {
+        "de": "Der König ist [correct|matt]."
+      },
+      "explanation": {
+        "de": "Der obere Turm gibt Schach. Der andere versperrt den Weg nach unten. Beide sind zu weit weg zum Schlagen."
+      },
+      "hints": [],
+      "visible": 0,
+      "options": [],
+      "front": [
+        {
+          "fen": "R6k/1R6/8/8/8/8/8/K7 b - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Schachmatt",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "h8"
+            }
+          ]
+        }
+      ],
+      "back": [
+        {
+          "fen": "R6k/1R6/8/8/8/8/8/K7 b - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Schachmatt",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "a8",
+              "to": "h8"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "b7",
+              "to": "h7"
+            },
+            {
+              "stage": 0,
+              "role": "incorrect",
+              "shape": "square",
+              "from": "g8"
+            },
+            {
+              "stage": 0,
+              "role": "incorrect",
+              "shape": "square",
+              "from": "g7"
+            },
+            {
+              "stage": 0,
+              "role": "incorrect",
+              "shape": "square",
+              "from": "h7"
+            }
+          ]
+        }
+      ],
+      "source": "ChessClue · M04 · Rätsel",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -14563,7 +14666,7 @@
       "objective": "Patt und Remis",
       "prerequisites": "",
       "difficulty": 2,
-      "stage": "P2",
+      "stage": "P1",
       "editions": [
         {
           "deck": "mini-04",
@@ -14573,17 +14676,17 @@
         }
       ],
       "question": {
-        "de": "Schwarz kann nicht ziehen. Gibt die Dame auf f7 auch Schach?"
+        "de": "Schwarz ist dran, hat aber keinen Zug. Gibt die Dame Schach?"
       },
       "answer": {
-        "de": "Das Feld h8 ist [correct|sicher]."
+        "de": "[correct|Nein], der König steht sicher."
       },
       "explanation": {
-        "de": "Die Dame sperrt g8, g7 und h7. Der König auf h8 steht aber nicht im Schach. Ohne erlaubten Zug ist das Patt."
+        "de": "Er kann trotzdem nicht ziehen. Kein Zug und kein Schach? Das heißt Patt."
       },
       "hints": [
         {
-          "de": "Prüfe Reihe, Linie und Diagonalen der Dame."
+          "de": "Schau von der Dame aus gerade und schräg. Liegt der König auf einem ihrer Wege?"
         }
       ],
       "visible": 1,
@@ -14636,7 +14739,7 @@
           ]
         }
       ],
-      "source": "ChessClue · M04 · Schau",
+      "source": "ChessClue · M04 · Spur",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -14660,17 +14763,17 @@
         }
       ],
       "question": {
-        "de": "Schwarz ist am Zug. Wie heißt es, wenn kein Zug möglich ist und der König sicher steht?"
+        "de": "Schwarz ist am Zug. Zeig, warum der König bei diesem Patt nicht wegkommt."
       },
       "answer": {
-        "de": "Das ist [correct|Patt]."
+        "de": "Sie bewacht [correct|alle drei Nachbarfelder]."
       },
       "explanation": {
-        "de": "Niemand gewinnt. Die Partie ist unentschieden. Beim Schach heißt das remis."
+        "de": "Der König selbst steht sicher. Beim Patt gewinnt niemand. Unentschieden heißt auch remis."
       },
       "hints": [
         {
-          "de": "Beim Matt wäre der König angegriffen. Hier steht er sicher."
+          "de": "Lege auf jedes Feld neben dem König ein Plättchen. Welche Felder bewacht die Dame?"
         }
       ],
       "visible": 1,
@@ -14727,7 +14830,7 @@
           ]
         }
       ],
-      "source": "ChessClue · M04 · Entscheide",
+      "source": "ChessClue · M04 · Lege",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -14741,7 +14844,7 @@
       "objective": "Patt und Remis",
       "prerequisites": "",
       "difficulty": 2,
-      "stage": "P2",
+      "stage": "P3",
       "editions": [
         {
           "deck": "mini-04",
@@ -14751,13 +14854,13 @@
         }
       ],
       "question": {
-        "de": "Schwarz zieht. Auf welchem Brett endet die Partie remis durch Patt?"
+        "de": "Schwarz ist am Zug. Auf welchem Brett ist es Patt?"
       },
       "answer": {
-        "de": "Patt siehst du auf Brett [candidate|B]."
+        "de": "Auf Brett [candidate|B] ist es Patt."
       },
       "explanation": {
-        "de": "Auf A gibt die Dame Schach und setzt matt. Auf B sperrt sie nur die Auswege."
+        "de": "Auf A greift die Dame den König an. Das ist matt. Auf B sperrt sie nur die Auswege."
       },
       "hints": [],
       "visible": 0,
@@ -14806,7 +14909,14 @@
           "marks": [
             {
               "stage": 0,
-              "role": "focus",
+              "role": "threat",
+              "shape": "arrow",
+              "from": "g7",
+              "to": "h8"
+            },
+            {
+              "stage": 0,
+              "role": "incorrect",
               "shape": "square",
               "from": "h8"
             }
@@ -14820,6 +14930,24 @@
           "coordinates": false,
           "rule": "Patt und Remis",
           "marks": [
+            {
+              "stage": 0,
+              "role": "incorrect",
+              "shape": "square",
+              "from": "g8"
+            },
+            {
+              "stage": 0,
+              "role": "incorrect",
+              "shape": "square",
+              "from": "g7"
+            },
+            {
+              "stage": 0,
+              "role": "incorrect",
+              "shape": "square",
+              "from": "h7"
+            },
             {
               "stage": 0,
               "role": "correct",
@@ -14844,7 +14972,7 @@
       "objective": "Patt und Remis",
       "prerequisites": "",
       "difficulty": 2,
-      "stage": "P2",
+      "stage": "P3",
       "editions": [
         {
           "deck": "mini-04",
@@ -14854,17 +14982,17 @@
         }
       ],
       "question": {
-        "de": "Nur die Könige sind übrig. Wie endet die Partie?"
+        "de": "Nur die beiden Könige sind übrig. Wer gewinnt?"
       },
       "answer": {
-        "de": "C · Sie endet [correct|remis]."
+        "de": "C · Die Partie endet [correct|remis]."
       },
       "explanation": {
-        "de": "Kein König kann allein mattsetzen. Die Partie ist sofort vorbei."
+        "de": "Keine Seite kann mehr gewinnen. Die Partie ist sofort vorbei."
       },
       "hints": [
         {
-          "de": "Überlege, ob ein König allein mattsetzen kann."
+          "de": "Mit dem König allein kannst du niemanden mattsetzen."
         }
       ],
       "visible": 1,
@@ -14872,21 +15000,21 @@
         {
           "id": "A",
           "text": {
-            "de": "Weiß gewinnt"
+            "de": "Weiß"
           },
           "correct": false
         },
         {
           "id": "B",
           "text": {
-            "de": "Schwarz gewinnt"
+            "de": "Schwarz"
           },
           "correct": false
         },
         {
           "id": "C",
           "text": {
-            "de": "Unentschieden"
+            "de": "Niemand"
           },
           "correct": true
         }
@@ -14907,7 +15035,7 @@
       "objective": "Kleine Rochade",
       "prerequisites": "",
       "difficulty": 2,
-      "stage": "P2",
+      "stage": "P1",
       "editions": [
         {
           "deck": "mini-04",
@@ -14917,17 +15045,17 @@
         }
       ],
       "question": {
-        "de": "Bei der Rochade ziehen König und Turm zusammen. Zeige die kurze Rochade mit Weiß."
+        "de": "Ins Turmzimmer! Wo landet der König bei der kurzen Rochade?"
       },
       "answer": {
-        "de": "Sie landen auf [correct|g1 und f1]."
+        "de": "Er landet auf [correct|g1]."
       },
       "explanation": {
-        "de": "Der König steht auf g1, der Turm auf f1. Zusammen ist das ein Zug. Das nennt man kurz rochieren."
+        "de": "Der Turm kommt direkt links daneben auf f1. Zusammen ist das ein Zug. Das heißt rochieren."
       },
       "hints": [
         {
-          "de": "Der König geht zwei Felder zum näheren Turm. Der Turm springt direkt auf die andere Seite des Königs."
+          "de": "Bei der Rochade ziehen König und Turm zusammen. Folge dem Pfeil zwei Felder zum Turm."
         }
       ],
       "visible": 1,
@@ -14944,20 +15072,21 @@
               "stage": 0,
               "role": "focus",
               "shape": "square",
-              "from": "e1"
+              "from": "g1"
             },
             {
               "stage": 0,
               "role": "focus",
-              "shape": "square",
-              "from": "h1"
+              "shape": "arrow",
+              "from": "e1",
+              "to": "g1"
             }
           ]
         }
       ],
       "back": [
         {
-          "fen": "4k3/8/8/8/8/8/8/5RK1 b - - 0 1",
+          "fen": "4k3/8/8/8/8/8/8/5RK1 b - - 1 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -14978,7 +15107,7 @@
           ]
         }
       ],
-      "source": "ChessClue · M04 · Mach vor",
+      "source": "ChessClue · M04 · Spur",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -15002,17 +15131,17 @@
         }
       ],
       "question": {
-        "de": "Was steht der kurzen Rochade noch im Weg?"
+        "de": "Clue will kurz rochieren. Wer steht im Weg?"
       },
       "answer": {
-        "de": "Der [correct|Läufer auf f1] muss weg."
+        "de": "Der [correct|Läufer auf f1] steht im Weg."
       },
       "explanation": {
-        "de": "Zwischen König und Turm muss der Weg frei sein."
+        "de": "Zwischen den beiden muss alles frei sein. Rochieren geht erst, wenn der Läufer Platz macht."
       },
       "hints": [
         {
-          "de": "Zwischen Turm und König müssen alle Felder frei sein."
+          "de": "Zwischen König und Turm müssen alle Felder frei sein."
         }
       ],
       "visible": 1,
@@ -15081,17 +15210,17 @@
         }
       ],
       "question": {
-        "de": "Der König war auf f1 und ist wieder zurück. Was gilt jetzt?"
+        "de": "Der König ist weggezogen und wieder zurück. Darf er noch rochieren?"
       },
       "answer": {
-        "de": "B · Die Rochade ist [correct|verboten]."
+        "de": "B · Er darf [correct|nicht mehr rochieren]."
       },
       "explanation": {
-        "de": "Sobald der König einmal gezogen hat, darf er nicht mehr rochieren. Auch zurück auf e1 bleibt das so."
+        "de": "Auch wenn er zum Startfeld zurückkehrt, hat der König schon gezogen."
       },
       "hints": [
         {
-          "de": "Der König und der Turm, der mitmacht, dürfen noch nie gezogen haben."
+          "de": "Dein König und der Turm, mit dem du rochierst, dürfen noch nie gezogen haben."
         }
       ],
       "visible": 1,
@@ -15099,21 +15228,21 @@
         {
           "id": "A",
           "text": {
-            "de": "Nur kurz rochieren"
+            "de": "Ja, er ist ja zurück"
           },
           "correct": false
         },
         {
           "id": "B",
           "text": {
-            "de": "Gar nicht rochieren"
+            "de": "Nein, er hat schon gezogen"
           },
           "correct": true
         },
         {
           "id": "C",
           "text": {
-            "de": "Mit beiden Türmen rochieren"
+            "de": "Ja, aber nur mit dem nahen Turm"
           },
           "correct": false
         }
@@ -15144,24 +15273,24 @@
         }
       ],
       "question": {
-        "de": "Weiß steht im Schach. Kann die kurze Rochade helfen?"
+        "de": "Der Turm gibt Schach. Kann der König mit der Rochade fliehen?"
       },
       "answer": {
-        "de": "Die Rochade ist [correct|verboten]."
+        "de": "[correct|Nein], im Schach geht das nicht."
       },
       "explanation": {
-        "de": "Der Turm greift schon das Startfeld des Königs an."
+        "de": "Ein Schritt nach links auf d1 rettet den König."
       },
       "hints": [
         {
-          "de": "Für die Rochade müssen Start, Weg und Ziel des Königs sicher sein."
+          "de": "Schon vor der Rochade muss der König sicher stehen."
         }
       ],
       "visible": 1,
       "options": [],
       "front": [
         {
-          "fen": "k3r3/8/8/8/8/8/8/4K2R w - - 0 1",
+          "fen": "k3r3/8/8/8/8/8/8/4K2R w K - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -15178,7 +15307,7 @@
       ],
       "back": [
         {
-          "fen": "k3r3/8/8/8/8/8/8/4K2R w - - 0 1",
+          "fen": "k3r3/8/8/8/8/8/8/3K3R b - - 1 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -15186,7 +15315,7 @@
           "marks": [
             {
               "stage": 0,
-              "role": "solution",
+              "role": "threat",
               "shape": "arrow",
               "from": "e8",
               "to": "e1"
@@ -15196,11 +15325,24 @@
               "role": "incorrect",
               "shape": "square",
               "from": "e1"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "e1",
+              "to": "d1"
+            },
+            {
+              "stage": 0,
+              "role": "correct",
+              "shape": "square",
+              "from": "d1"
             }
           ]
         }
       ],
-      "source": "ChessClue · M04 · Zeige",
+      "source": "ChessClue · M04 · Fehlerjagd",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -15250,7 +15392,7 @@
       "objective": "Große Rochade",
       "prerequisites": "",
       "difficulty": 2,
-      "stage": "P2",
+      "stage": "P1",
       "editions": [
         {
           "deck": "mini-04",
@@ -15260,50 +15402,53 @@
         }
       ],
       "question": {
-        "de": "Bei der langen Rochade spielt der weiter entfernte Turm mit. Zeige den Zug für Weiß."
+        "de": "Diesmal wartet der Turm links. Zeig den Weg des Königs."
       },
       "answer": {
-        "de": "Der König zieht nach [correct|c1]."
+        "de": "Er geht [correct|zwei Felder nach links]."
       },
       "explanation": {
-        "de": "Der Turm von a1 landet direkt neben dem König auf d1."
+        "de": "Dann kommt der Turm auf die andere Seite, direkt rechts neben den König."
       },
       "hints": [
         {
-          "de": "Beide haben noch nie gezogen. Der König geht zwei Felder zum Turm. Der Turm springt über ihn."
+          "de": "Das ist die lange Rochade. Auch zum weiter entfernten Turm geht der König zwei Felder."
         }
       ],
       "visible": 1,
       "options": [],
       "front": [
         {
-          "fen": "4k3/8/8/8/8/8/8/R3K3 w Q - 0 1",
+          "fen": "8/8/8/4k3/8/8/8/R3K3 w Q - 0 1",
           "kind": "teaching",
           "orientation": "white",
-          "coordinates": true,
+          "coordinates": false,
+          "cutout": 5,
           "rule": "Große Rochade",
           "marks": [
             {
               "stage": 0,
               "role": "focus",
               "shape": "square",
-              "from": "e1"
+              "from": "c1"
             },
             {
               "stage": 0,
               "role": "focus",
-              "shape": "square",
-              "from": "a1"
+              "shape": "arrow",
+              "from": "e1",
+              "to": "c1"
             }
           ]
         }
       ],
       "back": [
         {
-          "fen": "4k3/8/8/8/8/8/8/2KR4 b - - 0 1",
+          "fen": "8/8/8/4k3/8/8/8/2KR4 b - - 1 1",
           "kind": "teaching",
           "orientation": "white",
-          "coordinates": true,
+          "coordinates": false,
+          "cutout": 5,
           "rule": "Große Rochade",
           "marks": [
             {
@@ -15345,16 +15490,20 @@
         }
       ],
       "question": {
-        "de": "Über welches Feld geht der König bei der langen Rochade?"
+        "de": "Spiel die lange Rochade. Auf welches Feld kommt der Turm?"
       },
       "answer": {
-        "de": "Er überquert [correct|d1]."
+        "de": "Der Turm steht auf [correct|d1]."
       },
       "explanation": {
-        "de": "Er startet auf e1 und landet auf c1."
+        "de": "Zieh den König von e1 über d1 nach c1. Stell dann den Turm von a1 auf d1."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Zeig zuerst die zwei Schritte des Königs. Auf das Feld dazwischen kommt der Turm."
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -15381,7 +15530,7 @@
       ],
       "back": [
         {
-          "fen": "4k3/8/8/8/8/8/8/2KR4 b - - 0 1",
+          "fen": "4k3/8/8/8/8/8/8/2KR4 b - - 1 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -15398,11 +15547,17 @@
               "role": "correct",
               "shape": "square",
               "from": "d1"
+            },
+            {
+              "stage": 0,
+              "role": "correct",
+              "shape": "square",
+              "from": "c1"
             }
           ]
         }
       ],
-      "source": "ChessClue · M04 · Zeige",
+      "source": "ChessClue · M04 · Mach vor",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -15426,16 +15581,20 @@
         }
       ],
       "question": {
-        "de": "Weiß hat noch nie König oder Turm gezogen. Was verhindert die lange Rochade?"
+        "de": "König und Turm haben noch nie gezogen. Was stört die lange Rochade?"
       },
       "answer": {
-        "de": "Der Angriff auf [correct|d1] stört."
+        "de": "Der Turm bewacht [correct|d1]."
       },
       "explanation": {
-        "de": "Der König darf kein angegriffenes Feld überqueren."
+        "de": "Genau über dieses Feld müsste der König gehen. Hier kann er stattdessen einen Schritt nach rechts gehen."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Der König darf kein angegriffenes Feld überqueren. Verfolge den schwarzen Turm nach unten."
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -15462,7 +15621,7 @@
       ],
       "back": [
         {
-          "fen": "3r3k/8/8/8/8/8/8/R3K3 w - - 0 1",
+          "fen": "3r3k/8/8/8/8/8/8/R4K2 b - - 1 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -15470,7 +15629,7 @@
           "marks": [
             {
               "stage": 0,
-              "role": "solution",
+              "role": "threat",
               "shape": "arrow",
               "from": "d8",
               "to": "d1"
@@ -15480,11 +15639,24 @@
               "role": "incorrect",
               "shape": "square",
               "from": "d1"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "e1",
+              "to": "f1"
+            },
+            {
+              "stage": 0,
+              "role": "correct",
+              "shape": "square",
+              "from": "f1"
             }
           ]
         }
       ],
-      "source": "ChessClue · M04 · Fehlerjagd",
+      "source": "ChessClue · M04 · Spur",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -15498,7 +15670,7 @@
       "objective": "Große Rochade",
       "prerequisites": "",
       "difficulty": 2,
-      "stage": "P2",
+      "stage": "P3",
       "editions": [
         {
           "deck": "mini-04",
@@ -15508,23 +15680,27 @@
         }
       ],
       "question": {
-        "de": "König und Turm haben noch nie gezogen. Verhindert der Angriff auf b1 die Rochade?"
+        "de": "Auf welchem Brett darf Weiß lang rochieren?"
       },
       "answer": {
-        "de": "Weiß darf [correct|lang rochieren]."
+        "de": "Auf Brett [candidate|B] klappt es."
       },
       "explanation": {
-        "de": "Der König nutzt nur e1, d1 und c1. Ein Angriff allein auf b1 stört ihn nicht."
+        "de": "Auf A ist das Ziel des Königs bedroht. Auf B greift der Turm nur das Feld daneben an."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Beide weißen Figuren haben noch nie gezogen. Für den König müssen Start, Weg und Ziel sicher sein."
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
-          "fen": "1r5k/8/8/8/8/8/8/R3K3 w Q - 0 1",
+          "fen": "2r4k/8/8/8/8/8/8/R3K3 w Q - 0 1",
           "kind": "teaching",
           "orientation": "white",
-          "coordinates": true,
+          "coordinates": false,
           "rule": "Große Rochade",
           "marks": [
             {
@@ -15532,27 +15708,61 @@
               "role": "focus",
               "shape": "square",
               "from": "e1"
-            },
-            {
-              "stage": 0,
-              "role": "focus",
-              "shape": "square",
-              "from": "a1"
             }
-          ]
-        }
-      ],
-      "back": [
+          ],
+          "label": "A"
+        },
         {
-          "fen": "1r5k/8/8/8/8/8/8/2KR4 b - - 0 1",
+          "fen": "1r5k/8/8/8/8/8/8/R3K3 w Q - 0 1",
           "kind": "teaching",
           "orientation": "white",
-          "coordinates": true,
+          "coordinates": false,
           "rule": "Große Rochade",
           "marks": [
             {
               "stage": 0,
-              "role": "solution",
+              "role": "focus",
+              "shape": "square",
+              "from": "e1"
+            }
+          ],
+          "label": "B"
+        }
+      ],
+      "back": [
+        {
+          "fen": "2r4k/8/8/8/8/8/8/R3K3 w Q - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Große Rochade",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "threat",
+              "shape": "arrow",
+              "from": "c8",
+              "to": "c1"
+            },
+            {
+              "stage": 0,
+              "role": "incorrect",
+              "shape": "square",
+              "from": "c1"
+            }
+          ],
+          "label": "A"
+        },
+        {
+          "fen": "1r5k/8/8/8/8/8/8/2KR4 b - - 1 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Große Rochade",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "threat",
               "shape": "arrow",
               "from": "b8",
               "to": "b1"
@@ -15569,7 +15779,8 @@
               "shape": "square",
               "from": "d1"
             }
-          ]
+          ],
+          "label": "B"
         }
       ],
       "source": "ChessClue · M04 · Vergleiche",
@@ -15586,7 +15797,7 @@
       "objective": "Umwandlung",
       "prerequisites": "",
       "difficulty": 2,
-      "stage": "P2",
+      "stage": "P1",
       "editions": [
         {
           "deck": "mini-04",
@@ -15596,17 +15807,17 @@
         }
       ],
       "question": {
-        "de": "Weiß zieht. Wo kann der Bauer zur Dame werden?"
+        "de": "Fast am Ziel! Wo wird der weiße Bauer zur Dame?"
       },
       "answer": {
-        "de": "Er verwandelt sich auf [correct|c8]."
+        "de": "Auf [correct|c8] wird er zur Dame."
       },
       "explanation": {
-        "de": "Dort wird er sofort durch eine neue Figur ersetzt."
+        "de": "Nimm den Bauern weg. Stell die weiße Dame genau auf sein Zielfeld."
       },
       "hints": [
         {
-          "de": "Auf der letzten Reihe tauschst du den Bauern sofort gegen eine neue Figur. Das heißt Umwandlung."
+          "de": "Erreicht ein Bauer die letzte Reihe, wird er sofort zu einer anderen Figur. Das heißt Umwandlung."
         }
       ],
       "visible": 1,
@@ -15623,7 +15834,14 @@
               "stage": 0,
               "role": "focus",
               "shape": "square",
-              "from": "c7"
+              "from": "c8"
+            },
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "arrow",
+              "from": "c7",
+              "to": "c8"
             }
           ]
         }
@@ -15658,7 +15876,7 @@
           ]
         }
       ],
-      "source": "ChessClue · M04 · Zeige",
+      "source": "ChessClue · M04 · Spur",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -15682,7 +15900,7 @@
         }
       ],
       "question": {
-        "de": "Welche Gruppe zeigt alle Figuren, die du bei der Umwandlung wählen darfst?"
+        "de": "Welche Gruppe zeigt alle Möglichkeiten bei der Umwandlung?"
       },
       "answer": {
         "de": "C · Du wählst [correct|Dame, Turm, Läufer oder Springer]."
@@ -15692,7 +15910,7 @@
       },
       "hints": [
         {
-          "de": "König und Bauer scheiden aus."
+          "de": "Ein Bauer darf kein König werden. Ein Bauer bleiben darf er auch nicht."
         }
       ],
       "visible": 1,
@@ -15700,14 +15918,14 @@
         {
           "id": "A",
           "text": {
-            "de": "Dame, Turm und König"
+            "de": "Dame, König, Läufer, Turm"
           },
           "correct": false
         },
         {
           "id": "B",
           "text": {
-            "de": "Nur Dame und Turm"
+            "de": "Turm, Bauer, Springer, Dame"
           },
           "correct": false
         },
@@ -15764,7 +15982,7 @@
       "objective": "Umwandlung",
       "prerequisites": "",
       "difficulty": 2,
-      "stage": "P2",
+      "stage": "P3",
       "editions": [
         {
           "deck": "mini-04",
@@ -15774,20 +15992,16 @@
         }
       ],
       "question": {
-        "de": "Ordne den neuen Figuren ihre Wege zu."
+        "de": "Drei Figuren warten auf ihren Einsatz. Wer zieht wie?"
       },
       "answer": {
         "de": "Zusammen gehören [correct|1B, 2C, 3A]."
       },
       "explanation": {
-        "de": "Die Dame verbindet die Wege von Turm und Läufer. Der Springer hüpft im L."
+        "de": "Die Dame zieht gerade oder schräg. Der Springer hüpft im L. Der Turm zieht gerade."
       },
-      "hints": [
-        {
-          "de": "Auch eine zweite Dame ist erlaubt."
-        }
-      ],
-      "visible": 1,
+      "hints": [],
+      "visible": 0,
       "options": [],
       "front": [],
       "back": [],
@@ -15834,7 +16048,7 @@
       "objective": "Umwandlung",
       "prerequisites": "",
       "difficulty": 2,
-      "stage": "P2",
+      "stage": "P3",
       "editions": [
         {
           "deck": "mini-04",
@@ -15844,13 +16058,13 @@
         }
       ],
       "question": {
-        "de": "Schwarz ist dran. Verwandle den Bauern in einen Springer. Wo steht er dann?"
+        "de": "Jetzt zieht Schwarz. Mach aus dem Bauern einen Springer. Wo steht er dann?"
       },
       "answer": {
         "de": "Der Springer steht auf [correct|f1]."
       },
       "explanation": {
-        "de": "Tausche den Bauern sofort gegen einen schwarzen Springer."
+        "de": "Schwarz zieht nach unten. Auf der letzten Reihe ersetzt du den Bauern durch einen schwarzen Springer."
       },
       "hints": [],
       "visible": 0,
@@ -15874,7 +16088,7 @@
       ],
       "back": [
         {
-          "fen": "7k/8/8/8/8/8/8/K4n2 w - - 0 1",
+          "fen": "7k/8/8/8/8/8/8/K4n2 w - - 0 2",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -15916,7 +16130,7 @@
       "objective": "En passant",
       "prerequisites": "",
       "difficulty": 2,
-      "stage": "P2",
+      "stage": "P1",
       "editions": [
         {
           "deck": "mini-04",
@@ -15926,17 +16140,17 @@
         }
       ],
       "question": {
-        "de": "Schwarz zog gerade von d7 nach d5. Auf welchem Feld kann Weiß den Bauern jetzt schlagen?"
+        "de": "Schwarz zog zwei Felder vor. Auf welches leere Feld darf Weiß schlagen?"
       },
       "answer": {
-        "de": "Der Bauer schlägt auf [correct|d6]."
+        "de": "Er schlägt auf dem leeren Feld [correct|d6]."
       },
       "explanation": {
-        "de": "Nimm den Bauern von d5 weg. Das ist Schlagen im Vorbeigehen. Auf Französisch heißt es „en passant“."
+        "de": "Zieh von e5 nach d6. Nimm den schwarzen Bauern von d5 weg. Das ist Schlagen im Vorbeigehen."
       },
       "hints": [
         {
-          "de": "Nach dem Doppelschritt darf dein Bauer direkt daneben sofort auf das übersprungene Feld schlagen."
+          "de": "Nach einem Doppelschritt darf der Bauer direkt daneben sofort auf das übersprungene Feld schlagen."
         }
       ],
       "visible": 1,
@@ -15952,14 +16166,15 @@
             {
               "stage": 0,
               "role": "focus",
-              "shape": "square",
-              "from": "d5"
+              "shape": "arrow",
+              "from": "d7",
+              "to": "d5"
             },
             {
               "stage": 0,
               "role": "focus",
               "shape": "square",
-              "from": "e5"
+              "from": "d6"
             }
           ]
         }
@@ -15990,74 +16205,17 @@
               "role": "correct",
               "shape": "square",
               "from": "d6"
+            },
+            {
+              "stage": 0,
+              "role": "incorrect",
+              "shape": "square",
+              "from": "d5"
             }
           ]
         }
       ],
       "source": "ChessClue · M04 · Spur",
-      "asOf": "",
-      "move": "",
-      "checks": [],
-      "approved": false,
-      "mapped": true
-    },
-    {
-      "id": "M04-mini-034",
-      "kind": "choice",
-      "module": "M04",
-      "objective": "En passant",
-      "prerequisites": "",
-      "difficulty": 2,
-      "stage": "P2",
-      "editions": [
-        {
-          "deck": "mini-04",
-          "level": 2,
-          "points": 4,
-          "order": 36
-        }
-      ],
-      "question": {
-        "de": "Du hast den Schlag im Vorbeigehen ausgelassen. Wann darfst du ihn nachholen?"
-      },
-      "answer": {
-        "de": "C · Diese Chance ist [correct|vorbei]."
-      },
-      "explanation": {
-        "de": "Das geht nur direkt nach dem passenden Doppelschritt."
-      },
-      "hints": [
-        {
-          "de": "Denk daran, wann der andere Bauer zwei Felder vorgezogen ist."
-        }
-      ],
-      "visible": 1,
-      "options": [
-        {
-          "id": "A",
-          "text": {
-            "de": "Im nächsten Zug"
-          },
-          "correct": false
-        },
-        {
-          "id": "B",
-          "text": {
-            "de": "Wenn der Bauer bleibt"
-          },
-          "correct": false
-        },
-        {
-          "id": "C",
-          "text": {
-            "de": "Gar nicht"
-          },
-          "correct": true
-        }
-      ],
-      "front": [],
-      "back": [],
-      "source": "https://handbook.fide.com/chapter/E012023",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -16077,20 +16235,24 @@
           "deck": "mini-04",
           "level": 2,
           "points": 5,
-          "order": 37
+          "order": 36
         }
       ],
       "question": {
-        "de": "Schwarz zog von d6 nach d5. Darf Weiß jetzt en passant schlagen?"
+        "de": "Gleiche Figuren, kürzerer Pfeil. Darf Weiß wieder im Vorbeigehen schlagen?"
       },
       "answer": {
-        "de": "Es fehlt der [correct|Doppelschritt]."
+        "de": "[correct|Nein], der Bauer ging nur einen Schritt."
       },
       "explanation": {
-        "de": "Ein einzelner Schritt reicht nicht aus."
+        "de": "Für den Schlag braucht es einen Doppelschritt. Weiß kann hier gerade vorziehen."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Schau auf den letzten Zug. Hat der schwarze Bauer ein Feld übersprungen?"
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -16103,21 +16265,16 @@
             {
               "stage": 0,
               "role": "focus",
-              "shape": "square",
-              "from": "d5"
-            },
-            {
-              "stage": 0,
-              "role": "focus",
-              "shape": "square",
-              "from": "e5"
+              "shape": "arrow",
+              "from": "d6",
+              "to": "d5"
             }
           ]
         }
       ],
       "back": [
         {
-          "fen": "7k/8/8/3pP3/8/8/8/K7 w - - 0 1",
+          "fen": "7k/8/4P3/3p4/8/8/8/K7 b - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -16125,20 +16282,96 @@
           "marks": [
             {
               "stage": 0,
-              "role": "incorrect",
+              "role": "focus",
               "shape": "square",
-              "from": "d6"
+              "from": "e5"
             },
             {
               "stage": 0,
-              "role": "focus",
+              "role": "solution",
+              "shape": "arrow",
+              "from": "e5",
+              "to": "e6"
+            },
+            {
+              "stage": 0,
+              "role": "correct",
               "shape": "square",
-              "from": "d5"
+              "from": "e6"
+            },
+            {
+              "stage": 0,
+              "role": "incorrect",
+              "shape": "square",
+              "from": "d6"
             }
           ]
         }
       ],
       "source": "ChessClue · M04 · Vergleiche",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
+      "id": "M04-mini-034",
+      "kind": "choice",
+      "module": "M04",
+      "objective": "En passant",
+      "prerequisites": "",
+      "difficulty": 2,
+      "stage": "P2",
+      "editions": [
+        {
+          "deck": "mini-04",
+          "level": 2,
+          "points": 4,
+          "order": 37
+        }
+      ],
+      "question": {
+        "de": "Du durftest im Vorbeigehen schlagen, hast aber anders gezogen. Geht es später noch?"
+      },
+      "answer": {
+        "de": "C · Die Gelegenheit ist [correct|vorbei]."
+      },
+      "explanation": {
+        "de": "Jetzt oder nie! Auf Französisch heißt dieser Schlag „en passant“."
+      },
+      "hints": [
+        {
+          "de": "Der Schlag ist nur als direkte Antwort auf den Doppelschritt erlaubt."
+        }
+      ],
+      "visible": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": {
+            "de": "Ja, beim nächsten Zug"
+          },
+          "correct": false
+        },
+        {
+          "id": "B",
+          "text": {
+            "de": "Ja, wenn beide Bauern bleiben"
+          },
+          "correct": false
+        },
+        {
+          "id": "C",
+          "text": {
+            "de": "Nein, nur sofort"
+          },
+          "correct": true
+        }
+      ],
+      "front": [],
+      "back": [],
+      "source": "https://handbook.fide.com/chapter/E012023",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -16152,7 +16385,7 @@
       "objective": "En passant",
       "prerequisites": "",
       "difficulty": 2,
-      "stage": "P2",
+      "stage": "P3",
       "editions": [
         {
           "deck": "mini-04",
@@ -16162,17 +16395,17 @@
         }
       ],
       "question": {
-        "de": "Weiß zog gerade von c2 nach c4. Spiele mit Schwarz den Schlag im Vorbeigehen."
+        "de": "Weiß hat gerade den Doppelschritt gemacht. Zeig mit Schwarz den Schlag en passant."
       },
       "answer": {
-        "de": "Der Bauer zieht nach [correct|c3]."
+        "de": "Schwarz schlägt auf [correct|c3]."
       },
       "explanation": {
-        "de": "Entferne den weißen Bauern von c4."
+        "de": "Zieh den schwarzen Bauern von b4 nach c3. Nimm den weißen Bauern von c4 weg."
       },
       "hints": [
         {
-          "de": "Schwarz zieht zur ersten Reihe hin."
+          "de": "Der Pfeil zeigt den letzten Zug. Der schwarze Bauer schlägt schräg nach unten."
         }
       ],
       "visible": 1,
@@ -16188,21 +16421,16 @@
             {
               "stage": 0,
               "role": "focus",
-              "shape": "square",
-              "from": "b4"
-            },
-            {
-              "stage": 0,
-              "role": "focus",
-              "shape": "square",
-              "from": "c4"
+              "shape": "arrow",
+              "from": "c2",
+              "to": "c4"
             }
           ]
         }
       ],
       "back": [
         {
-          "fen": "7k/8/8/8/8/2p5/8/K7 w - - 0 1",
+          "fen": "7k/8/8/8/8/2p5/8/K7 w - - 0 2",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -16226,11 +16454,80 @@
               "role": "correct",
               "shape": "square",
               "from": "c3"
+            },
+            {
+              "stage": 0,
+              "role": "incorrect",
+              "shape": "square",
+              "from": "c4"
             }
           ]
         }
       ],
       "source": "ChessClue · M04 · Mach vor",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
+      "id": "M04-mini-038",
+      "kind": "choice",
+      "module": "M04",
+      "objective": "Eine Partie spielen",
+      "prerequisites": "",
+      "difficulty": 2,
+      "stage": "P1",
+      "editions": [
+        {
+          "deck": "mini-04",
+          "level": 2,
+          "points": 2,
+          "order": 39
+        }
+      ],
+      "question": {
+        "de": "Du spielst Weiß und ziehst zuerst. Schwarz antwortet. Wer ist wieder dran?"
+      },
+      "answer": {
+        "de": "B · Jetzt zieht [correct|Weiß]."
+      },
+      "explanation": {
+        "de": "Tippe abwechselnd auf deine Hände. Weiß, Schwarz, Weiß!"
+      },
+      "hints": [
+        {
+          "de": "Weiß beginnt. Danach zieht ihr immer abwechselnd."
+        }
+      ],
+      "visible": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": {
+            "de": "Schwarz"
+          },
+          "correct": false
+        },
+        {
+          "id": "B",
+          "text": {
+            "de": "Weiß"
+          },
+          "correct": true
+        },
+        {
+          "id": "C",
+          "text": {
+            "de": "Wer schneller ist"
+          },
+          "correct": false
+        }
+      ],
+      "front": [],
+      "back": [],
+      "source": "https://handbook.fide.com/chapter/E012023",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -16250,21 +16547,21 @@
           "deck": "mini-04",
           "level": 2,
           "points": 3,
-          "order": 39
+          "order": 40
         }
       ],
       "question": {
-        "de": "Ihr spielt mit Schachuhr. Wann drückst du deine Taste?"
+        "de": "Ihr spielt mit einer Schachuhr. Wann drückst du auf deine Taste?"
       },
       "answer": {
-        "de": "A · Drücke sie [correct|nach dem Zug]."
+        "de": "A · Drück [correct|nach deinem Zug]."
       },
       "explanation": {
-        "de": "Benutze dieselbe Hand, mit der du gezogen hast."
+        "de": "Zieh eine Figur. Drück mit derselben Hand die Taste. Jetzt läuft die andere Uhr."
       },
       "hints": [
         {
-          "de": "Die Schachuhr misst eure Bedenkzeit. Mit der Taste startest du die Zeit der anderen Person."
+          "de": "Die Uhr misst eure Zeit. Erst wenn du fertig gezogen hast, soll die Zeit der anderen Person laufen."
         }
       ],
       "visible": 1,
@@ -16301,76 +16598,13 @@
       "mapped": true
     },
     {
-      "id": "M04-mini-038",
-      "kind": "choice",
-      "module": "M04",
-      "objective": "Eine Partie spielen",
-      "prerequisites": "",
-      "difficulty": 2,
-      "stage": "P2",
-      "editions": [
-        {
-          "deck": "mini-04",
-          "level": 2,
-          "points": 2,
-          "order": 40
-        }
-      ],
-      "question": {
-        "de": "Weiß zieht, Schwarz antwortet. Wer ist wieder dran?"
-      },
-      "answer": {
-        "de": "B · Jetzt zieht [correct|Weiß]."
-      },
-      "explanation": {
-        "de": "Weiß und Schwarz ziehen immer abwechselnd."
-      },
-      "hints": [
-        {
-          "de": "Nach jedem Zug wechselt die Farbe."
-        }
-      ],
-      "visible": 1,
-      "options": [
-        {
-          "id": "A",
-          "text": {
-            "de": "Schwarz"
-          },
-          "correct": false
-        },
-        {
-          "id": "B",
-          "text": {
-            "de": "Weiß"
-          },
-          "correct": true
-        },
-        {
-          "id": "C",
-          "text": {
-            "de": "Die Seite mit weniger Zeit"
-          },
-          "correct": false
-        }
-      ],
-      "front": [],
-      "back": [],
-      "source": "https://handbook.fide.com/chapter/E012023",
-      "asOf": "",
-      "move": "",
-      "checks": [],
-      "approved": false,
-      "mapped": true
-    },
-    {
       "id": "M04-mini-039",
-      "kind": "choice",
+      "kind": "diagram",
       "module": "M04",
       "objective": "Eine Partie spielen",
       "prerequisites": "",
       "difficulty": 2,
-      "stage": "P2",
+      "stage": "P1",
       "editions": [
         {
           "deck": "mini-04",
@@ -16380,46 +16614,69 @@
         }
       ],
       "question": {
-        "de": "Was verrät das Plus in „Dh5+“?"
+        "de": "Clue schreibt ein + hinter den Turmzug. Zeig ein Fluchtfeld."
       },
       "answer": {
-        "de": "C · Die Dame gibt [correct|Schach]."
+        "de": "Der König kann nach [correct|g7 oder h7]."
       },
       "explanation": {
-        "de": "Die Dame zieht nach h5. Der Gegner muss den Angriff auf seinen König abwehren."
+        "de": "Schwarz kann nach unten ausweichen. Ein Plus allein beendet die Partie noch nicht."
       },
       "hints": [
         {
-          "de": "D steht für Dame, h5 ist ihr Ziel. Das Zeichen dahinter sagt etwas über den gegnerischen König."
+          "de": "Das Plus bedeutet Schach. Schau, welche Reihe der Turm bewacht."
         }
       ],
       "visible": 1,
-      "options": [
+      "options": [],
+      "front": [
         {
-          "id": "A",
-          "text": {
-            "de": "Die Dame schlägt"
-          },
-          "correct": false
-        },
-        {
-          "id": "B",
-          "text": {
-            "de": "Die Dame setzt matt"
-          },
-          "correct": false
-        },
-        {
-          "id": "C",
-          "text": {
-            "de": "Die Dame gibt Schach"
-          },
-          "correct": true
+          "fen": "R6k/8/8/8/8/8/8/K7 b - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Eine Partie spielen",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "a8"
+            }
+          ]
         }
       ],
-      "front": [],
-      "back": [],
-      "source": "https://handbook.fide.com/chapter/E012023",
+      "back": [
+        {
+          "fen": "R6k/8/8/8/8/8/8/K7 b - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Eine Partie spielen",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "a8",
+              "to": "h8"
+            },
+            {
+              "stage": 0,
+              "role": "correct",
+              "shape": "square",
+              "from": "h7"
+            },
+            {
+              "stage": 0,
+              "role": "correct",
+              "shape": "square",
+              "from": "g7"
+            }
+          ]
+        }
+      ],
+      "source": "ChessClue · M04 · Zeichen lesen",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -16428,7 +16685,7 @@
     },
     {
       "id": "M04-mini-040",
-      "kind": "choice",
+      "kind": "diagram",
       "module": "M04",
       "objective": "Eine Partie spielen",
       "prerequisites": "",
@@ -16443,46 +16700,81 @@
         }
       ],
       "question": {
-        "de": "Was bedeutet das Zeichen # am Ende eines Zugs?"
+        "de": "Clue schreibt jetzt ein #. Welcher Turm versperrt die Flucht nach unten?"
       },
       "answer": {
-        "de": "A · Der Zug setzt [correct|matt]."
+        "de": "Der [correct|untere Turm] sperrt den Weg."
       },
       "explanation": {
-        "de": "Die Partie endet sofort, wenn der Mattzug regelgerecht war."
+        "de": "Oben gibt der erste Turm Schach. Unten versperrt der zweite Turm die Flucht. Die Partie ist vorbei."
       },
       "hints": [
         {
-          "de": "Das Spiel endet sofort. Der König steht im Schach."
+          "de": "Die Raute (#) bedeutet matt. Schau auf die beiden Felder direkt unter dem König."
         }
       ],
       "visible": 1,
-      "options": [
+      "options": [],
+      "front": [
         {
-          "id": "A",
-          "text": {
-            "de": "Matt"
-          },
-          "correct": true
-        },
-        {
-          "id": "B",
-          "text": {
-            "de": "Patt"
-          },
-          "correct": false
-        },
-        {
-          "id": "C",
-          "text": {
-            "de": "Die Figur schlägt"
-          },
-          "correct": false
+          "fen": "R6k/1R6/8/8/8/8/8/K7 b - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Eine Partie spielen",
+          "marks": []
         }
       ],
-      "front": [],
-      "back": [],
-      "source": "https://handbook.fide.com/chapter/E012023",
+      "back": [
+        {
+          "fen": "R6k/1R6/8/8/8/8/8/K7 b - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Eine Partie spielen",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "a8",
+              "to": "h8"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "b7",
+              "to": "h7"
+            },
+            {
+              "stage": 0,
+              "role": "incorrect",
+              "shape": "square",
+              "from": "g8"
+            },
+            {
+              "stage": 0,
+              "role": "incorrect",
+              "shape": "square",
+              "from": "g7"
+            },
+            {
+              "stage": 0,
+              "role": "incorrect",
+              "shape": "square",
+              "from": "h7"
+            },
+            {
+              "stage": 0,
+              "role": "correct",
+              "shape": "square",
+              "from": "b7"
+            }
+          ]
+        }
+      ],
+      "source": "ChessClue · M04 · Vergleiche",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -16491,12 +16783,12 @@
     },
     {
       "id": "M04-mini-041",
-      "kind": "choice",
+      "kind": "diagram",
       "module": "M04",
       "objective": "Spaß und Wissen",
       "prerequisites": "",
       "difficulty": 2,
-      "stage": "P2",
+      "stage": "P4",
       "editions": [
         {
           "deck": "mini-04",
@@ -16506,42 +16798,71 @@
         }
       ],
       "question": {
-        "de": "Wie kannst du ein Springerschach abwehren?"
+        "de": "Der Springer gibt Schach. Welcher weiße Bauer kann ihn schlagen?"
       },
       "answer": {
-        "de": "B · Manchmal kannst du den [correct|Springer schlagen]."
+        "de": "Der Bauer auf [correct|g2] rettet den König."
       },
       "explanation": {
-        "de": "Ein Springer überspringt Hindernisse. Im Schach darfst du nicht rochieren."
+        "de": "Er schlägt schräg nach links auf f3. Der Bauer auf f2 darf nicht geradeaus schlagen."
       },
       "hints": [],
       "visible": 0,
-      "options": [
+      "options": [],
+      "front": [
         {
-          "id": "A",
-          "text": {
-            "de": "Einen Bauern dazwischenstellen"
-          },
-          "correct": false
-        },
-        {
-          "id": "B",
-          "text": {
-            "de": "Den Springer sicher schlagen"
-          },
-          "correct": true
-        },
-        {
-          "id": "C",
-          "text": {
-            "de": "Rochieren"
-          },
-          "correct": false
+          "fen": "k7/8/8/8/8/5n2/5PP1/4K3 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Spaß und Wissen",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "e1"
+            },
+            {
+              "stage": 0,
+              "role": "candidate",
+              "shape": "square",
+              "from": "f2"
+            },
+            {
+              "stage": 0,
+              "role": "candidate",
+              "shape": "square",
+              "from": "g2"
+            }
+          ]
         }
       ],
-      "front": [],
-      "back": [],
-      "source": "ChessClue · M04 · Quiz",
+      "back": [
+        {
+          "fen": "k7/8/8/8/8/5P2/5P2/4K3 b - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Spaß und Wissen",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "g2",
+              "to": "f3"
+            },
+            {
+              "stage": 0,
+              "role": "correct",
+              "shape": "square",
+              "from": "f3"
+            }
+          ]
+        }
+      ],
+      "source": "ChessClue · M04 · Detektiv",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -16550,12 +16871,12 @@
     },
     {
       "id": "M04-mini-042",
-      "kind": "choice",
+      "kind": "diagram",
       "module": "M04",
       "objective": "Spaß und Wissen",
       "prerequisites": "",
       "difficulty": 2,
-      "stage": "P2",
+      "stage": "P3",
       "editions": [
         {
           "deck": "mini-04",
@@ -16565,42 +16886,69 @@
         }
       ],
       "question": {
-        "de": "Welche Figur darf bei der Umwandlung entstehen?"
+        "de": "Eine weiße Dame ist schon da. Darf der Bauer trotzdem eine Dame werden?"
       },
       "answer": {
-        "de": "C · Du darfst einen [correct|Turm] wählen."
+        "de": "[correct|Ja], Weiß hat jetzt zwei Damen."
       },
       "explanation": {
-        "de": "Auch Dame, Läufer und Springer sind erlaubt."
+        "de": "Auf c8 entsteht eine neue Dame. Die andere bleibt auf b2."
       },
-      "hints": [],
-      "visible": 0,
-      "options": [
+      "hints": [
         {
-          "id": "A",
-          "text": {
-            "de": "Ein König"
-          },
-          "correct": false
-        },
-        {
-          "id": "B",
-          "text": {
-            "de": "Ein Bauer"
-          },
-          "correct": false
-        },
-        {
-          "id": "C",
-          "text": {
-            "de": "Ein Turm"
-          },
-          "correct": true
+          "de": "Du darfst bei jeder Umwandlung neu wählen. Es spielt keine Rolle, wer noch auf dem Brett steht."
         }
       ],
-      "front": [],
-      "back": [],
-      "source": "ChessClue · M04 · Quiz",
+      "visible": 1,
+      "options": [],
+      "front": [
+        {
+          "fen": "8/2P4k/8/8/8/8/1Q6/K7 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Spaß und Wissen",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "c7"
+            }
+          ]
+        }
+      ],
+      "back": [
+        {
+          "fen": "2Q5/7k/8/8/8/8/1Q6/K7 b - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Spaß und Wissen",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "c7",
+              "to": "c8"
+            },
+            {
+              "stage": 0,
+              "role": "correct",
+              "shape": "square",
+              "from": "c8"
+            },
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "b2"
+            }
+          ]
+        }
+      ],
+      "source": "ChessClue · M04 · Überraschung",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -16620,12 +16968,12 @@
     },
     {
       "id": "M04-mini-043",
-      "kind": "choice",
+      "kind": "diagram",
       "module": "M04",
       "objective": "Spaß und Wissen",
       "prerequisites": "",
       "difficulty": 2,
-      "stage": "P2",
+      "stage": "P3",
       "editions": [
         {
           "deck": "mini-04",
@@ -16635,42 +16983,93 @@
         }
       ],
       "question": {
-        "de": "Welche Farbe beginnt eine Schachpartie?"
+        "de": "Clue hat den ersten Zug der Partie gemacht. Welches Bild passt?"
       },
       "answer": {
-        "de": "A · Den ersten Zug macht [correct|Weiß]."
+        "de": "Bild [candidate|B] passt."
       },
       "explanation": {
-        "de": "Danach wechseln sich beide Seiten ab."
+        "de": "Weiß beginnt. Auf B hat Weiß den Bauern vorgezogen. Auf A hätte Schwarz angefangen."
       },
       "hints": [],
       "visible": 0,
-      "options": [
+      "options": [],
+      "front": [
         {
-          "id": "A",
-          "text": {
-            "de": "Weiß"
-          },
-          "correct": true
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 2",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Spaß und Wissen",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "e5"
+            }
+          ],
+          "label": "A"
         },
         {
-          "id": "B",
-          "text": {
-            "de": "Schwarz"
-          },
-          "correct": false
-        },
-        {
-          "id": "C",
-          "text": {
-            "de": "Die ausgeloste Farbe"
-          },
-          "correct": false
+          "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Spaß und Wissen",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "e4"
+            }
+          ],
+          "label": "B"
         }
       ],
-      "front": [],
-      "back": [],
-      "source": "https://handbook.fide.com/chapter/E012023",
+      "back": [
+        {
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 2",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Spaß und Wissen",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "incorrect",
+              "shape": "square",
+              "from": "e5"
+            }
+          ],
+          "label": "A"
+        },
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Spaß und Wissen",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "e2",
+              "to": "e4"
+            },
+            {
+              "stage": 0,
+              "role": "correct",
+              "shape": "square",
+              "from": "e4"
+            }
+          ],
+          "label": "B"
+        }
+      ],
+      "source": "ChessClue · M04 · Vergleiche",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -16684,7 +17083,7 @@
       "objective": "Spaß und Wissen",
       "prerequisites": "",
       "difficulty": 2,
-      "stage": "P2",
+      "stage": "P3",
       "editions": [
         {
           "deck": "mini-04",
@@ -16694,17 +17093,17 @@
         }
       ],
       "question": {
-        "de": "Wie heißt „stalemate“ auf Deutsch?"
+        "de": "Clue hört „stalemate“. Wie heißt das auf Deutsch?"
       },
       "answer": {
         "de": "B · Das heißt [correct|Patt]."
       },
       "explanation": {
-        "de": "Die Seite am Zug steht nicht im Schach und hat keinen erlaubten Zug."
+        "de": "Beim Matt steht der König im Schach. Beim Patt steht er sicher. In beiden Fällen ist die Partie vorbei."
       },
       "hints": [
         {
-          "de": "„Check“ heißt Schach. Bei „stalemate“ fehlt das Schach, und es gibt keinen erlaubten Zug."
+          "de": "Das englische Wort beschreibt diese Lage. Kein Zug ist möglich, aber der König steht sicher."
         }
       ],
       "visible": 1,
@@ -16747,7 +17146,7 @@
       "objective": "Abschluss",
       "prerequisites": "",
       "difficulty": 2,
-      "stage": "P2",
+      "stage": "P5",
       "editions": [
         {
           "deck": "mini-04",
@@ -16757,20 +17156,20 @@
         }
       ],
       "question": {
-        "de": "Weiß steht im Schach. Welches der beiden Felder rettet den König?"
+        "de": "Weiß steht im Schach. Welches gelbe Feld rettet den König?"
       },
       "answer": {
-        "de": "Der König flieht nach [correct|f1]."
+        "de": "Der König entkommt nach [correct|h2]."
       },
       "explanation": {
-        "de": "e2 bleibt auf der Angriffslinie des Turms."
+        "de": "Auf g1 erreicht ihn der Turm immer noch. Mit einem Schritt nach oben verlässt er die Reihe."
       },
       "hints": [],
       "visible": 0,
       "options": [],
       "front": [
         {
-          "fen": "k3r3/8/8/8/8/8/8/4K3 w - - 0 1",
+          "fen": "k7/8/8/8/8/8/8/r6K w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -16780,26 +17179,26 @@
               "stage": 0,
               "role": "focus",
               "shape": "square",
-              "from": "e1"
+              "from": "h1"
             },
             {
               "stage": 0,
               "role": "candidate",
               "shape": "square",
-              "from": "e2"
+              "from": "g1"
             },
             {
               "stage": 0,
               "role": "candidate",
               "shape": "square",
-              "from": "f1"
+              "from": "h2"
             }
           ]
         }
       ],
       "back": [
         {
-          "fen": "k3r3/8/8/8/8/8/8/5K2 b - - 0 1",
+          "fen": "k7/8/8/8/8/8/7K/r7 b - - 1 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -16807,28 +17206,22 @@
           "marks": [
             {
               "stage": 0,
-              "role": "focus",
-              "shape": "square",
-              "from": "e1"
-            },
-            {
-              "stage": 0,
               "role": "solution",
               "shape": "arrow",
-              "from": "e1",
-              "to": "f1"
+              "from": "h1",
+              "to": "h2"
             },
             {
               "stage": 0,
               "role": "correct",
               "shape": "square",
-              "from": "f1"
+              "from": "h2"
             },
             {
               "stage": 0,
               "role": "incorrect",
               "shape": "square",
-              "from": "e2"
+              "from": "g1"
             }
           ]
         }
@@ -16847,7 +17240,7 @@
       "objective": "Abschluss",
       "prerequisites": "",
       "difficulty": 2,
-      "stage": "P2",
+      "stage": "P5",
       "editions": [
         {
           "deck": "mini-04",
@@ -16857,20 +17250,20 @@
         }
       ],
       "question": {
-        "de": "Schwarz ist am Zug. Wie endet die Partie und warum?"
+        "de": "Schwarz ist am Zug. Wie endet die Partie? Erklär deine Entscheidung."
       },
       "answer": {
-        "de": "Es ist [correct|Patt]."
+        "de": "Das ist [correct|Patt]."
       },
       "explanation": {
-        "de": "g8, g7 und h7 sind gesperrt. h8 ist nicht angegriffen."
+        "de": "Die Dame sperrt a7, b7 und b8. Der König steht auf a8 sicher, kann aber nicht ziehen."
       },
       "hints": [],
       "visible": 0,
       "options": [],
       "front": [
         {
-          "fen": "7k/5Q2/4K3/8/8/8/8/8 b - - 0 1",
+          "fen": "k7/2Q5/3K4/8/8/8/8/8 b - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -16880,7 +17273,7 @@
       ],
       "back": [
         {
-          "fen": "7k/5Q2/4K3/8/8/8/8/8 b - - 0 1",
+          "fen": "k7/2Q5/3K4/8/8/8/8/8 b - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -16888,32 +17281,32 @@
           "marks": [
             {
               "stage": 0,
-              "role": "incorrect",
-              "shape": "square",
-              "from": "g8"
-            },
-            {
-              "stage": 0,
-              "role": "incorrect",
-              "shape": "square",
-              "from": "g7"
-            },
-            {
-              "stage": 0,
-              "role": "incorrect",
-              "shape": "square",
-              "from": "h7"
-            },
-            {
-              "stage": 0,
               "role": "correct",
               "shape": "square",
-              "from": "h8"
+              "from": "a8"
+            },
+            {
+              "stage": 0,
+              "role": "incorrect",
+              "shape": "square",
+              "from": "a7"
+            },
+            {
+              "stage": 0,
+              "role": "incorrect",
+              "shape": "square",
+              "from": "b7"
+            },
+            {
+              "stage": 0,
+              "role": "incorrect",
+              "shape": "square",
+              "from": "b8"
             }
           ]
         }
       ],
-      "source": "ChessClue · M04 · Entscheide",
+      "source": "ChessClue · M04 · Erkläre",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -16927,7 +17320,7 @@
       "objective": "Abschluss",
       "prerequisites": "",
       "difficulty": 2,
-      "stage": "P2",
+      "stage": "P5",
       "editions": [
         {
           "deck": "mini-04",
@@ -16937,13 +17330,13 @@
         }
       ],
       "question": {
-        "de": "Schwarz darf kurz rochieren. Zeige beide Zielfelder."
+        "de": "Schwarz darf kurz rochieren. Zeig, wo König und Turm danach stehen."
       },
       "answer": {
-        "de": "König und Turm landen auf [correct|g8 und f8]."
+        "de": "Die beiden landen auf [correct|g8 und f8]."
       },
       "explanation": {
-        "de": "Der König geht zwei Felder nach rechts zu g8. Der Turm kommt nach f8."
+        "de": "Der König zieht zwei Felder zum Turm, bis g8. Der Turm steht dann gleich daneben auf f8."
       },
       "hints": [],
       "visible": 0,
@@ -16960,7 +17353,7 @@
       ],
       "back": [
         {
-          "fen": "5rk1/8/8/8/8/8/8/4K3 w - - 0 1",
+          "fen": "5rk1/8/8/8/8/8/8/4K3 w - - 1 2",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -16995,7 +17388,7 @@
       "objective": "Abschluss",
       "prerequisites": "",
       "difficulty": 2,
-      "stage": "P2",
+      "stage": "P5",
       "editions": [
         {
           "deck": "mini-04",
@@ -17011,7 +17404,7 @@
         "de": "Der weiße Bauer zieht nach [correct|h6]."
       },
       "explanation": {
-        "de": "Entferne den schwarzen Bauern von h5."
+        "de": "Zieh von g5 auf das übersprungene Feld h6. Nimm den schwarzen Bauern von h5 weg."
       },
       "hints": [],
       "visible": 0,
@@ -17056,7 +17449,7 @@
           ]
         }
       ],
-      "source": "ChessClue · M04 · Erkläre",
+      "source": "ChessClue · M04 · Mach vor",
       "asOf": "",
       "move": "",
       "checks": [],

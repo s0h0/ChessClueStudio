@@ -41,6 +41,8 @@ Beginnt jede neue Zugart mit einer kleinen Geschichte. Die Figur selbst ist das 
 
 Jede Figur bekommt einen kurzen Merkspruch. Wiederholt ihn wortgleich bei einer anderen Aufgabe mit derselben Figur. Führt den ganzen Spruch erst ein, wenn seine Teile verständlich sind. Am Ende des Übungsteils ordnen die Kinder die Sprüche den Figuren zu und machen passende Züge vor. Die folgenden vier Aufgaben lösen sie ohne Tipp. Für andere Lernziele gelten dieselben Schritte mit passenden Beispielen und Merkhilfen.
 
+In [Deck 04](reviews/deck-04.md) beginnt die Königsrettung am Burgtor. Erst zeigt ein Pfeil das Schach, dann versperrt ein Läufer den Weg. Später setzt das Kind den Läufer selbst ein. Für Matt und Patt hilft die Frage „Ist der König selbst angegriffen?“. Bei den Sonderzügen zeigt das Bild den echten Brettrand oder den letzten Zug, wenn es darauf ankommt.
+
 #### Zwölf Aufgabenformen für die Serie
 
 | Aufgabenform | Was das Kind tut | Beispiel in Deck 03 |

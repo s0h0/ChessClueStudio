@@ -1,5 +1,10 @@
 # Implementation backlog
 
+## Deck 04 · Schütze deinen König
+
+- [x] [48 Aufgaben](docs/reviews/deck-04.md) vom Angriff bis zur eigenständigen Rettung überarbeiten. Sonderzüge schrittweise zeigen und die Rückseiten prüfen.
+- [ ] Mit Kindern und Trainer Matt gegen Patt sowie den Unterschied zwischen Einzel- und Doppelschritt nach einer Pause an neuen Beispielen prüfen. Papierprobe und Screenreader stehen aus.
+
 ## Geschichtenkarte · alle zehn Mini-Decks
 
 - [x] Geschichte direkt hinter die Regelkarte setzen, beim Sammeldruck beide Beilagen einzeln zusammenfassen und die [Lernfolge in Deck 03](docs/reviews/deck-03.md) mit verdeckter Rückseite prüfen.

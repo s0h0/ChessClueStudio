@@ -2,6 +2,8 @@
 
 Im Vergleich zu c6a5f6c wurden 420 Aufgaben in Spielreihenfolge durchgesehen und 112 überarbeitet. Hinzu kommt der gemeinsame Hinweis auf den zehn Regelkarten. Spielt jedes neue Deck zunächst in der gedruckten Reihenfolge. Mischt erst zum Wiederholen. Alle vier Testkarten bleiben bis zum Schluss beiseite.
 
+Für Deck 04 gilt inzwischen die [Durchsicht am Burgtor](deck-04.md). Die folgende Tabelle zählt die damaligen Änderungen.
+
 ## Was zuerst erklärt wird
 
 Die Nummern in der Tabelle sind Aufgaben ohne Regel- und Fantasiekarte. Die [Redaktionsregel](../CONCEPT.md#redaktion-der-mini-decks) und der [Leitfaden](../COLOR_AND_HINT_CONCEPT.md#schachbegriffe-einführen) gelten auch für neue Karten, Antwortmöglichkeiten und Zugzeichen.

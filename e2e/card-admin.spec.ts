@@ -250,3 +250,47 @@ test("Deck 03 pairs pictures, movement diagrams and values without revealing the
     "rules",
   ]);
 });
+
+test("Deck 04 introduces check, paired positions and special moves before the test", async ({
+  page,
+}) => {
+  await page.goto("/#admin");
+  await page.getByLabel("Deck", { exact: true }).selectOption("mini-04");
+  await page.evaluate(() => document.fonts.ready);
+  const next = page.getByRole("button", { name: "Weiter" });
+  const faces = page.locator("button.proof-card");
+  await expect(page.locator(".review-pager b")).toHaveText("1 von 51");
+  await next.click();
+  await expect(faces.first().locator('[data-side="story"]')).toHaveCount(1);
+  for (let n = 1; n <= 49; n++) {
+    await next.click();
+    await expect(page.locator(".review-pair .warn")).toHaveCount(0);
+    const front = faces.first();
+    if (n === 25) {
+      await expect(faces.last().locator("[data-side=inspiration]")).toHaveCount(
+        1,
+      );
+      continue;
+    }
+    const task = n > 25 ? n - 1 : n;
+    if (task <= 3) {
+      await expect(front.locator('[data-cutout="5"]')).toHaveCount(1);
+      await expect(front.locator('[data-cutout="5"] text')).toHaveCount(0);
+    }
+    if (task === 1)
+      await expect(front).toHaveAccessibleDescription(
+        /Burgtor.*Feld des Königs/,
+      );
+    if (task === 10)
+      await expect(front.locator('[data-cutout="5"]')).toHaveCount(2);
+    if (task === 19)
+      await expect(faces.last()).toHaveAccessibleDescription(/B.*Patt/);
+    if (task === 33)
+      await expect(front).toHaveAccessibleDescription(
+        /Doppelschritt.*übersprungene/,
+      );
+    if (task > 44)
+      await expect(front.locator("[data-print-hint]")).toHaveCount(0);
+  }
+  await expect(next).toBeDisabled();
+});

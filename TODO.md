@@ -165,6 +165,10 @@ Card dimensions, manufacturer, artwork rights, authoritative dataset, print colo
 - [x] Remove duplicate feature push runs, parallelize all engines and rooms, cache dependencies and browser binaries, and verify exact PR artifacts for Pages.
 - [ ] Track cold starts, GitHub runner queues and cache retention across subsequent releases.
 
+## Online cards
+- [x] Make references and solutions legible in context, preserve reveal timing and keep mobile boards clear. See [review](docs/reviews/online-cards.md).
+- [ ] Observe first-time players using the new mobile round and result screens.
+
 ## First sale
 - [x] Local editable checklist for the physical game under Management & Admin.
 - [ ] Owner to validate demand, price, rights, print proof, sales terms, payment and fulfilment. No shop destination confirmed.

@@ -1,3 +1,4 @@
+import { CardText } from "./pool/CardText";
 import { useState, useRef } from "react";
 import { face } from "./layout";
 import { samples } from "./samples";
@@ -127,7 +128,8 @@ export function Practice() {
         {stage === "count" && (
           <>
             <p>
-              {card.answer.de} {card.explanation.de}
+              <CardText text={card.answer.de} answers={[turn.correct]} />{" "}
+              <CardText text={card.explanation.de} answers={[turn.correct]} />
             </p>
             <p>Wie viele Punkte bekommst du für diese Karte?</p>
             <div className="practice-options practice-values">

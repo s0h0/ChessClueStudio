@@ -1,5 +1,9 @@
 # Release notes
 
+## Release Journey · Planung für #23
+
+Die Journey verlinkt den [Masterplan](docs/MASTERPLAN_23.md) mit 31 Anforderungen, 63 prüfbaren Aufgaben und acht Etappen. Der Shop bleibt eine Vorschau. Konten, Zahlungsverkehr und Mailversand sind geplant.
+
 ## Initial planning baseline — 2026-12-28
 - Established product concept, phased roadmap, security requirements and implementation backlog.
 - Added repository-level agent guidance and release tracking.

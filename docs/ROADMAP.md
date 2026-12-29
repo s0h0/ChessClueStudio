@@ -1,5 +1,22 @@
 # Roadmap and backlog
 
+## Suite · [Issue #23](MASTERPLAN_23.md)
+
+| Etappe | Ziel | Personentage | Nachweis |
+|---|---|---:|---|
+| M1 | Onlinekarten und Spielfluss | 5–8 | Referenzrunde auf kleinem Handy |
+| M2 | Diagramme und Markierungen | 4–6 | Druckvergleich in beiden Orientierungen |
+| M3 | Dashboard und Lernwelt | 10–15 | Mission nach Pause fortgesetzt |
+| M4 | Katalog und Produktseiten | 6–10 | Drei belegte Musterseiten |
+| M5 | Konten und Backend | 12–20 | Zwei getrennte Organisationen und Restore |
+| M6 | Bestellung und Zahlung | 10–15 | Sandbox-Kauf bis Erstattung, danach gesperrt bis M8 |
+| M7 | Mail und Kundenservice | 4–7 | Testpostfach und Supportübergabe |
+| M8 | Integration und Freigabe | 5–10 | Freigabeprotokoll vor PAY-12 |
+
+**56–91 Personentage** ohne externe Wartezeiten, Fertigung oder Rechtsberatung. Kein Liefertermin. M1–M4 und die Konzeption von M5 können parallel anlaufen. M6 und M7 greifen ineinander. M8 prüft die Integration vor dem letzten Schritt von M6. Die [Aufgabenliste](../TODO.md) führt die verbindlichen Abhängigkeiten.
+
+## Ursprüngliche Studio-Planung
+
 ## Phase 1: Card Studio
 - [ ] Audit Excel/CSV variants and original renderer; reconcile reported 169 versus 320 cards.
 - [ ] Build six representative synthetic prototypes and approve visual direction.

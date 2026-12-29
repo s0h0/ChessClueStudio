@@ -40,3 +40,13 @@ Use three-digit minimum deck numbers on both sides and keep stable source IDs se
 
 ## Shared headers and mascot — 2026-12-28
 The owner requested an improved rendering of the original purple unicorn. The bundled transparent illustration was generated using the original as a reference. It replaces the generic header pictogram across Modern, Club and Fantasy. The original source asset stays private. Local artwork still takes precedence. All three designs align the mark, lettering and bulbs on a common horizontal axis and share the numbered footer, side indicator and hint spacing. Brettfreunde adds faces and Zauberhof adds decorative gold accents. Both use local SVG geometry.
+
+## Lernkarten box and product scene — 2026-12-29
+
+The requested Grundspiel packaging concept uses a deep violet box, orange/white ChessClue lettering, the existing unicorn as its visual reference, restrained gold corner/orbit details and a teal base. This is a product visualization, not a production dieline or manufacturing approval. No quantity, age, certification or availability is asserted on the box.
+
+Visible card faces come directly from the existing Modern renderer with the public synthetic CC-001 sample, preserving its sage board, d4 knight, numbering, bulbs and violet/teal front/reverse distinction. Image generation supplies the box and tabletop scene only. Keep the product caption identifying the concept and decorative props. See [provenance and review](reviews/lernkarten-product-scene.md).
+
+## Coordinated shop scenes — 2026-12-29
+
+The owner requested publication of matching concepts for all six existing offers. Advanced uses a burgundy version of the Basics box and exact Modern synthetic mate-in-one faces. The Book uses a cream/violet cover concept. Online, School and Club use branded device scenes with visible KONZEPT badges and explicit example-interface captions. Keep complete 3:2 compositions, distinct German alt text and responsive exports. These marketing illustrations do not approve manufacture or promise implemented service screens. [Provenance and checks](reviews/shop-product-scenes.md).

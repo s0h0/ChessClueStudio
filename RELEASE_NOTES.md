@@ -1,5 +1,10 @@
 # Release notes
 
+## Prepared · Six shop product scenes · 2026-12-29
+
+- All six existing offers now use coordinated ChessClue product scenes, including Advanced Cards, Book and three digital services. Responsive WebP exports keep complete compositions visible on mobile and desktop.
+- Captions distinguish packaging/book drafts and illustrative service concepts. Catalogue prices, non-orderable preview behavior and existing learning data are preserved.
+- [Asset provenance and release checks](docs/reviews/shop-product-scenes.md).
 Die öffentliche Demo enthält 29 korrigierte Basics-Karten. Im Studio unter „Management & Admin“ → „Card design“ stehen alle 209 Karten zum Durchblättern bereit.
 
 Suite und Lernen zeigen denselben Lernpfad mit neun Stationen. Die Startkarte nennt die nächste Aufgabe. KI-Coach und freies Quiz öffnen sich direkt daneben.
@@ -10,6 +15,12 @@ Suite und Lernen zeigen denselben Lernpfad mit neun Stationen. Die Startkarte ne
 
 #51 · Automatisierte Prüfungen für mobile Ansichten, Barrierefreiheit und Bildabweichungen.
 GitHub Pages kann die Suite ohne gesetzte Trainer-Variable veröffentlichen. Die technische Inhaltsprüfung bleibt aktiv.
+
+## Prepared · Lernkarten product scene · 2026-12-29
+
+- The Card Game Basics (Grundspiel) shop preview features a purple-and-gold box concept beside the existing Modern card front and reverse. The scene uses the public synthetic sample CC-001; no private card material is included.
+- Responsive WebP images preserve the complete composition on the Suite and standalone shop routes. A caption identifies the packaging draft and decorative chess pieces. The shop remains a non-orderable product preview.
+- [Asset provenance, checks and review](docs/reviews/lernkarten-product-scene.md). Physical packaging, print proof and commercial approval remain pending.
 
 [Suite #23 · Vorschau](docs/reviews/suite-23.md) · Sieben weitere Abenteuer, freies Üben im Lernbereich, Card Battle online und sechs Produktvorschauen. Konten und Bestelltests erfordern separate Testdienste.
 

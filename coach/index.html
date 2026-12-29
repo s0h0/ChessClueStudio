@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="de">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>KI-Coach · ChessClue Studio</title>
+  <link rel="stylesheet" href="./pieces.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <main id="coach">
+    <div class="title">
+      <div>
+        <small>KI-COACH</small>
+        <h1>Training mit Clue</h1>
+      </div>
+      <button id="reset">↻ &nbsp;Neue Partie</button>
+    </div>
+    <div class="settings">
+      <label
+        >CPU-Spielstärke<select id="level">
+          <option value="1">Leicht</option>
+          <option value="2" selected>Mittel</option>
+          <option value="3">Stark</option>
+        </select></label
+      >
+      <label
+        >Übungsthema<select id="topic">
+          <option value="free">Freie Partie</option>
+          <option value="trap">Taktische Fallen</option>
+          <option value="fork">Springergabel</option>
+          <option value="mate">Grundreihenmatt</option>
+        </select></label
+      >
+      <label
+        >Hinweise<select id="help">
+          <option value="off">Aus</option>
+          <option value="manual" selected>Auf Wunsch</option>
+          <option value="auto">Automatisch</option>
+        </select></label
+      >
+    </div>
+    <div class="layout">
+      <section aria-label="Übungspartie">
+        <div class="bar">
+          <strong><i></i>Clue</strong><span id="last">Schwarz</span>
+        </div>
+        <div id="board" class="cg-wrap" aria-label="Schachbrett"></div>
+        <div class="bar">
+          <strong><i></i>Du</strong><span id="status" role="status"></span
+          ><button id="undo">↶ Zurück</button>
+        </div>
+      </section>
+      <section class="panel" aria-label="Trainerchat">
+        <div class="head">
+          <img src="../src/assets/unicorn.png" alt="" />
+          <div>
+            <h2>Clue</h2>
+            Dein KI-Coach
+          </div>
+          <button id="sound" aria-pressed="false">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14" /></svg
+            >Vorlesen
+          </button>
+        </div>
+        <div class="feedback" aria-live="polite">
+          <small id="caption"></small>
+          <p id="comment"></p>
+          <div id="hint" hidden></div>
+          <button id="next" hidden>Nächste Aufgabe →</button>
+        </div>
+        <div class="compose">
+          <div id="reply" role="status" hidden></div>
+          <div id="chips">
+            <button id="tip">Tipp</button><button>Was droht?</button
+            ><button>Mein Zug</button>
+          </div>
+          <label for="question">Frage an Clue</label>
+          <form>
+            <input
+              id="question"
+              aria-label="Frage an Clue"
+              maxlength="300"
+              placeholder="Frag Clue zur Stellung …"
+              required
+              autocomplete="off"
+            />
+            <button
+              type="button"
+              id="mic"
+              aria-label="Frage diktieren"
+              title="Frage diktieren"
+              aria-pressed="false"
+            >
+              <svg viewBox="0 0 24 24">
+                <rect x="9" y="2" width="6" height="13" rx="3" />
+                <path d="M5 11a7 7 0 0 0 14 0M12 18v4M9 22h6" />
+              </svg>
+            </button>
+            <button aria-label="Senden">
+              <svg viewBox="0 0 24 24">
+                <path d="m3 3 18 9-18 9 4-9zM7 12h14" />
+              </svg>
+            </button>
+          </form>
+          <div id="voice" role="status"></div>
+        </div>
+      </section>
+    </div>
+    <footer>
+      Lokale Schach-KI ·
+      <details>
+        <summary>So funktioniert Clue</summary>
+        <p>
+          Du spielst Weiß. Wähle eine Figur und dann ein markiertes Zielfeld.
+          Clue sucht je nach Spielstärke einen bis drei Halbzüge voraus und
+          prüft weitere Schlagzüge. Tipps können Fehler enthalten. Der Chat
+          erkennt Fragen zu Zügen, Feldern, Figuren und Regeln anhand von
+          Schlüsselwörtern. Probiere „Was wäre mit e4?“ oder „Wer deckt f3?“.
+        </p>
+        <p>
+          Clue nutzt keinen API-Account. Die Stellung und deine Textfragen
+          werden im Browser verarbeitet. Die Aufgaben haben einen festen
+          Lösungszug. Die CPU-Stärke gilt für freie Züge, auch nach einer
+          gelösten Gabel. Beim Diktieren kann dein Browser Audio an seinen
+          Spracherkennungsdienst schicken. Prüfe den Text vor dem Senden.
+        </p>
+        <a href="../chess-license.txt">chess.js</a> · Figuren von Cburnett via
+        Chessground,
+        <a href="https://creativecommons.org/licenses/by-sa/3.0/"
+          >CC BY-SA 3.0</a
+        >
+      </details>
+    </footer>
+  </main>
+  <dialog id="promotion">
+    <h2>Bauern umwandeln</h2>
+    <form method="dialog">
+      <button value="q">Dame</button><button value="r">Turm</button
+      ><button value="b">Läufer</button><button value="n">Springer</button>
+    </form>
+  </dialog>
+  <script type="module" src="./app.js"></script>
+</html>

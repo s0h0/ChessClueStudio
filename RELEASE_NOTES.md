@@ -137,6 +137,9 @@ The project URL opens the Suite. Expand Management & Admin to open Card Studio, 
 - Play with two to six people on a single device. Choose individual topics, five or ten rounds, free hints and a competition or team goal. Each handoff hides the next task. A rematch changes the starter.
 - Local matches run in memory. Reloading, leaving the page or using browser history can discard a match. No personal data is sent to the room service. The existing online modes are separate.
 
+## GitHub Actions
+- A pull request to main now verifies one shared build across parallel browser and room jobs. Pages can reuse that exact checked package after a matching merge. Missing evidence triggers full checks. See docs/ROLLBACK.md for manual verification and recovery.
+
 ## Online play and card feedback
 - Redesigned room entry, lobby, player progress and round results for phones and desktops.
 - Chess terms and squares appear in blue. After reveal, correct answers turn green and incorrect selections appear in red with text labels. Unordered sets use commas.

@@ -1,4 +1,5 @@
-import { legend } from "../annotations";
+import { SymbolKey } from "../SymbolKey";
+import { displayedMarks } from "../annotations";
 import { useState } from "react";
 import { Chess } from "chess.js";
 import { PlayBoard } from "../PlayBoard";
@@ -117,6 +118,7 @@ export function Lab({ lang }: { lang: "de" | "en" }) {
       q: t("Dame", "queen"),
       k: t("König", "king"),
     }[hintPiece];
+  board.marks = displayedMarks(board, !mode || done ? 4 : Math.min(hints, 3));
   const positions = [
     ...new Set(
       board.marks
@@ -144,36 +146,7 @@ export function Lab({ lang }: { lang: "de" | "en" }) {
           </button>
         ))}
       </div>
-      {mode === 0 && (
-        <details className="legend">
-          <summary>{t("Zeichenschlüssel", "Symbol key")}</summary>
-          <ul>
-            {Object.entries(legend).map(([role, style]) => (
-              <li key={role}>
-                <strong style={{ color: colors[role as keyof typeof colors] }}>
-                  {de ? style.meaning : role}
-                </strong>{" "}
-                ·{" "}
-                {de
-                  ? style.cue
-                  : (
-                      {
-                        focus: "inner frame",
-                        candidate: "dashed ring",
-                        legal: "dot",
-                        threat: "dashes and !",
-                        defense: "dots and shield",
-                        correct: "tick",
-                        incorrect: "cross",
-                        solution: "number or tick",
-                        neutral: "outline",
-                      } as Record<string, string>
-                    )[role]}
-              </li>
-            ))}
-          </ul>
-        </details>
-      )}
+      <SymbolKey lang={lang} colors={colors} />
       <div className="labgrid">
         <svg
           className="demo"
@@ -238,8 +211,8 @@ export function Lab({ lang }: { lang: "de" | "en" }) {
             <>
               <p>
                 {t(
-                  "✓ Richtig · × Falsch · Blau innen = Auswahl · Gelb gestrichelt = Hinweis · ! Gefahr · Schild = Verteidigung · Zahlen = Zugfolge",
-                  "✓ Correct · × Incorrect · Blue inner border = choice · Yellow dashes = hint · ! Danger · Shield = defence · Numbers = move order",
+                  "✓ Richtig · × Falsch · Blau innen = Auswahl · Orange gestrichelt = Hinweis · ! Gefahr · Schild = Verteidigung · Zahlen = Zugfolge",
+                  "✓ Correct · × Incorrect · Blue inner border = choice · Orange dashes = hint · ! Danger · Shield = defence · Numbers = move order",
                 )}
               </p>
               <p>

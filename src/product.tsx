@@ -20,8 +20,7 @@ import "@fontsource/inter/400.css";
 import "@fontsource/inter/700.css";
 
 import { puzzles, trialBoard, trialMarks } from "./trial";
-const colors = empty().layout.palette;
-const palette = { ...colors, solution: colors.correct };
+const palette = empty().layout.palette;
 function Try() {
   const [index, next] = useState(0),
     [picked, set] = useState<string[]>([]),

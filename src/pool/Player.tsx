@@ -1,4 +1,5 @@
-import { displayedMarks } from "../annotations";
+import { SymbolKey } from "../SymbolKey";
+import { displayedMarks, legend } from "../annotations";
 import { splitCopy } from "../legacyCopy";
 import { useEffect, useRef, useState } from "react";
 import { place, square } from "../board";
@@ -31,8 +32,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 
-const colors = empty().layout.palette;
-const palette = { ...colors, solution: colors.correct };
+const palette = empty().layout.palette;
 const names: Record<string, ReturnType<typeof loc>> = {
   locate: loc("Feldsuche", "Coordinates"),
   identify: loc("Figuren", "Pieces"),
@@ -188,7 +188,7 @@ export function Question({
   const [danger, inspect] = useState("");
   const [p, set] = useState<string[]>([]),
     [hidden, hide] = useState(false),
-    [hint, show] = useState(false),
+    [hint, show] = useState(0),
     [number, count] = useState(""),
     [repair, fix] = useState("");
   const done = reveal !== undefined;
@@ -200,6 +200,17 @@ export function Question({
   const first = card.front[0],
     second = card.front[1];
   const copy = splitCopy(card.question[lang], lang);
+  const tips = [
+    ...new Set(
+      [
+        ...copy.hints,
+        ...card.hints.flatMap((h) => {
+          const clean = splitCopy(h[lang] ?? "", lang);
+          return [clean.question, ...clean.hints];
+        }),
+      ].filter(Boolean),
+    ),
+  ];
   const prompt =
     role === "attack"
       ? "Deine Rolle · Wer gibt Schach?"
@@ -277,7 +288,7 @@ export function Question({
     if (a.length >= (f === "team" && !role ? 3 : 2)) submit(v);
   }
   function render(b: Board, onSelect?: (s: string) => void, caption?: string) {
-    b = { ...b, marks: displayedMarks(b, done ? 4 : hint ? 1 : 0) };
+    b = { ...b, marks: displayedMarks(b, done ? 4 : Math.min(hint, 3)) };
     const description = [
       caption || t("Spielbrett", "Board"),
       b.orientation === "black"
@@ -288,11 +299,7 @@ export function Question({
       ),
       ...b.marks.map(
         (m) =>
-          (m.role === "threat"
-            ? t("Gefahr", "Danger")
-            : m.role === "solution"
-              ? t("Lösung", "Solution")
-              : t("Markierung", "Mark")) +
+          (lang === "de" ? legend[m.role].meaning : m.role) +
           " " +
           m.from +
           (m.to ? " → " + m.to : ""),
@@ -343,6 +350,27 @@ export function Question({
       ]
     : [];
   if (done && f === "identify") solvedTerms.push(pieces[e.cue][lang]);
+  const answerOptions = card.options.filter((option) => option.correct);
+  const optionLabel = (value: string) =>
+    splitCopy(
+      card.options.find((o) => o.id === value)?.text[lang] ??
+        label(value, lang),
+      lang,
+    ).question;
+  const explanationTerms =
+    f !== "fact"
+      ? solvedTerms
+      : done &&
+          !["yes", "no"].includes(chosen) &&
+          answerOptions.length === 1 &&
+          answerOptions[0].id === chosen &&
+          card.options.filter(
+            (o) =>
+              optionLabel(o.id).toLowerCase() ===
+              optionLabel(chosen).toLowerCase(),
+          ).length === 1
+        ? [optionLabel(chosen)]
+        : [];
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     heading.current?.focus({ preventScroll: true });
@@ -374,6 +402,7 @@ export function Question({
               : t("Übungsbild", "Teaching diagram")}
           </small>
         )}
+        {first && <SymbolKey lang={lang} />}
         {done ? (
           <div
             className="pool-result"
@@ -396,18 +425,26 @@ export function Question({
               <p>
                 {t("Deine Wahl", "Your answer")} ·{" "}
                 <span className="answer-token wrong">
-                  <AnswerText value={reveal} lang={lang} format={f} />
+                  {f === "fact" ? (
+                    optionLabel(reveal)
+                  ) : (
+                    <AnswerText value={reveal} lang={lang} format={f} />
+                  )}
                 </span>
               </p>
             )}
             <p>
               {t("Lösung", "Solution")} ·{" "}
               <span className="answer-token right">
-                <AnswerText
-                  value={two ? chosen.slice(0, 5) : chosen}
-                  lang={lang}
-                  format={f}
-                />
+                {f === "fact" ? (
+                  optionLabel(chosen)
+                ) : (
+                  <AnswerText
+                    value={two ? chosen.slice(0, 5) : chosen}
+                    lang={lang}
+                    format={f}
+                  />
+                )}
               </span>
             </p>
             {two &&
@@ -434,7 +471,7 @@ export function Question({
             <p className="reason">
               <CardText
                 text={card.explanation[lang]}
-                answers={f === "fact" ? [] : solvedTerms}
+                answers={explanationTerms}
               />
             </p>
             {dangerMap.length > 0 && (
@@ -462,22 +499,30 @@ export function Question({
           </div>
         ) : (
           <>
-            {help && (
-              <button
-                aria-expanded={hint}
-                onClick={() => {
-                  onHint?.();
-                  show(!hint);
-                }}
-              >
-                <Lightbulb size={18} />
-                {t("Tipp", "Hint")}
-              </button>
-            )}
-            {hint && (
-              <p className="card-hint">
-                <CardText text={copy.hints[0] ?? card.hints[0]?.[lang] ?? ""} />
-              </p>
+            {help && tips.length > 0 && (
+              <>
+                <button
+                  aria-expanded={hint > 0}
+                  onClick={() => {
+                    if (!hint) onHint?.();
+                    show(hint === tips.length ? 0 : hint + 1);
+                  }}
+                >
+                  <Lightbulb size={18} />
+                  {!hint
+                    ? t("Tipp", "Hint")
+                    : hint < tips.length
+                      ? t("Nächster Tipp", "Next hint")
+                      : t("Tipps ausblenden", "Hide hints")}
+                </button>
+                <div aria-live="polite">
+                  {tips.slice(0, hint).map((tip) => (
+                    <p className="card-hint" key={tip}>
+                      <CardText text={tip} />
+                    </p>
+                  ))}
+                </div>
+              </>
             )}
             {memory && !hidden && (
               <button className="cta" onClick={() => hide(true)}>
@@ -502,7 +547,7 @@ export function Question({
                     aria-pressed={p[0] === s}
                     onClick={() => (memory ? set([s]) : submit(s))}
                   >
-                    {label(s, lang)}
+                    {f === "fact" ? optionLabel(s) : label(s, lang)}
                   </button>
                 ))}
               </div>

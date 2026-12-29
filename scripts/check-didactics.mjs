@@ -48,6 +48,8 @@ const files = [
   "src/legacy.ts",
   "src/learning/catalogue.ts",
   "src/learning/Academy.tsx",
+  "src/learning/decks.ts",
+  "src/learning/Lab.tsx",
   "src/arena.tsx",
   "src/product.tsx",
   "src/Practice.tsx",

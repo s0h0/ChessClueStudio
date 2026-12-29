@@ -175,9 +175,9 @@ test("Deck 03 describes the pieces and both target squares before revealing the 
   await expect(front).toHaveAccessibleDescription(
     /Turm, weiß auf b2.*Gelb markiert sind b7, f6/,
   );
-  await expect(front).not.toHaveAccessibleDescription(/Ihre Ziele sind b7/);
+  await expect(front).not.toHaveAccessibleDescription(/Turm und Läufer erreichen b7/);
   await expect(back).toHaveAccessibleDescription(
-    /Ihre Ziele sind b7 und f6.*Turm, weiß auf b7.*Läufer, weiß auf f6/,
+    /Turm und Läufer erreichen b7 und f6.*Turm, weiß auf b7.*Läufer, weiß auf f6/,
   );
   await expect(front.locator("[data-print-hint]")).toHaveCount(0);
 });

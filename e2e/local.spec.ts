@@ -42,7 +42,7 @@ test("Pass and play hides cards, scores a tie and rotates the starter", async ({
     if (!i) {
       await page.screenshot({ path: info.outputPath("pass.png") });
       page.once("dialog", (d) => d.dismiss());
-      await page.locator("header").getByText("Regeln", { exact: true }).click();
+      await page.locator("header").getByText("Lernen", { exact: true }).click();
       await expect(page.locator(".lp-pass")).toBeVisible();
     }
     await click("Aufgabe zeigen");

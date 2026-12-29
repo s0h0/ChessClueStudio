@@ -4,12 +4,12 @@ export const menu = [
   ["#spielen", "Mehrspieler"],
   ["#coach", "KI-Coach"],
   ["#kartenspiele", "Card Game"],
-  ["#regeln", "Regeln"],
   ["#arbeitsblaetter", "Arbeitsblätter"],
   ["#kaufen", "Shop"],
 ] as const;
 export const routes = [
   "#suite",
+  "#regeln",
   ...menu.map(([href]) => href),
   "#kartenspiele/basics",
   "#learn/start",

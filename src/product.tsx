@@ -247,9 +247,6 @@ function Product({ route, embedded }: { route: string; embedded: boolean }) {
         <a href="#spielen">Mehrspieler</a>
         <a href="#kartenspiele">Card Game</a>
         <a href="#arbeitsblaetter">Arbeitsblätter</a>
-        <a href="#regeln">
-          <BookOpen size={17} /> Regeln
-        </a>
       </header>
       <main id="start">
         {route === "#arbeitsblaetter" ? (
@@ -363,6 +360,9 @@ function Product({ route, embedded }: { route: string; embedded: boolean }) {
       </main>
       {!embedded && (
         <footer>
+        <a href="#regeln">
+          <BookOpen size={17} /> Regeln
+        </a>
           <a href="#start">ChessClue ↑</a>
           <a href="../#modern">Card Studio</a>
         </footer>

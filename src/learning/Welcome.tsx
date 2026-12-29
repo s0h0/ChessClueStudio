@@ -2,6 +2,7 @@ import analysisBoard from "../assets/analysis-board.svg";
 import { useState } from "react";
 import {
   ArrowRight,
+  CalendarDays,
   Bot,
   Check,
   Lock,
@@ -32,6 +33,9 @@ export function Welcome({
   begin,
   quiz,
   choosePath,
+  reports,
+  daily,
+  skipDaily,
 }: {
   lang: Lang;
   embedded: boolean;
@@ -44,6 +48,9 @@ export function Welcome({
   begin: (index: number) => void;
   quiz: () => void;
   choosePath: (index: number) => void;
+  reports?: number;
+  daily?: () => void;
+  skipDaily: () => void;
 }) {
   const [name, set] = useState(() => getSetting("nickname"));
   const t = (de: string, en: string) => (lang === "de" ? de : en);
@@ -140,14 +147,8 @@ export function Welcome({
         </svg>
         <img className="clue-badge" src={unicorn} alt="" />
       </section>
-      <a className="analysis-invite" href={embedded ? "#analysepartie" : "../#analysepartie"}>
-        <img src={analysisBoard} alt="" />
-        <span><b>{t("Analysepartie", "Analysis game")}</b>
-          <span>{t("Mindestens 10 eigene Züge. Dann entscheidest du, wann du deine Partie auswertest.", "Play at least 10 moves, then choose when to review your game.")}</span>
-        </span>
-        <strong>{t("Zur Partie", "Play")} <ArrowRight size={18}/></strong>
-      </a>
-      <div className="trail-actions">
+      <h2 className="due-title">{t("Fällige Aufgaben", "Due tasks")}</h2>
+      <div className="trail-actions due-list">
         <div className="clueWelcome">
           <button className="trail-go" onClick={() => enter(current)}>
             <MapPinned />
@@ -161,10 +162,58 @@ export function Welcome({
               </b>
               <span>{finished ? t("Abenteuer 1", "Adventure 1") : title}</span>
               <em>{progress}</em>
+              <progress
+                max={groups.length}
+                value={current}
+                aria-label={t("Abenteuerpfad", "Adventure path")}
+              />
+              <em>
+                {current} / {groups.length} {t("Abenteuer", "adventures")}
+              </em>
             </span>
             <ArrowRight />
           </button>
         </div>
+        {daily && (
+          <div className="day-card">
+            <button onClick={daily}>
+              <CalendarDays />
+              <span>
+                <b>{t("Tagesaufgabe", "Daily puzzle")}</b>
+                <span>
+                  {t(
+                    "Eine kurze Übung aus deiner Mission.",
+                    "One quick puzzle from your mission.",
+                  )}
+                </span>
+              </span>
+              <ArrowRight />
+            </button>
+            <button onClick={skipDaily}>
+              {t("Heute überspringen", "Skip today")}
+            </button>
+          </div>
+        )}
+        {reports === 0 && (
+          <a
+            className="analysis-invite"
+            href={embedded ? "#analysepartie" : "../#analysepartie"}
+          >
+            <img src={analysisBoard} alt="" />
+            <span>
+              <b>{t("Analysepartie", "Analysis game")}</b>
+              <span>
+                {t(
+                  "Spiele mindestens 10 eigene Züge. Du entscheidest, wann Clue die Partie auswertet.",
+                  "Play at least 10 moves, then choose when to review your game.",
+                )}
+              </span>
+            </span>
+            <ArrowRight />
+          </a>
+        )}
+      </div>
+      <div className="trail-actions learning-rounds">
         <a href={embedded ? "#coach" : "../#coach"}>
           <Bot />
           <span>
@@ -191,13 +240,28 @@ export function Welcome({
           </span>
           <ArrowRight />
         </button>
-      </div>
-      <div className="trail-actions learning-rounds">
+        {reports !== undefined && reports > 0 && (
+          <a href={embedded ? "#coach/berichte" : "../#coach/berichte"}>
+            <img src={analysisBoard} alt="" width="50" />
+            <span>
+              <b>{t("Meine Berichte", "My reports")}</b>
+              <span>
+                {t("Gespeicherte Partien", "Saved games")} · {reports}
+              </span>
+            </span>
+            <ArrowRight />
+          </a>
+        )}
         <a href="#learn/entdeckerrunde">
           <Puzzle />
           <span>
             <b>{t("Entdeckerrunde", "Discovery round")}</b>
-            <span>{t("Wähle ein Thema und sammle Punkte mit 5 oder 10 Aufgaben.", "Pick a topic and score points on 5 or 10 puzzles.")}</span>
+            <span>
+              {t(
+                "Wähle ein Thema und sammle Punkte mit 5 oder 10 Aufgaben.",
+                "Pick a topic and score points on 5 or 10 puzzles.",
+              )}
+            </span>
           </span>
           <ArrowRight />
         </a>
@@ -205,7 +269,12 @@ export function Welcome({
           <UserRound />
           <span>
             <b>{t("Einzelspieler", "Single player")}</b>
-            <span>{t("Löse fünf Brettaufgaben. Jede Runde ist einen Punkt mehr wert.", "Solve five board puzzles. Each round is worth one more point.")}</span>
+            <span>
+              {t(
+                "Löse fünf Brettaufgaben. Jede Runde ist einen Punkt mehr wert.",
+                "Solve five board puzzles. Each round is worth one more point.",
+              )}
+            </span>
           </span>
           <ArrowRight />
         </a>

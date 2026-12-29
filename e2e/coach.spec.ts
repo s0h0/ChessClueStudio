@@ -196,6 +196,12 @@ test("Coach profiles, opening warning, analysis and queued practice", async ({
       .screenshot({ path: info.outputPath("result-" + width + ".png") });
   }
   await page.setViewportSize({ width: 360, height: 740 });
+  await expect(page.locator("#count-average")).toHaveText("2");
+  await expect(page.locator("#profile article")).toHaveCount(3);
+  await page.goto("./#learn");
+  await expect(page.locator('.learning-rounds [href="#coach/berichte"]')).toContainText("1");
+  await expect(page.locator(".analysis-invite")).toHaveCount(0);
+  await page.goto("./coach/#analyse");
   await page.click("#diagnostic");
   await page.click("#finish");
   page.once("dialog", (dialog) => dialog.dismiss());
@@ -203,18 +209,14 @@ test("Coach profiles, opening warning, analysis and queued practice", async ({
   await expect(page.locator("#resume")).toBeVisible();
   const id = await page.locator("#learner").inputValue();
   page.once("dialog", (d) => d.accept("Mia"));
+  await page.click("#profiles > summary");
   await page.click("#newLearner");
   await expect(page.locator("#who")).toHaveText("Mia");
   await expect(page.locator("#count-games")).toHaveText("0");
   await expect(page.locator("#items article")).toHaveCount(0);
   await page.reload();
   await expect(page.locator("#who")).toHaveText("Mia");
-  await page
-    .locator("#setup>details")
-    .last()
-    .locator("summary")
-    .first()
-    .click();
+  await page.click("#profiles > summary");
   await page.selectOption("#learner", id);
   await expect(page.locator("#latest")).toContainText("Matt abwehren");
   page.once("dialog", (dialog) => dialog.accept());
@@ -252,11 +254,17 @@ test("Coach analysis shortcut, reports and challenge XP", async ({ page }) => {
   const el = (id: string) => frame.locator("#" + id);
   await expect(el("reportHeading")).toBeVisible();
   await expect(el("latest")).toContainText("Noch keine");
+  await expect(el("rankTitle")).toHaveText("Brettentdecker");
+  await el("newAnalysis").click();
+  await expect(page).toHaveURL(/#analysepartie$/);
   await el("diagnostic").click();
   await expect(el("goal")).toContainText("0 / 10");
   await el("reset").click();
   await el("showReports").click();
   await expect(el("reportHeading")).toBeFocused();
+  await page.goto("./#coach");
+  await expect(el("diagnostic")).toBeHidden();
+  await expect(el("start")).toContainText("Start Coach");
   await el("mode").selectOption("lab");
   for (const first of [true, false]) {
     await el("topic").selectOption("mate");
@@ -276,6 +284,8 @@ test("Dashboard from learning and toolbar XP", async ({ page }, info) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto("./#learn");
   await expect(page.locator(".trail-go")).toBeInViewport({ ratio: 1 });
+  await expect(page.locator(".day-card")).toContainText("Tagesaufgabe");
+  await expect(page.locator(".trail-go progress")).toHaveAttribute("value","0");
   await page.screenshot({ path: info.outputPath("learn.png") });
   await page.locator(".analysis-invite").click();
   await expect(page).toHaveURL(/#analysepartie$/);
@@ -292,10 +302,14 @@ test("Dashboard from learning and toolbar XP", async ({ page }, info) => {
     "aria-current",
     "page",
   );
+  await expect(frame.locator(".quick")).toContainText("Mindestens 10");
   await page.screenshot({ path: info.outputPath("analysis.png") });
   await el("diagnostic").click();
   await expect(el("goal")).toContainText("0 / 10");
+  await expect(page.locator('#sections [href="#regeln"]')).toHaveCount(0);
   await page.locator('#sections [href="#coach"]').click();
+  await expect(el("start")).toBeVisible();
+  await page.screenshot({path:info.outputPath("coach.png")});
   await el("mode").selectOption("lab");
   await el("topic").selectOption("mate");
   await el("start").click();
@@ -307,6 +321,7 @@ test("Dashboard from learning and toolbar XP", async ({ page }, info) => {
   await other.goto("./#analysepartie");
   await expect(other.locator(".toolbar-xp")).toContainText("5 XP");
   other.once("dialog", (dialog) => dialog.accept("Ben"));
+  await other.frameLocator(".studio-coach").locator("#profiles > summary").click();
   await other.frameLocator(".studio-coach").locator("#newLearner").click();
   await expect(other.locator(".toolbar-xp")).toContainText("0 XP");
   await page.bringToFront();
@@ -321,7 +336,7 @@ test("Analysis game continues beyond ten and the cockpit replays the saved game"
 }, info) => {
   test.setTimeout(90000);
   await page.goto("./coach/");
-  await expect(page.locator(".quick")).toContainText("Mindestens 10");
+  await expect(page.locator(".guide")).toBeVisible();
   await page.selectOption("#mode", "opening");
   await page.locator("#setup summary").first().click();
   await page.selectOption("#pace", "100");
@@ -372,4 +387,18 @@ test("Analysis game continues beyond ten and the cockpit replays the saved game"
   await page.locator(".columns button").first().click();
   await expect(page.locator("#gameHeading")).toBeFocused();
   await expect(page.locator("#count-games")).toHaveText("1");
+});
+
+test("Daily practice stays due until an answer is saved", async ({ page }) => {
+  await page.goto("./#learn");
+  const daily = page.getByRole("button", { name: /Tagesaufgabe/ });
+  await daily.click();
+  await expect(page.locator(".lesson")).toBeVisible();
+  await page.reload();
+  await daily.click();
+  await page.locator('.lesson [data-square="b8"]').click();
+  await expect(page.locator(".lesson progress")).toHaveAttribute("value", "1");
+  await page.reload();
+  await expect(page.locator(".trail-go")).toBeVisible();
+  await expect(daily).toHaveCount(0);
 });

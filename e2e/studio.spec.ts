@@ -357,8 +357,8 @@ test("menu, illustrated title bars and five piece sets", async ({ page }) => {
     page.getByRole("link", { name: "Mehrspieler", exact: true }),
   ).toHaveAttribute("href", "#spielen");
   await expect(
-    page.getByRole("link", { name: "Regeln", exact: true }),
-  ).toHaveAttribute("href", "#regeln");
+    page.locator('#sections [href="#regeln"]'),
+  ).toHaveCount(0);
   await page.goto("/#design");
   await expect(page.locator("[data-set]")).toHaveCount(5);
   for (const set of ["pals", "royal"])

@@ -1,5 +1,6 @@
 # Release notes
 
+#51 · Automatisierte Prüfungen für mobile Ansichten, Barrierefreiheit und Bildabweichungen.
 GitHub Pages kann die Suite ohne gesetzte Trainer-Variable veröffentlichen. Die technische Inhaltsprüfung bleibt aktiv.
 
 [Suite #23 · Vorschau](docs/reviews/suite-23.md) · Sieben weitere Abenteuer, freies Üben im Lernbereich, Card Battle online und sechs Produktvorschauen. Konten und Bestelltests erfordern separate Testdienste.

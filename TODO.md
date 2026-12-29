@@ -1,5 +1,6 @@
 # Implementation backlog
 
+#51 · [Referenzprüfung](docs/reviews/reference.md) mit 40 Ansichten. Bildfreigabe im PR offen.
 Pages · Trainerprüfung separat dokumentieren. Automatische Inhaltsprüfung und Rollback bleiben erforderlich.
 
 [Suite #23 · Umsetzung und Prüfstand](docs/reviews/suite-23.md) · #35–55 und #57–63. Die sechs Produkte aus #43 ersetzen die frühere Demoauswahl. Trainerprüfung, Betriebsfreigabe und unabhängige Nutzertests bleiben offen.

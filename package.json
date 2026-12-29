@@ -13,6 +13,8 @@
     "rooms": "tsx server/index.ts",
     "typecheck:rooms": "tsc --noEmit -p server/tsconfig.json",
     "qa:didactics": "node scripts/check-didactics.mjs",
+    "test:a11y": "playwright test reference.spec.ts --project=chromium",
+    "test:visual": "playwright test reference.spec.ts --project=chromium",
     "commerce": "tsx server/commerce/start.ts"
   },
   "devDependencies": {

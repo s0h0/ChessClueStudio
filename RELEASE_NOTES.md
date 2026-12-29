@@ -1,5 +1,9 @@
 # Release notes
 
+## Mini-Decks · Entwurf
+
+[Zehn eigenständige Farbdecks](docs/mini-decks/README.md) mit getrennten Lernzielen für Brett und Figuren. Der lokale Prototyp umfasst 408 Aufgaben und 40 Zusatzkarten. Die bestehende Sammlung bleibt unverändert. Keine Produktfreigabe.
+
 ## M01 · Einstieg
 
 The first 32 bilingual exercises now teach one beginner skill at a time. Select M01 · Start for 24 cards with the same rewards. Each fourth Foundations card is a checkpoint. Existing book projects referencing revised IDs need a selection review. The previous edition remains a separate [archive](docs/archive/M01-original.json).

@@ -1,5 +1,10 @@
 # Implementation backlog
 
+## Book metadata
+
+- [x] Prefill editable Q1/A1 metadata and retain owner decisions. [Checks and review](docs/reviews/kdp-prefill.md).
+- [ ] Verify title-specific credits, AI declarations, categories, price and rights before submission.
+
 ## KDP cover designs
 
 - [x] Design coordinated Q1 puzzle-book and A1 workbook fronts, backs and full paperback wraps; add editable inputs, 300 DPI artwork, source PDFs and a public [gallery](https://s0h0.github.io/ChessClueStudio/kdp/).

@@ -14,6 +14,12 @@ V1 accepts text, text choices, knowledge questions and vector board scenes. Imag
 
 The two preset cover designs now have a separate [editable cover package](../design/kdp/README.md) and [preview gallery](https://s0h0.github.io/ChessClueStudio/kdp/). They are separate design drafts based on assumed page counts, not KDP upload approval. The current Studio vector-cover exporter does not load these raster-art cover files automatically.
 
+## Metadata suggestions
+
+New editions use editable text for both presets. German titles and cover copy follow the [design drafts](../design/kdp/cover-design.json). The exporter still uses its own vector cover. Amazon.de prices come from the [cost model](kdp.json) and require review. Changing the market, currency or tax basis discards an automatic estimate. Check any manually entered prices separately.
+
+In **Metadata and cover**, use **Prefill empty fields** for existing settings. Edited fields stay fixed. Untouched suggestions follow language and plan changes and require renewed acceptance. A draft ZIP lists outstanding suggestions under `unconfirmedSuggestions`. The suggested copy is AI-generated. Evaluate the text, image and translation declarations for the material actually used. Optional or pending field hints are excluded from artwork and listing values. Confirm the author, ISBN mode, rights and territories yourself.
+
 ## Outcome and boundaries
 
 Generate a complete paperback publication package locally from an explicitly selected Studio collection. Preserve existing card exports, v2 projects, stable exercise IDs, learning history, scoring and invitation URLs.

@@ -1442,8 +1442,18 @@ header .logo {
 .sets-band {display:flex;align-items:center;gap:8px;color:white;font-size:15px;font-weight:bold;padding:14px 22px}
 .sets-band span {margin-left:auto}
 .sets-info {padding:22px;overflow-wrap:anywhere}
-.sets-info h2 {font-size:26px;line-height:1.15;margin:0}
+.sets-info h3 {font-size:26px;line-height:1.15;margin:0}
 .sets-info p {margin:12px 0}
 .sets-info details {border-top:1px solid #e6e1ea}
 .sets-info summary {color:#593099;padding:14px 0 0;min-height:44px}
 .sets-info ul {padding-left:22px;margin-bottom:0}
+.deck-product {display:block;width:100%;height:auto}
+.sets-package {display:grid;grid-template-columns:1fr 1fr;align-items:center;margin:26px 0 42px;border-radius:22px;border:1px solid #e3dcec;overflow:hidden;background:linear-gradient(120deg,#f3ebff,#fff 60%);font-weight:400}
+.sets-package>div {padding:clamp(20px,3vw,36px);min-width:0}
+.sets-package h2,.card-sets>h2 {font-size:clamp(28px,3vw,40px);margin:12px 0}
+.cg-nav .cg-link {margin:0;text-align:center;max-width:100%;font-size:15px}
+.cg-gallery .deck-product {aspect-ratio:1.5;background:#f6f1fa}
+.sets-package small {margin-top:0}
+.sets-package summary {color:#593099;padding:10px 0}
+.sets-package details p {font-size:15px}
+@media(max-width:1050px){.sets-package {grid-template-columns:1fr}}

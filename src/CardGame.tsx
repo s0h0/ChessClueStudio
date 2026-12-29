@@ -1,3 +1,4 @@
+import { DeckProduct } from "./DeckProduct";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { Chess } from "chess.js";
 import {
@@ -296,9 +297,11 @@ export default function CardGame(props: GuideProps) {
   const [example, tryDeck] = useState(0);
   const practice = useRef<HTMLElement>(null),
     rules = useRef<HTMLElement>(null),
-    map = useRef<HTMLElement>(null),
-    list = useRef<HTMLElement>(null);
-  const image = shopImages[decks[slide].id];
+    map = useRef<HTMLElement>(null);
+
+  const product = decks[slide - 1];
+  const image = product && shopImages[product.id];
+  const slides = decks.length + 1;
   return (
     <div className="card-game">
       <div className="cg-hero">
@@ -312,8 +315,8 @@ export default function CardGame(props: GuideProps) {
             <span>Card Game</span>
           </h1>
           <p>
-            Eine Frage, ein Zug, ein Aha-Moment. Spielt mit unterschiedlichen
-            Decks am selben Tisch und lernt Schach in eurem Tempo.
+            Für jedes Lernziel ein eigenes Deck. Entdeckt alle zehn einzeln oder
+            als Komplettpaket mit Aktionskarten.
           </p>
           <div className="cg-facts">
             <Users size={18} /> 2–6 Personen <Layers size={18} /> 5 oder 10
@@ -329,27 +332,31 @@ export default function CardGame(props: GuideProps) {
           </div>
         </div>
         <div className="cg-gallery">
-          <img key={image.src} src={image.src} alt={image.alt} />
+          {image ? (
+            <img key={image.src} src={image.src} alt={image.alt} />
+          ) : (
+            <DeckProduct />
+          )}
           <div>
             <span aria-live="polite">
-              {decks[slide].id === 1 ? (
+              {!product || product.id === 1 ? (
                 <a className="sets-link" href="#kartenspiele/basics">
-                  Card Game Basics <ArrowRight size={17} />
+                  {product?.name ?? "Komplettpaket"} <ArrowRight size={17} />
                 </a>
               ) : (
-                decks[slide].name
+                product.name
               )}{" "}
               · Entwurf
             </span>
             <button
               aria-label="Vorheriges Produktbild"
-              onClick={() => show((slide + decks.length - 1) % decks.length)}
+              onClick={() => show((slide + slides - 1) % slides)}
             >
               <ChevronLeft />
             </button>
             <button
               aria-label="Nächstes Produktbild"
-              onClick={() => show((slide + 1) % decks.length)}
+              onClick={() => show((slide + 1) % slides)}
             >
               <ChevronRight />
             </button>
@@ -357,15 +364,15 @@ export default function CardGame(props: GuideProps) {
         </div>
       </div>
       <div className="cg-nav">
-        <button onClick={() => jump(list)}>
-          Decks entdecken <ArrowDown />
-        </button>
+        <a className="cg-link" href="#kartenspiele/basics">
+          Einzeldecks und Komplettpaket <ArrowRight />
+        </a>
         <button onClick={() => jump(map)}>
           Alle Lernziele <ArrowDown />
         </button>
       </div>
-      <section ref={list} tabIndex={-1}>
-        <small>Einzeldecks</small>
+      <section>
+        <small>Weitere Shop-Entwürfe</small>
         <h2>Welches Deck passt zu dir?</h2>
         <p>
           Jede Person wählt ihr eigenes Thema. Eine richtige Antwort bringt je
@@ -385,7 +392,7 @@ export default function CardGame(props: GuideProps) {
                 <h3>{item.name}</h3>
                 {item.id === 1 && (
                   <a className="sets-link" href="#kartenspiele/basics">
-                    Kartensets ansehen <ArrowRight size={17} />
+                    Zehn Einzeldecks und Komplettpaket <ArrowRight size={17} />
                   </a>
                 )}
                 <p>{item.description}</p>
@@ -451,7 +458,9 @@ export default function CardGame(props: GuideProps) {
         <h2>Alle Lernziele im Überblick</h2>
         <p>
           Diese Übersicht zeigt den gesamten Lernplan mit seinen Unterthemen.
-          Die beiden Kartendecks greifen einzelne Ziele daraus auf.
+          Die Decks behandeln Brett und Figuren getrennt. Auch Taktik und Matt
+          haben jeweils ein eigenes Deck. Wissen und Spaß sind in allen zehn
+          Decks enthalten.
         </p>
         <div className="cg-map">
           {goals.map(([Icon, title, body], i) => (

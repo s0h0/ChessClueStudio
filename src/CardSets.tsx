@@ -1,49 +1,68 @@
 import { ArrowLeft, Layers } from "lucide-react";
 import sets from "./cardSets.json";
-import items from "./shop.json";
+import { DeckProduct } from "./DeckProduct";
 
-export default function CardSets() {
-  const basics = items.find((item) => item.id === 1)!;
+export default function CardSets({ actions }: { actions: string[][] }) {
   return (
     <div className="card-sets">
       <a href="#kartenspiele" className="cg-link">
         <ArrowLeft size={18} /> Card Game
       </a>
-      <small>{basics.name}</small>
-      <h1>Die Kartensets</h1>
+      <small>ChessClue Card Game · Produktentwürfe</small>
+      <h1>Ein Deck pro Lernziel</h1>
       <p>
-        <b>
-          {sets.length} Mini-Decks · {sets.reduce((n, set) => n + set.count, 0)}{" "}
-          Aufgaben
-        </b>
-      </p>
-      <p>
-        Jedes Set hat ein eigenes Lernziel. Zusätzlich zu den Aufgaben sind je
-        vier Karten für Lernziel, Anleitung, Lernpass und Urkunde vorgesehen.
-        Actioncards gibt es nur im Komplettset.
+        Wähle ein einzelnes Deck für dein Thema oder alle zehn Decks zusammen
+        mit den Aktionskarten. Die Serie ist in Planung und noch nicht
+        bestellbar.
       </p>
       <p>
         <a href="./Mini-Decks.pdf">Konzept der Mini-Decks (PDF)</a> ·{" "}
         <a href="./Deck-01.pdf">Deck 01 als Druckmuster (PDF)</a> ·{" "}
-        <a href="./Mini-Decks.pdf#page=9">
-          Lernpass für Deck 01 mit Fantasiefrage
-        </a>
+        <a href="./Mini-Decks.pdf#page=9">Lernpass für Deck 01 mit Fantasiefrage</a>
       </p>
-      <p className="cg-note">
-        Die Mini-Decks sind eine eigene Serie. Der separate Shop-Entwurf „
-        {basics.name}“ umfasst {basics.description}
+      <section className="sets-package">
+        <DeckProduct />
+        <div>
+          <small>Alle Lernziele</small>
+          <h2>Komplettpaket</h2>
+          <p>
+            <b>
+              {sets.length} Decks · {sets.reduce((n, set) => n + set.count, 0)}{" "}
+              Aufgaben
+            </b>
+          </p>
+          <p>
+            Im Paket kommt ein eigener Stapel Aktionskarten dazu. Damit könnt
+            ihr zum Beispiel einen Tipp verschenken oder eine Zusatzfrage
+            ziehen.
+          </p>
+          <details>
+            <summary>Die fünf Aktionsarten</summary>
+            {actions.map(([title, body]) => (
+              <p key={title}>
+                <b>{title}</b> · {body}
+              </p>
+            ))}
+          </details>
+        </div>
+      </section>
+      <h2>Einzeldecks</h2>
+      <p>
+        Zu den Aufgaben jedes Decks kommen vier weitere Karten für Lernziel,
+        Anleitung, Lernpass und Urkunde.
       </p>
       <div className="sets-grid">
         {sets.map((set) => {
           const [number, title] = set.name.split(" · ");
           return (
             <section key={set.id}>
+              <DeckProduct set={set} />
               <div className="sets-band" style={{ background: set.color }}>
-                <Layers size={19} /> Set {number}
+                <Layers size={19} /> Deck {number}
                 <span>{set.count} Aufgaben</span>
               </div>
               <div className="sets-info">
-                <h2>{title}</h2>
+                <h3>{title}</h3>
                 <p>{set.target}</p>
                 <p>
                   <b>Vorkenntnisse</b> · {set.required}
@@ -51,7 +70,7 @@ export default function CardSets() {
                 <details>
                   <summary>
                     {set.topics.length} Unterthemen{" "}
-                    <span className="sets-context">für Set {number}</span>
+                    <span className="sets-context">für Deck {number}</span>
                   </summary>
                   <ul>
                     {set.topics.map((topic) => (

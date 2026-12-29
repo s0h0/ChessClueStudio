@@ -180,6 +180,8 @@ Refresh the encrypted Studio prototype from the owner's development collection a
 
 Der Lernpfad bündelt Abenteuerfortschritt, Tagesaufgabe und bei leerer Berichtshistorie die erste Analysepartie. Der Coach startet das gewählte Training. Die Profilverwaltung mit Datensicherung steht im Fußbereich. Ein Sammelrang zeigt gesammelte Coach-XP. Die Spielstärke wählt das Kind unabhängig davon.
 
+Eine neue Analysepartie ersetzt die pausierte Analyse direkt. Das Training bleibt separat gespeichert. Die Spieleranalyse nennt eine beobachtete Stärke und ein Übungsziel, sofern die Daten reichen. Direkt darunter stehen drei startbare Übungen.
+
 Eine Analysepartie läuft nach zehn eigenen Zügen weiter. Ab dann kann das Kind selbst auswerten lassen. Bei Matt und Remis zählt auch eine kürzere Partie. Das Cockpit trennt die Analyse einer Partie mit interaktivem Brett von der Spieleranalyse über alle aktuell geprüften Berichte.
 
 [Training mit Clue](COACH.md) verbindet eine lokale Übungspartie mit freiwilligen Hinweisen und kurzen Aufgaben. Spielstärke, Aufgabenschwierigkeit und Hilfe bleiben getrennt. Die Lernübersicht zählt die XP des gewählten Coach-Profils mit. Akademie-Freischaltungen, Sterne und Spielpunkte bleiben unverändert. In einer Partie entstehen Chancen nur durch legale Züge. Für ein bestimmtes Motiv gibt es eine eigene Übung.

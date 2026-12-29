@@ -1,5 +1,10 @@
 # Implementation backlog
 
+## Analyse und Kurzbericht
+
+- [x] Start vereinfachen, geprüfte Hinweise über die Übungen setzen, pausiertes Training bei neuer Analyse erhalten. [Review](docs/reviews/studio-coach.md)
+- [ ] Mit Kindern prüfen, ob sie nach einer Pause den Weg über den Coach finden und die Rückmeldung bei wenigen Beobachtungen verstehen.
+
 ## Lernstart und Spielerprofil
 
 - Umsetzung ab 9d43b3e in drei Schritten. Coach und Analyse trennen, Tagesaufgabe und Abenteuerfortschritt zusammenführen, danach Profilrang und Übungsauswahl auf vorhandene Daten stützen. Prüfung und offene Punkte im [Coach-Review](docs/reviews/studio-coach.md).

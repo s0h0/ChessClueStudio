@@ -9,7 +9,7 @@ test("admin pairs both sides, filters and navigates within the deck", async ({
   const goal = page.getByLabel("Lernziel", { exact: true });
   const prev = page.getByRole("button", { name: "Zurück" });
   const next = page.getByRole("button", { name: "Weiter" });
-  await expect(count).toHaveText("1 von 470");
+  await expect(count).toHaveText("1 von 478");
   await expect(page.locator("figcaption")).toHaveText([
     "Vorderseite",
     "Rückseite",
@@ -293,4 +293,31 @@ test("Deck 04 introduces check, paired positions and special moves before the te
       await expect(front.locator("[data-print-hint]")).toHaveCount(0);
   }
   await expect(next).toBeDisabled();
+});
+
+test("Deck 05 shows the gate, the recapture and four unaided tasks", async ({
+  page,
+}) => {
+  await page.goto("/#admin");
+  await page.getByLabel("Deck", { exact: true }).selectOption("mini-05");
+  const next = page.getByRole("button", { name: "Weiter" });
+  const faces = page.locator("button.proof-card");
+  await expect(page.locator(".review-pager b")).toHaveText("1 von 51");
+  await next.click();
+  await next.click();
+  await expect(faces.first()).toHaveAccessibleDescription(
+    /Wache am Burgtor.*in Gefahr.*greift er an/,
+  );
+  await expect(faces.first().locator('[data-cutout="5"]')).toHaveCount(1);
+  const goal = page.getByLabel("Lernziel", { exact: true });
+  await goal.selectOption({ label: "So schlagen Bauern" });
+  for (let i = 0; i < 3; i++) await next.click();
+  await expect(faces.last()).toHaveAccessibleDescription(/d3.*zurück.*e4/);
+  await goal.selectOption({ label: "Abschluss" });
+  for (let i = 1; i <= 4; i++) {
+    await expect(page.locator(".review-pager b")).toHaveText(i + " von 4");
+    await expect(faces.first().locator("[data-print-hint]")).toHaveCount(0);
+    if (i < 4) await next.click();
+  }
+  await expect(faces.last()).toHaveAccessibleDescription(/b6.*f5.*c2/);
 });

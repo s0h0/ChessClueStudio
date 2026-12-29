@@ -1,5 +1,10 @@
 # Implementation backlog
 
+## Deck 05 · Die Wache am Burgtor
+
+- [x] [48 Aufgaben](docs/reviews/deck-05.md) mit Grundbegriffen, drei Rettungswegen, offener Entscheidung und neuem Abschlusstest integrieren.
+- [ ] Die Bildfolge mit Kindern erproben, nach einer Pause die Wahl der Rettung beobachten. Fachfreigabe durch eine Schachlehrkraft und Papierprobe stehen aus.
+
 ## Jedes Deck für sich
 
 - [x] [Alle zehn Lernwege](docs/reviews/einzelstart.md) in Spielreihenfolge prüfen. Gemeinsame Regelkarte, Aufgaben, Druckmuster und Einstiege im Katalog abgleichen.

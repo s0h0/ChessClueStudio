@@ -1,5 +1,9 @@
 # Release notes
 
+## Deck 05 · Die Wache am Burgtor
+
+[48 Aufgaben](public/Deck-05.pdf#page=5) führen vom ersten Angriff zu drei Rettungswegen. Der Turm flieht, der Bauer schlägt den Angreifer und der Läufer stellt sich dazwischen. Die Fantasiekarte liegt nach Aufgabe 24. Am Ende wählt ihr selbst eine Rettung. Der [neue Abschlusstest](public/Deck-05.pdf#page=27) fragt alle drei Wege ab. [Lernfolge und Änderungen](docs/reviews/deck-05.md)
+
 ## Mit jedem Deck anfangen
 
 Ein Deck reicht für die ganze Runde. [Wählt euer Thema](https://s0h0.github.io/ChessClueStudio/#kartenspiele/basics) und spielt die Aufgaben zuerst der Reihe nach. In [Deck 04](public/Deck-04.pdf#page=5) folgt ihr dem Turm bis zum König und entdeckt so, was ein Angriff ist. [Aufgabe 7](public/Deck-04.pdf#page=7) fragt nach zwei sicheren Feldern. In [Deck 07](public/Deck-07.pdf#page=5) probiert ihr die Rettungen aus, bevor ihr Mattbilder vergleicht. Insgesamt wurden [124 Aufgaben in zehn Decks](docs/reviews/einzelstart.md) und die [Regelkarte](public/ChessClue-Regelkarte-A6.pdf) überarbeitet.

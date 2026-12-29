@@ -13,12 +13,13 @@
       </div>
       <button id="reset" hidden>Neu</button>
     </div>
-    <section id="setup">
+    <section id="setup" inert>
       <div class="settings">
         <label
           >Modus<select id="mode">
             <option value="guided">Spielen &amp; lernen</option>
             <option value="tactics">Taktik</option>
+            <option value="defense">Idee des Gegners stoppen</option>
             <option value="opening">Eröffnung</option>
             <option value="ending">Endspiel</option>
             <option value="lab">Mattlabor</option>
@@ -32,7 +33,14 @@
             <option value="3">Stark</option>
           </select></label
         >
-        <label>Lernziel<select id="topic"></select></label>
+        <label>Lernziel<select id="topic"></select></label
+        ><label
+          >Lernhilfe<select id="preset">
+            <option value="learn">Lernen</option>
+            <option value="practice">Üben</option>
+            <option value="check">Verständnis prüfen</option>
+          </select></label
+        ><strong id="custom" hidden>Individuell</strong>
       </div>
       <details>
         <summary>Weitere Optionen</summary>
@@ -69,7 +77,8 @@
           ><label
             >Vorlesen<select id="speech">
               <option value="0">Aus</option>
-              <option value="1">An</option>
+              <option value="1">Automatisch</option>
+              <option value="2">Auf Wunsch</option>
             </select></label
           ><label
             >Uhr<select id="clock">
@@ -95,15 +104,141 @@
               <option value="1">Zug betonen</option>
             </select></label
           >
+          <label
+            >Erklärung<select id="timing">
+              <option value="now">Sofort</option>
+              <option value="reply">Nach der Antwort</option>
+              <option value="end">Am Ende</option>
+            </select></label
+          ><label
+            >Umfang<select id="detail">
+              <option value="short">Kurz</option>
+              <option value="long">Ausführlich</option>
+            </select></label
+          ><label
+            >Vor schweren Fehlern warnen<select id="warning">
+              <option value="0">Aus</option>
+              <option value="1">An</option>
+            </select></label
+          ><label
+            >Gefahren markieren<select id="threats">
+              <option value="1">An</option>
+              <option value="0">Aus</option>
+            </select></label
+          ><label
+            >Erklärpfeile<select id="arrows">
+              <option value="1">An</option>
+              <option value="0">Aus</option>
+            </select></label
+          ><label
+            >Lösungszüge auf Wunsch<select id="suggestions">
+              <option value="1">An</option>
+              <option value="0">Aus</option>
+            </select></label
+          >
+        </div>
+        <div class="settings" id="openingOptions" hidden>
+          <label
+            >Eröffnung spielen<select id="opening">
+              <option value="lesson">Lektion</option>
+              <option value="follow">Repertoire folgen</option>
+              <option value="deviate">Kuratierte Abweichungen</option>
+              <option value="free">Frei spielen</option>
+            </select></label
+          ><label
+            >Repertoire<select id="book">
+              <option value="auto">Zum Lernziel</option>
+              <option value="open">Offenes Spiel</option>
+              <option value="queenPawn">Damenbauernspiel</option>
+            </select></label
+          ><label
+            >Start<select id="startAt">
+              <option value="root">Anfang</option>
+              <option value="lesson">Lektionsstellung</option>
+            </select></label
+          ><label
+            >Tiefe in Halbzügen<select id="depth">
+              <option value="8">8</option>
+              <option value="4">4</option>
+              <option value="12">12</option>
+              <option value="20">20</option>
+            </select></label
+          ><label
+            >Kuratierte Alternativen<select id="deviations">
+              <option value="3">Gelegentlich</option>
+              <option value="1">Wenn möglich</option>
+              <option value="0">Aus</option>
+            </select></label
+          ><label
+            >Eigenes PGN · bis 2 MiB<input
+              id="importBook"
+              type="file"
+              accept=".pgn"
+          /></label>
+          <p>
+            Die Alternativen sind redaktionell ausgewählt. Die Häufigkeit ist
+            keine Spielstatistik.
+          </p>
         </div>
       </details>
       <div class="actions">
-        <button id="start">Los geht’s →</button
+        <span id="slot" hidden
+          >Eine Partie ist gespeichert. Ein neues Spiel oder eine Übung ersetzt
+          sie.</span
+        ><button id="start">Los geht’s →</button
         ><button id="resume" hidden>Fortsetzen</button
-        ><button id="retry" hidden>Fehler üben</button>
+        ><button id="retry" hidden>Fällige Aufgaben</button>
       </div>
       <details>
-        <summary>Mein Verlauf auf diesem Gerät</summary>
+        <summary>Mein Training · <span id="who"></span></summary>
+        <div class="settings">
+          <label>Profil auf diesem Gerät<select id="learner"></select></label
+          ><button id="newLearner">Profil anlegen</button>
+        </div>
+        <p>
+          Profile trennen Übungsdaten auf diesem Gerät. Sie sind nicht
+          passwortgeschützt.
+        </p>
+        <h2>Meine Aufgaben</h2>
+        <label
+          >Thema
+          <select id="filter"></select
+        ></label>
+        <div class="actions">
+          <button id="topicPractice">Thema üben</button>
+        </div>
+        <div id="items"></div>
+        <h2>Mein Lernprofil</h2>
+        <div id="profile"></div>
+        <h2>Letzte Partie</h2>
+        <div id="latest"></div>
+        <div id="processing" role="status"></div>
+        <button id="retryJob" hidden>Analyse fortsetzen</button>
+        <details>
+          <summary>Diagnoseverlauf</summary>
+          <div id="reports"></div>
+        </details>
+        <details>
+          <summary>Sicherung und Wiederherstellung</summary>
+          <p>
+            Die JSON-Datei enthält persönliche Trainingsdaten und eigene
+            Eröffnungen. Bewahre sie privat auf.
+          </p>
+          <button id="backup">Profil sichern</button>
+          <label
+            >Importziel<select id="merge">
+              <option value="new">Neues Profil</option>
+              <option value="merge">Dieses Profil ergänzen</option>
+            </select></label
+          >
+          <label
+            >Sicherung öffnen · bis 25 MiB<input
+              id="restoreFile"
+              type="file"
+              accept=".json"
+          /></label>
+        </details>
+        <h2>Versuche</h2>
         <ol id="history"></ol>
       </details>
     </section>
@@ -141,7 +276,7 @@
               <h2>Clue</h2>
               Dein KI-Coach
             </div>
-            <button id="sound" aria-pressed="false">
+            <button id="sound">
               <svg viewBox="0 0 24 24">
                 <path
                   d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14"
@@ -153,6 +288,11 @@
             <small id="caption"></small>
             <p id="comment"></p>
             <div id="review"></div>
+            <div class="actions">
+              <button id="handoff" hidden>Im Spiel üben</button
+              ><button id="pair" hidden>Jetzt verteidigen</button
+              ><button id="transfer" hidden>Neue Stellung ohne Hilfe</button>
+            </div>
             <button id="continue" hidden>Frei weiterspielen</button>
             <button id="next" hidden>Nächste Aufgabe →</button>
           </div>
@@ -193,7 +333,8 @@
         </section>
       </div>
       <div class="actions">
-        <button id="back">← Vorher</button><button id="live">Aktuell</button
+        <button id="mark">Stellung merken</button
+        ><button id="back">← Vorher</button><button id="live">Aktuell</button
         ><button id="branch">Diesen Moment üben</button
         ><button id="export">PGN ↓</button
         ><button id="finish">Abschließen</button>
@@ -201,6 +342,19 @@
       <ol id="timeline"></ol>
     </div>
     <div id="notice" role="alert"></div>
+    <dialog id="warningBox" aria-labelledby="warningTitle">
+      <h2 id="warningTitle">Noch einmal nachdenken?</h2>
+      <p>
+        Dieser Zug kann Material verlieren oder Matt erlauben. Noch einmal
+        versuchen oder trotzdem spielen?
+      </p>
+      <p id="reason" role="status"></p>
+      <div class="actions">
+        <button id="again">Noch einmal</button
+        ><button id="reasonButton">Erklären</button
+        ><button id="anyway">Trotzdem spielen</button>
+      </div>
+    </dialog>
     <footer>
       Lokale Schach-KI ·
       <details>
@@ -219,7 +373,10 @@
           Spracherkennungsdienst schicken. Prüfe den Text vor dem Senden.
         </p>
         <a href="../fish/NOTICE.txt">Stockfish · GPLv3 und Quellcode</a> ·
-        <a href="../chess-license.txt">chess.js</a> · Figuren von Cburnett via
+        <a href="../pgn-parser-license.txt"
+          >@mliebelt/pgn-parser · Apache 2.0</a
+        >
+        · <a href="../chess-license.txt">chess.js</a> · Figuren von Cburnett via
         Chessground,
         <a href="https://creativecommons.org/licenses/by-sa/3.0/"
           >CC BY-SA 3.0</a

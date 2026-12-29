@@ -118,3 +118,100 @@ test("Unassisted transfer does not reveal the next move in comments, chat or tim
   await expect(page.locator("#hint")).toBeHidden();
   await expect(page.locator("#example")).toBeHidden();
 });
+test("Coach profiles, opening warning, analysis and queued practice", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  page.on("pageerror", (err) => console.log("app error", err.message));
+  await page.goto("./coach/");
+  const move = async (from: string, to: string) => {
+    await expect(page.locator("#status")).toContainText("Du bist am Zug", {
+      timeout: 12000,
+    });
+    for (const sq of [from, to])
+      await page.locator('[data-square="' + sq + '"]').click();
+  };
+  await page.selectOption("#level", "3");
+  await page.selectOption("#preset", "check");
+  await expect(page.locator("#level")).toHaveValue("3");
+  await page.click("#start");
+  await expect(page.locator("#tip")).toBeDisabled();
+  await expect(page.locator("#branch")).toBeDisabled();
+  await page.click("#reset");
+  await expect(page.locator("#level")).toHaveValue("1");
+  await page.selectOption("#preset", "learn");
+  await page.selectOption("#mode", "opening");
+  await page.locator("#setup summary").first().click();
+  await page.selectOption("#pace", "100");
+  await page.selectOption("#warning", "1");
+  await page.setInputFiles("#importBook", {
+    name: "Demo.pgn",
+    mimeType: "application/x-chess-pgn",
+    buffer: Buffer.from("1. f3 e5 2. g4 Qh4# *"),
+  });
+  await expect(page.locator("#opening")).toHaveValue("follow", {
+    timeout: 10000,
+  });
+  await page.click("#start");
+  await move("f2", "f3");
+  await move("g2", "g4");
+  await expect(page.locator("#warningBox")).toBeVisible();
+  await page.click("#again");
+  await expect(page.locator("#timeline button")).toHaveCount(2);
+  await move("g2", "g4");
+  await page.click("#reasonButton");
+  await expect(page.locator("#reason")).toContainText("matt");
+  await page.click("#anyway");
+  await expect(page.locator("#caption")).toContainText("Mit Hilfe");
+  await page.click("#reset");
+  await page
+    .locator("#setup>details")
+    .last()
+    .locator("summary")
+    .first()
+    .click();
+  await expect(page.locator("#profile")).toContainText("Matt abwehren", {
+    timeout: 12000,
+  });
+  await expect(page.locator("#items")).toContainText("Matt abwehren");
+  const id = await page.locator("#learner").inputValue();
+  page.once("dialog", (d) => d.accept("Mia"));
+  await page.click("#newLearner");
+  await expect(page.locator("#who")).toHaveText("Mia");
+  await expect(page.locator("#items article")).toHaveCount(0);
+  await page.reload();
+  await expect(page.locator("#who")).toHaveText("Mia");
+  await page
+    .locator("#setup>details")
+    .last()
+    .locator("summary")
+    .first()
+    .click();
+  await page.selectOption("#learner", id);
+  await expect(page.locator("#latest")).toContainText("Matt abwehren");
+  await page.click("#retry");
+  await expect(page.locator("#goal")).toContainText("Matt");
+});
+test("Stale tabs cannot overwrite another learner save twice", async ({
+  page,
+  context,
+}) => {
+  const other = await context.newPage();
+  for (const tab of [page, other]) {
+    await tab.goto("./coach/");
+    await expect(tab.locator("#setup")).not.toHaveAttribute("inert", "");
+  }
+  await page.selectOption("#mode", "tactics");
+  await page.selectOption("#topic", "fork");
+  await page.click("#start");
+  await expect(page.locator("#example")).toBeVisible();
+  await other.selectOption("#mode", "free");
+  await other.click("#start");
+  await expect(other.locator("#notice")).toContainText("anderen Tab");
+  await other.click("#reset");
+  await other.click("#start");
+  await expect(other.locator("#engine")).toContainText("Stockfish");
+  await page.reload();
+  await page.click("#resume");
+  await expect(page.locator("#goal")).toContainText("zweite Figur");
+});

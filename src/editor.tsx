@@ -68,7 +68,11 @@ export function Editor({
                 key={k}
                 label={
                   c.kind === "rules"
-                    ? ["How to play", "Points", "Final test"][i]
+                    ? [
+                        "How to play (6 lines, heading – text)",
+                        "Before play and after a turn (2 lines)",
+                        "Final test",
+                      ][i]
                     : c.kind === "creative"
                       ? k === "question"
                         ? "Creative prompt"

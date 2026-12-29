@@ -80,7 +80,10 @@ export function Design({
           >
             {cards.map((c, i) => (
               <option value={c.id} key={c.id}>
-                {i + 1} · {questionLabel(c.question[lang] || c.id)}
+                {i + 1} ·{" "}
+                {c.kind === "rules"
+                  ? c.objective
+                  : questionLabel(c.question[lang] || c.id)}
               </option>
             ))}
           </select>

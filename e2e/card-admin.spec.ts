@@ -15,7 +15,7 @@ test("admin pairs both sides, filters and navigates within the deck", async ({
     "Rückseite",
   ]);
   const faces = page.locator(".proof-card");
-  await expect(faces.first()).toContainText("Regelkarte");
+  await expect(faces.first()).toContainText("Spielregeln");
   await expect(faces.last()).toContainText("Meisterstern");
   await deck.selectOption("mini-02");
   await expect(count).toHaveText("1 von 34");
@@ -141,6 +141,17 @@ test("every mini-deck has a rules insert and its own middle illustration", async
   for (let n = 1; n <= 10; n++) {
     await deck.selectOption("mini-" + String(n).padStart(2, "0"));
     await expect(page.locator('[data-side="rules"]')).toHaveCount(2);
+    await expect(
+      page.locator('svg:has([data-side="rules"])').first(),
+    ).toHaveAccessibleDescription(
+      /letzten vier Karten für den Test beiseite[\s\S]*Mischt/,
+    );
+    await expect(page.locator('[data-side="rules"]').last()).toContainText(
+      "Dein Lernziel · Deck " + String(n).padStart(2, "0"),
+    );
+    await expect(page.locator('[data-side="rules"] [data-step]')).toHaveCount(
+      6,
+    );
     await expect(page.locator(".review-pair .warn")).toHaveCount(0);
     await goal.selectOption("Fantasiekarte");
     await expect(page.locator(".review-pager b")).toHaveText("1 von 1");

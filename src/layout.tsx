@@ -1,3 +1,4 @@
+import { rulesCard } from "./rulesCard";
 import { originalOpacity } from "./annotations";
 import unicorn from "./assets/unicorn.png?inline";
 import { Artwork, UnicornIcon } from "./illustration";
@@ -195,6 +196,14 @@ export function face(
             : "QUESTION";
   const modern = theme === "Modern";
   const barBottom = left + 5.9;
+  if (rules && de) {
+    const insert = rulesCard(c, p.layout, d, back);
+    if (insert) {
+      add(insert.content);
+      overflow ||= insert.overflow;
+      return finish(insert.description);
+    }
+  }
   if (modern)
     add(<Surface W={W} H={H} top={barBottom} accent={accent} back={back} />);
   else {
@@ -712,82 +721,90 @@ export function face(
         </text>,
       );
   }
-  if (guides)
-    for (const margin of [b, left])
-      add(
-        <rect
-          x={margin}
-          y={margin}
-          width={W - 2 * margin}
-          height={H - 2 * margin}
-          stroke="#db4770"
-          strokeDasharray="1 1"
-          strokeWidth=".18"
-          fill="none"
-        />,
-      );
-  return {
-    overflow,
-    svg: (
-      <svg
-        xmlnsXlink="http://www.w3.org/1999/xlink"
-        role="img"
-        aria-label={back ? "Back" : "Front"}
-        aria-description={[
-          side,
-          rules && !back && d?.target,
-          creative && !back && participation,
-          (back ? c.answer : c.question)[lang]?.replace(
-            /\[[a-z]+\|([^\]]+)\]/g,
-            "$1",
-          ),
-          ...(!back ? c.hints.slice(0, c.visible).map((h) => h[lang]) : []),
-          ...(back
-            ? [c.explanation[lang]]
-            : c.options.map((o) => o.id + " " + o.text[lang])),
-          ...boards.flatMap((board) => [
-            board.label &&
-              (de
-                ? `Brett ${board.label}, rechts unten ${board.inverted ? "dunkel" : "hell"}.`
-                : `Board ${board.label}, bottom right ${board.inverted ? "dark" : "light"}.`),
-            ...board.marks
-              .filter((m) => m.letter && m.to && (back || m.stage <= c.visible))
-              .map((m) => {
-                const vertical = m.from[0] === m.to![0];
-                const horizontal = m.from[1] === m.to![1];
-                return (
-                  m.letter +
-                  " " +
+  return finish();
+  function finish(description?: string) {
+    if (guides)
+      for (const margin of [b, left])
+        add(
+          <rect
+            x={margin}
+            y={margin}
+            width={W - 2 * margin}
+            height={H - 2 * margin}
+            stroke="#db4770"
+            strokeDasharray="1 1"
+            strokeWidth=".18"
+            fill="none"
+          />,
+        );
+    return {
+      overflow,
+      svg: (
+        <svg
+          xmlnsXlink="http://www.w3.org/1999/xlink"
+          role="img"
+          aria-label={back ? "Back" : "Front"}
+          aria-description={
+            description ??
+            [
+              side,
+              rules && !back && d?.target,
+              creative && !back && participation,
+              (back ? c.answer : c.question)[lang]?.replace(
+                /\[[a-z]+\|([^\]]+)\]/g,
+                "$1",
+              ),
+              ...(!back ? c.hints.slice(0, c.visible).map((h) => h[lang]) : []),
+              ...(back
+                ? [c.explanation[lang]]
+                : c.options.map((o) => o.id + " " + o.text[lang])),
+              ...boards.flatMap((board) => [
+                board.label &&
                   (de
-                    ? vertical
-                      ? "senkrecht"
-                      : horizontal
-                        ? "waagerecht"
-                        : "schräg"
-                    : vertical
-                      ? "vertical"
-                      : horizontal
-                        ? "horizontal"
-                        : "slanted")
-                );
-              }),
-          ]),
-          edition?.points !== undefined
-            ? edition.points + (de ? " Punkte" : " points")
-            : "",
-        ]
-          .filter(Boolean)
-          .join(" ")}
-        viewBox={includeBleed ? `0 0 ${W} ${H}` : `${b} ${b} ${w} ${h}`}
-        width={(includeBleed ? W : w) * 4}
-        height={(includeBleed ? H : h) * 4}
-        fontFamily="Studio"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        {elements}
-      </svg>
-    ),
-  };
+                    ? `Brett ${board.label}, rechts unten ${board.inverted ? "dunkel" : "hell"}.`
+                    : `Board ${board.label}, bottom right ${board.inverted ? "dark" : "light"}.`),
+                ...board.marks
+                  .filter(
+                    (m) => m.letter && m.to && (back || m.stage <= c.visible),
+                  )
+                  .map((m) => {
+                    const vertical = m.from[0] === m.to![0];
+                    const horizontal = m.from[1] === m.to![1];
+                    return (
+                      m.letter +
+                      " " +
+                      (de
+                        ? vertical
+                          ? "senkrecht"
+                          : horizontal
+                            ? "waagerecht"
+                            : "schräg"
+                        : vertical
+                          ? "vertical"
+                          : horizontal
+                            ? "horizontal"
+                            : "slanted")
+                    );
+                  }),
+              ]),
+              edition?.points !== undefined
+                ? edition.points + (de ? " Punkte" : " points")
+                : "",
+            ]
+              .filter(Boolean)
+              .join(" ")
+          }
+          viewBox={includeBleed ? `0 0 ${W} ${H}` : `${b} ${b} ${w} ${h}`}
+          width={(includeBleed ? W : w) * 4}
+          height={(includeBleed ? H : h) * 4}
+          fontFamily="Studio"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          {elements}
+        </svg>
+      ),
+    };
+  }
 }
 export function slot(index: number, cols: number, reverse: boolean) {
   const col = index % cols;

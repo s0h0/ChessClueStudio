@@ -1,5 +1,10 @@
 # Implementation backlog
 
+## Mini-deck rules
+
+- [x] Apply six-step rules to all ten inserts and both public print sheets.
+- [ ] Check the 63 × 88 mm print at actual size with children and a trainer before production.
+
 ## Worksheets · First learning topic
 
 - [x] Add five monochrome-first A4 sheets, separate solutions, teacher/parent presentation, shared authoring guidelines and a dedicated preview/download menu.

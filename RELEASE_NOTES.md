@@ -4,6 +4,10 @@
 
 Learning questions now use a compact question panel beside a raised chessboard on a dark game stage. Phone and tablet layouts stack the question, board and feedback. Shared practice cards use the same presentation, with readable repair instructions and distinct answer buttons. Existing exercises, hints, keyboard input, saved learning progress, game points and invitation links are preserved. [Review and verification](docs/reviews/learning-game-cards.md).
 
+## German card revision
+
+The 300-card public collection includes clearer questions, corrected diagrams, individual explanations for the 40 mating puzzles and more evenly distributed correct answers. [Review and validation](docs/reviews/master-de.md).
+
 ## Public Studio master
 
 Studio loads the 300-card public JSON project on startup. Changes to the repository master ship with Pages. Local encrypted saves remain separate. The starting collection includes German wording changes on 125 cards and remains a draft.

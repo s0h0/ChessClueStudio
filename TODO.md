@@ -8,7 +8,11 @@
 - [ ] UX-LC-01: evaluate hint access beside the question at 320×640 with learners; current narrow layouts scroll vertically without clipping.
 - [ ] LC-ARCH-01: consolidate older lesson CSS overrides during a future scoped stylesheet cleanup.
 
-## Public master review
+## German master follow-up
+
+[Language and diagram review](docs/reviews/master-de.md) completed for the reported German findings. Continue trainer and learner checks, especially transfer after hints and the remaining cross-language explanation and progression gaps. Validate optional themes and physical proofs separately.
+
+## Public master review at 50a6602
 
 Studio audit compared all 300 cards against release 329328766699. The same 543 blockers and 456 warnings remain, with no added or resolved finding IDs. Missing separate explanations account for 520 blockers. The wording pass keeps objectives, order, rewards and deck membership unchanged. Independent review remains open for comprehension, hints, transfer, prerequisites and difficulty. Check bilingual alignment after rewritten questions, diagram turns, legal moves and missing progression coverage before educational sign-off. The Academy and quiz curricula are unchanged.
 

@@ -2254,14 +2254,6 @@
       "visible": 0,
       "options": [
         {
-          "id": "0",
-          "text": {
-            "en": "Is my king safe?",
-            "de": "Ist mein König sicher?"
-          },
-          "correct": true
-        },
-        {
           "id": "1",
           "text": {
             "en": "Can I move my queen?",
@@ -2276,6 +2268,14 @@
             "de": "Kann ich Bauern tauschen?"
           },
           "correct": false
+        },
+        {
+          "id": "0",
+          "text": {
+            "en": "Is my king safe?",
+            "de": "Ist mein König sicher?"
+          },
+          "correct": true
         },
         {
           "id": "3",
@@ -2608,12 +2608,12 @@
         }
       ],
       "question": {
-        "en": "Which piece always starts next to the king and is missing here?",
-        "de": "Welche Figur steht in der Startaufstellung immer neben dem König und fehlt hier?"
+        "en": "Which two pieces are missing next to the kings?",
+        "de": "Welche beiden Figuren fehlen neben den Königen?"
       },
       "answer": {
-        "en": "The [solution|queen] always starts in the middle, next to the king.  Easy to remember: White queen on a white square, black queen on a black square.",
-        "de": "Die [solution|Dame] fehlt. Die weiße Dame steht auf d1, die schwarze auf d8. Jede steht auf ihrer Farbe."
+        "en": "The white queen belongs on d1 and the black queen on d8.",
+        "de": "Die [solution|weiße Dame] gehört auf d1, die [solution|schwarze Dame] auf d8."
       },
       "explanation": {},
       "hints": [],
@@ -3030,11 +3030,11 @@
       ],
       "question": {
         "en": "Which is the correct starting position, and what is wrong with the others?",
-        "de": "Welche Startaufstellung ist richtig und was ist bei den anderen falsch?"
+        "de": "Welches Bild zeigt die Grundstellung?"
       },
       "answer": {
         "en": "In the first one, the knight is exchanged with the bishop. In the second one, the queen is exchanged with the king. In the fourth one, the bishop is exchanged with a pawn.",
-        "de": "Bild 3 zeigt die Grundstellung. In Bild 1 sind Springer und Läufer vertauscht, in Bild 2 König und Dame und in Bild 4 Läufer und Bauer."
+        "de": "Bild C zeigt die Grundstellung. In A sind Springer und Läufer vertauscht, in B König und Dame und in D Läufer und Bauer."
       },
       "explanation": {},
       "hints": [],
@@ -3139,24 +3139,16 @@
       ],
       "question": {
         "en": "What is a good habit after your opponent moves?",
-        "de": "Was ist eine gute Gewohnheit nach dem Zug des Gegners?"
+        "de": "Was solltest du nach dem Zug deines Gegners tun?"
       },
       "answer": {
         "en": "Always check what your opponent threatens.",
-        "de": "Prüfe immer, welche Drohungen dein Gegner hat."
+        "de": "Prüfe, ob dein Gegner jetzt Schach geben, eine Figur gewinnen oder mattsetzen kann."
       },
       "explanation": {},
       "hints": [],
       "visible": 0,
       "options": [
-        {
-          "id": "0",
-          "text": {
-            "en": "Look for threats and checks",
-            "de": "Nach Drohungen und Schachs schauen"
-          },
-          "correct": true
-        },
         {
           "id": "1",
           "text": {
@@ -3180,6 +3172,14 @@
             "de": "Sofort Figuren tauschen"
           },
           "correct": false
+        },
+        {
+          "id": "0",
+          "text": {
+            "en": "Look for threats and checks",
+            "de": "Nach Schachgeboten und anderen Drohungen suchen"
+          },
+          "correct": true
         }
       ],
       "front": [],
@@ -3371,20 +3371,20 @@
           "correct": false
         },
         {
-          "id": "1",
-          "text": {
-            "en": "Reach the last rank with the pawn",
-            "de": "Einen Bauern umwandeln"
-          },
-          "correct": false
-        },
-        {
           "id": "2",
           "text": {
             "en": "Checkmate the king",
             "de": "Den gegnerischen König mattsetzen"
           },
           "correct": true
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Reach the last rank with the pawn",
+            "de": "Einen Bauern umwandeln"
+          },
+          "correct": false
         },
         {
           "id": "3",
@@ -3706,18 +3706,10 @@
         {
           "id": "0",
           "text": {
-            "en": "Shade",
-            "de": "Ombre"
+            "en": "Stalemate",
+            "de": "Patt"
           },
           "correct": false
-        },
-        {
-          "id": "1",
-          "text": {
-            "en": "Chess",
-            "de": "Schach"
-          },
-          "correct": true
         },
         {
           "id": "2",
@@ -3730,10 +3722,18 @@
         {
           "id": "3",
           "text": {
-            "en": "Guard",
-            "de": "Garde"
+            "en": "Castling",
+            "de": "Rochade"
           },
           "correct": false
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Check",
+            "de": "Schach"
+          },
+          "correct": true
         }
       ],
       "front": [],
@@ -3945,7 +3945,7 @@
       },
       "answer": {
         "en": "The queen cannot move to the square where the king is in the next move, so it does not attack the king.",
-        "de": "In [solution|Bild 4]. Die schwarze Dame greift das Feld des weißen Königs nicht an."
+        "de": "In [solution|Bild D]. Die schwarze Dame greift das Feld des weißen Königs nicht an."
       },
       "explanation": {},
       "hints": [],
@@ -4398,6 +4398,14 @@
       "visible": 0,
       "options": [
         {
+          "id": "2",
+          "text": {
+            "en": "Give check to the other king as well",
+            "de": "Schach geben und den eigenen König im Schach lassen"
+          },
+          "correct": true
+        },
+        {
           "id": "0",
           "text": {
             "en": "Block the attack",
@@ -4412,14 +4420,6 @@
             "de": "Mit dem König ausweichen"
           },
           "correct": false
-        },
-        {
-          "id": "2",
-          "text": {
-            "en": "Give check to the other king as well",
-            "de": "Schach geben und den eigenen König im Schach lassen"
-          },
-          "correct": true
         },
         {
           "id": "3",
@@ -5119,6 +5119,14 @@
           "correct": false
         },
         {
+          "id": "3",
+          "text": {
+            "en": "64",
+            "de": "64"
+          },
+          "correct": true
+        },
+        {
           "id": "1",
           "text": {
             "en": "42",
@@ -5133,14 +5141,6 @@
             "de": "60"
           },
           "correct": false
-        },
-        {
-          "id": "3",
-          "text": {
-            "en": "64",
-            "de": "64"
-          },
-          "correct": true
         }
       ],
       "front": [],
@@ -5326,6 +5326,14 @@
       "visible": 0,
       "options": [
         {
+          "id": "3",
+          "text": {
+            "en": "King is dead",
+            "de": "Der König steht im Schach und es gibt keine Abwehr."
+          },
+          "correct": true
+        },
+        {
           "id": "0",
           "text": {
             "en": "King is alone",
@@ -5348,14 +5356,6 @@
             "de": "Der König steht im Schach, kann aber fliehen."
           },
           "correct": false
-        },
-        {
-          "id": "3",
-          "text": {
-            "en": "King is dead",
-            "de": "Der König steht im Schach und es gibt keine Abwehr."
-          },
-          "correct": true
         }
       ],
       "front": [],
@@ -5439,20 +5439,20 @@
           "correct": false
         },
         {
-          "id": "1",
-          "text": {
-            "en": "The King",
-            "de": "Der König"
-          },
-          "correct": true
-        },
-        {
           "id": "2",
           "text": {
             "en": "The Queen",
             "de": "Die Dame"
           },
           "correct": false
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "The King",
+            "de": "Der König"
+          },
+          "correct": true
         },
         {
           "id": "3",
@@ -5546,16 +5546,8 @@
         {
           "id": "1",
           "text": {
-            "en": "Queen",
-            "de": "Dame"
-          },
-          "correct": false
-        },
-        {
-          "id": "2",
-          "text": {
-            "en": "Mau Mau",
-            "de": "MauMau"
+            "en": "Stalemate",
+            "de": "Patt"
           },
           "correct": false
         },
@@ -5566,6 +5558,14 @@
             "de": "Schachmatt"
           },
           "correct": true
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Perpetual check",
+            "de": "Dauerschach"
+          },
+          "correct": false
         }
       ],
       "front": [],
@@ -6339,14 +6339,6 @@
       "visible": 0,
       "options": [
         {
-          "id": "0",
-          "text": {
-            "en": "It brings pieces into the game and helps you castle",
-            "de": "So kommen die Figuren ins Spiel und die Rochade wird vorbereitet."
-          },
-          "correct": true
-        },
-        {
           "id": "1",
           "text": {
             "en": "It guarantees checkmate",
@@ -6361,6 +6353,14 @@
             "de": "So verhinderst du alle Bauernzüge."
           },
           "correct": false
+        },
+        {
+          "id": "0",
+          "text": {
+            "en": "It brings pieces into the game and helps you castle",
+            "de": "So kommen die Figuren ins Spiel und die Rochade wird vorbereitet."
+          },
+          "correct": true
         },
         {
           "id": "3",
@@ -6558,7 +6558,7 @@
       ],
       "back": [
         {
-          "fen": "7r/2pppppp/1p6/8/8/8/8/8 w - - 0 1",
+          "fen": "7R/2pppppp/1p6/8/8/8/8/8 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -6691,20 +6691,20 @@
           "correct": false
         },
         {
-          "id": "1",
-          "text": {
-            "en": "India",
-            "de": "Indien"
-          },
-          "correct": true
-        },
-        {
           "id": "2",
           "text": {
             "en": "China",
             "de": "China"
           },
           "correct": false
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "India",
+            "de": "Indien"
+          },
+          "correct": true
         },
         {
           "id": "3",
@@ -6788,14 +6788,6 @@
       "visible": 0,
       "options": [
         {
-          "id": "0",
-          "text": {
-            "en": "Minor pieces & major pieces",
-            "de": "Leichtfiguren und Schwerfiguren"
-          },
-          "correct": true
-        },
-        {
           "id": "1",
           "text": {
             "en": "Short pieces & long pieces",
@@ -6810,6 +6802,14 @@
             "de": "Kleinfiguren und Großfiguren"
           },
           "correct": false
+        },
+        {
+          "id": "0",
+          "text": {
+            "en": "Minor pieces & major pieces",
+            "de": "Leichtfiguren und Schwerfiguren"
+          },
+          "correct": true
         },
         {
           "id": "3",
@@ -6886,7 +6886,7 @@
       },
       "answer": {
         "en": "Bishops and knights are minor pieces. Queens and rooks are worth more and are major pieces.",
-        "de": "[solution|Läufer und Springer] sind Leichtfiguren. Beide sind etwa drei Bauern wert."
+        "de": "[solution|Läufer und Springer] sind Leichtfiguren. Jeder von ihnen ist ungefähr drei Bauern wert."
       },
       "explanation": {},
       "hints": [
@@ -6974,8 +6974,8 @@
         {
           "id": "0",
           "text": {
-            "en": "1 pawn and 1 chessboard",
-            "de": "1 Bauer und 1 Schachbrett"
+            "en": "9 pawns",
+            "de": "9 Bauern"
           },
           "correct": false
         },
@@ -7070,7 +7070,7 @@
       },
       "answer": {
         "en": "Knights and bishops are each worth 3 points. Together, they are worth  [solution|6]  points/pawns.",
-        "de": "Je etwa drei Bauern ergeben zusammen rund [solution|sechs Bauern]."
+        "de": "Springer und Läufer sind jeweils etwa drei Bauern wert, zusammen also rund [solution|sechs Bauern]."
       },
       "explanation": {},
       "hints": [],
@@ -7994,11 +7994,11 @@
       ],
       "question": {
         "en": "What should you usually look for before making a quiet move?",
-        "de": "Worauf sollte man vor einem ruhigen Zug schauen?"
+        "de": "Welche Züge solltest du prüfen, bevor du einen ruhigen Zug spielst?"
       },
       "answer": {
         "en": "Forcing moves often come first.",
-        "de": "Zwingende Züge kommen oft zuerst."
+        "de": "Prüfe zuerst Schachgebote und Schlagzüge. Überlege, wie dein Gegner darauf antworten kann."
       },
       "explanation": {},
       "hints": [],
@@ -8008,7 +8008,7 @@
           "id": "0",
           "text": {
             "en": "Checks and captures",
-            "de": "Auf Schachgebote und Schlagzüge"
+            "de": "Schachgebote und Schlagzüge"
           },
           "correct": true
         },
@@ -8016,7 +8016,7 @@
           "id": "1",
           "text": {
             "en": "Only pawn moves",
-            "de": "Nur auf Bauernzüge"
+            "de": "Nur Bauernzüge"
           },
           "correct": false
         },
@@ -8024,15 +8024,15 @@
           "id": "2",
           "text": {
             "en": "Only king moves",
-            "de": "Nur auf Königszüge"
+            "de": "Nur Königszüge"
           },
           "correct": false
         },
         {
           "id": "3",
           "text": {
-            "en": "Only edge squares",
-            "de": "Nur auf Randfelder"
+            "en": "Only moves to the edge",
+            "de": "Nur Züge an den Rand"
           },
           "correct": false
         }
@@ -8110,14 +8110,6 @@
       "visible": 0,
       "options": [
         {
-          "id": "0",
-          "text": {
-            "en": "It makes the king safer and connects the rooks",
-            "de": "Der König steht meist sicherer und ein Turm kommt ins Spiel."
-          },
-          "correct": true
-        },
-        {
           "id": "1",
           "text": {
             "en": "It wins a piece immediately",
@@ -8132,6 +8124,14 @@
             "de": "Man beherrscht automatisch das Zentrum."
           },
           "correct": false
+        },
+        {
+          "id": "0",
+          "text": {
+            "en": "It makes the king safer and connects the rooks",
+            "de": "Der König steht meist sicherer und ein Turm kommt ins Spiel."
+          },
+          "correct": true
         },
         {
           "id": "3",
@@ -8587,7 +8587,7 @@
       ],
       "question": {
         "en": "Can the black king move to the marked square?",
-        "de": "Kann der schwarze König auf das markierte Feld ziehen?"
+        "de": "Schwarz ist am Zug. Darf der König nach d5 ziehen?"
       },
       "answer": {
         "en": "Yes, because the square has not been attacked, and the king cannot be captured in the next move.",
@@ -8604,7 +8604,7 @@
       "options": [],
       "front": [
         {
-          "fen": "8/8/8/4k3/8/3K4/8/8 w - - 0 1",
+          "fen": "8/p7/8/4k3/8/3K4/8/8 b - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -8621,7 +8621,7 @@
       ],
       "back": [
         {
-          "fen": "8/8/8/3k4/8/3K4/8/8 w - - 0 1",
+          "fen": "8/p7/8/3k4/8/3K4/8/8 w - - 1 2",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -8701,12 +8701,12 @@
         }
       ],
       "question": {
-        "en": "Can you find the best move for White?",
+        "en": "How can White win the rook?",
         "de": "Wie gewinnt Weiß den schwarzen Turm?"
       },
       "answer": {
-        "en": "The black rook and the black pawn are not protected. The king should capture the more valuable rook.",
-        "de": "Der weiße König schlägt mit [solution|Kxf3] den ungedeckten Turm."
+        "en": "The king captures the undefended rook with [solution|Kxf3].",
+        "de": "Mit [solution|Kxf3] schlägt der weiße König den ungedeckten Turm."
       },
       "explanation": {},
       "hints": [
@@ -8719,7 +8719,7 @@
       "options": [],
       "front": [
         {
-          "fen": "8/5pk1/6p1/1p6/4n3/5rP1/PR3PKP/8 b - - 0 1",
+          "fen": "8/5pk1/6p1/1p6/4n3/5rP1/PR3PKP/8 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -9011,11 +9011,11 @@
       ],
       "question": {
         "en": "How many legal moves does the black king have in this board position?",
-        "de": "Wie viele legale Züge hat der schwarze König?"
+        "de": "Schwarz ist am Zug. Wie viele legale Züge hat der König?"
       },
       "answer": {
         "en": "The king has [solution|one] legal move. The rank in front of it is blocked by the rook and cannot be entered.",
-        "de": "Nur [solution|einen]. Er kann nach g8 ziehen. Der Turm kontrolliert die siebte Reihe."
+        "de": "Nur [solution|einen]. Der Turm kontrolliert g7 und h7. Dem König bleibt nur g8."
       },
       "explanation": {},
       "hints": [],
@@ -9023,7 +9023,7 @@
       "options": [],
       "front": [
         {
-          "fen": "7k/3R4/8/8/8/8/8/8 w - - 0 1",
+          "fen": "7k/3R4/8/8/8/8/8/K7 b - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -9033,7 +9033,7 @@
       ],
       "back": [
         {
-          "fen": "6k1/3R4/8/8/8/8/8/8 w - - 0 1",
+          "fen": "6k1/3R4/8/8/8/8/8/K7 w - - 1 2",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -9042,13 +9042,6 @@
             {
               "from": "d7",
               "to": "h7",
-              "shape": "arrow",
-              "role": "candidate",
-              "stage": 4
-            },
-            {
-              "from": "d7",
-              "to": "d8",
               "shape": "arrow",
               "role": "candidate",
               "stage": 4
@@ -9064,6 +9057,13 @@
               "role": "neutral",
               "stage": 4,
               "shape": "square"
+            },
+            {
+              "from": "h8",
+              "to": "g8",
+              "shape": "arrow",
+              "stage": 4,
+              "role": "candidate"
             }
           ]
         }
@@ -9139,14 +9139,6 @@
       "visible": 0,
       "options": [
         {
-          "id": "0",
-          "text": {
-            "en": "It wastes time while other pieces stay undeveloped",
-            "de": "Es kostet Zeit, während andere Figuren unentwickelt bleiben"
-          },
-          "correct": true
-        },
-        {
           "id": "1",
           "text": {
             "en": "It is illegal",
@@ -9169,6 +9161,14 @@
             "de": "Man darf dann nicht mehr rochieren"
           },
           "correct": false
+        },
+        {
+          "id": "0",
+          "text": {
+            "en": "It wastes time while other pieces stay undeveloped",
+            "de": "Es kostet Zeit, während andere Figuren unentwickelt bleiben"
+          },
+          "correct": true
         }
       ],
       "front": [],
@@ -9233,11 +9233,11 @@
       ],
       "question": {
         "en": "What is the problem with White’s play in this opening position?",
-        "de": "Warum steht der Springer schon auf e5, obwohl die übrigen weißen Figuren noch auf ihren Ausgangsfeldern stehen?"
+        "de": "Welchen Nachteil hat es, denselben Springer in der Eröffnung mehrmals zu ziehen?"
       },
       "answer": {
         "en": "White moved the knight out very early while the other pieces are still undeveloped.",
-        "de": "Weiß hat den Springer mehrmals gezogen. Dadurch ist weniger Zeit für die Entwicklung der anderen Figuren geblieben."
+        "de": "Der Springer steht schon auf e5. In der Zeit hätte Weiß auch andere Figuren entwickeln können."
       },
       "explanation": {},
       "hints": [],
@@ -9341,20 +9341,20 @@
           "correct": false
         },
         {
-          "id": "1",
-          "text": {
-            "en": "Pawn",
-            "de": "Bauer"
-          },
-          "correct": true
-        },
-        {
           "id": "2",
           "text": {
             "en": "Rook",
             "de": "Turm"
           },
           "correct": false
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Pawn",
+            "de": "Bauer"
+          },
+          "correct": true
         },
         {
           "id": "3",
@@ -9968,6 +9968,14 @@
       "visible": 0,
       "options": [
         {
+          "id": "2",
+          "text": {
+            "en": "Bishop",
+            "de": "Läufer"
+          },
+          "correct": true
+        },
+        {
           "id": "0",
           "text": {
             "en": "King",
@@ -9982,14 +9990,6 @@
             "de": "Dame"
           },
           "correct": false
-        },
-        {
-          "id": "2",
-          "text": {
-            "en": "Bishop",
-            "de": "Läufer"
-          },
-          "correct": true
         },
         {
           "id": "3",
@@ -10544,6 +10544,14 @@
       "visible": 0,
       "options": [
         {
+          "id": "2",
+          "text": {
+            "en": "Knight",
+            "de": "Springer"
+          },
+          "correct": true
+        },
+        {
           "id": "0",
           "text": {
             "en": "Bishop",
@@ -10558,14 +10566,6 @@
             "de": "Bauer"
           },
           "correct": false
-        },
-        {
-          "id": "2",
-          "text": {
-            "en": "Knight",
-            "de": "Springer"
-          },
-          "correct": true
         },
         {
           "id": "3",
@@ -10974,25 +10974,25 @@
         }
       ],
       "question": {
-        "en": "Should the black knight give check over the #RED# or the #BLUE# square?",
-        "de": "Wo kann der schwarze Springer gleichzeitig König und Dame angreifen?"
+        "en": "Where can the black knight fork the king and queen?",
+        "de": "Auf welchem Feld kann der schwarze Springer König und Dame zugleich angreifen?"
       },
       "answer": {
-        "en": "The knight can check on the #BLUE# square and at the same time attack the queen and win.",
+        "en": "[solution|Nc3+] attacks the king on b1 and the queen on e2.",
         "de": "Mit [solution|Sc3+] greift der Springer den König auf b1 und die Dame auf e2 an. Das ist eine Springergabel."
       },
       "explanation": {},
       "hints": [
         {
           "en": "Think about the knight fork, where the knight attacks two pieces at the same time.",
-          "de": "Suche ein Feld, von dem aus der Springer beide Figuren angreift."
+          "de": "Prüfe die beiden markierten Felder. Von welchem aus greift der Springer auch e2 an?"
         }
       ],
       "visible": 0,
       "options": [],
       "front": [
         {
-          "fen": "3q4/1k2r3/1p6/pn1p2p1/3P4/1P2P1N1/P3Q2R/1K6 w - - 0 1",
+          "fen": "3q4/1k2r3/1p6/pn1p2p1/3P4/1P2P1N1/P3Q2R/1K6 b - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -11015,7 +11015,7 @@
       ],
       "back": [
         {
-          "fen": "3q4/1k2r3/1p6/p2p2p1/3P4/1Pn1P1N1/P3Q2R/1K6 w - - 0 1",
+          "fen": "3q4/1k2r3/1p6/p2p2p1/3P4/1Pn1P1N1/P3Q2R/1K6 w - - 1 2",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -11246,24 +11246,16 @@
       ],
       "question": {
         "en": "Common mistake: Why is moving the queen too early often bad?",
-        "de": "Häufiger Fehler: Warum ist eine frühe Dame oft schlecht?"
+        "de": "Warum kann es Zeit kosten, die Dame früh ins Spiel zu bringen?"
       },
       "answer": {
         "en": "Early queen moves often waste time because the opponent attacks the queen.",
-        "de": "Frühe Damenzüge kosten oft Zeit, weil der Gegner die Dame angreift."
+        "de": "Dein Gegner kann eine Figur entwickeln und dabei deine Dame angreifen. Dann musst du sie womöglich erneut ziehen."
       },
       "explanation": {},
       "hints": [],
       "visible": 0,
       "options": [
-        {
-          "id": "0",
-          "text": {
-            "en": "It can be chased around and you lose time",
-            "de": "Sie kann gejagt werden und man verliert Zeit"
-          },
-          "correct": true
-        },
         {
           "id": "1",
           "text": {
@@ -11287,6 +11279,14 @@
             "de": "Man gewinnt automatisch Material"
           },
           "correct": false
+        },
+        {
+          "id": "0",
+          "text": {
+            "en": "It can be chased around and you lose time",
+            "de": "Der Gegner kann die Dame bei der Entwicklung angreifen"
+          },
+          "correct": true
         }
       ],
       "front": [],
@@ -11455,12 +11455,12 @@
         }
       ],
       "question": {
-        "en": "What is the problem with White’s queen move?",
-        "de": "Wie kann Schwarz die früh entwickelte weiße Dame angreifen?"
+        "en": "Which knight move develops a piece and attacks the queen?",
+        "de": "Mit welchem Springerzug entwickelt Schwarz eine Figur und greift die weiße Dame an?"
       },
       "answer": {
-        "en": "The queen can be attacked by developing moves, wasting White’s time.",
-        "de": "Mit [solution|Sf6] entwickelt Schwarz eine Figur und greift gleichzeitig die Dame auf e4 an."
+        "en": "[solution|Nf6] attacks the queen on g4 and develops the knight.",
+        "de": "Mit [solution|Sf6] entwickelt Schwarz den Springer und greift zugleich die Dame auf g4 an. Das nennt man Entwicklung mit Tempo."
       },
       "explanation": {},
       "hints": [],
@@ -11468,30 +11468,52 @@
       "options": [],
       "front": [
         {
-          "fen": "rnbqkbnr/pppppppp/8/8/4Q3/8/PPPPPPPP/RNB1KBNR b KQkq - 0 1",
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P1Q1/8/PPPP1PPP/RNB1KBNR b KQkq - 1 2",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
           "rule": "Identify pieces or squares only",
           "marks": [
             {
-              "from": "g8",
-              "to": "f6",
-              "shape": "bent",
-              "role": "threat",
-              "stage": 0
-            },
-            {
-              "from": "b8",
-              "to": "c6",
-              "shape": "bent",
-              "role": "threat",
-              "stage": 0
+              "shape": "square",
+              "role": "focus",
+              "stage": 0,
+              "from": "g4"
             }
           ]
         }
       ],
-      "back": [],
+      "back": [
+        {
+          "fen": "rnbqkb1r/pppp1ppp/5n2/4p3/4P1Q1/8/PPPP1PPP/RNB1KBNR w KQkq - 2 3",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Identify pieces or squares only",
+          "marks": [
+            {
+              "shape": "square",
+              "role": "focus",
+              "stage": 4,
+              "from": "g4"
+            },
+            {
+              "from": "g8",
+              "to": "f6",
+              "shape": "bent",
+              "stage": 4,
+              "role": "candidate"
+            },
+            {
+              "from": "f6",
+              "to": "g4",
+              "shape": "bent",
+              "stage": 4,
+              "role": "candidate"
+            }
+          ]
+        }
+      ],
       "source": "",
       "asOf": "",
       "move": "",
@@ -11552,24 +11574,16 @@
       ],
       "question": {
         "en": "What should you often look for first in a position?",
-        "de": "Worauf sollte man in vielen Stellungen zuerst achten?"
+        "de": "Welche Möglichkeiten solltest du bei der Zugwahl zuerst prüfen?"
       },
       "answer": {
         "en": "Checks and captures often decide the position quickly.",
-        "de": "Schachgebote und Schlagzüge entscheiden oft schnell."
+        "de": "Prüfe Schachgebote, Schlagzüge und Drohungen. Sie können deinen Gegner zu einer bestimmten Antwort zwingen."
       },
       "explanation": {},
       "hints": [],
       "visible": 0,
       "options": [
-        {
-          "id": "0",
-          "text": {
-            "en": "Checks, captures, and threats",
-            "de": "Schachgebote, Schlagen und Drohungen"
-          },
-          "correct": true
-        },
         {
           "id": "1",
           "text": {
@@ -11585,6 +11599,14 @@
             "de": "Nur Damenzüge"
           },
           "correct": false
+        },
+        {
+          "id": "0",
+          "text": {
+            "en": "Checks, captures, and threats",
+            "de": "Schachgebote, Schlagzüge und Drohungen"
+          },
+          "correct": true
         },
         {
           "id": "3",
@@ -11668,20 +11690,20 @@
       "visible": 0,
       "options": [
         {
-          "id": "0",
-          "text": {
-            "en": "What changed on the board",
-            "de": "Was sich auf dem Brett verändert hat"
-          },
-          "correct": true
-        },
-        {
           "id": "1",
           "text": {
             "en": "Which piece moved",
             "de": "Welche Figur gezogen hat"
           },
           "correct": false
+        },
+        {
+          "id": "0",
+          "text": {
+            "en": "What changed on the board",
+            "de": "Was sich auf dem Brett verändert hat"
+          },
+          "correct": true
         },
         {
           "id": "2",
@@ -11773,20 +11795,20 @@
       "visible": 0,
       "options": [
         {
-          "id": "0",
-          "text": {
-            "en": "Leaving it undefended so it can be captured",
-            "de": "Der Gegner kann sie ohne ausreichende Gegenleistung schlagen."
-          },
-          "correct": true
-        },
-        {
           "id": "1",
           "text": {
             "en": "Moving it backward",
             "de": "Sie zieht rückwärts."
           },
           "correct": false
+        },
+        {
+          "id": "0",
+          "text": {
+            "en": "Leaving it undefended so it can be captured",
+            "de": "Der Gegner kann sie ohne ausreichende Gegenleistung schlagen."
+          },
+          "correct": true
         },
         {
           "id": "2",
@@ -12373,14 +12395,6 @@
       "visible": 0,
       "options": [
         {
-          "id": "0",
-          "text": {
-            "en": "Long and short castling",
-            "de": "Kurze und lange Rochade"
-          },
-          "correct": true
-        },
-        {
           "id": "1",
           "text": {
             "en": "Fast and slow castling",
@@ -12403,6 +12417,14 @@
             "de": "Hohe und tiefe Rochade"
           },
           "correct": false
+        },
+        {
+          "id": "0",
+          "text": {
+            "en": "Long and short castling",
+            "de": "Kurze und lange Rochade"
+          },
+          "correct": true
         }
       ],
       "front": [],
@@ -12471,13 +12493,13 @@
       },
       "answer": {
         "en": "No. The bishop attacks d8. The king cannot cross it.",
-        "de": "[solution|Nein]. Der Läufer greift d8 an."
+        "de": "[solution|Nein]. Der König darf das angegriffene Feld d8 nicht überqueren."
       },
       "explanation": {},
       "hints": [
         {
           "en": "Check the path of the king.",
-          "de": "Prüfe den Königsweg."
+          "de": "Welches Feld greift der Läufer an?"
         }
       ],
       "visible": 0,
@@ -12701,7 +12723,7 @@
       "options": [],
       "front": [
         {
-          "fen": "8/8/8/8/4P3/3P4/PPP2PPP/RN2K2R w KQ - 0 1",
+          "fen": "4k3/8/8/8/4P3/3P4/PPP2PPP/RN2K2R w KQ - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -12711,7 +12733,7 @@
       ],
       "back": [
         {
-          "fen": "8/8/8/8/4P3/3P4/PPP2PPP/RN3RK1 w - - 0 1",
+          "fen": "4k3/8/8/8/4P3/3P4/PPP2PPP/RN3RK1 b - - 1 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -12944,11 +12966,11 @@
       ],
       "question": {
         "en": "The white king and a1 rook have never moved. Which way can White castle?",
-        "de": "Weiß hat König und Turm a1 noch nicht bewegt. Welche Rochade ist möglich?"
+        "de": "Der weiße König und der Turm auf a1 haben noch nicht gezogen. Auf welcher Seite kann Weiß rochieren?"
       },
       "answer": {
         "en": "Queenside only. The rook on g1 has moved.",
-        "de": "Nur [solution|lang]. Der Turm auf g1 hat schon gezogen."
+        "de": "Nur am [solution|Damenflügel]. Der Turm auf g1 hat schon gezogen."
       },
       "explanation": {},
       "hints": [
@@ -13097,6 +13119,14 @@
           "correct": false
         },
         {
+          "id": "3",
+          "text": {
+            "en": "Castling is allowed even when in check",
+            "de": "Der König darf aus dem Schach heraus rochieren."
+          },
+          "correct": true
+        },
+        {
           "id": "1",
           "text": {
             "en": "The king can take two steps instead of one",
@@ -13111,14 +13141,6 @@
             "de": "König und Turm ziehen im selben Zug."
           },
           "correct": false
-        },
-        {
-          "id": "3",
-          "text": {
-            "en": "Castling is allowed even when in check",
-            "de": "Der König darf aus dem Schach heraus rochieren."
-          },
-          "correct": true
         }
       ],
       "front": [],
@@ -13428,7 +13450,7 @@
       ],
       "back": [
         {
-          "fen": "2kr3r/pppbqppp/2n1pn2/3p4/1b1PP3/2NB1N2/PPPB1PPP/R2QK2R b KQ - 0 1",
+          "fen": "2kr3r/pppbqppp/2n1pn2/3p4/1b1PP3/2NB1N2/PPPB1PPP/R2QK2R w KQ - 1 2",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -13529,24 +13551,16 @@
       ],
       "question": {
         "en": "Common mistake: After your opponent moves, what should you check?",
-        "de": "Häufiger Fehler: Was sollte man nach dem Zug des Gegners prüfen?"
+        "de": "Was solltest du nach dem gegnerischen Zug prüfen?"
       },
       "answer": {
         "en": "Always look for opponent threats first.",
-        "de": "Schau zuerst immer nach den Drohungen des Gegners."
+        "de": "Prüfe, ob dein Gegner Schach geben, Material gewinnen oder mattsetzen kann."
       },
       "explanation": {},
       "hints": [],
       "visible": 0,
       "options": [
-        {
-          "id": "0",
-          "text": {
-            "en": "What your opponent threatens (checks, captures, attacks)",
-            "de": "Welche Drohungen der Gegner hat (Schach, Schlagen, Angriffe)"
-          },
-          "correct": true
-        },
         {
           "id": "1",
           "text": {
@@ -13570,6 +13584,14 @@
             "de": "Nichts"
           },
           "correct": false
+        },
+        {
+          "id": "0",
+          "text": {
+            "en": "What your opponent threatens (checks, captures, attacks)",
+            "de": "Was der Gegner jetzt droht"
+          },
+          "correct": true
         }
       ],
       "front": [],
@@ -13845,34 +13867,34 @@
       "visible": 0,
       "options": [
         {
-          "id": "0",
-          "text": {
-            "en": "Bishop moves diagonally; knight jumps in an L-shape",
-            "de": "Läufer diagonal; Springer springt in L-Form"
-          },
-          "correct": true
-        },
-        {
           "id": "1",
           "text": {
-            "en": "Bishop jumps; knight moves diagonally",
-            "de": "Läufer springt; Springer diagonal"
+            "en": "The bishop jumps, the knight moves diagonally.",
+            "de": "Der Läufer springt, der Springer zieht diagonal."
           },
           "correct": false
         },
         {
           "id": "2",
           "text": {
-            "en": "Both move one square",
-            "de": "Beide ziehen nur ein Feld"
+            "en": "Both move one square only.",
+            "de": "Beide ziehen nur ein Feld weit."
           },
           "correct": false
         },
         {
+          "id": "0",
+          "text": {
+            "en": "The bishop moves diagonally, the knight in an L shape.",
+            "de": "Der Läufer zieht diagonal, der Springer in L-Form."
+          },
+          "correct": true
+        },
+        {
           "id": "3",
           "text": {
-            "en": "Both move only straight",
-            "de": "Beide ziehen nur gerade"
+            "en": "Both move straight ahead only.",
+            "de": "Beide ziehen nur geradeaus."
           },
           "correct": false
         }
@@ -14096,46 +14118,46 @@
         }
       ],
       "question": {
-        "en": "If you see a check, what should you consider next?",
-        "de": "Wenn du ein Schach siehst, was solltest du als Nächstes überlegen?"
+        "en": "What should you check before giving check?",
+        "de": "Was solltest du prüfen, bevor du Schach gibst?"
       },
       "answer": {
-        "en": "Not every check is a good check.",
-        "de": "Nicht jedes Schach ist ein gutes Schach."
+        "en": "Look for the strongest reply. Can you still win material or keep attacking?",
+        "de": "Suche die stärkste Antwort deines Gegners. Gewinnst du danach Material oder kann der König deinem Angriff entkommen?"
       },
       "explanation": {},
       "hints": [],
       "visible": 0,
       "options": [
         {
-          "id": "0",
-          "text": {
-            "en": "Whether it leads to something stronger",
-            "de": "Ob es zu etwas Stärkerem führt"
-          },
-          "correct": true
-        },
-        {
           "id": "1",
           "text": {
-            "en": "Whether it looks nice",
-            "de": "Ob es schön aussieht"
+            "en": "Whether the queen gives check",
+            "de": "Ob die Dame Schach gibt"
           },
           "correct": false
         },
         {
           "id": "2",
           "text": {
-            "en": "Whether it uses the queen",
-            "de": "Ob es die Dame benutzt"
+            "en": "How far the piece moves",
+            "de": "Ob der Zug besonders weit ist"
           },
           "correct": false
         },
         {
+          "id": "0",
+          "text": {
+            "en": "How the opponent can best respond",
+            "de": "Wie der Gegner am stärksten antwortet"
+          },
+          "correct": true
+        },
+        {
           "id": "3",
           "text": {
-            "en": "Whether it is risky",
-            "de": "Ob es riskant ist"
+            "en": "Whether I gave check last time",
+            "de": "Ob ich zuletzt auch Schach gegeben habe"
           },
           "correct": false
         }
@@ -14331,20 +14353,20 @@
           "correct": false
         },
         {
-          "id": "1",
-          "text": {
-            "en": "Capture while chasing",
-            "de": "Im Rückwärtsgehen"
-          },
-          "correct": false
-        },
-        {
           "id": "2",
           "text": {
             "en": "Capture in passing",
             "de": "Im Vorbeigehen"
           },
           "correct": true
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Capture while chasing",
+            "de": "Im Rückwärtsgehen"
+          },
+          "correct": false
         },
         {
           "id": "3",
@@ -14417,24 +14439,16 @@
       ],
       "question": {
         "en": "When can a piece be captured en passant?",
-        "de": "Wann kann ein Bauer en passant geschlagen werden?"
+        "de": "Wann darfst du einen gegnerischen Bauern en passant schlagen?"
       },
       "answer": {
         "en": "A pawn can only be captured \"en passant\" in the immediate following move.",
-        "de": "Nur direkt nach seinem Doppelschritt. Der gegnerische Bauer muss daneben stehen und schlägt auf dem übersprungenen Feld. Der eigene König darf danach nicht im Schach stehen."
+        "de": "Hat er gerade einen Doppelschritt neben deinen Bauern gemacht, darfst du ihn nur im nächsten Zug en passant schlagen. Dein Bauer zieht auf das übersprungene Feld. Dein König muss danach sicher sein."
       },
       "explanation": {},
       "hints": [],
       "visible": 0,
       "options": [
-        {
-          "id": "0",
-          "text": {
-            "en": "The pawn has just made a double move",
-            "de": "Unmittelbar nach einem Doppelschritt neben einen gegnerischen Bauern, wenn der Schlag legal ist"
-          },
-          "correct": true
-        },
         {
           "id": "1",
           "text": {
@@ -14458,6 +14472,14 @@
             "de": "Jederzeit"
           },
           "correct": false
+        },
+        {
+          "id": "0",
+          "text": {
+            "en": "The pawn has just made a double move",
+            "de": "Direkt nach seinem Doppelschritt neben deinen Bauern"
+          },
+          "correct": true
         }
       ],
       "front": [],
@@ -14946,24 +14968,16 @@
       ],
       "question": {
         "en": "Middlegame strategy: What is a good plan when you have no immediate tactics?",
-        "de": "Mittelspiel-Strategie: Was ist ein guter Plan ohne sofortige Taktik?"
+        "de": "Was kannst du im Mittelspiel tun, wenn du keinen direkten Angriff siehst?"
       },
       "answer": {
         "en": "A common plan is to improve the piece that is doing the least.",
-        "de": "Ein guter Plan ist oft, die am schlechtesten stehende Figur zu verbessern."
+        "de": "Suche die Figur, die am wenigsten zum Spiel beiträgt. Auf welchem Feld könnte sie mehr bewirken?"
       },
       "explanation": {},
       "hints": [],
       "visible": 0,
       "options": [
-        {
-          "id": "0",
-          "text": {
-            "en": "Improve your worst-placed piece",
-            "de": "Die schlechteste Figur verbessern"
-          },
-          "correct": true
-        },
         {
           "id": "1",
           "text": {
@@ -14971,6 +14985,14 @@
             "de": "Bauern zufällig ziehen"
           },
           "correct": false
+        },
+        {
+          "id": "0",
+          "text": {
+            "en": "Improve your worst-placed piece",
+            "de": "Die am wenigsten aktive Figur besser ins Spiel bringen"
+          },
+          "correct": true
         },
         {
           "id": "2",
@@ -14984,7 +15006,7 @@
           "id": "3",
           "text": {
             "en": "Only make checks",
-            "de": "Nur Schachs geben"
+            "de": "Nur Schachgebote spielen"
           },
           "correct": false
         }
@@ -15145,7 +15167,7 @@
       ],
       "question": {
         "en": "Middlegame strategy: What is a weakness you can attack?",
-        "de": "Mittelspiel-Strategie: Was ist eine Schwäche, die man angreifen kann?"
+        "de": "Was ist eine Schwäche, die man angreifen kann?"
       },
       "answer": {
         "en": "Weak pawns/squares with little defense are typical targets.",
@@ -15155,14 +15177,6 @@
       "hints": [],
       "visible": 0,
       "options": [
-        {
-          "id": "0",
-          "text": {
-            "en": "An undefended pawn or a weak square",
-            "de": "Ein ungedeckter Bauer oder ein schwaches Feld"
-          },
-          "correct": true
-        },
         {
           "id": "1",
           "text": {
@@ -15186,6 +15200,14 @@
             "de": "Der Brettrand"
           },
           "correct": false
+        },
+        {
+          "id": "0",
+          "text": {
+            "en": "An undefended pawn or a weak square",
+            "de": "Ein ungedeckter Bauer oder ein schwaches Feld"
+          },
+          "correct": true
         }
       ],
       "front": [],
@@ -15472,12 +15494,20 @@
       },
       "answer": {
         "en": "It must promote to a queen, rook, bishop or knight of its own colour.",
-        "de": "Der Bauer muss sich sofort in eine [solution|Dame, einen Turm, einen Läufer oder einen Springer] der eigenen Farbe verwandeln."
+        "de": "Du musst den Bauern sofort in eine [solution|Dame, einen Turm, einen Läufer oder einen Springer] deiner Farbe umwandeln."
       },
       "explanation": {},
       "hints": [],
       "visible": 0,
       "options": [
+        {
+          "id": "3",
+          "text": {
+            "en": "It must promote.",
+            "de": "Er muss umgewandelt werden."
+          },
+          "correct": true
+        },
         {
           "id": "0",
           "text": {
@@ -15501,14 +15531,6 @@
             "de": "Er gewinnt sofort die Partie."
           },
           "correct": false
-        },
-        {
-          "id": "3",
-          "text": {
-            "en": "It must promote.",
-            "de": "Er muss umgewandelt werden."
-          },
-          "correct": true
         }
       ],
       "front": [],
@@ -15572,12 +15594,12 @@
         }
       ],
       "question": {
-        "en": "How can White save the b7 pawn and give check?",
-        "de": "Wie kann Weiß den Bauern auf b7 retten und zugleich Schach geben?"
+        "en": "Which promotions on b8 give check?",
+        "de": "Weiß zieht b7–b8. Welche beiden Umwandlungen geben Schach?"
       },
       "answer": {
         "en": "Both b8=Q+ and b8=R+ give check.",
-        "de": "[solution|b8=D+] oder [solution|b8=T+]. Beide geben Schach."
+        "de": "In eine [solution|Dame] oder einen [solution|Turm]. Beide geben auf der achten Reihe Schach."
       },
       "explanation": {},
       "hints": [],
@@ -15702,6 +15724,14 @@
       "visible": 0,
       "options": [
         {
+          "id": "3",
+          "text": {
+            "en": "Promotion of a pawn to a piece other than the queen",
+            "de": "Die Umwandlung in Turm, Läufer oder Springer"
+          },
+          "correct": true
+        },
+        {
           "id": "0",
           "text": {
             "en": "Promotion of a pawn to a different piece than the king",
@@ -15724,14 +15754,6 @@
             "de": "Die zweite Umwandlung einer Partie"
           },
           "correct": false
-        },
-        {
-          "id": "3",
-          "text": {
-            "en": "Promotion of a pawn to a piece other than the queen",
-            "de": "Die Umwandlung in Turm, Läufer oder Springer"
-          },
-          "correct": true
         }
       ],
       "front": [],
@@ -15946,14 +15968,6 @@
           "correct": false
         },
         {
-          "id": "1",
-          "text": {
-            "en": "9",
-            "de": "9"
-          },
-          "correct": true
-        },
-        {
           "id": "2",
           "text": {
             "en": "1",
@@ -15968,6 +15982,14 @@
             "de": "2"
           },
           "correct": false
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "9",
+            "de": "9"
+          },
+          "correct": true
         }
       ],
       "front": [],
@@ -16032,7 +16054,7 @@
       ],
       "question": {
         "en": "Middlegame strategy: What does it mean to coordinate your pieces?",
-        "de": "Mittelspiel-Strategie: Was bedeutet es, die Figuren zu koordinieren?"
+        "de": "Was bedeutet es, die Figuren zu koordinieren?"
       },
       "answer": {
         "en": "Good coordination means pieces work together toward the same goal.",
@@ -16042,14 +16064,6 @@
       "hints": [],
       "visible": 0,
       "options": [
-        {
-          "id": "0",
-          "text": {
-            "en": "They support each other and attack the same targets",
-            "de": "Sie unterstützen sich und greifen gemeinsame Ziele an"
-          },
-          "correct": true
-        },
         {
           "id": "1",
           "text": {
@@ -16073,6 +16087,14 @@
             "de": "Nur die Dame greift an"
           },
           "correct": false
+        },
+        {
+          "id": "0",
+          "text": {
+            "en": "They support each other and attack the same targets",
+            "de": "Sie unterstützen sich und greifen gemeinsame Ziele an"
+          },
+          "correct": true
         }
       ],
       "front": [],
@@ -16233,24 +16255,16 @@
       ],
       "question": {
         "en": "What is a good habit when you are ahead in material?",
-        "de": "Was ist eine gute Gewohnheit, wenn du Materialvorteil hast?"
+        "de": "Wie kannst du einen Materialvorteil nutzen?"
       },
       "answer": {
         "en": "When ahead, play safely.",
-        "de": "Mit Vorteil sollte man sicher spielen."
+        "de": "Ein gleichwertiger Figurentausch kann das Gegenspiel verringern. Prüfe vorher, ob das entstehende Endspiel für dich günstig ist."
       },
       "explanation": {},
       "hints": [],
       "visible": 0,
       "options": [
-        {
-          "id": "0",
-          "text": {
-            "en": "Simplify and reduce risk",
-            "de": "Vereinfachen und Risiko reduzieren"
-          },
-          "correct": true
-        },
         {
           "id": "1",
           "text": {
@@ -16266,6 +16280,14 @@
             "de": "Material zurückgeben"
           },
           "correct": false
+        },
+        {
+          "id": "0",
+          "text": {
+            "en": "Simplify and reduce risk",
+            "de": "Die Stellung vereinfachen und das Gegenspiel einschränken"
+          },
+          "correct": true
         },
         {
           "id": "3",
@@ -16439,20 +16461,20 @@
           "correct": false
         },
         {
-          "id": "2",
-          "text": {
-            "en": "Capture",
-            "de": "Schlagen"
-          },
-          "correct": true
-        },
-        {
           "id": "3",
           "text": {
             "en": "Place",
             "de": "Draufsetzen"
           },
           "correct": false
+        },
+        {
+          "id": "2",
+          "text": {
+            "en": "Capture",
+            "de": "Schlagen"
+          },
+          "correct": true
         }
       ],
       "front": [],
@@ -16528,14 +16550,6 @@
       "visible": 0,
       "options": [
         {
-          "id": "0",
-          "text": {
-            "en": "How squares are arranged on the board",
-            "de": "Wie die Felder auf dem Brett angeordnet sind"
-          },
-          "correct": true
-        },
-        {
           "id": "1",
           "text": {
             "en": "How pieces promote",
@@ -16550,6 +16564,14 @@
             "de": "Wie man rochiert"
           },
           "correct": false
+        },
+        {
+          "id": "0",
+          "text": {
+            "en": "How squares are arranged on the board",
+            "de": "Wie die Felder auf dem Brett angeordnet sind"
+          },
+          "correct": true
         },
         {
           "id": "3",
@@ -16765,7 +16787,7 @@
       ],
       "question": {
         "en": "Middlegame strategy: Why is pawn structure important?",
-        "de": "Mittelspiel-Strategie: Warum ist die Bauernstruktur wichtig?"
+        "de": "Warum ist die Bauernstruktur wichtig?"
       },
       "answer": {
         "en": "Pawn structure influences space, weak squares, and open files/diagonals.",
@@ -16775,14 +16797,6 @@
       "hints": [],
       "visible": 0,
       "options": [
-        {
-          "id": "0",
-          "text": {
-            "en": "It creates weaknesses and affects piece activity",
-            "de": "Sie erzeugt Schwächen und beeinflusst die Figurenaktivität"
-          },
-          "correct": true
-        },
         {
           "id": "1",
           "text": {
@@ -16806,6 +16820,14 @@
             "de": "Bauern bleiben immer zusammen"
           },
           "correct": false
+        },
+        {
+          "id": "0",
+          "text": {
+            "en": "It creates weaknesses and affects piece activity",
+            "de": "Sie erzeugt Schwächen und beeinflusst die Figurenaktivität"
+          },
+          "correct": true
         }
       ],
       "front": [],
@@ -16963,12 +16985,12 @@
         }
       ],
       "question": {
-        "en": "Which move by Black can capture a piece for free?",
-        "de": "Wie kann Schwarz eine Figur gewinnen?"
+        "en": "How can Black win the knight?",
+        "de": "Wie gewinnt Schwarz den Springer?"
       },
       "answer": {
-        "en": "The white knight is not protected and can be captured by the rook without any losses for the rook.",
-        "de": "Mit [solution|Txd3] schlägt der Turm den ungedeckten weißen Springer."
+        "en": "The rook captures the undefended knight with [solution|Rxd3].",
+        "de": "Mit [solution|Txd3] schlägt der Turm den ungedeckten Springer."
       },
       "explanation": {},
       "hints": [],
@@ -16976,7 +16998,7 @@
       "options": [],
       "front": [
         {
-          "fen": "1k1r4/ppp4p/6p1/8/8/1B1N2P1/PP3P1P/5R1K w - - 0 1",
+          "fen": "1k1r4/ppp4p/6p1/8/8/1B1N2P1/PP3P1P/5R1K b - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -16986,7 +17008,7 @@
       ],
       "back": [
         {
-          "fen": "1k6/ppp4p/6p1/8/8/1B1r2P1/PP3P1P/5R1K w - - 0 1",
+          "fen": "1k6/ppp4p/6p1/8/8/1B1r2P1/PP3P1P/5R1K w - - 0 2",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -17209,20 +17231,20 @@
       "visible": 0,
       "options": [
         {
-          "id": "0",
-          "text": {
-            "en": "They control many squares",
-            "de": "Sie kontrollieren viele Felder"
-          },
-          "correct": true
-        },
-        {
           "id": "1",
           "text": {
             "en": "They can never be captured",
             "de": "Sie können nie geschlagen werden"
           },
           "correct": false
+        },
+        {
+          "id": "0",
+          "text": {
+            "en": "They control many squares",
+            "de": "Sie kontrollieren viele Felder"
+          },
+          "correct": true
         },
         {
           "id": "2",
@@ -17303,7 +17325,7 @@
       ],
       "question": {
         "en": "Middlegame strategy: When is it good to open lines (files/diagonals)?",
-        "de": "Mittelspiel-Strategie: Wann ist es gut, Linien zu öffnen?"
+        "de": "Wann ist es gut, Linien zu öffnen?"
       },
       "answer": {
         "en": "If you are ahead in development/activity, open lines can increase your advantage.",
@@ -17314,20 +17336,20 @@
       "visible": 0,
       "options": [
         {
-          "id": "0",
-          "text": {
-            "en": "When your pieces are more active than your opponent’s",
-            "de": "Wenn deine Figuren aktiver sind als die des Gegners"
-          },
-          "correct": true
-        },
-        {
           "id": "1",
           "text": {
             "en": "When you are far behind in development",
             "de": "Wenn du stark in der Entwicklung zurück bist"
           },
           "correct": false
+        },
+        {
+          "id": "0",
+          "text": {
+            "en": "When your pieces are more active than your opponent’s",
+            "de": "Wenn deine Figuren aktiver sind als die des Gegners"
+          },
+          "correct": true
         },
         {
           "id": "2",
@@ -17749,14 +17771,6 @@
       "visible": 0,
       "options": [
         {
-          "id": "0",
-          "text": {
-            "en": "Knight",
-            "de": "Springer"
-          },
-          "correct": true
-        },
-        {
           "id": "1",
           "text": {
             "en": "Bishop",
@@ -17779,6 +17793,14 @@
             "de": "Bauer"
           },
           "correct": false
+        },
+        {
+          "id": "0",
+          "text": {
+            "en": "Knight",
+            "de": "Springer"
+          },
+          "correct": true
         }
       ],
       "front": [],
@@ -17854,20 +17876,20 @@
       "visible": 0,
       "options": [
         {
-          "id": "0",
-          "text": {
-            "en": "It can open lines and allow tactics against your king",
-            "de": "Er kann Linien öffnen und Taktik gegen den König zulassen"
-          },
-          "correct": true
-        },
-        {
           "id": "1",
           "text": {
             "en": "Captures are always illegal",
             "de": "Schlagen ist immer verboten"
           },
           "correct": false
+        },
+        {
+          "id": "0",
+          "text": {
+            "en": "It can open lines and allow tactics against your king",
+            "de": "Der Zug kann eine Linie zum eigenen König öffnen"
+          },
+          "correct": true
         },
         {
           "id": "2",
@@ -18148,12 +18170,12 @@
         }
       ],
       "question": {
-        "en": "What danger does the highlighted back rank show?",
-        "de": "Warum sollte Schwarz auf die achte Reihe achten?"
+        "en": "How can White deliver back-rank mate?",
+        "de": "Wie nutzt Weiß die Schwäche der schwarzen Grundreihe?"
       },
       "answer": {
-        "en": "The king has no escape square, so checks on the back rank can be deadly.",
-        "de": "Der weiße Turm kann auf f8 Schach geben. Die eigenen Bauern auf g7 und h7 schränken den schwarzen König ein."
+        "en": "[solution|Ra8#]. The rook controls the eighth rank. The pawns on f7, g7 and h7 trap their own king.",
+        "de": "Mit [solution|Ta8#] setzt Weiß matt. Der Turm kontrolliert die achte Reihe. Die eigenen Bauern auf f7, g7 und h7 versperren dem schwarzen König den Weg."
       },
       "explanation": {},
       "hints": [],
@@ -18161,21 +18183,14 @@
       "options": [],
       "front": [
         {
-          "fen": "6k1/6pp/8/8/8/8/6PP/5RK1 b - - 0 1",
+          "fen": "6k1/5ppp/8/8/8/8/4K3/R7 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
           "rule": "Identify pieces or squares only",
           "marks": [
             {
-              "from": "f8",
-              "to": "f1",
-              "shape": "arrow",
-              "role": "candidate",
-              "stage": 0
-            },
-            {
-              "from": "g8",
+              "from": "f7",
               "role": "threat",
               "stage": 0,
               "shape": "square"
@@ -18195,7 +18210,42 @@
           ]
         }
       ],
-      "back": [],
+      "back": [
+        {
+          "fen": "R5k1/5ppp/8/8/8/8/4K3/8 b - - 1 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Identify pieces or squares only",
+          "marks": [
+            {
+              "from": "f7",
+              "role": "threat",
+              "stage": 4,
+              "shape": "square"
+            },
+            {
+              "from": "g7",
+              "role": "threat",
+              "stage": 4,
+              "shape": "square"
+            },
+            {
+              "from": "h7",
+              "role": "threat",
+              "stage": 4,
+              "shape": "square"
+            },
+            {
+              "from": "a1",
+              "to": "a8",
+              "shape": "arrow",
+              "stage": 4,
+              "role": "candidate"
+            }
+          ]
+        }
+      ],
       "source": "",
       "asOf": "",
       "move": "",
@@ -18260,7 +18310,7 @@
       },
       "answer": {
         "en": "Central kings are vulnerable.",
-        "de": "Könige im Zentrum sind angreifbar."
+        "de": "Im Zentrum kann dein König von mehreren Seiten angegriffen werden. Prüfe, wie dein Gegner Schach geben könnte."
       },
       "explanation": {},
       "hints": [],
@@ -18270,7 +18320,7 @@
           "id": "0",
           "text": {
             "en": "Possible checks",
-            "de": "Auf mögliche Schachs"
+            "de": "Auf mögliche Schachgebote"
           },
           "correct": true
         },
@@ -18508,7 +18558,7 @@
       },
       "answer": {
         "en": "The queen cannot be captured as it is protected by the rook.  In the first case, the queen can be easily captured.",
-        "de": "In [solution|Bild 2]. Der Turm deckt die Dame. Der König kann sie weder schlagen noch dem Schach entkommen."
+        "de": "In [solution|Bild B]. Der Turm deckt die Dame. Der König kann sie weder schlagen noch dem Schach entkommen."
       },
       "explanation": {},
       "hints": [],
@@ -18731,20 +18781,20 @@
           "correct": false
         },
         {
-          "id": "1",
-          "text": {
-            "en": "Less than 50%",
-            "de": "Unter 50 %"
-          },
-          "correct": false
-        },
-        {
           "id": "2",
           "text": {
             "en": "Between 52% and 56%",
             "de": "Zwischen 52 % und 56 %"
           },
           "correct": true
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Less than 50%",
+            "de": "Unter 50 %"
+          },
+          "correct": false
         },
         {
           "id": "3",
@@ -18816,11 +18866,11 @@
         }
       ],
       "question": {
-        "en": "How can the rook and the king checkmate the white king in one move?",
-        "de": "Wie setzt Schwarz mit König und Turm in einem Zug matt?"
+        "en": "How can Black give mate in one?",
+        "de": "Wie setzt Schwarz in einem Zug matt?"
       },
       "answer": {
-        "en": "In the front, the white king blocks the escape squares, and in the back, black is trapped at the edge of the board.",
+        "en": "[solution|Rb1#] covers the first rank. The black king guards e2, f2 and g2.",
         "de": "Mit [solution|Tb1#]. Der Turm kontrolliert die erste Reihe. Der schwarze König auf f3 nimmt dem weißen König die Felder e2, f2 und g2."
       },
       "explanation": {},
@@ -18829,7 +18879,7 @@
       "options": [],
       "front": [
         {
-          "fen": "1r6/8/8/8/8/5k2/8/5K2 w - - 0 1",
+          "fen": "1r6/8/8/8/8/5k2/8/5K2 b - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -18839,7 +18889,7 @@
       ],
       "back": [
         {
-          "fen": "8/8/8/8/8/5k2/8/1r3K2 w - - 0 1",
+          "fen": "8/8/8/8/8/5k2/8/1r3K2 w - - 1 2",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -19210,7 +19260,7 @@
         "de": "Wie setzt Schwarz in zwei Zügen matt?"
       },
       "answer": {
-        "en": "The queen is sacrificed, the king must capture back. The black rook moves to the open h-file and checkmates.",
+        "en": "After [solution|Qxh2+] White must play Kxh2. Now [solution|Rh4#] mates. The knight covers g1 and g3.",
         "de": "Schwarz opfert die Dame mit [solution|Dxh2+]. Nach Kxh2 folgt [solution|Th4#]. Der Springer auf e2 kontrolliert g1 und g3."
       },
       "explanation": {},
@@ -19234,62 +19284,32 @@
       ],
       "back": [
         {
-          "fen": "Q7/p1p1k1pp/1b6/8/5r2/8/P3nPPq/RN3R1K w - - 0 23",
+          "fen": "Q7/p1p1k1pp/1b6/8/7r/8/P3nPPK/RN3R2 w - - 1 24",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
           "rule": "Identify pieces or squares only",
           "marks": [
             {
-              "from": "h4",
-              "to": "h2",
-              "shape": "arrow",
-              "role": "candidate",
-              "stage": 4
-            },
-            {
-              "from": "h1",
-              "to": "h2",
-              "shape": "arrow",
-              "role": "candidate",
-              "stage": 4
-            },
-            {
               "from": "f4",
               "to": "h4",
               "shape": "arrow",
-              "role": "candidate",
-              "stage": 4
+              "stage": 4,
+              "role": "candidate"
             },
             {
-              "from": "h4",
-              "role": "neutral",
+              "from": "e2",
+              "to": "g1",
+              "shape": "bent",
               "stage": 4,
-              "shape": "square"
+              "role": "candidate"
             },
             {
-              "from": "h3",
-              "role": "neutral",
+              "from": "e2",
+              "to": "g3",
+              "shape": "bent",
               "stage": 4,
-              "shape": "square"
-            },
-            {
-              "from": "h2",
-              "role": "neutral",
-              "stage": 4,
-              "shape": "square"
-            },
-            {
-              "from": "g1",
-              "role": "focus",
-              "stage": 4,
-              "shape": "square"
-            },
-            {
-              "from": "g3",
-              "role": "focus",
-              "stage": 4,
-              "shape": "square"
+              "role": "candidate"
             }
           ]
         }
@@ -19365,20 +19385,20 @@
       "visible": 0,
       "options": [
         {
-          "id": "0",
-          "text": {
-            "en": "The king is in check and cannot escape",
-            "de": "Der König steht im Schach und kann nicht entkommen"
-          },
-          "correct": true
-        },
-        {
           "id": "1",
           "text": {
             "en": "The queen is always captured",
             "de": "Die Dame wird immer geschlagen"
           },
           "correct": false
+        },
+        {
+          "id": "0",
+          "text": {
+            "en": "The king is in check and cannot escape",
+            "de": "Der König steht im Schach und kann nicht entkommen"
+          },
+          "correct": true
         },
         {
           "id": "2",
@@ -19606,14 +19626,6 @@
       "visible": 0,
       "options": [
         {
-          "id": "0",
-          "text": {
-            "en": "Check if something stronger happens after",
-            "de": "Prüfen, was danach passiert"
-          },
-          "correct": true
-        },
-        {
           "id": "1",
           "text": {
             "en": "Capture immediately",
@@ -19636,6 +19648,14 @@
             "de": "Antworten des Gegners ignorieren"
           },
           "correct": false
+        },
+        {
+          "id": "0",
+          "text": {
+            "en": "Check if something stronger happens after",
+            "de": "Prüfen, was danach passiert"
+          },
+          "correct": true
         }
       ],
       "front": [],
@@ -19819,14 +19839,6 @@
       "visible": 0,
       "options": [
         {
-          "id": "0",
-          "text": {
-            "en": "One side has no legal moves left and is not in check.",
-            "de": "Die Seite am Zug hat keinen legalen Zug und steht nicht im Schach."
-          },
-          "correct": true
-        },
-        {
           "id": "1",
           "text": {
             "en": "Both sides have no moves left",
@@ -19841,6 +19853,14 @@
             "de": "Nur der König kann nicht ziehen, ein Bauer aber schon."
           },
           "correct": false
+        },
+        {
+          "id": "0",
+          "text": {
+            "en": "One side has no legal moves left and is not in check.",
+            "de": "Die Seite am Zug hat keinen legalen Zug und steht nicht im Schach."
+          },
+          "correct": true
         },
         {
           "id": "3",
@@ -20157,7 +20177,7 @@
       ],
       "back": [
         {
-          "fen": "4k3/8/3K1Q2/8/8/8/8/8 w - - 0 1",
+          "fen": "4k3/8/3K1Q2/8/8/8/8/8 b - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -20265,17 +20285,20 @@
       ],
       "question": {
         "en": "White wants to achieve a draw. Should the white queen move to g6 or h6?",
-        "de": "Mit welchem Zug kann Weiß ein Dauerschach einleiten, Dg6+ oder Dh6?"
+        "de": "Wie beginnt das Dauerschach, mit der Dame auf g6 oder h6?"
       },
       "answer": {
         "en": "With the queen on [solution|g6], black is in check and has only one move.  We can continue giving checks until the board position is repeated three times.",
-        "de": "Mit [solution|Dg6+]. Nach Kh8 gibt Weiß mit Dh6+ erneut Schach. Nach Kg8 kann die Dame nach g6 zurückkehren."
+        "de": "[solution|Dg6+] Kh8 Dh6+ Kg8. Nun folgt wieder Dg6+."
       },
-      "explanation": {},
+      "explanation": {
+        "de": "Bei dreimaliger Stellungswiederholung kann die Seite am Zug remis reklamieren.",
+        "en": "The player to move can claim a draw by threefold repetition. The same side must be on move with the same legal options."
+      },
       "hints": [
         {
-          "en": "If the exact same board position is repeated three times, it is a draw by threefold repetition.",
-          "de": "Bei dreimaliger Stellungswiederholung kann die Seite am Zug unter bestimmten Voraussetzungen remis reklamieren."
+          "en": "Which square gives immediate check?",
+          "de": "Wo gibt die Dame sofort Schach?"
         }
       ],
       "visible": 0,
@@ -20305,7 +20328,7 @@
       ],
       "back": [
         {
-          "fen": "5rk1/8/6Q1/8/8/8/4q3/2K5 b - - 0 1",
+          "fen": "5rk1/8/6Q1/8/8/8/4q3/2K5 b - - 1 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -20419,20 +20442,20 @@
       "visible": 0,
       "options": [
         {
-          "id": "0",
-          "text": {
-            "en": "Whether your king is in check",
-            "de": "Ob der eigene König im Schach steht"
-          },
-          "correct": true
-        },
-        {
           "id": "1",
           "text": {
             "en": "Whether your queen can move",
             "de": "Ob die eigene Dame ziehen kann"
           },
           "correct": false
+        },
+        {
+          "id": "0",
+          "text": {
+            "en": "Whether your king is in check",
+            "de": "Ob der eigene König im Schach steht"
+          },
+          "correct": true
         },
         {
           "id": "2",
@@ -20772,7 +20795,7 @@
         "de": "Dxg7#"
       },
       "explanation": {
-        "de": "Der König auf g8 kann weder fliehen noch das Schach abwehren.",
+        "de": "Der Läufer auf d4 deckt die Dame auf g7. Der König darf sie nicht schlagen und kann weder nach f8 noch nach h8 fliehen.",
         "en": "The king on g8 has no escape. The check cannot be stopped."
       },
       "hints": [],
@@ -20838,7 +20861,7 @@
         "de": "Tf8#"
       },
       "explanation": {
-        "de": "Der König auf g8 kann weder fliehen noch das Schach abwehren.",
+        "de": "Der Springer auf e6 deckt den Turm auf f8. Die eigenen Bauern auf g7 und h7 nehmen dem König zwei Fluchtfelder.",
         "en": "The king on g8 has no escape. The check cannot be stopped."
       },
       "hints": [],
@@ -20904,7 +20927,7 @@
         "de": "Th1#"
       },
       "explanation": {
-        "de": "Der König auf h4 kann weder fliehen noch das Schach abwehren.",
+        "de": "Der Turm auf h1 gibt auf der h-Linie Schach. Die Bauern auf f5 und h6 kontrollieren g4 und g5. Auf g3 steht ein eigener Bauer des Königs.",
         "en": "The king on h4 has no escape. The check cannot be stopped."
       },
       "hints": [],
@@ -20970,7 +20993,7 @@
         "de": "Txf8#"
       },
       "explanation": {
-        "de": "Der König auf h8 kann weder fliehen noch das Schach abwehren.",
+        "de": "Der Turm auf f8 kontrolliert die achte Reihe. Die eigenen Bauern auf g7 und h7 sperren den König in der Ecke ein.",
         "en": "The king on h8 has no escape. The check cannot be stopped."
       },
       "hints": [],
@@ -21036,7 +21059,7 @@
         "de": "Td8#"
       },
       "explanation": {
-        "de": "Der König auf f8 kann weder fliehen noch das Schach abwehren.",
+        "de": "Ein Turm gibt auf d8 Schach, der andere nimmt dem König von c7 aus die Felder e7 und f7. Auf g7 und g8 stehen eigene Figuren des Königs.",
         "en": "The king on f8 has no escape. The check cannot be stopped."
       },
       "hints": [],
@@ -21102,7 +21125,7 @@
         "de": "Dxh2#"
       },
       "explanation": {
-        "de": "Der König auf g1 kann weder fliehen noch das Schach abwehren.",
+        "de": "Der Springer auf g4 deckt die Dame auf h2. Die eigenen Figuren auf f1, f2 und g2 versperren dem König den Weg.",
         "en": "The king on g1 has no escape. The check cannot be stopped."
       },
       "hints": [],
@@ -21168,7 +21191,7 @@
         "de": "Sf2#"
       },
       "explanation": {
-        "de": "Der König auf h1 kann weder fliehen noch das Schach abwehren.",
+        "de": "Der Springer gibt auf f2 Schach. Turm und Bauern sperren ihren eigenen König auf h1 ein. Das ist ein ersticktes Matt.",
         "en": "The king on h1 has no escape. The check cannot be stopped."
       },
       "hints": [],
@@ -21234,7 +21257,7 @@
         "de": "Sxg3#"
       },
       "explanation": {
-        "de": "Der König auf h1 kann weder fliehen noch das Schach abwehren.",
+        "de": "Der Läufer auf d4 kontrolliert g1 und der Turm auf e2 deckt g2 und h2. Dem König bleibt kein Ausweg aus dem Springerschach.",
         "en": "The king on h1 has no escape. The check cannot be stopped."
       },
       "hints": [],
@@ -21300,7 +21323,7 @@
         "de": "Dxg7#"
       },
       "explanation": {
-        "de": "Der König auf g8 kann weder fliehen noch das Schach abwehren.",
+        "de": "Der Springer auf h5 deckt die Dame auf g7. Die Dame nimmt dem König das Feld h8, die übrigen Nachbarfelder sind durch eigene Figuren besetzt.",
         "en": "The king on g8 has no escape. The check cannot be stopped."
       },
       "hints": [],
@@ -21366,7 +21389,7 @@
         "de": "Dg2#"
       },
       "explanation": {
-        "de": "Der König auf g1 kann weder fliehen noch das Schach abwehren.",
+        "de": "Der Springer auf e3 schützt die Dame auf g2. Die Dame kontrolliert h1 und h2, sodass der König auch dort keinen Ausweg hat.",
         "en": "The king on g1 has no escape. The check cannot be stopped."
       },
       "hints": [],
@@ -21432,7 +21455,7 @@
         "de": "Dxg7#"
       },
       "explanation": {
-        "de": "Der König auf g8 kann weder fliehen noch das Schach abwehren.",
+        "de": "Der Läufer auf b2 deckt die Dame auf g7. Der eigene Turm auf f8 und der eigene Springer auf h7 stehen dem König im Weg.",
         "en": "The king on g8 has no escape. The check cannot be stopped."
       },
       "hints": [],
@@ -21498,7 +21521,7 @@
         "de": "Tb8#"
       },
       "explanation": {
-        "de": "Der König auf b4 kann weder fliehen noch das Schach abwehren.",
+        "de": "Der Turm auf b8 gibt Schach. Der zweite Turm sperrt die a-Linie. Der Springer auf e4 nimmt dem König die Felder c3 und c5.",
         "en": "The king on b4 has no escape. The check cannot be stopped."
       },
       "hints": [],
@@ -21564,7 +21587,7 @@
         "de": "Dxh7#"
       },
       "explanation": {
-        "de": "Der König auf g8 kann weder fliehen noch das Schach abwehren.",
+        "de": "Der Springer auf g5 deckt die Dame auf h7. Die Dame kontrolliert h8. Auf f7, f8 und g7 stehen dem König eigene Figuren im Weg.",
         "en": "The king on g8 has no escape. The check cannot be stopped."
       },
       "hints": [],
@@ -21630,7 +21653,7 @@
         "de": "Dg3#"
       },
       "explanation": {
-        "de": "Der König auf f2 kann weder fliehen noch das Schach abwehren.",
+        "de": "Der Springer auf h5 und der Läufer auf h2 decken die Dame auf g3. Der Läufer nimmt dem König außerdem das Feld g1.",
         "en": "The king on f2 has no escape. The check cannot be stopped."
       },
       "hints": [],
@@ -21696,7 +21719,7 @@
         "de": "Sh6#"
       },
       "explanation": {
-        "de": "Der König auf g8 kann weder fliehen noch das Schach abwehren.",
+        "de": "Der Springer gibt von h6 aus Schach und kontrolliert f7. Der Läufer auf e5 nimmt dem König g7 und h8.",
         "en": "The king on g8 has no escape. The check cannot be stopped."
       },
       "hints": [],
@@ -21762,7 +21785,7 @@
         "de": "Dh5#"
       },
       "explanation": {
-        "de": "Der König auf h1 kann weder fliehen noch das Schach abwehren.",
+        "de": "Die Dame auf h5 gibt auf der h-Linie Schach. Der Läufer auf b6 kontrolliert g1 und der eigene Bauer versperrt dem König g2.",
         "en": "The king on h1 has no escape. The check cannot be stopped."
       },
       "hints": [],
@@ -21828,7 +21851,7 @@
         "de": "Sc2#"
       },
       "explanation": {
-        "de": "Der König auf e3 kann weder fliehen noch das Schach abwehren.",
+        "de": "Der Springer gibt auf c2 Schach. Der Turm auf d8 sperrt die d-Linie und der gegnerische König auf g4 kontrolliert f3 und f4.",
         "en": "The king on e3 has no escape. The check cannot be stopped."
       },
       "hints": [],
@@ -21894,7 +21917,7 @@
         "de": "Dh8#"
       },
       "explanation": {
-        "de": "Der König auf g8 kann weder fliehen noch das Schach abwehren.",
+        "de": "Der Läufer auf b2 deckt die Dame auf h8. Die Dame sperrt die achte Reihe und kontrolliert g7 und h7.",
         "en": "The king on g8 has no escape. The check cannot be stopped."
       },
       "hints": [],
@@ -21960,7 +21983,7 @@
         "de": "Le8#"
       },
       "explanation": {
-        "de": "Der König auf g6 kann weder fliehen noch das Schach abwehren.",
+        "de": "Der Läufer gibt von e8 aus Schach. Der Bauer auf g5 deckt f6 und h6. Sein König auf f4 schützt ihn vor dem Schlagen.",
         "en": "The king on g6 has no escape. The check cannot be stopped."
       },
       "hints": [],
@@ -22026,7 +22049,7 @@
         "de": "Sg3#"
       },
       "explanation": {
-        "de": "Der König auf f5 kann weder fliehen noch das Schach abwehren.",
+        "de": "Der Springer auf g3 gibt Schach. Der Turm auf g4 sperrt die g-Linie und wird vom Bauern auf h5 gedeckt.",
         "en": "The king on f5 has no escape. The check cannot be stopped."
       },
       "hints": [],
@@ -22092,7 +22115,7 @@
         "de": "Tc1+ Txc1 Txc1#"
       },
       "explanation": {
-        "de": "Txc1 ist erzwungen. Der König auf g1 hat danach keine Rettung gegen Txc1#.",
+        "de": "Der erste Turm erzwingt Txc1. Der zweite Turm schlägt auf c1 zurück. Die eigenen Bauern versperren dem König die Flucht von der Grundreihe.",
         "en": "Rxc1 is forced. The king on g1 cannot escape Rxc1#."
       },
       "hints": [],
@@ -22172,7 +22195,7 @@
         "de": "Dd1+ Df1 Dxf1#"
       },
       "explanation": {
-        "de": "Df1 ist erzwungen. Der König auf h1 hat danach keine Rettung gegen Dxf1#.",
+        "de": "Die Dame muss sich auf f1 dazwischenstellen. Nach Dxf1 matt kontrolliert die angreifende Dame die erste Reihe. Die eigenen Bauern blockieren g2 und h2.",
         "en": "Qf1 is forced. The king on h1 cannot escape Qxf1#."
       },
       "hints": [],
@@ -22252,7 +22275,7 @@
         "de": "Dxd8+ Dxd8 Txd8#"
       },
       "explanation": {
-        "de": "Dxd8 ist erzwungen. Der König auf g8 hat danach keine Rettung gegen Txd8#.",
+        "de": "Die gegnerische Dame muss auf d8 zurückschlagen. Dann schlägt der Turm diese Dame und setzt auf der Grundreihe matt.",
         "en": "Qxd8 is forced. The king on g8 cannot escape Rxd8#."
       },
       "hints": [],
@@ -22332,7 +22355,7 @@
         "de": "Tc8+ Td8 Txd8#"
       },
       "explanation": {
-        "de": "Td8 ist erzwungen. Der König auf g8 hat danach keine Rettung gegen Txd8#.",
+        "de": "Nur Td8 blockiert das erste Schach. Der angreifende Turm schlägt auf d8 und der Läufer auf e4 kontrolliert das Fluchtfeld h7.",
         "en": "Rd8 is forced. The king on g8 cannot escape Rxd8#."
       },
       "hints": [],
@@ -22412,7 +22435,7 @@
         "de": "Tb1+ Td1 Txd1#"
       },
       "explanation": {
-        "de": "Td1 ist erzwungen. Der König auf g1 hat danach keine Rettung gegen Txd1#.",
+        "de": "Der Turm muss sich auf d1 dazwischenstellen. Nach Txd1 bleibt der König hinter seinen drei Bauern auf der ersten Reihe gefangen.",
         "en": "Rd1 is forced. The king on g1 cannot escape Rxd1#."
       },
       "hints": [],
@@ -22492,7 +22515,7 @@
         "de": "Td1+ Txd1 Txd1#"
       },
       "explanation": {
-        "de": "Txd1 ist erzwungen. Der König auf a1 hat danach keine Rettung gegen Txd1#.",
+        "de": "Der erste Turm lenkt den verteidigenden Turm nach d1. Dort schlägt der zweite Turm zurück. Die eigenen Bauern blockieren a2 und b2.",
         "en": "Rxd1 is forced. The king on a1 cannot escape Rxd1#."
       },
       "hints": [],
@@ -22572,7 +22595,7 @@
         "de": "Tf8+ Td8 Txd8#"
       },
       "explanation": {
-        "de": "Td8 ist erzwungen. Der König auf b8 hat danach keine Rettung gegen Txd8#.",
+        "de": "Nur Td8 pariert das Schach auf der achten Reihe. Nach Txd8 versperren die eigenen Bauern auf a7, b7 und c7 dem König die Flucht.",
         "en": "Rd8 is forced. The king on b8 cannot escape Rxd8#."
       },
       "hints": [],
@@ -22652,7 +22675,7 @@
         "de": "Dd1+ Te1 Dxe1#"
       },
       "explanation": {
-        "de": "Te1 ist erzwungen. Der König auf g1 hat danach keine Rettung gegen Dxe1#.",
+        "de": "Nur Te1 wehrt das erste Schach ab. Die Dame schlägt den Turm auf e1. Der Läufer auf d5 nimmt dem König g2 und h1.",
         "en": "Re1 is forced. The king on g1 cannot escape Qxe1#."
       },
       "hints": [],
@@ -22732,7 +22755,7 @@
         "de": "Dh8+ Ke7 Dxg7#"
       },
       "explanation": {
-        "de": "Ke7 ist erzwungen. Der König auf e7 hat danach keine Rettung gegen Dxg7#.",
+        "de": "Das erste Schach zwingt den König nach e7. Von g7 aus gibt die Dame auf der siebten Reihe Schach. Der Bauer auf d5 kontrolliert e6.",
         "en": "Ke7 is forced. The king on e7 cannot escape Qxg7#."
       },
       "hints": [],
@@ -22812,7 +22835,7 @@
         "de": "Dxf7+ Kh8 Dxg7#"
       },
       "explanation": {
-        "de": "Kh8 ist erzwungen. Der König auf h8 hat danach keine Rettung gegen Dxg7#.",
+        "de": "Der König muss nach h8 ausweichen. Nach Dxg7 schützt der Turm auf d7 die Dame, sodass der König sie nicht schlagen kann.",
         "en": "Kh8 is forced. The king on h8 cannot escape Qxg7#."
       },
       "hints": [],
@@ -22892,7 +22915,7 @@
         "de": "Lf2+ g3 Lxg3#"
       },
       "explanation": {
-        "de": "g3 ist erzwungen. Der König auf h4 hat danach keine Rettung gegen Lxg3#.",
+        "de": "Der Bauer muss das Schach auf g3 abwehren. Der Läufer schlägt ihn dort und wird vom Turm auf g5 gedeckt.",
         "en": "g3 is forced. The king on h4 cannot escape Bxg3#."
       },
       "hints": [],
@@ -22972,7 +22995,7 @@
         "de": "Dxe6+ Se7 Df7#"
       },
       "explanation": {
-        "de": "Se7 ist erzwungen. Der König auf e8 hat danach keine Rettung gegen Df7#.",
+        "de": "Der Springer muss sich auf e7 dazwischenstellen und blockiert damit ein Fluchtfeld. Auf f7 ist die Dame durch den Turm auf f1 gedeckt.",
         "en": "Ne7 is forced. The king on e8 cannot escape Qf7#."
       },
       "hints": [],
@@ -23052,7 +23075,7 @@
         "de": "b3+ Ka3 Da1#"
       },
       "explanation": {
-        "de": "Ka3 ist erzwungen. Der König auf a3 hat danach keine Rettung gegen Da1#.",
+        "de": "Das Bauernschach zwingt den König nach a3. Die Dame gibt von a1 aus Schach. Der Turm auf b8 schützt den Bauern auf b3 und kontrolliert b4.",
         "en": "Ka3 is forced. The king on a3 cannot escape Qa1#."
       },
       "hints": [],
@@ -23132,7 +23155,7 @@
         "de": "Td8+ Te8 Txe8#"
       },
       "explanation": {
-        "de": "Te8 ist erzwungen. Der König auf g8 hat danach keine Rettung gegen Txe8#.",
+        "de": "Der verteidigende Turm muss nach e8 ziehen. Dort wird er geschlagen. Die Bauern auf f7, g7 und h7 halten den König auf der Grundreihe fest.",
         "en": "Re8 is forced. The king on g8 cannot escape Rxe8#."
       },
       "hints": [],
@@ -23212,7 +23235,7 @@
         "de": "Tf1+ Kg2 Tg1#"
       },
       "explanation": {
-        "de": "Kg2 ist erzwungen. Der König auf g2 hat danach keine Rettung gegen Tg1#.",
+        "de": "Der König muss nach g2 ziehen. Der Läufer auf c5 schützt den Turm auf g1 und kontrolliert f2. Der Bauer auf g4 deckt f3 und h3.",
         "en": "Kg2 is forced. The king on g2 cannot escape Rg1#."
       },
       "hints": [],
@@ -23292,7 +23315,7 @@
         "de": "Sg6+ Kg8 Dh8#"
       },
       "explanation": {
-        "de": "Kg8 ist erzwungen. Der König auf g8 hat danach keine Rettung gegen Dh8#.",
+        "de": "Das Springerschach zwingt den König nach g8. Von g6 aus deckt der Springer die Dame auf h8 und nimmt dem König das Feld f8.",
         "en": "Kg8 is forced. The king on g8 cannot escape Qh8#."
       },
       "hints": [],
@@ -23372,7 +23395,7 @@
         "de": "Te1+ Kf2 Tf1#"
       },
       "explanation": {
-        "de": "Kf2 ist erzwungen. Der König auf f2 hat danach keine Rettung gegen Tf1#.",
+        "de": "Der König muss nach f2 ziehen. Der Läufer auf b5 deckt den Turm auf f1 und kontrolliert e2. Der Bauer auf f4 nimmt dem König e3 und g3.",
         "en": "Kf2 is forced. The king on f2 cannot escape Rf1#."
       },
       "hints": [],
@@ -23452,7 +23475,7 @@
         "de": "Tb1+ Txb1 Sc2#"
       },
       "explanation": {
-        "de": "Txb1 ist erzwungen. Der König auf a1 hat danach keine Rettung gegen Sc2#.",
+        "de": "Der Turm wird nach b1 gelenkt und versperrt dem eigenen König ein Fluchtfeld. Der Springer auf c4 kontrolliert b2, der andere setzt auf c2 matt.",
         "en": "Rxb1 is forced. The king on a1 cannot escape Nc2#."
       },
       "hints": [],
@@ -23532,7 +23555,7 @@
         "de": "Sf5+ Kh7 Dg7#"
       },
       "explanation": {
-        "de": "Kh7 ist erzwungen. Der König auf h7 hat danach keine Rettung gegen Dg7#.",
+        "de": "Der König muss nach h7 ziehen. Von f5 aus schützt der Springer die Dame auf g7 und kontrolliert zugleich h6.",
         "en": "Kh7 is forced. The king on h7 cannot escape Qg7#."
       },
       "hints": [],
@@ -23612,7 +23635,7 @@
         "de": "Dh5+ Kf6 Lg5#"
       },
       "explanation": {
-        "de": "Kf6 ist erzwungen. Der König auf f6 hat danach keine Rettung gegen Lg5#.",
+        "de": "Der König muss nach f6. Die Dame auf h5 schützt den Läufer auf g5 und kontrolliert g6 und f7. Der Läufer setzt matt.",
         "en": "Kf6 is forced. The king on f6 cannot escape Bg5#."
       },
       "hints": [],
@@ -23791,20 +23814,20 @@
       "visible": 0,
       "options": [
         {
-          "id": "0",
-          "text": {
-            "en": "White",
-            "de": "Weiß"
-          },
-          "correct": true
-        },
-        {
           "id": "1",
           "text": {
             "en": "Black",
             "de": "Schwarz"
           },
           "correct": false
+        },
+        {
+          "id": "0",
+          "text": {
+            "en": "White",
+            "de": "Weiß"
+          },
+          "correct": true
         },
         {
           "id": "2",
@@ -24380,14 +24403,6 @@
           "correct": false
         },
         {
-          "id": "1",
-          "text": {
-            "en": "64 squares",
-            "de": "64 Felder"
-          },
-          "correct": true
-        },
-        {
           "id": "2",
           "text": {
             "en": "5000 squares",
@@ -24402,6 +24417,14 @@
             "de": "Ein halbes Feld"
           },
           "correct": false
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "64 squares",
+            "de": "64 Felder"
+          },
+          "correct": true
         }
       ],
       "front": [],
@@ -24586,7 +24609,7 @@
       },
       "answer": {
         "en": "Light and dark squares. They alternate across the board.",
-        "de": "Helle und dunkle Felder. Sie wechseln sich auf dem Brett ab."
+        "de": "Aus hellen und dunklen Feldern. Sie wechseln sich auf dem Brett ab."
       },
       "explanation": {},
       "hints": [],
@@ -24595,32 +24618,32 @@
         {
           "id": "0",
           "text": {
-            "en": "Light and dark",
-            "de": "Hell und dunkel"
+            "en": "Light and dark squares",
+            "de": "Aus hellen und dunklen Feldern"
           },
           "correct": true
         },
         {
           "id": "1",
           "text": {
-            "en": "Red and blue",
-            "de": "Rot und blau"
+            "en": "Red and blue squares",
+            "de": "Aus roten und blauen Feldern"
           },
           "correct": false
         },
         {
           "id": "2",
           "text": {
-            "en": "Gold and silver",
-            "de": "Gold und silber"
+            "en": "Gold and silver squares",
+            "de": "Aus goldenen und silbernen Feldern"
           },
           "correct": false
         },
         {
           "id": "3",
           "text": {
-            "en": "Green and yellow",
-            "de": "Grün und gelb"
+            "en": "Green and yellow squares",
+            "de": "Aus grünen und gelben Feldern"
           },
           "correct": false
         }
@@ -24687,7 +24710,7 @@
       ],
       "question": {
         "en": "JOKER: Ask another player to help you answer your current Challenge Card.",
-        "de": "JOKER: Bitte einen anderen Spieler, dir bei deiner aktuellen Herausforderungskarte zu helfen."
+        "de": "JOKER – Bitte einen Mitspieler um Hilfe."
       },
       "answer": {
         "en": "If the answer is correct, you receive the normal points.",
@@ -24768,13 +24791,13 @@
       },
       "answer": {
         "en": "[solution|Yes]   A correctly placed chessboard has a light square at the bottom right.",
-        "de": "[solution|Ja] Bei einem richtig ausgerichteten Schachbrett ist das Feld unten rechts hell."
+        "de": "[solution|Ja]. Unten rechts liegt ein helles Feld."
       },
       "explanation": {},
       "hints": [
         {
-          "en": "The bottom-right square should be light.",
-          "de": "Das Feld unten rechts muss hell sein."
+          "en": "Look at the bottom right corner.",
+          "de": "Achte auf die Ecke unten rechts."
         }
       ],
       "visible": 0,
@@ -24786,14 +24809,7 @@
           "orientation": "white",
           "coordinates": true,
           "rule": "Identify pieces or squares only",
-          "marks": [
-            {
-              "from": "h1",
-              "role": "threat",
-              "stage": 0,
-              "shape": "square"
-            }
-          ]
+          "marks": []
         }
       ],
       "back": [
@@ -24884,20 +24900,20 @@
       "visible": 0,
       "options": [
         {
-          "id": "0",
-          "text": {
-            "en": "Light",
-            "de": "Hell"
-          },
-          "correct": true
-        },
-        {
           "id": "1",
           "text": {
             "en": "Dark",
             "de": "Dunkel"
           },
           "correct": false
+        },
+        {
+          "id": "0",
+          "text": {
+            "en": "Light",
+            "de": "Hell"
+          },
+          "correct": true
         }
       ],
       "front": [],
@@ -24961,12 +24977,12 @@
         }
       ],
       "question": {
-        "en": "Where did an early ancestor of chess called Chaturanga develop?",
-        "de": "Wo entwickelte sich mit Chaturanga ein früher Vorläufer des Schachs?"
+        "en": "Where did Chaturanga, an early ancestor of chess, develop?",
+        "de": "Wo entstand Chaturanga, ein früher Vorläufer des Schachs?"
       },
       "answer": {
-        "en": "“Chaturanga” means “the four divisions of the army”. The infantry, cavalry, elephants, and chariots.",
-        "de": "Das Wort „Chaturanga“ bedeutet „vier Teile des Heeres“ Die Infanterie, Kavallerie, Elefanten und Streitwagen."
+        "en": "In ancient India. The four divisions of the army were infantry, cavalry, elephants and chariots.",
+        "de": "[solution|Im alten Indien]. Der Name bezieht sich auf vier Teile des Heeres. Gemeint sind Fußsoldaten, Reiter, Elefanten und Streitwagen."
       },
       "explanation": {},
       "hints": [],
@@ -24979,6 +24995,14 @@
             "de": "Im alten Persien"
           },
           "correct": false
+        },
+        {
+          "id": "3",
+          "text": {
+            "en": "Ancient India",
+            "de": "Im alten Indien"
+          },
+          "correct": true
         },
         {
           "id": "1",
@@ -24995,14 +25019,6 @@
             "de": "Im alten Griechenland"
           },
           "correct": false
-        },
-        {
-          "id": "3",
-          "text": {
-            "en": "Ancient India",
-            "de": "Im alten Indien"
-          },
-          "correct": true
         }
       ],
       "front": [],
@@ -25763,11 +25779,11 @@
       ],
       "question": {
         "en": "ONE WITHOUT HELP: Answer one Challenge Card that has a hint without revealing the hint.",
-        "de": "EINE OHNE HILFE: Beantworte eine Herausforderungskarte mit Hinweis, ohne den Hinweis aufzudecken."
+        "de": "OHNE HILFE – Löse eine Aufgabe mit Hinweis, ohne den Hinweis aufzudecken."
       },
       "answer": {
         "en": "Complete the mission to gain 1 point. Keep it face up until completed.",
-        "de": "Schließe die Mission ab und erhalte 1 Punkt. Lege sie bis dahin offen aus."
+        "de": "Lege die Missionskarte offen aus. Sobald du die Aufgabe gelöst hast, erhältst du einen Punkt."
       },
       "explanation": {},
       "hints": [],
@@ -25854,14 +25870,6 @@
           "correct": false
         },
         {
-          "id": "1",
-          "text": {
-            "en": "Bishop",
-            "de": "Läufer"
-          },
-          "correct": true
-        },
-        {
           "id": "2",
           "text": {
             "en": "Knight",
@@ -25876,6 +25884,14 @@
             "de": "Turm"
           },
           "correct": false
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "Bishop",
+            "de": "Läufer"
+          },
+          "correct": true
         }
       ],
       "front": [],
@@ -25939,46 +25955,46 @@
         }
       ],
       "question": {
-        "en": "Which mapping correctly matches all six labels A to F with the chess pieces?",
-        "de": "Welche Zuordnung verbindet alle sechs Bezeichnungen A bis F richtig mit den Schachfiguren?"
+        "en": "Which pieces match the initials K, R, P, Q, B, K in that order? The first K means knight.",
+        "de": "Welche Figuren passen zu den Anfangsbuchstaben S, T, B, D, L, K?"
       },
       "answer": {
-        "en": "A Knight, B Rook, C Pawn, D Queen, E Bishop, F King.",
-        "de": "A Springer, B Turm, C Bauer, D Dame, E Läufer, F König."
+        "en": "Knight, rook, pawn, queen, bishop, king.",
+        "de": "Springer, Turm, Bauer, Dame, Läufer, König."
       },
       "explanation": {},
       "hints": [],
       "visible": 0,
       "options": [
         {
-          "id": "0",
-          "text": {
-            "en": "A Knight; B Rook; C Pawn; D Queen; E Bishop; F King",
-            "de": "A Springer; B Turm; C Bauer; D Dame; E Läufer; F König"
-          },
-          "correct": true
-        },
-        {
           "id": "1",
           "text": {
-            "en": "A Rook; B Knight; C Pawn; D King; E Bishop; F Queen",
-            "de": "A Turm; B Springer; C Bauer; D König; E Läufer; F Dame"
+            "en": "Rook, Knight, Pawn, King, Bishop, Queen",
+            "de": "Turm, Springer, Bauer, König, Läufer, Dame"
           },
           "correct": false
         },
         {
+          "id": "0",
+          "text": {
+            "en": "Knight, Rook, Pawn, Queen, Bishop, King",
+            "de": "Springer, Turm, Bauer, Dame, Läufer, König"
+          },
+          "correct": true
+        },
+        {
           "id": "2",
           "text": {
-            "en": "A Knight; B Bishop; C Pawn; D Queen; E Rook; F King",
-            "de": "A Springer; B Läufer; C Bauer; D Dame; E Turm; F König"
+            "en": "Knight, Bishop, Pawn, Queen, Rook, King",
+            "de": "Springer, Läufer, Bauer, Dame, Turm, König"
           },
           "correct": false
         },
         {
           "id": "3",
           "text": {
-            "en": "A Pawn; B Rook; C Knight; D Queen; E Bishop; F King",
-            "de": "A Bauer; B Turm; C Springer; D Dame; E Läufer; F König"
+            "en": "Pawn, Rook, Knight, Queen, Bishop, King",
+            "de": "Bauer, Turm, Springer, Dame, Läufer, König"
           },
           "correct": false
         }
@@ -26212,11 +26228,11 @@
       ],
       "question": {
         "en": "A horizontal row of squares is called a rank. How many squares are in one rank?",
-        "de": "Eine waagerechte Reihe von Feldern heißt Reihe. Wie viele Felder hat eine Reihe?"
+        "de": "Wie viele Felder liegen auf einer Reihe?"
       },
       "answer": {
         "en": "8 squares. A rank runs horizontally.",
-        "de": "8 Felder. Eine Reihe verläuft waagerecht."
+        "de": "[solution|Acht]. Eine Reihe verläuft waagerecht."
       },
       "explanation": {},
       "hints": [
@@ -26609,14 +26625,6 @@
       "visible": 0,
       "options": [
         {
-          "id": "0",
-          "text": {
-            "en": "Rank",
-            "de": "Reihe"
-          },
-          "correct": true
-        },
-        {
           "id": "1",
           "text": {
             "en": "File",
@@ -26631,6 +26639,14 @@
             "de": "Diagonale"
           },
           "correct": false
+        },
+        {
+          "id": "0",
+          "text": {
+            "en": "Rank",
+            "de": "Reihe"
+          },
+          "correct": true
         },
         {
           "id": "3",
@@ -27236,7 +27252,7 @@
       ],
       "question": {
         "en": "Files are named a to h from White's left to right. Which file is highlighted?",
-        "de": "Die Linien heißen von links nach rechts aus weißer Sicht a bis h. Welche Linie ist markiert?"
+        "de": "Aus Sicht von Weiß heißen die Linien von links nach rechts a bis h. Welche Linie ist markiert?"
       },
       "answer": {
         "en": "The d-file.",
@@ -27448,14 +27464,6 @@
           "correct": false
         },
         {
-          "id": "1",
-          "text": {
-            "en": "File",
-            "de": "Linie"
-          },
-          "correct": true
-        },
-        {
           "id": "2",
           "text": {
             "en": "Diagonal",
@@ -27470,6 +27478,14 @@
             "de": "Ecke"
           },
           "correct": false
+        },
+        {
+          "id": "1",
+          "text": {
+            "en": "File",
+            "de": "Linie"
+          },
+          "correct": true
         }
       ],
       "front": [],
@@ -27534,7 +27550,7 @@
       ],
       "question": {
         "en": "TWO TOPICS: Correctly answer Challenge Cards from two different topics while this mission is active.",
-        "de": "ZWEI THEMEN: Beantworte Herausforderungskarten aus zwei verschiedenen Themen richtig, solange diese Mission aktiv ist."
+        "de": "ZWEI THEMEN – Löse je eine Aufgabe aus zwei verschiedenen Themen, während diese Mission aktiv ist."
       },
       "answer": {
         "en": "Complete the mission to gain 2 points.",
@@ -27946,11 +27962,11 @@
       ],
       "question": {
         "en": "TAKEOVER: Another player answers incorrectly. Play this card before the answer is revealed.",
-        "de": "ÜBERNAHME: Ein anderer Spieler antwortet falsch. Spiele diese Karte, bevor die Antwort aufgedeckt wird."
+        "de": "ÜBERNAHME – Ein anderer Spieler hat falsch geantwortet. Spiele diese Karte, bevor die Lösung aufgedeckt wird."
       },
       "answer": {
         "en": "Attempt the same Challenge Card. If correct, you receive its normal points.",
-        "de": "Versuche dieselbe Herausforderungskarte. Bei richtiger Antwort erhältst du die normalen Punkte."
+        "de": "Beantworte dieselbe Frage. Für die richtige Antwort erhältst du die üblichen Punkte."
       },
       "explanation": {},
       "hints": [],
@@ -28018,11 +28034,11 @@
       ],
       "question": {
         "en": "A slanting line of connected squares is called a diagonal. What is this marked line called?",
-        "de": "Eine schräge Linie verbundener Felder heißt Diagonale. Wie heißt die markierte Linie?"
+        "de": "Wie nennt man die markierte Folge schräg aneinandergrenzender Felder?"
       },
       "answer": {
         "en": "A diagonal.",
-        "de": "Eine Diagonale."
+        "de": "Eine [solution|Diagonale]. Alle Felder auf ihr haben dieselbe Farbe."
       },
       "explanation": {},
       "hints": [],
@@ -28711,14 +28727,6 @@
       "visible": 0,
       "options": [
         {
-          "id": "0",
-          "text": {
-            "en": "King",
-            "de": "König"
-          },
-          "correct": true
-        },
-        {
           "id": "1",
           "text": {
             "en": "Knight",
@@ -28733,6 +28741,14 @@
             "de": "Schlacht"
           },
           "correct": false
+        },
+        {
+          "id": "0",
+          "text": {
+            "en": "King",
+            "de": "König"
+          },
+          "correct": true
         },
         {
           "id": "3",
@@ -28814,8 +28830,8 @@
       "explanation": {},
       "hints": [
         {
-          "en": "c-file plus 3rd rank.",
-          "de": "c-Linie plus 3. Reihe."
+          "en": "Read the file letter first and then the rank number.",
+          "de": "Lies zuerst den Buchstaben am unteren Brettrand und dann die Zahl am Seitenrand ab."
         }
       ],
       "visible": 0,
@@ -28914,7 +28930,7 @@
       ],
       "question": {
         "en": "Which is written like a chess square coordinate?",
-        "de": "Welche Schreibweise entspricht einer Schachfeld-Koordinate?"
+        "de": "Welche Feldbezeichnung ist richtig geschrieben?"
       },
       "answer": {
         "en": "e4.",
@@ -28925,20 +28941,20 @@
       "visible": 0,
       "options": [
         {
-          "id": "0",
-          "text": {
-            "en": "e4",
-            "de": "e4"
-          },
-          "correct": true
-        },
-        {
           "id": "1",
           "text": {
             "en": "4e",
             "de": "4e"
           },
           "correct": false
+        },
+        {
+          "id": "0",
+          "text": {
+            "en": "e4",
+            "de": "e4"
+          },
+          "correct": true
         },
         {
           "id": "2",
@@ -29225,7 +29241,7 @@
       ],
       "question": {
         "en": "THREE IN A ROW: Answer three Challenge Cards correctly in a row.",
-        "de": "DREI IN FOLGE: Beantworte drei Herausforderungskarten hintereinander richtig."
+        "de": "DREI IN FOLGE – Löse drei Aufgaben in Folge."
       },
       "answer": {
         "en": "A wrong answer resets the streak. Complete the mission to gain 3 points.",
@@ -29801,25 +29817,17 @@
         }
       ],
       "question": {
-        "en": "Which candidate square is b7?",
-        "de": "Welches der angebotenen Felder ist b7?"
+        "en": "Which square is on the b-file and the seventh rank?",
+        "de": "Welches Feld liegt auf der b-Linie und der siebten Reihe?"
       },
       "answer": {
-        "en": "b7.",
-        "de": "b7."
+        "en": "[solution|b7]. Write the file letter first, then the rank number.",
+        "de": "[solution|b7]. Schreibe zuerst den Buchstaben der Linie und dann die Zahl der Reihe."
       },
       "explanation": {},
       "hints": [],
       "visible": 0,
       "options": [
-        {
-          "id": "0",
-          "text": {
-            "en": "b6",
-            "de": "b6"
-          },
-          "correct": false
-        },
         {
           "id": "1",
           "text": {
@@ -29827,6 +29835,14 @@
             "de": "b7"
           },
           "correct": true
+        },
+        {
+          "id": "0",
+          "text": {
+            "en": "b6",
+            "de": "b6"
+          },
+          "correct": false
         },
         {
           "id": "2",
@@ -30042,11 +30058,11 @@
       ],
       "question": {
         "en": "ETERNITY: Play before drawing. Answer up to three Challenge Cards in a row.",
-        "de": "EWIGKEIT: Spiele diese Karte vor dem Ziehen. Beantworte bis zu drei Herausforderungskarten hintereinander."
+        "de": "EWIGKEIT – Spiele die Karte vor dem Kartenziehen. Löse bis zu drei Aufgaben."
       },
       "answer": {
         "en": "Gain normal points for each correct answer. A wrong answer ends Eternity, but earned points remain.",
-        "de": "Für jede richtige Antwort erhältst du die normalen Punkte. Eine falsche Antwort beendet Ewigkeit; gewonnene Punkte bleiben erhalten."
+        "de": "Für jede richtige Antwort erhältst du die üblichen Punkte. Bei einer falschen Antwort endet dein Versuch. Bereits gewonnene Punkte behältst du."
       },
       "explanation": {},
       "hints": [
@@ -30270,20 +30286,20 @@
       "visible": 0,
       "options": [
         {
-          "id": "0",
-          "text": {
-            "en": "d4, e4, d5, e5",
-            "de": "d4, e4, d5, e5"
-          },
-          "correct": true
-        },
-        {
           "id": "1",
           "text": {
             "en": "c4, d4, e4, f4",
             "de": "c4, d4, e4, f4"
           },
           "correct": false
+        },
+        {
+          "id": "0",
+          "text": {
+            "en": "d4, e4, d5, e5",
+            "de": "d4, e4, d5, e5"
+          },
+          "correct": true
         },
         {
           "id": "2",
@@ -30374,7 +30390,7 @@
       "hints": [
         {
           "en": "They form a 2 x 2 square in the middle.",
-          "de": "Sie bilden ein 2-x-2-Quadrat in der Brettmitte."
+          "de": "Die vier Felder bilden ein Quadrat in der Brettmitte."
         }
       ],
       "visible": 0,
@@ -30600,14 +30616,6 @@
       "visible": 0,
       "options": [
         {
-          "id": "0",
-          "text": {
-            "en": "War chariot",
-            "de": "Streitwagen"
-          },
-          "correct": true
-        },
-        {
           "id": "1",
           "text": {
             "en": "Royal wagon",
@@ -30622,6 +30630,14 @@
             "de": "Kriegsschiff"
           },
           "correct": false
+        },
+        {
+          "id": "0",
+          "text": {
+            "en": "War chariot",
+            "de": "Streitwagen"
+          },
+          "correct": true
         },
         {
           "id": "3",
@@ -30694,7 +30710,7 @@
       ],
       "question": {
         "en": "THREE TOPICS: Correctly answer Challenge Cards from three different topics while this mission is active.",
-        "de": "DREI THEMEN: Beantworte Herausforderungskarten aus drei verschiedenen Themen richtig, solange diese Mission aktiv ist."
+        "de": "DREI THEMEN – Löse je eine Aufgabe aus drei verschiedenen Themen, während diese Mission aktiv ist."
       },
       "answer": {
         "en": "Complete the mission to gain 4 points.",
@@ -31253,20 +31269,20 @@
       "visible": 0,
       "options": [
         {
-          "id": "0",
-          "text": {
-            "en": "White 2nd / Black 7th",
-            "de": "Weiß 2. / Schwarz 7."
-          },
-          "correct": true
-        },
-        {
           "id": "1",
           "text": {
             "en": "White 1st / Black 8th",
             "de": "Weiß 1. / Schwarz 8."
           },
           "correct": false
+        },
+        {
+          "id": "0",
+          "text": {
+            "en": "White 2nd / Black 7th",
+            "de": "Weiß 2. / Schwarz 7."
+          },
+          "correct": true
         },
         {
           "id": "2",
@@ -31346,25 +31362,25 @@
         }
       ],
       "question": {
-        "en": "The Rooks start on the outside corners. Which pieces belong on the four marked squares?",
-        "de": "Die Türme starten in den äußeren Ecken. Welche Figuren gehören auf die vier markierten Felder?"
+        "en": "Which pieces belong in the four corners in the starting position?",
+        "de": "Welche Figuren gehören zu Beginn in die vier Ecken des Bretts?"
       },
       "answer": {
-        "en": "The Rooks.",
-        "de": "Die Türme."
+        "en": "The rooks start on a1, h1, a8 and h8.",
+        "de": "Die [solution|Türme] stehen auf a1, h1, a8 und h8."
       },
       "explanation": {},
       "hints": [
         {
-          "en": "They look like castle towers.",
-          "de": "Sie sehen wie Burgtürme aus."
+          "en": "Think of the pieces that move along ranks and files.",
+          "de": "Diese Figuren ziehen waagerecht oder senkrecht."
         }
       ],
       "visible": 0,
       "options": [],
       "front": [
         {
-          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "fen": "1nbqkbn1/pppppppp/8/8/8/8/PPPPPPPP/1NBQKBN1 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -31814,7 +31830,7 @@
       ],
       "question": {
         "en": "The Queen begins on a square of her own color. Which marked middle square belongs to the White Queen?",
-        "de": "Die Dame beginnt auf einem Feld ihrer eigenen Farbe. Welches markierte Mittelfeld gehört der weißen Dame?"
+        "de": "Auf welchem der beiden mittleren Felder der ersten Reihe steht die weiße Dame zu Beginn?"
       },
       "answer": {
         "en": "d1. Queen on her own color.",
@@ -32044,7 +32060,7 @@
       ],
       "question": {
         "en": "What do you notice about the two Queens in the starting position?",
-        "de": "Was fällt dir an den beiden Damen in der Startaufstellung auf?"
+        "de": "Was fällt dir an den beiden Damen in der Grundstellung auf?"
       },
       "answer": {
         "en": "They are on the same file: the d-file. They stand on different-colored squares because each Queen is on her own color.",
@@ -32055,20 +32071,20 @@
       "visible": 0,
       "options": [
         {
-          "id": "0",
-          "text": {
-            "en": "They are on the same file",
-            "de": "Sie stehen auf derselben Linie"
-          },
-          "correct": true
-        },
-        {
           "id": "1",
           "text": {
             "en": "They are on the same rank",
             "de": "Sie stehen auf derselben Reihe"
           },
           "correct": false
+        },
+        {
+          "id": "0",
+          "text": {
+            "en": "They are on the same file",
+            "de": "Sie stehen auf derselben Linie"
+          },
+          "correct": true
         },
         {
           "id": "2",
@@ -32160,14 +32176,6 @@
       "visible": 0,
       "options": [
         {
-          "id": "0",
-          "text": {
-            "en": "War elephant",
-            "de": "Kriegselefant"
-          },
-          "correct": true
-        },
-        {
           "id": "1",
           "text": {
             "en": "Royal horse",
@@ -32182,6 +32190,14 @@
             "de": "Palastwache"
           },
           "correct": false
+        },
+        {
+          "id": "0",
+          "text": {
+            "en": "War elephant",
+            "de": "Kriegselefant"
+          },
+          "correct": true
         },
         {
           "id": "3",
@@ -32254,11 +32270,11 @@
       ],
       "question": {
         "en": "The White Queen is already on d1. Only one middle square remains for the White King. Where does the King go?",
-        "de": "Die weiße Dame steht bereits auf d1. Nur ein Mittelfeld bleibt für den weißen König. Wohin kommt der König?"
+        "de": "Die weiße Dame steht auf d1. Auf welchem Feld steht der weiße König in der Grundstellung?"
       },
       "answer": {
         "en": "e1.",
-        "de": "e1."
+        "de": "Auf [solution|e1], direkt neben der Dame."
       },
       "explanation": {},
       "hints": [],
@@ -32271,14 +32287,7 @@
           "orientation": "white",
           "coordinates": true,
           "rule": "Identify pieces or squares only",
-          "marks": [
-            {
-              "from": "e1",
-              "role": "focus",
-              "stage": 0,
-              "shape": "square"
-            }
-          ]
+          "marks": []
         }
       ],
       "back": [
@@ -32747,7 +32756,7 @@
       ],
       "question": {
         "en": "PERFECT THREE: Answer three Challenge Cards correctly in a row without revealing any available hint.",
-        "de": "PERFEKTE DREI: Beantworte drei Herausforderungskarten hintereinander richtig, ohne einen verfügbaren Hinweis aufzudecken."
+        "de": "PERFEKTE DREI – Löse drei Aufgaben hintereinander, ohne einen Hinweis aufzudecken."
       },
       "answer": {
         "en": "A wrong answer resets the streak. Complete the mission to gain 5 points.",
@@ -32818,8 +32827,8 @@
         }
       ],
       "question": {
-        "en": "Only four spaces are left. Which pieces belong between the Knights and the King and Queen?",
-        "de": "Nur vier Plätze sind noch frei. Welche Figuren gehören zwischen die Springer und König und Dame?"
+        "en": "Which pieces are missing on c1, f1, c8 and f8?",
+        "de": "Welche Figuren fehlen auf c1, f1, c8 und f8?"
       },
       "answer": {
         "en": "The Bishops.",
@@ -33104,7 +33113,7 @@
       ],
       "question": {
         "en": "In what order do White's eight pieces stand from a1 to h1?",
-        "de": "In welcher Reihenfolge stehen die acht weißen Figuren von a1 bis h1?"
+        "de": "Wie stehen die weißen Figuren zu Beginn von a1 bis h1?"
       },
       "answer": {
         "en": "Rook, Knight, Bishop, Queen, King, Bishop, Knight, Rook.",
@@ -33114,24 +33123,16 @@
       "hints": [
         {
           "en": "Rooks outside; King and Queen in the middle; Knights next to the Rooks.",
-          "de": "Türme außen; König und Dame in der Mitte; Springer neben den Türmen."
+          "de": "T steht für Turm, S für Springer und L für Läufer. Die Dame steht auf d1."
         }
       ],
       "visible": 0,
       "options": [
         {
-          "id": "0",
-          "text": {
-            "en": "Rook, Knight, Bishop, Queen, King, Bishop, Knight, Rook",
-            "de": "Turm, Springer, Läufer, Dame, König, Läufer, Springer, Turm"
-          },
-          "correct": true
-        },
-        {
           "id": "1",
           "text": {
             "en": "Rook, Bishop, Knight, Queen, King, Knight, Bishop, Rook",
-            "de": "Turm, Läufer, Springer, Dame, König, Springer, Läufer, Turm"
+            "de": "T L S D K S L T"
           },
           "correct": false
         },
@@ -33139,7 +33140,7 @@
           "id": "2",
           "text": {
             "en": "Rook, Knight, Bishop, King, Queen, Bishop, Knight, Rook",
-            "de": "Turm, Springer, Läufer, König, Dame, Läufer, Springer, Turm"
+            "de": "T S L K D L S T"
           },
           "correct": false
         },
@@ -33147,9 +33148,17 @@
           "id": "3",
           "text": {
             "en": "Knight, Rook, Bishop, Queen, King, Bishop, Rook, Knight",
-            "de": "Springer, Turm, Läufer, Dame, König, Läufer, Turm, Springer"
+            "de": "S T L D K L T S"
           },
           "correct": false
+        },
+        {
+          "id": "0",
+          "text": {
+            "en": "Rook, Knight, Bishop, Queen, King, Bishop, Knight, Rook",
+            "de": "T S L D K L S T"
+          },
+          "correct": true
         }
       ],
       "front": [],
@@ -33214,7 +33223,7 @@
       ],
       "question": {
         "en": "In what order do Black's eight pieces stand from a8 to h8?",
-        "de": "In welcher Reihenfolge stehen die acht schwarzen Figuren von a8 bis h8?"
+        "de": "Wie stehen die schwarzen Figuren zu Beginn von a8 bis h8?"
       },
       "answer": {
         "en": "Rook, Knight, Bishop, Queen, King, Bishop, Knight, Rook.",
@@ -33224,7 +33233,7 @@
       "hints": [
         {
           "en": "Use the same relationships as White.",
-          "de": "Nutze dieselben Beziehungen wie bei Weiß."
+          "de": "T steht für Turm, S für Springer und L für Läufer. Die Dame steht auf d8."
         }
       ],
       "visible": 0,
@@ -33233,7 +33242,7 @@
           "id": "0",
           "text": {
             "en": "Rook, Knight, Bishop, Queen, King, Bishop, Knight, Rook",
-            "de": "Turm, Springer, Läufer, Dame, König, Läufer, Springer, Turm"
+            "de": "T S L D K L S T"
           },
           "correct": true
         },
@@ -33241,7 +33250,7 @@
           "id": "1",
           "text": {
             "en": "Rook, Bishop, Knight, Queen, King, Knight, Bishop, Rook",
-            "de": "Turm, Läufer, Springer, Dame, König, Springer, Läufer, Turm"
+            "de": "T L S D K S L T"
           },
           "correct": false
         },
@@ -33249,7 +33258,7 @@
           "id": "2",
           "text": {
             "en": "Rook, Knight, Bishop, King, Queen, Bishop, Knight, Rook",
-            "de": "Turm, Springer, Läufer, König, Dame, Läufer, Springer, Turm"
+            "de": "T S L K D L S T"
           },
           "correct": false
         },
@@ -33257,7 +33266,7 @@
           "id": "3",
           "text": {
             "en": "Knight, Rook, Bishop, Queen, King, Bishop, Rook, Knight",
-            "de": "Springer, Turm, Läufer, Dame, König, Läufer, Turm, Springer"
+            "de": "S T L D K L T S"
           },
           "correct": false
         }
@@ -33516,7 +33525,7 @@
       },
       "answer": {
         "en": "The White Bishop and Knight are swapped. The Bishop belongs on c1 and the Knight on b1.",
-        "de": "Der weiße Läufer und Springer sind vertauscht. Der Läufer gehört nach c1 und der Springer nach b1."
+        "de": "Der weiße Läufer und der weiße Springer stehen auf den falschen Feldern. Der Springer gehört nach b1, der Läufer nach c1."
       },
       "explanation": {},
       "hints": [],
@@ -33628,7 +33637,7 @@
       ],
       "question": {
         "en": "Three things are wrong with this starting position. Can you find all three?",
-        "de": "Drei Dinge sind an dieser Startaufstellung falsch. Findest du alle drei?"
+        "de": "Drei Dinge sind an dieser Grundstellung falsch. Findest du alle drei?"
       },
       "answer": {
         "en": "1. White King and Queen are swapped. 2. The White c2 Pawn is missing. 3. The Black Bishop and Knight on b8 and c8 are swapped.",
@@ -33780,7 +33789,7 @@
       ],
       "question": {
         "en": "Which White first-rank setup is correct: A or B?",
-        "de": "Welche weiße Grundreihen-Aufstellung ist richtig: A oder B?"
+        "de": "In welchem Bild stehen die weißen Figuren richtig auf der Grundreihe, in A oder in B?"
       },
       "answer": {
         "en": "A is correct. In B, King and Queen are swapped.",
@@ -33880,14 +33889,6 @@
       "visible": 0,
       "options": [
         {
-          "id": "0",
-          "text": {
-            "en": "Wilhelm Steinitz",
-            "de": "Wilhelm Steinitz"
-          },
-          "correct": true
-        },
-        {
           "id": "1",
           "text": {
             "en": "José Capablanca",
@@ -33910,6 +33911,14 @@
             "de": "Garry Kasparow"
           },
           "correct": false
+        },
+        {
+          "id": "0",
+          "text": {
+            "en": "Wilhelm Steinitz",
+            "de": "Wilhelm Steinitz"
+          },
+          "correct": true
         }
       ],
       "front": [],
@@ -34936,7 +34945,7 @@
       "hints": [
         {
           "en": "Compare files a-d with files e-h.",
-          "de": "Vergleiche die Linien a-d mit den Linien e-h."
+          "de": "Vergleiche die Linien a bis d mit den Linien e bis h."
         }
       ],
       "visible": 0,
@@ -35481,7 +35490,7 @@
       },
       "answer": {
         "en": "White: Pawns on rank 2; R N B Q K B N R on rank 1. Black: Pawns on rank 7; R N B Q K B N R on rank 8. Light on the right. White moves first.",
-        "de": "Unten rechts liegt ein helles Feld. Die weißen Bauern stehen auf der zweiten Reihe, die schwarzen auf der siebten. Auf der ersten und achten Reihe stehen von der a- bis zur h-Linie jeweils Turm, Springer, Läufer, Dame, König, Läufer, Springer und Turm. Weiß zieht zuerst."
+        "de": "Die weißen Bauern stehen auf Reihe 2, die schwarzen auf Reihe 7. Auf beiden Grundreihen folgen von a bis h Turm, Springer, Läufer, Dame, König, Läufer, Springer, Turm."
       },
       "explanation": {},
       "hints": [

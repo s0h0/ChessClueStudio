@@ -40,6 +40,8 @@ export function plan(files, present = () => true) {
     )
   )
     browser.add("suite\\.spec\\.ts .*Suite and Lernen share");
+  if (files.includes("public/ChessClueMaster.json"))
+    unit.add("tests/master-cards.test.ts");
   if (has(/^journey\//)) browser.add("journey\\.spec\\.ts ");
   if (has(/^coach\//)) browser.add("coach\\.spec\\.ts ");
   if (

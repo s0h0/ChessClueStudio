@@ -85,3 +85,9 @@ it("reports one nightly issue, updates on recurrence and closes on recovery", as
   expect(updated[0].body).toContain("/runs/2");
   expect(updated[1]).toMatchObject({ state: "closed", issue_number: 8 });
 });
+
+it("validates the public collection even for a data-only update", () => {
+  const scope = plan(["public/ChessClueMaster.json"]);
+  expect(scope.unit).toContain("tests/master-cards.test.ts");
+  expect(scope.browser).toContain("prototype\\.spec\\.ts ");
+});

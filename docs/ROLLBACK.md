@@ -33,3 +33,12 @@ gh pr create --base main --fill
 ```
 
 Nach den Prüfungen und dem Merge die [Studio-Seite](https://s0h0.github.io/ChessClueStudio/) und den [Raumbeitritt](https://s0h0.github.io/ChessClueStudio/spiel/#spielen/raum) in zwei getrennten Browserprofilen kontrollieren. Die Historie bleibt erhalten. Der Tag sichert den Quellstand. Externe Dienste, GitHub-Einstellungen, Browserdaten und laufende Partien werden nicht zurückgesetzt.
+
+## Prüfläufe und Wiederverwendung
+Für einen Arbeitsbranch einen Pull Request gegen main öffnen oder den Workflow „Studio checks and Pages“ manuell starten. Ein einzelner Branch-Push ohne PR startet keine Pages-Suite. Neue PR-Stände ersetzen noch laufende ältere Prüfungen desselben PRs. Im PR laufen Build, Typen, Unit-Tests, Didaktik und Dateiprüfung. Chromium, Firefox und WebKit prüfen parallel dasselbe Paket einschließlich ihrer PDF-Proben. Die Raumtests laufen parallel mit separaten Testservern. Der zusammenfassende Job `verify` bleibt verpflichtend.
+
+Bei einem Merge mit zwei Eltern prüft main den zugehörigen PR, Herkunft, Eltern, Git-Baum, öffentliche Build-Variablen, Workflow, Laufversuch, erfolgreiche Pflichtjobs und ein eindeutiges, verfügbares Artefakt. Nur PRs aus diesem Repository kommen infrage. Die Aufbewahrung beträgt sieben Tage. Fehlt beim Abgleich ein Nachweis, laufen alle Prüfungen erneut. Die Zusammenfassung von `verify` verweist bei Wiederverwendung auf den ursprünglichen Lauf. Jeder Browser und der Veröffentlichungsjob vergleichen die Dateinamen und SHA-256-Prüfsummen des entpackten Pakets. Nur der aktuelle Stand auf main darf veröffentlichen. Nach dem Deployment wird die öffentliche Startseite mit dem geprüften Inhalt verglichen.
+
+Bei einem abgelaufenen Download nach der Auswahl, abweichenden Bytes oder einer fehlgeschlagenen Veröffentlichung zuerst die Ursache prüfen. Für einen vollständigen Neuaufbau unter Actions → Studio checks and Pages → Run workflow den Branch main wählen. Dieser Weg nutzt keine früheren Build-Artefakte. Ein manueller Lauf auf einem anderen Branch testet nur.
+
+npm speichert den Download-Cache für die Lockdatei. Jede Umgebung installiert weiterhin mit npm ci. Browser-Binärdateien sind nach System, Architektur, Browser und Lockdatei getrennt. „Prime shared browser caches“ füllt bei geänderten Eingaben die branchübergreifend verfügbaren Caches auf main. Der Workflow ist auch manuell startbar. Ein fehlender Cache darf nur die Laufzeit beeinflussen.

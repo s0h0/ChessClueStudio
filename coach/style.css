@@ -1214,3 +1214,17 @@ summary {
     padding: 7px 12px;
   }
 }
+.mini-board em,
+.mini-board b {
+  position: absolute;
+  font: 700 clamp(8px, 1vw, 10px) system-ui;
+  color: #301953;
+  background: #ffffffd9;
+  padding: 0 1px;
+  border-radius: 2px;
+  left: 0;
+  top: 0;
+}
+.mini-board b {
+  inset: auto 0 0 auto;
+}

@@ -51,7 +51,19 @@ export function addItem(item) {
 }
 let processing,
   epoch = 0;
-export function dashboard({ setup, exercise, inspect, refreshBooks }) {
+export function dashboard({
+  setup,
+  exercise: beginExercise,
+  inspect,
+  refreshBooks,
+}) {
+  function exercise(...args) {
+    if (
+      !data.active ||
+      confirm("Die Übung ersetzt deine gespeicherte Partie. Starten?")
+    )
+      beginExercise(...args);
+  }
   function list() {
     const all = data.items.filter((x) => x.status !== "removed");
     return all.filter(
@@ -236,13 +248,7 @@ export function dashboard({ setup, exercise, inspect, refreshBooks }) {
     $("recommend").hidden = !next;
     if (next) {
       $("recommend").textContent = "Jetzt üben · " + title(next.kind) + " →";
-      $("recommend").onclick = () => {
-        if (
-          !data.active ||
-          confirm("Die Übung ersetzt deine gespeicherte Partie. Starten?")
-        )
-          exercise(next.kind, "1");
-      };
+      $("recommend").onclick = () => exercise(next.kind, "1");
     }
     const sorted = [...data.reports].sort((a, b) => b.date - a.date);
     $("latest").hidden = data.jobs.length > 0;

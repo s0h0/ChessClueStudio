@@ -162,6 +162,8 @@ function positionView(row, moves, inspect) {
         );
         description.push(side(p.color) + " " + names[p.type] + " " + name);
       }
+      if (!file) square.append(node("em", name[1]));
+      if (rank === 7) square.append(node("b", name[0]));
       board.append(square);
     });
     board.setAttribute(
@@ -297,6 +299,11 @@ export function renderGame(row, inspect, title) {
       reveal,
       action("Hier üben", () => inspect(row.root, row.moves.slice(0, o.ply))),
     );
+    for (const button of item.querySelectorAll("button"))
+      button.setAttribute(
+        "aria-label",
+        button.textContent + " · Zug " + turn + " · " + title(o.kind),
+      );
     moments.append(item);
   }
   if (moments.childElementCount)

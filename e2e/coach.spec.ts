@@ -196,6 +196,11 @@ test("Coach profiles, opening warning, analysis and queued practice", async ({
       .screenshot({ path: info.outputPath("result-" + width + ".png") });
   }
   await page.setViewportSize({ width: 360, height: 740 });
+  await page.click("#diagnostic");
+  await page.click("#finish");
+  page.once("dialog", (dialog) => dialog.dismiss());
+  await page.locator("#profile button").first().click();
+  await expect(page.locator("#resume")).toBeVisible();
   const id = await page.locator("#learner").inputValue();
   page.once("dialog", (d) => d.accept("Mia"));
   await page.click("#newLearner");
@@ -212,6 +217,7 @@ test("Coach profiles, opening warning, analysis and queued practice", async ({
     .click();
   await page.selectOption("#learner", id);
   await expect(page.locator("#latest")).toContainText("Matt abwehren");
+  page.once("dialog", (dialog) => dialog.accept());
   await page.click("#retry");
   await expect(page.locator("#goal")).toContainText("Matt");
 });
@@ -310,34 +316,39 @@ test("Dashboard from learning and toolbar XP", async ({ page }, info) => {
   await other.close();
 });
 
-import { Chess } from "chess.js";
 test("Analysis game continues beyond ten and the cockpit replays the saved game", async ({
   page,
 }, info) => {
   test.setTimeout(90000);
   await page.goto("./coach/");
   await expect(page.locator(".quick")).toContainText("Mindestens 10");
+  await page.selectOption("#mode", "opening");
   await page.locator("#setup summary").first().click();
   await page.selectOption("#pace", "100");
-  await page.click("#diagnostic");
+  await page.selectOption("#length", "10");
+  await page.selectOption("#depth", "20");
+  await page.setInputFiles("#importBook", {
+    name: "Eleven.pgn",
+    mimeType: "application/x-chess-pgn",
+    buffer: Buffer.from(
+      "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. O-O Nf6 5. d3 d6 6. Nc3 O-O 7. Be3 Bb6 8. Qd2 h6 9. a3 a6 10. b4 Ba7 11. Nd5 *",
+    ),
+  });
+  await expect(page.locator("#opening")).toHaveValue("follow");
+  await page.click("#start");
   await expect(page.locator("#finish")).toContainText("pausieren");
-  const g = new Chess();
+  const line = "e2e4 g1f3 f1c4 e1g1 d2d3 b1c3 c1e3 d1d2 a2a3 b2b4 c3d5".split(
+    " ",
+  );
   for (let i = 0; i < 11; i++) {
     await expect(page.locator("#status")).toHaveText(/Du bist am Zug|Schach!/, {
       timeout: 12000,
     });
     if (i === 10)
       await expect(page.locator("#finish")).toContainText("auswerten");
-    const timeline = await page.locator("#timeline button").allTextContents();
-    for (const t of timeline.slice(g.history().length))
-      g.move(t.split(" · ")[2]);
-    const legal = g.moves({ verbose: true }).filter((m) => !m.promotion);
-    const pick =
-      ["e4", "Nf3", "Bc4", "O-O", "d3", "Nc3", "Re1", "Be3", "h3", "a3", "b3"]
-        .map((s) => legal.find((m) => m.san === s))
-        .find(Boolean) || legal[0];
-    for (const square of [pick.from, pick.to])
+    for (const square of [line[i].slice(0, 2), line[i].slice(2)])
       await page.locator('[data-square="' + square + '"]').click();
+    await expect(page.locator("#timeline button").nth(i * 2)).toContainText("Du ·");
     if (i === 0) {
       await page.click("#finish");
       await expect(page.locator("#count-games")).toHaveText("0");

@@ -427,6 +427,7 @@ function draw() {
   $("#next").hidden = !done || !task || !!original;
   $("#continue").hidden = !(done && task && !game.isGameOver() && !original);
   $("#finish").hidden = !!original || !!done || looking;
+  $("#finish").disabled = !!pending;
   $("#finish").textContent =
     task || !progress.minimum
       ? "Abschließen"

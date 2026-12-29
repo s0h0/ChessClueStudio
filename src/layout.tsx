@@ -1,4 +1,4 @@
-import { a6Face, isA6 } from "./a6";
+import { a6Face, insertKind, isStory } from "./a6";
 import { rulesCard } from "./rulesCard";
 import { originalOpacity } from "./annotations";
 import unicorn from "./assets/unicorn.png?inline";
@@ -84,7 +84,8 @@ export function face(
   guides = false,
   includeBleed = guides,
 ) {
-  if (isA6(c, lang)) return a6Face(back);
+  const insert = insertKind(c, lang);
+  if (insert) return a6Face(insert, back);
   const {
     width: w,
     height: h,
@@ -234,36 +235,41 @@ export function face(
     ? "Erzähl oder zeichne deine Idee. Dafür bekommst du 1 Punkt."
     : "Share or draw your idea to earn 1 point.";
   const inspiration = de ? "Eine Idee von vielen" : "One of many ideas";
-  const side = rules
-    ? back
-      ? de
-        ? "Punkte und Abschlusstest"
-        : "Scoring and final test"
-      : de
-        ? "Regelkarte"
-        : "Rules"
-    : creative
+  const story = isStory(c);
+  const side = story
+    ? de
+      ? "Geschichtenkarte"
+      : "Story"
+    : rules
       ? back
-        ? inspiration
-        : creativeLabel
-      : back
-        ? c.action
-          ? de
-            ? "WIRKUNG"
-            : "EFFECT"
-          : de
-            ? "LÖSUNG"
-            : "SOLUTION"
-        : c.action
-          ? de
-            ? "AKTION"
-            : "ACTION"
-          : de
-            ? "FRAGE"
-            : "QUESTION";
+        ? de
+          ? "Punkte und Abschlusstest"
+          : "Scoring and final test"
+        : de
+          ? "Regelkarte"
+          : "Rules"
+      : creative
+        ? back
+          ? inspiration
+          : creativeLabel
+        : back
+          ? c.action
+            ? de
+              ? "WIRKUNG"
+              : "EFFECT"
+            : de
+              ? "LÖSUNG"
+              : "SOLUTION"
+          : c.action
+            ? de
+              ? "AKTION"
+              : "ACTION"
+            : de
+              ? "FRAGE"
+              : "QUESTION";
   const modern = theme === "Modern";
   const barBottom = left + 5.9;
-  if (rules && de) {
+  if (rules && !story && de) {
     const insert = rulesCard(c, p.layout, d, back);
     if (insert) {
       add(insert.content);
@@ -341,7 +347,7 @@ export function face(
   if (rules) {
     text(side, f * 1.15, accent, left, span, true);
     y += 1;
-    if (!back && d?.target) {
+    if (!back && !story && d?.target) {
       text(d.target, f, ink, left, span);
       y += 2;
       add(
@@ -857,7 +863,7 @@ export function face(
             description ??
             [
               side,
-              rules && !back && d?.target,
+              rules && !story && !back && d?.target,
               creative && !back && participation,
               (back ? c.answer : c.question)[lang]?.replace(
                 /\[[a-z]+\|([^\]]+)\]/g,
@@ -915,7 +921,14 @@ export function face(
                   }),
               ]),
               edition?.points !== undefined
-                ? edition.points + (de ? " Punkte" : " points")
+                ? edition.points +
+                  (de
+                    ? edition.points === 1
+                      ? " Punkt"
+                      : " Punkte"
+                    : edition.points === 1
+                      ? " point"
+                      : " points")
                 : "",
             ]
               .filter(Boolean)

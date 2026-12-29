@@ -91,6 +91,8 @@ test.describe("public Studio startup", () => {
       .getByRole("button", { name: "Vorderseite", exact: true })
       .click();
     await page.getByLabel("Next card").click();
+    await expect(picker).toHaveValue("M01-mini-story");
+    await page.getByLabel("Next card").click();
     await expect(picker).toHaveValue("M01-mini-001");
     await page.getByLabel("Next card").click();
     await expect(picker).toHaveValue("M01-mini-002");

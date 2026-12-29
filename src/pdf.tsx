@@ -1,5 +1,5 @@
 import type { PrintEntry } from "./printBatch";
-import { isA6, ruleArt } from "./a6";
+import { insertKind, insertArt, insertText } from "./a6";
 import { jsPDF } from "jspdf";
 import "svg2pdf.js";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -14,8 +14,8 @@ export async function proof(
   lang: string,
   mode: string,
 ) {
-  const inserts = cards.filter(({ card }) => isA6(card, lang));
-  const playing = cards.filter(({ card }) => !isA6(card, lang));
+  const inserts = cards.filter(({ card }) => insertKind(card, lang));
+  const playing = cards.filter(({ card }) => !insertKind(card, lang));
   const errors = await inspectBatch(p, cards, lang, mode);
   if (errors.length)
     throw Error(errors.map((e) => e.card + " · " + e.problem).join("\n"));
@@ -30,15 +30,6 @@ export async function proof(
   const font = encode(
     new Uint8Array(await (await fetch("./DejaVuSans.ttf")).arrayBuffer()),
   );
-  const art = inserts.length
-    ? await Promise.all(
-        [false, true].map(async (back) => {
-          const response = await fetch(ruleArt(back));
-          if (!response.ok) throw Error("A6 artwork unavailable");
-          return new Uint8Array(await response.arrayBuffer());
-        }),
-      )
-    : [];
   async function generate(sides: boolean[], suffix: string) {
     const doc = new jsPDF({
       unit: "mm",
@@ -57,19 +48,31 @@ export async function proof(
       if (pages++) doc.addPage([width, height], width > height ? "l" : "p");
     }
     for (const { card: insert } of inserts) {
+      const kind = insertKind(insert, lang)!;
       for (const back of sides) {
+        const response = await fetch(insertArt(kind, back));
+        if (!response.ok) throw Error("A6 artwork unavailable · " + kind);
+        const art = new Uint8Array(await response.arrayBuffer());
         page(sheet ? 210 : 105, sheet ? 297 : 148);
         const x = sheet ? 52.5 : 0,
           y = sheet ? 74.5 : 0;
         doc.addImage(
-          art[Number(back)],
-          "PNG",
+          art,
+          kind === "story" ? "JPEG" : "PNG",
           x,
           y,
           105,
           148,
           insert.id + String(back),
         );
+        // Keep the text selectable in exported proofs as well as in Studio.
+        doc.saveGraphicsState();
+        doc.setFont("Studio").setFontSize(8);
+        doc.text(insertText(kind, back), x + 5, y + 9, {
+          renderingMode: "invisible",
+          maxWidth: 95,
+        });
+        doc.restoreGraphicsState();
         if (sheet) {
           doc.setLineWidth(0.12);
           for (const dx of [-1, 1])

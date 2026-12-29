@@ -1,5 +1,9 @@
 # ChessClue — Game Rules
 Draft v0.1, 2026-12-28; proposed defaults pending owner review and playtests. See SCORING_AND_GAMEPLAY.md.
+## Mini-deck story
+
+After the rules insert, read the six scenes of [Wo ist die Krone?](../public/ChessClue-Geschichtenkarte-A6.pdf) together. Both A6 inserts stay out of scoring, shuffling and midpoint calculations. Put the story away before matching the sayings and taking the unaided test.
+
 ## Mini-deck imagination card
 
 Put the unscored rules card first in every mini-deck. Set it aside to play. Remove the last four test cards before shuffling each deck separately. Keep each new deck in printed order on its first playthrough. Shuffle only for review. Place the creative card exactly halfway through the playing stack, counting the four final assessment cards. Its position is 17, 21, 25 or 41 for decks with 32, 40, 48 or 80 exercises. Every deck should interleave visual matching and mixed recall. A matching card scores once when all pairs are correct. Showing each pair or naming its number and letter are equivalent. A spoken or drawn idea earns one participation point, once per card. No answer key, correctness check or score multiplier applies. The reverse illustrates one possibility. The learning pass is optional drawing space for the same point.

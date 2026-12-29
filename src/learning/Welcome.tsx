@@ -161,8 +161,8 @@ export function Welcome({
             <b>{t("KI-Coach starten", "Start AI coach")}</b>
             <span>
               {t(
-                "Spiele mit Clue und besprich deine Züge.",
-                "Play with Clue and explore your moves.",
+                "Analysepartie spielen, Berichte ansehen und XP sammeln.",
+                "Play an analysis game, see reports and earn XP.",
               )}
             </span>
           </span>

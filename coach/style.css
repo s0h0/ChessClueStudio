@@ -571,7 +571,7 @@ summary {
     scroll-margin: 10px;
   }
 }
-#setup > .settings:first-child {
+#setup > .settings {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 #setup input[type="file"],
@@ -633,11 +633,48 @@ summary {
   padding: 12px;
 }
 @media (min-width: 481px) and (max-width: 850px) {
-  #setup > .settings:first-child {
+  #setup > .settings {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 #setup h2,
 #warningBox h2 {
   color: #35224e;
+}
+.quick {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: #f3ecff;
+  border-radius: 16px;
+}
+.quick div {
+  flex: 1;
+}
+.quick strong {
+  display: block;
+  font-size: 1.15rem;
+}
+.quick span,
+.reward {
+  font-size: 0.94rem;
+}
+.reward {
+  overflow-wrap: anywhere;
+}
+#diagnostic,
+#openResult {
+  background: #6033a5;
+  color: white;
+}
+#reportHeading {
+  scroll-margin-top: 12px;
+}
+@media (max-width: 760px) {
+  .quick {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 8px;
+  }
 }

@@ -14,6 +14,21 @@
       <button id="reset" hidden>Neu</button>
     </div>
     <section id="setup" inert>
+      <div class="quick">
+        <div>
+          <strong>Deine Analysepartie</strong>
+          <span
+            >Spiele 10 eigene Züge oder bis zum Partieende. Danach zeigt Clue
+            dir, was du üben kannst.</span
+          >
+        </div>
+        <button id="diagnostic">Analysepartie starten</button>
+        <button id="showReports">Meine Berichte</button>
+      </div>
+      <p class="reward">
+        <strong id="xp"></strong> · 5 XP für jede neue Aufgabe, die du ohne
+        Hilfe löst.
+      </p>
       <div class="settings">
         <label
           >Modus<select id="mode">
@@ -210,12 +225,12 @@
         <div id="items"></div>
         <h2>Mein Lernprofil</h2>
         <div id="profile"></div>
-        <h2>Letzte Partie</h2>
+        <h2 id="reportHeading" tabindex="-1">Meine Berichte · Letzte Partie</h2>
         <div id="latest"></div>
         <div id="processing" role="status"></div>
         <button id="retryJob" hidden>Analyse fortsetzen</button>
         <details>
-          <summary>Diagnoseverlauf</summary>
+          <summary>Alle Partieberichte</summary>
           <div id="reports"></div>
         </details>
         <details>
@@ -288,6 +303,7 @@
             <small id="caption"></small>
             <p id="comment"></p>
             <div id="review"></div>
+            <button id="openResult" hidden>Zum Partiebericht</button>
             <div class="actions">
               <button id="handoff" hidden>Im Spiel üben</button
               ><button id="pair" hidden>Jetzt verteidigen</button

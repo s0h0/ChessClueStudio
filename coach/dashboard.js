@@ -1,3 +1,4 @@
+import { coachXp } from "../src/learning/coachXp.ts";
 import {
   data,
   activate,
@@ -182,6 +183,8 @@ export function dashboard({ setup, exercise, inspect, refreshBooks }) {
   }
   function render() {
     $("who").textContent = data.name;
+    $("xp").textContent =
+      data.name + " · " + coachXp(data.attempts) + " Coach-XP";
     $("learner").replaceChildren(
       ...learners().map((x) => new Option(x.name, x.id)),
     );
@@ -224,7 +227,7 @@ export function dashboard({ setup, exercise, inspect, refreshBooks }) {
     const sorted = [...data.reports].sort((a, b) => b.date - a.date);
     $("latest").textContent = sorted.length
       ? ""
-      : "Noch keine ausgewertete Partie.";
+      : "Noch keine ausgewertete Partie. Starte oben eine Analysepartie und spiele bis zum Zugziel oder Partieende.";
     $("reports").replaceChildren();
     if (sorted.length) report($("latest"), sorted[0]);
     for (const row of sorted) report($("reports"), row);

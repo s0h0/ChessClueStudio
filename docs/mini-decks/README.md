@@ -113,11 +113,15 @@ Die Aufgaben 9, 26, 35, 46, 59 und 66 vergleichen Figuren. 60–65 vertiefen Hin
 
 Ich erkenne Schach, wähle eine sichere Antwort und kenne die Sonderzüge.
 
-[Druckmuster Deck 04](../../public/Deck-04.pdf)
+[Druckmuster Deck 04](../../public/Deck-04.pdf) · [Lernweg und Prüfung](../reviews/deck-04.md)
+
+Am Burgtor zeigt ein Pfeil den Angriff auf den König. Die ersten drei Aufgaben kommen mit 5 × 5 Feldern ohne Koordinaten aus. Legt drei Plättchen bereit. Zeigt die sicheren Felder. Probiert nacheinander aus, wie der König fliehen kann, wie ihr den Angreifer schlagt und wann eine Figur dazwischenpasst.
+
+Vergleicht auf [Aufgabe 19](../../public/Deck-04.pdf#page=13) die beiden Damenstellungen. Bei der Rochade prüft ihr Start, Weg und Ziel. Beim Schlagen im Vorbeigehen zeigt der Pfeil den letzten Zug. Wer nur einen Schritt gemacht hat, ist nicht im Vorbeigehen zu schlagen. Die Geschichte bleibt beim [Abschlusstest](../../public/Deck-04.pdf#page=27) verdeckt.
 
 48 Aufgaben + 1 Fantasiekarte · 54 Karten · 131 Übungssterne
 
-Vorkenntnisse · Zugregeln　/　Material · Brett und Figuren. Für die Beispiele mit Schach gilt die angegebene Zugfarbe.
+Vorkenntnisse · Zugregeln aus Deck 03　/　Material · Brett, Figuren und drei Plättchen
 
 - Schach entdecken
 - Wegziehen
@@ -133,7 +137,7 @@ Vorkenntnisse · Zugregeln　/　Material · Brett und Figuren. Für die Beispie
 - Spaß und Wissen
 - Abschluss
 
-Formen · Schau, Vergleiche, Spur, Entscheide, Zeige, Fehlerjagd, Paar, Partner, Lege, Erkläre, Mach vor, Sortiere, Lies, Quiz, Wissen
+Formen · Spuren nachfahren, Fehler finden, Fluchtfelder legen, Bretter vergleichen, Züge vorspielen, zuordnen, auswählen und erklären
 
 ### 05 · Angriff und Verteidigung
 

@@ -13719,7 +13719,7 @@ Jetzt kann das Fest beginnen!</string>
       <string key="objective">Schach entdecken</string>
       <string key="prerequisites"></string>
       <number key="difficulty">2</number>
-      <string key="stage">P2</string>
+      <string key="stage">P1</string>
       <array key="editions">
         <map>
           <string key="deck">mini-04</string>
@@ -13729,17 +13729,17 @@ Jetzt kann das Fest beginnen!</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Welche schwarze Figur greift den weißen König an?</string>
+        <string key="de">Alarm am Burgtor! Steht der weiße König im Schach?</string>
       </map>
       <map key="answer">
-        <string key="de">Der [correct|Turm auf e8] gibt Schach.</string>
+        <string key="de">[correct|Ja], der Turm gibt Schach.</string>
       </map>
       <map key="explanation">
-        <string key="de">Auf der e-Linie ist der Weg bis zum König frei. Weiß muss ihn jetzt retten. Der König wird nie geschlagen.</string>
+        <string key="de">Der Weg ist frei. Weiß muss den König jetzt retten. Geschlagen wird der König nie.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Wenn eine Figur das Feld des Königs angreift, steht er im Schach. Schau, wer freie Bahn zu ihm hat.</string>
+          <string key="de">Greift eine Figur das Feld des Königs an, steht er im Schach. Fahr den Pfeil nach.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -13747,46 +13747,55 @@ Jetzt kann das Fest beginnen!</string>
       </array>
       <array key="front">
         <map>
-          <string key="fen">k3r3/8/8/8/8/8/8/4K3 w - - 0 1</string>
+          <string key="fen">8/8/8/k1r5/8/8/8/2K5 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
-          <boolean key="coordinates">true</boolean>
+          <boolean key="coordinates">false</boolean>
+          <number key="cutout">5</number>
           <string key="rule">Schach entdecken</string>
           <array key="marks">
             <map>
               <number key="stage">0</number>
               <string key="role">focus</string>
               <string key="shape">square</string>
-              <string key="from">e1</string>
+              <string key="from">c1</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">focus</string>
+              <string key="shape">arrow</string>
+              <string key="from">c5</string>
+              <string key="to">c1</string>
             </map>
           </array>
         </map>
       </array>
       <array key="back">
         <map>
-          <string key="fen">k3r3/8/8/8/8/8/8/4K3 w - - 0 1</string>
+          <string key="fen">8/8/8/k1r5/8/8/8/2K5 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
-          <boolean key="coordinates">true</boolean>
+          <boolean key="coordinates">false</boolean>
+          <number key="cutout">5</number>
           <string key="rule">Schach entdecken</string>
           <array key="marks">
             <map>
               <number key="stage">0</number>
               <string key="role">solution</string>
               <string key="shape">arrow</string>
-              <string key="from">e8</string>
-              <string key="to">e1</string>
+              <string key="from">c5</string>
+              <string key="to">c1</string>
             </map>
             <map>
               <number key="stage">0</number>
               <string key="role">correct</string>
               <string key="shape">square</string>
-              <string key="from">e8</string>
+              <string key="from">c5</string>
             </map>
           </array>
         </map>
       </array>
-      <string key="source">ChessClue · M04 · Schau</string>
+      <string key="source">ChessClue · M04 · Spur</string>
       <string key="asOf"></string>
       <string key="move"></string>
       <array key="checks">
@@ -13811,17 +13820,17 @@ Jetzt kann das Fest beginnen!</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Der Läufer kommt dazu. Steht Weiß noch im Schach?</string>
+        <string key="de">Der Läufer stellt sich vor das Tor. Steht der König noch im Schach?</string>
       </map>
       <map key="answer">
-        <string key="de">Der König ist [correct|sicher].</string>
+        <string key="de">[correct|Nein], der Läufer hält den Turm auf.</string>
       </map>
       <map key="explanation">
-        <string key="de">Der weiße Läufer versperrt dem Turm den Weg.</string>
+        <string key="de">Der Turm kann nicht über den Läufer springen. Der König ist sicher.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Ein Turm kann nicht über andere Figuren springen.</string>
+          <string key="de">Lass den Finger wieder beim Turm starten. Wo musst du anhalten?</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -13829,46 +13838,54 @@ Jetzt kann das Fest beginnen!</string>
       </array>
       <array key="front">
         <map>
-          <string key="fen">k3r3/8/8/8/8/4B3/8/4K3 w - - 0 1</string>
+          <string key="fen">8/8/8/k1r5/8/8/2B5/2K5 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
-          <boolean key="coordinates">true</boolean>
+          <boolean key="coordinates">false</boolean>
+          <number key="cutout">5</number>
           <string key="rule">Schach entdecken</string>
           <array key="marks">
             <map>
               <number key="stage">0</number>
               <string key="role">focus</string>
               <string key="shape">square</string>
-              <string key="from">e1</string>
+              <string key="from">c1</string>
             </map>
           </array>
         </map>
       </array>
       <array key="back">
         <map>
-          <string key="fen">k3r3/8/8/8/8/4B3/8/4K3 w - - 0 1</string>
+          <string key="fen">8/8/8/k1r5/8/8/2B5/2K5 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
-          <boolean key="coordinates">true</boolean>
+          <boolean key="coordinates">false</boolean>
+          <number key="cutout">5</number>
           <string key="rule">Schach entdecken</string>
           <array key="marks">
             <map>
               <number key="stage">0</number>
               <string key="role">solution</string>
               <string key="shape">arrow</string>
-              <string key="from">e8</string>
-              <string key="to">e3</string>
+              <string key="from">c5</string>
+              <string key="to">c2</string>
             </map>
             <map>
               <number key="stage">0</number>
               <string key="role">correct</string>
               <string key="shape">square</string>
-              <string key="from">e3</string>
+              <string key="from">c2</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">focus</string>
+              <string key="shape">square</string>
+              <string key="from">c1</string>
             </map>
           </array>
         </map>
       </array>
-      <string key="source">ChessClue · M04 · Vergleiche</string>
+      <string key="source">ChessClue · M04 · Was hat sich verändert?</string>
       <string key="asOf"></string>
       <string key="move"></string>
       <array key="checks">
@@ -13893,17 +13910,17 @@ Jetzt kann das Fest beginnen!</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Der Läufer gibt Schach. Über welche Felder führt sein Angriff?</string>
+        <string key="de">Der Läufer gibt Schach. Zeig das Feld zwischen ihm und dem König.</string>
       </map>
       <map key="answer">
-        <string key="de">Dazwischen liegen [correct|c3 und d2].</string>
+        <string key="de">Es liegt [correct|schräg links über dem König].</string>
       </map>
       <map key="explanation">
-        <string key="de">Die Diagonale führt von b4 bis zum König auf e1. Ein Schach vom Läufer heißt Läuferschach.</string>
+        <string key="de">Fahr die Diagonale nach. Schon nach dem ersten Schritt bist du auf dem gesuchten Feld.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Folge den Ecken der Felder von b4 bis zum König.</string>
+          <string key="de">Folge dem Läufer von Ecke zu Ecke.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -13911,58 +13928,48 @@ Jetzt kann das Fest beginnen!</string>
       </array>
       <array key="front">
         <map>
-          <string key="fen">k7/8/8/8/1b6/8/8/4K3 w - - 0 1</string>
+          <string key="fen">8/8/8/k7/8/b7/8/2K5 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
-          <boolean key="coordinates">true</boolean>
+          <boolean key="coordinates">false</boolean>
+          <number key="cutout">5</number>
           <string key="rule">Schach entdecken</string>
           <array key="marks">
             <map>
               <number key="stage">0</number>
               <string key="role">focus</string>
               <string key="shape">square</string>
-              <string key="from">b4</string>
-            </map>
-            <map>
-              <number key="stage">0</number>
-              <string key="role">focus</string>
-              <string key="shape">square</string>
-              <string key="from">e1</string>
+              <string key="from">c1</string>
             </map>
           </array>
         </map>
       </array>
       <array key="back">
         <map>
-          <string key="fen">k7/8/8/8/1b6/8/8/4K3 w - - 0 1</string>
+          <string key="fen">8/8/8/k7/8/b7/8/2K5 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
-          <boolean key="coordinates">true</boolean>
+          <boolean key="coordinates">false</boolean>
+          <number key="cutout">5</number>
           <string key="rule">Schach entdecken</string>
           <array key="marks">
             <map>
               <number key="stage">0</number>
               <string key="role">solution</string>
               <string key="shape">arrow</string>
-              <string key="from">b4</string>
-              <string key="to">e1</string>
+              <string key="from">a3</string>
+              <string key="to">c1</string>
             </map>
             <map>
               <number key="stage">0</number>
               <string key="role">correct</string>
               <string key="shape">square</string>
-              <string key="from">c3</string>
-            </map>
-            <map>
-              <number key="stage">0</number>
-              <string key="role">correct</string>
-              <string key="shape">square</string>
-              <string key="from">d2</string>
+              <string key="from">b2</string>
             </map>
           </array>
         </map>
       </array>
-      <string key="source">ChessClue · M04 · Spur</string>
+      <string key="source">ChessClue · M04 · Zeige</string>
       <string key="asOf"></string>
       <string key="move"></string>
       <array key="checks">
@@ -13977,7 +13984,7 @@ Jetzt kann das Fest beginnen!</string>
       <string key="objective">Schach entdecken</string>
       <string key="prerequisites"></string>
       <number key="difficulty">2</number>
-      <string key="stage">P2</string>
+      <string key="stage">P3</string>
       <array key="editions">
         <map>
           <string key="deck">mini-04</string>
@@ -13987,17 +13994,17 @@ Jetzt kann das Fest beginnen!</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Du stehst im Schach. Was muss dein nächster Zug schaffen?</string>
+        <string key="de">Dein König steht im Schach. Was ist jetzt am wichtigsten?</string>
       </map>
       <map key="answer">
-        <string key="de">C · Er muss das [correct|Schach abwehren].</string>
+        <string key="de">C · Du musst das [correct|Schach abwehren].</string>
       </map>
       <map key="explanation">
-        <string key="de">Solange der eigene König angegriffen bleibt, ist der Zug verboten.</string>
+        <string key="de">Abwehren heißt, den König aus der Gefahr zu retten. Das geht vor.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Wer jetzt ziehen muss, ist am Zug. Prüfe, ob dein König nach dem Zug sicher ist.</string>
+          <string key="de">Du bist am Zug. Das heißt, du ziehst jetzt. Danach muss dein König sicher sein.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -14005,14 +14012,14 @@ Jetzt kann das Fest beginnen!</string>
         <map>
           <string key="id">A</string>
           <map key="text">
-            <string key="de">Die Dame retten</string>
+            <string key="de">Einen Bauern vorziehen</string>
           </map>
           <boolean key="correct">false</boolean>
         </map>
         <map>
           <string key="id">B</string>
           <map key="text">
-            <string key="de">Den Gegner angreifen</string>
+            <string key="de">Die Dame retten</string>
           </map>
           <boolean key="correct">false</boolean>
         </map>
@@ -14043,7 +14050,7 @@ Jetzt kann das Fest beginnen!</string>
       <string key="objective">Wegziehen</string>
       <string key="prerequisites"></string>
       <number key="difficulty">2</number>
-      <string key="stage">P2</string>
+      <string key="stage">P1</string>
       <array key="editions">
         <map>
           <string key="deck">mini-04</string>
@@ -14053,17 +14060,17 @@ Jetzt kann das Fest beginnen!</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Der Turm gibt Schach. Wohin kann Weiß fliehen, nach d1 oder e2?</string>
+        <string key="de">Der Turm gibt Schach. Ist der König am Ende des Pfeils sicher?</string>
       </map>
       <map key="answer">
-        <string key="de">Der König flieht nach [correct|d1].</string>
+        <string key="de">[correct|Ja], links ist er sicher.</string>
       </map>
       <map key="explanation">
-        <string key="de">Auf e2 greift der Turm den König weiter an. Auf d1 ist er sicher. Das ist ein Fluchtfeld.</string>
+        <string key="de">Er steht neben dem Weg des Turms. So ein sicheres Ziel heißt Fluchtfeld.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Verfolge die Linie des Turms bis zum Brettrand.</string>
+          <string key="de">Der Turm greift gerade nach unten an. Geh mit dem König einen Schritt zur Seite.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -14071,70 +14078,61 @@ Jetzt kann das Fest beginnen!</string>
       </array>
       <array key="front">
         <map>
-          <string key="fen">k3r3/8/8/8/8/8/8/4K3 w - - 0 1</string>
+          <string key="fen">8/8/8/k1r5/8/8/8/2K5 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
-          <boolean key="coordinates">true</boolean>
+          <boolean key="coordinates">false</boolean>
+          <number key="cutout">5</number>
           <string key="rule">Wegziehen</string>
           <array key="marks">
             <map>
               <number key="stage">0</number>
               <string key="role">focus</string>
               <string key="shape">square</string>
-              <string key="from">e1</string>
+              <string key="from">b1</string>
             </map>
             <map>
               <number key="stage">0</number>
-              <string key="role">candidate</string>
-              <string key="shape">square</string>
-              <string key="from">d1</string>
-            </map>
-            <map>
-              <number key="stage">0</number>
-              <string key="role">candidate</string>
-              <string key="shape">square</string>
-              <string key="from">e2</string>
+              <string key="role">focus</string>
+              <string key="shape">arrow</string>
+              <string key="from">c1</string>
+              <string key="to">b1</string>
             </map>
           </array>
         </map>
       </array>
       <array key="back">
         <map>
-          <string key="fen">k3r3/8/8/8/8/8/8/3K4 b - - 0 1</string>
+          <string key="fen">8/8/8/k1r5/8/8/8/1K6 b - - 1 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
-          <boolean key="coordinates">true</boolean>
+          <boolean key="coordinates">false</boolean>
+          <number key="cutout">5</number>
           <string key="rule">Wegziehen</string>
           <array key="marks">
             <map>
               <number key="stage">0</number>
               <string key="role">focus</string>
               <string key="shape">square</string>
-              <string key="from">e1</string>
+              <string key="from">c1</string>
             </map>
             <map>
               <number key="stage">0</number>
               <string key="role">solution</string>
               <string key="shape">arrow</string>
-              <string key="from">e1</string>
-              <string key="to">d1</string>
+              <string key="from">c1</string>
+              <string key="to">b1</string>
             </map>
             <map>
               <number key="stage">0</number>
               <string key="role">correct</string>
               <string key="shape">square</string>
-              <string key="from">d1</string>
-            </map>
-            <map>
-              <number key="stage">0</number>
-              <string key="role">incorrect</string>
-              <string key="shape">square</string>
-              <string key="from">e2</string>
+              <string key="from">b1</string>
             </map>
           </array>
         </map>
       </array>
-      <string key="source">ChessClue · M04 · Zeige</string>
+      <string key="source">ChessClue · M04 · Mach vor</string>
       <string key="asOf"></string>
       <string key="move"></string>
       <array key="checks">
@@ -14159,17 +14157,17 @@ Jetzt kann das Fest beginnen!</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Darf der weiße König auf e2 näher an den schwarzen heran?</string>
+        <string key="de">Der weiße König will zum blauen Feld. Darf er so nah an den schwarzen König?</string>
       </map>
       <map key="answer">
-        <string key="de">Das Feld e2 ist [correct|tabu].</string>
+        <string key="de">[correct|Nein], die Könige wären Nachbarn.</string>
       </map>
       <map key="explanation">
-        <string key="de">Könige dürfen nicht nebeneinander stehen.</string>
+        <string key="de">Der schwarze König bewacht das Feld. Ein Schritt nach links ist sicher.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Der König greift jedes Feld direkt neben sich an, auch schräg.</string>
+          <string key="de">Ein König bewacht alle Felder direkt neben sich, auch die schrägen.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -14177,47 +14175,62 @@ Jetzt kann das Fest beginnen!</string>
       </array>
       <array key="front">
         <map>
-          <string key="fen">8/8/8/8/8/4k3/8/4K3 w - - 0 1</string>
+          <string key="fen">8/8/8/8/p7/2k5/8/2K5 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
-          <boolean key="coordinates">true</boolean>
+          <boolean key="coordinates">false</boolean>
+          <number key="cutout">5</number>
           <string key="rule">Wegziehen</string>
           <array key="marks">
             <map>
               <number key="stage">0</number>
               <string key="role">focus</string>
               <string key="shape">square</string>
-              <string key="from">e1</string>
-            </map>
-            <map>
-              <number key="stage">0</number>
-              <string key="role">candidate</string>
-              <string key="shape">square</string>
-              <string key="from">e2</string>
+              <string key="from">c2</string>
             </map>
           </array>
         </map>
       </array>
       <array key="back">
         <map>
-          <string key="fen">8/8/8/8/8/4k3/8/4K3 w - - 0 1</string>
+          <string key="fen">8/8/8/8/p7/2k5/8/1K6 b - - 1 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
-          <boolean key="coordinates">true</boolean>
+          <boolean key="coordinates">false</boolean>
+          <number key="cutout">5</number>
           <string key="rule">Wegziehen</string>
           <array key="marks">
             <map>
               <number key="stage">0</number>
+              <string key="role">focus</string>
+              <string key="shape">square</string>
+              <string key="from">c1</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
               <string key="role">solution</string>
               <string key="shape">arrow</string>
-              <string key="from">e3</string>
-              <string key="to">e2</string>
+              <string key="from">c1</string>
+              <string key="to">b1</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">correct</string>
+              <string key="shape">square</string>
+              <string key="from">b1</string>
             </map>
             <map>
               <number key="stage">0</number>
               <string key="role">incorrect</string>
               <string key="shape">square</string>
-              <string key="from">e2</string>
+              <string key="from">c2</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">threat</string>
+              <string key="shape">arrow</string>
+              <string key="from">c3</string>
+              <string key="to">c2</string>
             </map>
           </array>
         </map>
@@ -14237,7 +14250,7 @@ Jetzt kann das Fest beginnen!</string>
       <string key="objective">Wegziehen</string>
       <string key="prerequisites"></string>
       <number key="difficulty">2</number>
-      <string key="stage">P2</string>
+      <string key="stage">P3</string>
       <array key="editions">
         <map>
           <string key="deck">mini-04</string>
@@ -14247,17 +14260,17 @@ Jetzt kann das Fest beginnen!</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Der Turm gibt Schach. Finde beide Auswege aus der Ecke.</string>
+        <string key="de">Jetzt sitzt der König in der Ecke. Leg auf jedes Fluchtfeld ein Plättchen.</string>
       </map>
       <map key="answer">
-        <string key="de">Weiß kann nach [correct|b1 oder b2].</string>
+        <string key="de">Er kann nach [correct|b1 oder b2] fliehen.</string>
       </map>
       <map key="explanation">
-        <string key="de">Die a-Linie ist angegriffen.</string>
+        <string key="de">Rechts vom König liegt b1, schräg rechts darüber b2. Auf a2 droht weiter der Turm.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Prüfe alle drei Nachbarfelder von a1.</string>
+          <string key="de">Prüfe die drei Nachbarfelder. Wo kommt der Turm hin?</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -14309,7 +14322,7 @@ Jetzt kann das Fest beginnen!</string>
           </array>
         </map>
       </array>
-      <string key="source">ChessClue · M04 · Paar</string>
+      <string key="source">ChessClue · M04 · Lege</string>
       <string key="asOf"></string>
       <string key="move"></string>
       <array key="checks">
@@ -14324,7 +14337,7 @@ Jetzt kann das Fest beginnen!</string>
       <string key="objective">Wegziehen</string>
       <string key="prerequisites"></string>
       <number key="difficulty">2</number>
-      <string key="stage">P2</string>
+      <string key="stage">P3</string>
       <array key="editions">
         <map>
           <string key="deck">mini-04</string>
@@ -14334,10 +14347,10 @@ Jetzt kann das Fest beginnen!</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Weiß steht im Schach. Welches gelbe Feld ist eine Falle?</string>
+        <string key="de">Clue hat drei Auswege markiert. Welches gelbe Feld ist eine Falle?</string>
       </map>
       <map key="answer">
-        <string key="de">Auf [correct|d2] steht der König weiter im Schach.</string>
+        <string key="de">Auf [correct|d2] bleibt der König im Schach.</string>
       </map>
       <map key="explanation">
         <string key="de">Der Läufer erreicht d2 auf seiner Diagonale. Auf f1 und f2 ist der König sicher.</string>
@@ -14418,7 +14431,7 @@ Jetzt kann das Fest beginnen!</string>
           </array>
         </map>
       </array>
-      <string key="source">ChessClue · M04 · Partner</string>
+      <string key="source">ChessClue · M04 · Fehlerjagd</string>
       <string key="asOf"></string>
       <string key="move"></string>
       <array key="checks">
@@ -14433,7 +14446,7 @@ Jetzt kann das Fest beginnen!</string>
       <string key="objective">Schlagen oder blockieren</string>
       <string key="prerequisites"></string>
       <number key="difficulty">2</number>
-      <string key="stage">P2</string>
+      <string key="stage">P1</string>
       <array key="editions">
         <map>
           <string key="deck">mini-04</string>
@@ -14443,17 +14456,17 @@ Jetzt kann das Fest beginnen!</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Wie kann sich der König mit einem Schlag retten?</string>
+        <string key="de">Der Turm steht direkt vor dem Tor. Kann der König ihn schlagen?</string>
       </map>
       <map key="answer">
-        <string key="de">Er schlägt den [correct|Turm auf e2].</string>
+        <string key="de">[correct|Ja], der König schlägt den Turm.</string>
       </map>
       <map key="explanation">
-        <string key="de">Kein anderer schwarzer Stein schützt den Turm. Er ist ungedeckt. Auf e2 ist der König sicher.</string>
+        <string key="de">Nimm den Turm weg. Stell den König auf sein Feld. Der schwarze König ist zu weit weg.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Schau, ob eine andere schwarze Figur das Feld des Turms angreift.</string>
+          <string key="de">Der König darf den Angreifer schlagen, wenn er danach sicher steht.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -14461,121 +14474,36 @@ Jetzt kann das Fest beginnen!</string>
       </array>
       <array key="front">
         <map>
-          <string key="fen">k7/8/8/8/8/8/4r3/4K3 w - - 0 1</string>
+          <string key="fen">8/8/8/k7/8/8/2r5/2K5 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
-          <boolean key="coordinates">true</boolean>
+          <boolean key="coordinates">false</boolean>
+          <number key="cutout">5</number>
           <string key="rule">Schlagen oder blockieren</string>
           <array key="marks">
             <map>
               <number key="stage">0</number>
               <string key="role">focus</string>
               <string key="shape">square</string>
-              <string key="from">e1</string>
+              <string key="from">c2</string>
             </map>
-          </array>
-        </map>
-      </array>
-      <array key="back">
-        <map>
-          <string key="fen">k7/8/8/8/8/8/4K3/8 b - - 0 1</string>
-          <string key="kind">teaching</string>
-          <string key="orientation">white</string>
-          <boolean key="coordinates">true</boolean>
-          <string key="rule">Schlagen oder blockieren</string>
-          <array key="marks">
             <map>
               <number key="stage">0</number>
               <string key="role">focus</string>
-              <string key="shape">square</string>
-              <string key="from">e1</string>
-            </map>
-            <map>
-              <number key="stage">0</number>
-              <string key="role">solution</string>
               <string key="shape">arrow</string>
-              <string key="from">e1</string>
-              <string key="to">e2</string>
-            </map>
-            <map>
-              <number key="stage">0</number>
-              <string key="role">correct</string>
-              <string key="shape">square</string>
-              <string key="from">e2</string>
-            </map>
-          </array>
-        </map>
-      </array>
-      <string key="source">ChessClue · M04 · Zeige</string>
-      <string key="asOf"></string>
-      <string key="move"></string>
-      <array key="checks">
-      </array>
-      <boolean key="approved">false</boolean>
-      <boolean key="mapped">true</boolean>
-    </map>
-    <map>
-      <string key="id">M04-mini-010</string>
-      <string key="kind">diagram</string>
-      <string key="module">M04</string>
-      <string key="objective">Schlagen oder blockieren</string>
-      <string key="prerequisites"></string>
-      <number key="difficulty">2</number>
-      <string key="stage">P2</string>
-      <array key="editions">
-        <map>
-          <string key="deck">mini-04</string>
-          <number key="level">2</number>
-          <number key="points">5</number>
-          <number key="order">11</number>
-        </map>
-      </array>
-      <map key="question">
-        <string key="de">Schiebe den Läufer vor den König. Wo stoppt er das Turmschach?</string>
-      </map>
-      <map key="answer">
-        <string key="de">Der Läufer zieht nach [correct|e3].</string>
-      </map>
-      <map key="explanation">
-        <string key="de">Der Läufer steht jetzt zwischen Turm und König. So blockiert er den Angriff.</string>
-      </map>
-      <array key="hints">
-        <map>
-          <string key="de">Wo kreuzt seine Diagonale die e-Linie?</string>
-        </map>
-      </array>
-      <number key="visible">1</number>
-      <array key="options">
-      </array>
-      <array key="front">
-        <map>
-          <string key="fen">k3r3/8/8/8/8/8/8/2B1K3 w - - 0 1</string>
-          <string key="kind">teaching</string>
-          <string key="orientation">white</string>
-          <boolean key="coordinates">true</boolean>
-          <string key="rule">Schlagen oder blockieren</string>
-          <array key="marks">
-            <map>
-              <number key="stage">0</number>
-              <string key="role">focus</string>
-              <string key="shape">square</string>
               <string key="from">c1</string>
-            </map>
-            <map>
-              <number key="stage">0</number>
-              <string key="role">focus</string>
-              <string key="shape">square</string>
-              <string key="from">e1</string>
+              <string key="to">c2</string>
             </map>
           </array>
         </map>
       </array>
       <array key="back">
         <map>
-          <string key="fen">k3r3/8/8/8/8/4B3/8/4K3 b - - 0 1</string>
+          <string key="fen">8/8/8/k7/8/8/2K5/8 b - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
-          <boolean key="coordinates">true</boolean>
+          <boolean key="coordinates">false</boolean>
+          <number key="cutout">5</number>
           <string key="rule">Schlagen oder blockieren</string>
           <array key="marks">
             <map>
@@ -14589,100 +14517,18 @@ Jetzt kann das Fest beginnen!</string>
               <string key="role">solution</string>
               <string key="shape">arrow</string>
               <string key="from">c1</string>
-              <string key="to">e3</string>
+              <string key="to">c2</string>
             </map>
             <map>
               <number key="stage">0</number>
               <string key="role">correct</string>
               <string key="shape">square</string>
-              <string key="from">e3</string>
+              <string key="from">c2</string>
             </map>
           </array>
         </map>
       </array>
-      <string key="source">ChessClue · M04 · Lege</string>
-      <string key="asOf"></string>
-      <string key="move"></string>
-      <array key="checks">
-      </array>
-      <boolean key="approved">false</boolean>
-      <boolean key="mapped">true</boolean>
-    </map>
-    <map>
-      <string key="id">M04-mini-011</string>
-      <string key="kind">diagram</string>
-      <string key="module">M04</string>
-      <string key="objective">Schlagen oder blockieren</string>
-      <string key="prerequisites"></string>
-      <number key="difficulty">2</number>
-      <string key="stage">P2</string>
-      <array key="editions">
-        <map>
-          <string key="deck">mini-04</string>
-          <number key="level">2</number>
-          <number key="points">1</number>
-          <number key="order">12</number>
-        </map>
-      </array>
-      <map key="question">
-        <string key="de">Hilft es hier, etwas zwischen Springer und König zu stellen?</string>
-      </map>
-      <map key="answer">
-        <string key="de">Der Sprung lässt sich [correct|nicht blockieren].</string>
-      </map>
-      <map key="explanation">
-        <string key="de">Der Springer überspringt Hindernisse. Hier kann der König nur ausweichen.</string>
-      </map>
-      <array key="hints">
-        <map>
-          <string key="de">Denk an den Weg des Springers über andere Figuren.</string>
-        </map>
-      </array>
-      <number key="visible">1</number>
-      <array key="options">
-      </array>
-      <array key="front">
-        <map>
-          <string key="fen">k7/8/8/8/8/5n2/8/4K3 w - - 0 1</string>
-          <string key="kind">teaching</string>
-          <string key="orientation">white</string>
-          <boolean key="coordinates">true</boolean>
-          <string key="rule">Schlagen oder blockieren</string>
-          <array key="marks">
-            <map>
-              <number key="stage">0</number>
-              <string key="role">focus</string>
-              <string key="shape">square</string>
-              <string key="from">e1</string>
-            </map>
-          </array>
-        </map>
-      </array>
-      <array key="back">
-        <map>
-          <string key="fen">k7/8/8/8/8/5n2/8/4K3 w - - 0 1</string>
-          <string key="kind">teaching</string>
-          <string key="orientation">white</string>
-          <boolean key="coordinates">true</boolean>
-          <string key="rule">Schlagen oder blockieren</string>
-          <array key="marks">
-            <map>
-              <number key="stage">0</number>
-              <string key="role">solution</string>
-              <string key="shape">bent</string>
-              <string key="from">f3</string>
-              <string key="to">e1</string>
-            </map>
-            <map>
-              <number key="stage">0</number>
-              <string key="role">correct</string>
-              <string key="shape">square</string>
-              <string key="from">f3</string>
-            </map>
-          </array>
-        </map>
-      </array>
-      <string key="source">ChessClue · M04 · Fehlerjagd</string>
+      <string key="source">ChessClue · M04 · Mach vor</string>
       <string key="asOf"></string>
       <string key="move"></string>
       <array key="checks">
@@ -14703,21 +14549,21 @@ Jetzt kann das Fest beginnen!</string>
           <string key="deck">mini-04</string>
           <number key="level">2</number>
           <number key="points">3</number>
-          <number key="order">13</number>
+          <number key="order">11</number>
         </map>
       </array>
       <map key="question">
-        <string key="de">Auf welchem Brett darf der König den Turm schlagen?</string>
+        <string key="de">Wo darf der König den Turm schlagen? Zeig auf das passende Brett.</string>
       </map>
       <map key="answer">
-        <string key="de">Das klappt auf Brett [focus|A].</string>
+        <string key="de">Auf Brett [focus|A] geht es.</string>
       </map>
       <map key="explanation">
-        <string key="de">Auf B deckt der Läufer den Turm. Auf A führt seine Diagonale an e2 vorbei.</string>
+        <string key="de">Auf A zieht der König sicher vor. Auf B deckt der Läufer den Turm.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Eine Figur ist gedeckt, wenn ein anderer Stein ihrer Farbe ihr Feld schützt.</string>
+          <string key="de">Bewacht der Läufer das Feld des Turms, deckt er ihn. Folge der Diagonale.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -14725,33 +14571,35 @@ Jetzt kann das Fest beginnen!</string>
       </array>
       <array key="front">
         <map>
-          <string key="fen">k7/b7/8/8/8/8/4r3/4K3 w - - 0 1</string>
+          <string key="fen">8/8/8/k3b3/8/8/2r5/2K5 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">false</boolean>
+          <number key="cutout">5</number>
           <string key="rule">Schlagen oder blockieren</string>
           <array key="marks">
             <map>
               <number key="stage">0</number>
               <string key="role">focus</string>
               <string key="shape">square</string>
-              <string key="from">e2</string>
+              <string key="from">c2</string>
             </map>
           </array>
           <string key="label">A</string>
         </map>
         <map>
-          <string key="fen">k7/8/8/1b6/8/8/4r3/4K3 w - - 0 1</string>
+          <string key="fen">8/8/8/k7/4b3/8/2r5/2K5 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">false</boolean>
+          <number key="cutout">5</number>
           <string key="rule">Schlagen oder blockieren</string>
           <array key="marks">
             <map>
               <number key="stage">0</number>
               <string key="role">focus</string>
               <string key="shape">square</string>
-              <string key="from">e2</string>
+              <string key="from">c2</string>
             </map>
           </array>
           <string key="label">B</string>
@@ -14759,33 +14607,49 @@ Jetzt kann das Fest beginnen!</string>
       </array>
       <array key="back">
         <map>
-          <string key="fen">k7/b7/8/8/8/8/4r3/4K3 w - - 0 1</string>
+          <string key="fen">8/8/8/k3b3/8/8/2K5/8 b - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">false</boolean>
+          <number key="cutout">5</number>
           <string key="rule">Schlagen oder blockieren</string>
           <array key="marks">
             <map>
               <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="from">c1</string>
+              <string key="to">c2</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
               <string key="role">correct</string>
               <string key="shape">square</string>
-              <string key="from">e2</string>
+              <string key="from">c2</string>
             </map>
           </array>
           <string key="label">A</string>
         </map>
         <map>
-          <string key="fen">k7/8/8/1b6/8/8/4r3/4K3 w - - 0 1</string>
+          <string key="fen">8/8/8/k7/4b3/8/2r5/2K5 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">false</boolean>
+          <number key="cutout">5</number>
           <string key="rule">Schlagen oder blockieren</string>
           <array key="marks">
             <map>
               <number key="stage">0</number>
-              <string key="role">focus</string>
+              <string key="role">threat</string>
+              <string key="shape">arrow</string>
+              <string key="from">e4</string>
+              <string key="to">c2</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">incorrect</string>
               <string key="shape">square</string>
-              <string key="from">e2</string>
+              <string key="from">c2</string>
             </map>
           </array>
           <string key="label">B</string>
@@ -14800,64 +14664,179 @@ Jetzt kann das Fest beginnen!</string>
       <boolean key="mapped">true</boolean>
     </map>
     <map>
-      <string key="id">M04-mini-013</string>
-      <string key="kind">choice</string>
+      <string key="id">M04-mini-010</string>
+      <string key="kind">diagram</string>
       <string key="module">M04</string>
-      <string key="objective">Schachmatt</string>
+      <string key="objective">Schlagen oder blockieren</string>
       <string key="prerequisites"></string>
       <number key="difficulty">2</number>
-      <string key="stage">P2</string>
+      <string key="stage">P1</string>
       <array key="editions">
         <map>
           <string key="deck">mini-04</string>
           <number key="level">2</number>
-          <number key="points">2</number>
-          <number key="order">14</number>
+          <number key="points">5</number>
+          <number key="order">12</number>
         </map>
       </array>
       <map key="question">
-        <string key="de">Wann ist der König schachmatt, kurz matt?</string>
+        <string key="de">Der König bleibt am Tor. Wohin kann der Läufer ziehen, um ihn zu retten?</string>
       </map>
       <map key="answer">
-        <string key="de">B · Er steht [correct|ohne Rettung im Schach].</string>
+        <string key="de">Er zieht [correct|zwei Felder schräg nach rechts oben].</string>
       </map>
       <map key="explanation">
-        <string key="de">Greift eine Figur den König an und hilft keine der drei Rettungen, ist die Partie verloren.</string>
+        <string key="de">Dort steht er zwischen Turm und König. So stoppt er das Schach.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Prüfe alle drei Rettungen. Kann der König fliehen? Kann jemand den Angreifer schlagen oder stoppen?</string>
+          <string key="de">Stell den Läufer zwischen Turm und König. So blockierst du den Angriff.</string>
         </map>
       </array>
       <number key="visible">1</number>
       <array key="options">
-        <map>
-          <string key="id">A</string>
-          <map key="text">
-            <string key="de">Bei jedem Schach</string>
-          </map>
-          <boolean key="correct">false</boolean>
-        </map>
-        <map>
-          <string key="id">B</string>
-          <map key="text">
-            <string key="de">Bei Schach ohne Rettung</string>
-          </map>
-          <boolean key="correct">true</boolean>
-        </map>
-        <map>
-          <string key="id">C</string>
-          <map key="text">
-            <string key="de">Wenn er allein ist</string>
-          </map>
-          <boolean key="correct">false</boolean>
-        </map>
       </array>
       <array key="front">
+        <map>
+          <string key="fen">8/8/8/1kr5/8/8/8/B1K5 w - - 0 1</string>
+          <string key="kind">teaching</string>
+          <string key="orientation">white</string>
+          <boolean key="coordinates">false</boolean>
+          <number key="cutout">5</number>
+          <string key="rule">Schlagen oder blockieren</string>
+          <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="role">focus</string>
+              <string key="shape">square</string>
+              <string key="from">a1</string>
+            </map>
+          </array>
+        </map>
       </array>
       <array key="back">
+        <map>
+          <string key="fen">8/8/8/1kr5/8/2B5/8/2K5 b - - 1 1</string>
+          <string key="kind">teaching</string>
+          <string key="orientation">white</string>
+          <boolean key="coordinates">false</boolean>
+          <number key="cutout">5</number>
+          <string key="rule">Schlagen oder blockieren</string>
+          <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="role">focus</string>
+              <string key="shape">square</string>
+              <string key="from">a1</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="from">a1</string>
+              <string key="to">c3</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">correct</string>
+              <string key="shape">square</string>
+              <string key="from">c3</string>
+            </map>
+          </array>
+        </map>
       </array>
-      <string key="source">https://handbook.fide.com/chapter/E012023</string>
+      <string key="source">ChessClue · M04 · Stell dich dazwischen</string>
+      <string key="asOf"></string>
+      <string key="move"></string>
+      <array key="checks">
+      </array>
+      <boolean key="approved">false</boolean>
+      <boolean key="mapped">true</boolean>
+    </map>
+    <map>
+      <string key="id">M04-mini-011</string>
+      <string key="kind">diagram</string>
+      <string key="module">M04</string>
+      <string key="objective">Schlagen oder blockieren</string>
+      <string key="prerequisites"></string>
+      <number key="difficulty">2</number>
+      <string key="stage">P3</string>
+      <array key="editions">
+        <map>
+          <string key="deck">mini-04</string>
+          <number key="level">2</number>
+          <number key="points">1</number>
+          <number key="order">13</number>
+        </map>
+      </array>
+      <map key="question">
+        <string key="de">Der Springer gibt Schach. Hilft es wieder, den Läufer dazwischenzustellen?</string>
+      </map>
+      <map key="answer">
+        <string key="de">[correct|Nein], der Springer springt darüber.</string>
+      </map>
+      <map key="explanation">
+        <string key="de">Hier hilft ein Schritt nach links. Denk an die drei Ideen. Fliehen, schlagen, blockieren.</string>
+      </map>
+      <array key="hints">
+        <map>
+          <string key="de">Denk an die Hürden auf dem Reitplatz.</string>
+        </map>
+      </array>
+      <number key="visible">1</number>
+      <array key="options">
+      </array>
+      <array key="front">
+        <map>
+          <string key="fen">8/8/8/k7/8/1n6/8/B1K5 w - - 0 1</string>
+          <string key="kind">teaching</string>
+          <string key="orientation">white</string>
+          <boolean key="coordinates">false</boolean>
+          <number key="cutout">5</number>
+          <string key="rule">Schlagen oder blockieren</string>
+          <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="role">focus</string>
+              <string key="shape">bent</string>
+              <string key="from">b3</string>
+              <string key="to">c1</string>
+            </map>
+          </array>
+        </map>
+      </array>
+      <array key="back">
+        <map>
+          <string key="fen">8/8/8/k7/8/1n6/8/BK6 b - - 1 1</string>
+          <string key="kind">teaching</string>
+          <string key="orientation">white</string>
+          <boolean key="coordinates">false</boolean>
+          <number key="cutout">5</number>
+          <string key="rule">Schlagen oder blockieren</string>
+          <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="role">focus</string>
+              <string key="shape">square</string>
+              <string key="from">c1</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="from">c1</string>
+              <string key="to">b1</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">correct</string>
+              <string key="shape">square</string>
+              <string key="from">b1</string>
+            </map>
+          </array>
+        </map>
+      </array>
+      <string key="source">ChessClue · M04 · Vergleiche</string>
       <string key="asOf"></string>
       <string key="move"></string>
       <array key="checks">
@@ -14878,21 +14857,21 @@ Jetzt kann das Fest beginnen!</string>
           <string key="deck">mini-04</string>
           <number key="level">2</number>
           <number key="points">4</number>
-          <number key="order">15</number>
+          <number key="order">14</number>
         </map>
       </array>
       <map key="question">
-        <string key="de">Schwarz ist am Zug. Wer schützt die Dame auf g7?</string>
+        <string key="de">Die Dame gibt Schach. Wer bewacht sie?</string>
       </map>
       <map key="answer">
-        <string key="de">Der [correct|weiße König] schützt sie.</string>
+        <string key="de">Der [correct|weiße König] deckt die Dame.</string>
       </map>
       <map key="explanation">
-        <string key="de">Der König auf f6 bewacht g7. Schwarz darf die Dame deshalb nicht schlagen.</string>
+        <string key="de">Er steht schräg neben ihr. Darum darf der schwarze König die Dame nicht schlagen.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Schau auf die Nachbarfelder der Dame.</string>
+          <string key="de">Schwarz ist am Zug. Schau, welche weiße Figur das Feld der Dame erreichen kann.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -14939,7 +14918,7 @@ Jetzt kann das Fest beginnen!</string>
           </array>
         </map>
       </array>
-      <string key="source">ChessClue · M04 · Schau</string>
+      <string key="source">ChessClue · M04 · Detektiv</string>
       <string key="asOf"></string>
       <string key="move"></string>
       <array key="checks">
@@ -14948,55 +14927,41 @@ Jetzt kann das Fest beginnen!</string>
       <boolean key="mapped">true</boolean>
     </map>
     <map>
-      <string key="id">M04-mini-015</string>
+      <string key="id">M04-mini-013</string>
       <string key="kind">diagram</string>
       <string key="module">M04</string>
       <string key="objective">Schachmatt</string>
       <string key="prerequisites"></string>
       <number key="difficulty">2</number>
-      <string key="stage">P2</string>
+      <string key="stage">P1</string>
       <array key="editions">
         <map>
           <string key="deck">mini-04</string>
           <number key="level">2</number>
-          <number key="points">5</number>
-          <number key="order">16</number>
+          <number key="points">2</number>
+          <number key="order">15</number>
         </map>
       </array>
       <map key="question">
-        <string key="de">„Matt!“, ruft Weiß. Zeig mit Schwarz, wieso das zu früh ist.</string>
+        <string key="de">Ist der schwarze König gefangen? Prüfe die drei gelben Felder.</string>
       </map>
       <map key="answer">
-        <string key="de">Der König entkommt etwa nach [correct|h7].</string>
+        <string key="de">Er ist [correct|schachmatt], kurz matt.</string>
       </map>
       <map key="explanation">
-        <string key="de">Der König kann nach h7 oder g7 ausweichen. Schach allein reicht nicht.</string>
+        <string key="de">Die Dame sperrt beide freien Felder. Sie ist gedeckt. Dazwischen passt niemand. Weiß gewinnt.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Im Schach kannst du fliehen, schlagen oder blockieren. Hilft nichts davon, bist du matt.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
         <map>
-          <string key="fen">R6k/8/8/8/8/8/8/K7 b - - 0 1</string>
-          <string key="kind">teaching</string>
-          <string key="orientation">white</string>
-          <boolean key="coordinates">true</boolean>
-          <string key="rule">Schachmatt</string>
-          <array key="marks">
-            <map>
-              <number key="stage">0</number>
-              <string key="role">focus</string>
-              <string key="shape">square</string>
-              <string key="from">h8</string>
-            </map>
-          </array>
-        </map>
-      </array>
-      <array key="back">
-        <map>
-          <string key="fen">R7/7k/8/8/8/8/8/K7 w - - 0 1</string>
+          <string key="fen">7k/6Q1/5K2/8/8/8/8/8 b - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
@@ -15010,71 +14975,21 @@ Jetzt kann das Fest beginnen!</string>
             </map>
             <map>
               <number key="stage">0</number>
-              <string key="role">solution</string>
-              <string key="shape">arrow</string>
-              <string key="from">h8</string>
-              <string key="to">h7</string>
+              <string key="role">candidate</string>
+              <string key="shape">square</string>
+              <string key="from">g8</string>
             </map>
             <map>
               <number key="stage">0</number>
-              <string key="role">correct</string>
+              <string key="role">candidate</string>
               <string key="shape">square</string>
               <string key="from">h7</string>
             </map>
-          </array>
-        </map>
-      </array>
-      <string key="source">ChessClue · M04 · Entscheide</string>
-      <string key="asOf"></string>
-      <string key="move"></string>
-      <array key="checks">
-      </array>
-      <boolean key="approved">false</boolean>
-      <boolean key="mapped">true</boolean>
-    </map>
-    <map>
-      <string key="id">M04-mini-016</string>
-      <string key="kind">diagram</string>
-      <string key="module">M04</string>
-      <string key="objective">Schachmatt</string>
-      <string key="prerequisites"></string>
-      <number key="difficulty">2</number>
-      <string key="stage">P2</string>
-      <array key="editions">
-        <map>
-          <string key="deck">mini-04</string>
-          <number key="level">2</number>
-          <number key="points">1</number>
-          <number key="order">17</number>
-        </map>
-      </array>
-      <map key="question">
-        <string key="de">Schwarz ist dran. Warum hilft keines der drei Nachbarfelder?</string>
-      </map>
-      <map key="answer">
-        <string key="de">Der König ist [correct|matt].</string>
-      </map>
-      <map key="explanation">
-        <string key="de">Die Dame gibt Schach und sperrt g8 und h7. Der weiße König deckt sie auf g7.</string>
-      </map>
-      <array key="hints">
-      </array>
-      <number key="visible">0</number>
-      <array key="options">
-      </array>
-      <array key="front">
-        <map>
-          <string key="fen">7k/6Q1/5K2/8/8/8/8/8 b - - 0 1</string>
-          <string key="kind">teaching</string>
-          <string key="orientation">white</string>
-          <boolean key="coordinates">true</boolean>
-          <string key="rule">Schachmatt</string>
-          <array key="marks">
             <map>
               <number key="stage">0</number>
-              <string key="role">focus</string>
+              <string key="role">candidate</string>
               <string key="shape">square</string>
-              <string key="from">h8</string>
+              <string key="from">g7</string>
             </map>
           </array>
         </map>
@@ -15085,7 +15000,7 @@ Jetzt kann das Fest beginnen!</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
-          <string key="rule">Schachmatt</string>
+          <string key="rule">Eine Partie spielen</string>
           <array key="marks">
             <map>
               <number key="stage">0</number>
@@ -15129,7 +15044,193 @@ Jetzt kann das Fest beginnen!</string>
           </array>
         </map>
       </array>
-      <string key="source">ChessClue · M04 · Mach vor</string>
+      <string key="source">ChessClue · M04 · Lege</string>
+      <string key="asOf"></string>
+      <string key="move"></string>
+      <array key="checks">
+      </array>
+      <boolean key="approved">false</boolean>
+      <boolean key="mapped">true</boolean>
+    </map>
+    <map>
+      <string key="id">M04-mini-015</string>
+      <string key="kind">diagram</string>
+      <string key="module">M04</string>
+      <string key="objective">Schachmatt</string>
+      <string key="prerequisites"></string>
+      <number key="difficulty">2</number>
+      <string key="stage">P3</string>
+      <array key="editions">
+        <map>
+          <string key="deck">mini-04</string>
+          <number key="level">2</number>
+          <number key="points">5</number>
+          <number key="order">16</number>
+        </map>
+      </array>
+      <map key="question">
+        <string key="de">Der weiße König ist weiter weg. Clue ruft immer noch „Matt!“. Wie rettest du Schwarz?</string>
+      </map>
+      <map key="answer">
+        <string key="de">Der König [correct|schlägt die Dame].</string>
+      </map>
+      <map key="explanation">
+        <string key="de">Der weiße König ist zu weit weg von g7. Ein einziger Ausweg genügt.</string>
+      </map>
+      <array key="hints">
+        <map>
+          <string key="de">Prüfe, wer die Dame jetzt noch deckt.</string>
+        </map>
+      </array>
+      <number key="visible">1</number>
+      <array key="options">
+      </array>
+      <array key="front">
+        <map>
+          <string key="fen">7k/6Q1/4K3/8/8/8/8/8 b - - 0 1</string>
+          <string key="kind">teaching</string>
+          <string key="orientation">white</string>
+          <boolean key="coordinates">true</boolean>
+          <string key="rule">Schachmatt</string>
+          <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="role">focus</string>
+              <string key="shape">square</string>
+              <string key="from">h8</string>
+            </map>
+          </array>
+        </map>
+      </array>
+      <array key="back">
+        <map>
+          <string key="fen">8/6k1/4K3/8/8/8/8/8 w - - 0 2</string>
+          <string key="kind">teaching</string>
+          <string key="orientation">white</string>
+          <boolean key="coordinates">true</boolean>
+          <string key="rule">Schachmatt</string>
+          <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="role">focus</string>
+              <string key="shape">square</string>
+              <string key="from">h8</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="from">h8</string>
+              <string key="to">g7</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">correct</string>
+              <string key="shape">square</string>
+              <string key="from">g7</string>
+            </map>
+          </array>
+        </map>
+      </array>
+      <string key="source">ChessClue · M04 · Was hat sich verändert?</string>
+      <string key="asOf"></string>
+      <string key="move"></string>
+      <array key="checks">
+      </array>
+      <boolean key="approved">false</boolean>
+      <boolean key="mapped">true</boolean>
+    </map>
+    <map>
+      <string key="id">M04-mini-016</string>
+      <string key="kind">diagram</string>
+      <string key="module">M04</string>
+      <string key="objective">Schachmatt</string>
+      <string key="prerequisites"></string>
+      <number key="difficulty">2</number>
+      <string key="stage">P4</string>
+      <array key="editions">
+        <map>
+          <string key="deck">mini-04</string>
+          <number key="level">2</number>
+          <number key="points">1</number>
+          <number key="order">17</number>
+        </map>
+      </array>
+      <map key="question">
+        <string key="de">Schwarz ist am Zug. Hat der König noch einen Ausweg oder ist er matt?</string>
+      </map>
+      <map key="answer">
+        <string key="de">Der König ist [correct|matt].</string>
+      </map>
+      <map key="explanation">
+        <string key="de">Der obere Turm gibt Schach. Der andere versperrt den Weg nach unten. Beide sind zu weit weg zum Schlagen.</string>
+      </map>
+      <array key="hints">
+      </array>
+      <number key="visible">0</number>
+      <array key="options">
+      </array>
+      <array key="front">
+        <map>
+          <string key="fen">R6k/1R6/8/8/8/8/8/K7 b - - 0 1</string>
+          <string key="kind">teaching</string>
+          <string key="orientation">white</string>
+          <boolean key="coordinates">true</boolean>
+          <string key="rule">Schachmatt</string>
+          <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="role">focus</string>
+              <string key="shape">square</string>
+              <string key="from">h8</string>
+            </map>
+          </array>
+        </map>
+      </array>
+      <array key="back">
+        <map>
+          <string key="fen">R6k/1R6/8/8/8/8/8/K7 b - - 0 1</string>
+          <string key="kind">teaching</string>
+          <string key="orientation">white</string>
+          <boolean key="coordinates">true</boolean>
+          <string key="rule">Schachmatt</string>
+          <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="from">a8</string>
+              <string key="to">h8</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="from">b7</string>
+              <string key="to">h7</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">incorrect</string>
+              <string key="shape">square</string>
+              <string key="from">g8</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">incorrect</string>
+              <string key="shape">square</string>
+              <string key="from">g7</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">incorrect</string>
+              <string key="shape">square</string>
+              <string key="from">h7</string>
+            </map>
+          </array>
+        </map>
+      </array>
+      <string key="source">ChessClue · M04 · Rätsel</string>
       <string key="asOf"></string>
       <string key="move"></string>
       <array key="checks">
@@ -15144,7 +15245,7 @@ Jetzt kann das Fest beginnen!</string>
       <string key="objective">Patt und Remis</string>
       <string key="prerequisites"></string>
       <number key="difficulty">2</number>
-      <string key="stage">P2</string>
+      <string key="stage">P1</string>
       <array key="editions">
         <map>
           <string key="deck">mini-04</string>
@@ -15154,17 +15255,17 @@ Jetzt kann das Fest beginnen!</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Schwarz kann nicht ziehen. Gibt die Dame auf f7 auch Schach?</string>
+        <string key="de">Schwarz ist dran, hat aber keinen Zug. Gibt die Dame Schach?</string>
       </map>
       <map key="answer">
-        <string key="de">Das Feld h8 ist [correct|sicher].</string>
+        <string key="de">[correct|Nein], der König steht sicher.</string>
       </map>
       <map key="explanation">
-        <string key="de">Die Dame sperrt g8, g7 und h7. Der König auf h8 steht aber nicht im Schach. Ohne erlaubten Zug ist das Patt.</string>
+        <string key="de">Er kann trotzdem nicht ziehen. Kein Zug und kein Schach? Das heißt Patt.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Prüfe Reihe, Linie und Diagonalen der Dame.</string>
+          <string key="de">Schau von der Dame aus gerade und schräg. Liegt der König auf einem ihrer Wege?</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -15218,7 +15319,7 @@ Jetzt kann das Fest beginnen!</string>
           </array>
         </map>
       </array>
-      <string key="source">ChessClue · M04 · Schau</string>
+      <string key="source">ChessClue · M04 · Spur</string>
       <string key="asOf"></string>
       <string key="move"></string>
       <array key="checks">
@@ -15243,17 +15344,17 @@ Jetzt kann das Fest beginnen!</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Schwarz ist am Zug. Wie heißt es, wenn kein Zug möglich ist und der König sicher steht?</string>
+        <string key="de">Schwarz ist am Zug. Zeig, warum der König bei diesem Patt nicht wegkommt.</string>
       </map>
       <map key="answer">
-        <string key="de">Das ist [correct|Patt].</string>
+        <string key="de">Sie bewacht [correct|alle drei Nachbarfelder].</string>
       </map>
       <map key="explanation">
-        <string key="de">Niemand gewinnt. Die Partie ist unentschieden. Beim Schach heißt das remis.</string>
+        <string key="de">Der König selbst steht sicher. Beim Patt gewinnt niemand. Unentschieden heißt auch remis.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Beim Matt wäre der König angegriffen. Hier steht er sicher.</string>
+          <string key="de">Lege auf jedes Feld neben dem König ein Plättchen. Welche Felder bewacht die Dame?</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -15311,7 +15412,7 @@ Jetzt kann das Fest beginnen!</string>
           </array>
         </map>
       </array>
-      <string key="source">ChessClue · M04 · Entscheide</string>
+      <string key="source">ChessClue · M04 · Lege</string>
       <string key="asOf"></string>
       <string key="move"></string>
       <array key="checks">
@@ -15326,7 +15427,7 @@ Jetzt kann das Fest beginnen!</string>
       <string key="objective">Patt und Remis</string>
       <string key="prerequisites"></string>
       <number key="difficulty">2</number>
-      <string key="stage">P2</string>
+      <string key="stage">P3</string>
       <array key="editions">
         <map>
           <string key="deck">mini-04</string>
@@ -15336,13 +15437,13 @@ Jetzt kann das Fest beginnen!</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Schwarz zieht. Auf welchem Brett endet die Partie remis durch Patt?</string>
+        <string key="de">Schwarz ist am Zug. Auf welchem Brett ist es Patt?</string>
       </map>
       <map key="answer">
-        <string key="de">Patt siehst du auf Brett [candidate|B].</string>
+        <string key="de">Auf Brett [candidate|B] ist es Patt.</string>
       </map>
       <map key="explanation">
-        <string key="de">Auf A gibt die Dame Schach und setzt matt. Auf B sperrt sie nur die Auswege.</string>
+        <string key="de">Auf A greift die Dame den König an. Das ist matt. Auf B sperrt sie nur die Auswege.</string>
       </map>
       <array key="hints">
       </array>
@@ -15393,7 +15494,14 @@ Jetzt kann das Fest beginnen!</string>
           <array key="marks">
             <map>
               <number key="stage">0</number>
-              <string key="role">focus</string>
+              <string key="role">threat</string>
+              <string key="shape">arrow</string>
+              <string key="from">g7</string>
+              <string key="to">h8</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">incorrect</string>
               <string key="shape">square</string>
               <string key="from">h8</string>
             </map>
@@ -15407,6 +15515,24 @@ Jetzt kann das Fest beginnen!</string>
           <boolean key="coordinates">false</boolean>
           <string key="rule">Patt und Remis</string>
           <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="role">incorrect</string>
+              <string key="shape">square</string>
+              <string key="from">g8</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">incorrect</string>
+              <string key="shape">square</string>
+              <string key="from">g7</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">incorrect</string>
+              <string key="shape">square</string>
+              <string key="from">h7</string>
+            </map>
             <map>
               <number key="stage">0</number>
               <string key="role">correct</string>
@@ -15432,7 +15558,7 @@ Jetzt kann das Fest beginnen!</string>
       <string key="objective">Patt und Remis</string>
       <string key="prerequisites"></string>
       <number key="difficulty">2</number>
-      <string key="stage">P2</string>
+      <string key="stage">P3</string>
       <array key="editions">
         <map>
           <string key="deck">mini-04</string>
@@ -15442,17 +15568,17 @@ Jetzt kann das Fest beginnen!</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Nur die Könige sind übrig. Wie endet die Partie?</string>
+        <string key="de">Nur die beiden Könige sind übrig. Wer gewinnt?</string>
       </map>
       <map key="answer">
-        <string key="de">C · Sie endet [correct|remis].</string>
+        <string key="de">C · Die Partie endet [correct|remis].</string>
       </map>
       <map key="explanation">
-        <string key="de">Kein König kann allein mattsetzen. Die Partie ist sofort vorbei.</string>
+        <string key="de">Keine Seite kann mehr gewinnen. Die Partie ist sofort vorbei.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Überlege, ob ein König allein mattsetzen kann.</string>
+          <string key="de">Mit dem König allein kannst du niemanden mattsetzen.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -15460,21 +15586,21 @@ Jetzt kann das Fest beginnen!</string>
         <map>
           <string key="id">A</string>
           <map key="text">
-            <string key="de">Weiß gewinnt</string>
+            <string key="de">Weiß</string>
           </map>
           <boolean key="correct">false</boolean>
         </map>
         <map>
           <string key="id">B</string>
           <map key="text">
-            <string key="de">Schwarz gewinnt</string>
+            <string key="de">Schwarz</string>
           </map>
           <boolean key="correct">false</boolean>
         </map>
         <map>
           <string key="id">C</string>
           <map key="text">
-            <string key="de">Unentschieden</string>
+            <string key="de">Niemand</string>
           </map>
           <boolean key="correct">true</boolean>
         </map>
@@ -15498,7 +15624,7 @@ Jetzt kann das Fest beginnen!</string>
       <string key="objective">Kleine Rochade</string>
       <string key="prerequisites"></string>
       <number key="difficulty">2</number>
-      <string key="stage">P2</string>
+      <string key="stage">P1</string>
       <array key="editions">
         <map>
           <string key="deck">mini-04</string>
@@ -15508,17 +15634,17 @@ Jetzt kann das Fest beginnen!</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Bei der Rochade ziehen König und Turm zusammen. Zeige die kurze Rochade mit Weiß.</string>
+        <string key="de">Ins Turmzimmer! Wo landet der König bei der kurzen Rochade?</string>
       </map>
       <map key="answer">
-        <string key="de">Sie landen auf [correct|g1 und f1].</string>
+        <string key="de">Er landet auf [correct|g1].</string>
       </map>
       <map key="explanation">
-        <string key="de">Der König steht auf g1, der Turm auf f1. Zusammen ist das ein Zug. Das nennt man kurz rochieren.</string>
+        <string key="de">Der Turm kommt direkt links daneben auf f1. Zusammen ist das ein Zug. Das heißt rochieren.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Der König geht zwei Felder zum näheren Turm. Der Turm springt direkt auf die andere Seite des Königs.</string>
+          <string key="de">Bei der Rochade ziehen König und Turm zusammen. Folge dem Pfeil zwei Felder zum Turm.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -15536,20 +15662,21 @@ Jetzt kann das Fest beginnen!</string>
               <number key="stage">0</number>
               <string key="role">focus</string>
               <string key="shape">square</string>
-              <string key="from">e1</string>
+              <string key="from">g1</string>
             </map>
             <map>
               <number key="stage">0</number>
               <string key="role">focus</string>
-              <string key="shape">square</string>
-              <string key="from">h1</string>
+              <string key="shape">arrow</string>
+              <string key="from">e1</string>
+              <string key="to">g1</string>
             </map>
           </array>
         </map>
       </array>
       <array key="back">
         <map>
-          <string key="fen">4k3/8/8/8/8/8/8/5RK1 b - - 0 1</string>
+          <string key="fen">4k3/8/8/8/8/8/8/5RK1 b - - 1 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
@@ -15570,7 +15697,7 @@ Jetzt kann das Fest beginnen!</string>
           </array>
         </map>
       </array>
-      <string key="source">ChessClue · M04 · Mach vor</string>
+      <string key="source">ChessClue · M04 · Spur</string>
       <string key="asOf"></string>
       <string key="move"></string>
       <array key="checks">
@@ -15595,17 +15722,17 @@ Jetzt kann das Fest beginnen!</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Was steht der kurzen Rochade noch im Weg?</string>
+        <string key="de">Clue will kurz rochieren. Wer steht im Weg?</string>
       </map>
       <map key="answer">
-        <string key="de">Der [correct|Läufer auf f1] muss weg.</string>
+        <string key="de">Der [correct|Läufer auf f1] steht im Weg.</string>
       </map>
       <map key="explanation">
-        <string key="de">Zwischen König und Turm muss der Weg frei sein.</string>
+        <string key="de">Zwischen den beiden muss alles frei sein. Rochieren geht erst, wenn der Läufer Platz macht.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Zwischen Turm und König müssen alle Felder frei sein.</string>
+          <string key="de">Zwischen König und Turm müssen alle Felder frei sein.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -15676,17 +15803,17 @@ Jetzt kann das Fest beginnen!</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Der König war auf f1 und ist wieder zurück. Was gilt jetzt?</string>
+        <string key="de">Der König ist weggezogen und wieder zurück. Darf er noch rochieren?</string>
       </map>
       <map key="answer">
-        <string key="de">B · Die Rochade ist [correct|verboten].</string>
+        <string key="de">B · Er darf [correct|nicht mehr rochieren].</string>
       </map>
       <map key="explanation">
-        <string key="de">Sobald der König einmal gezogen hat, darf er nicht mehr rochieren. Auch zurück auf e1 bleibt das so.</string>
+        <string key="de">Auch wenn er zum Startfeld zurückkehrt, hat der König schon gezogen.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Der König und der Turm, der mitmacht, dürfen noch nie gezogen haben.</string>
+          <string key="de">Dein König und der Turm, mit dem du rochierst, dürfen noch nie gezogen haben.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -15694,21 +15821,21 @@ Jetzt kann das Fest beginnen!</string>
         <map>
           <string key="id">A</string>
           <map key="text">
-            <string key="de">Nur kurz rochieren</string>
+            <string key="de">Ja, er ist ja zurück</string>
           </map>
           <boolean key="correct">false</boolean>
         </map>
         <map>
           <string key="id">B</string>
           <map key="text">
-            <string key="de">Gar nicht rochieren</string>
+            <string key="de">Nein, er hat schon gezogen</string>
           </map>
           <boolean key="correct">true</boolean>
         </map>
         <map>
           <string key="id">C</string>
           <map key="text">
-            <string key="de">Mit beiden Türmen rochieren</string>
+            <string key="de">Ja, aber nur mit dem nahen Turm</string>
           </map>
           <boolean key="correct">false</boolean>
         </map>
@@ -15742,17 +15869,17 @@ Jetzt kann das Fest beginnen!</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Weiß steht im Schach. Kann die kurze Rochade helfen?</string>
+        <string key="de">Der Turm gibt Schach. Kann der König mit der Rochade fliehen?</string>
       </map>
       <map key="answer">
-        <string key="de">Die Rochade ist [correct|verboten].</string>
+        <string key="de">[correct|Nein], im Schach geht das nicht.</string>
       </map>
       <map key="explanation">
-        <string key="de">Der Turm greift schon das Startfeld des Königs an.</string>
+        <string key="de">Ein Schritt nach links auf d1 rettet den König.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Für die Rochade müssen Start, Weg und Ziel des Königs sicher sein.</string>
+          <string key="de">Schon vor der Rochade muss der König sicher stehen.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -15760,7 +15887,7 @@ Jetzt kann das Fest beginnen!</string>
       </array>
       <array key="front">
         <map>
-          <string key="fen">k3r3/8/8/8/8/8/8/4K2R w - - 0 1</string>
+          <string key="fen">k3r3/8/8/8/8/8/8/4K2R w K - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
@@ -15777,7 +15904,7 @@ Jetzt kann das Fest beginnen!</string>
       </array>
       <array key="back">
         <map>
-          <string key="fen">k3r3/8/8/8/8/8/8/4K2R w - - 0 1</string>
+          <string key="fen">k3r3/8/8/8/8/8/8/3K3R b - - 1 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
@@ -15785,7 +15912,7 @@ Jetzt kann das Fest beginnen!</string>
           <array key="marks">
             <map>
               <number key="stage">0</number>
-              <string key="role">solution</string>
+              <string key="role">threat</string>
               <string key="shape">arrow</string>
               <string key="from">e8</string>
               <string key="to">e1</string>
@@ -15796,10 +15923,23 @@ Jetzt kann das Fest beginnen!</string>
               <string key="shape">square</string>
               <string key="from">e1</string>
             </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="from">e1</string>
+              <string key="to">d1</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">correct</string>
+              <string key="shape">square</string>
+              <string key="from">d1</string>
+            </map>
           </array>
         </map>
       </array>
-      <string key="source">ChessClue · M04 · Zeige</string>
+      <string key="source">ChessClue · M04 · Fehlerjagd</string>
       <string key="asOf"></string>
       <string key="move"></string>
       <array key="checks">
@@ -15856,7 +15996,7 @@ Jetzt kann das Fest beginnen!</string>
       <string key="objective">Große Rochade</string>
       <string key="prerequisites"></string>
       <number key="difficulty">2</number>
-      <string key="stage">P2</string>
+      <string key="stage">P1</string>
       <array key="editions">
         <map>
           <string key="deck">mini-04</string>
@@ -15866,17 +16006,17 @@ Jetzt kann das Fest beginnen!</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Bei der langen Rochade spielt der weiter entfernte Turm mit. Zeige den Zug für Weiß.</string>
+        <string key="de">Diesmal wartet der Turm links. Zeig den Weg des Königs.</string>
       </map>
       <map key="answer">
-        <string key="de">Der König zieht nach [correct|c1].</string>
+        <string key="de">Er geht [correct|zwei Felder nach links].</string>
       </map>
       <map key="explanation">
-        <string key="de">Der Turm von a1 landet direkt neben dem König auf d1.</string>
+        <string key="de">Dann kommt der Turm auf die andere Seite, direkt rechts neben den König.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Beide haben noch nie gezogen. Der König geht zwei Felder zum Turm. Der Turm springt über ihn.</string>
+          <string key="de">Das ist die lange Rochade. Auch zum weiter entfernten Turm geht der König zwei Felder.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -15884,33 +16024,36 @@ Jetzt kann das Fest beginnen!</string>
       </array>
       <array key="front">
         <map>
-          <string key="fen">4k3/8/8/8/8/8/8/R3K3 w Q - 0 1</string>
+          <string key="fen">8/8/8/4k3/8/8/8/R3K3 w Q - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
-          <boolean key="coordinates">true</boolean>
+          <boolean key="coordinates">false</boolean>
+          <number key="cutout">5</number>
           <string key="rule">Große Rochade</string>
           <array key="marks">
             <map>
               <number key="stage">0</number>
               <string key="role">focus</string>
               <string key="shape">square</string>
-              <string key="from">e1</string>
+              <string key="from">c1</string>
             </map>
             <map>
               <number key="stage">0</number>
               <string key="role">focus</string>
-              <string key="shape">square</string>
-              <string key="from">a1</string>
+              <string key="shape">arrow</string>
+              <string key="from">e1</string>
+              <string key="to">c1</string>
             </map>
           </array>
         </map>
       </array>
       <array key="back">
         <map>
-          <string key="fen">4k3/8/8/8/8/8/8/2KR4 b - - 0 1</string>
+          <string key="fen">8/8/8/4k3/8/8/8/2KR4 b - - 1 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
-          <boolean key="coordinates">true</boolean>
+          <boolean key="coordinates">false</boolean>
+          <number key="cutout">5</number>
           <string key="rule">Große Rochade</string>
           <array key="marks">
             <map>
@@ -15953,17 +16096,20 @@ Jetzt kann das Fest beginnen!</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Über welches Feld geht der König bei der langen Rochade?</string>
+        <string key="de">Spiel die lange Rochade. Auf welches Feld kommt der Turm?</string>
       </map>
       <map key="answer">
-        <string key="de">Er überquert [correct|d1].</string>
+        <string key="de">Der Turm steht auf [correct|d1].</string>
       </map>
       <map key="explanation">
-        <string key="de">Er startet auf e1 und landet auf c1.</string>
+        <string key="de">Zieh den König von e1 über d1 nach c1. Stell dann den Turm von a1 auf d1.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Zeig zuerst die zwei Schritte des Königs. Auf das Feld dazwischen kommt der Turm.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
@@ -15991,7 +16137,7 @@ Jetzt kann das Fest beginnen!</string>
       </array>
       <array key="back">
         <map>
-          <string key="fen">4k3/8/8/8/8/8/8/2KR4 b - - 0 1</string>
+          <string key="fen">4k3/8/8/8/8/8/8/2KR4 b - - 1 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
@@ -16009,10 +16155,16 @@ Jetzt kann das Fest beginnen!</string>
               <string key="shape">square</string>
               <string key="from">d1</string>
             </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">correct</string>
+              <string key="shape">square</string>
+              <string key="from">c1</string>
+            </map>
           </array>
         </map>
       </array>
-      <string key="source">ChessClue · M04 · Zeige</string>
+      <string key="source">ChessClue · M04 · Mach vor</string>
       <string key="asOf"></string>
       <string key="move"></string>
       <array key="checks">
@@ -16037,17 +16189,20 @@ Jetzt kann das Fest beginnen!</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Weiß hat noch nie König oder Turm gezogen. Was verhindert die lange Rochade?</string>
+        <string key="de">König und Turm haben noch nie gezogen. Was stört die lange Rochade?</string>
       </map>
       <map key="answer">
-        <string key="de">Der Angriff auf [correct|d1] stört.</string>
+        <string key="de">Der Turm bewacht [correct|d1].</string>
       </map>
       <map key="explanation">
-        <string key="de">Der König darf kein angegriffenes Feld überqueren.</string>
+        <string key="de">Genau über dieses Feld müsste der König gehen. Hier kann er stattdessen einen Schritt nach rechts gehen.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Der König darf kein angegriffenes Feld überqueren. Verfolge den schwarzen Turm nach unten.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
@@ -16075,7 +16230,7 @@ Jetzt kann das Fest beginnen!</string>
       </array>
       <array key="back">
         <map>
-          <string key="fen">3r3k/8/8/8/8/8/8/R3K3 w - - 0 1</string>
+          <string key="fen">3r3k/8/8/8/8/8/8/R4K2 b - - 1 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
@@ -16083,7 +16238,7 @@ Jetzt kann das Fest beginnen!</string>
           <array key="marks">
             <map>
               <number key="stage">0</number>
-              <string key="role">solution</string>
+              <string key="role">threat</string>
               <string key="shape">arrow</string>
               <string key="from">d8</string>
               <string key="to">d1</string>
@@ -16094,10 +16249,23 @@ Jetzt kann das Fest beginnen!</string>
               <string key="shape">square</string>
               <string key="from">d1</string>
             </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="from">e1</string>
+              <string key="to">f1</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">correct</string>
+              <string key="shape">square</string>
+              <string key="from">f1</string>
+            </map>
           </array>
         </map>
       </array>
-      <string key="source">ChessClue · M04 · Fehlerjagd</string>
+      <string key="source">ChessClue · M04 · Spur</string>
       <string key="asOf"></string>
       <string key="move"></string>
       <array key="checks">
@@ -16112,7 +16280,7 @@ Jetzt kann das Fest beginnen!</string>
       <string key="objective">Große Rochade</string>
       <string key="prerequisites"></string>
       <number key="difficulty">2</number>
-      <string key="stage">P2</string>
+      <string key="stage">P3</string>
       <array key="editions">
         <map>
           <string key="deck">mini-04</string>
@@ -16122,25 +16290,28 @@ Jetzt kann das Fest beginnen!</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">König und Turm haben noch nie gezogen. Verhindert der Angriff auf b1 die Rochade?</string>
+        <string key="de">Auf welchem Brett darf Weiß lang rochieren?</string>
       </map>
       <map key="answer">
-        <string key="de">Weiß darf [correct|lang rochieren].</string>
+        <string key="de">Auf Brett [candidate|B] klappt es.</string>
       </map>
       <map key="explanation">
-        <string key="de">Der König nutzt nur e1, d1 und c1. Ein Angriff allein auf b1 stört ihn nicht.</string>
+        <string key="de">Auf A ist das Ziel des Königs bedroht. Auf B greift der Turm nur das Feld daneben an.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Beide weißen Figuren haben noch nie gezogen. Für den König müssen Start, Weg und Ziel sicher sein.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
         <map>
-          <string key="fen">1r5k/8/8/8/8/8/8/R3K3 w Q - 0 1</string>
+          <string key="fen">2r4k/8/8/8/8/8/8/R3K3 w Q - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
-          <boolean key="coordinates">true</boolean>
+          <boolean key="coordinates">false</boolean>
           <string key="rule">Große Rochade</string>
           <array key="marks">
             <map>
@@ -16149,26 +16320,60 @@ Jetzt kann das Fest beginnen!</string>
               <string key="shape">square</string>
               <string key="from">e1</string>
             </map>
-            <map>
-              <number key="stage">0</number>
-              <string key="role">focus</string>
-              <string key="shape">square</string>
-              <string key="from">a1</string>
-            </map>
           </array>
+          <string key="label">A</string>
         </map>
-      </array>
-      <array key="back">
         <map>
-          <string key="fen">1r5k/8/8/8/8/8/8/2KR4 b - - 0 1</string>
+          <string key="fen">1r5k/8/8/8/8/8/8/R3K3 w Q - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
-          <boolean key="coordinates">true</boolean>
+          <boolean key="coordinates">false</boolean>
           <string key="rule">Große Rochade</string>
           <array key="marks">
             <map>
               <number key="stage">0</number>
-              <string key="role">solution</string>
+              <string key="role">focus</string>
+              <string key="shape">square</string>
+              <string key="from">e1</string>
+            </map>
+          </array>
+          <string key="label">B</string>
+        </map>
+      </array>
+      <array key="back">
+        <map>
+          <string key="fen">2r4k/8/8/8/8/8/8/R3K3 w Q - 0 1</string>
+          <string key="kind">teaching</string>
+          <string key="orientation">white</string>
+          <boolean key="coordinates">false</boolean>
+          <string key="rule">Große Rochade</string>
+          <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="role">threat</string>
+              <string key="shape">arrow</string>
+              <string key="from">c8</string>
+              <string key="to">c1</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">incorrect</string>
+              <string key="shape">square</string>
+              <string key="from">c1</string>
+            </map>
+          </array>
+          <string key="label">A</string>
+        </map>
+        <map>
+          <string key="fen">1r5k/8/8/8/8/8/8/2KR4 b - - 1 1</string>
+          <string key="kind">teaching</string>
+          <string key="orientation">white</string>
+          <boolean key="coordinates">false</boolean>
+          <string key="rule">Große Rochade</string>
+          <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="role">threat</string>
               <string key="shape">arrow</string>
               <string key="from">b8</string>
               <string key="to">b1</string>
@@ -16186,6 +16391,7 @@ Jetzt kann das Fest beginnen!</string>
               <string key="from">d1</string>
             </map>
           </array>
+          <string key="label">B</string>
         </map>
       </array>
       <string key="source">ChessClue · M04 · Vergleiche</string>
@@ -16203,7 +16409,7 @@ Jetzt kann das Fest beginnen!</string>
       <string key="objective">Umwandlung</string>
       <string key="prerequisites"></string>
       <number key="difficulty">2</number>
-      <string key="stage">P2</string>
+      <string key="stage">P1</string>
       <array key="editions">
         <map>
           <string key="deck">mini-04</string>
@@ -16213,17 +16419,17 @@ Jetzt kann das Fest beginnen!</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Weiß zieht. Wo kann der Bauer zur Dame werden?</string>
+        <string key="de">Fast am Ziel! Wo wird der weiße Bauer zur Dame?</string>
       </map>
       <map key="answer">
-        <string key="de">Er verwandelt sich auf [correct|c8].</string>
+        <string key="de">Auf [correct|c8] wird er zur Dame.</string>
       </map>
       <map key="explanation">
-        <string key="de">Dort wird er sofort durch eine neue Figur ersetzt.</string>
+        <string key="de">Nimm den Bauern weg. Stell die weiße Dame genau auf sein Zielfeld.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Auf der letzten Reihe tauschst du den Bauern sofort gegen eine neue Figur. Das heißt Umwandlung.</string>
+          <string key="de">Erreicht ein Bauer die letzte Reihe, wird er sofort zu einer anderen Figur. Das heißt Umwandlung.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -16241,7 +16447,14 @@ Jetzt kann das Fest beginnen!</string>
               <number key="stage">0</number>
               <string key="role">focus</string>
               <string key="shape">square</string>
+              <string key="from">c8</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">focus</string>
+              <string key="shape">arrow</string>
               <string key="from">c7</string>
+              <string key="to">c8</string>
             </map>
           </array>
         </map>
@@ -16276,7 +16489,7 @@ Jetzt kann das Fest beginnen!</string>
           </array>
         </map>
       </array>
-      <string key="source">ChessClue · M04 · Zeige</string>
+      <string key="source">ChessClue · M04 · Spur</string>
       <string key="asOf"></string>
       <string key="move"></string>
       <array key="checks">
@@ -16301,7 +16514,7 @@ Jetzt kann das Fest beginnen!</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Welche Gruppe zeigt alle Figuren, die du bei der Umwandlung wählen darfst?</string>
+        <string key="de">Welche Gruppe zeigt alle Möglichkeiten bei der Umwandlung?</string>
       </map>
       <map key="answer">
         <string key="de">C · Du wählst [correct|Dame, Turm, Läufer oder Springer].</string>
@@ -16311,7 +16524,7 @@ Jetzt kann das Fest beginnen!</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">König und Bauer scheiden aus.</string>
+          <string key="de">Ein Bauer darf kein König werden. Ein Bauer bleiben darf er auch nicht.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -16319,14 +16532,14 @@ Jetzt kann das Fest beginnen!</string>
         <map>
           <string key="id">A</string>
           <map key="text">
-            <string key="de">Dame, Turm und König</string>
+            <string key="de">Dame, König, Läufer, Turm</string>
           </map>
           <boolean key="correct">false</boolean>
         </map>
         <map>
           <string key="id">B</string>
           <map key="text">
-            <string key="de">Nur Dame und Turm</string>
+            <string key="de">Turm, Bauer, Springer, Dame</string>
           </map>
           <boolean key="correct">false</boolean>
         </map>
@@ -16386,7 +16599,7 @@ Jetzt kann das Fest beginnen!</string>
       <string key="objective">Umwandlung</string>
       <string key="prerequisites"></string>
       <number key="difficulty">2</number>
-      <string key="stage">P2</string>
+      <string key="stage">P3</string>
       <array key="editions">
         <map>
           <string key="deck">mini-04</string>
@@ -16396,20 +16609,17 @@ Jetzt kann das Fest beginnen!</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Ordne den neuen Figuren ihre Wege zu.</string>
+        <string key="de">Drei Figuren warten auf ihren Einsatz. Wer zieht wie?</string>
       </map>
       <map key="answer">
         <string key="de">Zusammen gehören [correct|1B, 2C, 3A].</string>
       </map>
       <map key="explanation">
-        <string key="de">Die Dame verbindet die Wege von Turm und Läufer. Der Springer hüpft im L.</string>
+        <string key="de">Die Dame zieht gerade oder schräg. Der Springer hüpft im L. Der Turm zieht gerade.</string>
       </map>
       <array key="hints">
-        <map>
-          <string key="de">Auch eine zweite Dame ist erlaubt.</string>
-        </map>
       </array>
-      <number key="visible">1</number>
+      <number key="visible">0</number>
       <array key="options">
       </array>
       <array key="front">
@@ -16461,7 +16671,7 @@ und schräg</string>
       <string key="objective">Umwandlung</string>
       <string key="prerequisites"></string>
       <number key="difficulty">2</number>
-      <string key="stage">P2</string>
+      <string key="stage">P3</string>
       <array key="editions">
         <map>
           <string key="deck">mini-04</string>
@@ -16471,13 +16681,13 @@ und schräg</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Schwarz ist dran. Verwandle den Bauern in einen Springer. Wo steht er dann?</string>
+        <string key="de">Jetzt zieht Schwarz. Mach aus dem Bauern einen Springer. Wo steht er dann?</string>
       </map>
       <map key="answer">
         <string key="de">Der Springer steht auf [correct|f1].</string>
       </map>
       <map key="explanation">
-        <string key="de">Tausche den Bauern sofort gegen einen schwarzen Springer.</string>
+        <string key="de">Schwarz zieht nach unten. Auf der letzten Reihe ersetzt du den Bauern durch einen schwarzen Springer.</string>
       </map>
       <array key="hints">
       </array>
@@ -16503,7 +16713,7 @@ und schräg</string>
       </array>
       <array key="back">
         <map>
-          <string key="fen">7k/8/8/8/8/8/8/K4n2 w - - 0 1</string>
+          <string key="fen">7k/8/8/8/8/8/8/K4n2 w - - 0 2</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
@@ -16546,7 +16756,7 @@ und schräg</string>
       <string key="objective">En passant</string>
       <string key="prerequisites"></string>
       <number key="difficulty">2</number>
-      <string key="stage">P2</string>
+      <string key="stage">P1</string>
       <array key="editions">
         <map>
           <string key="deck">mini-04</string>
@@ -16556,17 +16766,17 @@ und schräg</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Schwarz zog gerade von d7 nach d5. Auf welchem Feld kann Weiß den Bauern jetzt schlagen?</string>
+        <string key="de">Schwarz zog zwei Felder vor. Auf welches leere Feld darf Weiß schlagen?</string>
       </map>
       <map key="answer">
-        <string key="de">Der Bauer schlägt auf [correct|d6].</string>
+        <string key="de">Er schlägt auf dem leeren Feld [correct|d6].</string>
       </map>
       <map key="explanation">
-        <string key="de">Nimm den Bauern von d5 weg. Das ist Schlagen im Vorbeigehen. Auf Französisch heißt es „en passant“.</string>
+        <string key="de">Zieh von e5 nach d6. Nimm den schwarzen Bauern von d5 weg. Das ist Schlagen im Vorbeigehen.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Nach dem Doppelschritt darf dein Bauer direkt daneben sofort auf das übersprungene Feld schlagen.</string>
+          <string key="de">Nach einem Doppelschritt darf der Bauer direkt daneben sofort auf das übersprungene Feld schlagen.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -16583,14 +16793,15 @@ und schräg</string>
             <map>
               <number key="stage">0</number>
               <string key="role">focus</string>
-              <string key="shape">square</string>
-              <string key="from">d5</string>
+              <string key="shape">arrow</string>
+              <string key="from">d7</string>
+              <string key="to">d5</string>
             </map>
             <map>
               <number key="stage">0</number>
               <string key="role">focus</string>
               <string key="shape">square</string>
-              <string key="from">e5</string>
+              <string key="from">d6</string>
             </map>
           </array>
         </map>
@@ -16622,76 +16833,16 @@ und schräg</string>
               <string key="shape">square</string>
               <string key="from">d6</string>
             </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">incorrect</string>
+              <string key="shape">square</string>
+              <string key="from">d5</string>
+            </map>
           </array>
         </map>
       </array>
       <string key="source">ChessClue · M04 · Spur</string>
-      <string key="asOf"></string>
-      <string key="move"></string>
-      <array key="checks">
-      </array>
-      <boolean key="approved">false</boolean>
-      <boolean key="mapped">true</boolean>
-    </map>
-    <map>
-      <string key="id">M04-mini-034</string>
-      <string key="kind">choice</string>
-      <string key="module">M04</string>
-      <string key="objective">En passant</string>
-      <string key="prerequisites"></string>
-      <number key="difficulty">2</number>
-      <string key="stage">P2</string>
-      <array key="editions">
-        <map>
-          <string key="deck">mini-04</string>
-          <number key="level">2</number>
-          <number key="points">4</number>
-          <number key="order">36</number>
-        </map>
-      </array>
-      <map key="question">
-        <string key="de">Du hast den Schlag im Vorbeigehen ausgelassen. Wann darfst du ihn nachholen?</string>
-      </map>
-      <map key="answer">
-        <string key="de">C · Diese Chance ist [correct|vorbei].</string>
-      </map>
-      <map key="explanation">
-        <string key="de">Das geht nur direkt nach dem passenden Doppelschritt.</string>
-      </map>
-      <array key="hints">
-        <map>
-          <string key="de">Denk daran, wann der andere Bauer zwei Felder vorgezogen ist.</string>
-        </map>
-      </array>
-      <number key="visible">1</number>
-      <array key="options">
-        <map>
-          <string key="id">A</string>
-          <map key="text">
-            <string key="de">Im nächsten Zug</string>
-          </map>
-          <boolean key="correct">false</boolean>
-        </map>
-        <map>
-          <string key="id">B</string>
-          <map key="text">
-            <string key="de">Wenn der Bauer bleibt</string>
-          </map>
-          <boolean key="correct">false</boolean>
-        </map>
-        <map>
-          <string key="id">C</string>
-          <map key="text">
-            <string key="de">Gar nicht</string>
-          </map>
-          <boolean key="correct">true</boolean>
-        </map>
-      </array>
-      <array key="front">
-      </array>
-      <array key="back">
-      </array>
-      <string key="source">https://handbook.fide.com/chapter/E012023</string>
       <string key="asOf"></string>
       <string key="move"></string>
       <array key="checks">
@@ -16712,21 +16863,24 @@ und schräg</string>
           <string key="deck">mini-04</string>
           <number key="level">2</number>
           <number key="points">5</number>
-          <number key="order">37</number>
+          <number key="order">36</number>
         </map>
       </array>
       <map key="question">
-        <string key="de">Schwarz zog von d6 nach d5. Darf Weiß jetzt en passant schlagen?</string>
+        <string key="de">Gleiche Figuren, kürzerer Pfeil. Darf Weiß wieder im Vorbeigehen schlagen?</string>
       </map>
       <map key="answer">
-        <string key="de">Es fehlt der [correct|Doppelschritt].</string>
+        <string key="de">[correct|Nein], der Bauer ging nur einen Schritt.</string>
       </map>
       <map key="explanation">
-        <string key="de">Ein einzelner Schritt reicht nicht aus.</string>
+        <string key="de">Für den Schlag braucht es einen Doppelschritt. Weiß kann hier gerade vorziehen.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Schau auf den letzten Zug. Hat der schwarze Bauer ein Feld übersprungen?</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
@@ -16740,21 +16894,16 @@ und schräg</string>
             <map>
               <number key="stage">0</number>
               <string key="role">focus</string>
-              <string key="shape">square</string>
-              <string key="from">d5</string>
-            </map>
-            <map>
-              <number key="stage">0</number>
-              <string key="role">focus</string>
-              <string key="shape">square</string>
-              <string key="from">e5</string>
+              <string key="shape">arrow</string>
+              <string key="from">d6</string>
+              <string key="to">d5</string>
             </map>
           </array>
         </map>
       </array>
       <array key="back">
         <map>
-          <string key="fen">7k/8/8/3pP3/8/8/8/K7 w - - 0 1</string>
+          <string key="fen">7k/8/4P3/3p4/8/8/8/K7 b - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
@@ -16762,20 +16911,99 @@ und schräg</string>
           <array key="marks">
             <map>
               <number key="stage">0</number>
-              <string key="role">incorrect</string>
+              <string key="role">focus</string>
               <string key="shape">square</string>
-              <string key="from">d6</string>
+              <string key="from">e5</string>
             </map>
             <map>
               <number key="stage">0</number>
-              <string key="role">focus</string>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="from">e5</string>
+              <string key="to">e6</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">correct</string>
               <string key="shape">square</string>
-              <string key="from">d5</string>
+              <string key="from">e6</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">incorrect</string>
+              <string key="shape">square</string>
+              <string key="from">d6</string>
             </map>
           </array>
         </map>
       </array>
       <string key="source">ChessClue · M04 · Vergleiche</string>
+      <string key="asOf"></string>
+      <string key="move"></string>
+      <array key="checks">
+      </array>
+      <boolean key="approved">false</boolean>
+      <boolean key="mapped">true</boolean>
+    </map>
+    <map>
+      <string key="id">M04-mini-034</string>
+      <string key="kind">choice</string>
+      <string key="module">M04</string>
+      <string key="objective">En passant</string>
+      <string key="prerequisites"></string>
+      <number key="difficulty">2</number>
+      <string key="stage">P2</string>
+      <array key="editions">
+        <map>
+          <string key="deck">mini-04</string>
+          <number key="level">2</number>
+          <number key="points">4</number>
+          <number key="order">37</number>
+        </map>
+      </array>
+      <map key="question">
+        <string key="de">Du durftest im Vorbeigehen schlagen, hast aber anders gezogen. Geht es später noch?</string>
+      </map>
+      <map key="answer">
+        <string key="de">C · Die Gelegenheit ist [correct|vorbei].</string>
+      </map>
+      <map key="explanation">
+        <string key="de">Jetzt oder nie! Auf Französisch heißt dieser Schlag „en passant“.</string>
+      </map>
+      <array key="hints">
+        <map>
+          <string key="de">Der Schlag ist nur als direkte Antwort auf den Doppelschritt erlaubt.</string>
+        </map>
+      </array>
+      <number key="visible">1</number>
+      <array key="options">
+        <map>
+          <string key="id">A</string>
+          <map key="text">
+            <string key="de">Ja, beim nächsten Zug</string>
+          </map>
+          <boolean key="correct">false</boolean>
+        </map>
+        <map>
+          <string key="id">B</string>
+          <map key="text">
+            <string key="de">Ja, wenn beide Bauern bleiben</string>
+          </map>
+          <boolean key="correct">false</boolean>
+        </map>
+        <map>
+          <string key="id">C</string>
+          <map key="text">
+            <string key="de">Nein, nur sofort</string>
+          </map>
+          <boolean key="correct">true</boolean>
+        </map>
+      </array>
+      <array key="front">
+      </array>
+      <array key="back">
+      </array>
+      <string key="source">https://handbook.fide.com/chapter/E012023</string>
       <string key="asOf"></string>
       <string key="move"></string>
       <array key="checks">
@@ -16790,7 +17018,7 @@ und schräg</string>
       <string key="objective">En passant</string>
       <string key="prerequisites"></string>
       <number key="difficulty">2</number>
-      <string key="stage">P2</string>
+      <string key="stage">P3</string>
       <array key="editions">
         <map>
           <string key="deck">mini-04</string>
@@ -16800,17 +17028,17 @@ und schräg</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Weiß zog gerade von c2 nach c4. Spiele mit Schwarz den Schlag im Vorbeigehen.</string>
+        <string key="de">Weiß hat gerade den Doppelschritt gemacht. Zeig mit Schwarz den Schlag en passant.</string>
       </map>
       <map key="answer">
-        <string key="de">Der Bauer zieht nach [correct|c3].</string>
+        <string key="de">Schwarz schlägt auf [correct|c3].</string>
       </map>
       <map key="explanation">
-        <string key="de">Entferne den weißen Bauern von c4.</string>
+        <string key="de">Zieh den schwarzen Bauern von b4 nach c3. Nimm den weißen Bauern von c4 weg.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Schwarz zieht zur ersten Reihe hin.</string>
+          <string key="de">Der Pfeil zeigt den letzten Zug. Der schwarze Bauer schlägt schräg nach unten.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -16827,21 +17055,16 @@ und schräg</string>
             <map>
               <number key="stage">0</number>
               <string key="role">focus</string>
-              <string key="shape">square</string>
-              <string key="from">b4</string>
-            </map>
-            <map>
-              <number key="stage">0</number>
-              <string key="role">focus</string>
-              <string key="shape">square</string>
-              <string key="from">c4</string>
+              <string key="shape">arrow</string>
+              <string key="from">c2</string>
+              <string key="to">c4</string>
             </map>
           </array>
         </map>
       </array>
       <array key="back">
         <map>
-          <string key="fen">7k/8/8/8/8/2p5/8/K7 w - - 0 1</string>
+          <string key="fen">7k/8/8/8/8/2p5/8/K7 w - - 0 2</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
@@ -16866,10 +17089,82 @@ und schräg</string>
               <string key="shape">square</string>
               <string key="from">c3</string>
             </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">incorrect</string>
+              <string key="shape">square</string>
+              <string key="from">c4</string>
+            </map>
           </array>
         </map>
       </array>
       <string key="source">ChessClue · M04 · Mach vor</string>
+      <string key="asOf"></string>
+      <string key="move"></string>
+      <array key="checks">
+      </array>
+      <boolean key="approved">false</boolean>
+      <boolean key="mapped">true</boolean>
+    </map>
+    <map>
+      <string key="id">M04-mini-038</string>
+      <string key="kind">choice</string>
+      <string key="module">M04</string>
+      <string key="objective">Eine Partie spielen</string>
+      <string key="prerequisites"></string>
+      <number key="difficulty">2</number>
+      <string key="stage">P1</string>
+      <array key="editions">
+        <map>
+          <string key="deck">mini-04</string>
+          <number key="level">2</number>
+          <number key="points">2</number>
+          <number key="order">39</number>
+        </map>
+      </array>
+      <map key="question">
+        <string key="de">Du spielst Weiß und ziehst zuerst. Schwarz antwortet. Wer ist wieder dran?</string>
+      </map>
+      <map key="answer">
+        <string key="de">B · Jetzt zieht [correct|Weiß].</string>
+      </map>
+      <map key="explanation">
+        <string key="de">Tippe abwechselnd auf deine Hände. Weiß, Schwarz, Weiß!</string>
+      </map>
+      <array key="hints">
+        <map>
+          <string key="de">Weiß beginnt. Danach zieht ihr immer abwechselnd.</string>
+        </map>
+      </array>
+      <number key="visible">1</number>
+      <array key="options">
+        <map>
+          <string key="id">A</string>
+          <map key="text">
+            <string key="de">Schwarz</string>
+          </map>
+          <boolean key="correct">false</boolean>
+        </map>
+        <map>
+          <string key="id">B</string>
+          <map key="text">
+            <string key="de">Weiß</string>
+          </map>
+          <boolean key="correct">true</boolean>
+        </map>
+        <map>
+          <string key="id">C</string>
+          <map key="text">
+            <string key="de">Wer schneller ist</string>
+          </map>
+          <boolean key="correct">false</boolean>
+        </map>
+      </array>
+      <array key="front">
+      </array>
+      <array key="back">
+      </array>
+      <string key="source">https://handbook.fide.com/chapter/E012023</string>
       <string key="asOf"></string>
       <string key="move"></string>
       <array key="checks">
@@ -16890,21 +17185,21 @@ und schräg</string>
           <string key="deck">mini-04</string>
           <number key="level">2</number>
           <number key="points">3</number>
-          <number key="order">39</number>
+          <number key="order">40</number>
         </map>
       </array>
       <map key="question">
-        <string key="de">Ihr spielt mit Schachuhr. Wann drückst du deine Taste?</string>
+        <string key="de">Ihr spielt mit einer Schachuhr. Wann drückst du auf deine Taste?</string>
       </map>
       <map key="answer">
-        <string key="de">A · Drücke sie [correct|nach dem Zug].</string>
+        <string key="de">A · Drück [correct|nach deinem Zug].</string>
       </map>
       <map key="explanation">
-        <string key="de">Benutze dieselbe Hand, mit der du gezogen hast.</string>
+        <string key="de">Zieh eine Figur. Drück mit derselben Hand die Taste. Jetzt läuft die andere Uhr.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Die Schachuhr misst eure Bedenkzeit. Mit der Taste startest du die Zeit der anderen Person.</string>
+          <string key="de">Die Uhr misst eure Zeit. Erst wenn du fertig gezogen hast, soll die Zeit der anderen Person laufen.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -16944,79 +17239,13 @@ und schräg</string>
       <boolean key="mapped">true</boolean>
     </map>
     <map>
-      <string key="id">M04-mini-038</string>
-      <string key="kind">choice</string>
-      <string key="module">M04</string>
-      <string key="objective">Eine Partie spielen</string>
-      <string key="prerequisites"></string>
-      <number key="difficulty">2</number>
-      <string key="stage">P2</string>
-      <array key="editions">
-        <map>
-          <string key="deck">mini-04</string>
-          <number key="level">2</number>
-          <number key="points">2</number>
-          <number key="order">40</number>
-        </map>
-      </array>
-      <map key="question">
-        <string key="de">Weiß zieht, Schwarz antwortet. Wer ist wieder dran?</string>
-      </map>
-      <map key="answer">
-        <string key="de">B · Jetzt zieht [correct|Weiß].</string>
-      </map>
-      <map key="explanation">
-        <string key="de">Weiß und Schwarz ziehen immer abwechselnd.</string>
-      </map>
-      <array key="hints">
-        <map>
-          <string key="de">Nach jedem Zug wechselt die Farbe.</string>
-        </map>
-      </array>
-      <number key="visible">1</number>
-      <array key="options">
-        <map>
-          <string key="id">A</string>
-          <map key="text">
-            <string key="de">Schwarz</string>
-          </map>
-          <boolean key="correct">false</boolean>
-        </map>
-        <map>
-          <string key="id">B</string>
-          <map key="text">
-            <string key="de">Weiß</string>
-          </map>
-          <boolean key="correct">true</boolean>
-        </map>
-        <map>
-          <string key="id">C</string>
-          <map key="text">
-            <string key="de">Die Seite mit weniger Zeit</string>
-          </map>
-          <boolean key="correct">false</boolean>
-        </map>
-      </array>
-      <array key="front">
-      </array>
-      <array key="back">
-      </array>
-      <string key="source">https://handbook.fide.com/chapter/E012023</string>
-      <string key="asOf"></string>
-      <string key="move"></string>
-      <array key="checks">
-      </array>
-      <boolean key="approved">false</boolean>
-      <boolean key="mapped">true</boolean>
-    </map>
-    <map>
       <string key="id">M04-mini-039</string>
-      <string key="kind">choice</string>
+      <string key="kind">diagram</string>
       <string key="module">M04</string>
       <string key="objective">Eine Partie spielen</string>
       <string key="prerequisites"></string>
       <number key="difficulty">2</number>
-      <string key="stage">P2</string>
+      <string key="stage">P1</string>
       <array key="editions">
         <map>
           <string key="deck">mini-04</string>
@@ -17026,48 +17255,70 @@ und schräg</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Was verrät das Plus in „Dh5+“?</string>
+        <string key="de">Clue schreibt ein + hinter den Turmzug. Zeig ein Fluchtfeld.</string>
       </map>
       <map key="answer">
-        <string key="de">C · Die Dame gibt [correct|Schach].</string>
+        <string key="de">Der König kann nach [correct|g7 oder h7].</string>
       </map>
       <map key="explanation">
-        <string key="de">Die Dame zieht nach h5. Der Gegner muss den Angriff auf seinen König abwehren.</string>
+        <string key="de">Schwarz kann nach unten ausweichen. Ein Plus allein beendet die Partie noch nicht.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">D steht für Dame, h5 ist ihr Ziel. Das Zeichen dahinter sagt etwas über den gegnerischen König.</string>
+          <string key="de">Das Plus bedeutet Schach. Schau, welche Reihe der Turm bewacht.</string>
         </map>
       </array>
       <number key="visible">1</number>
       <array key="options">
-        <map>
-          <string key="id">A</string>
-          <map key="text">
-            <string key="de">Die Dame schlägt</string>
-          </map>
-          <boolean key="correct">false</boolean>
-        </map>
-        <map>
-          <string key="id">B</string>
-          <map key="text">
-            <string key="de">Die Dame setzt matt</string>
-          </map>
-          <boolean key="correct">false</boolean>
-        </map>
-        <map>
-          <string key="id">C</string>
-          <map key="text">
-            <string key="de">Die Dame gibt Schach</string>
-          </map>
-          <boolean key="correct">true</boolean>
-        </map>
       </array>
       <array key="front">
+        <map>
+          <string key="fen">R6k/8/8/8/8/8/8/K7 b - - 0 1</string>
+          <string key="kind">teaching</string>
+          <string key="orientation">white</string>
+          <boolean key="coordinates">true</boolean>
+          <string key="rule">Eine Partie spielen</string>
+          <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="role">focus</string>
+              <string key="shape">square</string>
+              <string key="from">a8</string>
+            </map>
+          </array>
+        </map>
       </array>
       <array key="back">
+        <map>
+          <string key="fen">R6k/8/8/8/8/8/8/K7 b - - 0 1</string>
+          <string key="kind">teaching</string>
+          <string key="orientation">white</string>
+          <boolean key="coordinates">true</boolean>
+          <string key="rule">Eine Partie spielen</string>
+          <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="from">a8</string>
+              <string key="to">h8</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">correct</string>
+              <string key="shape">square</string>
+              <string key="from">h7</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">correct</string>
+              <string key="shape">square</string>
+              <string key="from">g7</string>
+            </map>
+          </array>
+        </map>
       </array>
-      <string key="source">https://handbook.fide.com/chapter/E012023</string>
+      <string key="source">ChessClue · M04 · Zeichen lesen</string>
       <string key="asOf"></string>
       <string key="move"></string>
       <array key="checks">
@@ -17077,7 +17328,7 @@ und schräg</string>
     </map>
     <map>
       <string key="id">M04-mini-040</string>
-      <string key="kind">choice</string>
+      <string key="kind">diagram</string>
       <string key="module">M04</string>
       <string key="objective">Eine Partie spielen</string>
       <string key="prerequisites"></string>
@@ -17092,48 +17343,83 @@ und schräg</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Was bedeutet das Zeichen # am Ende eines Zugs?</string>
+        <string key="de">Clue schreibt jetzt ein #. Welcher Turm versperrt die Flucht nach unten?</string>
       </map>
       <map key="answer">
-        <string key="de">A · Der Zug setzt [correct|matt].</string>
+        <string key="de">Der [correct|untere Turm] sperrt den Weg.</string>
       </map>
       <map key="explanation">
-        <string key="de">Die Partie endet sofort, wenn der Mattzug regelgerecht war.</string>
+        <string key="de">Oben gibt der erste Turm Schach. Unten versperrt der zweite Turm die Flucht. Die Partie ist vorbei.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">Das Spiel endet sofort. Der König steht im Schach.</string>
+          <string key="de">Die Raute (#) bedeutet matt. Schau auf die beiden Felder direkt unter dem König.</string>
         </map>
       </array>
       <number key="visible">1</number>
       <array key="options">
-        <map>
-          <string key="id">A</string>
-          <map key="text">
-            <string key="de">Matt</string>
-          </map>
-          <boolean key="correct">true</boolean>
-        </map>
-        <map>
-          <string key="id">B</string>
-          <map key="text">
-            <string key="de">Patt</string>
-          </map>
-          <boolean key="correct">false</boolean>
-        </map>
-        <map>
-          <string key="id">C</string>
-          <map key="text">
-            <string key="de">Die Figur schlägt</string>
-          </map>
-          <boolean key="correct">false</boolean>
-        </map>
       </array>
       <array key="front">
+        <map>
+          <string key="fen">R6k/1R6/8/8/8/8/8/K7 b - - 0 1</string>
+          <string key="kind">teaching</string>
+          <string key="orientation">white</string>
+          <boolean key="coordinates">true</boolean>
+          <string key="rule">Eine Partie spielen</string>
+          <array key="marks">
+          </array>
+        </map>
       </array>
       <array key="back">
+        <map>
+          <string key="fen">R6k/1R6/8/8/8/8/8/K7 b - - 0 1</string>
+          <string key="kind">teaching</string>
+          <string key="orientation">white</string>
+          <boolean key="coordinates">true</boolean>
+          <string key="rule">Eine Partie spielen</string>
+          <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="from">a8</string>
+              <string key="to">h8</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="from">b7</string>
+              <string key="to">h7</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">incorrect</string>
+              <string key="shape">square</string>
+              <string key="from">g8</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">incorrect</string>
+              <string key="shape">square</string>
+              <string key="from">g7</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">incorrect</string>
+              <string key="shape">square</string>
+              <string key="from">h7</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">correct</string>
+              <string key="shape">square</string>
+              <string key="from">b7</string>
+            </map>
+          </array>
+        </map>
       </array>
-      <string key="source">https://handbook.fide.com/chapter/E012023</string>
+      <string key="source">ChessClue · M04 · Vergleiche</string>
       <string key="asOf"></string>
       <string key="move"></string>
       <array key="checks">
@@ -17143,12 +17429,12 @@ und schräg</string>
     </map>
     <map>
       <string key="id">M04-mini-041</string>
-      <string key="kind">choice</string>
+      <string key="kind">diagram</string>
       <string key="module">M04</string>
       <string key="objective">Spaß und Wissen</string>
       <string key="prerequisites"></string>
       <number key="difficulty">2</number>
-      <string key="stage">P2</string>
+      <string key="stage">P4</string>
       <array key="editions">
         <map>
           <string key="deck">mini-04</string>
@@ -17158,45 +17444,73 @@ und schräg</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Wie kannst du ein Springerschach abwehren?</string>
+        <string key="de">Der Springer gibt Schach. Welcher weiße Bauer kann ihn schlagen?</string>
       </map>
       <map key="answer">
-        <string key="de">B · Manchmal kannst du den [correct|Springer schlagen].</string>
+        <string key="de">Der Bauer auf [correct|g2] rettet den König.</string>
       </map>
       <map key="explanation">
-        <string key="de">Ein Springer überspringt Hindernisse. Im Schach darfst du nicht rochieren.</string>
+        <string key="de">Er schlägt schräg nach links auf f3. Der Bauer auf f2 darf nicht geradeaus schlagen.</string>
       </map>
       <array key="hints">
       </array>
       <number key="visible">0</number>
       <array key="options">
-        <map>
-          <string key="id">A</string>
-          <map key="text">
-            <string key="de">Einen Bauern dazwischenstellen</string>
-          </map>
-          <boolean key="correct">false</boolean>
-        </map>
-        <map>
-          <string key="id">B</string>
-          <map key="text">
-            <string key="de">Den Springer sicher schlagen</string>
-          </map>
-          <boolean key="correct">true</boolean>
-        </map>
-        <map>
-          <string key="id">C</string>
-          <map key="text">
-            <string key="de">Rochieren</string>
-          </map>
-          <boolean key="correct">false</boolean>
-        </map>
       </array>
       <array key="front">
+        <map>
+          <string key="fen">k7/8/8/8/8/5n2/5PP1/4K3 w - - 0 1</string>
+          <string key="kind">teaching</string>
+          <string key="orientation">white</string>
+          <boolean key="coordinates">true</boolean>
+          <string key="rule">Spaß und Wissen</string>
+          <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="role">focus</string>
+              <string key="shape">square</string>
+              <string key="from">e1</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">candidate</string>
+              <string key="shape">square</string>
+              <string key="from">f2</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">candidate</string>
+              <string key="shape">square</string>
+              <string key="from">g2</string>
+            </map>
+          </array>
+        </map>
       </array>
       <array key="back">
+        <map>
+          <string key="fen">k7/8/8/8/8/5P2/5P2/4K3 b - - 0 1</string>
+          <string key="kind">teaching</string>
+          <string key="orientation">white</string>
+          <boolean key="coordinates">true</boolean>
+          <string key="rule">Spaß und Wissen</string>
+          <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="from">g2</string>
+              <string key="to">f3</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">correct</string>
+              <string key="shape">square</string>
+              <string key="from">f3</string>
+            </map>
+          </array>
+        </map>
       </array>
-      <string key="source">ChessClue · M04 · Quiz</string>
+      <string key="source">ChessClue · M04 · Detektiv</string>
       <string key="asOf"></string>
       <string key="move"></string>
       <array key="checks">
@@ -17206,12 +17520,12 @@ und schräg</string>
     </map>
     <map>
       <string key="id">M04-mini-042</string>
-      <string key="kind">choice</string>
+      <string key="kind">diagram</string>
       <string key="module">M04</string>
       <string key="objective">Spaß und Wissen</string>
       <string key="prerequisites"></string>
       <number key="difficulty">2</number>
-      <string key="stage">P2</string>
+      <string key="stage">P3</string>
       <array key="editions">
         <map>
           <string key="deck">mini-04</string>
@@ -17221,45 +17535,70 @@ und schräg</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Welche Figur darf bei der Umwandlung entstehen?</string>
+        <string key="de">Eine weiße Dame ist schon da. Darf der Bauer trotzdem eine Dame werden?</string>
       </map>
       <map key="answer">
-        <string key="de">C · Du darfst einen [correct|Turm] wählen.</string>
+        <string key="de">[correct|Ja], Weiß hat jetzt zwei Damen.</string>
       </map>
       <map key="explanation">
-        <string key="de">Auch Dame, Läufer und Springer sind erlaubt.</string>
+        <string key="de">Auf c8 entsteht eine neue Dame. Die andere bleibt auf b2.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Du darfst bei jeder Umwandlung neu wählen. Es spielt keine Rolle, wer noch auf dem Brett steht.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
-        <map>
-          <string key="id">A</string>
-          <map key="text">
-            <string key="de">Ein König</string>
-          </map>
-          <boolean key="correct">false</boolean>
-        </map>
-        <map>
-          <string key="id">B</string>
-          <map key="text">
-            <string key="de">Ein Bauer</string>
-          </map>
-          <boolean key="correct">false</boolean>
-        </map>
-        <map>
-          <string key="id">C</string>
-          <map key="text">
-            <string key="de">Ein Turm</string>
-          </map>
-          <boolean key="correct">true</boolean>
-        </map>
       </array>
       <array key="front">
+        <map>
+          <string key="fen">8/2P4k/8/8/8/8/1Q6/K7 w - - 0 1</string>
+          <string key="kind">teaching</string>
+          <string key="orientation">white</string>
+          <boolean key="coordinates">true</boolean>
+          <string key="rule">Spaß und Wissen</string>
+          <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="role">focus</string>
+              <string key="shape">square</string>
+              <string key="from">c7</string>
+            </map>
+          </array>
+        </map>
       </array>
       <array key="back">
+        <map>
+          <string key="fen">2Q5/7k/8/8/8/8/1Q6/K7 b - - 0 1</string>
+          <string key="kind">teaching</string>
+          <string key="orientation">white</string>
+          <boolean key="coordinates">true</boolean>
+          <string key="rule">Spaß und Wissen</string>
+          <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="from">c7</string>
+              <string key="to">c8</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">correct</string>
+              <string key="shape">square</string>
+              <string key="from">c8</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">focus</string>
+              <string key="shape">square</string>
+              <string key="from">b2</string>
+            </map>
+          </array>
+        </map>
       </array>
-      <string key="source">ChessClue · M04 · Quiz</string>
+      <string key="source">ChessClue · M04 · Überraschung</string>
       <string key="asOf"></string>
       <string key="move"></string>
       <array key="checks">
@@ -17280,12 +17619,12 @@ und schräg</string>
     </map>
     <map>
       <string key="id">M04-mini-043</string>
-      <string key="kind">choice</string>
+      <string key="kind">diagram</string>
       <string key="module">M04</string>
       <string key="objective">Spaß und Wissen</string>
       <string key="prerequisites"></string>
       <number key="difficulty">2</number>
-      <string key="stage">P2</string>
+      <string key="stage">P3</string>
       <array key="editions">
         <map>
           <string key="deck">mini-04</string>
@@ -17295,45 +17634,95 @@ und schräg</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Welche Farbe beginnt eine Schachpartie?</string>
+        <string key="de">Clue hat den ersten Zug der Partie gemacht. Welches Bild passt?</string>
       </map>
       <map key="answer">
-        <string key="de">A · Den ersten Zug macht [correct|Weiß].</string>
+        <string key="de">Bild [candidate|B] passt.</string>
       </map>
       <map key="explanation">
-        <string key="de">Danach wechseln sich beide Seiten ab.</string>
+        <string key="de">Weiß beginnt. Auf B hat Weiß den Bauern vorgezogen. Auf A hätte Schwarz angefangen.</string>
       </map>
       <array key="hints">
       </array>
       <number key="visible">0</number>
       <array key="options">
-        <map>
-          <string key="id">A</string>
-          <map key="text">
-            <string key="de">Weiß</string>
-          </map>
-          <boolean key="correct">true</boolean>
-        </map>
-        <map>
-          <string key="id">B</string>
-          <map key="text">
-            <string key="de">Schwarz</string>
-          </map>
-          <boolean key="correct">false</boolean>
-        </map>
-        <map>
-          <string key="id">C</string>
-          <map key="text">
-            <string key="de">Die ausgeloste Farbe</string>
-          </map>
-          <boolean key="correct">false</boolean>
-        </map>
       </array>
       <array key="front">
+        <map>
+          <string key="fen">rnbqkbnr/pppp1ppp/8/4p3/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 2</string>
+          <string key="kind">teaching</string>
+          <string key="orientation">white</string>
+          <boolean key="coordinates">false</boolean>
+          <string key="rule">Spaß und Wissen</string>
+          <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="role">focus</string>
+              <string key="shape">square</string>
+              <string key="from">e5</string>
+            </map>
+          </array>
+          <string key="label">A</string>
+        </map>
+        <map>
+          <string key="fen">rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1</string>
+          <string key="kind">teaching</string>
+          <string key="orientation">white</string>
+          <boolean key="coordinates">false</boolean>
+          <string key="rule">Spaß und Wissen</string>
+          <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="role">focus</string>
+              <string key="shape">square</string>
+              <string key="from">e4</string>
+            </map>
+          </array>
+          <string key="label">B</string>
+        </map>
       </array>
       <array key="back">
+        <map>
+          <string key="fen">rnbqkbnr/pppp1ppp/8/4p3/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 2</string>
+          <string key="kind">teaching</string>
+          <string key="orientation">white</string>
+          <boolean key="coordinates">false</boolean>
+          <string key="rule">Spaß und Wissen</string>
+          <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="role">incorrect</string>
+              <string key="shape">square</string>
+              <string key="from">e5</string>
+            </map>
+          </array>
+          <string key="label">A</string>
+        </map>
+        <map>
+          <string key="fen">rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1</string>
+          <string key="kind">teaching</string>
+          <string key="orientation">white</string>
+          <boolean key="coordinates">false</boolean>
+          <string key="rule">Spaß und Wissen</string>
+          <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="from">e2</string>
+              <string key="to">e4</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">correct</string>
+              <string key="shape">square</string>
+              <string key="from">e4</string>
+            </map>
+          </array>
+          <string key="label">B</string>
+        </map>
       </array>
-      <string key="source">https://handbook.fide.com/chapter/E012023</string>
+      <string key="source">ChessClue · M04 · Vergleiche</string>
       <string key="asOf"></string>
       <string key="move"></string>
       <array key="checks">
@@ -17348,7 +17737,7 @@ und schräg</string>
       <string key="objective">Spaß und Wissen</string>
       <string key="prerequisites"></string>
       <number key="difficulty">2</number>
-      <string key="stage">P2</string>
+      <string key="stage">P3</string>
       <array key="editions">
         <map>
           <string key="deck">mini-04</string>
@@ -17358,17 +17747,17 @@ und schräg</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Wie heißt „stalemate“ auf Deutsch?</string>
+        <string key="de">Clue hört „stalemate“. Wie heißt das auf Deutsch?</string>
       </map>
       <map key="answer">
         <string key="de">B · Das heißt [correct|Patt].</string>
       </map>
       <map key="explanation">
-        <string key="de">Die Seite am Zug steht nicht im Schach und hat keinen erlaubten Zug.</string>
+        <string key="de">Beim Matt steht der König im Schach. Beim Patt steht er sicher. In beiden Fällen ist die Partie vorbei.</string>
       </map>
       <array key="hints">
         <map>
-          <string key="de">„Check“ heißt Schach. Bei „stalemate“ fehlt das Schach, und es gibt keinen erlaubten Zug.</string>
+          <string key="de">Das englische Wort beschreibt diese Lage. Kein Zug ist möglich, aber der König steht sicher.</string>
         </map>
       </array>
       <number key="visible">1</number>
@@ -17414,7 +17803,7 @@ und schräg</string>
       <string key="objective">Abschluss</string>
       <string key="prerequisites"></string>
       <number key="difficulty">2</number>
-      <string key="stage">P2</string>
+      <string key="stage">P5</string>
       <array key="editions">
         <map>
           <string key="deck">mini-04</string>
@@ -17424,13 +17813,13 @@ und schräg</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Weiß steht im Schach. Welches der beiden Felder rettet den König?</string>
+        <string key="de">Weiß steht im Schach. Welches gelbe Feld rettet den König?</string>
       </map>
       <map key="answer">
-        <string key="de">Der König flieht nach [correct|f1].</string>
+        <string key="de">Der König entkommt nach [correct|h2].</string>
       </map>
       <map key="explanation">
-        <string key="de">e2 bleibt auf der Angriffslinie des Turms.</string>
+        <string key="de">Auf g1 erreicht ihn der Turm immer noch. Mit einem Schritt nach oben verlässt er die Reihe.</string>
       </map>
       <array key="hints">
       </array>
@@ -17439,7 +17828,7 @@ und schräg</string>
       </array>
       <array key="front">
         <map>
-          <string key="fen">k3r3/8/8/8/8/8/8/4K3 w - - 0 1</string>
+          <string key="fen">k7/8/8/8/8/8/8/r6K w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
@@ -17449,26 +17838,26 @@ und schräg</string>
               <number key="stage">0</number>
               <string key="role">focus</string>
               <string key="shape">square</string>
-              <string key="from">e1</string>
+              <string key="from">h1</string>
             </map>
             <map>
               <number key="stage">0</number>
               <string key="role">candidate</string>
               <string key="shape">square</string>
-              <string key="from">e2</string>
+              <string key="from">g1</string>
             </map>
             <map>
               <number key="stage">0</number>
               <string key="role">candidate</string>
               <string key="shape">square</string>
-              <string key="from">f1</string>
+              <string key="from">h2</string>
             </map>
           </array>
         </map>
       </array>
       <array key="back">
         <map>
-          <string key="fen">k3r3/8/8/8/8/8/8/5K2 b - - 0 1</string>
+          <string key="fen">k7/8/8/8/8/8/7K/r7 b - - 1 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
@@ -17476,28 +17865,22 @@ und schräg</string>
           <array key="marks">
             <map>
               <number key="stage">0</number>
-              <string key="role">focus</string>
-              <string key="shape">square</string>
-              <string key="from">e1</string>
-            </map>
-            <map>
-              <number key="stage">0</number>
               <string key="role">solution</string>
               <string key="shape">arrow</string>
-              <string key="from">e1</string>
-              <string key="to">f1</string>
+              <string key="from">h1</string>
+              <string key="to">h2</string>
             </map>
             <map>
               <number key="stage">0</number>
               <string key="role">correct</string>
               <string key="shape">square</string>
-              <string key="from">f1</string>
+              <string key="from">h2</string>
             </map>
             <map>
               <number key="stage">0</number>
               <string key="role">incorrect</string>
               <string key="shape">square</string>
-              <string key="from">e2</string>
+              <string key="from">g1</string>
             </map>
           </array>
         </map>
@@ -17517,7 +17900,7 @@ und schräg</string>
       <string key="objective">Abschluss</string>
       <string key="prerequisites"></string>
       <number key="difficulty">2</number>
-      <string key="stage">P2</string>
+      <string key="stage">P5</string>
       <array key="editions">
         <map>
           <string key="deck">mini-04</string>
@@ -17527,13 +17910,13 @@ und schräg</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Schwarz ist am Zug. Wie endet die Partie und warum?</string>
+        <string key="de">Schwarz ist am Zug. Wie endet die Partie? Erklär deine Entscheidung.</string>
       </map>
       <map key="answer">
-        <string key="de">Es ist [correct|Patt].</string>
+        <string key="de">Das ist [correct|Patt].</string>
       </map>
       <map key="explanation">
-        <string key="de">g8, g7 und h7 sind gesperrt. h8 ist nicht angegriffen.</string>
+        <string key="de">Die Dame sperrt a7, b7 und b8. Der König steht auf a8 sicher, kann aber nicht ziehen.</string>
       </map>
       <array key="hints">
       </array>
@@ -17542,7 +17925,7 @@ und schräg</string>
       </array>
       <array key="front">
         <map>
-          <string key="fen">7k/5Q2/4K3/8/8/8/8/8 b - - 0 1</string>
+          <string key="fen">k7/2Q5/3K4/8/8/8/8/8 b - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
@@ -17553,7 +17936,7 @@ und schräg</string>
       </array>
       <array key="back">
         <map>
-          <string key="fen">7k/5Q2/4K3/8/8/8/8/8 b - - 0 1</string>
+          <string key="fen">k7/2Q5/3K4/8/8/8/8/8 b - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
@@ -17561,32 +17944,32 @@ und schräg</string>
           <array key="marks">
             <map>
               <number key="stage">0</number>
-              <string key="role">incorrect</string>
-              <string key="shape">square</string>
-              <string key="from">g8</string>
-            </map>
-            <map>
-              <number key="stage">0</number>
-              <string key="role">incorrect</string>
-              <string key="shape">square</string>
-              <string key="from">g7</string>
-            </map>
-            <map>
-              <number key="stage">0</number>
-              <string key="role">incorrect</string>
-              <string key="shape">square</string>
-              <string key="from">h7</string>
-            </map>
-            <map>
-              <number key="stage">0</number>
               <string key="role">correct</string>
               <string key="shape">square</string>
-              <string key="from">h8</string>
+              <string key="from">a8</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">incorrect</string>
+              <string key="shape">square</string>
+              <string key="from">a7</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">incorrect</string>
+              <string key="shape">square</string>
+              <string key="from">b7</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">incorrect</string>
+              <string key="shape">square</string>
+              <string key="from">b8</string>
             </map>
           </array>
         </map>
       </array>
-      <string key="source">ChessClue · M04 · Entscheide</string>
+      <string key="source">ChessClue · M04 · Erkläre</string>
       <string key="asOf"></string>
       <string key="move"></string>
       <array key="checks">
@@ -17601,7 +17984,7 @@ und schräg</string>
       <string key="objective">Abschluss</string>
       <string key="prerequisites"></string>
       <number key="difficulty">2</number>
-      <string key="stage">P2</string>
+      <string key="stage">P5</string>
       <array key="editions">
         <map>
           <string key="deck">mini-04</string>
@@ -17611,13 +17994,13 @@ und schräg</string>
         </map>
       </array>
       <map key="question">
-        <string key="de">Schwarz darf kurz rochieren. Zeige beide Zielfelder.</string>
+        <string key="de">Schwarz darf kurz rochieren. Zeig, wo König und Turm danach stehen.</string>
       </map>
       <map key="answer">
-        <string key="de">König und Turm landen auf [correct|g8 und f8].</string>
+        <string key="de">Die beiden landen auf [correct|g8 und f8].</string>
       </map>
       <map key="explanation">
-        <string key="de">Der König geht zwei Felder nach rechts zu g8. Der Turm kommt nach f8.</string>
+        <string key="de">Der König zieht zwei Felder zum Turm, bis g8. Der Turm steht dann gleich daneben auf f8.</string>
       </map>
       <array key="hints">
       </array>
@@ -17637,7 +18020,7 @@ und schräg</string>
       </array>
       <array key="back">
         <map>
-          <string key="fen">5rk1/8/8/8/8/8/8/4K3 w - - 0 1</string>
+          <string key="fen">5rk1/8/8/8/8/8/8/4K3 w - - 1 2</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
@@ -17673,7 +18056,7 @@ und schräg</string>
       <string key="objective">Abschluss</string>
       <string key="prerequisites"></string>
       <number key="difficulty">2</number>
-      <string key="stage">P2</string>
+      <string key="stage">P5</string>
       <array key="editions">
         <map>
           <string key="deck">mini-04</string>
@@ -17689,7 +18072,7 @@ und schräg</string>
         <string key="de">Der weiße Bauer zieht nach [correct|h6].</string>
       </map>
       <map key="explanation">
-        <string key="de">Entferne den schwarzen Bauern von h5.</string>
+        <string key="de">Zieh von g5 auf das übersprungene Feld h6. Nimm den schwarzen Bauern von h5 weg.</string>
       </map>
       <array key="hints">
       </array>
@@ -17737,7 +18120,7 @@ und schräg</string>
           </array>
         </map>
       </array>
-      <string key="source">ChessClue · M04 · Erkläre</string>
+      <string key="source">ChessClue · M04 · Mach vor</string>
       <string key="asOf"></string>
       <string key="move"></string>
       <array key="checks">

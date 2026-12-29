@@ -147,7 +147,7 @@ it("loads ten complete German mini-decks with equivalent XML", async () => {
     project.decks.map((d) => {
       const deck = project.cards.filter((c) => c.editions[0].deck === d.id);
       expect(deck.filter((c) => c.kind === "choice")).toHaveLength(
-        [8, 8, 8, 14, 7, 11, 4, 6, 6, 7][Number(d.id.slice(-2)) - 1],
+        [8, 8, 8, 8, 7, 11, 4, 6, 6, 7][Number(d.id.slice(-2)) - 1],
       );
       expect(deck.filter((c) => c.objective === "Abschluss")).toEqual(
         deck.slice(-4),
@@ -846,4 +846,80 @@ it("introduces chess vocabulary in playing order before using it independently",
   expect(game.get("a5")).toMatchObject({ type: "b", color: "b" });
   expect(game.isAttacked("a5", "w")).toBe(true);
   expect(game.isAttacked("a7", "w")).toBe(false);
+});
+
+it("builds Deck 04 from one clear attack to four independent transfers", async () => {
+  const { deckCards } = await import("../src/order");
+  const p = parse(
+    JSON.parse(readFileSync("public/ChessClueMaster.json", "utf8")),
+  );
+  const stack = deckCards(p, "mini-04");
+  expect(stack.slice(0, 2).map((c) => c.objective)).toEqual([
+    "Regelkarte",
+    "Geschichtenkarte",
+  ]);
+  expect(stack[26].kind).toBe("creative");
+  const tasks = stack.filter((c) => !["creative", "rules"].includes(c.kind));
+  expect(tasks).toHaveLength(48);
+  expect(
+    stack.slice(0, -4).reduce((sum, c) => sum + (c.editions[0].points ?? 0), 0),
+  ).toBe(131);
+  expect(tasks[39].front[0].marks).toEqual([]);
+  const position = (id: number) =>
+    tasks.findIndex((c) => c.id === "M04-mini-" + String(id).padStart(3, "0"));
+  for (const sequence of [
+    [1, 2, 3, 4, 5, 9, 12, 10, 11, 14, 13, 15, 16, 17, 18, 19],
+    [21, 22, 23, 24, 25, 26, 27, 28, 47],
+    [29, 30, 31, 32, 42],
+    [33, 35, 34, 36, 48],
+    [38, 37, 39, 40],
+  ]) {
+    const order = sequence.map(position);
+    expect(order[0]).toBeGreaterThanOrEqual(0);
+    expect(order).toEqual([...order].sort((a, b) => a - b));
+  }
+  for (const c of tasks.slice(0, 3)) {
+    expect(c.front[0]).toMatchObject({ cutout: 5, coordinates: false });
+    expect(c.question.de + c.hints[0].de).not.toMatch(/\b[a-h][1-8]\b/);
+  }
+  for (const [id, rule] of [
+    [1, /Feld des Königs.*Schach/],
+    [12, /deckt/],
+    [10, /zwischen.*blockierst/],
+    [13, /fliehen.*schlagen.*blockieren/],
+    [21, /Rochade.*zusammen/],
+    [27, /überqueren/],
+    [28, /Start.*Weg.*Ziel/],
+    [29, /letzte Reihe/],
+    [33, /Doppelschritt.*übersprungene/],
+    [34, /direkte Antwort/],
+    [39, /Plus bedeutet Schach/],
+    [40, /Raute.*#.*bedeutet matt/],
+  ] as const) {
+    const c = tasks[position(id)];
+    expect(
+      c.hints
+        .slice(0, c.visible)
+        .map((h) => h.de)
+        .join(" "),
+      c.id,
+    ).toMatch(rule);
+  }
+  for (let i = 2; i < tasks.length; i++)
+    expect(tasks.slice(i - 2, i + 1).every((c) => c.kind === "choice")).toBe(
+      false,
+    );
+  for (const c of tasks.slice(-4)) {
+    expect(c).toMatchObject({
+      stage: "P5",
+      visible: 0,
+      objective: "Abschluss",
+    });
+    expect(c.front.length).toBe(1);
+    expect(
+      tasks
+        .slice(0, -4)
+        .some((t) => t.front.some((b) => b.fen === c.front[0].fen)),
+    ).toBe(false);
+  }
 });

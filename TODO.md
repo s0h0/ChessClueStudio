@@ -1,5 +1,10 @@
 # Implementation backlog
 
+## Deck 04 · Schütze deinen König
+
+- [x] [48 Aufgaben](docs/reviews/deck-04.md) vom Angriff bis zur eigenständigen Rettung überarbeiten. Sonderzüge schrittweise zeigen und die Rückseiten prüfen.
+- [ ] Mit Kindern und Trainer Matt gegen Patt sowie den Unterschied zwischen Einzel- und Doppelschritt nach einer Pause an neuen Beispielen prüfen. Papierprobe und Screenreader stehen aus.
+
 ## Starter Set im Shop
 
 - [x] Starter Set für 49,95 € mit dem freigegebenen geschlossenen Kartonbild, fünf Lernpfaden und zehn Aktionskarten ergänzen. [Umfang und Prüfung](docs/reviews/starter-set-shop.md)

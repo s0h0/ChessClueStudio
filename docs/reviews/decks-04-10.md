@@ -1,12 +1,14 @@
 # Decks 04 bis 10 · Vom Erkennen zum eigenen Plan
 
+Den aktuellen Lernweg für [Deck 04](deck-04.md) zeigt der Einzelreview. Die früheren Befunde weiter unten beziehen sich auf die damalige Ausgabe.
+
 Gegenüber 3a8c62a ändern sich die 296 öffentlichen Aufgaben der sieben Decks. IDs, Lernziele, Reihenfolge, Voraussetzungen, Punkte und die übrigen Decks bleiben erhalten. Die Regelkarte liegt obenauf, die freie Fantasiekarte mit einem Punkt in der Mitte. Zuletzt folgen jeweils vier Testaufgaben ohne Tipp. Für eine vollständige Lösung müssen alle gefragten Teile stimmen. Eigene Züge zählen, wenn sie die Bedingungen auf der Karte erfüllen.
 
 ## Was die Kinder üben
 
 | Druckmuster | Aufgaben | mit Tipp | mit Brett | Zuordnung | Auswahl | Einstieg und Transfer |
 |---|---:|---:|---:|---:|---:|---|
-| [04](../../public/Deck-04.pdf) | 48 | 32 | 33 | 1 | 14 | Vom Zugweg zum Schach. Mit einem zweiten Brett die Deckung prüfen, Matt von Patt unterscheiden und Sonderzüge mit der anderen Farbe ausführen. |
+| [04](../../public/Deck-04.pdf) | 48 | 37 | 39 | 1 | 8 | Vom Zugweg zum Schach. Mit einem zweiten Brett die Deckung prüfen, Matt von Patt unterscheiden und Sonderzüge mit der anderen Farbe ausführen. |
 | [05](../../public/Deck-05.pdf) | 40 | 19 | 32 | 1 | 7 | Vom Angriff zum Rückschlag. Fluchtwege vergleichen, abschirmen und nach dem Schlag nach einem zweiten Angreifer suchen. |
 | [06](../../public/Deck-06.pdf) | 48 | 25 | 36 | 1 | 11 | Vom Doppelangriff zur Kombination. Gabeln bauen, Fesselung und Spieß vergleichen, dann eine Gabel aus Sicht der Verteidigung widerlegen. |
 | [07](../../public/Deck-07.pdf) | 48 | 26 | 43 | 1 | 4 | Rettungen ausschließen, Mattbilder ergänzen, Schutzfiguren erkennen. Bei Matt in zwei die erzwungene Antwort mitspielen. |

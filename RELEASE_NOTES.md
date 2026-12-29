@@ -1,5 +1,9 @@
 # Release notes
 
+## Deck 04 · Alarm am Burgtor
+
+[Deck 04](public/Deck-04.pdf#page=5) beginnt auf 5 × 5 Feldern. Fahrt den Angriff nach und rettet den König. Bei [Matt und Patt](public/Deck-04.pdf#page=13) rückt nur die Dame ein Feld weiter. Beim [Schlagen im Vorbeigehen](public/Deck-04.pdf#page=21) verrät der Pfeil, wie der Bauer auf sein Feld kam. Die 48 Aufgaben enthalten 39 Diagrammaufgaben, acht Auswahlfragen und eine Zuordnung. Die Fantasiekarte folgt auf Aufgabe 24.
+
 ## ChessClue Starter Set · 49,95 €
 
 Der [Shop](https://s0h0.github.io/ChessClueStudio/#kaufen) zeigt das Starter Set mit dem neuen geschlossenen Kartonbild. Enthalten sind die Lernpfade 01–05 mit 247 Karten und zehn zusätzliche Aktionskarten: insgesamt 257 Karten, für 1–8 Spieler ab 5 Jahren. Der Shop bleibt eine Produktvorschau; Bestellungen sind weiterhin nicht freigeschaltet.

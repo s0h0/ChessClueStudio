@@ -5,7 +5,8 @@ import { addMates, diagrams } from "./learning/decks";
 
 import { useMaster } from "./Master";
 import SalesPlan from "./SalesPlan";
-import { Flag } from "lucide-react";
+import { ToolbarXp } from "./learning/ToolbarXp";
+import { ChartNoAxesCombined, Flag } from "lucide-react";
 import { FeedbackSession, useClearFeedback } from "./feedback";
 import { Dashboard, useAudit } from "./quality/dashboard";
 import { audit } from "./quality/audit";
@@ -1237,6 +1238,7 @@ function App() {
           >
             SUITE
           </a>
+          <ToolbarXp />
         </div>
         <nav
           id="sections"
@@ -1246,6 +1248,7 @@ function App() {
           {menu.map(([href, label], i) => {
             const Icon = [
               GraduationCap,
+              ChartNoAxesCombined,
               Gamepad2,
               Bot,
               Layers,
@@ -1337,11 +1340,12 @@ function App() {
       </aside>
       {play === "#verkaufsplan" ? (
         <SalesPlan />
-      ) : navTarget(play) === "#coach" ? (
+      ) : navTarget(play) === "#coach" || play === "#analysepartie" ? (
         <div className="studio-play">
           <iframe
-            title="KI-Coach"
-            key={play} src={play === "#coach/berichte" ? "./coach/index.html#berichte" : "./coach/index.html"}
+            title={play === "#analysepartie" ? "Analysepartie" : "KI-Coach"}
+            key={play}
+            src={"./coach/index.html" + (play === "#coach/berichte" ? "#berichte" : play === "#analysepartie" ? "#analyse" : "")}
             allow="microphone 'self'"
             className="studio-coach"
           />

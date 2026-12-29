@@ -96,7 +96,11 @@ export function persist() {
             }
             store.put(copy);
           };
-          tx.oncomplete = resolve;
+          tx.oncomplete = () => {
+            resolve();
+            if (window.parent !== window && copy.attempts.length !== req.result?.attempts?.length)
+              window.parent.postMessage("chessclue:xp", location.origin);
+          };
           tx.onabort = reject;
         }),
     )

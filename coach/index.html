@@ -15,15 +15,20 @@
     </div>
     <section id="setup" inert>
       <div class="quick">
+        <img src="../src/assets/analysis-board.svg" alt="" />
         <div>
+          <small>MIT CLUE SPIELEN</small>
           <strong>Deine Analysepartie</strong>
           <span
-            >Spiele 10 eigene Züge oder bis zum Partieende. Danach zeigt Clue
-            dir, was du üben kannst.</span
+            >Spiele 10 eigene Züge oder bis zum Partieende. Clue prüft deine
+            Entscheidungen und zeigt dir im Bericht, was du als Nächstes üben
+            kannst.</span
           >
+          <div class="actions">
+            <button id="diagnostic">Analysepartie starten</button>
+            <button id="showReports">Meine Berichte</button>
+          </div>
         </div>
-        <button id="diagnostic">Analysepartie starten</button>
-        <button id="showReports">Meine Berichte</button>
       </div>
       <p class="reward">
         <strong id="xp"></strong> · 5 XP für jede neue Aufgabe, die du ohne
@@ -214,7 +219,28 @@
           Profile trennen Übungsdaten auf diesem Gerät. Sie sind nicht
           passwortgeschützt.
         </p>
-        <h2 id="reportHeading" tabindex="-1">Meine Berichte · Letzte Partie</h2>
+        <section class="report-panel" aria-labelledby="reportHeading">
+          <h2 id="reportHeading" tabindex="-1">Meine Berichte</h2>
+          <p id="scope"></p>
+          <div class="metrics">
+            <div><b id="count-games">0</b>Partien</div>
+            <div><b id="count-moves">0</b>Eigene Züge</div>
+            <div><b id="count-total">0</b>Lernchancen</div>
+          </div>
+          <div id="breakdown" hidden>
+            <div class="segments" aria-hidden="true">
+              <i id="segment-0"></i><i id="segment-1"></i><i id="segment-2"></i>
+            </div>
+            <div class="legend">
+              <span><b id="value-0"></b> selbstständig gelöst</span>
+              <span><b id="value-1"></b> mit Hilfe gelöst</span>
+              <span><b id="value-2"></b> verpasst</span>
+            </div>
+          </div>
+          <p id="emptyChart"></p>
+          <button id="recommend" hidden></button>
+        </section>
+        <h2>Letzte Partie</h2>
         <div id="processing" role="status"></div>
         <button id="retryJob" hidden>Analyse fortsetzen</button>
         <div id="latest"></div>

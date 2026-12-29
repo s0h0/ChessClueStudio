@@ -957,3 +957,18 @@ figcaption {
 .adventure{max-width:58rem;margin:auto;padding:1rem}
 .adventure .cta{margin:1rem 0}
 .adventure h1,.island h2{overflow-wrap:anywhere}
+
+.word .suite-home { display:inline-block; vertical-align:middle; }
+.toolbar-xp {
+  display:inline-flex; align-items:center; gap:4px; padding:3px 8px;
+  margin-left:6px; border-radius:20px; font-size:12px; font-weight:750;
+  color:#ffe49e; background:#493463; letter-spacing:0; vertical-align:middle;
+  white-space:nowrap;
+}
+.toolbar-xp span { color:#ffcd55; }
+@media(max-width:420px) {
+  .toolbar-xp { font-size:11px; padding:1px 5px; margin-left:3px; }
+  .word .suite-home { letter-spacing:1px; }
+}
+.word .brand-line { display:flex; }
+@media(max-width:1000px) { .word .brand-line { justify-content:center; } }

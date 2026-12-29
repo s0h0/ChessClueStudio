@@ -518,6 +518,7 @@ export function Academy({
           return;
         }
         local.save(h);
+        window.postMessage("chessclue:xp", location.origin);
       } catch {
         warn(true);
       }
@@ -572,11 +573,15 @@ export function Academy({
             <BookOpen />
             {t("Lernen", "Learn")}
           </a>
+          <a href={embedded ? "#analysepartie" : "../#analysepartie"}>
+            {t("Analysepartie", "Analysis game")}
+          </a>
           <a href="#spielen">
             <Gamepad2 />
             {t("Card Battle online", "Card Battle online")}
           </a>
         </nav>
+        <strong className="learning-xp"><Star size={16} fill="#ffcc58" aria-hidden="true" />{xp} XP</strong>
         <select
           aria-label="Sprache / Language"
           value={lang}
@@ -952,6 +957,7 @@ export function Academy({
                 )
                   try {
                     local.clear();
+                    window.postMessage("chessclue:xp", location.origin);
                     forgetStep();
                     clearPaths();
                     clearFeedback(academy);

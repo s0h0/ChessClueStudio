@@ -1,5 +1,6 @@
 export const menu = [
   ["#learn", "Lernen"],
+  ["#analysepartie", "Analysepartie"],
   ["#spielen", "Card Battle online"],
   ["#coach", "KI-Coach"],
   ["#kartenspiele", "Card Game"],

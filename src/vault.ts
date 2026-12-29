@@ -26,6 +26,9 @@ async function key(pass: string, salt: Uint8Array<ArrayBuffer>) {
   );
 }
 export async function seal(p: Project, pass: string) {
+  return encryptJSON(parse(p), pass);
+}
+export async function encryptJSON(value: unknown, pass: string) {
   if (pass.trim().length < 14)
     throw Error("Use a strong passphrase of at least 14 characters");
   const salt = crypto.getRandomValues(new Uint8Array(16)),
@@ -33,7 +36,7 @@ export async function seal(p: Project, pass: string) {
   const data = await crypto.subtle.encrypt(
     { name: "AES-GCM", iv },
     await key(pass, salt),
-    encoding.encode(JSON.stringify(parse(p))),
+    encoding.encode(JSON.stringify(value)),
   );
   return JSON.stringify({
     version: 1,
@@ -44,6 +47,13 @@ export async function seal(p: Project, pass: string) {
   });
 }
 export async function openVault(text: string, pass: string | CryptoKey) {
+  return decryptJSON(text, pass, parse);
+}
+export async function decryptJSON<T>(
+  text: string,
+  pass: string | CryptoKey,
+  validate: (value: unknown) => T,
+) {
   try {
     const v = JSON.parse(text),
       iv = decode(v.iv),
@@ -60,7 +70,7 @@ export async function openVault(text: string, pass: string | CryptoKey) {
       typeof pass === "string" ? await key(pass, salt) : pass,
       decode(v.data),
     );
-    return parse(JSON.parse(new TextDecoder().decode(bytes)));
+    return validate(JSON.parse(new TextDecoder().decode(bytes)));
   } catch {
     throw Error("Cannot unlock. Check the file and passphrase.");
   }

@@ -1,3 +1,4 @@
+import type { BookPublication } from "./publishing/model";
 import { menu, navTarget, publicRoute } from "./routes";
 import { addMates, diagrams } from "./learning/decks";
 
@@ -103,6 +104,7 @@ function historyURL(hash: string) {
     location.pathname + location.search + hash,
   );
 }
+const BookPublishing = lazy(() => import("./publishing/BookPublishing"));
 const StudioPlay = lazy(() => import("./StudioPlay"));
 function playRoute() {
   return publicRoute(location.hash);
@@ -138,6 +140,7 @@ function App() {
     expand(false);
     trigger.current?.focus({ preventScroll: true });
   }
+  const [book, setBook] = useState<BookPublication>();
   const [p, set] = useState<Project>(initial),
     [history, remember] = useState<Project[]>([]),
     [tab, go] = useState(
@@ -289,6 +292,7 @@ function App() {
     if (!startup) clearFeedback();
     resetAudit();
     setMasterLoaded(fromMaster);
+    setBook(undefined);
     set(d);
     remember([]);
     pick("");
@@ -1261,6 +1265,7 @@ function App() {
               clearFeedback();
               resetAudit();
               setMasterLoaded(false);
+              setBook(undefined);
               set(empty());
               remember([]);
               password("");
@@ -1327,6 +1332,14 @@ function App() {
             <p role="status" className="panel">
               {note}
             </p>
+          )}
+          {tab === 4 && !card && (
+            <details className="panel">
+              <summary>Book Publishing · KDP</summary>
+              <Suspense fallback="Loading…">
+                <BookPublishing p={p} book={book} update={setBook} run={run} />
+              </Suspense>
+            </details>
           )}
           {body}
         </main>

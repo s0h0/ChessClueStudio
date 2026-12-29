@@ -42,3 +42,7 @@ The owner authorized Learning Academy, Train and shared deterministic QA alongsi
 ## Pages release preference
 
 For completed, requested changes to ChessClue Studio, the owner authorizes publishing to the existing GitHub Pages site after review and passing checks, without another publication prompt. Honor any later instruction to hold a release. This applies to the app and public documentation only. Keep the existing privacy and learning-content review gates. Follow [the release and rollback guide](docs/ROLLBACK.md). Record the previous verified live commit as a remote tag before merging. Verify the deployment and affected flow on the live site, then report both the live link and rollback point.
+
+## Prototype release preference
+
+For prototype deployments always include the latest approved encrypted .vault from the studio-prototype release and verify the import flow. If the owner supplies a newer approved encrypted prototype snapshot, upload it under a unique neutral filename before deploying. Do not select private local backups, publish plaintext, include passphrases or substitute sample content. Report any missing snapshot. Preserve the previous encrypted release asset for rollback. See docs/SECURITY.md.

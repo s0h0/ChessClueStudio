@@ -1,3 +1,4 @@
+import { PrototypeVault } from "./PrototypeVault";
 import SalesPlan from "./SalesPlan";
 import { Flag } from "lucide-react";
 import { FeedbackSession, useClearFeedback } from "./feedback";
@@ -256,11 +257,13 @@ function App() {
       }
     });
   }
-  function load(d: Project) {
+  const [loadedDigest, setDigest] = useState("");
+  function load(d: Project, digest = "") {
     if (dirty && !confirm("Discard unsaved changes and replace this project?"))
-      return;
+      return false;
     clearFeedback();
     resetAudit();
+    setDigest(digest);
     set(d);
     remember([]);
     pick("");
@@ -270,6 +273,7 @@ function App() {
     mark(false);
     clear();
     nav(0);
+    return true;
   }
   async function run(f: () => Promise<void>) {
     wait(true);
@@ -947,9 +951,9 @@ function App() {
             </button>
             <button
               onClick={() =>
-                run(async () =>
-                  load(await openVault(await readVault(vault), pass)),
-                )
+                run(async () => {
+                  load(await openVault(await readVault(vault), pass));
+                })
               }
             >
               Unlock saved
@@ -977,7 +981,10 @@ function App() {
             onChange={(e) => {
               const file = e.target.files?.[0];
               e.target.value = "";
-              if (file) run(async () => load(await read(file, pass)));
+              if (file)
+                run(async () => {
+                  load(await read(file, pass));
+                });
             }}
           />
           {p.cards.some((c) => c.legacy) && (
@@ -1183,6 +1190,7 @@ function App() {
               revokeDownloads();
               clearFeedback();
               resetAudit();
+              setDigest("");
               set(empty());
               remember([]);
               password("");
@@ -1308,6 +1316,15 @@ function App() {
             </div>
             {tools}
           </header>
+          {(tab === 0 || tab === 5) && !card && (
+            <PrototypeVault
+              key={tab}
+              loadedDigest={loadedDigest}
+              load={load}
+              project={p}
+              disabled={busy}
+            />
+          )}
           {dirty && (
             <button className="unsaved" onClick={() => nav(5)}>
               Unsaved changes · Save in Workspace

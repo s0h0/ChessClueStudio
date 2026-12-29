@@ -20,3 +20,7 @@ Navigation unit tests and the focused Chromium test passed against Vite, includi
 ## Technical snapshot review for Pages
 
 The sole changed key was logic. Reviewed the added route, the inclusion of CardGame in the audit and its use of the existing practice flow and chess.js legal moves for the fixed, single-solution position. Verified the protected mating square, explanation, keyboard retry and catalogue bindings. Accepted only that technical fingerprint for the public demo. No trainer approval is asserted. The separate mini-deck concepts on main remain outside the shop catalogue.
+
+## Basics catalogue navigation
+
+This small read-only navigation change reuses the ten public mini-decks without changes to questions, objectives, sequence or answer logic. Compared metadata and task counts to the default master, and prerequisites to the mini-deck concept. The separate 164-card shop draft is labelled separately. The sole technical snapshot change covers links in CardGame and route selection in product. Accepted after diff inspection and independent QA review with no blockers. No change to trainer approval. Focused Chromium checks verified all three tile links, back navigation, topic disclosure and mobile reload. The existing image filename test requires production assets and is checked in Pages CI.

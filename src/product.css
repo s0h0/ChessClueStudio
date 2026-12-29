@@ -1425,3 +1425,25 @@ header .logo {
 .game-app:not(.embedded) > header {
   flex-wrap: wrap;
 }
+
+/* The native link covers the tile. Existing actions remain independent. */
+.shop-featured, .cg-decks > div {position:relative}
+.sets-link {display:inline-flex;align-items:center;gap:6px;color:#593099;font-weight:700}
+.sets-link::after {content:"";position:absolute;inset:0;border-radius:22px;z-index:1}
+.sets-link:hover::after {box-shadow:inset 0 0 0 2px #9874cf}
+.sets-link:focus-visible::after {outline:3px solid #593099;outline-offset:-4px}
+.shop-featured .shop-info :is(details,button,form),.cg-gallery button,.cg-decks button {position:relative;z-index:2}
+.card-sets {max-width:1020px;margin:auto;padding:12px 0 70px}
+.card-sets small {display:block;margin-top:34px}
+.card-sets h1 {font-size:clamp(38px,6vw,66px);margin:10px 0}
+.card-sets > p {max-width:74ch}
+.sets-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,370px),1fr));gap:22px;margin-top:30px;align-items:start}
+.sets-grid section {background:white;border:1px solid #e6e1ea;border-radius:20px;overflow:hidden}
+.sets-band {display:flex;align-items:center;gap:8px;color:white;font-size:15px;font-weight:bold;padding:14px 22px}
+.sets-band span {margin-left:auto}
+.sets-info {padding:22px;overflow-wrap:anywhere}
+.sets-info h2 {font-size:26px;line-height:1.15;margin:0}
+.sets-info p {margin:12px 0}
+.sets-info details {border-top:1px solid #e6e1ea}
+.sets-info summary {color:#593099;padding:14px 0 0;min-height:44px}
+.sets-info ul {padding-left:22px;margin-bottom:0}

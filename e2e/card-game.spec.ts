@@ -57,3 +57,38 @@ test("Card Game catalogue, examples, rules and learning map", async ({
     ).toBeLessThanOrEqual(width);
   }
 });
+
+test("Basics tiles open a standalone set catalogue", async ({ page }) => {
+  for (const [path, tile] of [
+    ["#kaufen", ".shop-featured"],
+    ["#kartenspiele", ".cg-decks > div:first-child"],
+    ["#kartenspiele", ".cg-gallery"],
+  ]) {
+    await page.goto("/" + path);
+    const image = page.locator(tile + " img");
+    await image.scrollIntoViewIfNeeded();
+    const box = (await image.boundingBox())!;
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    await expect(page).toHaveURL(/#kartenspiele\/basics$/);
+    await expect(page.locator(".sets-grid h2")).toHaveCount(10);
+    await expect(
+      page.locator(".cg-rules,#proberunde,.cg-mate,.cg-map,#kaufen"),
+    ).toHaveCount(0);
+    await page.locator(".sets-grid summary").first().press("Enter");
+    await expect(
+      page.getByText("Hell und dunkel", { exact: true }),
+    ).toBeVisible();
+    await page
+      .getByRole("link", { name: "Card Game", exact: true })
+      .last()
+      .click();
+    await expect(page).toHaveURL(/#kartenspiele$/);
+  }
+  await page.setViewportSize({ width: 320, height: 680 });
+  await page.goto("/#kartenspiele/basics");
+  await page.reload();
+  await expect(page.locator(".sets-grid section")).toHaveCount(10);
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(320);
+});

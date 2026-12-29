@@ -143,6 +143,11 @@ export function Shop({ rules }: { rules: React.ReactNode }) {
                 <div className="shop-info">
                   <small>{format}</small>
                   <h2>{name}</h2>
+                  {id === 1 && (
+                    <a className="sets-link" href="#kartenspiele/basics">
+                      Kartensets ansehen <ArrowRight size={17} />
+                    </a>
+                  )}
                   <strong>
                     {(price / 100).toFixed(2).replace(".", ",")} €
                     {id === 4 ? " monatlich" : ""}

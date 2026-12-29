@@ -5,6 +5,7 @@
  ["main",4,"#kartenspiele","Card Game","Kartenspiele","Decks und Lernziele"],
  ["main",5,"#regeln","Regeln","Regelwerk","Beibehalten"],
  ["main",6,"#kaufen","Shop","Produktübersicht","Beibehalten"],
+ ["cards",1,"#kartenspiele/basics","Kartensets","Card Game Basics","Setübersicht"],
  ["home",1,"#suite","Suite","Start und Logo","Gemeinsame Lernübersicht mit #learn"],
  ["learning",1,"#learn/start","Lernpfad fortsetzen","Verlauf","Gespeicherte Aufgabe prüfen"],
  ["learning",2,"#train","Freies Üben","Zweiter Einstieg","Kompatibler Einstieg unter Lernen"],

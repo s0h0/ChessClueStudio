@@ -1,5 +1,11 @@
 # Implementation backlog
 
+## Worksheets · First learning topic
+
+- [x] Add five monochrome-first A4 sheets, separate solutions, teacher/parent presentation, shared authoring guidelines and a dedicated preview/download menu.
+- [x] Complete four independent reviews, resolve findings and re-verify the reviewed technical snapshot; see [review record](docs/reviews/worksheets.md).
+- [ ] Observe children and obtain trainer/physical photocopier proof before educational/print approval. Topics 02–10 remain planned under the common pack structure.
+
 ## Deck 01 · Redaktion
 
 - [x] Feldrahmen, markierte Lösungswörter, Bildauswahl, Hilfen und vereinfachte Aufgabe 007 für alle 32 Karten geprüft. Konzept und Legende aktualisiert.

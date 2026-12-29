@@ -91,3 +91,13 @@ it("validates the public collection even for a data-only update", () => {
   expect(scope.unit).toContain("tests/master-cards.test.ts");
   expect(scope.browser).toContain("prototype\\.spec\\.ts ");
 });
+
+it("keeps worksheet source and generated artifact changes in the focused gate", () => {
+  for (const path of ["design/worksheets/mini-01.json", "public/worksheets/mini-01/worksheets.pdf", "src/worksheets/catalogue.json"]) {
+    const scope = plan([path]);
+    expect(scope.worksheets).toBe(true);
+    expect(scope.unit).toContain("tests/worksheets.test.ts");
+    expect(scope.browser).toContain("worksheets\\.spec\\.ts ");
+  }
+  expect(plan(["README.md"]).worksheets).toBe(false);
+});

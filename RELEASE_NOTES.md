@@ -1,5 +1,9 @@
 # Release notes
 
+## Worksheets · 2026-12-29
+
+The new **Arbeitsblätter** menu previews and downloads five A4 pages for “Entdecke das Schachbrett”, plus separate solutions and an eight-slide teacher/parent presentation. The monochrome-first worksheets share a reusable discover/practise/explain structure. [Concept and authoring guidelines](docs/WORKSHEET_GUIDELINES.md) document future topic packs; topics 02–10 are explicitly in preparation. This teaching preview does not write learning progress or game points. Child trials and physical print approval remain pending.
+
 ## Deck 01 · Feldrahmen und Tipps
 
 Blau gestrichelte Rahmen zeigen Startfelder, gelbe Rahmen die Auswahl. Im Antwortsatz ist nur die Lösung fett und grün. Bei der Brettwahl bleibt A blau und B orange. Das richtige Brett erhält einen grünen Rahmen. Die Karten 005 und 021 geben Tipps, 007 fragt nach der Brettlage. Neue Rückseitenbilder erklären 004, 006, 007, 008, 025 und 026. Die [Legende](public/Mini-Decks.pdf#page=8) und das [Druckmuster](public/Deck-01.pdf) zeigen die Änderungen.

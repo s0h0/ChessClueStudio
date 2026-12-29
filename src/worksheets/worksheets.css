@@ -1,0 +1,22 @@
+.worksheets { padding: 18px 0 64px; }
+.worksheets h1 { font-size: clamp(32px,5vw,56px); line-height: 1.15; margin: 12px 0; }
+.worksheets h2 { font-size: clamp(22px,3vw,30px); }
+.ws-intro { padding: clamp(20px,4vw,40px); border: 2px solid #302248; border-radius: 30px 12px 30px 12px; background: #f0ebf9; box-shadow: 5px 5px 0 #302248; }
+.ws-intro p { max-width: 760px; }
+.ws-print { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+.ws-topic { margin: 30px 0 20px; }
+.worksheets label { display: block; font-weight: 700; margin-bottom: 8px; }
+.worksheets select { max-width: 100%; width: 100%; min-height: 48px; padding: 10px; border: 1px solid #65587a; border-radius: 9px; font: inherit; background: white; color: #242039; }
+.ws-status, .ws-planned { padding: 16px; border: 1px dashed #65587a; border-radius: 12px; }
+.ws-downloads { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; margin: 26px 0 36px; }
+.ws-downloads article { min-width: 0; border: 1px solid #d5ccdf; border-radius: 18px; padding: 22px; background: white; }
+.ws-downloads h3 { margin: 10px 0; }
+.worksheets a { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 0; text-decoration: underline; overflow-wrap: anywhere; }
+.worksheets a svg { flex: 0 0 auto; }
+.worksheets :focus-visible { outline: 3px solid #593585; outline-offset: 4px; }
+.ws-sheet { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); align-items: start; gap: 28px; margin-top: 20px; }
+.ws-sheet img { display: block; width: 100%; height: auto; border: 1px solid #c8c0d0; box-shadow: 4px 6px 0 #e4dfea; }
+.ws-sheet details, .ws-pattern { margin-top: 24px; padding: 16px; border: 1px dashed #b5a9c5; border-radius: 12px; }
+.worksheets summary { min-height: 44px; padding: 8px 0; }
+.ws-pattern { margin-top: 28px; }
+@media(max-width: 760px) { .ws-downloads,.ws-sheet { grid-template-columns: 1fr; } .ws-intro { box-shadow: 3px 3px 0 #302248; } }

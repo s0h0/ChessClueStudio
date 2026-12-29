@@ -8,6 +8,7 @@ const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 export function plan(files, present = () => true) {
   const has = (re) => files.some((f) => re.test(f));
   const server = has(/^server\//);
+  const worksheets = has(/^(design\/worksheets\/|src\/worksheets\/|public\/worksheets\/|e2e\/worksheets\.|tests\/worksheets\.)/);
   const rooms = has(
     /^(server\/(?!commerce\/)|src\/(online\/|live\.|match\.)|scripts\/check-(rooms|diagnostics)|e2e\/room\.)/,
   );
@@ -76,7 +77,11 @@ export function plan(files, present = () => true) {
     unit.add("tests/online.test.ts");
     browser.add("room\\.spec\\.ts ");
   }
-  return { server, rooms, pdf, unit: [...unit], browser: [...browser] };
+  if (worksheets) {
+    unit.add("tests/worksheets.test.ts");
+    browser.add("worksheets\\.spec\\.ts ");
+  }
+  return { server, rooms, pdf, worksheets, unit: [...unit], browser: [...browser] };
 }
 
 function changes() {
@@ -120,6 +125,7 @@ if (
         server: scope.server,
         rooms: scope.rooms,
         pdf: scope.pdf,
+        worksheets: scope.worksheets,
         browser: scope.browser.length > 0,
       }))
         appendFileSync(process.env.GITHUB_OUTPUT, k + "=" + v + "\n");

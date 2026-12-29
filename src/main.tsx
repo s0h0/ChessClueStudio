@@ -1222,6 +1222,7 @@ function App() {
               Bot,
               Layers,
               BookOpen,
+              Printer,
               ShoppingBag,
             ][i];
             return (

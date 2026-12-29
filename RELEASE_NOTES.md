@@ -111,3 +111,7 @@ Record version, date, user-visible changes, fixes, known limitations and verific
 
 ## Room connection diagnostics
 - Open the connection log in any room or use the debug page. Copy, save or clear UTC events locally. Room negotiation now allows more time on slow devices.
+
+## Twelve-player rooms
+- All six room modes accept twelve people including the host. Larger groups get a scrollable roster, readiness count and compact progress. Open tabs from an earlier release should reload before joining.
+- Large snapshots travel in bounded pieces over WebRTC. Thirty-seat policy and protocol tests prepare future server-hosted classes. The public limit is twelve.

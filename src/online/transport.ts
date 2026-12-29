@@ -1,3 +1,4 @@
+import { decoder, sendSnapshot } from "./frames";
 import { trace, observe, safeType } from "./trace";
 import { incoming } from "./protocol";
 import type { DataConnection, PeerOptions, Peer as Client } from "peerjs";
@@ -332,7 +333,15 @@ export function connectRoom(
             c.send(hello);
           }
         });
-        c.on("data", (m) => receive(m as Message));
+        c.on(
+          "data",
+          decoder(receive, () => {
+            if (current()) {
+              trace("invalid snapshot frame");
+              lost();
+            }
+          }),
+        );
         c.on("close", lost);
         c.on("error", lost);
         send = (m) => {
@@ -380,7 +389,7 @@ function serve(hub: Hub, c: DataConnection) {
     trace("received hello");
     client = hub.attach(raw as Hello, {
       send: (m) => {
-        if (c.open) c.send(m);
+        if (c.open) sendSnapshot(m, (packet) => c.send(packet));
       },
       close: () => c.close(),
     });

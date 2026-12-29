@@ -133,3 +133,7 @@ Card dimensions, manufacturer, artwork rights, authoritative dataset, print colo
 ## Mobile room diagnosis
 - [x] Add tab-local WebRTC and WebSocket diagnostics, export and failed-join checks.
 - [ ] Compare host and guest logs from the affected phones. A successful test on one network cannot verify other network policies.
+
+## Group size
+- [x] Twelve public seats across six modes with reconnect, large result and capacity tests.
+- [ ] Before enabling 30 seats, run a managed WebSocket classroom pilot with physical devices, simultaneous answers and school-network reconnect tests.

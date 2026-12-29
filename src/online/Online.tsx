@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { Copy, Share2, Users, Wifi, X } from "lucide-react";
 import { Question } from "../pool/Player";
-import { version, validResponse, betaPool } from "../pool/engine";
+import { validResponse, betaPool } from "../pool/engine";
 import { teamRole } from "./game";
 import { connectRoom, service } from "./transport";
 import {
@@ -27,7 +27,7 @@ import {
   type Snapshot,
 } from "./game";
 import { roomCode, codeHint, roomURL } from "./invitation";
-import type { Hello } from "./hub";
+import { roomVersion as version, type Hello } from "./hub";
 
 export const roomPrivacy = service
   ? "Der Spielserver sieht deine IP-Adresse und speichert den Spielstand vorübergehend."
@@ -415,8 +415,8 @@ function Room({
         <p role="alert">{error}</p>
         {error.includes("voll") && (
           <p>
-            Für mehr als zwei Personen kann die Spielleitung Team oder Turnier
-            wählen, solange die Lobby offen ist.
+            Alle {capacity("Klassisch")} Plätze sind belegt. Versuche es erneut,
+            sobald jemand die Lobby verlässt.
           </p>
         )}
         <div className="controls">
@@ -540,11 +540,21 @@ function Room({
               </select>
             </label>
           )}
-          {host && !status && <Invite code={hello.code} />}
+          {host &&
+            !status &&
+            (s.players.length === capacity(mode) ? (
+              <details>
+                <summary>Raum voll · Einladung anzeigen</summary>
+                <Invite code={hello.code} />
+              </details>
+            ) : (
+              <Invite code={hello.code} />
+            ))}
           <h2>
             Wer spielt mit?{" "}
-            <small>
-              {s.players.length}/{capacity(mode)}
+            <small className="seat-summary">
+              {s.players.length}/{capacity(mode)} ·{" "}
+              {s.players.filter((p) => p.ready).length} bereit
             </small>
           </h2>
           {!blocked && (
@@ -625,15 +635,25 @@ function Room({
               {s.players.length} haben geantwortet
             </div>
           )}
+          {lobby && s.players.length > 4 && (
+            <div className="fine">↕ Liste scrollen, um alle zu sehen</div>
+          )}
           <div
-            className={lobby ? "roster" : "roster progress-strip"}
+            className={
+              lobby
+                ? "roster" + (s.players.length > 4 ? " large-roster" : "")
+                : "roster progress-strip"
+            }
+            tabIndex={s.players.length > 4 ? 0 : undefined}
+            role="group"
+            aria-label="Mitspielende"
             aria-live="polite"
           >
             {s.players.map((p) => (
               <div key={p.id} className={p === me ? "self" : ""}>
                 <b>
+                  {p === me ? "Du · " : ""}
                   {title(p)}
-                  {p === me ? " (du)" : ""}
                 </b>
                 {!lobby && (
                   <span>
@@ -694,8 +714,8 @@ function Room({
               <>
                 <Options s={s} send={send} />
                 <p className="fine">
-                  Für 3–4 Personen wähle Team oder Turnier, für 5–8 Turnier.
-                  Änderungen setzen die Bereitschaft zurück.
+                  Die Spielleitung zählt als ein Platz. Änderungen setzen die
+                  Bereitschaft zurück.
                 </p>
               </>
             ) : (
@@ -796,7 +816,10 @@ function Round({
         }}
       />
       {review && (
-        <div>
+        <div
+          className={s.players.length > 4 ? "round-list" : undefined}
+          tabIndex={s.players.length > 4 ? 0 : undefined}
+        >
           {s.players.map((p) => (
             <div key={p.id}>
               {title(p)} · {outcome(p.history[s.round])}

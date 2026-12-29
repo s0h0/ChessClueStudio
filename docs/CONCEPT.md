@@ -30,14 +30,14 @@ Beim Erstellen und Beitreten schlägt das Spiel einen zufälligen Fantasienamen 
 
 Die Spielleitung wählt Modus, fünf oder zehn Aufgaben, Grundlagen, gemischte Aufgaben oder Taktik und gegebenenfalls ein Zeitlimit. Alle sehen die Regeln, die Verbindung und wer bereit ist. Änderungen erfordern erneute Zustimmung. Nach dem Start zählen alle gemeinsam von drei herunter. Die Auswahl eines Feldes gibt die Antwort sofort ab. Bis zur Auflösung sehen andere nur, wer schon geantwortet hat. Erst danach erscheinen Punkte, Lösung und Begründung. Alle bestätigen den nächsten Schritt. Eine gemeinsame Auswertung zeigt richtige, falsche und fehlende Antworten je Runde. Wer Revanche wählt, stimmt im selben Raum für ein neues Spiel.
 
-- Klassisch spielt zu zweit um Punkte. Die Aufgabenwerte reichen von eins bis fünf.
+- Klassisch spielt mit zwei bis zwölf Personen um Punkte. Die Aufgabenwerte reichen von eins bis fünf.
 - Blitz belohnt schnelle richtige Antworten mit einem Zusatzpunkt in der ersten Hälfte der Zeit.
 - Team spielt gemeinsam um mindestens 60 Prozent der verfügbaren Punkte.
-- Überleben beginnt mit drei Herzen. Fehler und Zeitüberschreitungen kosten ein Herz. Bei null endet das Duell. Herzen entscheiden vor Punkten.
-- Turnier ist ein simultaner Quizwettbewerb für drei bis acht Kinder mit gemeinsamer Rangliste und geteilten Plätzen.
+- Überleben beginnt mit drei Herzen. Fehler und Zeitüberschreitungen kosten ein Herz. Sobald jemand keine Herzen mehr hat, endet die Partie. Herzen entscheiden vor Punkten.
+- Turnier ist ein simultaner Quizwettbewerb für drei bis zwölf Kinder mit gemeinsamer Rangliste und geteilten Plätzen.
 - Training gibt Tipps, lässt Zeit zum Erklären und zeigt den gemeinsamen Lernfortschritt ohne Siegerdruck.
 
-Das klassische Kurzduell behält seine fünf Vorlagen. Räume verwenden den gemeinsamen Fragenpool. Es handelt sich um ein Quiz, nicht um einen Nachweis von Lernzielen. Keine privaten Karten einbinden.
+Das alte Live-Duell behält seine fünf Vorlagen. Räume verwenden den gemeinsamen Fragenpool. Es handelt sich um ein Quiz, nicht um einen Nachweis von Lernzielen. Keine privaten Karten einbinden.
 
 Ein eigener Spielserver verwaltet kurzlebige Räume, Zeit, bestätigte Antworten und Punkte. Nach einem Verbindungsverlust pausiert die Runde vorübergehend. Der Browser versucht automatisch, den Platz mit einem geheimen Sitzungsschlüssel wieder einzunehmen. Fehlermeldungen unterscheiden falschen Code, vollen Raum, unterbrochene Verbindung und abgelaufene Sitzung. Für statisches Hosting kann der Browser der Spielleitung die Raumlogik über PeerJS übernehmen. Dann muss er geöffnet bleiben und ist Vertrauensinstanz. Ein eigener PeerServer und TURN mit kurzlebigen Zugangsdaten unterstützen WebRTC in eingeschränkten Netzen. Der zentrale Spielbetrieb läuft unabhängig von WebRTC über WebSocket.
 
@@ -106,7 +106,12 @@ Die Verteilung entspricht dem ersten technischen Stand. Trainerprüfung und Erpr
 ### Raumbeitritt und Lobby
 Ein Link aus Studio oder Spielseite, ein QR-Code und die manuelle Eingabe führen in denselben Raum. Einladungen werden erst nach erfolgreicher Anmeldung des Raums angezeigt. Bei kurzen Ausfällen wartet der Gast und versucht es automatisch erneut. Nach einem Fehler bleiben Spielname und Code zur Korrektur erhalten. Die Lobby zeigt freie Plätze, Bereitschaft und die nächste Aktion. Bei browsergeführten Räumen bleibt die Spielleitung auf der Seite.
 
-„Online-Duell erstellen“ überspringt die Namenseingabe der Spielleitung und öffnet direkt die gemeinsame Lobby mit einem generierten Namen und dem Modus Klassisch. Gäste wählen wie bisher ihren Spielnamen. Beide bestätigen ihre Bereitschaft, dann startet die Spielleitung.
+„Online-Duell erstellen“ überspringt die Namenseingabe der Spielleitung und öffnet direkt die gemeinsame Lobby mit einem generierten Namen und dem Modus Klassisch. Gäste wählen wie bisher ihren Spielnamen. Alle bestätigen ihre Bereitschaft, dann startet die Spielleitung.
 
 ### Verbindungsdiagnose
 Auf beiden Geräten lässt sich das Raumprotokoll während des Beitritts öffnen, ohne den Raum zu verlassen. Zeit, Rolle, Vermittlung, ICE, Datenkanal und Antwort des Raums helfen, Fehler einzugrenzen. Persönliche Angaben, Netzwerkadressen, Einladung und Zugangsdaten gehören nicht ins Protokoll. Weitergabe nur durch bewusstes Kopieren oder Speichern.
+
+
+### Gruppengröße
+
+Alle sechs Raummodi unterstützen bis zu zwölf Personen einschließlich Spielleitung. Turnier startet ab drei, alle anderen Modi ab zwei. In großen Gruppen zeigt die Lobby die Anzahl der Bereiten. Auf dem Smartphone bleiben Brett und Aktionen erreichbar. Eine spätere Schulklasse mit 30 Plätzen ist als Testkonfiguration für einen zentral verwalteten Raum vorgesehen. Sie wird im öffentlichen Spiel nicht angeboten. Die Teilnahme bleibt ohne Konto.

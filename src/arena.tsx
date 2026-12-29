@@ -270,10 +270,10 @@ export function Arena({ welcome }: { welcome: ReactNode }) {
                 ? "Im Live-Duell können Verbindungsdienste und Mitspielende deine IP-Adresse sehen."
                 : !rival && (
                     <>
-                      „Online-Duell erstellen“ öffnet direkt einen Raum für zwei
-                      mit einem zufälligen Spielnamen. Unter „Online spielen“
-                      kannst du deinen Namen wählen oder einem Raum beitreten.{" "}
-                      {roomPrivacy}
+                      „Online-Duell erstellen“ öffnet direkt einen Raum für bis
+                      zu zwölf Personen mit einem zufälligen Spielnamen. Unter
+                      „Online spielen“ kannst du deinen Namen wählen oder einem
+                      Raum beitreten. {roomPrivacy}
                     </>
                   )}{" "}
               Teile die Einladung nur mit vertrauten Personen.

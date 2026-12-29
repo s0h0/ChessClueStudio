@@ -38,7 +38,7 @@ For a configured WebRTC relay, start two isolated Chromium profiles with `ROOM_U
 
 ## Joining and reconnecting
 
-The room link contains only the origin, path and room fragment. Both entry points accept a six-character code, a grouped or lowercase code, and a pasted room invitation. The app extracts the code locally, without following an external URL. The host advertises a peer room only after signaling registration. The default classic mode seats two, including the host. Select Team for two to four or Turnier for three to eight before sharing with a larger group.
+The room link contains only the origin, path and room fragment. Both entry points accept a six-character code, a grouped or lowercase code, and a pasted room invitation. The app extracts the code locally, without following an external URL. The host advertises a peer room only after signaling registration. All modes support up to twelve participants including the host. Turnier requires at least three, all other modes at least two.
 
 Missing rooms are retried up to five total attempts within 45 seconds. Reopening the guest view after a brief interruption reuses the seat credential. The host keeps the original PeerJS identity while reconnecting. Temporary loss of signaling prevents new invitations but established WebRTC channels can still carry gameplay. Loss of a player's actual data connection pauses the shared clock. A browser host must keep the original page open. Refreshing it destroys the local room. A WebSocket room service is the deployment option for networks where direct peer connections fail.
 
@@ -50,3 +50,11 @@ This closes the signaling socket immediately before a guest joins and again in a
 Open `/spiel/#spielen/raum/debug` on both devices, create a room and enter its code on the other phone. “Zum Protokoll” jumps to the log. On other room links expand “Verbindungsdiagnose” below the room. Keep each page open. Save both logs before reloading. The last 2,000 events in this tab are available. An omission count identifies a truncated log. It contains UTC times, browser family and major version, pool version, role, attempts, signaling, candidate types, channel lifecycle, room acknowledgement and snapshot counts. It excludes payloads, names, credentials, codes, URLs, SDP and IP addresses. No telemetry endpoint is used.
 
 A missing peer before an incoming offer points to room visibility or signaling. A received offer with no data channel and failed ICE points to network traversal. A rejected handshake or invalid snapshot after a channel opens points to room state or incompatible clients. A failed candidate alone does not imply the connection failed. Run `MISSING=1 ROOM_URL=http://127.0.0.1:4178/spiel/ node scripts/check-diagnostics.mjs` with the local signaling setup for successful and missing-room cases.
+
+## Twelve seats and classroom preparation
+
+All public rooms include the host in the twelve seats. New room handshakes carry a room protocol revision alongside the exercise digest. If either side has a pre-upgrade tab, reload both pages and create a fresh invitation. The older two-person live links use a separate protocol.
+
+The public client and server select the public policy. Only tests instantiate the classroom policy for 30 seats. No invitation, setting or query parameter changes that policy. The tests exercise admission, capacity, seat recovery, snapshot validation and large results with 30 synthetic clients in the room authority. PeerJS JSON has a 16,300-byte message ceiling. Large states use ordered, bounded fragments on a reliable channel, then pass through normal validation. A real classroom rollout should use a managed WebSocket service so a teacher's phone does not relay 29 streams. Load-test simultaneous answers, reconnect bursts behind one school IP, backpressure and multiple classes before enabling that policy on both ends. Test this deployment with real school networks.
+
+Run `ROOM_URL=http://127.0.0.1:4178/spiel/ node scripts/check-group.mjs` to test 12 profiles, seat 13, a returning guest, five rounds, the leaderboard and a rematch. Use port 4177 for the central transport.

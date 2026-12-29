@@ -5,6 +5,77 @@ import { once } from "node:events";
 import Stripe from "stripe";
 import { PGlite } from "@electric-sql/pglite";
 import { commerce, transition, type Transaction } from "../server/commerce/api";
+
+test("Starter Set inquiry migration preserves old rows, retries safely and keeps checkout restricted", async () => {
+  const db = new PGlite();
+  await db.exec(readFileSync("server/commerce/001.sql", "utf8"));
+  const previous = crypto.randomUUID();
+  await db.query(
+    "insert into inquiries(id,product,email,message) values($1,6,$2,$3)",
+    [previous, "existing@example.org", "Existing inquiry"],
+  );
+  const migration = readFileSync("server/commerce/002.sql", "utf8");
+  await db.exec(migration);
+  await db.exec(migration);
+  expect(
+    (await db.query("select product from inquiries where id=$1", [previous]))
+      .rows,
+  ).toEqual([{ product: 6 }]);
+  const stripe = new Stripe("sk_test_stub");
+  stripe.checkout.sessions.create = async () => {
+    throw Error("No Starter Set checkout");
+  };
+  const tx: Transaction = (fn) =>
+    db.transaction((c) => fn((s, p) => c.query(s, p)));
+  const server = commerce({
+    tx,
+    site: "https://example.org/",
+    support: "support@example.org",
+    inquiries: true,
+    stripe,
+    secret: "whsec_fixture",
+  }).listen(0, "127.0.0.1");
+  await once(server, "listening");
+  const base =
+    "http://127.0.0.1:" + (server.address() as any).port + "/api/v1/";
+  const id = crypto.randomUUID();
+  const post = (path: string, body: unknown) =>
+    fetch(base + path, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Idempotency-Key": id },
+      body: JSON.stringify(body),
+    });
+  try {
+    const body = {
+      product: 7,
+      email: "guest@example.org",
+      message: "Starter Set?",
+    };
+    for (let i = 0; i < 2; i++)
+      expect((await post("inquiries", body)).status).toBe(202);
+    expect((await db.query("select subject from outbox")).rows).toEqual([
+      { subject: "ChessClue Starter Set" },
+    ]);
+    expect(
+      (await db.query("select product from inquiries where id=$1", [id])).rows,
+    ).toEqual([{ product: 7 }]);
+    expect(
+      (await post("inquiries", { ...body, message: "Changed retry" })).status,
+    ).toBe(409);
+    for (const product of [0, 8])
+      expect((await post("inquiries", { ...body, product })).status).toBe(400);
+    expect((await post("checkout", { product: 7, country: "DE" })).status).toBe(
+      400,
+    );
+    expect((await db.query("select * from orders")).rows).toHaveLength(0);
+  } finally {
+    await new Promise<void>((resolve, reject) =>
+      server.close((error) => (error ? reject(error) : resolve())),
+    );
+    await db.close();
+  }
+}, 30000);
+
 test("PostgreSQL: retries, test checkout, shipping, refunds and tenant boundaries", async () => {
   const db = new PGlite();
   await db.exec(readFileSync("server/commerce/001.sql", "utf8"));
@@ -52,7 +123,7 @@ test("PostgreSQL: retries, test checkout, shipping, refunds and tenant boundarie
   try {
     expect(
       (await (await call("products")).json()).products.map((v: any) => v.price),
-    ).toEqual([2900, 1900, 19900, 99, 999, 199]);
+    ).toEqual([2900, 4995, 1900, 19900, 99, 999, 199]);
     const inquiry = {
       product: 1,
       email: "guest@example.org",

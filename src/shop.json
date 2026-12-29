@@ -13,6 +13,19 @@
     "example": "Findet heraus, wie der Springer zieht, und vergleicht eure Lösungen."
   },
   {
+    "id": 7,
+    "name": "ChessClue Starter Set",
+    "price": 4995,
+    "format": "Kartenspiele",
+    "groups": [
+      "Zu Hause",
+      "Schule",
+      "Verein"
+    ],
+    "description": "Alle fünf Lernpfade (Decks 01–05) und 10 Aktionskarten in einer großen Aufbewahrungsbox. 257 Karten für 1–8 Spieler ab 5 Jahren.",
+    "example": "Enthalten: Entdecke das Schachbrett (35 Karten), Meine Schachfiguren (35), So ziehen die Figuren (83), Schütze deinen König (51) und Angriff und Verteidigung (43), dazu 10 Aktionskarten."
+  },
+  {
     "id": 2,
     "name": "Card Game Advanced",
     "price": 1900,

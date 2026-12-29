@@ -1,14 +1,34 @@
 import { test, expect } from "@playwright/test";
 test("Suite Shop and demo catalogue work without opening management", async ({
   page,
-}) => {
+}, testInfo) => {
   await page.goto("/");
   const menu = page.locator('#sections a[href="#kaufen"]');
   await expect(menu).toBeVisible();
   await menu.click();
   await expect(menu).toHaveAttribute("aria-current", "page");
   await expect(page.locator(".management")).not.toHaveAttribute("open", "");
-  await expect(page.locator("#kaufen article")).toHaveCount(6);
+  await expect(page.locator("#kaufen article")).toHaveCount(7);
+  const starter = page.locator("#kaufen article").filter({
+    has: page.getByRole("heading", {
+      name: "ChessClue Starter Set",
+      exact: true,
+    }),
+  });
+  await expect(starter).toContainText("49,95 €");
+  await expect(starter).toContainText("257 Karten für 1–8 Spieler ab 5 Jahren");
+  const starterImage = starter.getByRole("img");
+  await expect(starterImage).toHaveAttribute(
+    "alt",
+    /geschlossener violetter Karton/,
+  );
+  await starterImage.evaluate((img: HTMLImageElement) => img.decode());
+  expect(
+    await starterImage.evaluate((img: HTMLImageElement) => img.naturalWidth),
+  ).toBeGreaterThan(0);
+  await starter.screenshot({
+    path: testInfo.outputPath("starter-set-desktop.png"),
+  });
   const product = page.getByRole("img", { name: /^ChessClue Lernkarten:/ });
   await expect(product).toBeVisible();
   await expect(product).toHaveAttribute("srcset", /768w, .*1536w/);
@@ -38,13 +58,13 @@ test("Suite Shop and demo catalogue work without opening management", async ({
   await expect(page.locator("#kaufen article")).toHaveCount(0);
   await page.getByText("Alles zurücksetzen").click();
   await expect(page.getByLabel("Shop durchsuchen")).toBeFocused();
-  await expect(page.locator("#kaufen article")).toHaveCount(6);
+  await expect(page.locator("#kaufen article")).toHaveCount(7);
   await page.locator("#kaufen summary").first().press("Enter");
   await expect(page.locator("#kaufen details[open]")).toContainText("Springer");
   await page.getByText("Online-Regeln ausprobieren").click();
   await expect(page.locator("#probieren")).toBeVisible();
 });
-test("Mobile Suite and standalone demo shop", async ({ page }) => {
+test("Mobile Suite and standalone demo shop", async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 320, height: 730 });
   await page.goto("/");
   await page.getByRole("button", { name: "Menu", exact: true }).click();
@@ -67,11 +87,11 @@ test("Mobile Suite and standalone demo shop", async ({ page }) => {
                 .length,
           ),
       )
-      .toBe(6);
+      .toBe(7);
     const product = page.getByRole("img", { name: /^ChessClue Lernkarten:/ });
     await expect(product).toBeVisible();
     const images = page.locator("#kaufen article img");
-    await expect(images).toHaveCount(6);
+    await expect(images).toHaveCount(7);
     for (const image of await images.all()) {
       expect(
         await image.evaluate(async (img: HTMLImageElement) => {
@@ -86,7 +106,17 @@ test("Mobile Suite and standalone demo shop", async ({ page }) => {
       const bounds = await image.boundingBox();
       expect(bounds!.width / bounds!.height).toBeCloseTo(1.5, 1);
     }
-    await expect(page.locator("#kaufen figcaption")).toHaveCount(6);
+    if (path === "/#kaufen")
+      await page
+        .locator("#kaufen article")
+        .filter({
+          has: page.getByRole("heading", {
+            name: "ChessClue Starter Set",
+            exact: true,
+          }),
+        })
+        .screenshot({ path: testInfo.outputPath("starter-set-mobile.png") });
+    await expect(page.locator("#kaufen figcaption")).toHaveCount(7);
     await expect(
       page
         .locator("#kaufen figcaption")

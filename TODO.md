@@ -1,5 +1,13 @@
 # Implementation backlog
 
+## Online learning game cards
+
+- [x] Simplify Academy question/answer cards and shared practice cards with a raised board, compact question panel and responsive game stage.
+- [x] Preserve content, hints, keyboard input, learning evidence, game points, invitation routes and print geometry.
+- [x] Complete focused verification and four independent reviews; publication follows the existing Pages workflow. See [review record](docs/reviews/learning-game-cards.md).
+- [ ] UX-LC-01: evaluate hint access beside the question at 320×640 with learners; current narrow layouts scroll vertically without clipping.
+- [ ] LC-ARCH-01: consolidate older lesson CSS overrides during a future scoped stylesheet cleanup.
+
 ## Public master review
 
 Studio audit compared all 300 cards against release 329328766699. The same 543 blockers and 456 warnings remain, with no added or resolved finding IDs. Missing separate explanations account for 520 blockers. The wording pass keeps objectives, order, rewards and deck membership unchanged. Independent review remains open for comprehension, hints, transfer, prerequisites and difficulty. Check bilingual alignment after rewritten questions, diagram turns, legal moves and missing progression coverage before educational sign-off. The Academy and quiz curricula are unchanged.

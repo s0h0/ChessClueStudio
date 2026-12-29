@@ -1,3 +1,4 @@
+import { Diagnostics } from "./Diagnostics";
 import { useEffect, useRef, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { Copy, Share2, Users, Wifi, X } from "lucide-react";
@@ -75,7 +76,19 @@ function newSession(profile: Profile, code?: string): Hello {
     profile,
   };
 }
-export function Online({
+export function Online(props: {
+  direct?: boolean;
+  initial: string;
+  exit: () => void;
+}) {
+  const debug = props.initial === "debug";
+  return (
+    <Diagnostics expanded={debug}>
+      <RoomEntry {...props} initial={debug ? "" : props.initial} />
+    </Diagnostics>
+  );
+}
+function RoomEntry({
   direct = false,
   initial,
   exit,

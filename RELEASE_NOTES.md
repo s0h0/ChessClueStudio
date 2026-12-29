@@ -108,3 +108,6 @@ Record version, date, user-visible changes, fixes, known limitations and verific
 
 ## Direct duel lobby
 - Creating an online duel now opens the Classic room overview with a generated name, QR code, player list and ready controls. Existing live invitations can still join the original host.
+
+## Room connection diagnostics
+- Open the connection log in any room or use the debug page. Copy, save or clear UTC events locally. Room negotiation now allows more time on slow devices.

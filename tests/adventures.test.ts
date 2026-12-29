@@ -43,14 +43,17 @@ it("checks independent evidence and all seven prerequisites after reload", () =>
   paths[3].requires = 6;
   expect(validatePaths(paths)).toEqual([3, 6]);
 });
-import { approved, revision } from "../scripts/verify-learning.mjs";
-it("requires a named trainer and invalidates stale approvals", () => {
+import { approved, reportedApproval, revision } from "../scripts/verify-learning.mjs";
+it("reports only named, current approvals and tolerates missing metadata", () => {
   const data = { logic: "v1", scope: "1" },
     review = {
       decision: "approved",
       reviewer: "fixture",
       revision: revision(data),
     };
+  expect(reportedApproval(undefined, data)).toBe(false);
+  expect(reportedApproval("{", data)).toBe(false);
+  expect(reportedApproval(JSON.stringify(review), data)).toBe(true);
   expect(approved(null, data)).toBe(false);
   expect(approved(review, data)).toBe(true);
   expect(approved(review, { ...data, logic: "v2" })).toBe(false);

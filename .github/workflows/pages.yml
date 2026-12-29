@@ -171,11 +171,6 @@ jobs:
           path: dist
           run-id: ${{ needs.build.outputs.reuse || github.run_id }}
           github-token: ${{ github.token }}
-      - name: Check trainer approval for this curriculum
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        env:
-          TRAINER_REVIEW: ${{ vars.TRAINER_REVIEW }}
-        run: node scripts/verify-learning.mjs
       - name: Verify the exact tested bytes before publication
         id: content
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

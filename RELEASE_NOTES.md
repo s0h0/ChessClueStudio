@@ -1,5 +1,7 @@
 # Release notes
 
+GitHub Pages kann die Suite ohne gesetzte Trainer-Variable veröffentlichen. Die technische Inhaltsprüfung bleibt aktiv.
+
 [Suite #23 · Vorschau](docs/reviews/suite-23.md) · Sieben weitere Abenteuer, freies Üben im Lernbereich, Card Battle online und sechs Produktvorschauen. Konten und Bestelltests erfordern separate Testdienste.
 
 [KDP-Kalkulation](docs/KDP.md) für zwei Schachhefte mit vier Ausstattungen, Tarifquellen und reproduzierbarer Vergleichstabelle.

@@ -1,6 +1,6 @@
 # Suite #23 · Entwicklungsstand
 
-Basis da0819b, Lernfunktionen 41e7ed3, integrierter Stand 5a0304e. Die neuen Aufträge #47–55 und #57–63 ergänzen #35–46. #43 ersetzt das frühere Sortiment mit 36 Demos. Kein Verkauf und keine Veröffentlichung.
+Basis da0819b, Lernfunktionen 41e7ed3, integrierter Stand 5a0304e. Die neuen Aufträge #47–55 und #57–63 ergänzen #35–46. #43 ersetzt das frühere Sortiment mit 36 Demos. Der Verkauf bleibt deaktiviert.
 
 ## Lernen und Spiel
 
@@ -22,7 +22,7 @@ Vier getrennte KI-Prüfungen des Arbeitsstands und Nachprüfungen der Korrekture
 | R3-02 | Gedruckte Spielregeln im Onlinebereich | Tischrunde und PDF im Shop, interaktive Webaufgaben bei den Regeln |
 | R4-01 | Testkauf konnte echte Empfänger erreichen | Bestellung nur an Testpostfach. Deaktivierte Anfragen bleiben unverändert in der Warteschlange. Test für beide Richtungen |
 | R4-02 | Gruppen sahen zu viele Daten | Explizite Gruppenfreigabe, Mitgliedschaft und Zuweisung erforderlich |
-| R4-03 | Freigabe war nicht an die Revision gebunden | Freigabeprüfung vor Pages, auch bei wiederverwendeten Artefakten |
+| R4-03 | Freigabe war nicht an die Revision gebunden | Revisionsprüfung im optionalen Prüfbericht. Auf Wunsch des Betreibers vom Pages-Deployment getrennt. |
 
 ## Nachweise und Grenzen
 
@@ -40,5 +40,5 @@ Die statische Suite läuft ohne API. Lernstände bleiben lokal. Keine Zugangsdat
 3. Separater Testbuild mit VITE_TEST_CHECKOUT=true, STRIPE_KEY mit Testpräfix und STRIPE_WEBHOOK_SECRET. Ereignisse für abgeschlossene, verzögerte, fehlgeschlagene und abgelaufene Checkout-Sitzungen sowie vollständige Rückzahlungen an /api/v1/webhooks/stripe senden. Nur deutsche Testadressen. `npm run commerce -- ship UUID` markiert den manuellen Versand. `npm run commerce -- refund UUID` beantragt die Testerstattung. Keine Live-Schlüssel. Anbieter-Testlauf, Steuern, reale Versandtarife, Bestand, Rechtstexte und Retouren offen.
 4. VITE_OIDC_AUTHORITY und VITE_OIDC_CLIENT für einen dedizierten verwalteten EU-Mandanten mit Code-Flow und PKCE konfigurieren. Rücksprung zum Unterverzeichnis account/. AUTH_USERINFO ist die zugehörige HTTPS-URL mit stabiler UUID als sub. Gastzugang bleibt erhalten. Der Abgleich betrifft Abenteuer 3–9, M01 bleibt lokal. Vor einem Pilotbetrieb Identitätsprüfung, Kontowiederherstellung, MFA für privilegierte Rollen, Datenschutz für Minderjährige und Löschung beim Identitätsanbieter prüfen. Keine automatischen Adminrechte.
 5. Die Betriebsverantwortlichen vergeben Gruppenrollen in memberships und Lernziele in assignments. Die Oberfläche zeigt den Fortschritt für zugewiesene Abenteuer. Nur geprüfte Erwachsene mit Rolle adult und Supportmitarbeiter mit Rolle support dürfen bei SUPPORT_OPEN=true den direkten Chat verwenden. Ansonsten bleibt die Produktanfrage. Nachrichten werden nach 30 Tagen bereinigt. Betrieb, Löschfristen anderer Daten, Verträge, Datenstandort und Wiederherstellung müssen vor dem Pilot bestätigt werden.
-6. Für eine Veröffentlichung den Wert reviewRevision aus dem aktuellen Audit prüfen. Erst nach echter Freigabe TRAINER_REVIEW als JSON mit decision gleich approved, reviewer und revision in den geschützten Repository-Einstellungen hinterlegen. Ohne gültigen Nachweis wird Pages blockiert.
+6. Die Trainerfreigabe wird unabhängig vom Pages-Deployment dokumentiert. Das optionale Feld TRAINER_REVIEW im lokalen Audit enthält decision, reviewer und revision. Fehlende oder veraltete Angaben verhindern keine Veröffentlichung. Die automatischen Prüfungen auf Inhaltsfehler und ungeprüfte Änderungen bleiben verpflichtend.
 7. Rücknahme über die letzte geprüfte Pages-Version gemäß ROLLBACK.md. Zuerst Dienstfunktionen deaktivieren und Warteschlange sichern. Keine Bestell- oder Lernnachweise löschen. Für den neuen Dienst existiert noch keine produktive Datenmigration.

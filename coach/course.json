@@ -267,6 +267,6 @@
     "Suche dieselbe Reihe oder Linie",
     "Die Könige stehen sich mit einem freien Feld dazwischen gegenüber. Der andere König muss ausweichen.",
     "Diagonal zählt hier nicht. Achte auch auf deinen Bauern.",
-    ["Kd3 Pd4 ke6", "Kf4 Pf5 kg7", "Kc5 Pc6 kb7", "Ka4 Pb4 kc5"]
+    ["Kd3 Pd4 ke6", "Kf4 Pf5 kg7", "Kc5 Pc4 kb7", "Ka4 Pb5 kc5"]
   ]
 }

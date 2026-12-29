@@ -1,10 +1,12 @@
 # Implementation backlog
 
-## Deck 03 · Movement review
+## Deck 03
 
-- [x] Review all 48 exercises and check the constrained movement/capture answers on all 40 teaching diagrams; see [findings and evidence](docs/reviews/deck-03.md).
-- [ ] Resolve D03-01–08: prerequisites and first-use guidance, pawn-question condition, move/capture feedback, solution diagrams, text-only response choices, final-test claims, annotation consistency and material-value references.
-- [ ] After authorised content revision, run the scoped didactic gate and independent reviews, prepare the duplex proof and obtain trainer/child/physical-print feedback. Existing cards and learning records remain unchanged by the review.
+- [x] Review all 48 exercises and check the constrained movement/capture answers on all 40 teaching diagrams. [Original findings](docs/reviews/deck-03-baseline.md)
+- [x] Address D03-01–08 in the content, guidance and proof. Run the didactic audit and independent reviews. [Resolution and evidence](docs/reviews/deck-03.md)
+
+- [x] Apply the mini-deck guidelines to all 48 exercises, including visible first-use hints and illustrated solutions. [Review](docs/reviews/deck-03.md)
+- [ ] Check the comparison boards, short arrows and knight paths on paper at actual size. Playtest the progression and transfer tasks with beginners and a chess trainer.
 
 ## Deck 02
 

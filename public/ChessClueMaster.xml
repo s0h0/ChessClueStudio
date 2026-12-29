@@ -5412,17 +5412,20 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Fahre mit dem Turm bis an den oberen Rand.</string>
+        <string key="de">Zieh den Turm gerade nach oben bis zum Rand. Wo landet er?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Von d3 bis d8.]</string>
+        <string key="de">Der Turm landet auf [correct|d8].</string>
       </map>
       <map key="explanation">
-        <string key="de">Ein Turm bleibt auf seiner Linie oder Reihe.</string>
+        <string key="de">Er bleibt auf der d-Linie. Nur die Zahl ändert sich.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Geh gerade nach oben. Lies unten den Buchstaben und links die Zahl ab.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
@@ -5433,32 +5436,43 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <boolean key="coordinates">true</boolean>
           <string key="rule">Der Turm fährt gerade</string>
           <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">d3</string>
+            </map>
           </array>
         </map>
       </array>
       <array key="back">
         <map>
-          <string key="fen">8/8/8/8/8/3R4/8/8 w - - 0 1</string>
+          <string key="fen">3R4/8/8/8/8/8/8/8 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
           <string key="rule">Der Turm fährt gerade</string>
           <array key="marks">
             <map>
-              <string key="from">d3</string>
-              <string key="to">d8</string>
-              <string key="shape">arrow</string>
-              <string key="role">solution</string>
               <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">d3</string>
             </map>
             <map>
-              <string key="from">d8</string>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="to">d8</string>
+              <string key="from">d3</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
               <string key="shape">square</string>
               <string key="role">correct</string>
-              <number key="stage">0</number>
+              <string key="from">d8</string>
             </map>
           </array>
-          <string key="counting">steps</string>
         </map>
       </array>
       <string key="source">ChessClue · M03 · Spur</string>
@@ -5486,17 +5500,20 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Welcher Ring ist in einem Turmzug erreichbar?</string>
+        <string key="de">Welches gelb umrandete Feld erreicht der Turm in einem Zug?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|g4.]</string>
+        <string key="de">Er kann nach [correct|g4] ziehen.</string>
       </map>
       <map key="explanation">
-        <string key="de">Der Weg verläuft gerade nach rechts.</string>
+        <string key="de">Der Turm bleibt in der vierten Reihe. Für f7 müsste er schräg ziehen.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Der Turm darf gerade nach oben, unten, links oder rechts ziehen.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
@@ -5508,49 +5525,54 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="rule">Der Turm fährt gerade</string>
           <array key="marks">
             <map>
-              <string key="from">g4</string>
-              <string key="shape">circle</string>
-              <string key="role">candidate</string>
               <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">c4</string>
             </map>
             <map>
-              <string key="from">f7</string>
-              <string key="shape">circle</string>
-              <string key="role">candidate</string>
               <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">candidate</string>
+              <string key="from">g4</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">candidate</string>
+              <string key="from">f7</string>
             </map>
           </array>
         </map>
       </array>
       <array key="back">
         <map>
-          <string key="fen">8/8/8/8/2R5/8/8/8 w - - 0 1</string>
+          <string key="fen">8/8/8/8/6R1/8/8/8 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
           <string key="rule">Der Turm fährt gerade</string>
           <array key="marks">
             <map>
-              <string key="from">f7</string>
-              <string key="shape">circle</string>
-              <string key="role">candidate</string>
               <number key="stage">0</number>
-            </map>
-            <map>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
               <string key="from">c4</string>
-              <string key="to">g4</string>
-              <string key="shape">arrow</string>
-              <string key="role">solution</string>
-              <number key="stage">0</number>
             </map>
             <map>
-              <string key="from">g4</string>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="to">g4</string>
+              <string key="from">c4</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
               <string key="shape">square</string>
               <string key="role">correct</string>
-              <number key="stage">0</number>
+              <string key="from">g4</string>
             </map>
           </array>
-          <string key="counting">steps</string>
         </map>
       </array>
       <string key="source">ChessClue · M03 · Zeige</string>
@@ -5578,17 +5600,20 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Kann der Turm in einem Zug um die Ecke fahren?</string>
+        <string key="de">Schafft es der Turm in einem Zug von a1 nach d4?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Nein.]</string>
+        <string key="de">Er braucht [correct|zwei Züge].</string>
       </map>
       <map key="explanation">
-        <string key="de">Für a1 nach a4 und dann d4 braucht er zwei Züge.</string>
+        <string key="de">Zieh zum Beispiel erst nach a4 und dann nach d4.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Ein Turm darf während eines Zugs nicht abbiegen.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
@@ -5600,44 +5625,55 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="rule">Der Turm fährt gerade</string>
           <array key="marks">
             <map>
-              <string key="from">d4</string>
-              <string key="shape">circle</string>
-              <string key="role">focus</string>
               <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">a1</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">d4</string>
             </map>
           </array>
         </map>
       </array>
       <array key="back">
         <map>
-          <string key="fen">8/8/8/8/8/8/8/R7 w - - 0 1</string>
+          <string key="fen">8/8/8/8/3R4/8/8/8 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
           <string key="rule">Der Turm fährt gerade</string>
           <array key="marks">
             <map>
-              <string key="from">d4</string>
-              <string key="shape">circle</string>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
               <string key="role">focus</string>
-              <number key="stage">0</number>
-            </map>
-            <map>
               <string key="from">a1</string>
-              <string key="to">a4</string>
-              <string key="shape">arrow</string>
-              <string key="role">solution</string>
-              <number key="stage">0</number>
             </map>
             <map>
-              <string key="from">a4</string>
-              <string key="to">d4</string>
-              <string key="shape">arrow</string>
-              <string key="role">solution</string>
               <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="to">a4</string>
+              <string key="from">a1</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="to">d4</string>
+              <string key="from">a4</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">correct</string>
+              <string key="from">d4</string>
             </map>
           </array>
-          <string key="counting">steps</string>
         </map>
       </array>
       <string key="source">ChessClue · M03 · Fehlerjagd</string>
@@ -5665,13 +5701,13 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Lege einen Turm auf e5. Zeige vier mögliche Richtungen.</string>
+        <string key="de">Zeig alle Richtungen, in die der Turm ziehen kann. Wie viele sind es?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Nach oben, unten, links und rechts.]</string>
+        <string key="de">Es sind [correct|vier Richtungen].</string>
       </map>
       <map key="explanation">
-        <string key="de">Ein Ziel pro Richtung genügt.</string>
+        <string key="de">Er kann nach oben, unten, links und rechts ziehen.</string>
       </map>
       <array key="hints">
       </array>
@@ -5686,6 +5722,12 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <boolean key="coordinates">true</boolean>
           <string key="rule">Der Turm fährt gerade</string>
           <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">e5</string>
+            </map>
           </array>
         </map>
       </array>
@@ -5698,35 +5740,64 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="rule">Der Turm fährt gerade</string>
           <array key="marks">
             <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
               <string key="from">e5</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
               <string key="to">e8</string>
-              <string key="shape">arrow</string>
-              <string key="role">solution</string>
-              <number key="stage">0</number>
+              <string key="from">e5</string>
             </map>
             <map>
-              <string key="from">e5</string>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
               <string key="to">e1</string>
-              <string key="shape">arrow</string>
-              <string key="role">solution</string>
-              <number key="stage">0</number>
+              <string key="from">e5</string>
             </map>
             <map>
-              <string key="from">e5</string>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
               <string key="to">a5</string>
-              <string key="shape">arrow</string>
-              <string key="role">solution</string>
-              <number key="stage">0</number>
+              <string key="from">e5</string>
             </map>
             <map>
-              <string key="from">e5</string>
-              <string key="to">h5</string>
-              <string key="shape">arrow</string>
-              <string key="role">solution</string>
               <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="to">h5</string>
+              <string key="from">e5</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">correct</string>
+              <string key="from">e8</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">correct</string>
+              <string key="from">e1</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">correct</string>
+              <string key="from">a5</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">correct</string>
+              <string key="from">h5</string>
             </map>
           </array>
-          <string key="counting">steps</string>
         </map>
       </array>
       <string key="source">ChessClue · M03 · Baue</string>
@@ -5754,17 +5825,20 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Ziehe den Läufer von c1 bis rechts oben an den Rand.</string>
+        <string key="de">Zieh den Läufer schräg nach rechts oben bis zum Rand. Wo hält er an?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Der Weg endet auf h6.]</string>
+        <string key="de">Der Läufer kommt bis [correct|h6].</string>
       </map>
       <map key="explanation">
-        <string key="de">Er bleibt auf derselben Feldfarbe.</string>
+        <string key="de">Die Felder auf seinem Weg bilden eine Diagonale. Sie sind alle dunkel.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Geh immer ein Feld schräg weiter. Die Felder berühren sich nur an einer Ecke.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
@@ -5775,32 +5849,43 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <boolean key="coordinates">true</boolean>
           <string key="rule">Der Läufer zieht schräg</string>
           <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">c1</string>
+            </map>
           </array>
         </map>
       </array>
       <array key="back">
         <map>
-          <string key="fen">8/8/8/8/8/8/8/2B5 w - - 0 1</string>
+          <string key="fen">8/8/7B/8/8/8/8/8 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
           <string key="rule">Der Läufer zieht schräg</string>
           <array key="marks">
             <map>
-              <string key="from">c1</string>
-              <string key="to">h6</string>
-              <string key="shape">arrow</string>
-              <string key="role">solution</string>
               <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">c1</string>
             </map>
             <map>
-              <string key="from">h6</string>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="to">h6</string>
+              <string key="from">c1</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
               <string key="shape">square</string>
               <string key="role">correct</string>
-              <number key="stage">0</number>
+              <string key="from">h6</string>
             </map>
           </array>
-          <string key="counting">steps</string>
         </map>
       </array>
       <string key="source">ChessClue · M03 · Spur</string>
@@ -5828,13 +5913,13 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Welcher Ring liegt auf dem Weg des Läufers?</string>
+        <string key="de">Auf welches gelb umrandete Feld kann der Läufer ziehen?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|b6 liegt schräg von d4.]</string>
+        <string key="de">Er erreicht [correct|b6].</string>
       </map>
       <map key="explanation">
-        <string key="de">Das andere Feld liegt gerade darüber.</string>
+        <string key="de">Von d4 geht es über c5 nach b6. Das Feld d7 liegt gerade über dem Läufer.</string>
       </map>
       <array key="hints">
       </array>
@@ -5850,39 +5935,52 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="rule">Der Läufer zieht schräg</string>
           <array key="marks">
             <map>
-              <string key="from">b6</string>
-              <string key="shape">circle</string>
-              <string key="role">candidate</string>
               <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">d4</string>
             </map>
             <map>
-              <string key="from">d7</string>
-              <string key="shape">circle</string>
-              <string key="role">candidate</string>
               <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">candidate</string>
+              <string key="from">b6</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">candidate</string>
+              <string key="from">d7</string>
             </map>
           </array>
         </map>
       </array>
       <array key="back">
         <map>
-          <string key="fen">8/8/8/8/3B4/8/8/8 w - - 0 1</string>
+          <string key="fen">8/8/1B6/8/8/8/8/8 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
           <string key="rule">Der Läufer zieht schräg</string>
           <array key="marks">
             <map>
-              <string key="from">d7</string>
-              <string key="shape">circle</string>
-              <string key="role">candidate</string>
               <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">d4</string>
             </map>
             <map>
-              <string key="from">b6</string>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="to">b6</string>
+              <string key="from">d4</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
               <string key="shape">square</string>
               <string key="role">correct</string>
-              <number key="stage">0</number>
+              <string key="from">b6</string>
             </map>
           </array>
         </map>
@@ -5912,17 +6010,20 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Setze einen Läufer auf a1. Kann er jemals ein helles Feld erreichen?</string>
+        <string key="de">Kann dieser Läufer irgendwann auf einem hellen Feld landen?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Nein.]</string>
+        <string key="de">Er bleibt immer auf [correct|dunklen Feldern].</string>
       </map>
       <map key="explanation">
-        <string key="de">a1 ist dunkel und jeder diagonale Schritt behält die Farbe.</string>
+        <string key="de">Erst zieht er nach d4, dann nach b6. Auch beim Richtungswechsel bleibt er auf dunklen Feldern.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Fahr mit dem Finger von a1 schräg nach oben. Was fällt dir an den Farben auf?</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
@@ -5933,17 +6034,49 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <boolean key="coordinates">true</boolean>
           <string key="rule">Der Läufer zieht schräg</string>
           <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">a1</string>
+            </map>
           </array>
         </map>
       </array>
       <array key="back">
         <map>
-          <string key="fen">8/8/8/8/8/8/8/B7 w - - 0 1</string>
+          <string key="fen">8/8/1B6/8/8/8/8/8 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
           <string key="rule">Der Läufer zieht schräg</string>
           <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">a1</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="to">d4</string>
+              <string key="from">a1</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="to">b6</string>
+              <string key="from">d4</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">correct</string>
+              <string key="from">b6</string>
+            </map>
           </array>
         </map>
       </array>
@@ -5972,17 +6105,20 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Zeigt abwechselnd die Enden der vier Diagonalen von e4.</string>
+        <string key="de">Fahr vom Läufer aus in jede schräge Richtung bis zum Rand. Wo kommst du an?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|a8, h7, b1 und h1.]</string>
+        <string key="de">Du erreichst [correct|a8, h7, b1 und h1].</string>
       </map>
       <map key="explanation">
-        <string key="de">Folgt jeder Richtung bis zum Rand.</string>
+        <string key="de">Zwei Wege enden genau in einer Ecke. Die anderen beiden treffen vorher auf den Rand.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Fang für jeden Weg wieder auf e4 an.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
@@ -5993,6 +6129,12 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <boolean key="coordinates">true</boolean>
           <string key="rule">Der Läufer zieht schräg</string>
           <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">e4</string>
+            </map>
           </array>
         </map>
       </array>
@@ -6005,28 +6147,62 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="rule">Der Läufer zieht schräg</string>
           <array key="marks">
             <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">e4</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="to">a8</string>
+              <string key="from">e4</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="to">h7</string>
+              <string key="from">e4</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="to">b1</string>
+              <string key="from">e4</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="to">h1</string>
+              <string key="from">e4</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">correct</string>
               <string key="from">a8</string>
-              <string key="shape">square</string>
-              <string key="role">correct</string>
-              <number key="stage">0</number>
             </map>
             <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">correct</string>
               <string key="from">h7</string>
-              <string key="shape">square</string>
-              <string key="role">correct</string>
-              <number key="stage">0</number>
             </map>
             <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">correct</string>
               <string key="from">b1</string>
-              <string key="shape">square</string>
-              <string key="role">correct</string>
-              <number key="stage">0</number>
             </map>
             <map>
-              <string key="from">h1</string>
+              <number key="stage">0</number>
               <string key="shape">square</string>
               <string key="role">correct</string>
-              <number key="stage">0</number>
+              <string key="from">h1</string>
             </map>
           </array>
         </map>
@@ -6056,17 +6232,20 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Zeige mit der Dame einen Turmweg und einen Läuferweg.</string>
+        <string key="de">Zeig, wie die Dame einmal wie ein Turm und einmal wie ein Läufer zieht.</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Zum Beispiel d4 nach d8 und d4 nach g7.]</string>
+        <string key="de">Zum Beispiel [correct|d8 und g7].</string>
       </map>
       <map key="explanation">
-        <string key="de">Starte für jeden Weg neu.</string>
+        <string key="de">Nach d8 zieht sie gerade wie ein Turm, nach g7 schräg wie ein Läufer.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Zieh einmal gerade und einmal schräg. Starte beide Male auf d4.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
@@ -6077,6 +6256,12 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <boolean key="coordinates">true</boolean>
           <string key="rule">Die Dame verbindet zwei Wege</string>
           <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">d4</string>
+            </map>
           </array>
         </map>
       </array>
@@ -6089,21 +6274,38 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="rule">Die Dame verbindet zwei Wege</string>
           <array key="marks">
             <map>
-              <string key="from">d4</string>
-              <string key="to">d8</string>
-              <string key="shape">arrow</string>
-              <string key="role">solution</string>
               <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">d4</string>
             </map>
             <map>
-              <string key="from">d4</string>
-              <string key="to">g7</string>
-              <string key="shape">arrow</string>
-              <string key="role">solution</string>
               <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="to">d8</string>
+              <string key="from">d4</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="to">g7</string>
+              <string key="from">d4</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">correct</string>
+              <string key="from">d8</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">correct</string>
+              <string key="from">g7</string>
             </map>
           </array>
-          <string key="counting">steps</string>
         </map>
       </array>
       <string key="source">ChessClue · M03 · Mach vor</string>
@@ -6131,13 +6333,13 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Welchen Ring kann die Dame nicht direkt erreichen?</string>
+        <string key="de">Nur eines der drei gelb umrandeten Felder erreicht die Dame in einem Zug. Welches?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|f5.]</string>
+        <string key="de">Die Dame erreicht [correct|g7].</string>
       </map>
       <map key="explanation">
-        <string key="de">Zwei Felder nach rechts und eines nach oben bilden keine Gerade oder Diagonale.</string>
+        <string key="de">Auf der Diagonale geht es über e5 und f6 nach g7.</string>
       </map>
       <array key="hints">
       </array>
@@ -6153,51 +6355,58 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="rule">Die Dame verbindet zwei Wege</string>
           <array key="marks">
             <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">d4</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">candidate</string>
               <string key="from">f5</string>
-              <string key="shape">circle</string>
-              <string key="role">candidate</string>
-              <number key="stage">0</number>
             </map>
             <map>
-              <string key="from">d7</string>
-              <string key="shape">circle</string>
-              <string key="role">candidate</string>
               <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">candidate</string>
+              <string key="from">f7</string>
             </map>
             <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">candidate</string>
               <string key="from">g7</string>
-              <string key="shape">circle</string>
-              <string key="role">candidate</string>
-              <number key="stage">0</number>
             </map>
           </array>
         </map>
       </array>
       <array key="back">
         <map>
-          <string key="fen">8/8/8/8/3Q4/8/8/8 w - - 0 1</string>
+          <string key="fen">8/6Q1/8/8/8/8/8/8 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
           <string key="rule">Die Dame verbindet zwei Wege</string>
           <array key="marks">
             <map>
-              <string key="from">d7</string>
-              <string key="shape">circle</string>
-              <string key="role">candidate</string>
               <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">d4</string>
             </map>
             <map>
-              <string key="from">g7</string>
-              <string key="shape">circle</string>
-              <string key="role">candidate</string>
               <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="to">g7</string>
+              <string key="from">d4</string>
             </map>
             <map>
-              <string key="from">f5</string>
+              <number key="stage">0</number>
               <string key="shape">square</string>
               <string key="role">correct</string>
-              <number key="stage">0</number>
+              <string key="from">g7</string>
             </map>
           </array>
         </map>
@@ -6227,17 +6436,20 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">In wie viele Richtungen kann die Dame von d4 starten?</string>
+        <string key="de">In wie viele Richtungen kann die Dame von d4 aus ziehen?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Acht.]</string>
+        <string key="de">Sie hat [correct|acht Richtungen] zur Wahl.</string>
       </map>
       <map key="explanation">
-        <string key="de">Vier gerade und vier schräge Richtungen.</string>
+        <string key="de">Vier Wege führen geradeaus und vier schräg.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Zähl zuerst die Richtungen des Turms. Nimm dann die des Läufers dazu.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
@@ -6248,6 +6460,12 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <boolean key="coordinates">true</boolean>
           <string key="rule">Die Dame verbindet zwei Wege</string>
           <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">d4</string>
+            </map>
           </array>
         </map>
       </array>
@@ -6259,6 +6477,116 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <boolean key="coordinates">true</boolean>
           <string key="rule">Die Dame verbindet zwei Wege</string>
           <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">d4</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="to">a4</string>
+              <string key="from">d4</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="to">h4</string>
+              <string key="from">d4</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="to">d8</string>
+              <string key="from">d4</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="to">d1</string>
+              <string key="from">d4</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="to">a7</string>
+              <string key="from">d4</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="to">h8</string>
+              <string key="from">d4</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="to">a1</string>
+              <string key="from">d4</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="to">g1</string>
+              <string key="from">d4</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">correct</string>
+              <string key="from">a4</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">correct</string>
+              <string key="from">h4</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">correct</string>
+              <string key="from">d8</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">correct</string>
+              <string key="from">d1</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">correct</string>
+              <string key="from">a7</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">correct</string>
+              <string key="from">h8</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">correct</string>
+              <string key="from">a1</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">correct</string>
+              <string key="from">g1</string>
+            </map>
           </array>
         </map>
       </array>
@@ -6287,13 +6615,13 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Von a1 nach h8. Können Turm und Dame das jeweils in einem Zug?</string>
+        <string key="de">Wer kommt in einem Zug von a1 nach h8? Der Turm auf [focus|A] oder die Dame auf [candidate|B]?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Nur die Dame.]</string>
+        <string key="de">Die Dame auf Brett [candidate|B] schafft es.</string>
       </map>
       <map key="explanation">
-        <string key="de">Der Turm kann nicht diagonal ziehen.</string>
+        <string key="de">Die beiden Ecken liegen auf einer Diagonale. Der Turm kann nur gerade ziehen.</string>
       </map>
       <array key="hints">
       </array>
@@ -6302,44 +6630,101 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
       </array>
       <array key="front">
         <map>
-          <string key="fen">8/8/8/8/8/8/8/Q7 w - - 0 1</string>
+          <string key="fen">8/8/8/8/8/8/8/R7 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
-          <boolean key="coordinates">true</boolean>
+          <boolean key="coordinates">false</boolean>
           <string key="rule">Die Dame verbindet zwei Wege</string>
           <array key="marks">
             <map>
-              <string key="from">h8</string>
-              <string key="shape">circle</string>
-              <string key="role">focus</string>
               <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">a1</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">h8</string>
             </map>
           </array>
+          <string key="label">A</string>
         </map>
-      </array>
-      <array key="back">
         <map>
           <string key="fen">8/8/8/8/8/8/8/Q7 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
-          <boolean key="coordinates">true</boolean>
+          <boolean key="coordinates">false</boolean>
           <string key="rule">Die Dame verbindet zwei Wege</string>
           <array key="marks">
             <map>
-              <string key="from">h8</string>
-              <string key="shape">circle</string>
-              <string key="role">focus</string>
               <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">a1</string>
             </map>
             <map>
-              <string key="from">a1</string>
-              <string key="to">h8</string>
-              <string key="shape">arrow</string>
-              <string key="role">solution</string>
               <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">h8</string>
             </map>
           </array>
-          <string key="counting">steps</string>
+          <string key="label">B</string>
+        </map>
+      </array>
+      <array key="back">
+        <map>
+          <string key="fen">8/8/8/8/8/8/8/R7 w - - 0 1</string>
+          <string key="kind">teaching</string>
+          <string key="orientation">white</string>
+          <boolean key="coordinates">false</boolean>
+          <string key="rule">Die Dame verbindet zwei Wege</string>
+          <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">a1</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">h8</string>
+            </map>
+          </array>
+          <string key="label">A</string>
+        </map>
+        <map>
+          <string key="fen">7Q/8/8/8/8/8/8/8 w - - 0 1</string>
+          <string key="kind">teaching</string>
+          <string key="orientation">white</string>
+          <boolean key="coordinates">false</boolean>
+          <string key="rule">Die Dame verbindet zwei Wege</string>
+          <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">a1</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="to">h8</string>
+              <string key="from">a1</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">correct</string>
+              <string key="from">h8</string>
+            </map>
+          </array>
+          <string key="label">B</string>
         </map>
       </array>
       <string key="source">ChessClue · M03 · Vergleiche</string>
@@ -6367,17 +6752,20 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Welcher Ring ist nur einen Königsschritt entfernt?</string>
+        <string key="de">Welches gelb umrandete Feld erreicht der König mit einem Schritt?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|e5.]</string>
+        <string key="de">Er kann nach [correct|e5] gehen.</string>
       </map>
       <map key="explanation">
-        <string key="de">Der König darf auch einen Schritt schräg gehen, wenn das Ziel sicher ist.</string>
+        <string key="de">Das Feld e5 liegt gleich schräg neben ihm. Bis f4 wären es zwei Schritte.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Der König geht ein Feld in jede Richtung. Sein Ziel muss sicher sein.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
@@ -6389,39 +6777,52 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="rule">Der König geht einen Schritt</string>
           <array key="marks">
             <map>
-              <string key="from">e5</string>
-              <string key="shape">circle</string>
-              <string key="role">candidate</string>
               <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">d4</string>
             </map>
             <map>
-              <string key="from">f4</string>
-              <string key="shape">circle</string>
-              <string key="role">candidate</string>
               <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">candidate</string>
+              <string key="from">e5</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">candidate</string>
+              <string key="from">f4</string>
             </map>
           </array>
         </map>
       </array>
       <array key="back">
         <map>
-          <string key="fen">8/8/8/8/3K4/8/8/8 w - - 0 1</string>
+          <string key="fen">8/8/8/4K3/8/8/8/8 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
           <string key="rule">Der König geht einen Schritt</string>
           <array key="marks">
             <map>
-              <string key="from">f4</string>
-              <string key="shape">circle</string>
-              <string key="role">candidate</string>
               <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">d4</string>
             </map>
             <map>
-              <string key="from">e5</string>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="to">e5</string>
+              <string key="from">d4</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
               <string key="shape">square</string>
               <string key="role">correct</string>
-              <number key="stage">0</number>
+              <string key="from">e5</string>
             </map>
           </array>
         </map>
@@ -6451,13 +6852,13 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Wie viele Nachbarfelder hat der König in der Ecke?</string>
+        <string key="de">Der König steht in der Ecke. Wie viele Nachbarfelder hat er dort?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Drei.]</string>
+        <string key="de">Er hat [correct|drei Nachbarfelder].</string>
       </map>
       <map key="explanation">
-        <string key="de">Die beiden Randfelder und das schräge Feld.</string>
+        <string key="de">Er kann nach oben, nach rechts oder schräg nach rechts oben gehen.</string>
       </map>
       <array key="hints">
       </array>
@@ -6472,6 +6873,12 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <boolean key="coordinates">true</boolean>
           <string key="rule">Der König geht einen Schritt</string>
           <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">a1</string>
+            </map>
           </array>
         </map>
       </array>
@@ -6484,22 +6891,28 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="rule">Der König geht einen Schritt</string>
           <array key="marks">
             <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">a1</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">correct</string>
               <string key="from">a2</string>
-              <string key="shape">square</string>
-              <string key="role">correct</string>
-              <number key="stage">0</number>
             </map>
             <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">correct</string>
               <string key="from">b1</string>
-              <string key="shape">square</string>
-              <string key="role">correct</string>
-              <number key="stage">0</number>
             </map>
             <map>
-              <string key="from">b2</string>
+              <number key="stage">0</number>
               <string key="shape">square</string>
               <string key="role">correct</string>
-              <number key="stage">0</number>
+              <string key="from">b2</string>
             </map>
           </array>
         </map>
@@ -6529,17 +6942,20 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Lege vier Plättchen auf die schrägen Nachbarn von d4.</string>
+        <string key="de">Leg je ein Plättchen auf die vier Felder, die schräg neben dem König liegen.</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|c3, c5, e3 und e5.]</string>
+        <string key="de">Die Plättchen liegen auf [correct|c3, c5, e3 und e5].</string>
       </map>
       <map key="explanation">
-        <string key="de">Sie berühren d4 an einer Ecke.</string>
+        <string key="de">Jedes dieser Felder berührt d4 nur an einer Ecke.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Schau dir die vier Ecken des blauen Rahmens an.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
@@ -6550,6 +6966,12 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <boolean key="coordinates">true</boolean>
           <string key="rule">Der König geht einen Schritt</string>
           <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">d4</string>
+            </map>
           </array>
         </map>
       </array>
@@ -6562,28 +6984,34 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="rule">Der König geht einen Schritt</string>
           <array key="marks">
             <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">d4</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">correct</string>
               <string key="from">c3</string>
-              <string key="shape">square</string>
-              <string key="role">correct</string>
-              <number key="stage">0</number>
             </map>
             <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">correct</string>
               <string key="from">c5</string>
-              <string key="shape">square</string>
-              <string key="role">correct</string>
-              <number key="stage">0</number>
             </map>
             <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">correct</string>
               <string key="from">e3</string>
-              <string key="shape">square</string>
-              <string key="role">correct</string>
-              <number key="stage">0</number>
             </map>
             <map>
-              <string key="from">e5</string>
+              <number key="stage">0</number>
               <string key="shape">square</string>
               <string key="role">correct</string>
-              <number key="stage">0</number>
+              <string key="from">e5</string>
             </map>
           </array>
         </map>
@@ -6613,13 +7041,13 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Wer schafft d4 bis d7 auf freiem Weg in einem Zug, König oder Dame?</string>
+        <string key="de">Wer erreicht d7 in einem Zug? Die Dame auf [focus|A] oder der König auf [candidate|B]?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Die Dame.]</string>
+        <string key="de">Die Dame auf Brett [focus|A] kommt bis d7.</string>
       </map>
       <map key="explanation">
-        <string key="de">Der König geht gewöhnlich nur ein Feld weit.</string>
+        <string key="de">Die Dame zieht drei Felder nach oben. Der König kommt nur bis d5.</string>
       </map>
       <array key="hints">
       </array>
@@ -6628,56 +7056,101 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
       </array>
       <array key="front">
         <map>
-          <string key="fen">8/8/8/8/8/8/8/8 w - - 0 1</string>
+          <string key="fen">8/8/8/8/3Q4/8/8/8 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
-          <boolean key="coordinates">true</boolean>
+          <boolean key="coordinates">false</boolean>
           <string key="rule">Der König geht einen Schritt</string>
           <array key="marks">
             <map>
-              <string key="from">d4</string>
-              <string key="shape">circle</string>
-              <string key="role">focus</string>
               <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">d4</string>
             </map>
             <map>
-              <string key="from">d7</string>
-              <string key="shape">circle</string>
-              <string key="role">focus</string>
               <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">d7</string>
             </map>
           </array>
+          <string key="label">A</string>
+        </map>
+        <map>
+          <string key="fen">8/8/8/8/3K4/8/8/8 w - - 0 1</string>
+          <string key="kind">teaching</string>
+          <string key="orientation">white</string>
+          <boolean key="coordinates">false</boolean>
+          <string key="rule">Der König geht einen Schritt</string>
+          <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">d4</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">d7</string>
+            </map>
+          </array>
+          <string key="label">B</string>
         </map>
       </array>
       <array key="back">
         <map>
-          <string key="fen">8/8/8/8/8/8/8/8 w - - 0 1</string>
+          <string key="fen">8/3Q4/8/8/8/8/8/8 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
-          <boolean key="coordinates">true</boolean>
+          <boolean key="coordinates">false</boolean>
           <string key="rule">Der König geht einen Schritt</string>
           <array key="marks">
             <map>
-              <string key="from">d4</string>
-              <string key="shape">circle</string>
-              <string key="role">focus</string>
               <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">d4</string>
             </map>
             <map>
-              <string key="from">d7</string>
-              <string key="shape">circle</string>
-              <string key="role">focus</string>
               <number key="stage">0</number>
-            </map>
-            <map>
-              <string key="from">d4</string>
-              <string key="to">d7</string>
-              <string key="shape">arrow</string>
               <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="to">d7</string>
+              <string key="from">d4</string>
+            </map>
+            <map>
               <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">correct</string>
+              <string key="from">d7</string>
             </map>
           </array>
-          <string key="counting">steps</string>
+          <string key="label">A</string>
+        </map>
+        <map>
+          <string key="fen">8/8/8/8/3K4/8/8/8 w - - 0 1</string>
+          <string key="kind">teaching</string>
+          <string key="orientation">white</string>
+          <boolean key="coordinates">false</boolean>
+          <string key="rule">Der König geht einen Schritt</string>
+          <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">d4</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">d7</string>
+            </map>
+          </array>
+          <string key="label">B</string>
         </map>
       </array>
       <string key="source">ChessClue · M03 · Vergleiche</string>
@@ -6705,17 +7178,20 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Gehe von b1 zwei Felder hoch und eines nach rechts.</string>
+        <string key="de">Der Springer hüpft zwei Felder nach oben und eins nach rechts. Wo landet er?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|c3.]</string>
+        <string key="de">Er landet auf [correct|c3].</string>
       </map>
       <map key="explanation">
-        <string key="de">Der Springer landet am Ende eines L. Die Ecke ist kein Zwischenstopp.</string>
+        <string key="de">Das ganze L zählt als ein Sprung. Der Springer hält unterwegs nirgends an.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Zeichne mit dem Finger ein L. Fang auf b1 an.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
@@ -6726,32 +7202,43 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <boolean key="coordinates">true</boolean>
           <string key="rule">Der Springer springt</string>
           <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">b1</string>
+            </map>
           </array>
         </map>
       </array>
       <array key="back">
         <map>
-          <string key="fen">8/8/8/8/8/8/8/1N6 w - - 0 1</string>
+          <string key="fen">8/8/8/8/8/2N5/8/8 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
           <string key="rule">Der Springer springt</string>
           <array key="marks">
             <map>
-              <string key="from">b1</string>
-              <string key="to">c3</string>
-              <string key="shape">bent</string>
-              <string key="role">solution</string>
               <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">b1</string>
             </map>
             <map>
-              <string key="from">c3</string>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">bent</string>
+              <string key="to">c3</string>
+              <string key="from">b1</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
               <string key="shape">square</string>
               <string key="role">correct</string>
-              <number key="stage">0</number>
+              <string key="from">c3</string>
             </map>
           </array>
-          <string key="counting">steps</string>
         </map>
       </array>
       <string key="source">ChessClue · M03 · Spur</string>
@@ -6779,17 +7266,20 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Welcher Ring ist ein Springerziel?</string>
+        <string key="de">Welches gelb umrandete Feld erreicht der Springer mit einem Sprung?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|f5.]</string>
+        <string key="de">Er springt nach [correct|f5].</string>
       </map>
       <map key="explanation">
-        <string key="de">Von d4 aus sind es zwei nach rechts und eines hoch.</string>
+        <string key="de">Bis f6 wären es zwei Felder nach rechts und zwei nach oben. Das ist kein L.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Das L darf auch liegen. Geh zwei Felder zur Seite und eins nach oben.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
@@ -6801,49 +7291,54 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="rule">Der Springer springt</string>
           <array key="marks">
             <map>
-              <string key="from">f5</string>
-              <string key="shape">circle</string>
-              <string key="role">candidate</string>
               <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">d4</string>
             </map>
             <map>
-              <string key="from">f6</string>
-              <string key="shape">circle</string>
-              <string key="role">candidate</string>
               <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">candidate</string>
+              <string key="from">f5</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">candidate</string>
+              <string key="from">f6</string>
             </map>
           </array>
         </map>
       </array>
       <array key="back">
         <map>
-          <string key="fen">8/8/8/8/3N4/8/8/8 w - - 0 1</string>
+          <string key="fen">8/8/8/5N2/8/8/8/8 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
           <string key="rule">Der Springer springt</string>
           <array key="marks">
             <map>
-              <string key="from">f6</string>
-              <string key="shape">circle</string>
-              <string key="role">candidate</string>
               <number key="stage">0</number>
-            </map>
-            <map>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
               <string key="from">d4</string>
-              <string key="to">f5</string>
-              <string key="shape">bent</string>
-              <string key="role">solution</string>
-              <number key="stage">0</number>
             </map>
             <map>
-              <string key="from">f5</string>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">bent</string>
+              <string key="to">f5</string>
+              <string key="from">d4</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
               <string key="shape">square</string>
               <string key="role">correct</string>
-              <number key="stage">0</number>
+              <string key="from">f5</string>
             </map>
           </array>
-          <string key="counting">steps</string>
         </map>
       </array>
       <string key="source">ChessClue · M03 · Zeige</string>
@@ -6871,17 +7366,20 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Kann der Springer trotz der Bauern nach f3 springen?</string>
+        <string key="de">Die Bauern stehen dicht an dicht. Kommt der Springer trotzdem nach f3?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Ja.]</string>
+        <string key="de">[correct|Ja], er springt über die Bauern.</string>
       </map>
       <map key="explanation">
-        <string key="de">Nur sein Landefeld muss frei von eigenen Figuren sein.</string>
+        <string key="de">Auf f3 ist Platz. Die drei Bauern bleiben einfach stehen.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Beim Springer zählt, wo er landet. Schau dir das Zielfeld an.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
@@ -6892,26 +7390,49 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <boolean key="coordinates">true</boolean>
           <string key="rule">Der Springer springt</string>
           <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">g1</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">f3</string>
+            </map>
           </array>
         </map>
       </array>
       <array key="back">
         <map>
-          <string key="fen">8/8/8/8/8/8/5PPP/6N1 w - - 0 1</string>
+          <string key="fen">8/8/8/8/8/5N2/5PPP/8 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
           <string key="rule">Der Springer springt</string>
           <array key="marks">
             <map>
-              <string key="from">g1</string>
-              <string key="to">f3</string>
-              <string key="shape">bent</string>
-              <string key="role">solution</string>
               <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">g1</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">bent</string>
+              <string key="to">f3</string>
+              <string key="from">g1</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">correct</string>
+              <string key="from">f3</string>
             </map>
           </array>
-          <string key="counting">steps</string>
         </map>
       </array>
       <string key="source">ChessClue · M03 · Experiment</string>
@@ -6939,13 +7460,13 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Finde die beiden Sprünge aus der Ecke a1.</string>
+        <string key="de">Der Springer sitzt in der Ecke. Welche zwei Felder erreicht er?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|b3 und c2.]</string>
+        <string key="de">Er kann nach [correct|b3 oder c2] springen.</string>
       </map>
       <map key="explanation">
-        <string key="de">Alle anderen Sprünge führen über den Rand.</string>
+        <string key="de">Probier das L einmal nach oben und einmal nach rechts. Alle anderen Sprünge führen vom Brett.</string>
       </map>
       <array key="hints">
       </array>
@@ -6960,6 +7481,12 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <boolean key="coordinates">true</boolean>
           <string key="rule">Der Springer springt</string>
           <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">a1</string>
+            </map>
           </array>
         </map>
       </array>
@@ -6972,33 +7499,38 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="rule">Der Springer springt</string>
           <array key="marks">
             <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
               <string key="from">a1</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">bent</string>
               <string key="to">b3</string>
-              <string key="shape">bent</string>
-              <string key="role">solution</string>
-              <number key="stage">0</number>
-            </map>
-            <map>
               <string key="from">a1</string>
-              <string key="to">c2</string>
-              <string key="shape">bent</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
               <string key="role">solution</string>
-              <number key="stage">0</number>
+              <string key="shape">bent</string>
+              <string key="to">c2</string>
+              <string key="from">a1</string>
             </map>
             <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">correct</string>
               <string key="from">b3</string>
-              <string key="shape">square</string>
-              <string key="role">correct</string>
-              <number key="stage">0</number>
             </map>
             <map>
-              <string key="from">c2</string>
+              <number key="stage">0</number>
               <string key="shape">square</string>
               <string key="role">correct</string>
-              <number key="stage">0</number>
+              <string key="from">c2</string>
             </map>
           </array>
-          <string key="counting">steps</string>
         </map>
       </array>
       <string key="source">ChessClue · M03 · Paar</string>
@@ -7026,17 +7558,20 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Wo landet Weiß von e3 mit einem Schritt?</string>
+        <string key="de">Der weiße Bauer geht einen Schritt vor. Wo steht er jetzt?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Auf e4.]</string>
+        <string key="de">Jetzt steht er auf [correct|e4].</string>
       </map>
       <map key="explanation">
-        <string key="de">Weiße Bauern laufen zu höheren Zahlen.</string>
+        <string key="de">Er bleibt auf der e-Linie. Aus der 3 wird eine 4.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Weiß zieht im Bild nach oben. Bauern gehen gerade vorwärts.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
@@ -7047,32 +7582,43 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <boolean key="coordinates">true</boolean>
           <string key="rule">Bauern laufen vorwärts</string>
           <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">e3</string>
+            </map>
           </array>
         </map>
       </array>
       <array key="back">
         <map>
-          <string key="fen">8/8/8/8/8/4P3/8/8 w - - 0 1</string>
+          <string key="fen">8/8/8/8/4P3/8/8/8 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
           <string key="rule">Bauern laufen vorwärts</string>
           <array key="marks">
             <map>
-              <string key="from">e3</string>
-              <string key="to">e4</string>
-              <string key="shape">arrow</string>
-              <string key="role">solution</string>
               <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">e3</string>
             </map>
             <map>
-              <string key="from">e4</string>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="to">e4</string>
+              <string key="from">e3</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
               <string key="shape">square</string>
               <string key="role">correct</string>
-              <number key="stage">0</number>
+              <string key="from">e4</string>
             </map>
           </array>
-          <string key="counting">steps</string>
         </map>
       </array>
       <string key="source">ChessClue · M03 · Zeige</string>
@@ -7100,53 +7646,67 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Wohin geht der schwarze Bauer von c6 mit einem Schritt?</string>
+        <string key="de">Der schwarze Bauer zieht von c6 ein Feld vor. Wo landet er?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Nach c5.]</string>
+        <string key="de">Er zieht nach [correct|c5].</string>
       </map>
       <map key="explanation">
-        <string key="de">Schwarz läuft zu kleineren Zahlen.</string>
+        <string key="de">Bei Schwarz wird die Zahl kleiner. Aus der 6 wird eine 5.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Für Schwarz geht es im Bild nach unten.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
         <map>
-          <string key="fen">8/8/2p5/8/8/8/8/8 w - - 0 1</string>
+          <string key="fen">8/8/2p5/8/8/8/8/8 b - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
           <string key="rule">Bauern laufen vorwärts</string>
           <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">c6</string>
+            </map>
           </array>
         </map>
       </array>
       <array key="back">
         <map>
-          <string key="fen">8/8/2p5/8/8/8/8/8 w - - 0 1</string>
+          <string key="fen">8/8/8/2p5/8/8/8/8 b - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
           <string key="rule">Bauern laufen vorwärts</string>
           <array key="marks">
             <map>
-              <string key="from">c6</string>
-              <string key="to">c5</string>
-              <string key="shape">arrow</string>
-              <string key="role">solution</string>
               <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">c6</string>
             </map>
             <map>
-              <string key="from">c5</string>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="to">c5</string>
+              <string key="from">c6</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
               <string key="shape">square</string>
               <string key="role">correct</string>
-              <number key="stage">0</number>
+              <string key="from">c5</string>
             </map>
           </array>
-          <string key="counting">steps</string>
         </map>
       </array>
       <string key="source">ChessClue · M03 · Zeige</string>
@@ -7174,17 +7734,20 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Kann der weiße Bauer von b4 wieder nach b3 zurück?</string>
+        <string key="de">Darf der weiße Bauer von b4 zurück nach b3?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Nein.]</string>
+        <string key="de">[correct|Nein], Bauern ziehen nie rückwärts.</string>
       </map>
       <map key="explanation">
-        <string key="de">Bauern gehen nie rückwärts.</string>
+        <string key="de">Von b4 aus geht es für Weiß nach b5.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Such die Richtung, in der die Zahlen für Weiß größer werden.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
@@ -7196,27 +7759,52 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="rule">Bauern laufen vorwärts</string>
           <array key="marks">
             <map>
-              <string key="from">b3</string>
-              <string key="shape">circle</string>
-              <string key="role">focus</string>
               <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">b4</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">b3</string>
             </map>
           </array>
         </map>
       </array>
       <array key="back">
         <map>
-          <string key="fen">8/8/8/8/1P6/8/8/8 w - - 0 1</string>
+          <string key="fen">8/8/8/1P6/8/8/8/8 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
           <string key="rule">Bauern laufen vorwärts</string>
           <array key="marks">
             <map>
-              <string key="from">b3</string>
-              <string key="shape">circle</string>
-              <string key="role">focus</string>
               <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">b4</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="to">b5</string>
+              <string key="from">b4</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">correct</string>
+              <string key="from">b5</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">incorrect</string>
+              <string key="from">b3</string>
             </map>
           </array>
         </map>
@@ -7246,13 +7834,13 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Schiebe einen weißen Bauern von g4 zwei einzelne Züge weiter.</string>
+        <string key="de">Lass den Bauern zweimal je ein Feld vorgehen. Wo steht er nach dem zweiten Zug?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Erst g5, dann g6.]</string>
+        <string key="de">Am Ende steht er auf [correct|g6].</string>
       </map>
       <map key="explanation">
-        <string key="de">Das sind zwei weiße Züge im Übungsweg.</string>
+        <string key="de">Im ersten Zug geht er nach g5, im zweiten nach g6.</string>
       </map>
       <array key="hints">
       </array>
@@ -7267,39 +7855,50 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <boolean key="coordinates">true</boolean>
           <string key="rule">Bauern laufen vorwärts</string>
           <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">g4</string>
+            </map>
           </array>
         </map>
       </array>
       <array key="back">
         <map>
-          <string key="fen">8/8/8/8/6P1/8/8/8 w - - 0 1</string>
+          <string key="fen">8/8/6P1/8/8/8/8/8 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
           <string key="rule">Bauern laufen vorwärts</string>
           <array key="marks">
             <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
               <string key="from">g4</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
               <string key="to">g5</string>
-              <string key="shape">arrow</string>
-              <string key="role">solution</string>
-              <number key="stage">0</number>
+              <string key="from">g4</string>
             </map>
             <map>
-              <string key="from">g5</string>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
               <string key="to">g6</string>
-              <string key="shape">arrow</string>
-              <string key="role">solution</string>
-              <number key="stage">0</number>
+              <string key="from">g5</string>
             </map>
             <map>
-              <string key="from">g6</string>
+              <number key="stage">0</number>
               <string key="shape">square</string>
               <string key="role">correct</string>
-              <number key="stage">0</number>
+              <string key="from">g6</string>
             </map>
           </array>
-          <string key="counting">steps</string>
         </map>
       </array>
       <string key="source">ChessClue · M03 · Spur</string>
@@ -7369,17 +7968,20 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Welche beiden Ziele hat der weiße Bauer beim ersten Zug?</string>
+        <string key="de">Der Bauer auf d2 zieht zum ersten Mal. Welche zwei Ziele hat er?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|d3 oder d4.]</string>
+        <string key="de">Er darf nach [correct|d3 oder d4] ziehen.</string>
       </map>
       <map key="explanation">
-        <string key="de">Beide Wege sind frei.</string>
+        <string key="de">Er darf ein Feld gehen oder beide freien Felder auf einmal. Das nennt man Doppelschritt.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Vom Startfeld darf ein Bauer auch zwei Felder vor, wenn der Weg frei ist.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
@@ -7390,6 +7992,12 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <boolean key="coordinates">true</boolean>
           <string key="rule">Der erste Doppelschritt</string>
           <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">d2</string>
+            </map>
           </array>
         </map>
       </array>
@@ -7402,16 +8010,22 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="rule">Der erste Doppelschritt</string>
           <array key="marks">
             <map>
-              <string key="from">d3</string>
-              <string key="shape">square</string>
-              <string key="role">correct</string>
               <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">d2</string>
             </map>
             <map>
-              <string key="from">d4</string>
+              <number key="stage">0</number>
               <string key="shape">square</string>
               <string key="role">correct</string>
+              <string key="from">d3</string>
+            </map>
+            <map>
               <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">correct</string>
+              <string key="from">d4</string>
             </map>
           </array>
         </map>
@@ -7441,17 +8055,20 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Darf der weiße Bauer über den Springer nach e4 ziehen?</string>
+        <string key="de">Darf der Bauer beim Doppelschritt über den Springer nach e4 hüpfen?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Nein.]</string>
+        <string key="de">[correct|Nein], der Springer steht im Weg.</string>
       </map>
       <map key="explanation">
-        <string key="de">Auch das Feld e3 muss frei sein.</string>
+        <string key="de">Der Bauer bleibt auf e2. Er darf den Springer auf e3 nicht überspringen.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Prüf beide Felder vor dem Bauern. Sind sie frei?</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
@@ -7463,10 +8080,16 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="rule">Der erste Doppelschritt</string>
           <array key="marks">
             <map>
-              <string key="from">e4</string>
-              <string key="shape">circle</string>
-              <string key="role">focus</string>
               <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">e2</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">e4</string>
             </map>
           </array>
         </map>
@@ -7480,10 +8103,16 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="rule">Der erste Doppelschritt</string>
           <array key="marks">
             <map>
-              <string key="from">e4</string>
-              <string key="shape">circle</string>
-              <string key="role">focus</string>
               <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">e2</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">incorrect</string>
+              <string key="from">e3</string>
             </map>
           </array>
         </map>
@@ -7513,13 +8142,13 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Was bleibt möglich, wenn nur das zweite Feld besetzt ist?</string>
+        <string key="de">Der schwarze Springer steht auf f4. Wie weit darf der weiße Bauer vor?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Ein Schritt nach f3.]</string>
+        <string key="de">Er kommt bis [correct|f3].</string>
       </map>
       <map key="explanation">
-        <string key="de">Auf f4 steht schon eine Figur.</string>
+        <string key="de">Ein Schritt ist möglich. Für zwei Schritte müsste auch f4 frei sein.</string>
       </map>
       <array key="hints">
       </array>
@@ -7534,22 +8163,41 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <boolean key="coordinates">true</boolean>
           <string key="rule">Der erste Doppelschritt</string>
           <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">f2</string>
+            </map>
           </array>
         </map>
       </array>
       <array key="back">
         <map>
-          <string key="fen">8/8/8/8/5n2/8/5P2/8 w - - 0 1</string>
+          <string key="fen">8/8/8/8/5n2/5P2/8/8 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
           <string key="rule">Der erste Doppelschritt</string>
           <array key="marks">
             <map>
-              <string key="from">f3</string>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">f2</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="to">f3</string>
+              <string key="from">f2</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
               <string key="shape">square</string>
               <string key="role">correct</string>
-              <number key="stage">0</number>
+              <string key="from">f3</string>
             </map>
           </array>
         </map>
@@ -7579,53 +8227,67 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Führe den ersten Doppelschritt für Schwarz von h7 aus.</string>
+        <string key="de">Schwarz macht einen Doppelschritt. Wo landet der Bauer von h7?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Der Bauer landet auf h5 und passiert das freie Feld h6.]</string>
+        <string key="de">Er landet auf [correct|h5].</string>
       </map>
       <map key="explanation">
-        <string key="de">Nur vom Startfeld darf er zwei Felder auf einmal ziehen.</string>
+        <string key="de">Er zieht über h6 nach h5. Beide Felder sind frei.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Schwarze Bauern starten auf der siebten Reihe und ziehen nach unten.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
         <map>
-          <string key="fen">8/7p/8/8/8/8/8/8 w - - 0 1</string>
+          <string key="fen">8/7p/8/8/8/8/8/8 b - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
           <string key="rule">Der erste Doppelschritt</string>
           <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">h7</string>
+            </map>
           </array>
         </map>
       </array>
       <array key="back">
         <map>
-          <string key="fen">8/7p/8/8/8/8/8/8 w - - 0 1</string>
+          <string key="fen">8/8/8/7p/8/8/8/8 b - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
           <string key="rule">Der erste Doppelschritt</string>
           <array key="marks">
             <map>
-              <string key="from">h7</string>
-              <string key="to">h5</string>
-              <string key="shape">arrow</string>
-              <string key="role">solution</string>
               <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">h7</string>
             </map>
             <map>
-              <string key="from">h5</string>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="to">h5</string>
+              <string key="from">h7</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
               <string key="shape">square</string>
               <string key="role">correct</string>
-              <number key="stage">0</number>
+              <string key="from">h5</string>
             </map>
           </array>
-          <string key="counting">steps</string>
         </map>
       </array>
       <string key="source">ChessClue · M03 · Mach vor</string>
@@ -7653,17 +8315,20 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Welche Figur kann der weiße Bauer schlagen?</string>
+        <string key="de">Kann der weiße Bauer den Springer schlagen oder den Turm?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Den Springer auf d5.]</string>
+        <string key="de">Er schlägt den [correct|Springer auf d5].</string>
       </map>
       <map key="explanation">
-        <string key="de">Weiß schlägt ein Feld schräg vorwärts.</string>
+        <string key="de">Nimm den Springer vom Brett und stell den Bauern auf seinen Platz.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Ein Bauer schlägt ein Feld schräg nach vorn. Weiß schaut nach oben.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
@@ -7674,32 +8339,55 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <boolean key="coordinates">true</boolean>
           <string key="rule">Schlagen mit Bauern</string>
           <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">e4</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">candidate</string>
+              <string key="from">d5</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">candidate</string>
+              <string key="from">e5</string>
+            </map>
           </array>
         </map>
       </array>
       <array key="back">
         <map>
-          <string key="fen">8/8/8/3nr3/4P3/8/8/8 w - - 0 1</string>
+          <string key="fen">8/8/8/3Pr3/8/8/8/8 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
           <string key="rule">Schlagen mit Bauern</string>
           <array key="marks">
             <map>
-              <string key="from">e4</string>
-              <string key="to">d5</string>
-              <string key="shape">arrow</string>
-              <string key="role">solution</string>
               <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">e4</string>
             </map>
             <map>
-              <string key="from">d5</string>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="to">d5</string>
+              <string key="from">e4</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
               <string key="shape">square</string>
               <string key="role">correct</string>
-              <number key="stage">0</number>
+              <string key="from">d5</string>
             </map>
           </array>
-          <string key="counting">steps</string>
         </map>
       </array>
       <string key="source">ChessClue · M03 · Zeige</string>
@@ -7727,51 +8415,97 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Zeige beide Schlagfelder des schwarzen Bauern.</string>
+        <string key="de">Der schwarze Bauer hat die Wahl. Auf welchen Feldern kann er schlagen?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|c4 und e4.]</string>
+        <string key="de">Er kann auf [correct|c4 oder e4] schlagen.</string>
       </map>
       <map key="explanation">
-        <string key="de">Für Schwarz geht es schräg nach unten.</string>
+        <string key="de">Links schlägt er den Läufer, rechts den Springer. Die andere Figur bleibt stehen.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Schau von d5 aus schräg nach links unten und nach rechts unten.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
         <map>
-          <string key="fen">8/8/8/3p4/2B1N3/8/8/8 w - - 0 1</string>
+          <string key="fen">8/8/8/3p4/2B1N3/8/8/8 b - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
           <string key="rule">Schlagen mit Bauern</string>
           <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">d5</string>
+            </map>
           </array>
         </map>
       </array>
       <array key="back">
         <map>
-          <string key="fen">8/8/8/3p4/2B1N3/8/8/8 w - - 0 1</string>
+          <string key="fen">8/8/8/8/2p1N3/8/8/8 b - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
-          <boolean key="coordinates">true</boolean>
-          <string key="rule">Schlagen mit Bauern</string>
+          <boolean key="coordinates">false</boolean>
+          <string key="rule">Schlagen</string>
           <array key="marks">
             <map>
-              <string key="from">c4</string>
-              <string key="shape">square</string>
-              <string key="role">correct</string>
               <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">d5</string>
             </map>
             <map>
-              <string key="from">e4</string>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="to">c4</string>
+              <string key="from">d5</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
               <string key="shape">square</string>
               <string key="role">correct</string>
-              <number key="stage">0</number>
+              <string key="from">c4</string>
             </map>
           </array>
+          <string key="label">A</string>
+        </map>
+        <map>
+          <string key="fen">8/8/8/8/2B1p3/8/8/8 b - - 0 1</string>
+          <string key="kind">teaching</string>
+          <string key="orientation">white</string>
+          <boolean key="coordinates">false</boolean>
+          <string key="rule">Schlagen</string>
+          <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">d5</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="to">e4</string>
+              <string key="from">d5</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">correct</string>
+              <string key="from">e4</string>
+            </map>
+          </array>
+          <string key="label">B</string>
         </map>
       </array>
       <string key="source">ChessClue · M03 · Paar</string>
@@ -7799,13 +8533,13 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Kann der weiße Bauer den Turm vor seiner Nase schlagen?</string>
+        <string key="de">Ein Turm steht dem weißen Bauern vor der Nase. Kann der Bauer ihn schlagen?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Nein.]</string>
+        <string key="de">[correct|Nein], der Turm blockiert ihn.</string>
       </map>
       <map key="explanation">
-        <string key="de">Er schlägt nicht geradeaus und ist hier blockiert.</string>
+        <string key="de">Der Turm steht direkt vor dem Bauern. Bauern schlagen nur schräg nach vorn.</string>
       </map>
       <array key="hints">
       </array>
@@ -7820,6 +8554,12 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <boolean key="coordinates">true</boolean>
           <string key="rule">Schlagen mit Bauern</string>
           <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">c5</string>
+            </map>
           </array>
         </map>
       </array>
@@ -7831,6 +8571,18 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <boolean key="coordinates">true</boolean>
           <string key="rule">Schlagen mit Bauern</string>
           <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">c5</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">incorrect</string>
+              <string key="from">c6</string>
+            </map>
           </array>
         </map>
       </array>
@@ -7859,17 +8611,20 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Zeige ein Zugfeld und ein Schlagfeld für Weiß.</string>
+        <string key="de">Wohin kann der Bauer ziehen, ohne zu schlagen? Wo kann er schlagen?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Ziehen nach b4, schlagen auf c4.]</string>
+        <string key="de">Er hat die Wahl zwischen [correct|b4 und c4].</string>
       </map>
       <map key="explanation">
-        <string key="de">Auf a4 steht kein Gegner.</string>
+        <string key="de">Links zieht er gerade nach b4. Rechts schlägt er den Springer auf c4.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Schau zuerst geradeaus. Such dann schräg vor dem Bauern eine schwarze Figur.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
@@ -7880,30 +8635,73 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <boolean key="coordinates">true</boolean>
           <string key="rule">Schlagen mit Bauern</string>
           <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">b3</string>
+            </map>
           </array>
         </map>
       </array>
       <array key="back">
         <map>
-          <string key="fen">8/8/8/8/2n5/1P6/8/8 w - - 0 1</string>
+          <string key="fen">8/8/8/8/1Pn5/8/8/8 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
-          <boolean key="coordinates">true</boolean>
-          <string key="rule">Schlagen mit Bauern</string>
+          <boolean key="coordinates">false</boolean>
+          <string key="rule">Ziehen</string>
           <array key="marks">
             <map>
-              <string key="from">b4</string>
-              <string key="shape">square</string>
-              <string key="role">correct</string>
               <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">b3</string>
             </map>
             <map>
-              <string key="from">c4</string>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="to">b4</string>
+              <string key="from">b3</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
               <string key="shape">square</string>
               <string key="role">correct</string>
-              <number key="stage">0</number>
+              <string key="from">b4</string>
             </map>
           </array>
+          <string key="label">A</string>
+        </map>
+        <map>
+          <string key="fen">8/8/8/8/2P5/8/8/8 w - - 0 1</string>
+          <string key="kind">teaching</string>
+          <string key="orientation">white</string>
+          <boolean key="coordinates">false</boolean>
+          <string key="rule">Schlagen</string>
+          <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">b3</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="to">c4</string>
+              <string key="from">b3</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">correct</string>
+              <string key="from">c4</string>
+            </map>
+          </array>
+          <string key="label">B</string>
         </map>
       </array>
       <string key="source">ChessClue · M03 · Sortiere</string>
@@ -7931,17 +8729,20 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Wie weit kommt der Turm nach oben vor dem eigenen Bauern?</string>
+        <string key="de">Wie weit kann der weiße Turm nach oben ziehen?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Bis a4.]</string>
+        <string key="de">Er kommt bis [correct|a4].</string>
       </map>
       <map key="explanation">
-        <string key="de">Der eigene Bauer auf a5 blockiert die Linie.</string>
+        <string key="de">Auf a5 steht sein eigener Bauer. Der Turm muss spätestens davor anhalten.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Der Turm kann nicht über andere Figuren springen.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
@@ -7952,22 +8753,41 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <boolean key="coordinates">true</boolean>
           <string key="rule">Frei, besetzt oder blockiert</string>
           <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">a1</string>
+            </map>
           </array>
         </map>
       </array>
       <array key="back">
         <map>
-          <string key="fen">8/8/8/P7/8/8/8/R7 w - - 0 1</string>
+          <string key="fen">8/8/8/P7/R7/8/8/8 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
           <string key="rule">Frei, besetzt oder blockiert</string>
           <array key="marks">
             <map>
-              <string key="from">a4</string>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">a1</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="to">a4</string>
+              <string key="from">a1</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
               <string key="shape">square</string>
               <string key="role">correct</string>
-              <number key="stage">0</number>
+              <string key="from">a4</string>
             </map>
           </array>
         </map>
@@ -7997,17 +8817,20 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Wo endet der Weg, wenn der Turm den ersten Gegner schlägt?</string>
+        <string key="de">Kann der Turm die Dame hinter dem schwarzen Bauern schlagen?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Auf a5.]</string>
+        <string key="de">Nein, er kommt nur bis [correct|a5].</string>
       </map>
       <map key="explanation">
-        <string key="de">Der Turm nimmt dessen Platz ein und kommt nicht bis a7.</string>
+        <string key="de">Der Turm schlägt den Bauern und bleibt auf a5 stehen. Die Dame ist noch auf a7.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Beim Schlagen nimmt der Turm den Platz der geschlagenen Figur ein.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
@@ -8018,32 +8841,43 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <boolean key="coordinates">true</boolean>
           <string key="rule">Frei, besetzt oder blockiert</string>
           <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">a1</string>
+            </map>
           </array>
         </map>
       </array>
       <array key="back">
         <map>
-          <string key="fen">8/q7/8/p7/8/8/8/R7 w - - 0 1</string>
+          <string key="fen">8/q7/8/R7/8/8/8/8 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
           <string key="rule">Frei, besetzt oder blockiert</string>
           <array key="marks">
             <map>
-              <string key="from">a1</string>
-              <string key="to">a5</string>
-              <string key="shape">arrow</string>
-              <string key="role">solution</string>
               <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">a1</string>
             </map>
             <map>
-              <string key="from">a5</string>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="to">a5</string>
+              <string key="from">a1</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
               <string key="shape">square</string>
               <string key="role">correct</string>
-              <number key="stage">0</number>
+              <string key="from">a5</string>
             </map>
           </array>
-          <string key="counting">steps</string>
         </map>
       </array>
       <string key="source">ChessClue · M03 · Spur</string>
@@ -8071,17 +8905,20 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Darf der Läufer den eigenen Springer vom Brett nehmen?</string>
+        <string key="de">Darf der weiße Läufer den weißen Springer auf d2 schlagen?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Nein.]</string>
+        <string key="de">[correct|Nein], beide gehören zu Weiß.</string>
       </map>
       <map key="explanation">
-        <string key="de">Eigene Figuren kannst du weder schlagen noch mit dem Läufer überspringen.</string>
+        <string key="de">Der eigene Springer versperrt dem Läufer den Weg.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Schau auf die Farben. Du kannst nur Figuren der anderen Seite schlagen.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
@@ -8092,6 +8929,12 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <boolean key="coordinates">true</boolean>
           <string key="rule">Frei, besetzt oder blockiert</string>
           <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">c1</string>
+            </map>
           </array>
         </map>
       </array>
@@ -8103,6 +8946,18 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <boolean key="coordinates">true</boolean>
           <string key="rule">Frei, besetzt oder blockiert</string>
           <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">c1</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">incorrect</string>
+              <string key="from">d2</string>
+            </map>
           </array>
         </map>
       </array>
@@ -8131,17 +8986,20 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Setzt eine Figur zwischen Dame d1 und d6. Welche Felder passen?</string>
+        <string key="de">Wo kannst du der Dame mit einem Bauern den Weg nach d6 versperren?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|d2, d3, d4 oder d5.]</string>
+        <string key="de">Das geht auf [correct|d2, d3, d4 oder d5].</string>
       </map>
       <map key="explanation">
-        <string key="de">Ein einziges Hindernis reicht.</string>
+        <string key="de">Auf jedem dieser Felder versperrt der Bauer den Weg.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Such die Felder zwischen der Dame und dem Ziel. Zähl d6 nicht mit.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
@@ -8153,10 +9011,16 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="rule">Frei, besetzt oder blockiert</string>
           <array key="marks">
             <map>
-              <string key="from">d6</string>
-              <string key="shape">circle</string>
-              <string key="role">focus</string>
               <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">d1</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">d6</string>
             </map>
           </array>
         </map>
@@ -8170,34 +9034,34 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="rule">Frei, besetzt oder blockiert</string>
           <array key="marks">
             <map>
-              <string key="from">d6</string>
-              <string key="shape">circle</string>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
               <string key="role">focus</string>
-              <number key="stage">0</number>
+              <string key="from">d1</string>
             </map>
             <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">correct</string>
               <string key="from">d2</string>
-              <string key="shape">square</string>
-              <string key="role">correct</string>
-              <number key="stage">0</number>
             </map>
             <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">correct</string>
               <string key="from">d3</string>
-              <string key="shape">square</string>
-              <string key="role">correct</string>
-              <number key="stage">0</number>
             </map>
             <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">correct</string>
               <string key="from">d4</string>
-              <string key="shape">square</string>
-              <string key="role">correct</string>
-              <number key="stage">0</number>
             </map>
             <map>
-              <string key="from">d5</string>
+              <number key="stage">0</number>
               <string key="shape">square</string>
               <string key="role">correct</string>
-              <number key="stage">0</number>
+              <string key="from">d5</string>
             </map>
           </array>
         </map>
@@ -8212,7 +9076,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
     </map>
     <map>
       <string key="id">M03-mini-037</string>
-      <string key="kind">knowledge</string>
+      <string key="kind">choice</string>
       <string key="module">M03</string>
       <string key="objective">Figurenwerte als Faustregel</string>
       <string key="prerequisites"></string>
@@ -8227,34 +9091,81 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Ordne Bauer, Turm und Dame vom kleinsten zum größten Tauschwert.</string>
+        <string key="de">Welche dieser Figuren ist beim Tauschen meist am wertvollsten?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Bauer etwa 1, Turm 5, Dame 9.]</string>
+        <string key="de">B · Meist ist es die [correct|Dame].</string>
       </map>
       <map key="explanation">
-        <string key="de">Diese Werte helfen beim Vergleichen.</string>
+        <string key="de">Wir vergleichen den Wert der Figuren in Bauern. Das sind keine Spielpunkte.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Ein Bauer zählt eins. Wer wie Turm und Läufer ziehen kann, ist besonders wertvoll.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
+        <map>
+          <string key="id">A</string>
+          <map key="text">
+            <string key="de">Der Turm</string>
+          </map>
+          <boolean key="correct">false</boolean>
+        </map>
+        <map>
+          <string key="id">B</string>
+          <map key="text">
+            <string key="de">Die Dame</string>
+          </map>
+          <boolean key="correct">true</boolean>
+        </map>
+        <map>
+          <string key="id">C</string>
+          <map key="text">
+            <string key="de">Der Bauer</string>
+          </map>
+          <boolean key="correct">false</boolean>
+        </map>
       </array>
       <array key="front">
       </array>
       <array key="back">
       </array>
-      <string key="source">https://handbook.fide.com/chapter/E012023</string>
+      <string key="source">https://www.chess.com/terms/chess-piece-value</string>
       <string key="asOf"></string>
       <string key="move"></string>
       <array key="checks">
       </array>
       <boolean key="approved">false</boolean>
       <boolean key="mapped">true</boolean>
+      <map key="solutionVisual">
+        <string key="type">pieces</string>
+        <array key="items">
+          <map>
+            <string key="piece">P</string>
+            <map key="caption">
+              <string key="de">Bauer = 1</string>
+            </map>
+          </map>
+          <map>
+            <string key="piece">R</string>
+            <map key="caption">
+              <string key="de">Turm ≈ 5 Bauern</string>
+            </map>
+          </map>
+          <map>
+            <string key="piece">Q</string>
+            <map key="caption">
+              <string key="de">Dame ≈ 9 Bauern</string>
+            </map>
+          </map>
+        </array>
+      </map>
     </map>
     <map>
       <string key="id">M03-mini-038</string>
-      <string key="kind">knowledge</string>
+      <string key="kind">choice</string>
       <string key="module">M03</string>
       <string key="objective">Figurenwerte als Faustregel</string>
       <string key="prerequisites"></string>
@@ -8269,34 +9180,75 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Welche beiden Leichtfiguren sind meist ähnlich viel wert?</string>
+        <string key="de">Welche beiden Figuren sind beim Tauschen ungefähr gleich viel wert?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Läufer und Springer.]</string>
+        <string key="de">A · Das sind [correct|Läufer und Springer].</string>
       </map>
       <map key="explanation">
-        <string key="de">Beide zählen grob drei Bauern.</string>
+        <string key="de">Beide nennt man Leichtfiguren. Jede ist ungefähr drei Bauern wert.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Schau beim Aufbau zwischen den Turm auf a1 und die Dame auf d1.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
+        <map>
+          <string key="id">A</string>
+          <map key="text">
+            <string key="de">Läufer und Springer</string>
+          </map>
+          <boolean key="correct">true</boolean>
+        </map>
+        <map>
+          <string key="id">B</string>
+          <map key="text">
+            <string key="de">Turm und Läufer</string>
+          </map>
+          <boolean key="correct">false</boolean>
+        </map>
+        <map>
+          <string key="id">C</string>
+          <map key="text">
+            <string key="de">Springer und Dame</string>
+          </map>
+          <boolean key="correct">false</boolean>
+        </map>
       </array>
       <array key="front">
       </array>
       <array key="back">
       </array>
-      <string key="source">https://handbook.fide.com/chapter/E012023</string>
+      <string key="source">https://www.chess.com/terms/chess-piece-value</string>
       <string key="asOf"></string>
       <string key="move"></string>
       <array key="checks">
       </array>
       <boolean key="approved">false</boolean>
       <boolean key="mapped">true</boolean>
+      <map key="solutionVisual">
+        <string key="type">pieces</string>
+        <array key="items">
+          <map>
+            <string key="piece">B</string>
+            <map key="caption">
+              <string key="de">Läufer ≈ 3 Bauern</string>
+            </map>
+          </map>
+          <map>
+            <string key="piece">N</string>
+            <map key="caption">
+              <string key="de">Springer ≈ 3 Bauern</string>
+            </map>
+          </map>
+        </array>
+      </map>
     </map>
     <map>
       <string key="id">M03-mini-039</string>
-      <string key="kind">knowledge</string>
+      <string key="kind">choice</string>
       <string key="module">M03</string>
       <string key="objective">Figurenwerte als Faustregel</string>
       <string key="prerequisites"></string>
@@ -8311,34 +9263,75 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Dein Turm geht verloren, du bekommst eine Dame. Wie viel gewinnst du grob?</string>
+        <string key="de">Du gibst einen Turm für eine Dame her. Wie viel gewinnst du ungefähr?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Vier Bauerneinheiten.]</string>
+        <string key="de">C · Du gewinnst etwa so viel wie [correct|vier Bauern].</string>
       </map>
       <map key="explanation">
-        <string key="de">Neun minus fünf ergibt vier. Die Stellung zählt trotzdem.</string>
+        <string key="de">Neun minus fünf ergibt vier. Schau vor dem Tausch auch auf die Stellung.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Die Dame zählt etwa neun Bauern, der Turm fünf.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
+        <map>
+          <string key="id">A</string>
+          <map key="text">
+            <string key="de">Einen Bauern</string>
+          </map>
+          <boolean key="correct">false</boolean>
+        </map>
+        <map>
+          <string key="id">B</string>
+          <map key="text">
+            <string key="de">Drei Bauern</string>
+          </map>
+          <boolean key="correct">false</boolean>
+        </map>
+        <map>
+          <string key="id">C</string>
+          <map key="text">
+            <string key="de">Vier Bauern</string>
+          </map>
+          <boolean key="correct">true</boolean>
+        </map>
       </array>
       <array key="front">
       </array>
       <array key="back">
       </array>
-      <string key="source">https://handbook.fide.com/chapter/E012023</string>
+      <string key="source">https://www.chess.com/terms/chess-piece-value</string>
       <string key="asOf"></string>
       <string key="move"></string>
       <array key="checks">
       </array>
       <boolean key="approved">false</boolean>
       <boolean key="mapped">true</boolean>
+      <map key="solutionVisual">
+        <string key="type">pieces</string>
+        <array key="items">
+          <map>
+            <string key="piece">Q</string>
+            <map key="caption">
+              <string key="de">Dame ≈ 9 Bauern</string>
+            </map>
+          </map>
+          <map>
+            <string key="piece">R</string>
+            <map key="caption">
+              <string key="de">Turm ≈ 5 Bauern</string>
+            </map>
+          </map>
+        </array>
+      </map>
     </map>
     <map>
       <string key="id">M03-mini-040</string>
-      <string key="kind">knowledge</string>
+      <string key="kind">choice</string>
       <string key="module">M03</string>
       <string key="objective">Figurenwerte als Faustregel</string>
       <string key="prerequisites"></string>
@@ -8353,18 +9346,42 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Kannst du den König für zwei Damen tauschen?</string>
+        <string key="de">Jemand bietet dir zwei Damen für deinen König. Darfst du tauschen?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Nein.]</string>
+        <string key="de">A · [correct|Nein], der König bleibt auf dem Brett.</string>
       </map>
       <map key="explanation">
-        <string key="de">Der König wird nie getauscht oder geschlagen. Bei Matt endet die Partie.</string>
+        <string key="de">Er wird nie geschlagen. Ist er schachmatt, endet die Partie.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Der König hat eine Sonderrolle. Du musst ihn immer schützen.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
+        <map>
+          <string key="id">A</string>
+          <map key="text">
+            <string key="de">Nein, niemals</string>
+          </map>
+          <boolean key="correct">true</boolean>
+        </map>
+        <map>
+          <string key="id">B</string>
+          <map key="text">
+            <string key="de">Ja, bei zwei Damen</string>
+          </map>
+          <boolean key="correct">false</boolean>
+        </map>
+        <map>
+          <string key="id">C</string>
+          <map key="text">
+            <string key="de">Ja, im Endspiel</string>
+          </map>
+          <boolean key="correct">false</boolean>
+        </map>
       </array>
       <array key="front">
       </array>
@@ -8377,6 +9394,23 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
       </array>
       <boolean key="approved">false</boolean>
       <boolean key="mapped">true</boolean>
+      <map key="solutionVisual">
+        <string key="type">pieces</string>
+        <array key="items">
+          <map>
+            <string key="piece">K</string>
+            <map key="caption">
+              <string key="de">König von Weiß</string>
+            </map>
+          </map>
+          <map>
+            <string key="piece">k</string>
+            <map key="caption">
+              <string key="de">König von Schwarz</string>
+            </map>
+          </map>
+        </array>
+      </map>
     </map>
     <map>
       <string key="id">M03-mini-041</string>
@@ -8395,13 +9429,13 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Wer springt über eine Bauernmauer?</string>
+        <string key="de">Wer kann über eine ganze Reihe Bauern springen?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|B · Der Springer]</string>
+        <string key="de">B · Das kann der [correct|Springer].</string>
       </map>
       <map key="explanation">
-        <string key="de">Der Springer. Er braucht nur ein passendes Ziel.</string>
+        <string key="de">Er springt von g1 über die Bauern nach f3. Die Bauern bleiben stehen.</string>
       </map>
       <array key="hints">
       </array>
@@ -8410,7 +9444,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         <map>
           <string key="id">A</string>
           <map key="text">
-            <string key="de">Der Turm mit Trampolin</string>
+            <string key="de">Der Läufer</string>
           </map>
           <boolean key="correct">false</boolean>
         </map>
@@ -8424,7 +9458,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         <map>
           <string key="id">C</string>
           <map key="text">
-            <string key="de">Der fliegende Teppich</string>
+            <string key="de">Die Dame</string>
           </map>
           <boolean key="correct">false</boolean>
         </map>
@@ -8432,6 +9466,34 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
       <array key="front">
       </array>
       <array key="back">
+        <map>
+          <string key="fen">8/8/8/8/8/5N2/PPPPPPPP/8 w - - 0 1</string>
+          <string key="kind">teaching</string>
+          <string key="orientation">white</string>
+          <boolean key="coordinates">true</boolean>
+          <string key="rule">Spaß und Wissen</string>
+          <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">g1</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">bent</string>
+              <string key="to">f3</string>
+              <string key="from">g1</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">correct</string>
+              <string key="from">f3</string>
+            </map>
+          </array>
+        </map>
       </array>
       <string key="source">ChessClue · M03 · Quiz</string>
       <string key="asOf"></string>
@@ -8458,13 +9520,13 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Was macht ein Bauer vor einem besetzten Feld?</string>
+        <string key="de">Ein Turm blockiert deinen weißen Bauern auf d3. Beide Felder schräg vor ihm sind frei. Kann er ziehen?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|C · Er wartet]</string>
+        <string key="de">C · Er kann [correct|nicht ziehen].</string>
       </map>
       <map key="explanation">
-        <string key="de">Er bleibt stehen, falls kein Schlagzug möglich ist.</string>
+        <string key="de">Geradeaus ist der Weg versperrt. Schräg steht keine Figur, die er schlagen kann.</string>
       </map>
       <array key="hints">
       </array>
@@ -8473,21 +9535,21 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         <map>
           <string key="id">A</string>
           <map key="text">
-            <string key="de">Er hupt</string>
+            <string key="de">Ja, zur Seite</string>
           </map>
           <boolean key="correct">false</boolean>
         </map>
         <map>
           <string key="id">B</string>
           <map key="text">
-            <string key="de">Er gräbt einen Tunnel</string>
+            <string key="de">Ja, über den Turm</string>
           </map>
           <boolean key="correct">false</boolean>
         </map>
         <map>
           <string key="id">C</string>
           <map key="text">
-            <string key="de">Er wartet</string>
+            <string key="de">Nein, er sitzt fest</string>
           </map>
           <boolean key="correct">true</boolean>
         </map>
@@ -8495,6 +9557,27 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
       <array key="front">
       </array>
       <array key="back">
+        <map>
+          <string key="fen">8/8/8/8/3r4/3P4/8/8 w - - 0 1</string>
+          <string key="kind">teaching</string>
+          <string key="orientation">white</string>
+          <boolean key="coordinates">true</boolean>
+          <string key="rule">Spaß und Wissen</string>
+          <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">d3</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">incorrect</string>
+              <string key="from">d4</string>
+            </map>
+          </array>
+        </map>
       </array>
       <string key="source">ChessClue · M03 · Quiz</string>
       <string key="asOf"></string>
@@ -8506,7 +9589,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
     </map>
     <map>
       <string key="id">M03-mini-043</string>
-      <string key="kind">knowledge</string>
+      <string key="kind">choice</string>
       <string key="module">M03</string>
       <string key="objective">Spaß und Wissen</string>
       <string key="prerequisites"></string>
@@ -8521,34 +9604,69 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Wie heißt der Läufer im englischen Schach?</string>
+        <string key="de">Welche Figur heißt auf Englisch „bishop“?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Auf Englisch heißt die Figur „Bishop“.]</string>
+        <string key="de">A · Das ist der [correct|Läufer].</string>
       </map>
       <map key="explanation">
-        <string key="de">Das englische Wort bedeutet Bischof.</string>
+        <string key="de">Das englische Wort „bishop“ heißt Bischof. Der Schlitz oben erinnert an eine Bischofsmütze.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Denk an die Figur mit dem Schlitz in der Mütze.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
+        <map>
+          <string key="id">A</string>
+          <map key="text">
+            <string key="de">Der Läufer</string>
+          </map>
+          <boolean key="correct">true</boolean>
+        </map>
+        <map>
+          <string key="id">B</string>
+          <map key="text">
+            <string key="de">Der König</string>
+          </map>
+          <boolean key="correct">false</boolean>
+        </map>
+        <map>
+          <string key="id">C</string>
+          <map key="text">
+            <string key="de">Der Turm</string>
+          </map>
+          <boolean key="correct">false</boolean>
+        </map>
       </array>
       <array key="front">
       </array>
       <array key="back">
       </array>
-      <string key="source">https://handbook.fide.com/chapter/E012023</string>
+      <string key="source">https://www.chess.com/terms/chess-bishop</string>
       <string key="asOf"></string>
       <string key="move"></string>
       <array key="checks">
       </array>
       <boolean key="approved">false</boolean>
       <boolean key="mapped">true</boolean>
+      <map key="solutionVisual">
+        <string key="type">pieces</string>
+        <array key="items">
+          <map>
+            <string key="piece">B</string>
+            <map key="caption">
+              <string key="de">Läufer</string>
+            </map>
+          </map>
+        </array>
+      </map>
     </map>
     <map>
       <string key="id">M03-mini-044</string>
-      <string key="kind">knowledge</string>
+      <string key="kind">choice</string>
       <string key="module">M03</string>
       <string key="objective">Spaß und Wissen</string>
       <string key="prerequisites"></string>
@@ -8563,22 +9681,77 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Darf eine Dame auf ihrem Weg Figuren überspringen?</string>
+        <string key="de">Deine Dame will an einem eigenen Bauern vorbei. Darf sie über ihn springen?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Nein.]</string>
+        <string key="de">B · [correct|Nein], der Bauer steht im Weg.</string>
       </map>
       <map key="explanation">
-        <string key="de">Auch Turm und Läufer müssen einen freien Weg haben.</string>
+        <string key="de">Auf dem Bild kommt die Dame höchstens bis d3. Auf d4 steht ihr Bauer.</string>
       </map>
       <array key="hints">
       </array>
       <number key="visible">0</number>
       <array key="options">
+        <map>
+          <string key="id">A</string>
+          <map key="text">
+            <string key="de">Ja, auf einer Linie</string>
+          </map>
+          <boolean key="correct">false</boolean>
+        </map>
+        <map>
+          <string key="id">B</string>
+          <map key="text">
+            <string key="de">Nein, nie</string>
+          </map>
+          <boolean key="correct">true</boolean>
+        </map>
+        <map>
+          <string key="id">C</string>
+          <map key="text">
+            <string key="de">Ja, auf einer Diagonale</string>
+          </map>
+          <boolean key="correct">false</boolean>
+        </map>
       </array>
       <array key="front">
       </array>
       <array key="back">
+        <map>
+          <string key="fen">8/8/8/8/3P4/3Q4/8/8 w - - 0 1</string>
+          <string key="kind">teaching</string>
+          <string key="orientation">white</string>
+          <boolean key="coordinates">true</boolean>
+          <string key="rule">Spaß und Wissen</string>
+          <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">d1</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="to">d3</string>
+              <string key="from">d1</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">correct</string>
+              <string key="from">d3</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">incorrect</string>
+              <string key="from">d4</string>
+            </map>
+          </array>
+        </map>
       </array>
       <string key="source">https://handbook.fide.com/chapter/E012023</string>
       <string key="asOf"></string>
@@ -8605,13 +9778,13 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Welcher Ring ist für den Turm erreichbar?</string>
+        <string key="de">Welches der beiden gelb umrandeten Felder erreicht der Turm in einem Zug?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|b7.]</string>
+        <string key="de">Er erreicht [correct|b7].</string>
       </map>
       <map key="explanation">
-        <string key="de">Das andere Ziel liegt schräg.</string>
+        <string key="de">Der Weg führt gerade nach oben. Nach f6 müsste der Turm schräg ziehen.</string>
       </map>
       <array key="hints">
       </array>
@@ -8627,39 +9800,52 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <string key="rule">Abschluss</string>
           <array key="marks">
             <map>
-              <string key="from">b7</string>
-              <string key="shape">circle</string>
-              <string key="role">candidate</string>
               <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">b2</string>
             </map>
             <map>
-              <string key="from">f6</string>
-              <string key="shape">circle</string>
-              <string key="role">candidate</string>
               <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">candidate</string>
+              <string key="from">b7</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">candidate</string>
+              <string key="from">f6</string>
             </map>
           </array>
         </map>
       </array>
       <array key="back">
         <map>
-          <string key="fen">8/8/8/8/8/8/1R6/8 w - - 0 1</string>
+          <string key="fen">8/1R6/8/8/8/8/8/8 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
           <string key="rule">Abschluss</string>
           <array key="marks">
             <map>
-              <string key="from">f6</string>
-              <string key="shape">circle</string>
-              <string key="role">candidate</string>
               <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">b2</string>
             </map>
             <map>
-              <string key="from">b7</string>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="to">b7</string>
+              <string key="from">b2</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
               <string key="shape">square</string>
               <string key="role">correct</string>
-              <number key="stage">0</number>
+              <string key="from">b7</string>
             </map>
           </array>
         </map>
@@ -8689,13 +9875,13 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Zeige den Sprung von e4 zwei nach links und eins hoch.</string>
+        <string key="de">Der Springer hüpft zwei Felder nach links und eins nach oben. Wo landet er?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|c5.]</string>
+        <string key="de">Er landet auf [correct|c5].</string>
       </map>
       <map key="explanation">
-        <string key="de">Der Springer wechselt die Feldfarbe.</string>
+        <string key="de">Zwei Felder nach links führen bis c4. Ein Feld höher liegt c5.</string>
       </map>
       <array key="hints">
       </array>
@@ -8710,32 +9896,43 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <boolean key="coordinates">true</boolean>
           <string key="rule">Abschluss</string>
           <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">e4</string>
+            </map>
           </array>
         </map>
       </array>
       <array key="back">
         <map>
-          <string key="fen">8/8/8/8/4N3/8/8/8 w - - 0 1</string>
+          <string key="fen">8/8/8/2N5/8/8/8/8 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
           <string key="rule">Abschluss</string>
           <array key="marks">
             <map>
-              <string key="from">e4</string>
-              <string key="to">c5</string>
-              <string key="shape">bent</string>
-              <string key="role">solution</string>
               <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">e4</string>
             </map>
             <map>
-              <string key="from">c5</string>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">bent</string>
+              <string key="to">c5</string>
+              <string key="from">e4</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
               <string key="shape">square</string>
               <string key="role">correct</string>
-              <number key="stage">0</number>
+              <string key="from">c5</string>
             </map>
           </array>
-          <string key="counting">steps</string>
         </map>
       </array>
       <string key="source">ChessClue · M03 · Spur</string>
@@ -8763,13 +9960,13 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Wen kann der schwarze Bauer schlagen?</string>
+        <string key="de">Welche weiße Figur kann der schwarze Bauer schlagen?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Den weißen Läufer auf g3.]</string>
+        <string key="de">Er schlägt den [correct|Läufer auf g3].</string>
       </map>
       <map key="explanation">
-        <string key="de">Der Turm steht gerade vor ihm.</string>
+        <string key="de">Der Läufer steht schräg vor ihm. Den Turm direkt vor ihm kann der Bauer nicht schlagen.</string>
       </map>
       <array key="hints">
       </array>
@@ -8778,28 +9975,47 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
       </array>
       <array key="front">
         <map>
-          <string key="fen">8/8/8/8/5p2/5RB1/8/8 w - - 0 1</string>
-          <string key="kind">teaching</string>
-          <string key="orientation">white</string>
-          <boolean key="coordinates">true</boolean>
-          <string key="rule">Abschluss</string>
-          <array key="marks">
-          </array>
-        </map>
-      </array>
-      <array key="back">
-        <map>
-          <string key="fen">8/8/8/8/5p2/5RB1/8/8 w - - 0 1</string>
+          <string key="fen">8/8/8/8/5p2/5RB1/8/8 b - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
           <string key="rule">Abschluss</string>
           <array key="marks">
             <map>
-              <string key="from">g3</string>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">f4</string>
+            </map>
+          </array>
+        </map>
+      </array>
+      <array key="back">
+        <map>
+          <string key="fen">8/8/8/8/8/5Rp1/8/8 b - - 0 1</string>
+          <string key="kind">teaching</string>
+          <string key="orientation">white</string>
+          <boolean key="coordinates">true</boolean>
+          <string key="rule">Abschluss</string>
+          <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">f4</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="to">g3</string>
+              <string key="from">f4</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
               <string key="shape">square</string>
               <string key="role">correct</string>
-              <number key="stage">0</number>
+              <string key="from">g3</string>
             </map>
           </array>
         </map>
@@ -8829,13 +10045,13 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Kann die Dame von c2 den Turm auf g6 schlagen? Begründe.</string>
+        <string key="de">Kann die Dame den Turm in einem Zug schlagen? Warum?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Nein.]</string>
+        <string key="de">[correct|Nein], der eigene Bauer steht im Weg.</string>
       </map>
       <map key="explanation">
-        <string key="de">Der eigene Bauer auf e4 steht auf dieser Diagonale im Weg.</string>
+        <string key="de">Die Diagonale von c2 nach g6 ist auf e4 blockiert. Die Dame kommt nur bis d3.</string>
       </map>
       <array key="hints">
       </array>
@@ -8850,31 +10066,49 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <boolean key="coordinates">true</boolean>
           <string key="rule">Abschluss</string>
           <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">c2</string>
+            </map>
           </array>
         </map>
       </array>
       <array key="back">
         <map>
-          <string key="fen">8/8/6r1/8/4P3/8/2Q5/8 w - - 0 1</string>
+          <string key="fen">8/8/6r1/8/4P3/3Q4/8/8 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
           <string key="rule">Abschluss</string>
           <array key="marks">
             <map>
-              <string key="from">c2</string>
+              <number key="stage">0</number>
               <string key="shape">square</string>
               <string key="role">focus</string>
-              <number key="stage">0</number>
+              <string key="from">c2</string>
             </map>
             <map>
-              <string key="from">e4</string>
-              <string key="shape">square</string>
-              <string key="role">focus</string>
               <number key="stage">0</number>
+              <string key="role">solution</string>
+              <string key="shape">arrow</string>
+              <string key="to">d3</string>
+              <string key="from">c2</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">correct</string>
+              <string key="from">d3</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">incorrect</string>
+              <string key="from">e4</string>
             </map>
           </array>
-          <string key="counting">fields</string>
         </map>
       </array>
       <string key="source">ChessClue · M03 · Entscheide</string>

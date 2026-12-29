@@ -114,6 +114,7 @@ export function CardAdmin({
                     type="button"
                     className="proof-card"
                     aria-label={side + " vergrößern"}
+                    aria-description={svg.props["aria-description"]}
                     onClick={() => {
                       setEnlarged(side);
                       zoom.current?.showModal();

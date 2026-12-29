@@ -28,7 +28,7 @@ Jedes Unterthema hat vier Aufgaben. Kinder zeigen Felder, bauen Stellungen nach,
 
 ### Druckmuster
 
-Der [gemeinsame Druckbogen](../../public/Regel-und-Fantasiekarten.pdf) enthält beide Karten für alle zehn Decks. Die Druckmuster für Deck 01 und [Deck 02](../../public/Deck-02.pdf) enthalten bereits die jeweilige Regel- und Fantasiekarte. Das [Druckmuster für Deck 01](../../public/Deck-01.pdf) und der [Lernpass auf Seite 9 des Konzepts](../../public/Mini-Decks.pdf) sind für die Redaktion bestimmt. Die Leseproben zeigen vier Karten je A4-Seite. Doppelseitig in Farbe bei 100 % an der langen Kante wenden. Die Rückseiten sind paarweise vertauscht. Das Muster dient der Redaktion. Beschnitt, Register und Farbproof mit der Druckerei abstimmen.
+Der [gemeinsame Druckbogen](../../public/Regel-und-Fantasiekarten.pdf) enthält beide Karten für alle zehn Decks. Die Druckmuster für Deck 01, [Deck 02](../../public/Deck-02.pdf) und [Deck 03](../../public/Deck-03.pdf) enthalten bereits die jeweilige Regel- und Fantasiekarte. Das [Druckmuster für Deck 01](../../public/Deck-01.pdf) und der [Lernpass auf Seite 9 des Konzepts](../../public/Mini-Decks.pdf) sind für die Redaktion bestimmt. Die Leseproben zeigen vier Karten je A4-Seite. Doppelseitig in Farbe bei 100 % an der langen Kante wenden. Die Rückseiten sind paarweise vertauscht. Das Muster dient der Redaktion. Beschnitt, Register und Farbproof mit der Druckerei abstimmen.
 
 ## Zehn Lernziele und Unterthemen
 
@@ -78,9 +78,15 @@ Formen · Schau, Zeige, Entdecke, Paar, Merke, Sortiere, Zähle, Fehlerjagd, Leg
 
 Ich zeige Wege, finde Hindernisse und unterscheide Ziehen und Schlagen.
 
+[Redaktionelle Durchsicht](../reviews/deck-03.md) · Bei einem ausgeführten Zug steht die Figur auf der Rückseite am Ziel. Nach einem Schlag verschwindet die geschlagene Figur. Bei mehreren Pfeilen vom selben Feld bleibt die Figur am Start. Zwei Ergebnisbilder zeigen dagegen je einen ausgeführten Zug.
+
 48 Aufgaben + 1 Fantasiekarte · 53 Karten · 131 Übungssterne
 
-Vorkenntnisse · Figuren erkennen　/　Material · Brett, Figuren und vier kleine Plättchen
+Vorkenntnisse · Figuren erkennen und Felder finden　/　Material · Brett, Figuren und vier kleine Plättchen
+
+Spielt die Übungen beim ersten Mal der Reihe nach. Wer noch keine Feldnamen kennt, darf auf die Felder zeigen. Für den Tausch auf Karte 39 könnt ihr neun Plättchen hinlegen und fünf wegnehmen.
+
+Die vier Testkarten prüfen eine Auswahl an Zügen. Zum Weiterüben könnt ihr zusätzlich zeigen, wie der Läufer diagonal zieht, wie der König einen sicheren Schritt macht und wann ein Bauer einen oder zwei Schritte vorziehen darf. Haltet fest, wobei ihr noch Hilfe gebraucht habt.
 
 - Der Turm fährt gerade
 - Der Läufer zieht schräg

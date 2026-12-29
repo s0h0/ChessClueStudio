@@ -43,17 +43,17 @@ for (const m of moves(board(7), "a1")) assert.equal(new Chess().squareColor(m.to
 for (const to of ["a8", "h7", "b1", "h1"]) expectMove(8, "e4", to);
 for (const to of ["d8", "g7"]) expectMove(9, "d4", to);
 expectMove(10, "d4", "f5", false);
-for (const to of ["d7", "g7"]) expectMove(10, "d4", to);
+expectMove(10, "d4", "f7", false); expectMove(10, "d4", "g7");
 const directions = new Set(moves(board(11), "d4").map((m) =>
   `${Math.sign(m.to.charCodeAt(0) - 100)},${Math.sign(Number(m.to[1]) - 4)}`));
 assert.equal(directions.size, 8);
-expectMove(12, "a1", "h8");
-assert.equal(can(board(12, "w", card(12).front[0].fen.replace("Q", "R")), "a1", "h8"), false);
+expectMove(12, "a1", "h8", false);
+assert.equal(can(board(12, "w", card(12).front[1].fen), "a1", "h8"), true);
 expectMove(13, "d4", "e5"); expectMove(13, "d4", "f4", false);
 targets(14, "a1", ["a2", "b1", "b2"]);
 for (const to of ["c3", "c5", "e3", "e5"]) expectMove(15, "d4", to);
-for (const [piece, expected] of [["K", false], ["Q", true]])
-  assert.equal(can(board(16, "w", `8/8/8/8/3${piece}4/8/8/8 w - - 0 1`), "d4", "d7"), expected);
+expectMove(16, "d4", "d7");
+assert.equal(can(board(16, "w", card(16).front[1].fen), "d4", "d7"), false);
 expectMove(17, "b1", "c3");
 expectMove(18, "d4", "f5"); expectMove(18, "d4", "f6", false);
 expectMove(19, "g1", "f3");
@@ -79,6 +79,18 @@ for (const square of ["d2", "d3", "d4", "d5"]) {
   for (const colour of ["w", "b"]) {
     const b = board(36); b.put({ type: "n", color: colour }, square);
     assert.equal(can(b, "d1", "d6"), false, `Blocker ${colour} ${square}`);
+  }
+}
+// Contrast the completely blocked pawn with the capture on 029.
+assert.deepEqual(moves(new Chess(card(42).back[0].fen, { skipValidation: true }), "d3"), []);
+for (const [n, from, colour] of [[30,"d5","b"],[32,"b3","w"]]) {
+  const results = card(n).back;
+  assert.equal(results.length, 2);
+  for (const [i, to] of (n === 30 ? ["c4","e4"] : ["b4","c4"]).entries()) {
+    const position = board(n, colour);
+    const move = position.move({ from, to });
+    assert.equal(results[i].rule, move.captured ? "Schlagen" : "Ziehen");
+    assert.equal(results[i].fen.split(" ")[0], position.fen().split(" ")[0]);
   }
 }
 expectMove(45, "b2", "b7"); expectMove(45, "b2", "f6", false);

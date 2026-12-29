@@ -315,3 +315,16 @@ it("scores 32 mirrored matches and verifies the legal check evasion", () => {
   expect(challenge("#spielen/v1/17/101011")).toBeUndefined();
   expect(invite("#spielen/live/../../")).toBeUndefined();
 });
+it("keeps arrow tips clear of occupied teaching targets in either orientation", () => {
+  for (const black of [true, false]) {
+    for (const [from, to, bent] of [
+      ["e3", "e4", false],
+      ["e4", "d5", false],
+      ["d4", "f5", true],
+    ] as const) {
+      const { tip, short, u, v } = line(from, to, black, bent, false, true);
+      expect(Math.hypot(u - tip[0], v - tip[1])).toBeCloseTo(0.46);
+      expect(short).toBe(from === "e3");
+    }
+  }
+});

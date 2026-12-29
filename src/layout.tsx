@@ -7,8 +7,34 @@ import { deckCards } from "./order";
 import { Surface, Rewards, Wordmark, boardSpace } from "./modern";
 import { faChessKnight, faBolt } from "@fortawesome/free-solid-svg-icons";
 import type { ReactNode } from "react";
-import { Diagram } from "./board";
-import { roles, type Project, type Card } from "./model";
+import { Diagram, square } from "./board";
+import { pieceLabel } from "./language";
+import { roles, squares, type Board, type Project, type Card } from "./model";
+// Only describe positions in movement exercises. In recognition exercises
+// the name or square of a piece can itself be the answer.
+function movementDescription(board: Board, stage: number) {
+  const pieces = [...(squares(board.fen) ?? "")].flatMap((piece, i) =>
+    piece === "." ? [] : [pieceLabel(piece) + " auf " + square(i) + "."],
+  );
+  const fields = board.marks.filter(
+    (m) => m.shape === "square" && m.stage <= stage,
+  );
+  for (const [role, label] of [
+    ["focus", "Blau markiert"],
+    ["candidate", "Gelb markiert"],
+  ] as const) {
+    const names = fields.filter((m) => m.role === role).map((m) => m.from);
+    if (names.length)
+      pieces.push(
+        label +
+          (names.length === 1 ? " ist " : " sind ") +
+          names.join(", ") +
+          ".",
+      );
+  }
+  return pieces;
+}
+
 let ctx: CanvasRenderingContext2D | null;
 export function face(
   c: Card,
@@ -356,6 +382,16 @@ export function face(
       true,
     );
   const boards = back ? c.back : c.front;
+  // A pair of results from a single starting position can name each action.
+  const boardLabel = (board: Board) =>
+    back &&
+    de &&
+    board.label &&
+    c.front.length === 1 &&
+    boards.length === 2 &&
+    ["Ziehen", "Schlagen"].includes(board.rule)
+      ? board.label + " · " + board.rule
+      : board.label;
   const pic = back ? c.reverse : c.picture;
   if (pic) {
     // A companion illustration must leave room for the playable board.
@@ -599,7 +635,7 @@ export function face(
                 fontFamily="StudioTitle"
                 fontSize="3.2"
               >
-                {board.label}
+                {boardLabel(board)}
               </text>
             )}
             <rect
@@ -763,8 +799,11 @@ export function face(
               ...boards.flatMap((board) => [
                 board.label &&
                   (de
-                    ? `Brett ${board.label}, rechts unten ${board.inverted ? "dunkel" : "hell"}.`
+                    ? `Brett ${boardLabel(board)}, rechts unten ${board.inverted ? "dunkel" : "hell"}.`
                     : `Board ${board.label}, bottom right ${board.inverted ? "dark" : "light"}.`),
+                ...(de && deck === "mini-03"
+                  ? movementDescription(board, back ? 4 : c.visible)
+                  : []),
                 ...board.marks
                   .filter(
                     (m) => m.letter && m.to && (back || m.stage <= c.visible),

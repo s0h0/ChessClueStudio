@@ -1,5 +1,9 @@
 # Release notes
 
+## Deck 03 · So ziehen die Figuren
+
+[Deck 03 mit Regelkarte und Fantasiekarte](public/Deck-03.pdf) enthält 48 überarbeitete Aufgaben. 31 Tipps helfen beim Einstieg. Kinder können auf zwei Brettern Züge vergleichen und auf den Rückseiten sehen, wo die Figuren nach dem Zug stehen. Die acht Fragen ohne Brett haben je drei Antworten zur Auswahl. Die vier Abschlussaufgaben bleiben ohne Tipp.
+
 ## Deck 02 · Schritt für Schritt aufbauen
 
 23 Karten geben einen Tipp. Die Texte sind zum Vorlesen überarbeitet. Bei [Karte 19 von 34](public/Deck-02.pdf#page=12) kommen die weißen Türme zu den beiden Bauernreihen hinzu. Die vier Testkarten bleiben ohne Hilfe.

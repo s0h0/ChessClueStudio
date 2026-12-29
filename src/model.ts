@@ -1,3 +1,5 @@
+import { annotationProblems } from "./legacyChecks.ts";
+import { mediaSlots } from "./legacyMedia.ts";
 import { wording } from "./language.ts";
 import { z } from "zod";
 import Ajv from "ajv/dist/2020.js";
@@ -396,7 +398,13 @@ export function squares(fen: string) {
 export function issues(c: Card, p: Project) {
   const errors = new Set<string>();
   const fail = (msg: string) => errors.add(msg);
-  if (!c.mapped) fail("Review source mapping, markup and assets");
+  if (!c.mapped) {
+    const details = c.legacy ? annotationProblems(c.legacy) : [];
+    if (details.length) details.forEach(fail);
+    else fail("Review source mapping, markup and assets");
+  }
+  for (const slot of mediaSlots(c))
+    if (!slot.value) fail("Missing " + slot.field + " · " + slot.name);
   if (!c.editions.length) fail("Choose a deck");
   if (!c.action && (!c.objective.trim() || !c.module.trim()))
     fail("Specify module and objective");
@@ -437,7 +445,9 @@ export function issues(c: Card, p: Project) {
     const fields = [
       c.question,
       c.answer,
-      ...(c.action ? [] : [c.explanation]),
+      ...(c.action || (c.legacy?.QuestionType && !c.explanation[l])
+        ? []
+        : [c.explanation]),
       ...[c.visual, c.solutionVisual].flatMap((v) =>
         v?.type === "pieces" ? v.items.map((item) => item.caption) : [],
       ),

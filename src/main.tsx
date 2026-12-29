@@ -54,7 +54,9 @@ import {
   type Card,
 } from "./model";
 import { samples } from "./samples";
-import { openVault, seal } from "./vault";
+import { PrintCheck } from "./PrintCheck";
+import { restoreMedia, mediaSlots } from "./legacyMedia";
+import { openVault, seal, encode } from "./vault";
 import { revokeDownloads, save, serialize, read } from "./exchange";
 import { face } from "./layout";
 import { Field, ImageField } from "./controls";
@@ -822,24 +824,15 @@ function App() {
             {batch.length} matching cards ·{" "}
             {selected.length ? "Catalogue selection" : "Entire deck"} · {lang}
           </p>
-          <button
-            className="primary"
-            disabled={!batch.length}
-            onClick={() =>
-              run(async () => {
-                parse(p);
-                if (only && !audit(p).ready)
-                  throw Error(
-                    "Resolve didactic blockers in Curriculum before approved export.",
-                  );
-                await (
-                  await import("./pdf")
-                ).proof(p, batch, lang, active.id, mode);
-              })
-            }
-          >
-            Export PDF proof
-          </button>
+          <PrintCheck
+            p={p}
+            batch={batch}
+            lang={lang}
+            deck={active.id}
+            mode={mode}
+            only={only}
+            run={run}
+          />
           <p>
             Local plaintext PDF. A4 uses long-edge duplex at actual size. Verify
             physical alignment and vendor requirements before production.
@@ -987,6 +980,59 @@ function App() {
               if (file) run(async () => load(await read(file, pass)));
             }}
           />
+          {p.cards.some((c) => c.legacy) && (
+            <>
+              <h2>Legacy images</h2>
+              <p>
+                {p.cards.flatMap(mediaSlots).filter((s) => !s.value).length}{" "}
+                missing image references. Select original PNG or JPEG files
+                together. Existing images are kept.
+              </p>
+              <label>
+                Restore legacy images
+                <input
+                  type="file"
+                  multiple
+                  accept="image/png,image/jpeg"
+                  onChange={(e) => {
+                    const files = Array.from(e.target.files ?? []);
+                    e.target.value = "";
+                    if (files.length)
+                      run(async () => {
+                        const cards = structuredClone(p.cards);
+                        const count = await restoreMedia(
+                          cards,
+                          files,
+                          async (file) => {
+                            if (
+                              !["image/png", "image/jpeg"].includes(
+                                file.type,
+                              ) ||
+                              file.size > 3000000
+                            )
+                              throw Error(
+                                "Expected PNG or JPEG under 3 MB: " + file.name,
+                              );
+                            const bitmap = await createImageBitmap(file);
+                            bitmap.close();
+                            return (
+                              "data:" +
+                              file.type +
+                              ";base64," +
+                              encode(new Uint8Array(await file.arrayBuffer()))
+                            );
+                          },
+                        );
+                        if (!count) throw Error("No matching missing images.");
+                        update((d) => {
+                          d.cards = cards;
+                        });
+                      });
+                  }}
+                />
+              </label>
+            </>
+          )}
         </section>
         <section className="panel">
           <h2>Project</h2>

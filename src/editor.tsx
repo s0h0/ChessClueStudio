@@ -332,7 +332,7 @@ export function Editor({
                 checked={c.mapped}
                 onChange={() => change((d) => (d.mapped = !c.mapped))}
               />{" "}
-              Mapping verified
+              Source mapping complete
             </label>
           </details>
         )}

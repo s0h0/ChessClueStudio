@@ -436,3 +436,33 @@ test("Studio switches between play and Academy with the editor intact", async ({
   await expect(question).toHaveValue("Keep my unsaved question");
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
 });
+
+test("reports all missing images before downloading a proof", async ({
+  page,
+}) => {
+  await page.locator("nav").getByText("Workspace").click();
+  const header =
+    "ID,Module,Topic,QuestionType,Difficulty,QuestionText,QuestionTextDE,AnswearText,AnswearTextDE,QuestionImage,AnswearImage";
+  const rows = ["first", "second"].map(
+    (id) => id + ",A,test,Image,2,Pick,Wähle,Yes,Ja,x.png,y.png",
+  );
+  await page
+    .getByLabel("Import project")
+    .setInputFiles({
+      name: "local.csv",
+      mimeType: "text/csv",
+      buffer: Buffer.from([header, ...rows].join("\n")),
+    });
+  await expect(page.locator("article")).toHaveCount(2);
+  await page.getByText("Print Studio").click();
+  await page.getByLabel("Approved only").uncheck();
+  await page.getByText("Export PDF proof").click();
+  const report = page.getByRole("region", { name: "Validation report" });
+  await expect(report).toContainText("first · Missing QuestionImage");
+  await expect(report).toContainText("second · Missing AnswearImage");
+  const download = page.waitForEvent("download");
+  await report.getByRole("button").click();
+  expect((await download).suggestedFilename()).toBe("Studio-errors.json");
+  await page.getByLabel("Approved only").check();
+  await expect(report).toHaveCount(0);
+});

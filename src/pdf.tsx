@@ -4,7 +4,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { face, slot } from "./layout";
 import { encode } from "./vault";
 import { save } from "./exchange";
-import { issues, type Project, type Card } from "./model";
+import { inspectBatch, sheetSize } from "./preflight";
+import { type Project, type Card } from "./model";
 export async function proof(
   p: Project,
   cards: Card[],
@@ -12,8 +13,9 @@ export async function proof(
   deck: string,
   mode: string,
 ) {
-  await document.fonts.load("14px Studio");
-  await document.fonts.load("14px StudioTitle");
+  const errors = await inspectBatch(p, cards, lang, deck, mode);
+  if (errors.length)
+    throw Error(errors.map((e) => e.card + " · " + e.problem).join("\n"));
   const bold = encode(
     new Uint8Array(await (await fetch("./DejaVuSans-Bold.ttf")).arrayBuffer()),
   );
@@ -21,18 +23,7 @@ export async function proof(
     w = width + 2 * b,
     h = height + 2 * b;
   const sheet = mode === "A4 duplex",
-    cols = Math.floor(200 / (w + 4)),
-    rows = Math.floor(287 / (h + 4)),
-    count = cols * rows;
-  if (sheet && !count) throw Error("Card too large for A4");
-  if (!cards.length) throw Error("No matching cards");
-  for (const c of cards) {
-    const problem = issues(c, p)[0];
-    if (problem || !c.editions.some((e) => e.deck === deck))
-      throw Error(c.id + " · " + (problem || "Missing edition"));
-    if ([false, true].some((side) => face(c, p, lang, deck, side).overflow))
-      throw Error("Overflow on " + c.id);
-  }
+    { cols, rows, count } = sheetSize(p);
   const font = encode(
     new Uint8Array(await (await fetch("./DejaVuSans.ttf")).arrayBuffer()),
   );
@@ -58,15 +49,27 @@ export async function proof(
           const [col, row] = slot(index, cols, back);
           const x = sheet ? (210 - cols * (w + 4)) / 2 + 2 + col * (w + 4) : 0,
             y = sheet ? (297 - rows * (h + 4)) / 2 + 2 + row * (h + 4) : 0;
-          const markup = renderToStaticMarkup(
-            face(c, p, lang, deck, back, false, true).svg,
-          );
-          const svg = new DOMParser().parseFromString(
-            markup,
-            "image/svg+xml",
-          ).documentElement;
-          if (svg.localName !== "svg") throw Error("SVG serialization failed");
-          await doc.svg(svg, { x, y, width: w, height: h });
+          try {
+            const markup = renderToStaticMarkup(
+              face(c, p, lang, deck, back, false, true).svg,
+            );
+            const svg = new DOMParser().parseFromString(
+              markup,
+              "image/svg+xml",
+            ).documentElement;
+            if (svg.localName !== "svg")
+              throw Error("SVG serialization failed");
+            await doc.svg(svg, { x, y, width: w, height: h });
+          } catch {
+            throw Error(
+              c.id +
+                " · " +
+                lang +
+                " · " +
+                (back ? "back" : "front") +
+                " · PDF rendering failed",
+            );
+          }
           if (sheet) {
             doc.setLineWidth(0.12);
             for (const i of [0, 1])

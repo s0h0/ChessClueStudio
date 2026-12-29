@@ -1,0 +1,9 @@
+# Studio legacy import review
+
+The initial importer left every source row unmapped and PDF validation stopped at the first issue. The revised workflow preserves original values by ID across ordering and encrypted round trips. It restores local images on both sides and choices and checks the selected batch. No private content or per-card findings belong here.
+
+Four independent read-only reviews covered chess and teaching, architecture, accessibility and QA/security. Domain and architecture reviewers reproduced loss of unsupported board annotations and independently confirmed the fix. Regression cases cover opacity, malformed arrows and colors, and annotations without a position. The print report now includes unreadable images and PDF generation failures. The live status announces the first issue again. Empty approval selections explain how to check drafts. All 18 Chromium Studio tests passed, including mobile, overflow, proof generation and the new batch report test.
+
+The private check covered the full imported collection, both languages, source order, scoring and asset references. Missing translations, vocabulary findings, unsupported annotations, malformed markup and text overflow still need editing. The source has no separate explanations. Approval still requires teaching review. Coverage, prerequisite sequence, answer correctness, difficulty, hint quality and transfer remain unverified by a human trainer. The migration leaves all reviews open. It changes no Academy objectives, missions, exercises or downstream dependencies. The reviewed public audit delta was limited to the logic fingerprint for legacy validation in model.ts. All public content fingerprints and findings were unchanged.
+
+Deferred work includes avoiding duplicate layout checks at export and evaluating small option artwork on physical proofs. Keep private reports local. Technical checks grant no content, rights or manufacturing approval.

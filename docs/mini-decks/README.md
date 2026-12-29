@@ -1,0 +1,284 @@
+# ChessClue · Zehn Mini-Decks
+
+## Die Serie
+
+### Premium in Farbe
+
+Ein Mini-Deck vermittelt genau ein Lernziel. Jedes Deck kann einzeln oder als Teil der Zehnerserie verkauft und gespielt werden. „Brett und Figuren“ wird in zwei eigene Decks aufgeteilt. Die Nummern empfehlen eine Reihenfolge. Wer die nötigen Vorkenntnisse mitbringt, kann direkt einsteigen.
+
+### Ausstattung
+
+Jede Schachtel enthält 32, 40 oder 48 Aufgaben und vier Zusatzkarten. Zwei erklären Ziel, Material und Spiel. Dazu kommen Lernpass und Urkunde. Insgesamt sind es 408 Aufgaben, 40 Zusatzkarten und 896 gestaltete Seiten. Eine gemeinsame Farblegende gehört als Beileger in jede Schachtel.
+
+### Gestaltung
+
+Nur Vollfarbe. Schwarz-Weiß und Graustufen werden nicht unterstützt. Violett und Creme prägen die Serie. Das Farbband ordnet das Deck zu. Symbole, Linienarten und Wörter ergänzen die Farben. Empfohlen sind matte, blickdichte Karten mit abgerundeten Ecken.
+
+### Vorne fragen, hinten erklären
+
+Vorne stehen Kennung, Thema, Aktionswort, Punkte oder Testzeichen und ein kurzer Auftrag. Ein Diagramm zeigt nur nötige Hinweise. Hinten folgen Lösung, Begründung oder Prüfkriterium und bei Bedarf ein Lösungsbild. Keine Schrittzahlen, Zählkreise oder Pfeilnummern. Koordinaten stehen nur am Rand.
+
+### Vom Entdecken zum Anwenden
+
+Jedes Unterthema hat vier Aufgaben. Kinder zeigen Felder, bauen Stellungen nach, merken sich Figuren, suchen Fehler, verfolgen Wege oder spielen im Wechsel. Pro Deck folgen zwei Auswahlfragen mit je drei Möglichkeiten, zwei Fragen zum Schachwissen und vier Testaufgaben. Spaß und Wissen zählen zur Übung.
+
+### Druckmuster
+
+Die Leseproben zeigen vier Karten je A4-Seite. Doppelseitig in Farbe bei 100 % an der langen Kante wenden. Die Rückseiten sind paarweise vertauscht. Das Muster dient der Redaktion. Beschnitt, Register und Farbproof mit der Druckerei abstimmen.
+
+## Zehn Lernziele und Unterthemen
+
+### 01 · Entdecke das Schachbrett
+
+Ich richte das Brett aus und finde Felder nach ihrem Namen.
+
+32 Aufgaben · 36 Karten · 81 Übungssterne
+
+Vorkenntnisse · Keine　/　Material · Ein Brett mit Buchstaben und Zahlen, zwei Spielsteine
+
+- Hell und dunkel
+- Brett ausrichten
+- Kleine Wege
+- Linien und Reihen
+- Diagonalen
+- Buchstaben und Zahlen
+- Spaß und Wissen
+- Abschluss
+
+Formen · Schau, Zeige, Zähle, Lege, Mach vor, Fehlerjagd, Partner, Spur, Vergleiche, Lies, Entdecke, Schatzsuche, Quiz, Wissen
+
+### 02 · Meine Schachfiguren
+
+Ich erkenne alle sechs Figurenarten und baue die Startstellung auf.
+
+32 Aufgaben · 36 Karten · 81 Übungssterne
+
+Vorkenntnisse · Keine　/　Material · Ein Brett und ein vollständiger Figurensatz
+
+- König, Dame und Turm
+- Läufer, Springer und Bauer
+- Farben und Anzahl
+- Erst die Bauern
+- Die äußeren Plätze
+- Dame und König
+- Spaß und Wissen
+- Abschluss
+
+Formen · Schau, Zeige, Entdecke, Paar, Merke, Sortiere, Zähle, Fehlerjagd, Lege, Partner, Mach vor, Quiz, Wissen
+
+### 03 · So ziehen die Figuren
+
+Ich zeige Wege, finde Hindernisse und unterscheide Ziehen und Schlagen.
+
+48 Aufgaben · 52 Karten · 130 Übungssterne
+
+Vorkenntnisse · Figuren erkennen　/　Material · Brett, Figuren und vier kleine Plättchen
+
+- Der Turm fährt gerade
+- Der Läufer zieht schräg
+- Die Dame verbindet zwei Wege
+- Der König geht einen Schritt
+- Der Springer springt
+- Bauern laufen vorwärts
+- Der erste Doppelschritt
+- Schlagen mit Bauern
+- Frei, besetzt oder blockiert
+- Figurenwerte als Faustregel
+- Spaß und Wissen
+- Abschluss
+
+Formen · Spur, Zeige, Fehlerjagd, Baue, Vergleiche, Experiment, Partner, Mach vor, Zähle, Paar, Sortiere, Rechne, Entscheide, Quiz, Wissen
+
+### 04 · Schütze deinen König
+
+Ich erkenne Schach, wähle eine sichere Antwort und kenne die Sonderzüge.
+
+48 Aufgaben · 52 Karten · 130 Übungssterne
+
+Vorkenntnisse · Zugregeln　/　Material · Brett und Figuren. Für die Beispiele mit Schach gilt die angegebene Zugfarbe.
+
+- Schach entdecken
+- Wegziehen
+- Schlagen oder blockieren
+- Schachmatt
+- Patt und Remis
+- Kleine Rochade
+- Große Rochade
+- Umwandlung
+- En passant
+- Eine Partie spielen
+- Spaß und Wissen
+- Abschluss
+
+Formen · Schau, Vergleiche, Spur, Entscheide, Zeige, Fehlerjagd, Paar, Partner, Lege, Erkläre, Mach vor, Sortiere, Lies, Quiz, Wissen
+
+### 05 · Angriff und Verteidigung
+
+Ich finde bedrohte Figuren und zeige, wie ich sie retten kann.
+
+40 Aufgaben · 44 Karten · 106 Übungssterne
+
+Vorkenntnisse · Zugregeln und Schach　/　Material · Brett, Figuren und zwei verschiedenfarbige Plättchen
+
+- Einen Angriff sehen
+- Deckung entdecken
+- Ungedeckte Figuren
+- Sicher schlagen
+- Wegziehen
+- Den Angreifer schlagen
+- Einen Weg versperren
+- Angreifer abwägen
+- Spaß und Wissen
+- Abschluss
+
+Formen · Spur, Zeige, Paar, Fehlerjagd, Vergleiche, Lege, Partner, Entscheide, Mach vor, Zähle, Erkläre, Quiz, Wissen
+
+### 06 · Werde ein Taktikfuchs
+
+Ich entdecke Doppelangriffe, Fesselungen und kurze Kombinationen.
+
+48 Aufgaben · 52 Karten · 130 Übungssterne
+
+Vorkenntnisse · Angriff und Deckung　/　Material · Brett und Figuren. Auf Übungsbildern geht es nur um das gezeigte Motiv.
+
+- Zwei Ziele auf einmal
+- Springergabel
+- Gabeln mit anderen Figuren
+- Fesselung an den König
+- Fesselung an die Dame
+- Spieß
+- Abzugsangriff
+- Verteidiger ausschalten
+- Züge vorausdenken
+- Kombinationen
+- Spaß und Wissen
+- Abschluss
+
+Formen · Paar, Zeige, Erkläre, Baue, Spur, Entscheide, Lege, Partner, Schau, Fehlerjagd, Vergleiche, Sortiere, Entdecke, Quiz, Wissen
+
+### 07 · Schachmatt!
+
+Ich erkenne Mattbilder und löse Matt in einem oder zwei eigenen Zügen.
+
+48 Aufgaben · 52 Karten · 130 Übungssterne
+
+Vorkenntnisse · Schach und Matt　/　Material · Brett und Figuren. Spiele die Züge aus Sicht der angegebenen Farbe.
+
+- Die drei Rettungsfragen
+- Mattbilder mit wenig Material
+- Matt auf der letzten Reihe
+- Dame mit Rückendeckung
+- Springermatt
+- Lange Linien
+- Erzwungener Rückschlag
+- Der letzte Block
+- Den König weglocken
+- Zwei Figuren spielen zusammen
+- Spaß und Wissen
+- Abschluss
+
+Formen · Erkläre, Schau, Fehlerjagd, Baue, Mach vor, Entscheide, Partner, Zug, Spur, Paar, Nachspielen, Quiz, Wissen
+
+### 08 · Die ersten Züge
+
+Ich entwickle meine Figuren, kämpfe um die Mitte und bringe den König in Sicherheit.
+
+32 Aufgaben · 36 Karten · 81 Übungssterne
+
+Vorkenntnisse · Zugregeln und Rochade　/　Material · Brett und Figuren in der Grundstellung
+
+- Die Mitte entdecken
+- Figuren ins Spiel bringen
+- Offene Wege
+- König in Sicherheit
+- Die Dame und das Tempo
+- Frühe Fallen
+- Spaß und Wissen
+- Abschluss
+
+Formen · Lege, Vergleiche, Spur, Partner, Zeige, Fehlerjagd, Paar, Entscheide, Nachspielen, Erkläre, Schau, Mach vor, Quiz, Wissen
+
+### 09 · Meistere das Endspiel
+
+Ich aktiviere den König, begleite Freibauern und unterscheide Gewinn, Patt und Remis.
+
+40 Aufgaben · 44 Karten · 106 Übungssterne
+
+Vorkenntnisse · Schach, Patt und Umwandlung　/　Material · Brett, Figuren und vier Plättchen für das Bauernquadrat
+
+- Der König hilft mit
+- Der freie Bauer
+- Das Quadrat des Bauern
+- Opposition
+- Umwandlung mit Plan
+- Matt mit König und Turm
+- Matt mit der Dame
+- Wettlauf und Rettung
+- Spaß und Wissen
+- Abschluss
+
+Formen · Vergleiche, Spur, Zeige, Partner, Erkläre, Lege, Baue, Entscheide, Nachspielen, Schau, Mach vor, Fehlerjagd, Zähle, Quiz, Wissen
+
+### 10 · Denke wie ein Schachmeister
+
+Ich vergleiche Pläne, beachte die Antwort der Gegenseite und begründe meine Wahl.
+
+40 Aufgaben · 44 Karten · 106 Übungssterne
+
+Vorkenntnisse · Zugregeln, Angriff und Deckung　/　Material · Brett, Figuren und Papier für eine kurze Plan-Skizze
+
+- Der Blick vor dem Zug
+- Aktive Figuren
+- Türme und Linien
+- Bauernketten
+- Starke Felder
+- Figuren als Team
+- Plan und Gegenplan
+- Aus einer Partie lernen
+- Spaß und Wissen
+- Abschluss
+
+Formen · Erkläre, Schau, Partner, Sortiere, Vergleiche, Baue, Zeige, Entscheide, Lege, Fehlerjagd, Spur, Paar, Mach vor, Merke, Quiz, Wissen
+
+## Spielen und auswerten
+
+### Eine Runde
+
+Vier Karten desselben Themas genügen für eine Runde. Erst zeigen, sagen, zeichnen oder ziehen, dann umdrehen. Beim Partnerspiel wechselt nach jeder Karte die Rolle. Bei Merkaufgaben wird das Bild mit der Hand verdeckt. Für Übungen mit mehreren Lösungen muss die Antwort alle genannten Bedingungen erfüllen.
+
+### Lernpass
+
+Pro selbstständig gelöster Übung gibt es einmalig 1 bis 5 Sterne. Die Sterne sind eine Belohnung und kein Schwierigkeitsgrad. Wer Hilfe brauchte, legt die Karte auf den Wiederholungsstapel. Bereits verdiente Sterne bleiben erhalten. Im Lernpass werden bearbeitete Themen abgehakt.
+
+### Vier Aufgaben ohne Hilfe
+
+Legt die vier Testkarten zuerst beiseite. Haltet jede Lösung mit einer Notiz, Zeichnung oder durch eine zweite Person fest. Erst nach allen vier Antworten dürft ihr die Karten umdrehen. Jede vollständig richtige Lösung gibt einen Treffer. Hilfen und Teillösungen ergeben keinen Treffer.
+
+### Auswertung
+
+0 bis 2 Treffer → passende Themen üben und alle vier Karten später neu spielen. 3 Treffer → Deck geschafft und Urkunde ausfüllen. 4 Treffer → zusätzlich Meisterstern. Der letzte Test zählt unabhängig von den Übungssternen. Der Kurztest ist eine Lernkontrolle und deckt nur eine Auswahl der Unterthemen ab.
+
+### Digital spielen
+
+Die HTML-Datei lokal im Browser öffnen. Über „Alle Decks“ wählt ihr ein Ziel. Bei Auswahlfragen die Antwort antippen. Andere Aufgaben am Brett oder mündlich lösen und selbst vergleichen. „Test starten“ beginnt die vier Aufgaben. Fortschritt bleibt, wenn möglich, im verwendeten Browser.
+
+### Schachbilder und Quellen
+
+Weiß ist unten. Teilbilder ohne beide Könige zeigen nur die dargestellte Aufgabe. Vollständige Mattstellungen nennt Deck 07 mit Zugfarbe. 36 Mattfolgen stammen aus der freien Lichess-Puzzledatenbank (CC0). Einzelverweise und Wissensquellen stehen im Katalog. Regelgrundlage sind die FIDE-Schachregeln 2023.
+
+## Legende
+
+- **◯ Blauer Kreis** (#1465dc) · Hier geht es los. Ohne Weg zeigt er das Feld zum Anschauen.
+- **┈ □ ┈ Blau gepunkteter Rahmen** (#1465dc) · Untersuche diese Felder. Auf dem Brett stehen keine Zählziffern.
+- **◌ Goldener Ring** (#985900) · Eine Möglichkeit. Prüfe alle Ringe.
+- **→ Blau, durchgezogen** (#1465dc) · Folge dieser Richtung oder vergleiche Weg A.
+- **⇢ Orange, gestrichelt** (#c45100) · Vergleiche Weg B mit dem blauen Weg.
+- **→ ↱ Violetter Pfeil** (#7833bf) · So verläuft der Lösungsweg. Ein Knick zeigt einen Springersprung.
+- **⇢ Roter Strichpfeil** (#bf2746) · Diese Figur greift an oder droht.
+- **→ Türkiser Pfeil** (#007775) · Diese Figur deckt oder schützt.
+- **→ Grauer Pfeil** (#50586b) · Ein Vorschlag zum Prüfen.
+- **☑ Grüner Rahmen mit Haken** (#087044) · Gesuchtes Feld oder richtige Auswahl. Bei Fehlerjagd ist hier der Fehler. Grün im Text zeigt die Antwort.
+- **★ Sterne** (#815400) · Übungspunkte für eine selbst gelöste Karte. Die Zahl sagt nichts über die Schwierigkeit.
+- **◆ Abschluss** (#39226b) · Eine Testkarte. Vier Karten ergeben einen Test.
+- **♚ ♛ ♜ ♝ ♞ ♟ Figuren** (#201639) · König, Dame, Turm, Läufer, Springer, Bauer. Helle Figuren spielen Weiß.
+- **× + # Zugschrift** (#39226b) · x bedeutet schlägt, + Schach und # Matt. K, D, T, L, S sind die Figuren. Ein Bauer hat keinen Buchstaben.

@@ -2,7 +2,11 @@
 
 ## Card Game
 
-The German Card Game page at `#kartenspiele` compares the two shop drafts and offers two practice formats, a rules walkthrough and an overview of M01–M08 plus knowledge. Local preview pending trainer review.
+The German Card Game page at `#kartenspiele` compares the two shop drafts and offers two practice formats, a rules walkthrough and an overview of M01–M08 plus knowledge. Public demonstration pending trainer review.
+
+## Mini-Decks · Entwurf
+
+[Zehn eigenständige Farbdecks](docs/mini-decks/README.md) mit getrennten Lernzielen für Brett und Figuren. Der lokale Prototyp umfasst 408 Aufgaben und 40 Zusatzkarten. Die bestehende Sammlung bleibt unverändert. Keine Produktfreigabe.
 
 ## M01 · Einstieg
 

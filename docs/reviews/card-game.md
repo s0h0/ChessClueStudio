@@ -16,3 +16,7 @@ Four separate reviewers inspected the change. None reported a critical or high i
 Basics rehearses coordinates before identifying movement and uses the existing feedback and point sequence. Advanced assumes legal moves and check. It uses public Lichess CC0 exercise 004iZ. The explanation identifies why capture and escape fail. A single position cannot establish transfer. The map describes the curriculum concept, not verified coverage of printed decks. No changes to prerequisites, pool, mastery or downstream progression.
 
 Navigation unit tests and the focused Chromium test passed against Vite, including rejected and accepted moves, keyboard focus, rules and widths from 320 to 1280 pixels. Desktop and mobile screenshots inspected. No full regression or print check. The didactic audit includes the new component and reports a changed logic fingerprint. Baseline unchanged. Trainer approval, human playtest, product validation and deployment remain pending.
+
+## Technical snapshot review for Pages
+
+The sole changed key was logic. Reviewed the added route, the inclusion of CardGame in the audit and its use of the existing practice flow and chess.js legal moves for the fixed, single-solution position. Verified the protected mating square, explanation, keyboard retry and catalogue bindings. Accepted only that technical fingerprint for the public demo. No trainer approval is asserted. The separate mini-deck concepts on main remain outside the shop catalogue.

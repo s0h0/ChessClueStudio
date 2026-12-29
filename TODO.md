@@ -1,5 +1,12 @@
 # Implementation backlog
 
+## Colourful worksheet workshop
+
+- [x] Redesign the worksheet page with illustrated navigation, a painting sandbox, original logo/icon and a craft/rhyme section.
+- [x] Add full-line colouring tasks and replace the slide deck with one A4 topic guide.
+- [x] Complete scoped validation and four independent reviews with verified fixes; add the examiner-issued basic-exam certificate.
+- [ ] Publish and verify the live downloads.
+
 ## Mini-deck rules
 
 - [x] Apply six-step rules to all ten inserts and both public print sheets.

@@ -3,7 +3,7 @@ Status: proposed.
 
 ## Authorized worksheet preview · 2026-12-29
 
-The requested first-topic pack implements five A4 learner sheets, separate answers, a 16:9 presentation aid and a public preview/download menu at `#arbeitsblaetter`. It is independent of the future school-management product. Its explicit capabilities cover empty-board orientation, square shades, route tracing, lines/rows/diagonals, coordinate reading/marking and open explanation. It does not adapt piece-move or forced-mate exercises. [Shared concept and authoring guidelines](WORKSHEET_GUIDELINES.md) · [Coverage and analysis](worksheets/README.md).
+The requested first-topic pack implements five A4 learner sheets, separate answers, a one-page A4 topic guide and a public preview/download menu at `#arbeitsblaetter`. It is independent of the future school-management product. Its explicit capabilities cover empty-board orientation, square shades, route tracing, lines/rows/diagonals, coordinate reading/marking, whole-line colouring and open explanation. It does not adapt piece-move or forced-mate exercises. [Shared concept and authoring guidelines](WORKSHEET_GUIDELINES.md) · [Coverage and analysis](worksheets/README.md).
 
 ## Shared output contracts
 Shared canonical exercise and SVG board geometry; independent format adapters and capability matrix. No silent omission or truncation. 

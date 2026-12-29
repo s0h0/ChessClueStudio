@@ -1,5 +1,11 @@
 # Release notes
 
+## Colourful worksheet workshop · 2026-12-29
+
+The worksheet page now uses an illustrated explorer layout, selectable worksheet cards and a keyboard/touch painting sandbox for lines, rows and diagonals. Five colourful A4 sheets use the original ChessClue logo and existing unicorn icon. A single illustrated A4 topic guide replaces the eight-slide presentation, with subtopics, a mnemonic rhyme and a folding craft. Solutions remain separate. Existing learning progress and game points are unchanged.
+
+A printable ChessClue basic-exam certificate is also available, with blank name, date and examiner/signature fields for completion after a pass.
+
 ## Spielregeln in sechs Schritten
 
 Alle zehn Regelkarten zeigen den blauen ChessClue-Kopf und sechs nummerierte Schritte. Die Testkarten legt ihr vor dem Mischen beiseite. Decknummer, Lernziel, Fantasiepunkt und Abschlusstest stehen auf der Rückseite.

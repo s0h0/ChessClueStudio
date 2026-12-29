@@ -2,9 +2,9 @@
 
 ## Product and scope
 
-One learning topic receives one coherent pack: **five A4 learner sheets, a separate answer/support PDF and a teacher/parent presentation PDF**. Individual sheets and the complete learner pack can be viewed and downloaded under **Arbeitsblätter**. The first implementation covers `mini-01` / curriculum module `M01`, “Entdecke das Schachbrett”. The ten printed mini-decks are topic editions, not a renumbering of the M01–M08 curriculum. Preserve their existing IDs and mapping. Additional topics use the same structure; do not advertise unavailable downloads.
+One learning topic receives one coherent pack: **five A4 learner sheets, a separate answer/support PDF and a teacher/parent A4 topic-guide PDF**. Individual sheets and the complete learner pack can be viewed and downloaded under **Arbeitsblätter**. The first implementation covers `mini-01` / curriculum module `M01`, “Entdecke das Schachbrett”. The ten printed mini-decks are topic editions, not a renumbering of the M01–M08 curriculum. Preserve their existing IDs and mapping. Additional topics use the same structure; do not advertise unavailable downloads.
 
-Worksheets are a separate monochrome-first output profile. They do not change the full-colour specification of the premium card decks. New exercises are original public teaching material, not extracts from a private vault. Completing a PDF never writes digital mastery, learning progress, rewards or game points.
+Worksheets are a separate colourful, illustrated output profile (owner revision 2). They do not change the full-colour specification of the premium card decks. New exercises are original public teaching material, not extracts from a private vault. Completing a PDF never writes digital mastery, learning progress, rewards or game points.
 
 ## Shared structure for every topic
 
@@ -15,7 +15,7 @@ Worksheets are a separate monochrome-first output profile. They do not change th
 | Sheet 5 | Apply and explain across the taught subskills in new situations; identify what needs further practice. |
 | Each learner sheet | Stable ID/revision; goal in child-friendly language; worked example or clearly labelled review reminder; two focused practice tasks; an open “Zeigen & erzählen” transfer task; support-aware self-observation; name/date space. |
 | Answer/support PDF | Matching sheet/task IDs, complete accepted answers, reasons, a rubric for open tasks, typical errors and a next hint. Keep this PDF separate from learner downloads. |
-| Presentation PDF | Main theme and materials; one moderation slide per worksheet; classroom/home routine; observation and follow-up. Every subtopic slide uses **Zeigen / Sagen → Fragen → Genau beobachten**. Notes must let a non-specialist adult lead the activity. |
+| Topic-guide PDF | Exactly one A4 page per learning topic: main goal, six subtopic prompts/diagrams, a short facilitation routine, original memory rhyme and practical craft idea. Keep complete task solutions in the separate answer PDF. |
 
 Five pages is a packaging convention, not a mastery policy or a P1–P5 assignment. A complex topic may need several five-page packs with explicit prerequisites. Do not squeeze a whole tactics curriculum into five crowded pages. Required subtopics and consciously excluded skills must be visible in the topic manifest/review.
 
@@ -30,11 +30,11 @@ Five pages is a packaging convention, not a mastery policy or a P1–P5 assignme
 
 ## Visual and print system
 
-- A4 portrait, 210 × 297 mm; at least 12 mm content margins; no bleed requirement for home printing. Default 100% / actual-size printing. Teacher slides are a separate 16:9 PDF.
-- Friendly, lively layout through a small pencil character, rounded/dashed panels, clear action headings and generous white space. Keep the teaching board geometrically exact, front-facing and unobstructed. Decoration never carries instructions or rewards.
-- Use neutral black, white and a light grey board shade. All meaning must survive black-and-white copying: ring = start/focus; triangle/square = candidates; solid/dashed/dotted = distinct paths; X = authored or learner response. Explain unfamiliar cues locally. Do not replace existing card annotation semantics globally.
+- A4 portrait, 210 × 297 mm; at least 12 mm content margins; no bleed requirement for home printing. Default 100% / actual-size printing. The topic guide also uses A4 portrait; it replaces the previous slide deck.
+- Cheerful colour illustrations, the unchanged ChessClue logo, the existing unicorn icon, rounded panels, clear activity headings and generous white space. Keep the teaching board geometrically exact, front-facing and unobstructed. Decoration never carries instructions or rewards.
+- Use warm cream, purple, teal and peach panels with dark readable type. Colour is requested for this edition; shapes and words must still explain the task without relying on hue alone: ring = start/focus; triangle/square = candidates; solid/dashed/dotted = distinct paths; X = authored or learner response. Explain unfamiliar cues locally. Do not replace existing card annotation semantics globally.
 - Body copy around 10 pt or larger; captions may be smaller. Learner marking boards normally use at least 6.5 mm squares; enlarged copies or the real board are alternatives. Never shrink instructions to repair overflow. Large writing/drawing regions are part of the task, not wasted space.
-- Arrows run between square centres with visible heads; short steps remain visible. Shape outlines remain visible on both board shades. No coloured answer coding, grey-on-grey labels, dense background illustrations or numbered steps inside the chessboard.
+- Arrows run between square centres with visible heads; short steps remain visible. Shape outlines remain visible on both board shades. Use colour/pattern fills in the answer key for colouring tasks, with named square lists and explanations. Do not pre-colour the learner solution. Avoid low-contrast labels, dense backgrounds or numbered steps inside the board.
 - PDF and web previews come from the same generated document. Solutions are separate; preview pages show learner pages only. Supply a clearly named PDF link even when a browser cannot embed PDFs.
 
 ## Source, generation and future topics
@@ -46,8 +46,18 @@ For a new topic: inspect the current curriculum/deck metadata → map prerequisi
 ## Required verification and review
 
 1. Validate source schema, unique IDs, all five sheets, answer contracts, references and page counts. Recompute square colours, valid coordinates, direction steps and bounds, line/row/diagonal relationships and diagram markers. An empty teaching board must not be labelled an illegal chess position. Later playable tasks require legal moves and king-safety checks with the established rules engine; forced mates require every defence.
-2. Verify A4/slide dimensions, embedded fonts, text bounds, separate learner/solution content, grayscale-only PDF colours, previews and downloads. Visually inspect every learner page, answer pages and representative slides. Inspect at actual size and request a physical copier/printer proof before claiming print approval.
+2. Verify A4 dimensions, embedded fonts, text bounds, separate learner/solution content, colour graphics, unchanged logo/icon assets, previews and downloads. Visually inspect every learner page, answer pages, the topic guide and certificate. Inspect at actual size and request a physical copier/printer proof before claiming print approval.
 3. Run focused navigation/download/accessibility regression checks and the repository didactic gate. Worksheet-specific validation supplements the existing gate; a passing gate does not imply semantic approval of these PDFs. Preserve the existing curriculum baseline.
 4. Apply the repository's four independent reviews: chess/didactics, architecture, UX/accessibility and QA/security. Fix Critical/High findings and obtain re-review. Record coverage, revisions, unresolved limitations and human trainer/child/paper-proof status separately. Do not simulate independent review or label unobserved learning outcomes as verified.
 
 See [analysis and first-pack coverage](worksheets/README.md), [exercise contracts](EXERCISE_TYPES.md), [output profiles](OUTPUT_FORMATS.md) and [development workflow](DEVELOPMENT_WORKFLOW.md).
+
+## Colouring and hands-on activity contract · Revision 2
+
+Colouring may require a whole file, rank or one specified diagonal. Define the seed, axis/direction and complete accepted square set; validate all members, not merely the count or seed. Open diagonal drawing accepts every full valid edge-to-edge diagonal satisfying the stated minimum. In the interactive sandbox, tap toggles paint, arrow keys move focus, Space paints, reset clears and explicitly labelled examples never become assessment evidence. No timer, score, persistence or mastery writes. Use the same authored targets in the public registry and validation.
+
+Pair each topic with an original, accurate mnemonic and a feasible craft activity. The first topic folds a square three times per axis to produce an 8 × 8 grid, then colours alternating squares with the near-right corner light. Adult help may be used. Craft checkboxes are temporary convenience controls, never progress evidence. The unchanged original logo and the existing unicorn icon are distinct from the newly generated decorative hero illustration. The hero contains no instructional chess geometry.
+
+## Certificate template
+
+Provide a separate landscape A4 ChessClue certificate for a passed basic chess examination, with blank learner name, place/date and examiner/signature fields. It is an examiner-issued printable template; downloading it or completing the first-topic worksheets does not establish an examination pass. No automatic certification or new examination engine is introduced. Keep it available in the Worksheets area independently of the selected topic. Preserve the actual exam process and future approval decisions separately from worksheet practice and game rewards.

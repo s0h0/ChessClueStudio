@@ -1,5 +1,9 @@
 # Release notes
 
+## KI-Coach · Analysepartie und XP
+
+[Analysepartie starten](https://s0h0.github.io/ChessClueStudio/#coach) und zehn eigene Züge oder bis zum Partieende spielen. Unter [Meine Berichte](https://s0h0.github.io/ChessClueStudio/#coach/berichte) findest du deine Auswertungen. Für jede neue Coach-Aufgabe, die du selbstständig löst, bekommst du einmal 5 XP.
+
 ## Decks 04 bis 10
 
 296 Aufgaben führen von der ersten Schachabwehr bis zum eigenen Plan. 164 sichtbare Tipps helfen beim Einstieg. Kinder vergleichen Stellungen, ordnen Figuren zu, prüfen Gegenzüge und spielen Mattfolgen zu zweit. Die vier letzten Karten jedes Decks bleiben ohne Hilfe. [Alle sieben Druckmuster und Lernziele](docs/reviews/decks-04-10.md).

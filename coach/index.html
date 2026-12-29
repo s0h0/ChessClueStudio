@@ -14,6 +14,21 @@
       <button id="reset" hidden>Neu</button>
     </div>
     <section id="setup" inert>
+      <div class="quick">
+        <div>
+          <strong>Deine Analysepartie</strong>
+          <span
+            >Spiele 10 eigene Züge oder bis zum Partieende. Danach zeigt Clue
+            dir, was du üben kannst.</span
+          >
+        </div>
+        <button id="diagnostic">Analysepartie starten</button>
+        <button id="showReports">Meine Berichte</button>
+      </div>
+      <p class="reward">
+        <strong id="xp"></strong> · 5 XP für jede neue Aufgabe, die du ohne
+        Hilfe löst.
+      </p>
       <div class="settings">
         <label
           >Modus<select id="mode">
@@ -199,6 +214,14 @@
           Profile trennen Übungsdaten auf diesem Gerät. Sie sind nicht
           passwortgeschützt.
         </p>
+        <h2 id="reportHeading" tabindex="-1">Meine Berichte · Letzte Partie</h2>
+        <div id="processing" role="status"></div>
+        <button id="retryJob" hidden>Analyse fortsetzen</button>
+        <div id="latest"></div>
+        <details>
+          <summary>Alle Partieberichte</summary>
+          <div id="reports"></div>
+        </details>
         <h2>Meine Aufgaben</h2>
         <label
           >Thema
@@ -210,14 +233,6 @@
         <div id="items"></div>
         <h2>Mein Lernprofil</h2>
         <div id="profile"></div>
-        <h2>Letzte Partie</h2>
-        <div id="latest"></div>
-        <div id="processing" role="status"></div>
-        <button id="retryJob" hidden>Analyse fortsetzen</button>
-        <details>
-          <summary>Diagnoseverlauf</summary>
-          <div id="reports"></div>
-        </details>
         <details>
           <summary>Sicherung und Wiederherstellung</summary>
           <p>
@@ -288,6 +303,7 @@
             <small id="caption"></small>
             <p id="comment"></p>
             <div id="review"></div>
+            <button id="openResult" hidden>Zum Partiebericht</button>
             <div class="actions">
               <button id="handoff" hidden>Im Spiel üben</button
               ><button id="pair" hidden>Jetzt verteidigen</button
@@ -368,9 +384,10 @@
         </p>
         <p>
           Clue nutzt keinen API-Account. Die Stellung und deine Textfragen
-          werden im Browser verarbeitet. Üben gibt keine Punkte oder
-          Zertifikate. Beim Diktieren kann dein Browser Audio an seinen
-          Spracherkennungsdienst schicken. Prüfe den Text vor dem Senden.
+          werden im Browser verarbeitet. Coach-XP zählen beim Lernen. Du
+          erhältst keine Spielpunkte, Sterne oder Zertifikate. Beim Diktieren
+          kann dein Browser Audio an seinen Spracherkennungsdienst schicken.
+          Prüfe den Text vor dem Senden.
         </p>
         <a href="../fish/NOTICE.txt">Stockfish · GPLv3 und Quellcode</a> ·
         <a href="../pgn-parser-license.txt"

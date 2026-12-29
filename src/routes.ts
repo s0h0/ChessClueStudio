@@ -12,6 +12,7 @@ export const routes = [
   ...menu.map(([href]) => href),
   "#kartenspiele/basics",
   "#learn/start",
+  "#coach/berichte",
   "#train",
   "#start",
   "#probieren",

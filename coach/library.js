@@ -12,7 +12,7 @@ import {
   current,
   validateItem,
 } from "./evidence.js";
-const dbName = "chessclue.coach.v2";
+import {coachDb as dbName} from "../src/learning/coachXp.ts";
 const uid = () => crypto.randomUUID();
 export function newLearner(name) {
   return {

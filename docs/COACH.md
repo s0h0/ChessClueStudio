@@ -1,5 +1,11 @@
 # Training mit Clue
 
+## Analysis games and XP
+
+Choose Analysepartie starten on the [coach home](https://s0h0.github.io/ChessClueStudio/#coach). This starts a mixed guided game using your selected strength, side and help. Play ten of your own moves or reach a game result. Ending early skips diagnosis. Zum Partiebericht opens the analysis status and results. [Meine Berichte](https://s0h0.github.io/ChessClueStudio/#coach/berichte) opens the latest report and local history for this profile.
+
+The coach shows its own XP. Learning displays Academy XP plus the selected coach profile’s contribution. Each successful unaided challenge earns 5 XP once per objective and position, ignoring move clocks. Existing attempts with recorded zero help count too. Hints, retries within an attempt, analysis games and repeated successes grant no additional XP. The total is derived from local attempts, including restored backups. It has no competitive value and does not change checkpoint evidence.
+
 The German [coach](https://s0h0.github.io/ChessClueStudio/#coach) is local practice. Start with Spielen & lernen, Leicht, mixed skills and Lernen. White, hints on request and occasional opportunities are the initial options. Time, motion, speech and advance warnings start off. No clock forfeits a game.
 
 ## Coaching choices

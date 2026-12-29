@@ -119,3 +119,6 @@ Record version, date, user-visible changes, fixes, known limitations and verific
 ## Twelve-player rooms
 - All six room modes accept twelve people including the host. Larger groups get a scrollable roster, readiness count and compact progress. Open tabs from an earlier release should reload before joining.
 - Large snapshots travel in bounded pieces over WebRTC. Thirty-seat policy and protocol tests prepare future server-hosted classes. The public limit is twelve.
+
+## WebRTC room recovery
+- Guests search for up to 90 seconds. A round trip checks the game channel before readiness. Foreground return accelerates recovery and silent seats trigger the existing pause. Reload older tabs before joining. Keep the host tab open.

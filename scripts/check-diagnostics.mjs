@@ -20,6 +20,11 @@ try {
   const guest = await open();
   await guest.getByLabel("Raumcode").fill(code);
   await guest.getByText("Raum beitreten", { exact: true }).click();
+  await guest.getByText("Verbindung geprüft", { exact: true }).waitFor();
+  assert.match(
+    await guest.getByLabel("Verbindungsprotokoll").inputValue(),
+    /round trip verified/,
+  );
   for (const p of [host, guest]) {
     await p.locator(".roster > div").nth(1).waitFor();
     const log = await p.getByLabel("Verbindungsprotokoll").inputValue();
@@ -49,12 +54,44 @@ try {
       /session start/,
     );
   }
+  // Simulate a silent channel after an app switch without closing signaling.
+  await host.evaluate(() => {
+    const original = RTCDataChannel.prototype.send;
+    RTCDataChannel.prototype.send = function (data) {
+      if (
+        typeof data !== "string" &&
+        new TextDecoder().decode(data) === '"pong"'
+      ) {
+        RTCDataChannel.prototype.send = original;
+        return;
+      }
+      return original.call(this, data);
+    };
+  });
+  await guest.evaluate(() => {
+    window.dispatchEvent(new Event("online"));
+    document.dispatchEvent(new Event("visibilitychange"));
+    window.dispatchEvent(new Event("pageshow"));
+  });
+  await guest.waitForFunction(
+    () =>
+      document
+        .querySelector('textarea[aria-label="Verbindungsprotokoll"]')
+        ?.value.includes("round trip verified"),
+    null,
+    { timeout: 35000 },
+  );
+  const resumed = await guest.getByLabel("Verbindungsprotokoll").inputValue();
+  assert.match(resumed, /round trip timeout/);
+  assert.equal((resumed.match(/attempt .* reconnect/g) || []).length, 1);
+  assert.equal(await host.locator(".roster > div").count(), 2);
+  console.log("Silent channel rejoined once with two seats");
   if (process.env.MISSING) {
     const missing = await open();
     const wrong = code === "AAAAAA" ? "BBBBBB" : "AAAAAA";
     await missing.getByLabel("Raumcode").fill(wrong);
     await missing.getByText("Raum beitreten", { exact: true }).click();
-    await missing.getByRole("alert").waitFor({ timeout: 52000 });
+    await missing.getByRole("alert").waitFor({ timeout: 100000 });
     const log = await missing.getByLabel("Verbindungsprotokoll").inputValue();
     console.log(log.slice(-350));
     assert.match(log, /attempt 2 initial/);

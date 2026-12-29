@@ -1,13 +1,14 @@
 # Brett und Orientierung · Karten 001–032
 
-Die Vorderseite zeigt nur die Aufgabe (Stufe 0). Die Rückseite zeigt die Auflösung (Stufe 4). Pfeile auf der Vorderseite sind ausschließlich Vergleichsbeispiele. Nummerierte Wege erscheinen erst auf der Rückseite.
+Die Vorderseite zeigt nur die Aufgabe (Stufe 0). Die Rückseite zeigt die Auflösung (Stufe 4). Pfeile auf der Vorderseite sind ausschließlich Vergleichsbeispiele. Auf der Rückseite zählen die Ziffern die besuchten Felder. Bei Wegen zählt der Start nicht mit. Die Pfeile auf 012 zeigen den Hinweg.
 
 | Darstellung | Farbe im Standarddesign | Bedeutung |
 |---|---|---|
 | Kreis oder Rahmen | Blau #1266AB | Start oder Fokus |
 | Rahmen oder Hilfslinie | Anthrazit #384553 | Zweiter Bezugspunkt |
 | Gestrichelter Ring | Gelb #FFDA38 mit Kontur #483105 | Auswahlfeld. Der zugehörige Text ist ockerfarben. |
-| Nummerierter Pfeil | Violett #5732A0 | Lösungsweg oder Zählrichtung |
+| Gepunkteter Rahmen | Blau #1266AB | Zählfeld ohne Zahlenkreis |
+| Pfeil | Violett #5732A0 | Lösungsweg |
 | Rahmen mit Häkchen | Grün #197337 | Bestätigtes Zielfeld |
 
 Die Feldnamen in dieser Übersicht dienen der Redaktion. Auf den Karten erscheinen Randkoordinaten erst ab 021. Karte 008 wechselt auf der Rückseite zur Sicht von Schwarz. Ab 029 sind beide Seiten aus Sicht von Schwarz dargestellt.
@@ -16,10 +17,10 @@ Die Feldnamen in dieser Übersicht dienen der Redaktion. Auf den Karten erschein
 
 | Nr. | Aufgabe | Vorderseite | Rückseite |
 |---|---|---|---|
-| 001 | Wie viele Felder liegen am unteren Rand nebeneinander? | Blau · Rahmen a1, b1, c1, d1, e1, f1, g1, h1 | Violett · Pfeil a1→h1 |
-| 002 | Wie viele Felder liegen am linken Rand übereinander? | Blau · Rahmen a1, a2, a3, a4, a5, a6, a7, a8 | Violett · Pfeil a1→a8 |
+| 001 | Wie viele Felder liegen am unteren Rand nebeneinander? | Blau · gepunkteter Rahmen a1, b1, c1, d1, e1, f1, g1, h1 | Blau · gepunkteter Rahmen a1, b1, c1, d1, e1, f1, g1, h1 |
+| 002 | Wie viele Felder liegen am linken Rand übereinander? | Blau · gepunkteter Rahmen a1, a2, a3, a4, a5, a6, a7, a8 | Blau · gepunkteter Rahmen a1, a2, a3, a4, a5, a6, a7, a8 |
 | 003 | Wie viele einzelne Spielfelder hat das ganze Brett? | Brett ohne Markierung | Blau · Pfeil a1→h1, a1→a8 |
-| 004 | Wie viele helle und wie viele dunkle Felder gibt es? | Brett ohne Markierung | Blau · Rahmen a1, b1, c1, d1, e1, f1, g1, h1 |
+| 004 | Wie viele helle und wie viele dunkle Felder gibt es? | Brett ohne Markierung | Blau · gepunkteter Rahmen a1, c1, e1, g1 |
 
 ## Brett ausrichten
 
@@ -37,7 +38,7 @@ Die Feldnamen in dieser Übersicht dienen der Redaktion. Auf den Karten erschein
 | 009 | Zeige das Feld direkt rechts neben dem Kreis. | Blau · Kreis c4 | Blau · Kreis c4<br>Violett · Pfeil c4→d4<br>Grün · Rahmen d4 |
 | 010 | Starte im Kreis. Zeige das Feld drei Schritte weiter oben. | Blau · Kreis f2 | Blau · Kreis f2<br>Violett · Pfeil f2→f5<br>Grün · Rahmen f5 |
 | 011 | Gehe vom Kreis zwei Felder nach rechts und dann drei nach oben. Wo landest du? | Blau · Kreis b3 | Blau · Kreis b3<br>Violett · Pfeil b3→d3, d3→d6<br>Grün · Rahmen d6 |
-| 012 | Du bist zwei Felder nach links und eines nach unten gegangen. Der Rahmen zeigt das Ziel. Wo war der Start? | Blau · Rahmen c4 | Blau · Rahmen c4<br>Violett · Pfeil c4→c5, c5→e5<br>Grün · Rahmen e5 |
+| 012 | Vom Start ging es zwei Felder nach links und eines nach unten. Der Rahmen zeigt das Ziel. Wo war der Start? | Anthrazit · Rahmen c4 | Blau · Kreis e5<br>Violett · Pfeil e5→c5, c5→c4<br>Grün · Rahmen c4 |
 
 ## Linien und Reihen
 

@@ -26,8 +26,8 @@
         "en": "How many squares are there along the bottom edge?"
       },
       "answer": {
-        "de": "[solution|Acht] Felder.",
-        "en": "[solution|Eight] squares."
+        "de": "[correct|Acht] Felder.",
+        "en": "[correct|Eight] squares."
       },
       "explanation": {
         "de": "Zähle von links nach rechts. Beide Ecken zählen mit.",
@@ -92,7 +92,8 @@
               "role": "focus",
               "stage": 0
             }
-          ]
+          ],
+          "counting": "fields"
         }
       ],
       "back": [
@@ -105,12 +106,54 @@
           "marks": [
             {
               "from": "a1",
-              "to": "h1",
-              "shape": "arrow",
-              "role": "solution",
+              "shape": "square",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "b1",
+              "shape": "square",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "c1",
+              "shape": "square",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "d1",
+              "shape": "square",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "e1",
+              "shape": "square",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "f1",
+              "shape": "square",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "g1",
+              "shape": "square",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "h1",
+              "shape": "square",
+              "role": "focus",
               "stage": 4
             }
-          ]
+          ],
+          "counting": "fields"
         }
       ],
       "source": "ChessClue · M01",
@@ -141,8 +184,8 @@
         "en": "How many squares are there along the left edge?"
       },
       "answer": {
-        "de": "[solution|Acht] Felder.",
-        "en": "[solution|Eight] squares."
+        "de": "[correct|Acht] Felder.",
+        "en": "[correct|Eight] squares."
       },
       "explanation": {
         "de": "Zähle von der unteren bis zur oberen Ecke.",
@@ -207,7 +250,8 @@
               "role": "focus",
               "stage": 0
             }
-          ]
+          ],
+          "counting": "fields"
         }
       ],
       "back": [
@@ -220,12 +264,54 @@
           "marks": [
             {
               "from": "a1",
-              "to": "a8",
-              "shape": "arrow",
-              "role": "solution",
+              "shape": "square",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "a2",
+              "shape": "square",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "a3",
+              "shape": "square",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "a4",
+              "shape": "square",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "a5",
+              "shape": "square",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "a6",
+              "shape": "square",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "a7",
+              "shape": "square",
+              "role": "focus",
+              "stage": 4
+            },
+            {
+              "from": "a8",
+              "shape": "square",
+              "role": "focus",
               "stage": 4
             }
-          ]
+          ],
+          "counting": "fields"
         }
       ],
       "source": "ChessClue · M01",
@@ -333,8 +419,8 @@
         "en": "[solution|32 light and 32 dark]."
       },
       "explanation": {
-        "de": "Jede Reihe hat vier Felder jeder Farbe. Das gilt für alle acht Reihen.",
-        "en": "Each rank has four of each color. There are eight ranks."
+        "de": "Vier dunkle und vier helle Felder je Reihe. Acht Reihen ergeben 32 Felder pro Farbe.",
+        "en": "Four dark and four light squares per rank. Eight ranks give 32 of each color."
       },
       "hints": [],
       "visible": 0,
@@ -364,19 +450,7 @@
               "stage": 4
             },
             {
-              "from": "b1",
-              "shape": "square",
-              "role": "focus",
-              "stage": 4
-            },
-            {
               "from": "c1",
-              "shape": "square",
-              "role": "focus",
-              "stage": 4
-            },
-            {
-              "from": "d1",
               "shape": "square",
               "role": "focus",
               "stage": 4
@@ -388,24 +462,13 @@
               "stage": 4
             },
             {
-              "from": "f1",
-              "shape": "square",
-              "role": "focus",
-              "stage": 4
-            },
-            {
               "from": "g1",
               "shape": "square",
               "role": "focus",
               "stage": 4
-            },
-            {
-              "from": "h1",
-              "shape": "square",
-              "role": "focus",
-              "stage": 4
             }
-          ]
+          ],
+          "counting": "fields"
         }
       ],
       "source": "ChessClue · M01",
@@ -810,7 +873,8 @@
               "role": "correct",
               "stage": 4
             }
-          ]
+          ],
+          "counting": "steps"
         }
       ],
       "source": "ChessClue · M01",
@@ -895,7 +959,8 @@
               "role": "correct",
               "stage": 4
             }
-          ]
+          ],
+          "counting": "steps"
         }
       ],
       "source": "ChessClue · M01",
@@ -987,7 +1052,8 @@
               "role": "correct",
               "stage": 4
             }
-          ]
+          ],
+          "counting": "steps"
         }
       ],
       "source": "ChessClue · M01",
@@ -1014,16 +1080,16 @@
         }
       ],
       "question": {
-        "de": "Du bist zwei Felder nach links und eines nach unten gegangen. Der Rahmen zeigt das Ziel. Wo war der Start?",
-        "en": "You went two squares left and one down. The frame shows the finish. Where did you start?"
+        "de": "Vom Start ging es zwei Felder nach links und eines nach unten. Der Rahmen zeigt das Ziel. Wo war der Start?",
+        "en": "From the start you went two squares left and one down. The frame marks the finish. Where did you start?"
       },
       "answer": {
-        "de": "[solution|Ein Feld hoch, zwei nach rechts].",
-        "en": "[solution|One up, two right]."
+        "de": "Der Start liegt ein Feld über dem Ziel und zwei Felder rechts davon.",
+        "en": "The start is one square above the finish and two to its right."
       },
       "explanation": {
-        "de": "Gehe vom Ziel aus rückwärts. Kehre Reihenfolge und Richtung um.",
-        "en": "Work back from the finish. Reverse the order and direction."
+        "de": "Suche rückwärts. Die Pfeile zeigen den Hinweg vom Kreis zum Ziel.",
+        "en": "Work backward. The arrows show the forward path from the circle to the finish."
       },
       "hints": [],
       "visible": 0,
@@ -1039,7 +1105,7 @@
             {
               "from": "c4",
               "shape": "square",
-              "role": "focus",
+              "role": "neutral",
               "stage": 0
             }
           ]
@@ -1054,13 +1120,13 @@
           "rule": "Board geometry only. No piece moves.",
           "marks": [
             {
-              "from": "c4",
-              "shape": "square",
+              "from": "e5",
+              "shape": "circle",
               "role": "focus",
               "stage": 4
             },
             {
-              "from": "c4",
+              "from": "e5",
               "to": "c5",
               "shape": "arrow",
               "role": "solution",
@@ -1068,18 +1134,19 @@
             },
             {
               "from": "c5",
-              "to": "e5",
+              "to": "c4",
               "shape": "arrow",
               "role": "solution",
               "stage": 4
             },
             {
-              "from": "e5",
+              "from": "c4",
               "shape": "square",
               "role": "correct",
               "stage": 4
             }
-          ]
+          ],
+          "counting": "steps"
         }
       ],
       "source": "ChessClue · M01",
@@ -2472,7 +2539,8 @@
               "role": "correct",
               "stage": 4
             }
-          ]
+          ],
+          "counting": "steps"
         }
       ],
       "source": "ChessClue · M01",
@@ -2792,7 +2860,8 @@
               "role": "correct",
               "stage": 4
             }
-          ]
+          ],
+          "counting": "steps"
         }
       ],
       "source": "ChessClue · M01",

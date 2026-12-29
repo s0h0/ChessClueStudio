@@ -1,0 +1,72 @@
+import { readFileSync } from "node:fs";
+import { renderToStaticMarkup } from "react-dom/server";
+import { it, expect } from "vitest";
+import { Diagram, line } from "../src/board";
+import { parse, issues } from "../src/model";
+const p = parse(
+  JSON.parse(readFileSync("public/ChessClueMaster.json", "utf8")),
+);
+const card = (n: number) =>
+  p.cards.find((c) => c.id === "M01-board-" + String(n).padStart(3, "0"))!;
+function show(n: number, back = true, stage = 4) {
+  const c = card(n);
+  expect(issues(c, p)).toEqual([]);
+  return renderToStaticMarkup(
+    <Diagram
+      board={(back ? c.back : c.front)[0]}
+      palette={p.layout.palette}
+      stage={stage}
+    />,
+  );
+}
+it("keeps the eight dotted borders unnumbered until reveal", () => {
+  for (const n of [1, 2]) {
+    expect(card(n).answer.de).toBe("[correct|Acht] Felder.");
+    for (const stage of [0, 4]) {
+      const front = show(n, false, stage);
+      expect(front.match(/stroke-dasharray="\.01 \.145"/g)).toHaveLength(8);
+      expect(front).not.toMatch(/<circle|<text/);
+    }
+    expect(show(n).match(/<text/g)).toHaveLength(8);
+  }
+});
+it("counts visited squares only and draws one start circle and one check", () => {
+  for (const [n, path] of [
+    [9, "d4"],
+    [10, "f3 f4 f5"],
+    [11, "c3 d3 d4 d5 d6"],
+    [12, "d5 c5 c4"],
+    [28, "c3 d3 e3 e4 e5"],
+    [32, "e6 d6 d5 d4 d3"],
+  ] as const) {
+    const svg = show(n);
+    expect(
+      [...svg.matchAll(/data-count-square="(\w+)"/g)]
+        .map((m) => m[1])
+        .join(" "),
+    ).toBe(path);
+    expect(svg.match(/<circle/g)).toHaveLength(1);
+    expect(svg.match(/data-count-check=/g)).toHaveLength(1);
+    expect(svg).toContain('data-count-check="' + path.slice(-2) + '"');
+    expect(card(n).back[0].marks[0].from).toBe(card(n).back[0].marks[1].from);
+  }
+  expect(show(10)).toMatch(/>1<.*>2<.*>3</);
+  expect(show(12, false)).not.toContain('data-from="e5"');
+});
+it("extends the single step shaft without changing chess arrow geometry", () => {
+  expect(line("c4", "d4", false, false, true).short).toBe(true);
+  expect(line("c4", "d4", false, false).short).toBe(false);
+});
+it("retains move numbers on unrelated multi-arrow diagrams", () => {
+  const board = structuredClone(card(11).back[0]);
+  delete board.counting;
+  const svg = renderToStaticMarkup(
+    <Diagram board={board} palette={p.layout.palette} />,
+  );
+  expect(svg).toMatch(/>1<.*>2</);
+});
+it("requires counted fields behind a green total", () => {
+  const c = structuredClone(card(1));
+  c.back[0].marks = [];
+  expect(issues(c, p).join()).toContain("missing board role");
+});

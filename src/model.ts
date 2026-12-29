@@ -32,6 +32,7 @@ const board = z.strictObject({
   orientation: z.enum(["white", "black"]),
   coordinates: z.boolean(),
   rule: str,
+  counting: z.enum(["fields", "steps"]).optional(),
   marks: z.array(
     z.strictObject({
       from: sq,

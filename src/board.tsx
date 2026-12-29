@@ -16,7 +16,13 @@ export function center(s: string, black = false) {
     y = 8.5 - Number(s[1]);
   return black ? [8 - x, 8 - y] : [x, y];
 }
-export function line(from: string, to: string, black: boolean, bent: boolean) {
+export function line(
+  from: string,
+  to: string,
+  black: boolean,
+  bent: boolean,
+  route = false,
+) {
   const [x, y] = center(from, black),
     [u, v] = center(to, black);
   const turn = Math.abs(x - u) > Math.abs(y - v) ? [u, y] : [x, v];
@@ -28,12 +34,15 @@ export function line(from: string, to: string, black: boolean, bent: boolean) {
     last = Math.hypot(u - a, v - b) || 1;
   const ux = (u - a) / last,
     uy = (v - b) / last;
-  const tip = [u - 0.24 * ux, v - 0.24 * uy];
+  const short = route && !bent && last === 1;
+  const start = short ? 0.09 : 0.29;
+  const end = route ? 0.08 : 0.24;
+  const tip = [u - end * ux, v - end * uy];
   const shaft =
     "M" +
-    (x + (0.29 * dx) / first) +
+    (x + (start * dx) / first) +
     " " +
-    (y + (0.29 * dy) / first) +
+    (y + (start * dy) / first) +
     (bent ? " L" + turn.join(" ") : "") +
     " L" +
     (tip[0] - 0.2 * ux) +
@@ -41,6 +50,7 @@ export function line(from: string, to: string, black: boolean, bent: boolean) {
     (tip[1] - 0.2 * uy);
   return {
     tip,
+    short,
     shaft,
     path:
       "M" +
@@ -90,6 +100,37 @@ export function Diagram({
     cells = squares(b.fen) || ".".repeat(64);
   const margins = b.coordinates && !select ? 0.65 : 0;
   const marks = displayedMarks(b, stage);
+  const counting = b.kind === "teaching" && b.counting;
+  const arrows = marks.filter((m) => m.role === "solution" && m.to);
+  // Preserve ordinary move numbering for non-orthogonal paths.
+  const steps =
+    counting === "steps" &&
+    arrows.length > 0 &&
+    arrows.every(
+      (m) =>
+        m.shape === "arrow" &&
+        (m.from[0] === m.to![0] || m.from[1] === m.to![1]),
+    );
+
+  const counted: string[] = [];
+  if (counting === "fields") {
+    for (const m of marks)
+      if (m.shape === "square" && m.role === "focus") counted.push(m.from);
+  } else if (steps) {
+    // Enumerate each visited square in board coordinates, independent of view.
+    for (const m of marks) {
+      if (!m.to || m.shape !== "arrow" || m.role !== "solution") continue;
+      const start = files.indexOf(m.from[0]),
+        rank = Number(m.from[1]);
+      const dx = files.indexOf(m.to[0]) - start,
+        dy = Number(m.to[1]) - rank;
+
+      for (let i = 1; i <= Math.abs(dx || dy); i++)
+        counted.push(
+          files[start + i * Math.sign(dx)] + (rank + i * Math.sign(dy)),
+        );
+    }
+  }
   return (
     <g
       transform={`translate(${x} ${y}) scale(${size / (8 + margins)}) translate(${margins} 0)`}
@@ -131,10 +172,52 @@ export function Diagram({
           </g>
         );
       })}
+      {counted.map((s, i) => {
+        const [x, y] = center(s, black);
+        const target =
+          steps && marks.some((m) => m.from === s && m.role === "correct");
+        // Keep the destination numeral out of the incoming arrowhead.
+        const [fromX, fromY] = target
+          ? center(arrows[arrows.length - 1].from, black)
+          : [x, y];
+        return (
+          <g key={i} data-count-square={s} transform={`translate(${x} ${y})`}>
+            {!target && (
+              <rect
+                x="-.41"
+                y="-.41"
+                width=".82"
+                height=".82"
+                rx=".06"
+                fill="none"
+                stroke={palette.focus}
+                strokeWidth=".065"
+                strokeLinecap="round"
+                strokeDasharray=".01 .145"
+              />
+            )}
+            {stage === 4 &&
+              (steps || marks.some((m) => m.from === s && m.stage === 4)) && (
+                <text
+                  x={steps ? (fromX < x ? 0.235 : -0.235) : 0}
+                  y={steps ? (fromY < y ? 0.335 : -0.1) : 0.19}
+                  fontFamily="StudioTitle"
+                  fontSize={steps ? 0.34 : 0.52}
+                  textAnchor="middle"
+                  fill="#211f37"
+                >
+                  {i + 1}
+                </text>
+              )}
+          </g>
+        );
+      })}
       {marks.map((m, i) => {
+        if (counting === "fields" && m.shape === "square" && m.role === "focus")
+          return null;
         const [a, d] = center(m.from, black),
           c = palette[m.role],
-          l = line(m.from, m.to || m.from, black, m.shape === "bent");
+          l = line(m.from, m.to || m.from, black, m.shape === "bent", steps);
         // Separate shafts that share a knight leg or retrace a previous line.
         const paired =
           m.to &&
@@ -188,7 +271,11 @@ export function Diagram({
                   strokeDasharray={legend[m.role].dash}
                 />
                 <path
-                  d="M0 0 L-.32 -.19 L-.32 .19Z"
+                  d={
+                    l.short
+                      ? "M0 0 L-.26 -.16 L-.26 .16Z"
+                      : "M0 0 L-.32 -.19 L-.32 .19Z"
+                  }
                   fill={c}
                   stroke="white"
                   strokeWidth=".025"
@@ -257,6 +344,31 @@ export function Diagram({
         );
       })}
       {marks.map((m, i) => {
+        if (steps && m.role === "correct") {
+          const [x, y] = center(m.from, black);
+          return (
+            <path
+              key={"check" + i}
+              data-count-check={m.from}
+              transform={`translate(${x + 0.24} ${y + 0.24})`}
+              d="M-.135 0 L-.045 .095 L.135 -.115"
+              stroke={palette.correct}
+              strokeWidth=".078"
+              strokeLinecap="round"
+              fill="none"
+            />
+          );
+        }
+        if (
+          m.role === "solution" &&
+          m.to &&
+          (steps ||
+            (b.kind === "teaching" &&
+              !counting &&
+              arrows.length === 1 &&
+              marks.some((t) => t.role === "correct" && t.from === m.to)))
+        )
+          return null;
         const arrow = !!m.to;
         const order = marks
           .slice(0, i + 1)

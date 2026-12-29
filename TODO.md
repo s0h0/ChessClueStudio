@@ -1,5 +1,10 @@
 # Implementation backlog
 
+## M01 · Zählfelder
+
+- [x] Separate counting from move numbering on M01 diagrams.
+- [ ] Check the plain numerals and dotted borders on paper.
+
 ## M01 · Brett und Orientierung
 
 - [x] Add 32 bilingual board exercises at the start of Foundations.

@@ -79,3 +79,30 @@ it("reuses the missed mirror in classic solo without changing other seed bits", 
   soloMemory.record(soloId(0, 1), true);
   expect(soloSeed(0)).toBe(2);
 });
+it("keeps room for new cards when many mistakes are waiting", () => {
+  mockStorage();
+  const missed = available("fact").slice(0, 5);
+  for (const e of missed) cardMemory.record(e.family, false);
+  const round = practiceDraw("fact", 5, missed);
+  expect(round[0]).toBe(missed[0]);
+  expect(missed).not.toContain(round[1]);
+});
+it("continues introducing unseen cards across hundreds of perfect rounds", () => {
+  const h = blank();
+  vi.spyOn(cardMemory, "read").mockImplementation(() => h);
+  const random = vi.spyOn(Math, "random").mockReturnValue(0.5);
+  try {
+    let previous: ReturnType<typeof available> = [];
+    const total = available("Entdecken").length;
+    for (let i = 0; i < total && Object.keys(h.cards).length < total; i++) {
+      const hand = practiceDraw("Entdecken", 10, previous);
+      expect(hand.some((e) => !h.cards[e.family])).toBe(true);
+      for (const e of hand) remember(h, e.family, true);
+      previous = hand;
+    }
+    expect(Object.keys(h.cards)).toHaveLength(total);
+  } finally {
+    random.mockRestore();
+    vi.restoreAllMocks();
+  }
+});

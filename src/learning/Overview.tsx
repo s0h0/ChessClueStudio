@@ -47,8 +47,11 @@ export function Overview({
           </strong>
           <small>
             {count
-              ? t("Bis jede Karte sitzt", "Until you get each one right")
-              : t("Keine offenen Karten", "No cards to retry")}
+              ? t(
+                  "Freies Üben und Entdeckerrunden",
+                  "Free practice and discovery",
+                )
+              : t("Üben und Entdecken", "Practice and discovery")}
           </small>
         </span>
       </button>

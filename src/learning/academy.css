@@ -486,6 +486,8 @@ header > a {
   .training-sky h1 {
     max-width: 76%;
   }
+}
+@media (max-width: 740px) {
   .training-sky img {
     max-width: 17%;
     top: 12px;

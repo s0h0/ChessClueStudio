@@ -119,3 +119,7 @@ Record version, date, user-visible changes, fixes, known limitations and verific
 ## Twelve-player rooms
 - All six room modes accept twelve people including the host. Larger groups get a scrollable roster, readiness count and compact progress. Open tabs from an earlier release should reload before joining.
 - Large snapshots travel in bounded pieces over WebRTC. Thirty-seat policy and protocol tests prepare future server-hosted classes. The public limit is twelve.
+
+## Adaptive practice
+- Open Üben for six illustrated training choices. Free practice and discovery remember mistakes in this browser. Use Fehler üben to retry them without points until correct.
+- Correct answers return at longer intervals. Academy practice and classic solo prioritise missed variants within their own rules. Clear card history from Üben. Academy progress has a separate reset.

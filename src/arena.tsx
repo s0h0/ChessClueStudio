@@ -305,6 +305,9 @@ export function Arena({ welcome }: { welcome: ReactNode }) {
         {playing && (
           <div className="match">
             <div>
+              {mode === "solo" && soloMemory.temporary && (
+                <p role="status">Die Ergebnisse bleiben nur in diesem Tab.</p>
+              )}
               <div className="matchbar">
                 <p className="score">
                   Runde {index + 1}/5 · {index + 1} {index ? "Punkte" : "Punkt"}{" "}

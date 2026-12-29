@@ -141,3 +141,7 @@ Card dimensions, manufacturer, artwork rights, authoritative dataset, print colo
 ## Group size
 - [x] Twelve public seats across six modes with reconnect, large result and capacity tests.
 - [ ] Before enabling 30 seats, run a managed WebSocket classroom pilot with physical devices, simultaneous answers and school-network reconnect tests.
+
+## Local card recall
+- [x] Add adaptive practice, a no-points retry queue, solo variants and a bilingual training overview.
+- [ ] Validate spacing and transfer with learners. Revisit concurrent writes if supporting simultaneous training tabs or multiple learner profiles.

@@ -15,7 +15,18 @@ export function practiceDraw(
   previous: Exercise[],
 ) {
   const h = cardMemory.read();
-  return draw(theme, count, previous, Math.random, available(theme), (e) =>
-    priority(h, e.family),
+  return draw(
+    theme,
+    count,
+    previous,
+    Math.random,
+    available(theme),
+    (e, slot, cost) => {
+      // Reserve room for new material even if the whole round could be reviews.
+      const entry = h.cards[e.family];
+      if (slot === 1 && !entry) return -2000 + cost;
+      const rank = priority(h, e.family);
+      return entry?.streak === 0 ? rank : rank + cost;
+    },
   );
 }

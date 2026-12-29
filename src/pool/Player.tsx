@@ -573,9 +573,11 @@ export function Practice({
       {e ? (
         <>
           {retry ? (
-            <p>
-              {t("Noch offen", "Remaining")} · {items.length} ·{" "}
-              {t("Ohne Punkte", "No points")}
+            <p aria-live="polite">
+              {t("Noch offen", "Remaining")} ·{" "}
+              {items.length -
+                Number(answer !== undefined && accepts(e, answer))}{" "}
+              · {t("Ohne Punkte", "No points")}
             </p>
           ) : (
             <p>
@@ -640,8 +642,8 @@ export function Practice({
           )}
           <p>
             {t(
-              "Falsche Karten kommen früher wieder, richtige seltener. Dein Browser merkt sich die Ergebnisse.",
-              "Missed cards return sooner, correct cards less often. Results stay in this browser.",
+              "Falsche Karten kommen früher wieder, richtige seltener. Du kannst den Kartenverlauf unter „Üben“ löschen.",
+              "Missed cards return sooner, correct cards less often. Clear your card history under “Train”.",
             )}
           </p>
           {pending.length > 0 && (

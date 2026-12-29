@@ -53,12 +53,17 @@ jobs:
           node-version: 24
           cache: npm
           cache-dependency-path: package-lock.json
-      - run: npm ci
-        if: '!steps.lookup.outputs.id'
       - name: Select focused checks
         if: '!steps.lookup.outputs.id'
         id: scope
         run: node scripts/quick-checks.mjs select
+      - name: Check static PDF text before installing dependencies
+        if: steps.scope.outputs.staticPdf == 'true'
+        run: |
+          command -v pdftotext >/dev/null || sudo apt-get install -y poppler-utils
+          node scripts/check-static-proofs.mjs
+      - run: npm ci
+        if: '!steps.lookup.outputs.id'
       - run: npm run typecheck:rooms
         if: steps.scope.outputs.server == 'true'
       - run: npm run build
@@ -84,11 +89,9 @@ jobs:
         run: |
           npx --no-install playwright install --only-shell chromium
           node scripts/quick-checks.mjs browser
-      - name: Check PDF proofs
+      - name: Check generated PDF proofs
         if: steps.scope.outputs.pdf == 'true'
-        run: |
-          command -v pdftoppm >/dev/null || sudo apt-get install -y poppler-utils
-          node scripts/check-proofs.mjs
+        run: node scripts/check-proofs.mjs --generated-only
       - name: Smoke test an online room
         if: steps.scope.outputs.rooms == 'true'
         run: |

@@ -1,5 +1,7 @@
 # Implementation backlog
 
+- [x] Make [one focused verification pass](docs/DEVELOPMENT_WORKFLOW.md#verify-once-per-affected-scope) the repository default. Share evidence and check static PDF text early.
+
 ## Deck 03
 
 - [x] Interleave twelve new exercises including six visual matching cards. Cover all six piece types in the four-card check. Update the shared guidelines, catalogue, Studio and duplex proof.

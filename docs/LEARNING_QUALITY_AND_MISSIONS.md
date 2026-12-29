@@ -15,11 +15,11 @@ Status: proposed implementation specification; automatic gates and the mission U
 |---|---|
 | Local Studio edit, import, add/remove, reorder, answer or metadata change | Run affected-card checks after committing/debouncing the change; recompute affected objectives and downstream dependencies. Show findings immediately; allow saving an encrypted draft. |
 | Local private vault save / explicit review / export readiness | Run a full local content and curriculum audit before quality approval or production release, with no private data exported to CI. Extend the existing private check script. |
-| Public catalogue, curriculum, mission, answer logic or validator change in Git | Run the same deterministic QA core in pull requests, main pushes and release verification; validate against the previous approved public baseline. |
+| Public catalogue, curriculum, mission, answer logic or validator change in Git | Run the deterministic audit against the approved public baseline. Carry the successful PR result through main and release verification only when the exact tested package qualifies under the [reuse rules](ROLLBACK.md). Otherwise run the gate on main. |
 | Content revision invalidates an existing review | Mark affected technical and semantic review evidence stale, request independent review, and recalculate readiness. |
 | Validator or curriculum policy change | Audit all affected content, not only changed cards; retain the policy and reviewed revision in the report. |
 
-For local editing, do not reject saving unfinished work. Block only approval or production release when an in-scope release-blocking finding remains. The public GitHub Pages pipeline already has a verify job before deployment; add `npm run qa:didactics` as a required verify step once the gate is implemented. Run it on all verification events so renamed, deleted, generated or indirectly affected data cannot bypass QA. Existing interactive website code and hard-coded public task generators must be migrated to an explicit public catalogue or included in the audited input until migration is complete.
+For local editing, do not reject saving unfinished work. Block only approval or production release when an in-scope release-blocking finding remains. Every fresh Pages build runs `npm run qa:didactics` before packaging, including for renamed, deleted, generated or indirectly affected data. Verification checks the exact tested bytes before deployment. Existing interactive website code and hard-coded public task generators must be migrated to an explicit public catalogue or included in the audited input until migration is complete.
 
 ### Three layers of validation
 

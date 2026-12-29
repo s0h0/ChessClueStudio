@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { Chess } from "chess.js";
 import { expect, it } from "vitest";
-import { parse } from "../src/model";
+import { parse, squares } from "../src/model";
 
 const { cards } = parse(
   JSON.parse(readFileSync("public/ChessClue-332.json", "utf8")),
@@ -147,7 +147,7 @@ it("loads ten complete German mini-decks with equivalent XML", async () => {
     project.decks.map((d) => {
       const deck = project.cards.filter((c) => c.editions[0].deck === d.id);
       expect(deck.filter((c) => c.kind === "choice")).toHaveLength(
-        ["mini-01", "mini-02"].includes(d.id) ? 8 : 2,
+        ["mini-01", "mini-02", "mini-03"].includes(d.id) ? 8 : 2,
       );
       expect(deck.filter((c) => c.objective === "Abschluss")).toEqual(
         deck.slice(-4),
@@ -353,4 +353,75 @@ it("keeps all 32 Deck 02 exercises answerable and shows the solved position", ()
   ).toEqual(["A"]);
   expect(rows(31)[0]).toBe("rnbqkbnr");
   expect(rows(32).join("/")).toBe(new Chess().fen().split(" ")[0]);
+});
+
+it("teaches new moves before testing them in Deck 03", () => {
+  const deck = parse(
+    JSON.parse(readFileSync("public/ChessClueMaster.json", "utf8")),
+  ).cards.filter((c) => /^M03-mini-\d{3}$/.test(c.id));
+  expect(deck).toHaveLength(48);
+  const card = (n: number) => deck[n - 1];
+  for (const [i, c] of deck.entries()) {
+    expect(
+      c.answer.de.match(/\[(correct|focus|candidate)\|[^\]]+\]/g),
+      c.id,
+    ).toHaveLength(1);
+    expect(c.back.length > 0 || c.solutionVisual?.type === "pieces", c.id).toBe(
+      true,
+    );
+    if (!c.front.length) {
+      expect(c.kind).toBe("choice");
+      expect(c.options).toHaveLength(3);
+      const correct = c.options.filter((o) => o.correct);
+      expect(correct).toHaveLength(1);
+      expect(c.answer.de.startsWith(correct[0].id + " · ")).toBe(true);
+    }
+    for (const b of [...c.front, ...c.back]) {
+      for (const m of b.marks)
+        expect(["square", "arrow", "bent"], c.id).toContain(m.shape);
+    }
+    if (i >= 44) expect(c.visible).toBe(0);
+  }
+  for (const n of [
+    1, 2, 3, 5, 7, 9, 13, 17, 18, 19, 21, 22, 23, 25, 26, 28, 29, 30, 33, 34,
+    35, 37, 38, 39, 40, 43,
+  ]) {
+    const c = card(n);
+    expect(
+      c.hints.slice(0, c.visible).map((h) => h.de),
+      c.id,
+    ).toEqual([expect.stringMatching(/\S/)]);
+  }
+  for (const [n, label] of [
+    [12, "B"],
+    [16, "A"],
+  ] as const) {
+    expect(card(n).front.map((b) => b.label)).toEqual(["A", "B"]);
+    expect(
+      card(n)
+        .back.filter((b) => b.marks.some((m) => m.role === "correct"))
+        .map((b) => b.label),
+    ).toEqual([label]);
+  }
+  for (const n of [17, 18, 19, 20, 41, 46]) {
+    const jumps = card(n).back[0].marks.filter((m) => m.to);
+    expect(jumps).toHaveLength(n === 20 ? 2 : 1);
+    for (const m of jumps) expect(m.shape).toBe("bent");
+  }
+  for (const [n, from, to, piece] of [
+    [29, "e4", "d5", "P"],
+    [34, "a1", "a5", "R"],
+    [47, "f4", "g3", "p"],
+  ] as const) {
+    const cells = squares(card(n).back[0].fen)!;
+    const at = (s: string) =>
+      cells[(8 - Number(s[1])) * 8 + "abcdefgh".indexOf(s[0])];
+    expect(at(from)).toBe(".");
+    expect(at(to)).toBe(piece);
+  }
+  for (const n of [26, 31, 35, 48]) {
+    const marks = card(n).back[0].marks;
+    const obstacle = marks.find((m) => m.role === "incorrect")!;
+    expect(marks.some((m) => m.to === obstacle.from)).toBe(false);
+  }
 });

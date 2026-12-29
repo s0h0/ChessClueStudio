@@ -1,5 +1,10 @@
 # Implementation backlog
 
+## Deck 03
+
+- [x] Apply the mini-deck guidelines to all 48 exercises, including visible first-use hints and illustrated solutions. [Review](docs/reviews/deck-03.md)
+- [ ] Check the comparison boards, short arrows and knight paths on paper at actual size. Playtest the progression and transfer tasks with beginners and a chess trainer.
+
 ## Deck 02
 
 - [x] Add visible first-use hints and carry the setup forward from the pawns to the full starting position.

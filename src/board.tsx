@@ -22,6 +22,7 @@ export function line(
   black: boolean,
   bent: boolean,
   route = false,
+  occupiedTarget = false,
 ) {
   const [x, y] = center(from, black),
     [u, v] = center(to, black);
@@ -34,9 +35,9 @@ export function line(
     last = Math.hypot(u - a, v - b) || 1;
   const ux = (u - a) / last,
     uy = (v - b) / last;
-  const short = route && !bent && last === 1;
+  const short = (route || occupiedTarget) && !bent && last === 1;
   const start = short ? 0.09 : 0.29;
-  const end = route ? 0.08 : 0.24;
+  const end = route ? 0.08 : occupiedTarget ? 0.46 : 0.24;
   const tip = [u - end * ux, v - end * uy];
   const shaft =
     "M" +
@@ -101,6 +102,11 @@ export function Diagram({
   const margins = b.coordinates && !select ? 0.65 : 0;
   const marks = displayedMarks(b, stage);
   const counting = b.kind === "teaching" && b.counting;
+  // On teaching diagrams with a highlighted start, keep the tip clear of
+  // the piece on the destination, including the last leg of a knight move.
+  const showMove =
+    b.kind === "teaching" &&
+    marks.some((m) => m.role === "focus" && m.shape === "square");
   const arrows = marks.filter((m) => m.role === "solution" && m.to);
   // Preserve ordinary move numbering for non-orthogonal paths.
   const steps =
@@ -200,7 +206,19 @@ export function Diagram({
           return null;
         const [a, d] = center(m.from, black),
           c = palette[m.role],
-          l = line(m.from, m.to || m.from, black, m.shape === "bent", steps);
+          occupiedTarget =
+            showMove &&
+            m.role === "solution" &&
+            !!m.to &&
+            cells[(8 - Number(m.to[1])) * 8 + files.indexOf(m.to[0])] !== ".",
+          l = line(
+            m.from,
+            m.to || m.from,
+            black,
+            m.shape === "bent",
+            steps,
+            occupiedTarget,
+          );
         // Separate shafts that share a knight leg or retrace a previous line.
         const paired =
           m.to &&

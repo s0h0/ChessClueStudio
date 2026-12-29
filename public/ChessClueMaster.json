@@ -5144,16 +5144,20 @@
         }
       ],
       "question": {
-        "de": "Fahre mit dem Turm bis an den oberen Rand."
+        "de": "Zieh den Turm gerade nach oben bis zum Rand. Wo landet er?"
       },
       "answer": {
-        "de": "[solution|Von d3 bis d8.]"
+        "de": "Der Turm landet auf [correct|d8]."
       },
       "explanation": {
-        "de": "Ein Turm bleibt auf seiner Linie oder Reihe."
+        "de": "Er bleibt auf der d-Linie. Nur die Zahl ändert sich."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Geh gerade nach oben. Lies unten den Buchstaben und links die Zahl ab."
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -5162,32 +5166,44 @@
           "orientation": "white",
           "coordinates": true,
           "rule": "Der Turm fährt gerade",
-          "marks": []
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "d3"
+            }
+          ]
         }
       ],
       "back": [
         {
-          "fen": "8/8/8/8/8/3R4/8/8 w - - 0 1",
+          "fen": "3R4/8/8/8/8/8/8/8 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
           "rule": "Der Turm fährt gerade",
           "marks": [
             {
-              "from": "d3",
-              "to": "d8",
-              "shape": "arrow",
-              "role": "solution",
-              "stage": 0
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "d3"
             },
             {
-              "from": "d8",
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "to": "d8",
+              "from": "d3"
+            },
+            {
+              "stage": 0,
               "shape": "square",
               "role": "correct",
-              "stage": 0
+              "from": "d8"
             }
-          ],
-          "counting": "steps"
+          ]
         }
       ],
       "source": "ChessClue · M03 · Spur",
@@ -5214,16 +5230,20 @@
         }
       ],
       "question": {
-        "de": "Welcher Ring ist in einem Turmzug erreichbar?"
+        "de": "Welches gelb umrandete Feld erreicht der Turm in einem Zug?"
       },
       "answer": {
-        "de": "[solution|g4.]"
+        "de": "Er kann nach [correct|g4] ziehen."
       },
       "explanation": {
-        "de": "Der Weg verläuft gerade nach rechts."
+        "de": "Der Turm bleibt in der vierten Reihe. Für f7 müsste er schräg ziehen."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Der Turm darf gerade nach oben, unten, links oder rechts ziehen."
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -5234,49 +5254,54 @@
           "rule": "Der Turm fährt gerade",
           "marks": [
             {
-              "from": "g4",
-              "shape": "circle",
-              "role": "candidate",
-              "stage": 0
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "c4"
             },
             {
-              "from": "f7",
-              "shape": "circle",
+              "stage": 0,
+              "shape": "square",
               "role": "candidate",
-              "stage": 0
+              "from": "g4"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "candidate",
+              "from": "f7"
             }
           ]
         }
       ],
       "back": [
         {
-          "fen": "8/8/8/8/2R5/8/8/8 w - - 0 1",
+          "fen": "8/8/8/8/6R1/8/8/8 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
           "rule": "Der Turm fährt gerade",
           "marks": [
             {
-              "from": "f7",
-              "shape": "circle",
-              "role": "candidate",
-              "stage": 0
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "c4"
             },
             {
-              "from": "c4",
-              "to": "g4",
-              "shape": "arrow",
+              "stage": 0,
               "role": "solution",
-              "stage": 0
+              "shape": "arrow",
+              "to": "g4",
+              "from": "c4"
             },
             {
-              "from": "g4",
+              "stage": 0,
               "shape": "square",
               "role": "correct",
-              "stage": 0
+              "from": "g4"
             }
-          ],
-          "counting": "steps"
+          ]
         }
       ],
       "source": "ChessClue · M03 · Zeige",
@@ -5303,16 +5328,20 @@
         }
       ],
       "question": {
-        "de": "Kann der Turm in einem Zug um die Ecke fahren?"
+        "de": "Schafft es der Turm in einem Zug von a1 nach d4?"
       },
       "answer": {
-        "de": "[solution|Nein.]"
+        "de": "Er braucht [correct|zwei Züge]."
       },
       "explanation": {
-        "de": "Für a1 nach a4 und dann d4 braucht er zwei Züge."
+        "de": "Zieh zum Beispiel erst nach a4 und dann nach d4."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Ein Turm darf während eines Zugs nicht abbiegen."
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -5323,44 +5352,55 @@
           "rule": "Der Turm fährt gerade",
           "marks": [
             {
-              "from": "d4",
-              "shape": "circle",
+              "stage": 0,
+              "shape": "square",
               "role": "focus",
-              "stage": 0
+              "from": "a1"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "d4"
             }
           ]
         }
       ],
       "back": [
         {
-          "fen": "8/8/8/8/8/8/8/R7 w - - 0 1",
+          "fen": "8/8/8/8/3R4/8/8/8 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
           "rule": "Der Turm fährt gerade",
           "marks": [
             {
-              "from": "d4",
-              "shape": "circle",
+              "stage": 0,
+              "shape": "square",
               "role": "focus",
-              "stage": 0
+              "from": "a1"
             },
             {
-              "from": "a1",
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
               "to": "a4",
-              "shape": "arrow",
-              "role": "solution",
-              "stage": 0
+              "from": "a1"
             },
             {
-              "from": "a4",
-              "to": "d4",
-              "shape": "arrow",
+              "stage": 0,
               "role": "solution",
-              "stage": 0
+              "shape": "arrow",
+              "to": "d4",
+              "from": "a4"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "correct",
+              "from": "d4"
             }
-          ],
-          "counting": "steps"
+          ]
         }
       ],
       "source": "ChessClue · M03 · Fehlerjagd",
@@ -5387,13 +5427,13 @@
         }
       ],
       "question": {
-        "de": "Lege einen Turm auf e5. Zeige vier mögliche Richtungen."
+        "de": "Zeig alle Richtungen, in die der Turm ziehen kann. Wie viele sind es?"
       },
       "answer": {
-        "de": "[solution|Nach oben, unten, links und rechts.]"
+        "de": "Es sind [correct|vier Richtungen]."
       },
       "explanation": {
-        "de": "Ein Ziel pro Richtung genügt."
+        "de": "Er kann nach oben, unten, links und rechts ziehen."
       },
       "hints": [],
       "visible": 0,
@@ -5405,7 +5445,14 @@
           "orientation": "white",
           "coordinates": true,
           "rule": "Der Turm fährt gerade",
-          "marks": []
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "e5"
+            }
+          ]
         }
       ],
       "back": [
@@ -5417,35 +5464,64 @@
           "rule": "Der Turm fährt gerade",
           "marks": [
             {
-              "from": "e5",
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "e5"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
               "to": "e8",
-              "shape": "arrow",
-              "role": "solution",
-              "stage": 0
+              "from": "e5"
             },
             {
-              "from": "e5",
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
               "to": "e1",
-              "shape": "arrow",
-              "role": "solution",
-              "stage": 0
+              "from": "e5"
             },
             {
-              "from": "e5",
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
               "to": "a5",
-              "shape": "arrow",
-              "role": "solution",
-              "stage": 0
+              "from": "e5"
             },
             {
-              "from": "e5",
-              "to": "h5",
-              "shape": "arrow",
+              "stage": 0,
               "role": "solution",
-              "stage": 0
+              "shape": "arrow",
+              "to": "h5",
+              "from": "e5"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "correct",
+              "from": "e8"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "correct",
+              "from": "e1"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "correct",
+              "from": "a5"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "correct",
+              "from": "h5"
             }
-          ],
-          "counting": "steps"
+          ]
         }
       ],
       "source": "ChessClue · M03 · Baue",
@@ -5472,16 +5548,20 @@
         }
       ],
       "question": {
-        "de": "Ziehe den Läufer von c1 bis rechts oben an den Rand."
+        "de": "Zieh den Läufer schräg nach rechts oben bis zum Rand. Wo hält er an?"
       },
       "answer": {
-        "de": "[solution|Der Weg endet auf h6.]"
+        "de": "Der Läufer kommt bis [correct|h6]."
       },
       "explanation": {
-        "de": "Er bleibt auf derselben Feldfarbe."
+        "de": "Die Felder auf seinem Weg bilden eine Diagonale. Sie sind alle dunkel."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Geh immer ein Feld schräg weiter. Die Felder berühren sich nur an einer Ecke."
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -5490,32 +5570,44 @@
           "orientation": "white",
           "coordinates": true,
           "rule": "Der Läufer zieht schräg",
-          "marks": []
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "c1"
+            }
+          ]
         }
       ],
       "back": [
         {
-          "fen": "8/8/8/8/8/8/8/2B5 w - - 0 1",
+          "fen": "8/8/7B/8/8/8/8/8 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
           "rule": "Der Läufer zieht schräg",
           "marks": [
             {
-              "from": "c1",
-              "to": "h6",
-              "shape": "arrow",
-              "role": "solution",
-              "stage": 0
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "c1"
             },
             {
-              "from": "h6",
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "to": "h6",
+              "from": "c1"
+            },
+            {
+              "stage": 0,
               "shape": "square",
               "role": "correct",
-              "stage": 0
+              "from": "h6"
             }
-          ],
-          "counting": "steps"
+          ]
         }
       ],
       "source": "ChessClue · M03 · Spur",
@@ -5542,13 +5634,13 @@
         }
       ],
       "question": {
-        "de": "Welcher Ring liegt auf dem Weg des Läufers?"
+        "de": "Auf welches gelb umrandete Feld kann der Läufer ziehen?"
       },
       "answer": {
-        "de": "[solution|b6 liegt schräg von d4.]"
+        "de": "Er erreicht [correct|b6]."
       },
       "explanation": {
-        "de": "Das andere Feld liegt gerade darüber."
+        "de": "Von d4 geht es über c5 nach b6. Das Feld d7 liegt gerade über dem Läufer."
       },
       "hints": [],
       "visible": 0,
@@ -5562,39 +5654,52 @@
           "rule": "Der Läufer zieht schräg",
           "marks": [
             {
-              "from": "b6",
-              "shape": "circle",
-              "role": "candidate",
-              "stage": 0
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "d4"
             },
             {
-              "from": "d7",
-              "shape": "circle",
+              "stage": 0,
+              "shape": "square",
               "role": "candidate",
-              "stage": 0
+              "from": "b6"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "candidate",
+              "from": "d7"
             }
           ]
         }
       ],
       "back": [
         {
-          "fen": "8/8/8/8/3B4/8/8/8 w - - 0 1",
+          "fen": "8/8/1B6/8/8/8/8/8 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
           "rule": "Der Läufer zieht schräg",
           "marks": [
             {
-              "from": "d7",
-              "shape": "circle",
-              "role": "candidate",
-              "stage": 0
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "d4"
             },
             {
-              "from": "b6",
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "to": "b6",
+              "from": "d4"
+            },
+            {
+              "stage": 0,
               "shape": "square",
               "role": "correct",
-              "stage": 0
+              "from": "b6"
             }
           ]
         }
@@ -5623,16 +5728,20 @@
         }
       ],
       "question": {
-        "de": "Setze einen Läufer auf a1. Kann er jemals ein helles Feld erreichen?"
+        "de": "Kann dieser Läufer irgendwann auf einem hellen Feld landen?"
       },
       "answer": {
-        "de": "[solution|Nein.]"
+        "de": "Er bleibt immer auf [correct|dunklen Feldern]."
       },
       "explanation": {
-        "de": "a1 ist dunkel und jeder diagonale Schritt behält die Farbe."
+        "de": "Erst zieht er nach d4, dann nach b6. Auch beim Richtungswechsel bleibt er auf dunklen Feldern."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Fahr mit dem Finger von a1 schräg nach oben. Was fällt dir an den Farben auf?"
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -5641,17 +5750,51 @@
           "orientation": "white",
           "coordinates": true,
           "rule": "Der Läufer zieht schräg",
-          "marks": []
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "a1"
+            }
+          ]
         }
       ],
       "back": [
         {
-          "fen": "8/8/8/8/8/8/8/B7 w - - 0 1",
+          "fen": "8/8/1B6/8/8/8/8/8 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
           "rule": "Der Läufer zieht schräg",
-          "marks": []
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "a1"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "to": "d4",
+              "from": "a1"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "to": "b6",
+              "from": "d4"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "correct",
+              "from": "b6"
+            }
+          ]
         }
       ],
       "source": "ChessClue · M03 · Experiment",
@@ -5678,16 +5821,20 @@
         }
       ],
       "question": {
-        "de": "Zeigt abwechselnd die Enden der vier Diagonalen von e4."
+        "de": "Fahr vom Läufer aus in jede schräge Richtung bis zum Rand. Wo kommst du an?"
       },
       "answer": {
-        "de": "[solution|a8, h7, b1 und h1.]"
+        "de": "Du erreichst [correct|a8, h7, b1 und h1]."
       },
       "explanation": {
-        "de": "Folgt jeder Richtung bis zum Rand."
+        "de": "Zwei Wege enden genau in einer Ecke. Die anderen beiden treffen vorher auf den Rand."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Fang für jeden Weg wieder auf e4 an."
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -5696,7 +5843,14 @@
           "orientation": "white",
           "coordinates": true,
           "rule": "Der Läufer zieht schräg",
-          "marks": []
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "e4"
+            }
+          ]
         }
       ],
       "back": [
@@ -5708,28 +5862,62 @@
           "rule": "Der Läufer zieht schräg",
           "marks": [
             {
-              "from": "a8",
+              "stage": 0,
               "shape": "square",
-              "role": "correct",
-              "stage": 0
+              "role": "focus",
+              "from": "e4"
             },
             {
-              "from": "h7",
-              "shape": "square",
-              "role": "correct",
-              "stage": 0
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "to": "a8",
+              "from": "e4"
             },
             {
-              "from": "b1",
-              "shape": "square",
-              "role": "correct",
-              "stage": 0
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "to": "h7",
+              "from": "e4"
             },
             {
-              "from": "h1",
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "to": "b1",
+              "from": "e4"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "to": "h1",
+              "from": "e4"
+            },
+            {
+              "stage": 0,
               "shape": "square",
               "role": "correct",
-              "stage": 0
+              "from": "a8"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "correct",
+              "from": "h7"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "correct",
+              "from": "b1"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "correct",
+              "from": "h1"
             }
           ]
         }
@@ -5758,16 +5946,20 @@
         }
       ],
       "question": {
-        "de": "Zeige mit der Dame einen Turmweg und einen Läuferweg."
+        "de": "Zeig, wie die Dame einmal wie ein Turm und einmal wie ein Läufer zieht."
       },
       "answer": {
-        "de": "[solution|Zum Beispiel d4 nach d8 und d4 nach g7.]"
+        "de": "Zum Beispiel [correct|d8 und g7]."
       },
       "explanation": {
-        "de": "Starte für jeden Weg neu."
+        "de": "Nach d8 zieht sie gerade wie ein Turm, nach g7 schräg wie ein Läufer."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Zieh einmal gerade und einmal schräg. Starte beide Male auf d4."
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -5776,7 +5968,14 @@
           "orientation": "white",
           "coordinates": true,
           "rule": "Die Dame verbindet zwei Wege",
-          "marks": []
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "d4"
+            }
+          ]
         }
       ],
       "back": [
@@ -5788,21 +5987,38 @@
           "rule": "Die Dame verbindet zwei Wege",
           "marks": [
             {
-              "from": "d4",
-              "to": "d8",
-              "shape": "arrow",
-              "role": "solution",
-              "stage": 0
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "d4"
             },
             {
-              "from": "d4",
-              "to": "g7",
-              "shape": "arrow",
+              "stage": 0,
               "role": "solution",
-              "stage": 0
+              "shape": "arrow",
+              "to": "d8",
+              "from": "d4"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "to": "g7",
+              "from": "d4"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "correct",
+              "from": "d8"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "correct",
+              "from": "g7"
             }
-          ],
-          "counting": "steps"
+          ]
         }
       ],
       "source": "ChessClue · M03 · Mach vor",
@@ -5829,13 +6045,13 @@
         }
       ],
       "question": {
-        "de": "Welchen Ring kann die Dame nicht direkt erreichen?"
+        "de": "Nur eines der drei gelb umrandeten Felder erreicht die Dame in einem Zug. Welches?"
       },
       "answer": {
-        "de": "[solution|f5.]"
+        "de": "Die Dame erreicht [correct|g7]."
       },
       "explanation": {
-        "de": "Zwei Felder nach rechts und eines nach oben bilden keine Gerade oder Diagonale."
+        "de": "Auf der Diagonale geht es über e5 und f6 nach g7."
       },
       "hints": [],
       "visible": 0,
@@ -5849,51 +6065,58 @@
           "rule": "Die Dame verbindet zwei Wege",
           "marks": [
             {
-              "from": "f5",
-              "shape": "circle",
-              "role": "candidate",
-              "stage": 0
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "d4"
             },
             {
-              "from": "d7",
-              "shape": "circle",
+              "stage": 0,
+              "shape": "square",
               "role": "candidate",
-              "stage": 0
+              "from": "f5"
             },
             {
-              "from": "g7",
-              "shape": "circle",
+              "stage": 0,
+              "shape": "square",
               "role": "candidate",
-              "stage": 0
+              "from": "f7"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "candidate",
+              "from": "g7"
             }
           ]
         }
       ],
       "back": [
         {
-          "fen": "8/8/8/8/3Q4/8/8/8 w - - 0 1",
+          "fen": "8/6Q1/8/8/8/8/8/8 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
           "rule": "Die Dame verbindet zwei Wege",
           "marks": [
             {
-              "from": "d7",
-              "shape": "circle",
-              "role": "candidate",
-              "stage": 0
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "d4"
             },
             {
-              "from": "g7",
-              "shape": "circle",
-              "role": "candidate",
-              "stage": 0
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "to": "g7",
+              "from": "d4"
             },
             {
-              "from": "f5",
+              "stage": 0,
               "shape": "square",
               "role": "correct",
-              "stage": 0
+              "from": "g7"
             }
           ]
         }
@@ -5922,16 +6145,20 @@
         }
       ],
       "question": {
-        "de": "In wie viele Richtungen kann die Dame von d4 starten?"
+        "de": "In wie viele Richtungen kann die Dame von d4 aus ziehen?"
       },
       "answer": {
-        "de": "[solution|Acht.]"
+        "de": "Sie hat [correct|acht Richtungen] zur Wahl."
       },
       "explanation": {
-        "de": "Vier gerade und vier schräge Richtungen."
+        "de": "Vier Wege führen geradeaus und vier schräg."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Zähl zuerst die Richtungen des Turms. Nimm dann die des Läufers dazu."
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -5940,7 +6167,14 @@
           "orientation": "white",
           "coordinates": true,
           "rule": "Die Dame verbindet zwei Wege",
-          "marks": []
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "d4"
+            }
+          ]
         }
       ],
       "back": [
@@ -5950,7 +6184,118 @@
           "orientation": "white",
           "coordinates": true,
           "rule": "Die Dame verbindet zwei Wege",
-          "marks": []
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "d4"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "to": "a4",
+              "from": "d4"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "to": "h4",
+              "from": "d4"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "to": "d8",
+              "from": "d4"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "to": "d1",
+              "from": "d4"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "to": "a7",
+              "from": "d4"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "to": "h8",
+              "from": "d4"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "to": "a1",
+              "from": "d4"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "to": "g1",
+              "from": "d4"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "correct",
+              "from": "a4"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "correct",
+              "from": "h4"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "correct",
+              "from": "d8"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "correct",
+              "from": "d1"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "correct",
+              "from": "a7"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "correct",
+              "from": "h8"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "correct",
+              "from": "a1"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "correct",
+              "from": "g1"
+            }
+          ]
         }
       ],
       "source": "ChessClue · M03 · Zähle",
@@ -5977,57 +6322,114 @@
         }
       ],
       "question": {
-        "de": "Von a1 nach h8. Können Turm und Dame das jeweils in einem Zug?"
+        "de": "Wer kommt in einem Zug von a1 nach h8? Der Turm auf [focus|A] oder die Dame auf [candidate|B]?"
       },
       "answer": {
-        "de": "[solution|Nur die Dame.]"
+        "de": "Die Dame auf Brett [candidate|B] schafft es."
       },
       "explanation": {
-        "de": "Der Turm kann nicht diagonal ziehen."
+        "de": "Die beiden Ecken liegen auf einer Diagonale. Der Turm kann nur gerade ziehen."
       },
       "hints": [],
       "visible": 0,
       "options": [],
       "front": [
         {
-          "fen": "8/8/8/8/8/8/8/Q7 w - - 0 1",
+          "fen": "8/8/8/8/8/8/8/R7 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
-          "coordinates": true,
+          "coordinates": false,
           "rule": "Die Dame verbindet zwei Wege",
           "marks": [
             {
-              "from": "h8",
-              "shape": "circle",
+              "stage": 0,
+              "shape": "square",
               "role": "focus",
-              "stage": 0
+              "from": "a1"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "h8"
             }
-          ]
-        }
-      ],
-      "back": [
+          ],
+          "label": "A"
+        },
         {
           "fen": "8/8/8/8/8/8/8/Q7 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
-          "coordinates": true,
+          "coordinates": false,
           "rule": "Die Dame verbindet zwei Wege",
           "marks": [
             {
-              "from": "h8",
-              "shape": "circle",
+              "stage": 0,
+              "shape": "square",
               "role": "focus",
-              "stage": 0
+              "from": "a1"
             },
             {
-              "from": "a1",
-              "to": "h8",
-              "shape": "arrow",
-              "role": "solution",
-              "stage": 0
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "h8"
             }
           ],
-          "counting": "steps"
+          "label": "B"
+        }
+      ],
+      "back": [
+        {
+          "fen": "8/8/8/8/8/8/8/R7 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Die Dame verbindet zwei Wege",
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "a1"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "h8"
+            }
+          ],
+          "label": "A"
+        },
+        {
+          "fen": "7Q/8/8/8/8/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Die Dame verbindet zwei Wege",
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "a1"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "to": "h8",
+              "from": "a1"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "correct",
+              "from": "h8"
+            }
+          ],
+          "label": "B"
         }
       ],
       "source": "ChessClue · M03 · Vergleiche",
@@ -6054,16 +6456,20 @@
         }
       ],
       "question": {
-        "de": "Welcher Ring ist nur einen Königsschritt entfernt?"
+        "de": "Welches gelb umrandete Feld erreicht der König mit einem Schritt?"
       },
       "answer": {
-        "de": "[solution|e5.]"
+        "de": "Er kann nach [correct|e5] gehen."
       },
       "explanation": {
-        "de": "Der König darf auch einen Schritt schräg gehen, wenn das Ziel sicher ist."
+        "de": "Das Feld e5 liegt gleich schräg neben ihm. Bis f4 wären es zwei Schritte."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Der König geht ein Feld in jede Richtung. Sein Ziel muss sicher sein."
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -6074,39 +6480,52 @@
           "rule": "Der König geht einen Schritt",
           "marks": [
             {
-              "from": "e5",
-              "shape": "circle",
-              "role": "candidate",
-              "stage": 0
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "d4"
             },
             {
-              "from": "f4",
-              "shape": "circle",
+              "stage": 0,
+              "shape": "square",
               "role": "candidate",
-              "stage": 0
+              "from": "e5"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "candidate",
+              "from": "f4"
             }
           ]
         }
       ],
       "back": [
         {
-          "fen": "8/8/8/8/3K4/8/8/8 w - - 0 1",
+          "fen": "8/8/8/4K3/8/8/8/8 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
           "rule": "Der König geht einen Schritt",
           "marks": [
             {
-              "from": "f4",
-              "shape": "circle",
-              "role": "candidate",
-              "stage": 0
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "d4"
             },
             {
-              "from": "e5",
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "to": "e5",
+              "from": "d4"
+            },
+            {
+              "stage": 0,
               "shape": "square",
               "role": "correct",
-              "stage": 0
+              "from": "e5"
             }
           ]
         }
@@ -6135,13 +6554,13 @@
         }
       ],
       "question": {
-        "de": "Wie viele Nachbarfelder hat der König in der Ecke?"
+        "de": "Der König steht in der Ecke. Wie viele Nachbarfelder hat er dort?"
       },
       "answer": {
-        "de": "[solution|Drei.]"
+        "de": "Er hat [correct|drei Nachbarfelder]."
       },
       "explanation": {
-        "de": "Die beiden Randfelder und das schräge Feld."
+        "de": "Er kann nach oben, nach rechts oder schräg nach rechts oben gehen."
       },
       "hints": [],
       "visible": 0,
@@ -6153,7 +6572,14 @@
           "orientation": "white",
           "coordinates": true,
           "rule": "Der König geht einen Schritt",
-          "marks": []
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "a1"
+            }
+          ]
         }
       ],
       "back": [
@@ -6165,22 +6591,28 @@
           "rule": "Der König geht einen Schritt",
           "marks": [
             {
-              "from": "a2",
+              "stage": 0,
               "shape": "square",
-              "role": "correct",
-              "stage": 0
+              "role": "focus",
+              "from": "a1"
             },
             {
-              "from": "b1",
+              "stage": 0,
               "shape": "square",
               "role": "correct",
-              "stage": 0
+              "from": "a2"
             },
             {
-              "from": "b2",
+              "stage": 0,
               "shape": "square",
               "role": "correct",
-              "stage": 0
+              "from": "b1"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "correct",
+              "from": "b2"
             }
           ]
         }
@@ -6209,16 +6641,20 @@
         }
       ],
       "question": {
-        "de": "Lege vier Plättchen auf die schrägen Nachbarn von d4."
+        "de": "Leg je ein Plättchen auf die vier Felder, die schräg neben dem König liegen."
       },
       "answer": {
-        "de": "[solution|c3, c5, e3 und e5.]"
+        "de": "Die Plättchen liegen auf [correct|c3, c5, e3 und e5]."
       },
       "explanation": {
-        "de": "Sie berühren d4 an einer Ecke."
+        "de": "Jedes dieser Felder berührt d4 nur an einer Ecke."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Schau dir die vier Ecken des blauen Rahmens an."
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -6227,7 +6663,14 @@
           "orientation": "white",
           "coordinates": true,
           "rule": "Der König geht einen Schritt",
-          "marks": []
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "d4"
+            }
+          ]
         }
       ],
       "back": [
@@ -6239,28 +6682,34 @@
           "rule": "Der König geht einen Schritt",
           "marks": [
             {
-              "from": "c3",
+              "stage": 0,
               "shape": "square",
-              "role": "correct",
-              "stage": 0
+              "role": "focus",
+              "from": "d4"
             },
             {
-              "from": "c5",
+              "stage": 0,
               "shape": "square",
               "role": "correct",
-              "stage": 0
+              "from": "c3"
             },
             {
-              "from": "e3",
+              "stage": 0,
               "shape": "square",
               "role": "correct",
-              "stage": 0
+              "from": "c5"
             },
             {
-              "from": "e5",
+              "stage": 0,
               "shape": "square",
               "role": "correct",
-              "stage": 0
+              "from": "e3"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "correct",
+              "from": "e5"
             }
           ]
         }
@@ -6289,69 +6738,114 @@
         }
       ],
       "question": {
-        "de": "Wer schafft d4 bis d7 auf freiem Weg in einem Zug, König oder Dame?"
+        "de": "Wer erreicht d7 in einem Zug? Die Dame auf [focus|A] oder der König auf [candidate|B]?"
       },
       "answer": {
-        "de": "[solution|Die Dame.]"
+        "de": "Die Dame auf Brett [focus|A] kommt bis d7."
       },
       "explanation": {
-        "de": "Der König geht gewöhnlich nur ein Feld weit."
+        "de": "Die Dame zieht drei Felder nach oben. Der König kommt nur bis d5."
       },
       "hints": [],
       "visible": 0,
       "options": [],
       "front": [
         {
-          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "fen": "8/8/8/8/3Q4/8/8/8 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
-          "coordinates": true,
+          "coordinates": false,
           "rule": "Der König geht einen Schritt",
           "marks": [
             {
-              "from": "d4",
-              "shape": "circle",
+              "stage": 0,
+              "shape": "square",
               "role": "focus",
-              "stage": 0
+              "from": "d4"
             },
             {
-              "from": "d7",
-              "shape": "circle",
+              "stage": 0,
+              "shape": "square",
               "role": "focus",
-              "stage": 0
+              "from": "d7"
             }
-          ]
+          ],
+          "label": "A"
+        },
+        {
+          "fen": "8/8/8/8/3K4/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Der König geht einen Schritt",
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "d4"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "d7"
+            }
+          ],
+          "label": "B"
         }
       ],
       "back": [
         {
-          "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+          "fen": "8/3Q4/8/8/8/8/8/8 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
-          "coordinates": true,
+          "coordinates": false,
           "rule": "Der König geht einen Schritt",
           "marks": [
             {
-              "from": "d4",
-              "shape": "circle",
+              "stage": 0,
+              "shape": "square",
               "role": "focus",
-              "stage": 0
+              "from": "d4"
             },
             {
-              "from": "d7",
-              "shape": "circle",
-              "role": "focus",
-              "stage": 0
-            },
-            {
-              "from": "d4",
-              "to": "d7",
-              "shape": "arrow",
+              "stage": 0,
               "role": "solution",
-              "stage": 0
+              "shape": "arrow",
+              "to": "d7",
+              "from": "d4"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "correct",
+              "from": "d7"
             }
           ],
-          "counting": "steps"
+          "label": "A"
+        },
+        {
+          "fen": "8/8/8/8/3K4/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Der König geht einen Schritt",
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "d4"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "d7"
+            }
+          ],
+          "label": "B"
         }
       ],
       "source": "ChessClue · M03 · Vergleiche",
@@ -6378,16 +6872,20 @@
         }
       ],
       "question": {
-        "de": "Gehe von b1 zwei Felder hoch und eines nach rechts."
+        "de": "Der Springer hüpft zwei Felder nach oben und eins nach rechts. Wo landet er?"
       },
       "answer": {
-        "de": "[solution|c3.]"
+        "de": "Er landet auf [correct|c3]."
       },
       "explanation": {
-        "de": "Der Springer landet am Ende eines L. Die Ecke ist kein Zwischenstopp."
+        "de": "Das ganze L zählt als ein Sprung. Der Springer hält unterwegs nirgends an."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Zeichne mit dem Finger ein L. Fang auf b1 an."
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -6396,32 +6894,44 @@
           "orientation": "white",
           "coordinates": true,
           "rule": "Der Springer springt",
-          "marks": []
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "b1"
+            }
+          ]
         }
       ],
       "back": [
         {
-          "fen": "8/8/8/8/8/8/8/1N6 w - - 0 1",
+          "fen": "8/8/8/8/8/2N5/8/8 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
           "rule": "Der Springer springt",
           "marks": [
             {
-              "from": "b1",
-              "to": "c3",
-              "shape": "bent",
-              "role": "solution",
-              "stage": 0
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "b1"
             },
             {
-              "from": "c3",
+              "stage": 0,
+              "role": "solution",
+              "shape": "bent",
+              "to": "c3",
+              "from": "b1"
+            },
+            {
+              "stage": 0,
               "shape": "square",
               "role": "correct",
-              "stage": 0
+              "from": "c3"
             }
-          ],
-          "counting": "steps"
+          ]
         }
       ],
       "source": "ChessClue · M03 · Spur",
@@ -6448,16 +6958,20 @@
         }
       ],
       "question": {
-        "de": "Welcher Ring ist ein Springerziel?"
+        "de": "Welches gelb umrandete Feld erreicht der Springer mit einem Sprung?"
       },
       "answer": {
-        "de": "[solution|f5.]"
+        "de": "Er springt nach [correct|f5]."
       },
       "explanation": {
-        "de": "Von d4 aus sind es zwei nach rechts und eines hoch."
+        "de": "Bis f6 wären es zwei Felder nach rechts und zwei nach oben. Das ist kein L."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Das L darf auch liegen. Geh zwei Felder zur Seite und eins nach oben."
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -6468,49 +6982,54 @@
           "rule": "Der Springer springt",
           "marks": [
             {
-              "from": "f5",
-              "shape": "circle",
-              "role": "candidate",
-              "stage": 0
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "d4"
             },
             {
-              "from": "f6",
-              "shape": "circle",
+              "stage": 0,
+              "shape": "square",
               "role": "candidate",
-              "stage": 0
+              "from": "f5"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "candidate",
+              "from": "f6"
             }
           ]
         }
       ],
       "back": [
         {
-          "fen": "8/8/8/8/3N4/8/8/8 w - - 0 1",
+          "fen": "8/8/8/5N2/8/8/8/8 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
           "rule": "Der Springer springt",
           "marks": [
             {
-              "from": "f6",
-              "shape": "circle",
-              "role": "candidate",
-              "stage": 0
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "d4"
             },
             {
-              "from": "d4",
-              "to": "f5",
-              "shape": "bent",
+              "stage": 0,
               "role": "solution",
-              "stage": 0
+              "shape": "bent",
+              "to": "f5",
+              "from": "d4"
             },
             {
-              "from": "f5",
+              "stage": 0,
               "shape": "square",
               "role": "correct",
-              "stage": 0
+              "from": "f5"
             }
-          ],
-          "counting": "steps"
+          ]
         }
       ],
       "source": "ChessClue · M03 · Zeige",
@@ -6537,16 +7056,20 @@
         }
       ],
       "question": {
-        "de": "Kann der Springer trotz der Bauern nach f3 springen?"
+        "de": "Die Bauern stehen dicht an dicht. Kommt der Springer trotzdem nach f3?"
       },
       "answer": {
-        "de": "[solution|Ja.]"
+        "de": "[correct|Ja], er springt über die Bauern."
       },
       "explanation": {
-        "de": "Nur sein Landefeld muss frei von eigenen Figuren sein."
+        "de": "Auf f3 ist Platz. Die drei Bauern bleiben einfach stehen."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Beim Springer zählt, wo er landet. Schau dir das Zielfeld an."
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -6555,26 +7078,50 @@
           "orientation": "white",
           "coordinates": true,
           "rule": "Der Springer springt",
-          "marks": []
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "g1"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "f3"
+            }
+          ]
         }
       ],
       "back": [
         {
-          "fen": "8/8/8/8/8/8/5PPP/6N1 w - - 0 1",
+          "fen": "8/8/8/8/8/5N2/5PPP/8 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
           "rule": "Der Springer springt",
           "marks": [
             {
-              "from": "g1",
-              "to": "f3",
-              "shape": "bent",
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "g1"
+            },
+            {
+              "stage": 0,
               "role": "solution",
-              "stage": 0
+              "shape": "bent",
+              "to": "f3",
+              "from": "g1"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "correct",
+              "from": "f3"
             }
-          ],
-          "counting": "steps"
+          ]
         }
       ],
       "source": "ChessClue · M03 · Experiment",
@@ -6601,13 +7148,13 @@
         }
       ],
       "question": {
-        "de": "Finde die beiden Sprünge aus der Ecke a1."
+        "de": "Der Springer sitzt in der Ecke. Welche zwei Felder erreicht er?"
       },
       "answer": {
-        "de": "[solution|b3 und c2.]"
+        "de": "Er kann nach [correct|b3 oder c2] springen."
       },
       "explanation": {
-        "de": "Alle anderen Sprünge führen über den Rand."
+        "de": "Probier das L einmal nach oben und einmal nach rechts. Alle anderen Sprünge führen vom Brett."
       },
       "hints": [],
       "visible": 0,
@@ -6619,7 +7166,14 @@
           "orientation": "white",
           "coordinates": true,
           "rule": "Der Springer springt",
-          "marks": []
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "a1"
+            }
+          ]
         }
       ],
       "back": [
@@ -6631,33 +7185,38 @@
           "rule": "Der Springer springt",
           "marks": [
             {
-              "from": "a1",
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "a1"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "bent",
               "to": "b3",
-              "shape": "bent",
-              "role": "solution",
-              "stage": 0
+              "from": "a1"
             },
             {
-              "from": "a1",
+              "stage": 0,
+              "role": "solution",
+              "shape": "bent",
               "to": "c2",
-              "shape": "bent",
-              "role": "solution",
-              "stage": 0
+              "from": "a1"
             },
             {
-              "from": "b3",
+              "stage": 0,
               "shape": "square",
               "role": "correct",
-              "stage": 0
+              "from": "b3"
             },
             {
-              "from": "c2",
+              "stage": 0,
               "shape": "square",
               "role": "correct",
-              "stage": 0
+              "from": "c2"
             }
-          ],
-          "counting": "steps"
+          ]
         }
       ],
       "source": "ChessClue · M03 · Paar",
@@ -6684,16 +7243,20 @@
         }
       ],
       "question": {
-        "de": "Wo landet Weiß von e3 mit einem Schritt?"
+        "de": "Der weiße Bauer geht einen Schritt vor. Wo steht er jetzt?"
       },
       "answer": {
-        "de": "[solution|Auf e4.]"
+        "de": "Jetzt steht er auf [correct|e4]."
       },
       "explanation": {
-        "de": "Weiße Bauern laufen zu höheren Zahlen."
+        "de": "Er bleibt auf der e-Linie. Aus der 3 wird eine 4."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Weiß zieht im Bild nach oben. Bauern gehen gerade vorwärts."
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -6702,32 +7265,44 @@
           "orientation": "white",
           "coordinates": true,
           "rule": "Bauern laufen vorwärts",
-          "marks": []
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "e3"
+            }
+          ]
         }
       ],
       "back": [
         {
-          "fen": "8/8/8/8/8/4P3/8/8 w - - 0 1",
+          "fen": "8/8/8/8/4P3/8/8/8 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
           "rule": "Bauern laufen vorwärts",
           "marks": [
             {
-              "from": "e3",
-              "to": "e4",
-              "shape": "arrow",
-              "role": "solution",
-              "stage": 0
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "e3"
             },
             {
-              "from": "e4",
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "to": "e4",
+              "from": "e3"
+            },
+            {
+              "stage": 0,
               "shape": "square",
               "role": "correct",
-              "stage": 0
+              "from": "e4"
             }
-          ],
-          "counting": "steps"
+          ]
         }
       ],
       "source": "ChessClue · M03 · Zeige",
@@ -6754,50 +7329,66 @@
         }
       ],
       "question": {
-        "de": "Wohin geht der schwarze Bauer von c6 mit einem Schritt?"
+        "de": "Der schwarze Bauer zieht von c6 ein Feld vor. Wo landet er?"
       },
       "answer": {
-        "de": "[solution|Nach c5.]"
+        "de": "Er zieht nach [correct|c5]."
       },
       "explanation": {
-        "de": "Schwarz läuft zu kleineren Zahlen."
+        "de": "Bei Schwarz wird die Zahl kleiner. Aus der 6 wird eine 5."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Für Schwarz geht es im Bild nach unten."
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
-          "fen": "8/8/2p5/8/8/8/8/8 w - - 0 1",
-          "kind": "teaching",
-          "orientation": "white",
-          "coordinates": true,
-          "rule": "Bauern laufen vorwärts",
-          "marks": []
-        }
-      ],
-      "back": [
-        {
-          "fen": "8/8/2p5/8/8/8/8/8 w - - 0 1",
+          "fen": "8/8/2p5/8/8/8/8/8 b - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
           "rule": "Bauern laufen vorwärts",
           "marks": [
             {
-              "from": "c6",
-              "to": "c5",
-              "shape": "arrow",
-              "role": "solution",
-              "stage": 0
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "c6"
+            }
+          ]
+        }
+      ],
+      "back": [
+        {
+          "fen": "8/8/8/2p5/8/8/8/8 b - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Bauern laufen vorwärts",
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "c6"
             },
             {
-              "from": "c5",
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "to": "c5",
+              "from": "c6"
+            },
+            {
+              "stage": 0,
               "shape": "square",
               "role": "correct",
-              "stage": 0
+              "from": "c5"
             }
-          ],
-          "counting": "steps"
+          ]
         }
       ],
       "source": "ChessClue · M03 · Zeige",
@@ -6824,16 +7415,20 @@
         }
       ],
       "question": {
-        "de": "Kann der weiße Bauer von b4 wieder nach b3 zurück?"
+        "de": "Darf der weiße Bauer von b4 zurück nach b3?"
       },
       "answer": {
-        "de": "[solution|Nein.]"
+        "de": "[correct|Nein], Bauern ziehen nie rückwärts."
       },
       "explanation": {
-        "de": "Bauern gehen nie rückwärts."
+        "de": "Von b4 aus geht es für Weiß nach b5."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Such die Richtung, in der die Zahlen für Weiß größer werden."
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -6844,27 +7439,52 @@
           "rule": "Bauern laufen vorwärts",
           "marks": [
             {
-              "from": "b3",
-              "shape": "circle",
+              "stage": 0,
+              "shape": "square",
               "role": "focus",
-              "stage": 0
+              "from": "b4"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "b3"
             }
           ]
         }
       ],
       "back": [
         {
-          "fen": "8/8/8/8/1P6/8/8/8 w - - 0 1",
+          "fen": "8/8/8/1P6/8/8/8/8 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
           "rule": "Bauern laufen vorwärts",
           "marks": [
             {
-              "from": "b3",
-              "shape": "circle",
+              "stage": 0,
+              "shape": "square",
               "role": "focus",
-              "stage": 0
+              "from": "b4"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "to": "b5",
+              "from": "b4"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "correct",
+              "from": "b5"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "incorrect",
+              "from": "b3"
             }
           ]
         }
@@ -6893,13 +7513,13 @@
         }
       ],
       "question": {
-        "de": "Schiebe einen weißen Bauern von g4 zwei einzelne Züge weiter."
+        "de": "Lass den Bauern zweimal je ein Feld vorgehen. Wo steht er nach dem zweiten Zug?"
       },
       "answer": {
-        "de": "[solution|Erst g5, dann g6.]"
+        "de": "Am Ende steht er auf [correct|g6]."
       },
       "explanation": {
-        "de": "Das sind zwei weiße Züge im Übungsweg."
+        "de": "Im ersten Zug geht er nach g5, im zweiten nach g6."
       },
       "hints": [],
       "visible": 0,
@@ -6911,39 +7531,51 @@
           "orientation": "white",
           "coordinates": true,
           "rule": "Bauern laufen vorwärts",
-          "marks": []
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "g4"
+            }
+          ]
         }
       ],
       "back": [
         {
-          "fen": "8/8/8/8/6P1/8/8/8 w - - 0 1",
+          "fen": "8/8/6P1/8/8/8/8/8 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
           "rule": "Bauern laufen vorwärts",
           "marks": [
             {
-              "from": "g4",
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "g4"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
               "to": "g5",
-              "shape": "arrow",
-              "role": "solution",
-              "stage": 0
+              "from": "g4"
             },
             {
-              "from": "g5",
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
               "to": "g6",
-              "shape": "arrow",
-              "role": "solution",
-              "stage": 0
+              "from": "g5"
             },
             {
-              "from": "g6",
+              "stage": 0,
               "shape": "square",
               "role": "correct",
-              "stage": 0
+              "from": "g6"
             }
-          ],
-          "counting": "steps"
+          ]
         }
       ],
       "source": "ChessClue · M03 · Spur",
@@ -7006,16 +7638,20 @@
         }
       ],
       "question": {
-        "de": "Welche beiden Ziele hat der weiße Bauer beim ersten Zug?"
+        "de": "Der Bauer auf d2 zieht zum ersten Mal. Welche zwei Ziele hat er?"
       },
       "answer": {
-        "de": "[solution|d3 oder d4.]"
+        "de": "Er darf nach [correct|d3 oder d4] ziehen."
       },
       "explanation": {
-        "de": "Beide Wege sind frei."
+        "de": "Er darf ein Feld gehen oder beide freien Felder auf einmal. Das nennt man Doppelschritt."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Vom Startfeld darf ein Bauer auch zwei Felder vor, wenn der Weg frei ist."
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -7024,7 +7660,14 @@
           "orientation": "white",
           "coordinates": true,
           "rule": "Der erste Doppelschritt",
-          "marks": []
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "d2"
+            }
+          ]
         }
       ],
       "back": [
@@ -7036,16 +7679,22 @@
           "rule": "Der erste Doppelschritt",
           "marks": [
             {
-              "from": "d3",
+              "stage": 0,
               "shape": "square",
-              "role": "correct",
-              "stage": 0
+              "role": "focus",
+              "from": "d2"
             },
             {
-              "from": "d4",
+              "stage": 0,
               "shape": "square",
               "role": "correct",
-              "stage": 0
+              "from": "d3"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "correct",
+              "from": "d4"
             }
           ]
         }
@@ -7074,16 +7723,20 @@
         }
       ],
       "question": {
-        "de": "Darf der weiße Bauer über den Springer nach e4 ziehen?"
+        "de": "Darf der Bauer beim Doppelschritt über den Springer nach e4 hüpfen?"
       },
       "answer": {
-        "de": "[solution|Nein.]"
+        "de": "[correct|Nein], der Springer steht im Weg."
       },
       "explanation": {
-        "de": "Auch das Feld e3 muss frei sein."
+        "de": "Der Bauer bleibt auf e2. Er darf den Springer auf e3 nicht überspringen."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Prüf beide Felder vor dem Bauern. Sind sie frei?"
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -7094,10 +7747,16 @@
           "rule": "Der erste Doppelschritt",
           "marks": [
             {
-              "from": "e4",
-              "shape": "circle",
+              "stage": 0,
+              "shape": "square",
               "role": "focus",
-              "stage": 0
+              "from": "e2"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "e4"
             }
           ]
         }
@@ -7111,10 +7770,16 @@
           "rule": "Der erste Doppelschritt",
           "marks": [
             {
-              "from": "e4",
-              "shape": "circle",
+              "stage": 0,
+              "shape": "square",
               "role": "focus",
-              "stage": 0
+              "from": "e2"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "incorrect",
+              "from": "e3"
             }
           ]
         }
@@ -7143,13 +7808,13 @@
         }
       ],
       "question": {
-        "de": "Was bleibt möglich, wenn nur das zweite Feld besetzt ist?"
+        "de": "Der schwarze Springer steht auf f4. Wie weit darf der weiße Bauer vor?"
       },
       "answer": {
-        "de": "[solution|Ein Schritt nach f3.]"
+        "de": "Er kommt bis [correct|f3]."
       },
       "explanation": {
-        "de": "Auf f4 steht schon eine Figur."
+        "de": "Ein Schritt ist möglich. Für zwei Schritte müsste auch f4 frei sein."
       },
       "hints": [],
       "visible": 0,
@@ -7161,22 +7826,42 @@
           "orientation": "white",
           "coordinates": true,
           "rule": "Der erste Doppelschritt",
-          "marks": []
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "f2"
+            }
+          ]
         }
       ],
       "back": [
         {
-          "fen": "8/8/8/8/5n2/8/5P2/8 w - - 0 1",
+          "fen": "8/8/8/8/5n2/5P2/8/8 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
           "rule": "Der erste Doppelschritt",
           "marks": [
             {
-              "from": "f3",
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "f2"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "to": "f3",
+              "from": "f2"
+            },
+            {
+              "stage": 0,
               "shape": "square",
               "role": "correct",
-              "stage": 0
+              "from": "f3"
             }
           ]
         }
@@ -7205,50 +7890,66 @@
         }
       ],
       "question": {
-        "de": "Führe den ersten Doppelschritt für Schwarz von h7 aus."
+        "de": "Schwarz macht einen Doppelschritt. Wo landet der Bauer von h7?"
       },
       "answer": {
-        "de": "[solution|Der Bauer landet auf h5 und passiert das freie Feld h6.]"
+        "de": "Er landet auf [correct|h5]."
       },
       "explanation": {
-        "de": "Nur vom Startfeld darf er zwei Felder auf einmal ziehen."
+        "de": "Er zieht über h6 nach h5. Beide Felder sind frei."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Schwarze Bauern starten auf der siebten Reihe und ziehen nach unten."
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
-          "fen": "8/7p/8/8/8/8/8/8 w - - 0 1",
-          "kind": "teaching",
-          "orientation": "white",
-          "coordinates": true,
-          "rule": "Der erste Doppelschritt",
-          "marks": []
-        }
-      ],
-      "back": [
-        {
-          "fen": "8/7p/8/8/8/8/8/8 w - - 0 1",
+          "fen": "8/7p/8/8/8/8/8/8 b - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
           "rule": "Der erste Doppelschritt",
           "marks": [
             {
-              "from": "h7",
-              "to": "h5",
-              "shape": "arrow",
-              "role": "solution",
-              "stage": 0
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "h7"
+            }
+          ]
+        }
+      ],
+      "back": [
+        {
+          "fen": "8/8/8/7p/8/8/8/8 b - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Der erste Doppelschritt",
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "h7"
             },
             {
-              "from": "h5",
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "to": "h5",
+              "from": "h7"
+            },
+            {
+              "stage": 0,
               "shape": "square",
               "role": "correct",
-              "stage": 0
+              "from": "h5"
             }
-          ],
-          "counting": "steps"
+          ]
         }
       ],
       "source": "ChessClue · M03 · Mach vor",
@@ -7275,16 +7976,20 @@
         }
       ],
       "question": {
-        "de": "Welche Figur kann der weiße Bauer schlagen?"
+        "de": "Kann der weiße Bauer den Springer schlagen oder den Turm?"
       },
       "answer": {
-        "de": "[solution|Den Springer auf d5.]"
+        "de": "Er schlägt den [correct|Springer auf d5]."
       },
       "explanation": {
-        "de": "Weiß schlägt ein Feld schräg vorwärts."
+        "de": "Nimm den Springer vom Brett und stell den Bauern auf seinen Platz."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Ein Bauer schlägt ein Feld schräg nach vorn. Weiß schaut nach oben."
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -7293,32 +7998,56 @@
           "orientation": "white",
           "coordinates": true,
           "rule": "Schlagen mit Bauern",
-          "marks": []
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "e4"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "candidate",
+              "from": "d5"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "candidate",
+              "from": "e5"
+            }
+          ]
         }
       ],
       "back": [
         {
-          "fen": "8/8/8/3nr3/4P3/8/8/8 w - - 0 1",
+          "fen": "8/8/8/3Pr3/8/8/8/8 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
           "rule": "Schlagen mit Bauern",
           "marks": [
             {
-              "from": "e4",
-              "to": "d5",
-              "shape": "arrow",
-              "role": "solution",
-              "stage": 0
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "e4"
             },
             {
-              "from": "d5",
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "to": "d5",
+              "from": "e4"
+            },
+            {
+              "stage": 0,
               "shape": "square",
               "role": "correct",
-              "stage": 0
+              "from": "d5"
             }
-          ],
-          "counting": "steps"
+          ]
         }
       ],
       "source": "ChessClue · M03 · Zeige",
@@ -7345,46 +8074,77 @@
         }
       ],
       "question": {
-        "de": "Zeige beide Schlagfelder des schwarzen Bauern."
+        "de": "Der schwarze Bauer hat die Wahl. Auf welchen Feldern kann er schlagen?"
       },
       "answer": {
-        "de": "[solution|c4 und e4.]"
+        "de": "Er kann auf [correct|c4 oder e4] schlagen."
       },
       "explanation": {
-        "de": "Für Schwarz geht es schräg nach unten."
+        "de": "Links steht der Läufer, rechts der Springer. Beide stehen schräg vor dem Bauern."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Schau von d5 aus schräg nach links unten und nach rechts unten."
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
-          "fen": "8/8/8/3p4/2B1N3/8/8/8 w - - 0 1",
-          "kind": "teaching",
-          "orientation": "white",
-          "coordinates": true,
-          "rule": "Schlagen mit Bauern",
-          "marks": []
-        }
-      ],
-      "back": [
-        {
-          "fen": "8/8/8/3p4/2B1N3/8/8/8 w - - 0 1",
+          "fen": "8/8/8/3p4/2B1N3/8/8/8 b - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
           "rule": "Schlagen mit Bauern",
           "marks": [
             {
-              "from": "c4",
+              "stage": 0,
               "shape": "square",
-              "role": "correct",
-              "stage": 0
+              "role": "focus",
+              "from": "d5"
+            }
+          ]
+        }
+      ],
+      "back": [
+        {
+          "fen": "8/8/8/3p4/2B1N3/8/8/8 b - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Schlagen mit Bauern",
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "d5"
             },
             {
-              "from": "e4",
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "to": "c4",
+              "from": "d5"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "to": "e4",
+              "from": "d5"
+            },
+            {
+              "stage": 0,
               "shape": "square",
               "role": "correct",
-              "stage": 0
+              "from": "c4"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "correct",
+              "from": "e4"
             }
           ]
         }
@@ -7413,13 +8173,13 @@
         }
       ],
       "question": {
-        "de": "Kann der weiße Bauer den Turm vor seiner Nase schlagen?"
+        "de": "Ein Turm steht dem weißen Bauern vor der Nase. Kann der Bauer ihn schlagen?"
       },
       "answer": {
-        "de": "[solution|Nein.]"
+        "de": "[correct|Nein], der Turm blockiert ihn."
       },
       "explanation": {
-        "de": "Er schlägt nicht geradeaus und ist hier blockiert."
+        "de": "Der Turm steht direkt vor dem Bauern. Bauern schlagen nur schräg nach vorn."
       },
       "hints": [],
       "visible": 0,
@@ -7431,7 +8191,14 @@
           "orientation": "white",
           "coordinates": true,
           "rule": "Schlagen mit Bauern",
-          "marks": []
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "c5"
+            }
+          ]
         }
       ],
       "back": [
@@ -7441,7 +8208,20 @@
           "orientation": "white",
           "coordinates": true,
           "rule": "Schlagen mit Bauern",
-          "marks": []
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "c5"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "incorrect",
+              "from": "c6"
+            }
+          ]
         }
       ],
       "source": "ChessClue · M03 · Fehlerjagd",
@@ -7468,16 +8248,20 @@
         }
       ],
       "question": {
-        "de": "Zeige ein Zugfeld und ein Schlagfeld für Weiß."
+        "de": "Wohin kann der Bauer ziehen, ohne zu schlagen? Wo kann er schlagen?"
       },
       "answer": {
-        "de": "[solution|Ziehen nach b4, schlagen auf c4.]"
+        "de": "Er hat die Wahl zwischen [correct|b4 und c4]."
       },
       "explanation": {
-        "de": "Auf a4 steht kein Gegner."
+        "de": "Auf b4 zieht er, ohne zu schlagen. Auf c4 schlägt er den Springer."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Schau zuerst geradeaus. Such dann schräg vor dem Bauern eine schwarze Figur."
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -7486,7 +8270,14 @@
           "orientation": "white",
           "coordinates": true,
           "rule": "Schlagen mit Bauern",
-          "marks": []
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "b3"
+            }
+          ]
         }
       ],
       "back": [
@@ -7498,16 +8289,36 @@
           "rule": "Schlagen mit Bauern",
           "marks": [
             {
-              "from": "b4",
+              "stage": 0,
               "shape": "square",
-              "role": "correct",
-              "stage": 0
+              "role": "focus",
+              "from": "b3"
             },
             {
-              "from": "c4",
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "to": "b4",
+              "from": "b3"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "to": "c4",
+              "from": "b3"
+            },
+            {
+              "stage": 0,
               "shape": "square",
               "role": "correct",
-              "stage": 0
+              "from": "b4"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "correct",
+              "from": "c4"
             }
           ]
         }
@@ -7536,16 +8347,20 @@
         }
       ],
       "question": {
-        "de": "Wie weit kommt der Turm nach oben vor dem eigenen Bauern?"
+        "de": "Wie weit kann der weiße Turm nach oben ziehen?"
       },
       "answer": {
-        "de": "[solution|Bis a4.]"
+        "de": "Er kommt bis [correct|a4]."
       },
       "explanation": {
-        "de": "Der eigene Bauer auf a5 blockiert die Linie."
+        "de": "Auf a5 steht sein eigener Bauer. Der Turm muss spätestens davor anhalten."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Der Turm kann nicht über andere Figuren springen."
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -7554,22 +8369,42 @@
           "orientation": "white",
           "coordinates": true,
           "rule": "Frei, besetzt oder blockiert",
-          "marks": []
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "a1"
+            }
+          ]
         }
       ],
       "back": [
         {
-          "fen": "8/8/8/P7/8/8/8/R7 w - - 0 1",
+          "fen": "8/8/8/P7/R7/8/8/8 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
           "rule": "Frei, besetzt oder blockiert",
           "marks": [
             {
-              "from": "a4",
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "a1"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "to": "a4",
+              "from": "a1"
+            },
+            {
+              "stage": 0,
               "shape": "square",
               "role": "correct",
-              "stage": 0
+              "from": "a4"
             }
           ]
         }
@@ -7598,16 +8433,20 @@
         }
       ],
       "question": {
-        "de": "Wo endet der Weg, wenn der Turm den ersten Gegner schlägt?"
+        "de": "Kann der Turm die Dame hinter dem schwarzen Bauern schlagen?"
       },
       "answer": {
-        "de": "[solution|Auf a5.]"
+        "de": "Nein, er kommt nur bis [correct|a5]."
       },
       "explanation": {
-        "de": "Der Turm nimmt dessen Platz ein und kommt nicht bis a7."
+        "de": "Der Turm schlägt den Bauern und bleibt auf a5 stehen. Die Dame ist noch auf a7."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Beim Schlagen nimmt der Turm den Platz der geschlagenen Figur ein."
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -7616,32 +8455,44 @@
           "orientation": "white",
           "coordinates": true,
           "rule": "Frei, besetzt oder blockiert",
-          "marks": []
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "a1"
+            }
+          ]
         }
       ],
       "back": [
         {
-          "fen": "8/q7/8/p7/8/8/8/R7 w - - 0 1",
+          "fen": "8/q7/8/R7/8/8/8/8 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
           "rule": "Frei, besetzt oder blockiert",
           "marks": [
             {
-              "from": "a1",
-              "to": "a5",
-              "shape": "arrow",
-              "role": "solution",
-              "stage": 0
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "a1"
             },
             {
-              "from": "a5",
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "to": "a5",
+              "from": "a1"
+            },
+            {
+              "stage": 0,
               "shape": "square",
               "role": "correct",
-              "stage": 0
+              "from": "a5"
             }
-          ],
-          "counting": "steps"
+          ]
         }
       ],
       "source": "ChessClue · M03 · Spur",
@@ -7668,16 +8519,20 @@
         }
       ],
       "question": {
-        "de": "Darf der Läufer den eigenen Springer vom Brett nehmen?"
+        "de": "Darf der weiße Läufer den weißen Springer auf d2 schlagen?"
       },
       "answer": {
-        "de": "[solution|Nein.]"
+        "de": "[correct|Nein], beide gehören zu Weiß."
       },
       "explanation": {
-        "de": "Eigene Figuren kannst du weder schlagen noch mit dem Läufer überspringen."
+        "de": "Der eigene Springer versperrt dem Läufer den Weg."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Schau auf die Farben. Du kannst nur Figuren der anderen Seite schlagen."
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -7686,7 +8541,14 @@
           "orientation": "white",
           "coordinates": true,
           "rule": "Frei, besetzt oder blockiert",
-          "marks": []
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "c1"
+            }
+          ]
         }
       ],
       "back": [
@@ -7696,7 +8558,20 @@
           "orientation": "white",
           "coordinates": true,
           "rule": "Frei, besetzt oder blockiert",
-          "marks": []
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "c1"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "incorrect",
+              "from": "d2"
+            }
+          ]
         }
       ],
       "source": "ChessClue · M03 · Fehlerjagd",
@@ -7723,16 +8598,20 @@
         }
       ],
       "question": {
-        "de": "Setzt eine Figur zwischen Dame d1 und d6. Welche Felder passen?"
+        "de": "Wo kannst du der Dame mit einem Bauern den Weg nach d6 versperren?"
       },
       "answer": {
-        "de": "[solution|d2, d3, d4 oder d5.]"
+        "de": "Das geht auf [correct|d2, d3, d4 oder d5]."
       },
       "explanation": {
-        "de": "Ein einziges Hindernis reicht."
+        "de": "Auf jedem dieser Felder versperrt der Bauer den Weg."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Such die Felder zwischen der Dame und dem Ziel. Zähl d6 nicht mit."
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -7743,10 +8622,16 @@
           "rule": "Frei, besetzt oder blockiert",
           "marks": [
             {
-              "from": "d6",
-              "shape": "circle",
+              "stage": 0,
+              "shape": "square",
               "role": "focus",
-              "stage": 0
+              "from": "d1"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "d6"
             }
           ]
         }
@@ -7760,34 +8645,34 @@
           "rule": "Frei, besetzt oder blockiert",
           "marks": [
             {
-              "from": "d6",
-              "shape": "circle",
+              "stage": 0,
+              "shape": "square",
               "role": "focus",
-              "stage": 0
+              "from": "d1"
             },
             {
-              "from": "d2",
+              "stage": 0,
               "shape": "square",
               "role": "correct",
-              "stage": 0
+              "from": "d2"
             },
             {
-              "from": "d3",
+              "stage": 0,
               "shape": "square",
               "role": "correct",
-              "stage": 0
+              "from": "d3"
             },
             {
-              "from": "d4",
+              "stage": 0,
               "shape": "square",
               "role": "correct",
-              "stage": 0
+              "from": "d4"
             },
             {
-              "from": "d5",
+              "stage": 0,
               "shape": "square",
               "role": "correct",
-              "stage": 0
+              "from": "d5"
             }
           ]
         }
@@ -7801,7 +8686,7 @@
     },
     {
       "id": "M03-mini-037",
-      "kind": "knowledge",
+      "kind": "choice",
       "module": "M03",
       "objective": "Figurenwerte als Faustregel",
       "prerequisites": "",
@@ -7816,29 +8701,78 @@
         }
       ],
       "question": {
-        "de": "Ordne Bauer, Turm und Dame vom kleinsten zum größten Tauschwert."
+        "de": "Welche dieser Figuren ist beim Tauschen meist am wertvollsten?"
       },
       "answer": {
-        "de": "[solution|Bauer etwa 1, Turm 5, Dame 9.]"
+        "de": "B · Meist ist es die [correct|Dame]."
       },
       "explanation": {
-        "de": "Diese Werte helfen beim Vergleichen."
+        "de": "Wir vergleichen den Wert der Figuren in Bauern. Das sind keine Spielpunkte."
       },
-      "hints": [],
-      "visible": 0,
-      "options": [],
+      "hints": [
+        {
+          "de": "Vergleiche die Zugwege. Wer kann wie ein Turm und wie ein Läufer ziehen?"
+        }
+      ],
+      "visible": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": {
+            "de": "Der Turm"
+          },
+          "correct": false
+        },
+        {
+          "id": "B",
+          "text": {
+            "de": "Die Dame"
+          },
+          "correct": true
+        },
+        {
+          "id": "C",
+          "text": {
+            "de": "Der Bauer"
+          },
+          "correct": false
+        }
+      ],
       "front": [],
       "back": [],
-      "source": "https://handbook.fide.com/chapter/E012023",
+      "source": "https://www.chess.com/terms/chess-piece-value",
       "asOf": "",
       "move": "",
       "checks": [],
       "approved": false,
-      "mapped": true
+      "mapped": true,
+      "solutionVisual": {
+        "type": "pieces",
+        "items": [
+          {
+            "piece": "P",
+            "caption": {
+              "de": "Bauer = 1"
+            }
+          },
+          {
+            "piece": "R",
+            "caption": {
+              "de": "Turm ≈ 5 Bauern"
+            }
+          },
+          {
+            "piece": "Q",
+            "caption": {
+              "de": "Dame ≈ 9 Bauern"
+            }
+          }
+        ]
+      }
     },
     {
       "id": "M03-mini-038",
-      "kind": "knowledge",
+      "kind": "choice",
       "module": "M03",
       "objective": "Figurenwerte als Faustregel",
       "prerequisites": "",
@@ -7853,29 +8787,72 @@
         }
       ],
       "question": {
-        "de": "Welche beiden Leichtfiguren sind meist ähnlich viel wert?"
+        "de": "Welche beiden Figuren sind beim Tauschen ungefähr gleich viel wert?"
       },
       "answer": {
-        "de": "[solution|Läufer und Springer.]"
+        "de": "A · Das sind [correct|Läufer und Springer]."
       },
       "explanation": {
-        "de": "Beide zählen grob drei Bauern."
+        "de": "Beide nennt man Leichtfiguren. Jede ist ungefähr drei Bauern wert."
       },
-      "hints": [],
-      "visible": 0,
-      "options": [],
+      "hints": [
+        {
+          "de": "Schau beim Aufbau zwischen den Turm auf a1 und die Dame auf d1."
+        }
+      ],
+      "visible": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": {
+            "de": "Läufer und Springer"
+          },
+          "correct": true
+        },
+        {
+          "id": "B",
+          "text": {
+            "de": "Turm und Läufer"
+          },
+          "correct": false
+        },
+        {
+          "id": "C",
+          "text": {
+            "de": "Springer und Dame"
+          },
+          "correct": false
+        }
+      ],
       "front": [],
       "back": [],
-      "source": "https://handbook.fide.com/chapter/E012023",
+      "source": "https://www.chess.com/terms/chess-piece-value",
       "asOf": "",
       "move": "",
       "checks": [],
       "approved": false,
-      "mapped": true
+      "mapped": true,
+      "solutionVisual": {
+        "type": "pieces",
+        "items": [
+          {
+            "piece": "B",
+            "caption": {
+              "de": "Läufer ≈ 3 Bauern"
+            }
+          },
+          {
+            "piece": "N",
+            "caption": {
+              "de": "Springer ≈ 3 Bauern"
+            }
+          }
+        ]
+      }
     },
     {
       "id": "M03-mini-039",
-      "kind": "knowledge",
+      "kind": "choice",
       "module": "M03",
       "objective": "Figurenwerte als Faustregel",
       "prerequisites": "",
@@ -7890,29 +8867,72 @@
         }
       ],
       "question": {
-        "de": "Dein Turm geht verloren, du bekommst eine Dame. Wie viel gewinnst du grob?"
+        "de": "Du gibst einen Turm für eine Dame her. Wie viel gewinnst du ungefähr?"
       },
       "answer": {
-        "de": "[solution|Vier Bauerneinheiten.]"
+        "de": "C · Du gewinnst etwa so viel wie [correct|vier Bauern]."
       },
       "explanation": {
-        "de": "Neun minus fünf ergibt vier. Die Stellung zählt trotzdem."
+        "de": "Neun minus fünf ergibt vier. Schau vor dem Tausch auch auf die Stellung."
       },
-      "hints": [],
-      "visible": 0,
-      "options": [],
+      "hints": [
+        {
+          "de": "Die Dame zählt etwa neun Bauern, der Turm fünf."
+        }
+      ],
+      "visible": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": {
+            "de": "Einen Bauern"
+          },
+          "correct": false
+        },
+        {
+          "id": "B",
+          "text": {
+            "de": "Drei Bauern"
+          },
+          "correct": false
+        },
+        {
+          "id": "C",
+          "text": {
+            "de": "Vier Bauern"
+          },
+          "correct": true
+        }
+      ],
       "front": [],
       "back": [],
-      "source": "https://handbook.fide.com/chapter/E012023",
+      "source": "https://www.chess.com/terms/chess-piece-value",
       "asOf": "",
       "move": "",
       "checks": [],
       "approved": false,
-      "mapped": true
+      "mapped": true,
+      "solutionVisual": {
+        "type": "pieces",
+        "items": [
+          {
+            "piece": "Q",
+            "caption": {
+              "de": "Dame ≈ 9 Bauern"
+            }
+          },
+          {
+            "piece": "R",
+            "caption": {
+              "de": "Turm ≈ 5 Bauern"
+            }
+          }
+        ]
+      }
     },
     {
       "id": "M03-mini-040",
-      "kind": "knowledge",
+      "kind": "choice",
       "module": "M03",
       "objective": "Figurenwerte als Faustregel",
       "prerequisites": "",
@@ -7927,17 +8947,43 @@
         }
       ],
       "question": {
-        "de": "Kannst du den König für zwei Damen tauschen?"
+        "de": "Jemand bietet dir zwei Damen für deinen König. Darfst du tauschen?"
       },
       "answer": {
-        "de": "[solution|Nein.]"
+        "de": "A · [correct|Nein], der König bleibt auf dem Brett."
       },
       "explanation": {
-        "de": "Der König wird nie getauscht oder geschlagen. Bei Matt endet die Partie."
+        "de": "Er wird nie geschlagen. Ist er schachmatt, endet die Partie."
       },
-      "hints": [],
-      "visible": 0,
-      "options": [],
+      "hints": [
+        {
+          "de": "Der König hat eine Sonderrolle. Du musst ihn immer schützen."
+        }
+      ],
+      "visible": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": {
+            "de": "Nein, niemals"
+          },
+          "correct": true
+        },
+        {
+          "id": "B",
+          "text": {
+            "de": "Ja, bei zwei Damen"
+          },
+          "correct": false
+        },
+        {
+          "id": "C",
+          "text": {
+            "de": "Ja, im Endspiel"
+          },
+          "correct": false
+        }
+      ],
       "front": [],
       "back": [],
       "source": "https://handbook.fide.com/chapter/E012023",
@@ -7945,7 +8991,24 @@
       "move": "",
       "checks": [],
       "approved": false,
-      "mapped": true
+      "mapped": true,
+      "solutionVisual": {
+        "type": "pieces",
+        "items": [
+          {
+            "piece": "K",
+            "caption": {
+              "de": "König von Weiß"
+            }
+          },
+          {
+            "piece": "k",
+            "caption": {
+              "de": "König von Schwarz"
+            }
+          }
+        ]
+      }
     },
     {
       "id": "M03-mini-041",
@@ -7964,13 +9027,13 @@
         }
       ],
       "question": {
-        "de": "Wer springt über eine Bauernmauer?"
+        "de": "Wer kann über eine ganze Reihe Bauern springen?"
       },
       "answer": {
-        "de": "[solution|B · Der Springer]"
+        "de": "B · Das kann der [correct|Springer]."
       },
       "explanation": {
-        "de": "Der Springer. Er braucht nur ein passendes Ziel."
+        "de": "Er springt von g1 über die Bauern nach f3. Die Bauern bleiben stehen."
       },
       "hints": [],
       "visible": 0,
@@ -7978,7 +9041,7 @@
         {
           "id": "A",
           "text": {
-            "de": "Der Turm mit Trampolin"
+            "de": "Der Läufer"
           },
           "correct": false
         },
@@ -7992,13 +9055,42 @@
         {
           "id": "C",
           "text": {
-            "de": "Der fliegende Teppich"
+            "de": "Die Dame"
           },
           "correct": false
         }
       ],
       "front": [],
-      "back": [],
+      "back": [
+        {
+          "fen": "8/8/8/8/8/5N2/PPPPPPPP/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Spaß und Wissen",
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "g1"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "bent",
+              "to": "f3",
+              "from": "g1"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "correct",
+              "from": "f3"
+            }
+          ]
+        }
+      ],
       "source": "ChessClue · M03 · Quiz",
       "asOf": "",
       "move": "",
@@ -8023,13 +9115,13 @@
         }
       ],
       "question": {
-        "de": "Was macht ein Bauer vor einem besetzten Feld?"
+        "de": "Ein Turm blockiert deinen weißen Bauern auf d3. Beide Felder schräg vor ihm sind frei. Kann er ziehen?"
       },
       "answer": {
-        "de": "[solution|C · Er wartet]"
+        "de": "C · Er kann [correct|nicht ziehen]."
       },
       "explanation": {
-        "de": "Er bleibt stehen, falls kein Schlagzug möglich ist."
+        "de": "Geradeaus ist der Weg versperrt. Schräg steht keine Figur, die er schlagen kann."
       },
       "hints": [],
       "visible": 0,
@@ -8037,27 +9129,49 @@
         {
           "id": "A",
           "text": {
-            "de": "Er hupt"
+            "de": "Ja, zur Seite"
           },
           "correct": false
         },
         {
           "id": "B",
           "text": {
-            "de": "Er gräbt einen Tunnel"
+            "de": "Ja, über den Turm"
           },
           "correct": false
         },
         {
           "id": "C",
           "text": {
-            "de": "Er wartet"
+            "de": "Nein, er sitzt fest"
           },
           "correct": true
         }
       ],
       "front": [],
-      "back": [],
+      "back": [
+        {
+          "fen": "8/8/8/8/3r4/3P4/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Spaß und Wissen",
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "d3"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "incorrect",
+              "from": "d4"
+            }
+          ]
+        }
+      ],
       "source": "ChessClue · M03 · Quiz",
       "asOf": "",
       "move": "",
@@ -8067,7 +9181,7 @@
     },
     {
       "id": "M03-mini-043",
-      "kind": "knowledge",
+      "kind": "choice",
       "module": "M03",
       "objective": "Spaß und Wissen",
       "prerequisites": "",
@@ -8082,29 +9196,66 @@
         }
       ],
       "question": {
-        "de": "Wie heißt der Läufer im englischen Schach?"
+        "de": "Welche Figur heißt auf Englisch „bishop“?"
       },
       "answer": {
-        "de": "[solution|Auf Englisch heißt die Figur „Bishop“.]"
+        "de": "A · Das ist der [correct|Läufer]."
       },
       "explanation": {
-        "de": "Das englische Wort bedeutet Bischof."
+        "de": "Das englische Wort „bishop“ heißt Bischof. Der Schlitz oben erinnert an eine Bischofsmütze."
       },
-      "hints": [],
-      "visible": 0,
-      "options": [],
+      "hints": [
+        {
+          "de": "Denk an die Figur mit dem Schlitz in der Mütze."
+        }
+      ],
+      "visible": 1,
+      "options": [
+        {
+          "id": "A",
+          "text": {
+            "de": "Der Läufer"
+          },
+          "correct": true
+        },
+        {
+          "id": "B",
+          "text": {
+            "de": "Der König"
+          },
+          "correct": false
+        },
+        {
+          "id": "C",
+          "text": {
+            "de": "Der Turm"
+          },
+          "correct": false
+        }
+      ],
       "front": [],
       "back": [],
-      "source": "https://handbook.fide.com/chapter/E012023",
+      "source": "https://www.chess.com/terms/chess-bishop",
       "asOf": "",
       "move": "",
       "checks": [],
       "approved": false,
-      "mapped": true
+      "mapped": true,
+      "solutionVisual": {
+        "type": "pieces",
+        "items": [
+          {
+            "piece": "B",
+            "caption": {
+              "de": "Läufer"
+            }
+          }
+        ]
+      }
     },
     {
       "id": "M03-mini-044",
-      "kind": "knowledge",
+      "kind": "choice",
       "module": "M03",
       "objective": "Spaß und Wissen",
       "prerequisites": "",
@@ -8119,19 +9270,76 @@
         }
       ],
       "question": {
-        "de": "Darf eine Dame auf ihrem Weg Figuren überspringen?"
+        "de": "Deine Dame will an einem eigenen Bauern vorbei. Darf sie über ihn springen?"
       },
       "answer": {
-        "de": "[solution|Nein.]"
+        "de": "B · [correct|Nein], der Bauer steht im Weg."
       },
       "explanation": {
-        "de": "Auch Turm und Läufer müssen einen freien Weg haben."
+        "de": "Auf dem Bild kommt die Dame höchstens bis d3. Auf d4 steht ihr Bauer."
       },
       "hints": [],
       "visible": 0,
-      "options": [],
+      "options": [
+        {
+          "id": "A",
+          "text": {
+            "de": "Ja, auf einer Linie"
+          },
+          "correct": false
+        },
+        {
+          "id": "B",
+          "text": {
+            "de": "Nein, nie"
+          },
+          "correct": true
+        },
+        {
+          "id": "C",
+          "text": {
+            "de": "Ja, auf einer Diagonale"
+          },
+          "correct": false
+        }
+      ],
       "front": [],
-      "back": [],
+      "back": [
+        {
+          "fen": "8/8/8/8/3P4/3Q4/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Spaß und Wissen",
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "d1"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "to": "d3",
+              "from": "d1"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "correct",
+              "from": "d3"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "incorrect",
+              "from": "d4"
+            }
+          ]
+        }
+      ],
       "source": "https://handbook.fide.com/chapter/E012023",
       "asOf": "",
       "move": "",
@@ -8156,13 +9364,13 @@
         }
       ],
       "question": {
-        "de": "Welcher Ring ist für den Turm erreichbar?"
+        "de": "Welches der beiden gelb umrandeten Felder erreicht der Turm in einem Zug?"
       },
       "answer": {
-        "de": "[solution|b7.]"
+        "de": "Er erreicht [correct|b7]."
       },
       "explanation": {
-        "de": "Das andere Ziel liegt schräg."
+        "de": "Der Weg führt gerade nach oben. Nach f6 müsste der Turm schräg ziehen."
       },
       "hints": [],
       "visible": 0,
@@ -8176,39 +9384,52 @@
           "rule": "Abschluss",
           "marks": [
             {
-              "from": "b7",
-              "shape": "circle",
-              "role": "candidate",
-              "stage": 0
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "b2"
             },
             {
-              "from": "f6",
-              "shape": "circle",
+              "stage": 0,
+              "shape": "square",
               "role": "candidate",
-              "stage": 0
+              "from": "b7"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "candidate",
+              "from": "f6"
             }
           ]
         }
       ],
       "back": [
         {
-          "fen": "8/8/8/8/8/8/1R6/8 w - - 0 1",
+          "fen": "8/1R6/8/8/8/8/8/8 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
           "rule": "Abschluss",
           "marks": [
             {
-              "from": "f6",
-              "shape": "circle",
-              "role": "candidate",
-              "stage": 0
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "b2"
             },
             {
-              "from": "b7",
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "to": "b7",
+              "from": "b2"
+            },
+            {
+              "stage": 0,
               "shape": "square",
               "role": "correct",
-              "stage": 0
+              "from": "b7"
             }
           ]
         }
@@ -8237,13 +9458,13 @@
         }
       ],
       "question": {
-        "de": "Zeige den Sprung von e4 zwei nach links und eins hoch."
+        "de": "Der Springer hüpft zwei Felder nach links und eins nach oben. Wo landet er?"
       },
       "answer": {
-        "de": "[solution|c5.]"
+        "de": "Er landet auf [correct|c5]."
       },
       "explanation": {
-        "de": "Der Springer wechselt die Feldfarbe."
+        "de": "Zwei Felder nach links führen bis c4. Ein Feld höher liegt c5."
       },
       "hints": [],
       "visible": 0,
@@ -8255,32 +9476,44 @@
           "orientation": "white",
           "coordinates": true,
           "rule": "Abschluss",
-          "marks": []
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "e4"
+            }
+          ]
         }
       ],
       "back": [
         {
-          "fen": "8/8/8/8/4N3/8/8/8 w - - 0 1",
+          "fen": "8/8/8/2N5/8/8/8/8 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
           "rule": "Abschluss",
           "marks": [
             {
-              "from": "e4",
-              "to": "c5",
-              "shape": "bent",
-              "role": "solution",
-              "stage": 0
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "e4"
             },
             {
-              "from": "c5",
+              "stage": 0,
+              "role": "solution",
+              "shape": "bent",
+              "to": "c5",
+              "from": "e4"
+            },
+            {
+              "stage": 0,
               "shape": "square",
               "role": "correct",
-              "stage": 0
+              "from": "c5"
             }
-          ],
-          "counting": "steps"
+          ]
         }
       ],
       "source": "ChessClue · M03 · Spur",
@@ -8307,40 +9540,60 @@
         }
       ],
       "question": {
-        "de": "Wen kann der schwarze Bauer schlagen?"
+        "de": "Welche weiße Figur kann der schwarze Bauer schlagen?"
       },
       "answer": {
-        "de": "[solution|Den weißen Läufer auf g3.]"
+        "de": "Er schlägt den [correct|Läufer auf g3]."
       },
       "explanation": {
-        "de": "Der Turm steht gerade vor ihm."
+        "de": "Der Läufer steht schräg vor ihm. Den Turm direkt vor ihm kann der Bauer nicht schlagen."
       },
       "hints": [],
       "visible": 0,
       "options": [],
       "front": [
         {
-          "fen": "8/8/8/8/5p2/5RB1/8/8 w - - 0 1",
-          "kind": "teaching",
-          "orientation": "white",
-          "coordinates": true,
-          "rule": "Abschluss",
-          "marks": []
-        }
-      ],
-      "back": [
-        {
-          "fen": "8/8/8/8/5p2/5RB1/8/8 w - - 0 1",
+          "fen": "8/8/8/8/5p2/5RB1/8/8 b - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
           "rule": "Abschluss",
           "marks": [
             {
-              "from": "g3",
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "f4"
+            }
+          ]
+        }
+      ],
+      "back": [
+        {
+          "fen": "8/8/8/8/8/5Rp1/8/8 b - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Abschluss",
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "f4"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "to": "g3",
+              "from": "f4"
+            },
+            {
+              "stage": 0,
               "shape": "square",
               "role": "correct",
-              "stage": 0
+              "from": "g3"
             }
           ]
         }
@@ -8369,13 +9622,13 @@
         }
       ],
       "question": {
-        "de": "Kann die Dame von c2 den Turm auf g6 schlagen? Begründe."
+        "de": "Kann die Dame den Turm in einem Zug schlagen? Warum?"
       },
       "answer": {
-        "de": "[solution|Nein.]"
+        "de": "[correct|Nein], der eigene Bauer steht im Weg."
       },
       "explanation": {
-        "de": "Der eigene Bauer auf e4 steht auf dieser Diagonale im Weg."
+        "de": "Die Diagonale von c2 nach g6 ist auf e4 blockiert. Die Dame kommt nur bis d3."
       },
       "hints": [],
       "visible": 0,
@@ -8387,31 +9640,50 @@
           "orientation": "white",
           "coordinates": true,
           "rule": "Abschluss",
-          "marks": []
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "c2"
+            }
+          ]
         }
       ],
       "back": [
         {
-          "fen": "8/8/6r1/8/4P3/8/2Q5/8 w - - 0 1",
+          "fen": "8/8/6r1/8/4P3/3Q4/8/8 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
           "rule": "Abschluss",
           "marks": [
             {
-              "from": "c2",
+              "stage": 0,
               "shape": "square",
               "role": "focus",
-              "stage": 0
+              "from": "c2"
             },
             {
-              "from": "e4",
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "to": "d3",
+              "from": "c2"
+            },
+            {
+              "stage": 0,
               "shape": "square",
-              "role": "focus",
-              "stage": 0
+              "role": "correct",
+              "from": "d3"
+            },
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "incorrect",
+              "from": "e4"
             }
-          ],
-          "counting": "fields"
+          ]
         }
       ],
       "source": "ChessClue · M03 · Entscheide",

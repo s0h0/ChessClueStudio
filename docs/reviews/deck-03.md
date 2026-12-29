@@ -1,0 +1,27 @@
+# Deck 03 · So ziehen die Figuren
+
+Ausgangspunkt ist 207a210. Nur die 48 Aufgaben dieses Decks ändern sich. Lernziele, Reihenfolge, Punkte, Schwierigkeit und Voraussetzungen bleiben erhalten. Die Regelkarte liegt obenauf. Nach Aufgabe 24 folgt die Fantasiekarte „Raketenstiefel“ mit einem Punkt für die eigene Idee. Die Rückseite zeigt ein Beispiel.
+
+## Befunde und Umsetzung
+
+Bisher gab es keine sichtbaren Tipps. Sechs geschlossene Fragen ohne Brett boten keine Auswahl. Texte verwiesen auf Ringe und einigen Lösungen fehlte der Zugweg. Jetzt gibt es 31 sichtbare Tipps, 43 Aufgaben mit Lösungsbrett und fünf mit Figurenbildern. Startfelder sind blau gestrichelt, Wahlfelder gelb umrandet. Im Antwortsatz ist nur die Lösung fett und grün. Bei der Brettwahl behalten A und B ihre Farben.
+
+- 01–12 knüpfen an das Erkennen der Figuren aus Deck 02 an. Der erste Tipp hilft beim Ablesen der Koordinaten. Zunächst folgen die Kinder den Wegen von Turm und Läufer. Die Dame verbindet beide Zugarten. Auf 12 vergleichen sie Turm und Dame auf zwei Brettern.
+- 13–20 unterscheiden den einzelnen Königsschritt von einem langen Damenzug und führen den Springersprung in beiden Ausrichtungen ein. Die Bauern auf 19 bleiben beim Sprung stehen.
+- 21–32 wechseln die Blickrichtung der Bauern, während das Brett gleich ausgerichtet bleibt. Zwei einzelne Züge auf 24 und der Doppelschritt auf 25 sind getrennt. Beim Schlagen ersetzt der Bauer die gegnerische Figur. Bei mehreren möglichen Zielen zeigt das Brett die Auswahl vom Start aus.
+- 33–36 zeigen Blockaden und den Unterschied zwischen eigenen und gegnerischen Figuren. 37–44 geben jeweils drei Antworten zur Wahl. Figurenwerte sind Faustregeln in Bauern und getrennt von den Spielpunkten.
+- 45–48 prüfen Turmzug, Springersprung, Bauernschlag und eine blockierte Diagonale in neuen Stellungen ohne Hilfe. Deck 04 kann weiterhin auf den Zugregeln aufbauen. Die reduzierten Lehrdiagramme dienen dem Erlernen der Zugarten.
+
+## Überprüfung
+
+Die Vorschau und das [Druckmuster](../../public/Deck-03.pdf) verwenden dieselbe Pfeilgeometrie. Bei markiertem Start und besetztem Ziel endet der Pfeil vor der Figur. Im öffentlichen Master betrifft das ausschließlich Deck 03. Der technische Vergleichswert für die Logik wurde nach Prüfung dieser SVG-Änderung aktualisiert. Der Lernbestand der Academy und die Prüfregeln bleiben unverändert.
+
+- `npx vitest run tests/master-cards.test.ts tests/core.test.ts tests/counting.test.tsx` bestand mit 38 Tests einschließlich XML-Abgleich, Markierungen, besetzten Zielfeldern und Brettausrichtung.
+- `npm run qa:didactics` bestand. Der automatische Lauf für die Lerninhalte ergänzt die gesonderte Prüfung des öffentlichen Kartenmasters.
+- In Chromium wurden alle 48 Kartenpaare auf Überlauf, Auswahl, Lösungsdarstellung und sichtbare Tipps geprüft. Im PDF stimmen auf allen 28 A4-Seiten die Positionen von Frage, Tipp, Antwort und Erklärung für beidseitigen Druck an der langen Kante überein.
+
+## Unabhängige Durchsicht
+
+Vier unabhängige KI-Reviews prüften Schachdidaktik, Architektur, Bedienbarkeit sowie Qualität und Sicherheit. Es blieben keine blockierenden Befunde. Die Antwort auf 09 passt nach der Kürzung in eine Zeile. Auf 42 sind beide freien Schlagfelder ausdrücklich genannt. Die Beschreibung der Diagramme in Deck 03 nennt jetzt die Figuren mit Farbe und Position sowie die blau und gelb markierten Felder. Bei Aufgabe 45 sind dadurch beide Wahlfelder zugänglich. Die Korrekturen wurden erneut fachlich und auf Bedienbarkeit durchgesehen. Der gezielte Chromium-Test in `e2e/card-admin.spec.ts` prüft die zugänglichen Beschreibungen beider Seiten. Die akustische Ausgabe mit einem Screenreader wurde nicht erprobt.
+
+Die menschliche Trainerprüfung, die Erprobung mit Kindern und die Papierprobe für kleine Vergleichsbretter und kurze Pfeile stehen aus.

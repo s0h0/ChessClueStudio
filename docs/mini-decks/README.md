@@ -28,7 +28,7 @@ Jedes Unterthema hat vier Aufgaben. Kinder zeigen Felder, bauen Stellungen nach,
 
 ### Druckmuster
 
-Der [gemeinsame Druckbogen](../../public/Regel-und-Fantasiekarten.pdf) enthält beide Karten für alle zehn Decks. Die Druckmuster für Deck 01 und [Deck 02](../../public/Deck-02.pdf) enthalten bereits die jeweilige Regel- und Fantasiekarte. Das [Druckmuster für Deck 01](../../public/Deck-01.pdf) und der [Lernpass auf Seite 9 des Konzepts](../../public/Mini-Decks.pdf) sind für die Redaktion bestimmt. Die Leseproben zeigen vier Karten je A4-Seite. Doppelseitig in Farbe bei 100 % an der langen Kante wenden. Die Rückseiten sind paarweise vertauscht. Das Muster dient der Redaktion. Beschnitt, Register und Farbproof mit der Druckerei abstimmen.
+Der [gemeinsame Druckbogen](../../public/Regel-und-Fantasiekarten.pdf) enthält beide Karten für alle zehn Decks. Die Druckmuster für Deck 01, [Deck 02](../../public/Deck-02.pdf) und [Deck 03](../../public/Deck-03.pdf) enthalten bereits die jeweilige Regel- und Fantasiekarte. Das [Druckmuster für Deck 01](../../public/Deck-01.pdf) und der [Lernpass auf Seite 9 des Konzepts](../../public/Mini-Decks.pdf) sind für die Redaktion bestimmt. Die Leseproben zeigen vier Karten je A4-Seite. Doppelseitig in Farbe bei 100 % an der langen Kante wenden. Die Rückseiten sind paarweise vertauscht. Das Muster dient der Redaktion. Beschnitt, Register und Farbproof mit der Druckerei abstimmen.
 
 ## Zehn Lernziele und Unterthemen
 
@@ -77,6 +77,8 @@ Formen · Schau, Zeige, Entdecke, Paar, Merke, Sortiere, Zähle, Fehlerjagd, Leg
 ### 03 · So ziehen die Figuren
 
 Ich zeige Wege, finde Hindernisse und unterscheide Ziehen und Schlagen.
+
+[Redaktionelle Durchsicht](../reviews/deck-03.md) · Bei einem ausgeführten Zug steht die Figur auf der Rückseite am Ziel. Nach einem Schlag verschwindet die geschlagene Figur. Zeigt das Bild mehrere mögliche Züge, bleibt die Figur am Start. Die Pfeile markieren die Wege zur Auswahl.
 
 48 Aufgaben + 1 Fantasiekarte · 53 Karten · 131 Übungssterne
 

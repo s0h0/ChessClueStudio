@@ -20,6 +20,7 @@ export default function CardSets({ actions }: { actions: string[][] }) {
         <a href="./ChessClue-Regelkarte-A6.pdf">Regelkarte A6 (PDF)</a> ·{" "}
         <a href="./Deck-01.pdf">Deck 01 als Druckmuster (PDF)</a> ·{" "}
         <a href="./Deck-02.pdf">Deck 02 als Druckmuster (PDF)</a> ·{" "}
+        <a href="./Deck-03.pdf">Deck 03 als Druckmuster (PDF)</a> ·{" "}
         <a href="./Regel-und-Fantasiekarten.pdf">
           Alle Regel- und Fantasiekarten (PDF)
         </a>{" "}

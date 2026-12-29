@@ -1,19 +1,6 @@
 import { useState, type ComponentProps } from "react";
 import { Diagram } from "./board";
-
-const germanPieces: Record<string, string> = {
-  k: "König",
-  q: "Dame",
-  r: "Turm",
-  b: "Läufer",
-  n: "Springer",
-  p: "Bauer",
-};
-function pieceLabel(piece: string) {
-  if (piece === ".") return "leer";
-  const key = piece.toLowerCase();
-  return germanPieces[key] + (piece === key ? ", schwarz" : ", weiß");
-}
+import { pieceLabel } from "./language";
 
 export function PlayBoard({
   lang = "de",

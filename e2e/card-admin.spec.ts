@@ -163,3 +163,21 @@ test("every mini-deck has a rules insert and its own middle illustration", async
     await expect(page.locator(".review-pager b")).toHaveText("1 von 4");
   }
 });
+
+test("Deck 03 describes the pieces and both target squares before revealing the move", async ({
+  page,
+}) => {
+  await page.goto("/#admin");
+  await page.getByLabel("Deck", { exact: true }).selectOption("mini-03");
+  await page.getByLabel("Lernziel", { exact: true }).selectOption("Abschluss");
+  const front = page.getByRole("button", { name: "Vorderseite vergrößern" });
+  const back = page.getByRole("button", { name: "Rückseite vergrößern" });
+  await expect(front).toHaveAccessibleDescription(
+    /Turm, weiß auf b2.*Gelb markiert sind b7, f6/,
+  );
+  await expect(front).not.toHaveAccessibleDescription(/Er erreicht b7/);
+  await expect(back).toHaveAccessibleDescription(
+    /Er erreicht b7.*Turm, weiß auf b7/,
+  );
+  await expect(front.locator("[data-print-hint]")).toHaveCount(0);
+});

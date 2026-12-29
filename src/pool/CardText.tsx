@@ -1,19 +1,14 @@
+import { splitCopy as parseCopy } from "../legacyCopy";
+export function splitCopy(raw: string) {
+  const { question, hints } = parseCopy(raw);
+  return { question, hint: hints[0] ?? "" };
+}
 import { label, sets, type Exercise, type Lang } from "./catalogue";
 
 const references =
   /\b(?:[a-h][1-8]|König|Dame|Turm|Läufer|Springer|Bauer|Bauern|Matt|Patt|Könige|king|queen|rook|bishop|knight|pawn|pawns|checkmate|stalemate)\b/giu;
 
-export function splitCopy(raw: string) {
-  const clean = (s: string) =>
-    s
-      .replace(/<[^>]*>/g, "")
-      .replace(/##x?T/g, "")
-      .trim();
-  const [question, tail = ""] = raw.split("##T");
-  return { question: clean(question), hint: clean(tail.split("##xT")[0]) };
-}
-// Highlight only references already present in the copy. Never infer the
-// truth of a statement from its words (especially on true/false cards).
+// Answers are supplied only in the revealed state. Longest whole phrase wins.
 export function CardText({
   text,
   answers = [],
@@ -21,43 +16,39 @@ export function CardText({
   text: string;
   answers?: string[];
 }) {
-  const correct = new Set(answers.map((s) => s.toLowerCase()));
-  text = splitCopy(text).question;
-  const phrases = answers
-    .filter(Boolean)
-    .sort((a, b) => b.length - a.length)
-    .map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-  const pattern = phrases.length
+  const source = splitCopy(text).question;
+  const tokens = [
+    ...new Set(answers.map((x) => x.trim()).filter(Boolean)),
+  ].sort((a, b) => b.length - a.length);
+  const escaped = tokens.map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  const pattern = escaped.length
     ? new RegExp(
-        "(?<![\\p{L}\\p{N}])(?:" +
-          phrases.join("|") +
-          ")(?![\\p{L}\\p{N}])|" +
+        "(?<![\\p{L}\\p{N}_])(" +
+          escaped.join("|") +
+          ")(?![\\p{L}\\p{N}_])|" +
           references.source,
         "giu",
       )
     : references;
-  const parts = [];
   let at = 0;
-  for (const match of text.matchAll(pattern)) {
-    const word = match[0],
-      i = match.index;
-    parts.push(text.slice(at, i));
+  const parts = [];
+  for (const match of source.matchAll(pattern)) {
+    const i = match.index;
     parts.push(
+      source.slice(at, i),
       <span
         key={i}
-        className={
-          correct.has(word.toLowerCase()) ? "card-term right" : "card-term"
-        }
+        className={escaped.length && match[1] ? "card-term right" : "card-term"}
       >
-        {word}
+        {match[0]}
       </span>,
     );
-    at = i + word.length;
+    at = i + match[0].length;
   }
   return (
     <>
       {parts}
-      {text.slice(at)}
+      {source.slice(at)}
     </>
   );
 }

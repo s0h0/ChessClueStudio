@@ -55,13 +55,6 @@ export function Overview({
           </small>
         </span>
       </button>
-      <a href="#learn">
-        <BookOpen />
-        <span>
-          <strong>{t("Lernpfad", "Learning path")}</strong>
-          <small>{t("Missionen mit Sternen", "Missions and stars")}</small>
-        </span>
-      </a>
       <a href={embedded ? "#coach" : "../#coach"}>
         <Bot />
         <span>

@@ -516,3 +516,7 @@ header > a {
 .marksText{padding:0;display:flex;flex-wrap:wrap;list-style:none;gap:6px}
 .marksText li{border-radius:8px;background:#f1eef9;padding:5px 8px;font-size:.9rem}
 .academy .lab h2{font-size:clamp(23px,3vw,38px);overflow-wrap:anywhere}
+.academy .exercise-index {padding:1rem;background:white;border-radius:1rem}
+.academy .exercise-index summary {cursor:pointer;padding:12px 0}
+.academy .exercise-index select {display:block;width:100%;max-width:100%;margin-bottom:10px}
+.academy header nav {flex-wrap:wrap}

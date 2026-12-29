@@ -22,11 +22,15 @@ test("dashboard, learning and shop fit four widths with reduced motion", async (
         await page.evaluate(() => document.body.scrollWidth),
         route + width,
       ).toBeLessThanOrEqual(width);
-      if (route === "suite")
-        await expect(page.locator(".welcome img")).toHaveCSS(
+      if (route === "suite") {
+        await expect(page.locator(".welcome .clue-badge")).toHaveCSS(
           "animation-name",
           "none",
         );
+        const demo = page.locator(".welcome .first-move img");
+        await expect(demo).toHaveCSS("animation-name", "none");
+        await expect(demo).toHaveAttribute("src", /first-move\.png$/);
+      }
       if (route === "kaufen")
         await expect
           .poll(() =>
@@ -120,16 +124,14 @@ test("an incorrect checkpoint persists before revealing the answer", async ({
   page,
 }) => {
   const p = adventures[0],
-    log = p.tasks
-      .slice(0, -5)
-      .map((e, sequence) => ({
-        id: e.family,
-        answer: example(e),
-        help: false,
-        sequence,
-        attempt: crypto.randomUUID(),
-        revision: p.revision,
-      }));
+    log = p.tasks.slice(0, -5).map((e, sequence) => ({
+      id: e.family,
+      answer: example(e),
+      help: false,
+      sequence,
+      attempt: crypto.randomUUID(),
+      revision: p.revision,
+    }));
   await page.goto("/");
   await page.evaluate(
     ({ pathKey, progressKey, log, base }) => {

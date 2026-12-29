@@ -15,3 +15,23 @@ Review representative legacy cases and synthetic fixtures for all roles, stages,
 Unter Lernen → Matt & Diagramme zeigt das fünfte Beispiel dieselbe Stellung aus beiden Blickrichtungen. Ein grünes Häkchen bedeutet richtig, ein rotes Kreuz falsch. Der innere blaue Rahmen zeigt die Auswahl, die äußere Kontur den Tastaturfokus. Der Hinweis ist gelb gestrichelt mit dunkler Kontur. Orange gestrichelte Pfeile mit Ausrufezeichen zeigen Gefahr, violette Punktlinien mit Schild zeigen Verteidigung. Grüne nummerierte Pfeile zeigen die Zugfolge. Die Figuren liegen über den Pfeilen, kleine Symbole in den Feldecken. Eigene Studio-Paletten bleiben erhalten.
 
 Das Labor zeigt eine Textfassung mit Feldnamen und Pfeilrichtung. Bei Mattaufgaben nennt der erste Tipp die Figurenart, der zweite das Motiv. Erst die Auflösung enthält den Weg. Die fünf Beispiele sind Lernbilder für die Zeichenerklärung. Die Vorderseite benennt das Thema, die Rückseite zeigt die Zeichen.
+
+## #38 · Zeichenschlüssel und Migration
+
+Rolle | Bedeutung | Standardfarbe | Merkmal | Übernahme
+---|---|---|---|---
+focus | Fokus | #1266ab | Innenrahmen | Blau → Fokus
+candidate | Hinweis | #a45b00 | gestrichelter Ring | Orange → Hinweis
+legal | Erlaubtes Feld | #00685b | Punkt | Grün → erlaubtes Feld
+threat | Gefahr | #ba2042 | Striche und ! | Rot oder Pink → Gefahr
+defense | Verteidigung | #7232ad | Punktlinie und Schild | Rolle beibehalten
+correct | Richtig | #197337 | Häkchen | Nur in der Auflösung
+incorrect | Falsch | #af301b | Kreuz | Nur in der Auflösung
+solution | Lösung | #5732a0 | Nummerierte Pfeile oder Häkchen | Zugreihenfolge beibehalten
+neutral | Neutral | #384553 | durchgehende Kontur | Wheat, Cornsilk und Coral neutral erhalten
+
+Die Farben gelten für die Studio-Standardpalette. Individuelle Paletten und die M2-Farben im Labor bleiben erhalten. Hinweise auf Feldern haben zusätzlich eine gelbe gestrichelte Kontur auf dunklem Grund. Pfeile und Felder liegen unter Figuren, Symbole in den Ecken darüber. Der Tastaturfokus bleibt separat. Im Labor unter Lernen → Matt & Diagramme sind die Beispiele in beiden Blickrichtungen verfügbar.
+
+Beim Laden bleiben IDs, FEN, Orientierung, Pfeilrichtung und die Rohfelder erhalten. Bereits kodierte Rollen haben Vorrang. Bei CSV-Import hat ein expliziter Rahmen Vorrang vor der Hintergrundfarbe am selben Feld. Transparenz wird auf dem besetzten Feld angewandt. Unbekannte Farben müssen vor der Freigabe geklärt werden. Die Übernahme geänderter Texte setzt die Freigabe zurück. Fehlende Übersetzungen bleiben offen.
+
+**Lokal prüfen.** Mit Node 24 führt `node scripts/check-annotations.ts` den öffentlichen Scan aus. Optional eine Vault-Datei als erstes Argument und die Passphrase über die Standardeingabe übergeben. Die Ausgabe enthält nur Summen und Fehlerkategorien. Die private Prüfung ist in CI deaktiviert.

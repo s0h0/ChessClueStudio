@@ -1,5 +1,10 @@
 # Implementation backlog
 
+#38 · [Zeichenschlüssel und lokale Prüfung](docs/reviews/semantic-annotations.md). Offene Übersetzung vor Druck prüfen.
+
+#35 · [Navigation und Lernübersicht](docs/reviews/navigation.md). Referenzfreigabe offen.
+
+#51 · [Referenzprüfung](docs/reviews/reference.md) mit 40 Ansichten. Bildfreigabe im PR offen.
 Pages · Trainerprüfung separat dokumentieren. Automatische Inhaltsprüfung und Rollback bleiben erforderlich.
 
 [Suite #23 · Umsetzung und Prüfstand](docs/reviews/suite-23.md) · #35–55 und #57–63. Die sechs Produkte aus #43 ersetzen die frühere Demoauswahl. Trainerprüfung, Betriebsfreigabe und unabhängige Nutzertests bleiben offen.
@@ -300,4 +305,4 @@ Card dimensions, manufacturer, artwork rights, authoritative dataset, print colo
 - [ ] Resolve outstanding mapping and source issues, review zero ratings, check teaching quality and complete print proofs before approval.
 
 - [x] Integrate the five remaining owner-requested product scenes alongside Basics; preserve catalogue/API data and preview controls. [Review and release tracking](docs/reviews/shop-product-scenes.md).
-- [ ] Verify six-scene shop release in CI and on live Pages; retain rollback tag pages/54f9eb0.
+- [ ] Verify six-scene shop release in CI and on live Pages; retain rollback tag pages/b2cf361.

@@ -6,6 +6,11 @@
 - Captions distinguish packaging/book drafts and illustrative service concepts. Catalogue prices, non-orderable preview behavior and existing learning data are preserved.
 - [Asset provenance and release checks](docs/reviews/shop-product-scenes.md).
 
+#38 · Getrennte Tippanzeige, mehrteilige Lösungswörter und Zeichenschlüssel für Brett und PDF.
+
+#35 · Lernen bündelt freie Übungen und Lernpfad. Card Battle online behält bestehende Raumlinks.
+
+#51 · Automatisierte Prüfungen für mobile Ansichten, Barrierefreiheit und Bildabweichungen.
 GitHub Pages kann die Suite ohne gesetzte Trainer-Variable veröffentlichen. Die technische Inhaltsprüfung bleibt aktiv.
 
 ## Prepared · Lernkarten product scene · 2026-12-29

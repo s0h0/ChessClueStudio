@@ -973,9 +973,21 @@ figcaption {
 .welcome .clueWelcome :is(p,summary){color:#fff}
 .welcome .clueWelcome details{border:0}
 .welcome .clueWelcome :focus-visible{outline:3px solid white;outline-offset:3px}
-@media(prefers-reduced-motion:no-preference){
- .suite-start .welcome>img{animation:clue-arrival .85s ease-out both}
- @keyframes clue-arrival{from{transform:translateY(12px) rotate(-5deg);opacity:.2}to{transform:none;opacity:1}}
+
+/* Suite first move */
+.welcome {gap:24px}
+.welcome > div {min-width:0}
+.welcome .first-move {margin:0;flex:0 0 34%;max-width:275px;text-align:center}
+.welcome .first-move img {width:100%;height:auto;max-width:none;display:block;border-radius:20px}
+.first-move button {color:#fff;background:#291a48;margin:8px 0 0;min-height:44px}
+.welcome .clue-badge {height:42px;width:42px;vertical-align:middle;margin-right:8px}
+@media(max-width:640px){
+ .welcome {display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:18px}
+ .welcome .first-move {width:100%;max-width:210px;justify-self:center}
+ .welcome .clueWelcome p {margin:9px 0}
+ .welcome .clueWelcome a {display:block;text-align:center}
+ .welcome .clue-badge {width:32px;height:32px}
+ .welcome small {font-size:11px}
 }
 .adventure{max-width:58rem;margin:auto;padding:1rem}
 .adventure .cta{margin:1rem 0}

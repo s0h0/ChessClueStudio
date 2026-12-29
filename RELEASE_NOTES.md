@@ -1,5 +1,9 @@
 # Release notes
 
+## Deck 02 · Schritt für Schritt aufbauen
+
+23 Karten geben einen Tipp. Die Texte sind zum Vorlesen überarbeitet. Bei [Karte 19 von 34](public/Deck-02.pdf#page=12) kommen die weißen Türme zu den beiden Bauernreihen hinzu. Die vier Testkarten bleiben ohne Hilfe.
+
 ## Deck 02 · Meine Schachfiguren
 
 Alle 32 Aufgaben haben ein Lösungsdiagramm. Acht Auswahlfragen bieten je drei Antworten. Beim Aufbau zeigen die Rückseiten die fertige Stellung des jeweiligen Schritts. [Deck 02 mit Regel- und Fantasiekarte](public/Deck-02.pdf)

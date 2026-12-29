@@ -2,6 +2,8 @@
 
 ## Deck 02
 
+- [x] Add visible first-use hints and carry the setup forward from the pawns to the full starting position.
+
 - [x] Review all 32 exercises against the mini-deck guidelines, update the public master and publish a duplex proof.
 - [ ] Check recognition of the small comparison boards in a physical proof and playtest with beginners.
 

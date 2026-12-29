@@ -5,6 +5,8 @@ Legacy evidence: ChessClueCards/ChessQuizCardGenerator/ClientApp/src/js/chessCus
 Read original master CSV, text markup, templates, styles and rendering code privately. Map actual color values, text spans, squares, arrows, question/answer rows, hint stages and exceptions to semantic roles. Preserve original behavior until reviewed; flag ambiguous mappings. Do not publish confidential examples or data.
 ## Verbindliche Regeln für Mini-Decks
 
+Wenn ein Inhalt zum ersten Mal abgefragt wird, bekommt die Frage einen sichtbaren Tipp. Das gilt auch innerhalb einer schon bekannten Aufgabengruppe. Bei aufeinanderfolgenden Aufbauschritten bleiben die bisherigen Figuren sichtbar. Die neuen Figuren stehen auf der Lösungsseite auf ihren tatsächlichen Feldern.
+
 Die [Redaktionsregeln](CONCEPT.md#redaktion-der-mini-decks) und die [Farblegende](mini-decks/README.md) gelten für Entwurf, Vorschau und Druck. Für Felder die Form `square` wählen. `focus` zeichnet einen blau gestrichelten Rahmen, `candidate` eine durchgehend gelbe Kontur mit dunklem Rand. Für Brettvergleiche gilt A blau, B orange. Auf der Rückseite das richtige Brett ganz grün einrahmen. Im Antwortsatz nur den Lösungskern grün und fett setzen, bei der Brettwahl den farbigen Buchstaben. Keine Unterstreichung. Ältere Diagramme behalten ihre explizit gespeicherten Formen bis zur jeweiligen redaktionellen Überarbeitung.
 
 ## Shared visual language

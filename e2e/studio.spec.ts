@@ -437,7 +437,7 @@ test("Studio switches between play and Academy with the editor intact", async ({
   await nav.getByText("Lernen", { exact: true }).click();
   await expect(page.locator(".sky")).toBeVisible();
   await expect(nav.getByText("Üben", { exact: true })).toHaveCount(0);
-  await page.getByText("Free practice · All topics").click();
+  await page.getByText("Free quiz").click();
   await expect(page.getByLabel("Topic", { exact: true })).toBeVisible();
   await page.goBack();
   await page.goBack();

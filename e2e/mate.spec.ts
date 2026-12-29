@@ -4,7 +4,7 @@ for (const width of [320, 390])
   test("Clue and mate on " + width, async ({ page }) => {
     await page.setViewportSize({ width, height: 820 });
     await page.goto("/");
-    await page.locator(".clueWelcome a").click();
+    await page.locator(".trail-go").click();
     await expect(page.locator(".lesson")).toBeVisible();
     await page.getByText("Weiter", { exact: true }).click();
     await page.locator('[data-square="b8"]').click();

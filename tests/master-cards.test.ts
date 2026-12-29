@@ -141,20 +141,20 @@ it("loads ten complete German mini-decks with equivalent XML", async () => {
   );
   const project = parse(raw);
   expect(project.languages).toEqual(["de"]);
-  expect(project.cards).toHaveLength(470);
+  expect(project.cards).toHaveLength(478);
   expect(project.cards.flatMap((c) => issues(c, project))).toEqual([]);
   expect(
     project.decks.map((d) => {
       const deck = project.cards.filter((c) => c.editions[0].deck === d.id);
       expect(deck.filter((c) => c.kind === "choice")).toHaveLength(
-        [8, 8, 8, 8, 7, 11, 4, 6, 6, 7][Number(d.id.slice(-2)) - 1],
+        [8, 8, 8, 8, 1, 11, 4, 6, 6, 7][Number(d.id.slice(-2)) - 1],
       );
       expect(deck.filter((c) => c.objective === "Abschluss")).toEqual(
         deck.slice(-4),
       );
       return deck.length;
     }),
-  ).toEqual([35, 35, 83, 51, 43, 51, 51, 35, 43, 43]);
+  ).toEqual([35, 35, 83, 51, 51, 51, 51, 35, 43, 43]);
 });
 
 it("shows the final mating position on all mini-deck mate solutions", () => {
@@ -949,4 +949,74 @@ it("builds Deck 04 from one clear attack to four independent transfers", async (
         .some((t) => t.front.some((b) => b.fen === c.front[0].fen)),
     ).toBe(false);
   }
+});
+
+it("teaches Deck 05 with contrasting attacks and tests all three rescues", async () => {
+  const { deckCards } = await import("../src/order");
+  const p = parse(
+    JSON.parse(readFileSync("public/ChessClueMaster.json", "utf8")),
+  );
+  const stack = deckCards(p, "mini-05");
+  expect(stack.slice(0, 2).map((c) => c.objective)).toEqual([
+    "Regelkarte",
+    "Geschichtenkarte",
+  ]);
+  expect(stack[26].kind).toBe("creative");
+  expect(
+    stack.slice(0, -4).reduce((sum, c) => sum + (c.editions[0].points ?? 0), 0),
+  ).toBe(131);
+  const tasks = stack.filter((c) => !["creative", "rules"].includes(c.kind));
+  expect(tasks).toHaveLength(48);
+  const board = (n: number, side: "front" | "back" = "front") =>
+    new Chess(tasks[n - 1][side][0].fen, { skipValidation: true });
+  for (const c of tasks.slice(0, 3))
+    expect(c.front[0]).toMatchObject({ cutout: 5, coordinates: false });
+  expect(tasks[0].hints[0].de).toMatch(/schlagen könnte.*greift er an/);
+  expect(board(1).isAttacked("c1", "b")).toBe(true);
+  expect(board(2).isAttacked("c1", "b")).toBe(false);
+  expect(board(3, "back").fen()).toEqual(board(1).fen());
+  const line = board(6);
+  expect(line.attackers("d4", "b")).toEqual(["g7"]);
+  expect(line.isAttacked("c3", "b")).toBe(false);
+  line.remove("d4");
+  expect(line.attackers("c3", "b")).toEqual(["g7"]);
+  expect(board(12).get("e4")).toEqual({ color: "b", type: "r" });
+  expect(board(12).attackers("e4", "w")).toEqual(["d3"]);
+  expect(board(12, "back").get("e4")).toEqual({ color: "w", type: "p" });
+  expect(board(27, "back").isAttacked("e2", "b")).toBe(false);
+  expect(board(28, "back").attackers("e2", "b")).toEqual(["e8"]);
+  expect(board(35).fen()).toEqual(board(36).fen());
+  expect(board(35).attackers("d5", "w").sort()).toEqual(["d1", "g2"]);
+  expect(board(36).attackers("d5", "b").sort()).toEqual(["c6", "e6"]);
+  expect(tasks[20].hints[0].de).toContain("bilden die d-Linie");
+  const recall = tasks[42].visual;
+  if (recall?.type !== "matching") throw new Error("Missing story pairs");
+  expect(recall.items.map((i) => i.piece)).toEqual(["R", "P", "B"]);
+  for (const task of tasks.slice(42, 44))
+    expect(task.hints[0].de).toContain(
+      "Wegziehen, schlagen oder etwas dazwischenstellen.",
+    );
+  expect(board(44).attackers("d8", "w")).toContain("a8");
+  expect(board(44).isAttacked("c2", "b")).toBe(false);
+  expect(board(44, "back").isAttacked("d2", "b")).toBe(false);
+  for (const c of tasks.slice(-4)) {
+    expect(c.objective).toBe("Abschluss");
+    expect(c.hints).toEqual([]);
+  }
+  expect(board(45).attackers("e3", "b")).toEqual(["b6"]);
+  for (const [n, from, to, target] of [
+    [46, "d3", "c4", "e4"],
+    [47, "b3", "e6", "b6"],
+    [48, "b2", "b6", "b2"],
+  ] as const) {
+    const start = board(n),
+      end = board(n, "back");
+    expect(start.isAttacked(target, "b")).toBe(true);
+    expect(start.attackers(to, "w")).toContain(from);
+    const piece = start.remove(from)!;
+    start.put(piece, to);
+    expect(start.board()).toEqual(end.board());
+    expect(end.isAttacked(target === from ? to : target, "b")).toBe(false);
+  }
+  expect(board(48).attackers("c2", "b")).toEqual(["f5"]);
 });

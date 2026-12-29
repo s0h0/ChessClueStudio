@@ -45,6 +45,8 @@ Jede Figur bekommt einen kurzen Merkspruch. Wiederholt ihn wortgleich bei einer 
 
 In [Deck 04](reviews/deck-04.md) beginnt die Königsrettung am Burgtor. Erst zeigt ein Pfeil das Schach, dann versperrt ein Läufer den Weg. Später setzt das Kind den Läufer selbst ein. Für Matt und Patt hilft die Frage „Ist der König selbst angegriffen?“. Bei den Sonderzügen zeigt das Bild den echten Brettrand oder den letzten Zug, wenn es darauf ankommt.
 
+In [Deck 05](reviews/deck-05.md) erzählt „Die Wache am Burgtor“ über mehrere Aufgaben hinweg, wie der Turm ausweicht, der Bauer den Angreifer schlägt und der Läufer den Weg sperrt. Die Geschichte gehört zu den Aufgaben. Die gemeinsame A6-Geschichtenkarte bleibt direkt hinter der Regelkarte. Die Kinder ordnen die Rettungen zu und suchen danach selbst einen sicheren Weg. Der Merkspruch für bedrohte Figuren lautet „Wegziehen, schlagen oder etwas dazwischenstellen. Welche Rettung hilft mir hier?“ Die vier Testaufgaben prüfen das Erkennen und jede der drei Handlungen.
+
 #### Zwölf Aufgabenformen für die Serie
 
 | Aufgabenform | Was das Kind tut | Beispiel in Deck 03 |

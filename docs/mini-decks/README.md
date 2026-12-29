@@ -8,7 +8,7 @@ Ein Mini-Deck vermittelt genau ein Lernziel. Jedes Deck kann einzeln oder als Te
 
 ### Ausstattung
 
-Zu den 32, 40, 48 oder 80 Aufgaben eines Decks kommen eine Fantasiekarte und fünf Zusatzkarten für Lernziel, Regelkarte, Geschichtenkarte, Lernpass und Urkunde. Eine Farblegende liegt jeder Schachtel bei. Der öffentliche Stand enthält 440 Aufgaben, zehn Fantasiekarten, zehn Regelkarten und zehn Geschichtenkarten. Das ergibt 470 Karten im Studio. Lernzielkarte, Lernpass und Urkunde sind in den Schachtelzahlen zusätzlich mitgerechnet.
+Zu den 32, 40, 48 oder 80 Aufgaben eines Decks kommen eine Fantasiekarte und fünf Zusatzkarten für Lernziel, Regelkarte, Geschichtenkarte, Lernpass und Urkunde. Eine Farblegende liegt jeder Schachtel bei. Der öffentliche Stand enthält 448 Aufgaben, zehn Fantasiekarten, zehn Regelkarten und zehn Geschichtenkarten. Das ergibt 478 Karten im Studio. Lernzielkarte, Lernpass und Urkunde sind in den Schachtelzahlen zusätzlich mitgerechnet.
 
 Die [Regelkarte im Format A6](../../public/ChessClue-Regelkarte-A6.pdf) ist die gemeinsame Anleitung für alle zehn Decks. Druckt sie beidseitig in Originalgröße und wendet an der langen Kante. Sie liegt obenauf und bleibt ohne Punkte. Legt sie neben den Stapel. Wählt auf der Rückseite einen Spielmodus aus Wettkampf, Teamspiel, Gemeinsam, Solo und Lernmodus. Die sechs Schritte der [Regelkarte](../CONCEPT.md) beginnen mit der Deckwahl. Ein Deck reicht für alle. Legt die letzten vier Karten für den Test beiseite. Falls der Stapel vorher leer ist, zählt nur bis zur letzten vollen Runde. Spielt die Karten der Reihe nach. Mischt erst zum Wiederholen. Zählt für die Mitte alle Aufgaben einschließlich der vier Abschlussaufgaben. Die Fantasiekarte steht bei 32, 40, 48 oder 80 Aufgaben an Spielposition 17, 21, 25 oder 41. Im Studio stehen beide Beilagen davor.
 
@@ -34,7 +34,7 @@ Beim Angriff in [Deck 03, Aufgabe 60](../../public/Deck-03.pdf#page=35) stehen T
 
 ### Vom Entdecken zum Anwenden
 
-Ein Unterthema beginnt in der Regel mit vier Aufgaben. Deck 03 enthält sechs Bildzuordnungen, Deck 04 bis 10 jeweils eine. In den sieben Decks wechseln sich Zuordnen, Vergleichen, Nachspielen und gemischte Wiederholungen ab. Verbindet die Zahlen und Buchstaben durch Zeigen oder nennt die Paare. Wenn alle Paare stimmen, zählt die Karte einmal. Kinder zeigen Felder, bauen Stellungen nach, merken sich Figuren, suchen Fehler, verfolgen Wege oder spielen im Wechsel. Es folgen zwei Quizfragen mit je drei Möglichkeiten, zwei Fragen zum Schachwissen und vier Testaufgaben. Jede geschlossene Frage ohne Diagramm hat Antwortmöglichkeiten, auch außerhalb des Quiz. Bei Bildfragen können Kinder zwischen zwei Brettern oder drei unterschiedlich gefärbten und gezeichneten Pfeilen wählen. In der Mitte liegt eine eigene Fantasiekarte zum Deckthema. Wer eine eigene Idee erzählt oder zeichnet, erhält dafür einmalig 1 Punkt. Jede Idee zählt. Es gibt keine Musterlösung und keine Antwortvorgaben. Das Bild auf der Rückseite dient als Anregung. Siehe [Redaktionsvorgaben](../CONCEPT.md#redaktion-der-mini-decks). Spaß und Wissen zählen zur Übung.
+Ein Unterthema beginnt in der Regel mit vier Aufgaben. Deck 03 enthält sechs Bildzuordnungen, Deck 05 zwei, Deck 04 und 06 bis 10 jeweils eine. In den sieben Decks wechseln sich Zuordnen, Vergleichen, Nachspielen und gemischte Wiederholungen ab. Verbindet die Zahlen und Buchstaben durch Zeigen oder nennt die Paare. Wenn alle Paare stimmen, zählt die Karte einmal. Kinder zeigen Felder, bauen Stellungen nach, merken sich Figuren, suchen Fehler, verfolgen Wege oder spielen im Wechsel. Wissensfragen können zwischen den Brettaufgaben stehen. Zum Schluss folgen vier Testaufgaben. Jede geschlossene Frage ohne Diagramm hat Antwortmöglichkeiten, auch außerhalb des Quiz. Bei Bildfragen können Kinder zwischen zwei Brettern oder drei unterschiedlich gefärbten und gezeichneten Pfeilen wählen. In der Mitte liegt eine eigene Fantasiekarte zum Deckthema. Wer eine eigene Idee erzählt oder zeichnet, erhält dafür einmalig 1 Punkt. Jede Idee zählt. Es gibt keine Musterlösung und keine Antwortvorgaben. Das Bild auf der Rückseite dient als Anregung. Siehe [Redaktionsvorgaben](../CONCEPT.md#redaktion-der-mini-decks). Spaß und Wissen zählen zur Übung.
 
 ### Druckmuster
 
@@ -153,25 +153,31 @@ Ich finde bedrohte Figuren und zeige, wie ich sie retten kann.
 
 [Druckmuster Deck 05](../../public/Deck-05.pdf)
 
-40 Aufgaben + 1 Fantasiekarte · 46 Karten · 107 Übungssterne
+48 Aufgaben + 1 Fantasiekarte · 51 Karten im Studio · 54 Karten mit den drei geplanten Beilagen · 131 Übungssterne
 
-Einstieg · Halte beim ersten Stein vor dem Turm an. Wen könnte er schlagen?
+Einstieg · Folge dem Turm am Burgtor. Ist der weiße Läufer in Gefahr?
 
-Material · Brett, Figuren und zwei verschiedenfarbige Plättchen
+Material · Brett, Figuren und zwei Plättchen
 
-- Einen Angriff sehen
+- Die Wache am Burgtor
+- Läufer und Springer
+- So schlagen Bauern
 - Deckung entdecken
-- Ungedeckte Figuren
 - Sicher schlagen
 - Wegziehen
-- Fantasiekarte · Der Schild
+- Fantasiekarte
 - Den Angreifer schlagen
-- Einen Weg versperren
-- Angreifer abwägen
-- Spaß und Wissen
+- Dazwischenziehen
+- Angreifer und Helfer
+- Der Wert der Figuren
+- Drei Wege zur Rettung
 - Abschluss
 
-Formen · Spur, Zeige, Paar, Fehlerjagd, Vergleiche, Lege, Partner, Entscheide, Mach vor, Zähle, Erkläre, Quiz, Wissen
+[Die Wache am Burgtor](../../public/Deck-05.pdf#page=5) beginnt auf einem Ausschnitt von 5 × 5 Feldern. Zeigt erst einen Angriff und dann einen Schlag. Nach 24 Aufgaben folgt die [Fantasiekarte](../../public/Deck-05.pdf#page=17). Am Graben flieht der Turm, auf der Brücke schlägt der Bauer den Springer und am Tor stellt sich der Läufer vor die Dame.
+
+**Wegziehen, schlagen oder etwas dazwischenstellen. Welche Rettung hilft mir hier?**
+
+Ordnet die drei Wachen ihren Taten zu. Die letzte Wache ist eine freie Aufgabe. Jeder gezeigte Weg zählt, wenn die Dame danach sicher ist. Im [Abschluss](../../public/Deck-05.pdf#page=27) erkennt ihr einen Angriff und probiert alle drei Rettungen ohne Hilfe. [Lernweg und Lösungen für die Redaktion](../reviews/deck-05.md)
 
 ### 06 · Werde ein Taktikfuchs
 

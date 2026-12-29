@@ -11,3 +11,11 @@ Lokale Nachweise mit npm test, npm run test:annotations und npm run test:print. 
 Alle vier KI-Reviews durchgeführt. Unbekannte Rahmenfarben und unsichere Transparenzwerte werden jetzt beanstandet. Die ursprüngliche Figurendarstellung wird nur auf dem ersten Brett mit unveränderter Figurenstellung übernommen. Deutsche Steuerzeichen in Fragen und Hinweisen werden lokalisiert. Nachprüfung und Regressionstests bestanden.
 
 Der technische Kandidat umfasst zusätzlich die Brettprojektion, das Rollenregister und die Legacy-Konvertierung. Nur der Logikwert der 662 Referenzeinträge hat sich geändert. Keine Änderung der geprüften öffentlichen Lernziel-IDs, Kriterien, Missionsreihenfolge oder Inhaltsfingerabdrücke. Menschliche Prüfung und Freigabe bleiben getrennt.
+
+## Abgleich mit main 54f9eb0
+
+Der grüne Lauf 52464139037 ging der Integration der Abenteuer und des Shops voraus. Die Frage bleibt auch nach Auflösung neutral. Ganze Lösungswörter werden in der Erklärung markiert. Die Kompatibilitätsfunktion für eingebettete Tipps bleibt erhalten.
+
+Lokal nach Integration bestanden 162 Tests und der Produktionsbuild. Die 68 funktionalen Chromium-Fälle bestanden einschließlich gezielter Nachprüfung der reduzierten Bewegung. Beide PDF-Formate und die separate Rasterprüfung bestanden. Bei den 41 Referenzprüfungen einschließlich Tastatur bestehen nach Nachprüfung 35. Offen bleiben die vier Shopbreiten sowie Start und Rückkehr bei 768 px. Die unabhängigen Nachprüfungen für Fachlichkeit, Architektur und QA ergaben nach der Korrektur des Abenteuerlinks keine weiteren Blocker. Eine erneute UX-Prüfung der Integration steht aus.
+
+Der Logikprüfwert 1f9f7332999dd767fccd5f06eb43827d51be4dfa9a2ab3aad4b8bd30bcfc2cfd steht zur Owner-Prüfung aus. Die übrigen 661 Einträge sind unverändert. Keine Freigabe und kein Deployment.

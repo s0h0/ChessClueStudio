@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "status": "design-draft",
+  "language": "de",
+  "author": null,
+  "isbn": null,
+  "paper": "white",
+  "interiorInk": "black",
+  "binding": "paperback",
+  "readingDirection": "ltr",
+  "outerBleedInches": 0.125,
+  "textSafeInsetInches": 0.25,
+  "spineTextClearanceInches": 0.0625,
+  "spineInchesPerPage": 0.002252,
+  "barcodeInches": [
+    2,
+    1.2
+  ],
+  "barcodeClearanceInches": 0.25,
+  "renderDpi": 300,
+  "artwork": "public/kdp/art/mascot-print.png",
+  "palette": {
+    "cream": "#FFF5DF",
+    "violet": "#3C1769",
+    "violetLight": "#6E42A0",
+    "teal": "#23685F",
+    "gold": "#E4AE3C",
+    "orange": "#E78A0C",
+    "ink": "#2C1748"
+  },
+  "editions": [
+    {
+      "id": "q1",
+      "preset": "Q1",
+      "trimInches": [
+        6,
+        9
+      ],
+      "assumedPages": 100,
+      "title": "Schach entdecken",
+      "titleLines": [
+        "Schach",
+        "entdecken"
+      ],
+      "subtitle": "Das Rätselbuch",
+      "audience": "Für neugierige Schachfans",
+      "tagline": "Sehen. Denken. Spielen.",
+      "backHeadline": [
+        "Aus Neugier wird",
+        "ein guter Zug."
+      ],
+      "backDescription": "Genau hinsehen, Möglichkeiten vergleichen und eigene Ideen ausprobieren: Schach entdecken lädt zum gemeinsamen Rätseln am Brett ein.",
+      "features": [
+        [
+          "Entdecken",
+          "Brett, Figuren und neue Möglichkeiten kennenlernen."
+        ],
+        [
+          "Knobeln",
+          "Züge vergleichen und eigene Ideen entwickeln."
+        ],
+        [
+          "Verstehen",
+          "Lösungen und Erklärungen Schritt für Schritt nachvollziehen."
+        ]
+      ],
+      "backFooter": "Für gemeinsame Schachmomente zu Hause und im Training.",
+      "primary": "violet",
+      "secondary": "teal",
+      "mascotHeightMm": 100,
+      "spineFontPt": 7
+    },
+    {
+      "id": "a1",
+      "preset": "A1",
+      "trimInches": [
+        8.5,
+        11
+      ],
+      "assumedPages": 120,
+      "title": "Schach trainieren",
+      "titleLines": [
+        "Schach",
+        "trainieren"
+      ],
+      "subtitle": "Das Arbeitsheft",
+      "audience": "Für Schule und Verein",
+      "tagline": "Entdecken. Üben. Weiterdenken.",
+      "backHeadline": [
+        "Eine Idee. Ein Zug.",
+        "Ein Aha."
+      ],
+      "backDescription": "Schach trainieren verbindet übersichtliche Aufgaben mit Platz für eigene Gedanken. Das Arbeitsheft begleitet das gemeinsame Üben - vom genauen Beobachten bis zum begründeten Zug.",
+      "features": [
+        [
+          "Beobachten",
+          "Stellungen in Ruhe betrachten und Möglichkeiten finden."
+        ],
+        [
+          "Ausprobieren",
+          "Eigene Züge eintragen und Gedanken festhalten."
+        ],
+        [
+          "Besprechen",
+          "Lösungswege vergleichen und gemeinsam weiterdenken."
+        ]
+      ],
+      "backFooter": "Ein Begleiter für Schachstunden in Schule und Verein.",
+      "primary": "teal",
+      "secondary": "violet",
+      "mascotHeightMm": 120,
+      "spineFontPt": 8
+    }
+  ]
+}

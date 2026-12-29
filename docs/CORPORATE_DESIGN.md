@@ -54,3 +54,7 @@ The owner requested publication of matching concepts for all six existing offers
 ## Online learning game cards — 2026-12-29
 
 The requested learning redesign uses a dark violet/slate stage, a light question/feedback panel and a raised board frame. Create depth with frame bevels and layered shadows; keep the SVG board front-facing and its square geometry unchanged. On wide screens place the board beside the question; stack question, board and feedback when Academy has at most 840px of available width. Keep progress compact, hints optional and feedback explicit. Preserve the existing semantic board colors, logo, vector pieces and print layouts. This presentation adds no motion or rendering dependency. [Implementation and review](reviews/learning-game-cards.md).
+
+## Paperback cover family — 2026-12-29
+
+The requested Q1/A1 cover drafts extend the cream, violet, teal, orange and gold Book concept. Q1 uses violet as its main colour; A1 uses teal. Both share original vector typography, restrained rook silhouettes, an orbital gold accent and a print-scale illustration based on the existing purple unicorn. Flat artwork and exact-size wraps replace the shop photograph as the cover source. The gallery and package retain explicit draft status; final pagination, metadata, colour handling, content matching and physical proof remain separate. [Design inputs and files](../design/kdp/README.md) · [Review](reviews/kdp-covers.md).

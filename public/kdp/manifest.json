@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "status": "design-draft",
+  "sourceConfigSha256": "5714d35616a8c480ba159536fa7f0b35bc11b170932fca79a3ebf521af0a6a8f",
+  "compositorSha256": "7d1abfd829009d898052460d1aae69501fd78da9a1d1afc6c0f482d974394ba3",
+  "assets": [
+    {
+      "path": "public/kdp/art/mascot-print.png",
+      "bytes": 1016314,
+      "sha256": "baaa93be05f7c684c7807c3c03811692295e1c131a6cbd02e9e6749a8bcd3587"
+    },
+    {
+      "path": "public/kdp/q1/cover-front.png",
+      "bytes": 645920,
+      "sha256": "e7d7aeb9ee8399fed66f5093bef5a5223831d7c7077cdd6a4c580aedb72faa8d"
+    },
+    {
+      "path": "public/kdp/q1/cover-back.png",
+      "bytes": 143590,
+      "sha256": "b7a8bf111fae2ff6f6e6a27bf89554fe07cc68a78272e6527caabadab048fb75"
+    },
+    {
+      "path": "public/kdp/q1/cover-wrap-source.pdf",
+      "bytes": 1311169,
+      "sha256": "ca59a9ce6c24a6b5baf784af224bef8feb5e193cbb2e000c370f1f6143462e03"
+    },
+    {
+      "path": "public/kdp/q1/cover-wrap-draft.pdf",
+      "bytes": 1225113,
+      "sha256": "254b89c9216466b11b3f6adbbb6e66c792ccac40175f71e926778efeb54700a3"
+    },
+    {
+      "path": "public/kdp/q1/cover-wrap-preview.png",
+      "bytes": 208241,
+      "sha256": "4bf2d4e50b4f8d3c2023d99cbbba9cd185c1372515673c12a612a1c9d8e24bae"
+    },
+    {
+      "path": "public/kdp/a1/cover-front.png",
+      "bytes": 888966,
+      "sha256": "d4e0f03333f446b43ed40755f6c030c0e82be3952489f1fbe059354b42173eeb"
+    },
+    {
+      "path": "public/kdp/a1/cover-back.png",
+      "bytes": 193998,
+      "sha256": "0698be440859ce23efe28125e0f000fd422fdda9df7d67c8993e191e72a056f8"
+    },
+    {
+      "path": "public/kdp/a1/cover-wrap-source.pdf",
+      "bytes": 1311318,
+      "sha256": "01e124f713e7ad421b7fae221c8e7ee28af4d508a8dcc48d1c6acc421c12c0ec"
+    },
+    {
+      "path": "public/kdp/a1/cover-wrap-draft.pdf",
+      "bytes": 1676217,
+      "sha256": "b84f5ab594d956371a5d0a595b13f9b72178f5d82ec7be0f4db9057e81725cf8"
+    },
+    {
+      "path": "public/kdp/a1/cover-wrap-preview.png",
+      "bytes": 280458,
+      "sha256": "d8cd2defeabbdbd7b1bd346d2e721d668538139fc459f1a843f20a0ab15ea74f"
+    },
+    {
+      "path": "public/kdp/print-spec.json",
+      "bytes": 2212,
+      "sha256": "539f9f401a58323578f81fce2accfdb0ce78bd5b77220bd92d03dd7efc1bfbb0"
+    },
+    {
+      "path": "public/kdp/preflight.json",
+      "bytes": 955,
+      "sha256": "22dc967f00190b95a3aed0d6b409c9ee9bbe22df2e38e7d2884eb38ae419db37"
+    }
+  ]
+}

@@ -1,5 +1,9 @@
 # Release notes
 
+## KDP cover designs · 2026-12-29
+
+Added coordinated front/back designs and exact-size wrap drafts for the planned 6 × 9-inch Q1 puzzle book and 8.5 × 11-inch A1 workbook. The [cover gallery](https://s0h0.github.io/ChessClueStudio/kdp/) provides 300 DPI flat artwork, flattened wrap PDFs, vector source PDFs and production-status details. Editable inputs and the scoped compositor are in [design/kdp](design/kdp/README.md). Final page counts, author/ISBN, colour approval and physical proof remain pending. The book-export module and existing app behavior are unchanged.
+
 ## Local paperback export · 2026-12-29
 
 In Management & Admin → Print Studio → Book Publishing, select exercises, edit the listing and cover, and preview a German or English quiz book or workbook. Download encrypted settings separately. The private ZIP includes the interior, full cover, previews, setup sheet, checksums and manual upload steps. Drafts can retain open decisions. See [supported material and approval limits](docs/KDP_EXPORT.md).

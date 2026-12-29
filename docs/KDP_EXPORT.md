@@ -12,13 +12,15 @@ Status · Implemented in Print Studio for local edition preparation. [Technical 
 
 V1 accepts text, text choices, knowledge questions and vector board scenes. Image choices, illustrations, translucent legacy pieces and actions fail visibly. The cover uses a vector knight and ChessClue name. No raster print assets are accepted, so print DPI checks do not apply to the preview PNGs. Confirm categories, prices, ISBN, rights and current marketplace rules manually. The provider may revise limits.
 
+The two preset cover designs now have a separate [editable cover package](../design/kdp/README.md) and [preview gallery](https://s0h0.github.io/ChessClueStudio/kdp/). They are separate design drafts based on assumed page counts, not KDP upload approval. The current Studio vector-cover exporter does not load these raster-art cover files automatically.
+
 ## Outcome and boundaries
 
 Generate a complete paperback publication package locally from an explicitly selected Studio collection. Preserve existing card exports, v2 projects, stable exercise IDs, learning history, scoring and invitation URLs.
 
 V1 supports left-to-right paperbacks, German/English as separate editions, black ink on white paper, 6 × 9 and 8.5 × 11 inch presets, optional interior bleed and matte/glossy cover finish. The cover can be in colour. Other paper types, colour interiors, hardcover, Kindle/EPUB, accounts, payments and automatic Amazon submission are later profiles; reject unsupported combinations visibly.
 
-Current capabilities: `src/pdf.tsx` produces card proofs using shared SVG geometry; `scripts/kdp.ts` generates the cost comparison in `docs/KDP.md`. Neither generates a book. `Project.layout` is a card profile capped at 200 mm width, while the workbook is 215.9 mm wide. Add an independent book profile and compositor rather than widening or repurposing the card layout.
+Current capabilities: `src/pdf.tsx` produces card proofs using shared SVG geometry; `scripts/kdp.ts` generates the cost comparison in `docs/KDP.md`. The independent `src/publishing/` model and compositor now produce local paperback packages. `Project.layout` remains a card profile capped at 200 mm width; the workbook uses its separate 215.9 mm-wide book profile.
 
 ## Required export package
 

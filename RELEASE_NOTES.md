@@ -142,3 +142,7 @@ The project URL opens the Suite. Expand Management & Admin to open Card Studio, 
 
 ## Demo-Shop
 Die Suite zeigt unter „Shop“ 36 mögliche Produkte, Kurse und Dienstleistungen mit Filtern für Zuhause, Schule und Verein. Der Katalog hat keine Bestellfunktion. Das [Geschäftsmodell](docs/BUSINESS_CASE.md) enthält Beispielkalkulationen.
+
+## Online play and card feedback
+- Redesigned room entry, lobby, player progress and round results for phones and desktops.
+- Chess terms and squares appear in blue. After reveal, correct answers turn green and incorrect selections appear in red with text labels. Unordered sets use commas.

@@ -1054,3 +1054,68 @@ header .logo {
     font-size: 14px;
   }
 }
+
+/* Semantic emphasis in digital play only. Scores and print palettes stay separate. */
+.game-app {
+  --answer-green:#08633e;
+  --answer-mint:#d8f6e5;
+  --choice-red:#972443;
+  --choice-rose:#ffe4eb;
+  --focus-blue:#164e90;
+  --focus-ice:#e7f2ff;
+}
+.card-term,.answer-token {
+  font-weight:700;
+  color:var(--focus-blue);
+  background:var(--focus-ice);
+  border-radius:.35em;
+  padding:.03em .21em;
+  box-decoration-break:clone;
+  -webkit-box-decoration-break:clone;
+}
+.answer-token {display:inline-block;padding:.12em .48em;max-width:100%;font-variant-numeric:tabular-nums}
+.card-term.right,.answer-token.right {color:var(--answer-green);background:var(--answer-mint)}
+.answer-token.wrong {color:var(--choice-red);background:var(--choice-rose)}
+.pool-question .card-kicker {
+  display:flex;gap:7px;align-items:center;color:#6032a4;
+  font-size:14px;font-weight:700;line-height:1.35;
+}
+.card-kicker span {font-size:12px;background:#efe9fb;padding:3px 7px;border-radius:6px;letter-spacing:.04em}
+.pool-question .pool-copy h2 {
+  font-size:clamp(22px,2.25vw,32px);line-height:1.35;letter-spacing:-.035em;
+  margin:14px 0; text-wrap:pretty;
+}
+.pool-question .pool-copy h2:focus-visible {outline:2px solid #7146c1;outline-offset:3px;border-radius:4px}
+.pool-question .diagram-note {
+  text-transform:none;letter-spacing:normal;color:#675e75;
+  font-weight:400;font-size:14px;line-height:1.35;
+}
+.pool-question .pool-result {
+  background:#f7f6fb;border:1px solid #eae5f3;line-height:1.45;
+  padding:15px 17px;border-radius:16px;
+}
+.pool-result strong {display:flex;align-items:center;gap:7px;font-size:17px;color:#693aa5}
+.pool-result strong svg {flex:none}
+.pool-result[data-result="right"] strong {color:var(--answer-green)}
+.pool-result .reason {border-top:1px solid #e0dbea;padding-top:10px}
+.pool-result .reason:last-child {margin-bottom:0}
+.pool-result a {font-size:14px;color:#543387;text-decoration:underline}
+.pool-question .pool-copy .card-hint {background:#fff3d3;color:#704008;padding:10px 12px;border-radius:12px}
+.pool-question .answers {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:16px}
+.pool-question .answers button {width:100%;line-height:1.35;text-align:left;justify-content:center;min-height:52px;font-weight:700}
+.pool-question .answers button:last-child:nth-child(odd) {grid-column:1/-1}
+.pool-question .answers button:enabled:hover {border-color:#7146c1;box-shadow:0 3px 9px #2816451a}
+.pool-question .answers button:disabled{cursor:default}
+.pool-boards {min-width:0}
+.pool-boards figure {background:#f6f5f9;padding:10px 12px 4px 4px;border-radius:16px}
+.pool-boards figure figcaption {color:#553880;font-weight:700;margin:0 0 6px 12px}
+.pool-boards .pool-actions {margin-top:8px;justify-content:center}
+.pool-question .card-feedback {margin:0 auto;width:100%;border-top:1px solid #ece8f3;padding-top:10px}
+.pool-panel:has(.pool-question) .pool-question {box-shadow:none;padding:0}
+@media(max-width:720px){
+  .pool-question .pool-copy h2{font-size:20px;margin:6px 0}
+  .pool-question .pool-copy .diagram-note{margin:4px 0}
+  .pool-question .pool-result{padding:10px 12px;font-size:15px}
+  .pool-question .answers button{font-size:15px;padding:8px}
+  .pool-boards figure{padding:6px 6px 0 0;border-radius:10px}
+}

@@ -955,7 +955,6 @@ figcaption {
 .destinations a{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;align-items:center;background:white;border-radius:18px;border:1px solid #e4dbf1;padding:22px;font-size:20px;color:#52288d;text-decoration:none}
 .destinations a:hover,.destinations a:focus-visible{background:#f2ecff;border-color:#753bc3}
 .destinations span{grid-column:1/-1;color:#514765;font-size:16px}
-.destinations a:nth-child(5){grid-column:1/-1}
 .suite-admin{border-top:1px solid #ded5ea;color:#52288d;font-size:16px}
 @media(max-width:1000px){
   .management{grid-column:1/-1}

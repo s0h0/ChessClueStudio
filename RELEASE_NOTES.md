@@ -139,3 +139,6 @@ The project URL opens the Suite. Expand Management & Admin to open Card Studio, 
 
 ## GitHub Actions
 - A pull request to main now verifies one shared build across parallel browser and room jobs. Pages can reuse that exact checked package after a matching merge. Missing evidence triggers full checks. See docs/ROLLBACK.md for manual verification and recovery.
+
+## Demo-Shop
+Die Suite zeigt unter „Shop“ 36 mögliche Produkte, Kurse und Dienstleistungen mit Filtern für Zuhause, Schule und Verein. Der Katalog hat keine Bestellfunktion. Das [Geschäftsmodell](docs/BUSINESS_CASE.md) enthält Beispielkalkulationen.

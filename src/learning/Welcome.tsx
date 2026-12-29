@@ -1,3 +1,4 @@
+import { resumeIndex } from "./resume";
 import { adventures, nextPath, readPaths } from "./adventures";
 import { useState } from "react";
 import { local } from "./mastery";
@@ -13,6 +14,7 @@ export function Welcome() {
     }
   });
   const stats = learningStats(history);
+  const active = resumeIndex(history);
   const next = stats.done === missions.length ? nextPath(readPaths()) : -1;
   return (
     <div className="clueWelcome">
@@ -23,13 +25,15 @@ export function Welcome() {
           : "Lass uns das Brett entdecken."}
       </p>
       <strong>
-        {next >= 0
-          ? adventures[next].group[1]
-          : stats.retry
-            ? "Wiederholen · " +
-              missions.find((m) => m.id === byId.get(stats.retry!)?.objective)
-                ?.title.de
-            : missions[stats.next].title.de}
+        {active !== undefined
+          ? missions[active].title.de
+          : next >= 0
+            ? adventures[next].group[1]
+            : stats.retry
+              ? "Wiederholen · " +
+                missions.find((m) => m.id === byId.get(stats.retry!)?.objective)
+                  ?.title.de
+              : missions[stats.next].title.de}
       </strong>
       <p>
         {stats.done === missions.length
@@ -45,7 +49,16 @@ export function Welcome() {
         </p>
       )}
       <a href="#learn/start">
-        {history.length ? "Weiterlernen" : "Erste Mission starten"} →
+        {next >= 0 || active !== undefined
+          ? "Weiterlernen"
+          : stats.retry
+            ? "Fehler wiederholen"
+            : stats.done === missions.length
+              ? "Wissen festigen"
+              : history.length
+                ? "Weiterlernen"
+                : "Erste Mission starten"}{" "}
+        →
       </a>
       <details>
         <summary>Spitzname auf diesem Gerät</summary>

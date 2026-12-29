@@ -1,5 +1,7 @@
 # Release notes
 
+#35 · Lernen bündelt freie Übungen und Lernpfad. Card Battle online behält bestehende Raumlinks.
+
 #51 · Automatisierte Prüfungen für mobile Ansichten, Barrierefreiheit und Bildabweichungen.
 GitHub Pages kann die Suite ohne gesetzte Trainer-Variable veröffentlichen. Die technische Inhaltsprüfung bleibt aktiv.
 

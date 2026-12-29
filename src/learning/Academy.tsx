@@ -1,3 +1,5 @@
+import { rememberStep, forgetStep, resumeIndex } from "./resume";
+import { pool } from "../pool/catalogue";
 import { Lab } from "./Lab";
 import { getSetting, storeSetting, learningStats, cue, today } from "./profile";
 import { CardText } from "../pool/CardText";
@@ -140,7 +142,7 @@ function Lesson({
     ].join(" ");
   }
   return (
-    <div className="lesson">
+    <div className="lesson" data-task={c.id}>
       <div className="brief">
         <small>
           {kind === "training"
@@ -345,8 +347,12 @@ export function Academy({
   mapRequest: number;
 }) {
   const clearFeedback = useClearFeedback();
+  const [single, pickSingle] = useState("");
   const [poolOpen, openPool] = useState<false | "free" | "review">(false);
-  useEffect(() => openPool(false), [train, mapRequest]);
+  useEffect(() => {
+    openPool(false);
+    pickSingle("");
+  }, [train, mapRequest]);
   const [lang, setLang] = useState<Lang>("de");
   const t = (de: string, en: string) => (lang === "de" ? de : en);
   const [error, warn] = useState(false),
@@ -380,13 +386,42 @@ export function Academy({
   const [launch] = useState(() => location.hash === "#learn/start");
   const [loaded, ready] = useState(false);
   const started = useRef(false);
+  const resume = resumeIndex(history);
+  useEffect(() => {
+    if (
+      loaded &&
+      !error &&
+      active >= 0 &&
+      step &&
+      step.kind !== "training" &&
+      !quick &&
+      !train
+    ) {
+      const planned = plan(missions[active], history);
+      if (!status[active].complete) rememberStep(active, planned);
+      else forgetStep();
+    }
+  }, [active, step, history, loaded, error, train, quick]);
+  function continuePath() {
+    if (train) begin(resume ?? stats.next, true);
+    else if (next >= 0) choosePath(next);
+    else if (resume !== undefined) begin(resume, false);
+    else if (stats.retry) extra(stats.retry);
+    else if (completed === missions.length) begin(stats.next, true);
+    else begin(stats.next, false);
+  }
+  useEffect(() => {
+    if (train && loaded && !step && !poolOpen && !lab)
+      (document.querySelector(".studio-play")?.shadowRoot ?? document)
+        .querySelector(".training-grid")
+        ?.scrollIntoView();
+  }, [train, loaded]);
+
   useEffect(() => {
     if (launch && loaded && valid && !train && !started.current) {
       started.current = true;
       window.history.replaceState(window.history.state, "", "#learn");
-      if (next >= 0) choosePath(next);
-      else if (stats.retry) extra(stats.retry);
-      else begin(stats.next, false);
+      continuePath();
     }
   }, [launch, loaded, train]);
   const badge = [
@@ -493,25 +528,13 @@ export function Academy({
         </a>
         <span className="beta-badge">Beta</span>
         <nav>
-          <a
-            href="#learn"
-            aria-current={!train ? "page" : undefined}
-            onClick={map}
-          >
+          <a href="#learn" aria-current="page" onClick={map}>
             <BookOpen />
             {t("Lernen", "Learn")}
           </a>
-          <a
-            href="#train"
-            aria-current={train ? "page" : undefined}
-            onClick={map}
-          >
-            <Dumbbell />
-            {t("Üben", "Train")}
-          </a>
           <a href="#spielen">
             <Gamepad2 />
-            {"Card Battle online"}
+            {t("Card Battle online", "Card Battle online")}
           </a>
         </nav>
         <select
@@ -576,9 +599,13 @@ export function Academy({
         ) : poolOpen ? (
           <Practice
             training
+            initial={pool.find((e) => e.card.id === single)}
             review={poolOpen === "review"}
             lang={lang}
-            close={() => openPool(false)}
+            close={() => {
+              openPool(false);
+              pickSingle("");
+            }}
           />
         ) : active < 0 ? (
           <>
@@ -620,7 +647,7 @@ export function Academy({
                 <h2>
                   {next >= 0
                     ? adventures[next].group[lang === "de" ? 1 : 2]
-                    : missions[stats.next].title[lang]}
+                    : missions[resume ?? stats.next].title[lang]}
                 </h2>
                 <p>
                   {next >= 0
@@ -628,20 +655,17 @@ export function Academy({
                         "Entdecke das nächste Abenteuer.",
                         "Explore the next adventure.",
                       )
-                    : missions[stats.next].intro[lang]}
+                    : missions[resume ?? stats.next].intro[lang]}
                 </p>
                 <div className="controls">
-                  <button
-                    className="cta"
-                    onClick={() =>
-                      next >= 0 ? choosePath(next) : begin(stats.next, train)
-                    }
-                  >
+                  <button className="cta" onClick={continuePath}>
                     {train
                       ? t("Jetzt trainieren", "Start training")
-                      : history.length
+                      : resume !== undefined
                         ? t("Weiterlernen", "Continue learning")
-                        : t("Erste Mission starten", "Start first mission")}
+                        : history.length
+                          ? t("Weiterlernen", "Continue learning")
+                          : t("Erste Mission starten", "Start first mission")}
                   </button>
                   {stats.retry && (
                     <button onClick={() => extra(stats.retry!)}>
@@ -703,16 +727,44 @@ export function Academy({
                 )}
               </div>
             </section>
-            {
-              <Overview
-                lang={lang}
-                embedded={embedded}
-                open={(review) => {
-                  openPool(review ? "review" : "free");
+            <h2>{t("Freies Üben", "Free practice")}</h2>
+            <Overview
+              lang={lang}
+              embedded={embedded}
+              open={(review) => {
+                pickSingle("");
+                openPool(review ? "review" : "free");
+                window.scrollTo(0, 0);
+              }}
+            />
+            <details className="exercise-index">
+              <summary>
+                {t("Einzelaufgabe wählen", "Choose an exercise")} ·{" "}
+                {pool.length}
+              </summary>
+              <select
+                aria-label={t("Einzelaufgabe", "Single exercise")}
+                value={single}
+                onChange={(e) => pickSingle(e.target.value)}
+              >
+                <option value="">{t("Aufgabe wählen", "Choose")}</option>
+                {pool.map((e, i) => (
+                  <option key={e.card.id} value={e.card.id}>
+                    {i + 1} · {e.card.question[lang].slice(0, 55)}
+                  </option>
+                ))}
+              </select>
+              <button
+                disabled={!single}
+                onClick={() => {
+                  openPool("free");
                   window.scrollTo(0, 0);
                 }}
-              />
-            }
+              >
+                {t("Einzelaufgabe starten", "Start exercise")}
+              </button>
+            </details>
+            <h2>{t("Lernpfad", "Learning path")}</h2>
             <div className="islands">
               {groups.map(([module, de, en], i) => {
                 const entries = missions
@@ -803,7 +855,7 @@ export function Academy({
                   "Progress stays in this browser. Each new task solved without hints earns 5 XP. Pass a checkpoint for a star.",
                 )}
             </p>
-            {train && (
+            {
               <button
                 onClick={() => {
                   if (
@@ -823,7 +875,7 @@ export function Academy({
               >
                 {t("Kartenverlauf löschen", "Clear card history")}
               </button>
-            )}
+            }
             <button
               onClick={() => {
                 if (
@@ -836,6 +888,7 @@ export function Academy({
                 )
                   try {
                     local.clear();
+                    forgetStep();
                     clearPaths();
                     clearFeedback(academy);
                     set([]);

@@ -1,5 +1,7 @@
 # Implementation backlog
 
+#35 · [Navigation und Lernübersicht](docs/reviews/navigation.md). Referenzfreigabe offen.
+
 #51 · [Referenzprüfung](docs/reviews/reference.md) mit 40 Ansichten. Bildfreigabe im PR offen.
 Pages · Trainerprüfung separat dokumentieren. Automatische Inhaltsprüfung und Rollback bleiben erforderlich.
 

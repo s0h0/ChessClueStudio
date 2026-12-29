@@ -10,6 +10,9 @@ test("validate both languages of every public print edition", async ({
   );
   await page.goto("/#studio");
   await expect(page.locator("article")).toHaveCount(300);
+  await expect(
+    page.locator("article b").filter({ hasText: /\[[a-z]+\|/ }),
+  ).toHaveCount(0);
   await page.locator(".management:not([open]) summary").click();
   await page.locator("nav").getByText("Print Studio").click();
   await page.getByLabel("Approved only").uncheck();

@@ -1,3 +1,4 @@
+import { questionLabel } from "./language";
 import { CardFeedback } from "./feedback";
 import { studyCards } from "./order";
 import { useState, useEffect } from "react";
@@ -79,7 +80,7 @@ export function Design({
           >
             {cards.map((c, i) => (
               <option value={c.id} key={c.id}>
-                {i + 1} · {c.question[lang] || c.id}
+                {i + 1} · {questionLabel(c.question[lang] || c.id)}
               </option>
             ))}
           </select>

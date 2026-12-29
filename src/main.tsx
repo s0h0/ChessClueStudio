@@ -104,6 +104,7 @@ function historyURL(hash: string) {
 }
 const StudioPlay = lazy(() => import("./StudioPlay"));
 function playRoute() {
+  if (location.hash === "#learn/start") return "#learn";
   if (!location.hash || location.hash === "#suite") return "#suite";
   return /^#(spielen(?:\/.*)?|learn|train|coach|probieren|regeln|start|kaufen|verkaufsplan)$/.test(
     location.hash,

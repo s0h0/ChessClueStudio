@@ -1,12 +1,7 @@
 import { useState } from "react";
 import { local } from "./mastery";
 import { byId, missions } from "./catalogue";
-import {
-  getSetting,
-  storeSetting,
-  learningStats,
-  requestLesson,
-} from "./profile";
+import { getSetting, storeSetting, learningStats } from "./profile";
 export function Welcome() {
   const [name, set] = useState(() => getSetting("nickname"));
   const [history] = useState(() => {
@@ -35,7 +30,7 @@ export function Welcome() {
       <p>
         {stats.done} / {missions.length} Sterne · {stats.xp} XP
       </p>
-      <a href="#learn" onClick={requestLesson}>
+      <a href="#learn/start">
         {history.length ? "Weiterlernen" : "Erste Mission starten"} →
       </a>
       <details>

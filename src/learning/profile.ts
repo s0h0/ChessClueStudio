@@ -63,15 +63,6 @@ export function learningStats(history: Attempt[], status = states(history)) {
     done: status.filter((s) => s.complete && s.unlocked).length,
   };
 }
-let start = false;
-export function requestLesson() {
-  start = true;
-}
-export function consumeLesson() {
-  const requested = start;
-  start = false;
-  return requested;
-}
 let audio: AudioContext | undefined;
 export function cue(ok: boolean) {
   if (getSetting("sound") !== "on" || !window.AudioContext) return;

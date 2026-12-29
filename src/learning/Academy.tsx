@@ -1,12 +1,5 @@
 import { Lab } from "./Lab";
-import {
-  getSetting,
-  storeSetting,
-  learningStats,
-  consumeLesson,
-  cue,
-  today,
-} from "./profile";
+import { getSetting, storeSetting, learningStats, cue, today } from "./profile";
 import { CardText } from "../pool/CardText";
 import { CardFeedback, useClearFeedback } from "../feedback";
 import { useEffect, useState, useRef } from "react";
@@ -379,12 +372,13 @@ export function Academy({
   }, []);
   const [lab, openLab] = useState(false);
   const [quick, quickSet] = useState(false);
-  const [launch] = useState(consumeLesson);
+  const [launch] = useState(() => location.hash === "#learn/start");
   const [loaded, ready] = useState(false);
   const started = useRef(false);
   useEffect(() => {
     if (launch && loaded && valid && !train && !started.current) {
       started.current = true;
+      window.history.replaceState(window.history.state, "", "#learn");
       if (stats.retry) extra(stats.retry);
       else begin(stats.next, false);
     }

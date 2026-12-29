@@ -1,5 +1,11 @@
 # Implementation backlog
 
+## KDP cover designs
+
+- [x] Design coordinated Q1 puzzle-book and A1 workbook fronts, backs and full paperback wraps; add editable inputs, 300 DPI artwork, source PDFs and a public [gallery](https://s0h0.github.io/ChessClueStudio/kdp/).
+- [x] Complete scoped geometry/artifact checks and independent product, production/architecture, UX and QA reviews. See [review record](docs/reviews/kdp-covers.md).
+- [ ] Confirm final interiors/page counts, author/ISBN, copy/rights and AI disclosure; regenerate against the final KDP template, complete colour approval, Previewer and physical proof.
+
 ## Online learning game cards
 
 - [x] Simplify Academy question/answer cards and shared practice cards with a raised board, compact question panel and responsive game stage.

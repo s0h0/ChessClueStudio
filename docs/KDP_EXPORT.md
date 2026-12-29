@@ -2,6 +2,8 @@
 
 Status: implementation specification, not an implemented exporter or a print approval. Requested 2026-12-29. [Implementation prompt](prompts/IMPLEMENT_KDP_BOOK_EXPORT.md) · [Existing KDP product/cost model](KDP.md).
 
+The two preset cover designs now have a separate [editable cover package](../design/kdp/README.md) and [preview gallery](https://s0h0.github.io/ChessClueStudio/kdp/). They are design drafts based on assumed page counts, not a completed book export or KDP upload approval.
+
 ## Outcome and boundaries
 
 Generate a complete paperback publication package locally from an explicitly selected Studio collection. Preserve existing card exports, v2 projects, stable exercise IDs, learning history, scoring and invitation URLs.

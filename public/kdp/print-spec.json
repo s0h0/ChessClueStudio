@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "checkedDate": "2026-12-29",
+  "paper": "white",
+  "interiorInk": "black",
+  "binding": "paperback",
+  "sources": [
+    "https://kdp.amazon.com/en_US/help/topic/G201953020",
+    "https://kdp.amazon.com/en_US/help/topic/G5HDYGP4BXLX4RUW"
+  ],
+  "editions": [
+    {
+      "id": "q1",
+      "preset": "Q1",
+      "status": "design-draft",
+      "title": "Schach entdecken",
+      "subtitle": "Das Rätselbuch",
+      "author": null,
+      "isbn": null,
+      "assumedPages": 100,
+      "finalPageCountConfirmed": false,
+      "trimInches": [
+        6,
+        9
+      ],
+      "trimMm": [
+        152.39999999999998,
+        228.59999999999997
+      ],
+      "spineMm": 5.72008,
+      "wrapMm": [
+        316.87008,
+        234.95
+      ],
+      "outerBleedMm": 3.175,
+      "safeInsetMm": 6.35,
+      "barcodeFromBackTrimBottomLeftMm": [
+        95.24999999999999,
+        6.35,
+        50.8,
+        30.479999999999993
+      ],
+      "mascotEffectiveDpi": 373.126,
+      "frontBackPreviewDpi": 300,
+      "colorSpace": "DeviceRGB",
+      "flattenedDraftPdf": true,
+      "editableSource": "design/kdp/cover-design.json + design/kdp/build-covers.py",
+      "sourcePdfHasLiveTextAndTransparency": true
+    },
+    {
+      "id": "a1",
+      "preset": "A1",
+      "status": "design-draft",
+      "title": "Schach trainieren",
+      "subtitle": "Das Arbeitsheft",
+      "author": null,
+      "isbn": null,
+      "assumedPages": 120,
+      "finalPageCountConfirmed": false,
+      "trimInches": [
+        8.5,
+        11
+      ],
+      "trimMm": [
+        215.89999999999998,
+        279.4
+      ],
+      "spineMm": 6.864096000000001,
+      "wrapMm": [
+        445.014096,
+        285.74999999999994
+      ],
+      "outerBleedMm": 3.175,
+      "safeInsetMm": 6.35,
+      "barcodeFromBackTrimBottomLeftMm": [
+        158.74999999999997,
+        6.35,
+        50.8,
+        30.479999999999993
+      ],
+      "mascotEffectiveDpi": 310.9383333333333,
+      "frontBackPreviewDpi": 300,
+      "colorSpace": "DeviceRGB",
+      "flattenedDraftPdf": true,
+      "editableSource": "design/kdp/cover-design.json + design/kdp/build-covers.py",
+      "sourcePdfHasLiveTextAndTransparency": true
+    }
+  ]
+}

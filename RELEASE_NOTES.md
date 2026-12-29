@@ -1,5 +1,9 @@
 # Release notes
 
+## KDP cover designs · 2026-12-29
+
+Added coordinated front/back designs and exact-size wrap drafts for the planned 6 × 9-inch Q1 puzzle book and 8.5 × 11-inch A1 workbook. The [cover gallery](https://s0h0.github.io/ChessClueStudio/kdp/) provides 300 DPI flat artwork, flattened wrap PDFs, vector source PDFs and production-status details. Editable inputs and the scoped compositor are in [design/kdp](design/kdp/README.md). Final page counts, author/ISBN, colour approval and physical proof remain pending. The book-export module and existing app behavior are unchanged.
+
 ## Online learning game cards · 2026-12-29
 
 Learning questions now use a compact question panel beside a raised chessboard on a dark game stage. Phone and tablet layouts stack the question, board and feedback. Shared practice cards use the same presentation, with readable repair instructions and distinct answer buttons. Existing exercises, hints, keyboard input, saved learning progress, game points and invitation links are preserved. [Review and verification](docs/reviews/learning-game-cards.md).

@@ -80,3 +80,38 @@ it("keeps one solution per choice and varies its position across the master and 
     expect(Math.max(...counts)).toBeLessThanOrEqual(1.5 * Math.min(...counts));
   }
 });
+
+it("starts Foundations with 32 ordered teaching cards and hides solutions", () => {
+  const block = cards.slice(0, 32);
+  expect(new Set(block.map((c) => c.objective)).size).toBe(8);
+  block.forEach((card, i) => {
+    expect(card.id).toBe("M01-board-" + String(i + 1).padStart(3, "0"));
+    expect(card.editions[0]).toMatchObject({ deck: "basics", order: i + 1 });
+    expect(card.prerequisites).toBe(
+      block[4 * Math.floor(i / 4) - 1]?.objective ?? "",
+    );
+    expect(card.stage).toBe(["P1", "P2", "P3", "P5"][i % 4]);
+    for (const board of card.front) {
+      expect(board.kind).toBe("teaching");
+      expect(
+        board.marks.every(
+          (m) =>
+            m.stage === 0 && ["neutral", "candidate", "focus"].includes(m.role),
+        ),
+      ).toBe(true);
+    }
+    expect(card.back[0].marks.every((m) => m.stage === 4)).toBe(true);
+    expect(card.back[0].orientation).toBe(
+      i === 7 || i >= 28 ? "black" : "white",
+    );
+  });
+  expect(
+    cards
+      .slice(32)
+      .every((c) =>
+        c.editions.every(
+          (e) => e.deck !== "basics" || (e.order ?? Infinity) > 32,
+        ),
+      ),
+  ).toBe(true);
+});

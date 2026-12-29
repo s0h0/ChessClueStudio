@@ -9,7 +9,7 @@ test("validate both languages of every public print edition", async ({
     JSON.parse(readFileSync("public/ChessClueMaster.json", "utf8")),
   );
   await page.goto("/#studio");
-  await expect(page.locator("article")).toHaveCount(300);
+  await expect(page.locator("article")).toHaveCount(332);
   await expect(
     page.locator("article b").filter({ hasText: /\[[a-z]+\|/ }),
   ).toHaveCount(0);
@@ -66,6 +66,7 @@ test("print choices have inner padding on single and wrapped lines", async ({
   page,
 }) => {
   await page.goto("/#modern");
+  await page.getByLabel("Preview card").selectOption("1");
   const front = page.locator(".modern-pair .proof-card").first();
   await expect(front.locator("[data-option-panel]")).toHaveCount(4);
   await page.evaluate(() => document.fonts.ready);

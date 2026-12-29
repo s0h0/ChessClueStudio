@@ -1,5 +1,6 @@
+import type { PrintEntry } from "./printBatch";
 import { face } from "./layout";
-import { issues, type Project, type Card } from "./model";
+import { issues, type Project } from "./model";
 
 export function sheetSize(p: Project) {
   const { width, height, bleed } = p.layout;
@@ -10,9 +11,8 @@ export function sheetSize(p: Project) {
 
 export async function inspectBatch(
   p: Project,
-  cards: Card[],
+  cards: PrintEntry[],
   lang: string,
-  deck: string,
   mode: string,
 ) {
   await Promise.all(
@@ -28,7 +28,7 @@ export async function inspectBatch(
   const paired = p.languages.includes("en") && p.languages.includes("de");
   const languages = paired ? new Set([lang, "de", "en"]) : [lang];
   const decoded = new Map<string, boolean>();
-  for (const c of cards) {
+  for (const { card: c, deck } of cards) {
     const artwork = [c.picture, c.reverse, ...c.options.map((o) => o.image)];
     for (const [i, src] of artwork.entries()) {
       if (!src) continue;

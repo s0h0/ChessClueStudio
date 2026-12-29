@@ -57,11 +57,11 @@ import {
   roles,
   themes,
   issues,
-  reviews,
   type Project,
   type Card,
 } from "./model";
 import { samples } from "./samples";
+import { approved, printBatch } from "./printBatch";
 import { PrintCheck } from "./PrintCheck";
 import { restoreMedia, mediaSlots } from "./legacyMedia";
 import { openVault, seal, encode } from "./vault";
@@ -97,9 +97,6 @@ function initial() {
   } catch {
     return samples();
   }
-}
-function approved(c: Card) {
-  return c.approved && reviews.every((r) => c.checks.includes(r));
 }
 function historyURL(hash: string) {
   window.history.replaceState(
@@ -169,6 +166,7 @@ function App() {
     [note, tell] = useState(""),
     [busy, wait] = useState(false),
     [newKind, make] = useState<Card["kind"]>("diagram"),
+    [printIds, setPrintIds] = useState<string[] | null>(null),
     [only, restrict] = useState(true),
     [mode, output] = useState("Alternating"),
     [difficulty, rank] = useState("All levels"),
@@ -303,6 +301,7 @@ function App() {
     pick("");
     select("");
     check([]);
+    setPrintIds(null);
     password("");
     mark(false);
     clear();
@@ -424,10 +423,6 @@ function App() {
     while (j >= 0 && fixedSlot(members[j])) j--;
     return j;
   };
-  const batch = members.filter(
-    (c) =>
-      (!selected.length || selected.includes(c.id)) && (!only || approved(c)),
-  );
   const layout = p.layout;
   const deckSelect = (all = false) => (
     <label>
@@ -881,13 +876,71 @@ function App() {
         </div>
       </section>
     );
-  } else if (tab === 4)
+  } else if (tab === 4) {
+    const { rows, counts, hasInsert } = printBatch(
+      p,
+      printIds ?? [active.id],
+      lang,
+      selected,
+      only,
+    );
+    const preview =
+      rows[0] ??
+      (printIds === null && members[0]
+        ? { card: members[0], deck: active.id }
+        : null);
+    const deckIds = counts.map((d) => d.id);
     body = (
       <div className="work">
         <section className="panel">
           <h2>Proof settings</h2>
+          <div className="actions">
+            <label>
+              <input
+                type="checkbox"
+                checked={printIds !== null}
+                onChange={() =>
+                  setPrintIds(printIds === null ? [active.id] : null)
+                }
+              />{" "}
+              Multiple decks
+            </label>
+            <button onClick={() => setPrintIds(p.decks.map((d) => d.id))}>
+              Select all decks
+            </button>
+            {printIds !== null && (
+              <button onClick={() => setPrintIds([])}>Clear decks</button>
+            )}
+          </div>
+          {printIds !== null && (
+            <fieldset className="print-decks">
+              <legend>
+                Print order · {counts.length} of {p.decks.length} decks
+              </legend>
+              {p.decks.map(({ id, name }) => {
+                const match = counts.find((d) => d.id === id);
+                return (
+                  <label key={id}>
+                    <input
+                      type="checkbox"
+                      checked={!!match}
+                      onChange={() =>
+                        setPrintIds(
+                          match
+                            ? deckIds.filter((k) => k !== id)
+                            : [...deckIds, id],
+                        )
+                      }
+                    />
+                    <span>{name}</span>
+                    {match && <small>{match.count} matched</small>}
+                  </label>
+                );
+              })}
+            </fieldset>
+          )}
           <div className="row">
-            {deckSelect()}
+            {printIds === null && deckSelect()}
             <Field
               label="Pages"
               options={["Alternating", "Separate", "A4 duplex"]}
@@ -903,15 +956,29 @@ function App() {
             />{" "}
             Approved only
           </label>
-          <p>
-            {batch.length} matching cards ·{" "}
-            {selected.length ? "Catalogue selection" : "Entire deck"} · {lang}
+          <p aria-live="polite">
+            {rows.length} matching cards ·{" "}
+            {selected.length
+              ? "Catalogue selection"
+              : counts.length === 1
+                ? "Entire deck"
+                : "Selected decks"}{" "}
+            · {lang}
+            {hasInsert && (
+              <>
+                <br />
+                Includes one shared A6 rules card at the start.
+              </>
+            )}
           </p>
+          {selected.length > 0 && (
+            <button onClick={() => check([])}>Clear catalogue selection</button>
+          )}
           <PrintCheck
             p={p}
-            batch={batch}
+            batch={rows}
             lang={lang}
-            deck={active.id}
+            decks={deckIds}
             mode={mode}
             only={only}
             run={run}
@@ -984,14 +1051,11 @@ function App() {
           </details>
         </section>
         <div className="preview">
-          {(batch[0] || members[0]) && (
+          {preview && (
             <div className="faces">
               {[false, true].map((b) => (
                 <div key={String(b)}>
-                  {
-                    face(batch[0] || members[0], p, lang, active.id, b, true)
-                      .svg
-                  }
+                  {face(preview.card, p, lang, preview.deck, b, true).svg}
                 </div>
               ))}
             </div>
@@ -999,7 +1063,7 @@ function App() {
         </div>
       </div>
     );
-  else
+  } else
     body = (
       <div className="columns">
         <section className="panel">
@@ -1322,6 +1386,7 @@ function App() {
               resetAudit();
               setMasterLoaded(false);
               setBook(undefined);
+              setPrintIds(null);
               set(empty());
               remember([]);
               password("");

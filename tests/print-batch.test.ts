@@ -1,0 +1,54 @@
+import { readFileSync } from "node:fs";
+import { expect, it } from "vitest";
+import { parse, reviews } from "../src/model";
+import { deckCards } from "../src/order";
+import { printBatch } from "../src/printBatch";
+
+const project = parse(
+  JSON.parse(readFileSync("public/ChessClueMaster.json", "utf8")),
+);
+const ids = project.decks.map((d) => d.id);
+
+it("prints one shared insert then all ten intact playing sequences in project order", () => {
+  const { rows, counts } = printBatch(
+    project,
+    [...ids].reverse(),
+    "de",
+    [],
+    false,
+  );
+  expect(rows).toHaveLength(431);
+  expect(rows[0].card.kind).toBe("rules");
+  expect(rows.filter((x) => x.card.kind === "rules")).toHaveLength(1);
+  expect(counts.map((x) => x.id)).toEqual(ids);
+  expect(rows.slice(1)).toEqual(
+    ids.flatMap((deck) =>
+      deckCards(project, deck)
+        .slice(1)
+        .map((card) => ({ deck, card })),
+    ),
+  );
+});
+
+it("filters before choosing the insert, preserves custom rules and repeated editions", () => {
+  const p = structuredClone(project);
+  const a = deckCards(p, ids[0])[0],
+    b = deckCards(p, ids[1])[0];
+  const shared = deckCards(p, ids[0])[1];
+  shared.editions.push({ ...shared.editions[0], deck: ids[1], points: 3 });
+  p.cards = [a, b, shared];
+  b.approved = true;
+  b.checks = [...reviews];
+  const decks = ids.slice(0, 2);
+  expect(
+    printBatch(p, decks, "de", [], true).rows.map((r) => r.card.id),
+  ).toEqual([b.id]);
+  expect(
+    printBatch(p, decks, "de", [shared.id], false).rows.map((r) => r.deck),
+  ).toEqual(decks);
+  expect(printBatch(p, [], "de", [], false).rows).toEqual([]);
+  b.answer.de += "!";
+  expect(
+    printBatch(p, decks, "de", [], false).rows.map((r) => r.card.id),
+  ).toEqual([a.id, shared.id, b.id, shared.id]);
+});

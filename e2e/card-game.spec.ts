@@ -52,6 +52,9 @@ test("Card Game catalogue, examples, rules and learning map", async ({
   await game.getByText("Lösung zeigen").click();
   await expect(game.getByRole("status")).toContainText("d4");
   await game.getByText("Spielregeln", { exact: true }).click();
+  await expect(game.locator(".cg-rules p")).toContainText(
+    "Ein Deck reicht für alle.",
+  );
   await game.getByText("Weiter", { exact: true }).click();
   await expect(game.locator(".cg-rules p")).toContainText("Reihum");
   await game.getByText("Alle Lernziele", { exact: true }).click();
@@ -96,6 +99,10 @@ test("Basics tiles open a standalone set catalogue", async ({ page }) => {
   await page.goto("/#kartenspiele/basics");
   await page.reload();
   await expect(page.locator(".sets-grid section")).toHaveCount(10);
+  await expect(page.getByText(/Jedes Deck ist einzeln spielbar/)).toBeVisible();
+  await expect(
+    page.locator(".sets-info b", { hasText: "Einstieg" }),
+  ).toHaveCount(10);
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(320);

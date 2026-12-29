@@ -76,7 +76,7 @@ export default function Worksheets() {
       <p>Ausmalen, ausprobieren und kleine Schach-Abenteuer erleben. Mit dem Einhorn an deiner Seite!</p>
       <button className="ws-primary" onClick={e=>{if(!available){chooseTopic(pack.deckId);return;}e.currentTarget.closest('.worksheets')?.querySelector('#ws-explore')?.scrollIntoView({behavior:'auto',block:'start'});}}>{available?'Zu den 5 Blättern':'Erstes Thema entdecken'} <ArrowRight size={18} aria-hidden="true" /></button>
     </div><img className="ws-hero-art" src={brand("explorer.webp")} alt="Fröhliches ChessClue-Einhorn mit Buntstiften, Papiersternen und einer Bastel-Schatzkiste" width="1000" height="667"/></section>
-    <div className="ws-topic"><label htmlFor="ws-topic">Lernthema</label><select id="ws-topic" value={topic} onChange={e=>{chooseTopic(e.target.value);choosePage(0);}}>{sets.map(item=><option key={item.id} value={item.id}>{item.name}{item.id===pack.deckId?" · PDFs verfügbar":" · In Vorbereitung"}</option>)}</select><p><b>{set.target}</b> · Vorkenntnisse: {set.required}</p></div>
+    <div className="ws-topic"><label htmlFor="ws-topic">Lernthema</label><select id="ws-topic" value={topic} onChange={e=>{chooseTopic(e.target.value);choosePage(0);}}>{sets.map(item=><option key={item.id} value={item.id}>{item.name}{item.id===pack.deckId?" · PDFs verfügbar":" · In Vorbereitung"}</option>)}</select><p><b>{set.target}</b> · Einstieg · {set.start}</p></div>
     {!available ? <p role="status" className="ws-planned">In Vorbereitung. Für dieses Thema sind noch keine PDFs verfügbar. Auch dieses Paket erhält fünf farbige Arbeitsblätter, Lösungen und eine A4-Präsentationshilfe.</p> : <>
       <PaintingBoard />
       <section id="ws-explore" className="ws-preview" aria-labelledby="ws-preview-title">

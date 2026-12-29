@@ -4,6 +4,8 @@ import assert from "node:assert/strict";
 const concept = execFileSync("pdftotext", ["public/Mini-Decks.pdf", "-"], {
   encoding: "utf8",
 }).split("\f");
+assert.match(concept[0], /Jedes Deck ist einzeln spielbar/);
+assert.doesNotMatch(concept.slice(0, 6).join(" "), /Vorkenntnisse/);
 assert.match(concept[0], /Erklärt neue Schachwörter vor der ersten Aufgabe/);
 assert.match(concept[0], /Nur das Lösungswort ist fett und grün/);
 assert.match(concept[7], /Blau gestrichelter Rahmen/);
@@ -19,8 +21,10 @@ const rules = execFileSync(
   ["public/ChessClue-Regelkarte-A6.pdf", "-"],
   { encoding: "utf8" },
 );
-assert.ok(rules.includes("Spielt neue Decks der Reihe nach."));
-assert.ok(rules.includes("Mischt jedes Deck erst zum Wiederholen."));
+assert.ok(rules.includes("Ein Deck reicht für alle."));
+assert.ok(rules.includes("Ist das Deck leer, zählen nur volle Runden."));
+assert.ok(rules.includes("Spielt die Karten der Reihe nach."));
+assert.ok(rules.includes("Mischt erst zum Wiederholen."));
 const pairs = execFileSync(
   "pdftotext",
   ["public/Regel-und-Fantasiekarten.pdf", "-"],
@@ -30,9 +34,10 @@ for (let i = 0; i < 20; i += 2) {
   for (const step of [
     "Spielregeln",
     "Wählt euer Deck",
+    "Ein Deck reicht für alle.",
     "Bereitet die Runde vor",
-    "Spielt neue Decks der Reihe nach.",
-    "Mischt jedes Deck erst zum Wiederholen.",
+    "Spielt die Karten der Reihe nach.",
+    "Mischt erst zum Wiederholen.",
     "Jetzt bist du dran!",
     "Dreht die Karte um",
     "Sammelt Punkte",

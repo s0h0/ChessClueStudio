@@ -145,7 +145,7 @@ function Try() {
 const steps = [
   [
     "Vorbereiten",
-    "Wählt für jede Person ein passendes Deck. Spielt das Grunddeck zuerst ab Karte 001 in aufsteigender Reihenfolge. Mischt es erst zur Wiederholung. Andere Decks mischt ihr getrennt. Legt die Karten mit dem Fragezeichen nach oben. Vereinbart fünf oder zehn Runden und ob zusätzliche Tipps erlaubt sind.",
+    "Ein Deck reicht für alle. Lest bei den Mini-Decks die Geschichte und legt die letzten vier Karten für den Abschlusstest beiseite. Spielt die Aufgaben der Reihe nach. Mischt erst zum Wiederholen. Legt die Karten mit dem Fragezeichen nach oben. Vereinbart fünf oder zehn Runden und ob zusätzliche Tipps erlaubt sind.",
   ],
   [
     "Rätseln",

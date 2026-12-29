@@ -11,11 +11,17 @@ Die [Redaktionsregeln](CONCEPT.md#redaktion-der-mini-decks) und die [Farblegende
 
 ### Schachbegriffe einführen
 
-1. Geht die Karten in Spielreihenfolge durch. Prüft zuerst, was die angegebenen Vorkenntnisse abdecken. Lest auch Überschriften, Auswahlwörter, Bildtexte, Hinweise und Rückseiten. Vorwissen aus anderen Decks darf nur im angegebenen Umfang vorausgesetzt werden.
+1. **Jedes Deck muss einzeln spielbar sein.** Legt alle anderen Decks weg und startet die Prüfung für jedes Deck neu. Beginnt mit Regelkarte und Geschichte. Geht alle Aufgaben in Spielreihenfolge durch. Lest auch Überschriften, Auswahlwörter, Bildtexte, Hinweise und Rückseiten. Kein anderes Deck, Glossar oder Set mit Aktionskarten darf eine Lücke schließen.
 2. Zeigt zuerst eine Handlung oder Stellung. Nennt dann den Begriff und erklärt ihn mit vertrauten Wörtern. Beispiel für Deck 03 · „Kannst du eine gegnerische Figur schlagen, greifst du sie an.“ Beim bloßen Angriff bleiben beide Figuren auf dem Brett. Erst der ausgeführte Schlag verändert die Stellung.
 3. Gebt beim ersten Abfragen einen sichtbaren Tipp, der den Blick auf das Merkmal lenkt. Die Erklärung darf nicht erst nach der benötigten Entscheidung auftauchen. Wird ein Wort erst auf der Rückseite benannt, muss die Aufgabe vollständig ohne dieses Wort lösbar sein. Vermeidet unbekannte Fachbegriffe auch in falschen Antworten.
 4. Greift den Begriff in einer anderen Stellung wieder auf. Trennt ähnliche Wörter wie Angriff und Schlag oder Schach und Matt. Erklärt auch Zeichen und Abkürzungen vor der ersten Anwendung. Führt im Test keine neuen Wörter ein.
 5. Haltet die erste Begegnung und die spätere Anwendung im Review fest. Nach einer Umstellung auch die betroffenen Folgekarten prüfen. Ein Glossar oder ein späterer Treffer in der Suche ersetzt die Erklärung auf der Karte nicht.
+
+### Jedes Deck für sich prüfen
+
+Haltet pro Deck fest, welche Karte eine Handlung vormacht, wann ein Gegenbeispiel folgt und wo das Kind sie selbst anwendet. Prüft auch, ob es Feldnamen ablesen, die Zugrichtung erkennen und Zeichen entschlüsseln kann. Eine Erklärung auf der Rückseite zählt frühestens für die nächste Aufgabe. Fehlt die Grundlage, vereinfacht zuerst den Auftrag oder zeigt den Schritt im sichtbaren Tipp. Lasst die letzten vier Aufgaben frei von Tipps und neuen Begriffen.
+
+Beispiel aus Deck 04 · Folgt dem Turm bis zum König und fragt nach der Gefahr. Der Tipp erklärt den Angriff. Erst danach bekommt die Gefahr ihren Namen „Schach“. Auf der nächsten Karte versperrt der Läufer den Weg. Die Erklärung in Deck 03 zählt bei diesem Durchgang nicht. Siehe [Prüfung der zehn Einzeldecks](reviews/einzelstart.md).
 
 ### Mit einer Bildergeschichte beginnen
 
@@ -23,7 +29,7 @@ Legt die doppelseitige [Geschichtenkarte](../public/ChessClue-Geschichtenkarte-A
 
 ### Zugregeln vor der ersten Anwendung
 
-1. Spielt aus Sicht eines Kindes mit genau den genannten Vorkenntnissen. Lasst die Lösung verdeckt. Schreibt für jede Aufgabe auf, was das Kind entscheiden muss. Welche frühere Erklärung oder welche Stelle auf der Vorderseite hilft dabei? Ein Tipp zum Ablesen der Koordinaten erklärt keine Zugregel.
+1. Spielt aus Sicht eines Kindes ohne Vorwissen aus anderen Decks. Lasst die Lösung verdeckt. Schreibt für jede Aufgabe auf, was das Kind entscheiden muss. Welche frühere Erklärung oder welche Stelle auf der Vorderseite hilft dabei? Ein Tipp zum Ablesen der Koordinaten erklärt keine Zugregel.
 2. Beginnt jede Figur mit einer kurzen Regel und einer einfachen Frage zu einem Ziel. Das leere Zielfeld erhält als einziges Feld den blau gestrichelten Rahmen. Die Figur ist am Bild zu erkennen. Wechselt zwischen erlaubten und verbotenen Zielen. Bei mehreren Alternativen bekommen die Wahlfelder gelbe Rahmen.
 3. Zeigt bei einem Nein das Hindernis oder den Fehler und mindestens einen erlaubten Weg, sofern es einen gibt. Zeichnet keinen Lösungspfeil durch ein Hindernis. Stellt bei einem Schlag die schlagende Figur auf das Ziel und entfernt die geschlagene. Beim bloßen Angriff bleiben beide stehen.
 4. Ändert danach eine Bedingung, etwa die Richtung oder die Farbe der Figur auf dem Ziel. Fragt nach dem Grund. Prüft vor jeder gemischten Aufgabe auch die Regeln der anderen Figuren. Haltet im Review den Einstieg, das Gegenbeispiel und eine Aufgabe ohne Hilfe fest. Trennt dabei die Prüfung der Karten vom beobachteten Lernerfolg.

@@ -4,7 +4,7 @@
     "name": "01 · Entdecke das Schachbrett",
     "color": "#006e68",
     "target": "Ich richte das Brett aus und finde Felder nach ihrem Namen.",
-    "required": "Keine",
+    "start": "Fahr mit dem Finger um ein Feld. Ist es hell oder dunkel?",
     "count": 35,
     "topics": [
       "Regelkarte",
@@ -25,7 +25,7 @@
     "name": "02 · Meine Schachfiguren",
     "color": "#5741a2",
     "target": "Ich erkenne alle sechs Figurenarten und baue die Startstellung auf.",
-    "required": "Keine",
+    "start": "Such den König am kleinen Kreuz auf seinem Kopf.",
     "count": 35,
     "topics": [
       "Regelkarte",
@@ -46,7 +46,7 @@
     "name": "03 · So ziehen die Figuren",
     "color": "#006f88",
     "target": "Ich zeige Wege, finde Hindernisse und unterscheide Ziehen und Schlagen.",
-    "required": "Figuren erkennen. Zeigen genügt, Feldnamen sind am Anfang nicht nötig. Spielt zuerst der Reihe nach. Jede Figur hat eine Geschichte und einen Merkspruch.",
+    "start": "Folge dem Turm mit dem Finger. Zeigen genügt.",
     "count": 83,
     "topics": [
       "Regelkarte",
@@ -73,7 +73,7 @@
     "name": "04 · Schütze deinen König",
     "color": "#9d3a54",
     "target": "Ich erkenne Schach, wähle eine sichere Antwort und kenne die Sonderzüge.",
-    "required": "Zugregeln",
+    "start": "Folge dem Pfeil vom Turm zum König. Ist der Weg frei?",
     "count": 51,
     "topics": [
       "Regelkarte",
@@ -98,7 +98,7 @@
     "name": "05 · Angriff und Verteidigung",
     "color": "#a33e55",
     "target": "Ich finde bedrohte Figuren und zeige, wie ich sie retten kann.",
-    "required": "Zugregeln und Schach",
+    "start": "Halte beim ersten Stein vor dem Turm an. Wen könnte er schlagen?",
     "count": 43,
     "topics": [
       "Regelkarte",
@@ -121,7 +121,7 @@
     "name": "06 · Werde ein Taktikfuchs",
     "color": "#973e12",
     "target": "Ich entdecke Doppelangriffe, Fesselungen und kurze Kombinationen.",
-    "required": "Angriff und Deckung",
+    "start": "Zeig die beiden Felder schräg vor dem weißen Bauern.",
     "count": 51,
     "topics": [
       "Regelkarte",
@@ -146,7 +146,7 @@
     "name": "07 · Schachmatt!",
     "color": "#81367d",
     "target": "Ich erkenne Mattbilder und löse Matt in einem oder zwei eigenen Zügen.",
-    "required": "Schach und Matt",
+    "start": "Wie rettest du den König? Probier zuerst, mit ihm wegzuziehen.",
     "count": 51,
     "topics": [
       "Regelkarte",
@@ -171,7 +171,7 @@
     "name": "08 · Die ersten Züge",
     "color": "#285d98",
     "target": "Ich entwickle meine Figuren, kämpfe um die Mitte und bringe den König in Sicherheit.",
-    "required": "Zugregeln und Rochade",
+    "start": "Such die vier Felder, die sich in der Brettmitte berühren.",
     "count": 35,
     "topics": [
       "Regelkarte",
@@ -192,7 +192,7 @@
     "name": "09 · Meistere das Endspiel",
     "color": "#006558",
     "target": "Ich aktiviere den König, begleite Freibauern und unterscheide Gewinn, Patt und Remis.",
-    "required": "Schach, Patt und Umwandlung",
+    "start": "Zeig, wohin der König mit einem Schritt kommt.",
     "count": 43,
     "topics": [
       "Regelkarte",
@@ -215,7 +215,7 @@
     "name": "10 · Denke wie ein Schachmeister",
     "color": "#423b85",
     "target": "Ich vergleiche Pläne, beachte die Antwort der Gegenseite und begründe meine Wahl.",
-    "required": "Zugregeln, Angriff und Deckung",
+    "start": "Schau nach jedem Zug der anderen Seite, was jetzt in Gefahr ist.",
     "count": 43,
     "topics": [
       "Regelkarte",

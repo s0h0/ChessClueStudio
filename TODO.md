@@ -1,5 +1,10 @@
 # Implementation backlog
 
+## Jedes Deck für sich
+
+- [x] [Alle zehn Lernwege](docs/reviews/einzelstart.md) in Spielreihenfolge prüfen. Gemeinsame Regelkarte, Aufgaben, Druckmuster und Einstiege im Katalog abgleichen.
+- [ ] Neue Gruppen je mit nur einem Deck spielen lassen. Zusatzfragen beim ersten Zug, beim Matt in zwei und bei der Rochade erfassen. Mit Trainer und am beidseitigen Papierabzug prüfen.
+
 ## Deck 04 · Schütze deinen König
 
 - [x] [48 Aufgaben](docs/reviews/deck-04.md) vom Angriff bis zur eigenständigen Rettung überarbeiten. Sonderzüge schrittweise zeigen und die Rückseiten prüfen.

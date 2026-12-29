@@ -1,5 +1,7 @@
 # Deck 04 · Schütze deinen König
 
+> Frühere Fassung. Der [aktuelle Review aller zehn Einzeldecks](einzelstart.md) ersetzt die damaligen Angaben zu Vorwissen, Einstiegen und Tipps.
+
 ## Ergebnis der Durchsicht
 
 Ausgangspunkt ist fc4134a. Die Regelkarte und die Geschichte „Wo ist die Krone?“ bleiben vorne. Die Nummern unten zählen nur Aufgaben. Nach Aufgabe 24 liegt die freie Fantasiekarte mit der Seifenblase. Sie ist Karte 27 von 51 im Studio und bringt für eine eigene Idee einmal einen Punkt. Der vierteilige Test bleibt vom Üben getrennt. Es gibt weiterhin 131 Übungssterne. Alle 48 Aufgaben behalten ihre IDs, Lernziele und Punktwerte. Die anderen neun Decks bleiben unverändert.

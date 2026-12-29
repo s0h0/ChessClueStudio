@@ -33,6 +33,61 @@ export function suggestions(summary) {
   return result;
 }
 
+// Use the priority assigned by profile(), including its recovery rule.
+export function takeaways(summary, title) {
+  if (!summary.length)
+    return [
+      "Clue hat noch zu wenige Hinweise auf deine Stärken.",
+      "Probiere eine Übung aus, bis Clue eine Lernchance erkennt.",
+    ];
+  const best = [...summary].sort(
+    (a, b) =>
+      b.independent / b.total - a.independent / a.total ||
+      b.independent - a.independent ||
+      b.assisted - a.assisted,
+  )[0];
+  const count = (s, n) =>
+    s.total === 1 ? "die einzige Chance" : n + " von " + s.total + " Chancen";
+  const success = best.independent || best.assisted;
+  const strength = success
+    ? "Beim Thema „" +
+      title(best.kind) +
+      "“ hast du " +
+      count(best, success) +
+      (best.independent ? " selbstständig genutzt." : " mit Hilfe genutzt.")
+    : "Clue hat noch keine gelöste Lernchance erkannt.";
+  const next = summary[0];
+  const topic = "„" + title(next.kind) + "“";
+  let focus;
+  if (next.rank === 4)
+    focus =
+      "Bei " +
+      topic +
+      " hast du dich verbessert – nach dem letzten Fehler hast du mindestens zwei Chancen selbstständig genutzt.";
+  else if (next.misses)
+    focus =
+      "Bei " +
+      topic +
+      " hast du " +
+      count(next, next.misses) +
+      " verpasst – übe das noch einmal.";
+  else if (next.assisted)
+    focus =
+      "Bei " +
+      topic +
+      " hast du " +
+      count(next, next.assisted) +
+      " mit Hilfe genutzt – versuche es jetzt ohne Hilfe.";
+  else
+    focus =
+      "Bei " +
+      topic +
+      " hast du " +
+      count(next, next.independent) +
+      " genutzt – probiere eine neue Stellung.";
+  return [strength, focus];
+}
+
 export function rank(xp) {
   const levels = [
     [0, "Brettentdecker"],

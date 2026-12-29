@@ -359,7 +359,7 @@ test("Coach XP reward independent challenges once per objective and position", (
   ).toBe(10);
 });
 
-import { overview, ownMoves, rank, suggestions } from "../coach/report.js";
+import { overview, ownMoves, rank, suggestions, takeaways } from "../coach/report.js";
 test("Report dashboard counts the learner's moves, current games and verified outcomes", () => {
   const row = {
     ...activity("mate", "w"),
@@ -462,4 +462,40 @@ test("collection ranks and distinct practice suggestions preserve evidence", () 
   expect(cards.map(x=>x.kind)).toEqual(["mate","centre","loose"]);
   expect(evidence).toHaveLength(1);
   expect(cards.slice(1).every(x=>x.tip && !x.total)).toBe(true);
+});
+
+test("two profile sentences respect help, misses and recovery", () => {
+  const title = kind => kind;
+  const mate = {kind:"Matt", total:3, independent:2, assisted:0, misses:1, rank:4};
+  const fork = {kind:"Gabel", total:2, independent:0, assisted:0, misses:2, rank:0};
+  expect(takeaways([], title)[0]).toContain("zu wenige");
+  const [strength, focus] = takeaways([fork,mate],title);
+  expect(strength).toMatch(/Matt.*2 von 3.*selbstständig/);
+  expect(focus).toMatch(/Gabel.*2 von 2.*verpasst/);
+  expect(takeaways([mate],title)[1]).toContain("verbessert");
+  const clean = {...fork,rank:3,independent:2,misses:0};
+  expect(takeaways([clean,mate],title)[1]).toMatch(/Gabel.*2 von 2/);
+  expect(takeaways([fork],title)[0]).toContain("noch keine");
+  const help = {...fork, assisted:2, misses:0, rank:2};
+  expect(takeaways([help],title)[0]).toContain("mit Hilfe");
+  expect(takeaways([help],title)[1]).toContain("ohne Hilfe");
+});
+
+test("analysis saves survive backup separately from coach play", () => {
+  const d = newLearner("Test");
+  d.active = {...game, moves:["d2d4"]};
+  const dump = () => decode(JSON.stringify({...d, schema:2}));
+  delete d.analysisGame;
+  expect(dump().active.moves).toEqual(["d2d4"]);
+  d.analysisGame = {...game,id:"analysis",moves:["e2e4"],options:{...options,mode:"guided",length:"10"}};
+  const copy = imported(dump());
+  expect(copy.active.moves).toEqual(["d2d4"]);
+  expect(copy.analysisGame.moves).toEqual(["e2e4"]);
+  d.analysisGame.moves = ["d2d4"];
+  expect(() => imported(dump(), copy)).toThrow();
+  d.analysisGame.id = d.active.id;
+  expect(dump).toThrow();
+  d.analysisGame.id = "analysis";
+  d.analysisGame.moves = ["d2d5"];
+  expect(dump).toThrow();
 });

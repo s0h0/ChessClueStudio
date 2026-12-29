@@ -29,6 +29,7 @@ export function newLearner(name) {
     summary: [],
     books: [],
     active: null,
+    analysisGame: null,
   };
 }
 export function migration() {
@@ -290,6 +291,7 @@ const backup = z.object({
   schema: z.literal(2),
   name: z.string().min(1).max(400),
   active: session.nullable(),
+  analysisGame: session.nullish(),
   reports: z.array(session).max(5000),
   archived: z.array(session).max(5000),
   jobs: z.array(session).max(5000),
@@ -316,12 +318,26 @@ export function decode(raw) {
     for (const [position, moves] of Object.entries(b.graph))
       for (const m of moves) replay(position + " 0 1", [m]);
   }
-  for (const r of [...d.jobs, ...d.reports, ...d.archived, d.active].filter(
-    Boolean,
-  )) {
+  for (const r of [
+    ...d.jobs,
+    ...d.reports,
+    ...d.archived,
+    d.active,
+    d.analysisGame,
+  ].filter(Boolean)) {
+    const open = r === d.active || r === d.analysisGame;
+    if (
+      r === d.analysisGame &&
+      (r.kind ||
+        r.options.mode !== "guided" ||
+        r.options.length !== "10" ||
+        r.player !== "w" ||
+        r.root !== new Chess().fen())
+    )
+      throw Error("Ungültige Analysepartie");
     const g = replay(r.root, r.moves);
     if (
-      r !== d.active &&
+      !open &&
       (r.kind ||
         !gameProgress(
           r.options.length,
@@ -381,21 +397,24 @@ export function decode(raw) {
       throw Error("Repertoire fehlt");
     if (r.events.length && r.events.length !== r.moves.length)
       throw Error("Unvollständige Zeitleiste");
-    if (r !== d.active && !r.date) throw Error("Datum fehlt");
-    if (r === d.active && g.isGameOver() && !r.kind)
+    if (!open && !r.date) throw Error("Datum fehlt");
+    if (open && g.isGameOver() && !r.kind)
       throw Error("Partie bereits beendet");
   }
   checkActive(d);
   return d;
 }
 function checkActive(d) {
-  if (
-    d.active &&
-    [...d.attempts, ...d.jobs, ...d.reports, ...d.archived].some(
-      (x) => x.id === d.active.id,
-    )
-  )
-    throw Error("Die offene Partie wurde bereits abgeschlossen.");
+  if (d.active && d.active.id === d.analysisGame?.id)
+    throw Error("Kennung der offenen Partie bereits vergeben.");
+  const used = new Set(
+    [...d.attempts, ...d.jobs, ...d.reports, ...d.archived].map((x) => x.id),
+  );
+  for (const row of [d.active, d.analysisGame]) {
+    if (!row) continue;
+    if (used.has(row.id))
+      throw Error("Die offene Partie wurde bereits abgeschlossen.");
+  }
 }
 export function imported(d, base) {
   const next = base ? structuredClone(base) : newLearner(d.name);
@@ -422,9 +441,15 @@ export function imported(d, base) {
   for (const r of d.archived)
     if (!next.archived.some((x) => x.id === r.id && x.version === r.version))
       next.archived.push({ ...r, observations: [] });
-  if (d.active && next.active && canonical(d.active) !== canonical(next.active))
-    throw Error("Zwei offene Partien");
-  next.active ??= d.active;
+  for (const field of ["active", "analysisGame"]) {
+    if (
+      d[field] &&
+      next[field] &&
+      canonical(d[field]) !== canonical(next[field])
+    )
+      throw Error("Zwei offene Partien");
+    next[field] ??= d[field] ?? null;
+  }
   checkActive(next);
   // Preserve identical attempts on the same day while keeping repeated imports idempotent.
   const available = new Map();

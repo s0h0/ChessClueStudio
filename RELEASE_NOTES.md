@@ -1,5 +1,11 @@
 # Release notes
 
+## Analysepartie und Kurzbericht
+
+Die [Analysepartie](https://s0h0.github.io/ChessClueStudio/#analysepartie) startet mit einem Klick. Eine neue Analyse ersetzt die pausierte Analyse ohne Rückfrage. Dein Coach-Training und abgeschlossene Berichte bleiben erhalten. Beide Spielstände kannst du im KI-Coach öffnen.
+
+[Meine Berichte](https://s0h0.github.io/ChessClueStudio/#coach/berichte) zeigt direkt unter dem Rang zwei Sätze zu deinen Stärken und deinem nächsten Übungsziel. Darunter kannst du drei Übungen direkt starten.
+
 ## Dein Training mit Clue
 
 - Im [Lernpfad](https://s0h0.github.io/ChessClueStudio/#learn) findest du deine Tagesaufgabe, deinen Abenteuerfortschritt und die erste Analysepartie. Sobald du einen Bericht gespeichert hast, kannst du dort direkt deine Berichte öffnen.

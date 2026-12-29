@@ -8,7 +8,7 @@ import type { Card as Old } from "./v1.ts";
 const str = z.string(),
   id = str.min(1),
   local = z.record(str.regex(/^[a-zA-Z][\w-]{0,20}$/), str),
-  level = z.int().min(1).max(5),
+  level = z.int().min(0).max(5),
   color = str.regex(/^#[0-9a-f]{6}$/i),
   image = str.regex(/^data:image\/(png|jpeg);base64,[A-Za-z0-9+/]+=*$/);
 export const roles = [
@@ -202,7 +202,36 @@ const project = z.strictObject({
   }),
 });
 export type Project = z.infer<typeof project>;
-export const schema = z.toJSONSchema(project);
+// Source Text rows can explicitly be ungraded. Keep every other rating
+// positive, in both the downloaded schema and the runtime validator.
+export const schema = z.toJSONSchema(project, {
+  override({ zodSchema, jsonSchema }) {
+    if (zodSchema !== card) return;
+    jsonSchema.if = {
+      required: ["legacy"],
+      properties: {
+        kind: { const: "knowledge" },
+        legacy: {
+          required: ["QuestionType", "Difficulty"],
+          properties: {
+            QuestionType: { const: "Text" },
+            Difficulty: { const: "0" },
+          },
+        },
+      },
+    };
+    jsonSchema.else = {
+      properties: {
+        difficulty: { minimum: 1 },
+        editions: {
+          items: {
+            properties: { level: { minimum: 1 }, points: { minimum: 1 } },
+          },
+        },
+      },
+    };
+  },
+});
 const validate = new Ajv({ strict: false }).compile<Project>(schema);
 export const uid = () => crypto.randomUUID().slice(0, 12);
 export function empty(): Project {
@@ -406,6 +435,11 @@ export function issues(c: Card, p: Project) {
   for (const slot of mediaSlots(c))
     if (!slot.value) fail("Missing " + slot.field + " · " + slot.name);
   if (!c.editions.length) fail("Choose a deck");
+  if (
+    c.difficulty === 0 ||
+    c.editions.some((e) => e.level === 0 || e.points === 0)
+  )
+    fail("Review unrated difficulty and zero points before approval");
   if (!c.action && (!c.objective.trim() || !c.module.trim()))
     fail("Specify module and objective");
   if (c.action && Object.values(c.action).some((v) => !v.trim()))

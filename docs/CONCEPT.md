@@ -141,3 +141,7 @@ Nach dem App-Wechsel soll eine bereits registrierte Spielleitung ihren Raum beha
 ## Prototype vault
 
 On each Pages release, select the most recently uploaded encrypted .vault from the dedicated studio-prototype release. Use GitHub upload time, not the filename or workstation clock. Only files approved for public encrypted distribution belong there. Studio automatically fetches the published snapshot. One local unlock imports it without choosing a file or replacing the saved browser vault. No passphrase in CI, storage or URLs. A missing source leaves sample mode available. Invalid or ambiguous updates must stop deployment.
+
+## Development collection in the prototype
+
+Refresh the encrypted Studio prototype from the owner's development collection at each prototype release. Maintain original bilingual fields, IDs, order and artwork. Text rows become knowledge drafts. Keep explicit zero values on legacy Text rows as unrated, zero-reward drafts. Import does not grant teaching, rights or print approval. Public games continue using their existing reviewed pools.

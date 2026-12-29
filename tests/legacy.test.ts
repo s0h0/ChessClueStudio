@@ -77,3 +77,45 @@ it.each([
     /Unsupported|Invalid|Annotations without/,
   );
 });
+
+it("imports bilingual Text as unapproved knowledge without inventing rewards", () => {
+  const raw = {
+    ID: "synthetic",
+    Module: "A",
+    Topic: "test",
+    QuestionType: "Text",
+    Difficulty: "0",
+    QuestionText: "Example",
+    QuestionTextDE: "Beispiel",
+    AnswearText: "Yes",
+    AnswearTextDE: "Ja",
+  };
+  for (const difficulty of ["0", "3"]) {
+    const row = { ...raw, Difficulty: difficulty };
+    const project = migrate([Object.keys(row), Object.values(row)]);
+    const c = project.cards[0];
+    expect(c).toMatchObject({
+      kind: "knowledge",
+      legacy: row,
+      approved: false,
+      question: { en: "Example", de: "Beispiel" },
+      answer: { en: "Yes", de: "Ja" },
+      difficulty: +difficulty,
+      editions: [{ points: +difficulty, level: +difficulty }],
+    });
+    expect(issues(c, project)).toContain("Add a verifiable source URL");
+    c.source = "https://example.org/test";
+    expect(issues(c, project).some((msg) => msg.includes("unrated"))).toBe(
+      difficulty === "0",
+    );
+  }
+  for (const change of [
+    { QuestionType: "Image" },
+    { Difficulty: "" },
+    { Difficulty: "-1" },
+    { QuestionType: "Unknown" },
+  ]) {
+    const row = { ...raw, ...change };
+    expect(() => migrate([Object.keys(row), Object.values(row)])).toThrow();
+  }
+});

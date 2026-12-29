@@ -78,7 +78,7 @@ export function Rewards({
           fontFamily="StudioTitle"
           fontSize={action ? 2.45 : 3.8}
         >
-          {action ? "ACT" : "?"}
+          {action ? "ACT" : points === 0 ? "0" : "?"}
         </text>
       )}
     </g>

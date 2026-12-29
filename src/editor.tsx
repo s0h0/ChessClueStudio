@@ -29,6 +29,12 @@ export function Editor({
   blockers?: string[];
   review: boolean;
 }) {
+  const ratings =
+    c.kind === "knowledge" &&
+    c.legacy?.QuestionType === "Text" &&
+    c.legacy.Difficulty === "0"
+      ? [0, ...levels]
+      : levels;
   const [zoom, set] = useState(100),
     [guides, show] = useState(false),
     [selected, select] = useState("");
@@ -268,7 +274,7 @@ export function Editor({
                 <Field
                   label="Difficulty"
                   value={c.difficulty}
-                  options={levels}
+                  options={ratings}
                   edit={(v) => change((d) => (d.difficulty = +v))}
                 />
                 <Field
@@ -311,7 +317,7 @@ export function Editor({
                       <Field
                         key={k}
                         label={"Deck " + k}
-                        options={levels}
+                        options={ratings}
                         value={c.editions[i][k]!}
                         edit={(v) => change((a) => (a.editions[i][k] = +v))}
                       />

@@ -46,3 +46,5 @@ For completed, requested changes to ChessClue Studio, the owner authorizes publi
 ## Prototype release preference
 
 For prototype deployments always include the latest approved encrypted .vault from the studio-prototype release and verify the import flow. If the owner supplies a newer approved encrypted prototype snapshot, upload it under a unique neutral filename before deploying. Do not select private local backups, publish plaintext, include passphrases or substitute sample content. Report any missing snapshot. Preserve the previous encrypted release asset for rollback. See docs/SECURITY.md.
+
+During the prototype phase use the owner's designated development collection rather than the older main-branch sample. Run the private refresh procedure in docs/SECURITY.md before prototype releases. Never put source rows or credentials into the repository or public CI. Reuse an existing validated snapshot when the source and importer are unchanged.

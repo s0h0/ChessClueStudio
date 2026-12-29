@@ -17,6 +17,7 @@ export function migrate(rows: string[][]) {
     const raw = Object.fromEntries(header.map((h, i) => [h, row[i]]));
     const kind: Card["kind"] = (
       {
+        Text: "knowledge",
         Diagram: "diagram",
         Image: "image",
         Multigram: raw.QuestionImage && !raw.QuestionFEN ? "image" : "multi",

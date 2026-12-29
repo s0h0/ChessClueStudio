@@ -195,6 +195,13 @@ function App() {
     window.addEventListener("hashchange", onRoute);
     return () => window.removeEventListener("hashchange", onRoute);
   }, [p, tab]);
+  const difficultyLevels = p.cards.some((c) => c.difficulty === 0)
+    ? [0, ...levels]
+    : levels;
+  useEffect(() => {
+    if (difficulty === "D0" && !difficultyLevels.includes(0))
+      rank("All levels");
+  }, [difficulty, difficultyLevels]);
   const current = useRef(p);
   current.current = p;
   const lang = p.languages.includes(language) ? language : p.languages[0],
@@ -566,7 +573,10 @@ function App() {
             <div className="row">
               <Field
                 label="Level"
-                options={["All levels", ...levels.map((l) => "D" + l)]}
+                options={[
+                  "All levels",
+                  ...difficultyLevels.map((l) => "D" + l),
+                ]}
                 value={difficulty}
                 edit={rank}
               />
@@ -677,7 +687,12 @@ function App() {
         </div>
         <h2>Reward distribution</h2>
         <div className="stats">
-          {levels.map((l) => (
+          {(members.some((c) =>
+            c.editions.some((e) => e.deck === active.id && e.points === 0),
+          )
+            ? [0, ...levels]
+            : levels
+          ).map((l) => (
             <div key={l}>
               <strong>
                 {
@@ -717,7 +732,7 @@ function App() {
               {c.question[lang] || c.id}
             </button>
             <span>
-              {c.editions.find((e) => e.deck === active.id)?.points || "Action"}
+              {c.editions.find((e) => e.deck === active.id)?.points ?? "Action"}
             </span>
           </div>
         ))}
@@ -743,21 +758,18 @@ function App() {
         />
         <h2>Coverage by objective</h2>
         <p>
-          Counts by difficulty. Empty cells indicate areas to review with a
-          trainer.
+          Counts by difficulty.{" "}
+          {difficultyLevels.includes(0) && "D0 means unrated. "} Empty cells
+          indicate areas to review with a trainer.
         </p>
         <div className="scroll">
-          <table className="coverage">
+          <table className="coverage" data-levels={difficultyLevels.length}>
             <thead>
               <tr>
                 {[
                   "Module",
                   "Objective",
-                  "D1",
-                  "D2",
-                  "D3",
-                  "D4",
-                  "D5",
+                  ...difficultyLevels.map((l) => "D" + l),
                   "Stages",
                   "Formats",
                   "Repeated prompts",
@@ -779,7 +791,7 @@ function App() {
                     <tr key={m + o}>
                       <td>{m}</td>
                       <td>{o || "—"}</td>
-                      {levels.map((l) => (
+                      {difficultyLevels.map((l) => (
                         <td key={l} data-title={"D" + l}>
                           {matches.filter((c) => c.difficulty === l).length ||
                             "·"}

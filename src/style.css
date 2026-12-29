@@ -544,6 +544,9 @@ aside {
     overflow: hidden;
     clip-path: inset(50%);
   }
+  .coverage[data-levels="6"] tr {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
   .coverage tr {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -559,7 +562,7 @@ aside {
   }
   .coverage td:nth-child(1),
   .coverage td:nth-child(2),
-  .coverage td:nth-child(n + 8) {
+  .coverage td[data-title]:not([data-title^="D"]) {
     grid-column: 1/-1;
   }
   .coverage td:first-child {
@@ -571,7 +574,7 @@ aside {
     font-weight: 600;
     margin-bottom: 5px;
   }
-  .coverage td:nth-child(n + 3):nth-child(-n + 7) {
+  .coverage td[data-title^="D"] {
     text-align: center;
     background: #f2effa;
     border-radius: 7px;
@@ -585,13 +588,13 @@ aside {
     color: #625d73;
     font-weight: 400;
   }
-  .coverage td:nth-child(n + 8) {
+  .coverage td[data-title]:not([data-title^="D"]) {
     display: flex;
     justify-content: space-between;
     gap: 8px;
     flex-wrap: wrap;
   }
-  .coverage td:nth-child(n + 8)::before {
+  .coverage td[data-title]:not([data-title^="D"])::before {
     font-size: 14px;
   }
   .actions {

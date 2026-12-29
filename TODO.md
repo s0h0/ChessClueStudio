@@ -2,6 +2,9 @@
 
 ## Deck 03
 
+- [x] Review all 48 exercises and check the constrained movement/capture answers on all 40 teaching diagrams. [Original findings](docs/reviews/deck-03-baseline.md)
+- [x] Address D03-01–08 in the content, guidance and proof. Run the didactic audit and independent reviews. [Resolution and evidence](docs/reviews/deck-03.md)
+
 - [x] Apply the mini-deck guidelines to all 48 exercises, including visible first-use hints and illustrated solutions. [Review](docs/reviews/deck-03.md)
 - [ ] Check the comparison boards, short arrows and knight paths on paper at actual size. Playtest the progression and transfer tasks with beginners and a chess trainer.
 

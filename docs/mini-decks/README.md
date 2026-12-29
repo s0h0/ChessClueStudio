@@ -78,11 +78,15 @@ Formen · Schau, Zeige, Entdecke, Paar, Merke, Sortiere, Zähle, Fehlerjagd, Leg
 
 Ich zeige Wege, finde Hindernisse und unterscheide Ziehen und Schlagen.
 
-[Redaktionelle Durchsicht](../reviews/deck-03.md) · Bei einem ausgeführten Zug steht die Figur auf der Rückseite am Ziel. Nach einem Schlag verschwindet die geschlagene Figur. Zeigt das Bild mehrere mögliche Züge, bleibt die Figur am Start. Die Pfeile markieren die Wege zur Auswahl.
+[Redaktionelle Durchsicht](../reviews/deck-03.md) · Bei einem ausgeführten Zug steht die Figur auf der Rückseite am Ziel. Nach einem Schlag verschwindet die geschlagene Figur. Bei mehreren Pfeilen vom selben Feld bleibt die Figur am Start. Zwei Ergebnisbilder zeigen dagegen je einen ausgeführten Zug.
 
 48 Aufgaben + 1 Fantasiekarte · 53 Karten · 131 Übungssterne
 
-Vorkenntnisse · Figuren erkennen　/　Material · Brett, Figuren und vier kleine Plättchen
+Vorkenntnisse · Figuren erkennen und Felder finden　/　Material · Brett, Figuren und vier kleine Plättchen
+
+Spielt die Übungen beim ersten Mal der Reihe nach. Wer noch keine Feldnamen kennt, darf auf die Felder zeigen. Für den Tausch auf Karte 39 könnt ihr neun Plättchen hinlegen und fünf wegnehmen.
+
+Die vier Testkarten prüfen eine Auswahl an Zügen. Zum Weiterüben könnt ihr zusätzlich zeigen, wie der Läufer diagonal zieht, wie der König einen sicheren Schritt macht und wann ein Bauer einen oder zwei Schritte vorziehen darf. Haltet fest, wobei ihr noch Hilfe gebraucht habt.
 
 - Der Turm fährt gerade
 - Der Läufer zieht schräg

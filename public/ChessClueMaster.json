@@ -8080,7 +8080,7 @@
         "de": "Er kann auf [correct|c4 oder e4] schlagen."
       },
       "explanation": {
-        "de": "Links steht der Läufer, rechts der Springer. Beide stehen schräg vor dem Bauern."
+        "de": "Links schlägt er den Läufer, rechts den Springer. Die andere Figur bleibt stehen."
       },
       "hints": [
         {
@@ -8108,11 +8108,11 @@
       ],
       "back": [
         {
-          "fen": "8/8/8/3p4/2B1N3/8/8/8 b - - 0 1",
+          "fen": "8/8/8/8/2p1N3/8/8/8 b - - 0 1",
           "kind": "teaching",
           "orientation": "white",
-          "coordinates": true,
-          "rule": "Schlagen mit Bauern",
+          "coordinates": false,
+          "rule": "Schlagen",
           "marks": [
             {
               "stage": 0,
@@ -8129,6 +8129,28 @@
             },
             {
               "stage": 0,
+              "shape": "square",
+              "role": "correct",
+              "from": "c4"
+            }
+          ],
+          "label": "A"
+        },
+        {
+          "fen": "8/8/8/8/2B1p3/8/8/8 b - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Schlagen",
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "d5"
+            },
+            {
+              "stage": 0,
               "role": "solution",
               "shape": "arrow",
               "to": "e4",
@@ -8138,15 +8160,10 @@
               "stage": 0,
               "shape": "square",
               "role": "correct",
-              "from": "c4"
-            },
-            {
-              "stage": 0,
-              "shape": "square",
-              "role": "correct",
               "from": "e4"
             }
-          ]
+          ],
+          "label": "B"
         }
       ],
       "source": "ChessClue · M03 · Paar",
@@ -8254,7 +8271,7 @@
         "de": "Er hat die Wahl zwischen [correct|b4 und c4]."
       },
       "explanation": {
-        "de": "Auf b4 zieht er, ohne zu schlagen. Auf c4 schlägt er den Springer."
+        "de": "Links zieht er gerade nach b4. Rechts schlägt er den Springer auf c4."
       },
       "hints": [
         {
@@ -8282,11 +8299,11 @@
       ],
       "back": [
         {
-          "fen": "8/8/8/8/2n5/1P6/8/8 w - - 0 1",
+          "fen": "8/8/8/8/1Pn5/8/8/8 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
-          "coordinates": true,
-          "rule": "Schlagen mit Bauern",
+          "coordinates": false,
+          "rule": "Ziehen",
           "marks": [
             {
               "stage": 0,
@@ -8303,6 +8320,28 @@
             },
             {
               "stage": 0,
+              "shape": "square",
+              "role": "correct",
+              "from": "b4"
+            }
+          ],
+          "label": "A"
+        },
+        {
+          "fen": "8/8/8/8/2P5/8/8/8 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Schlagen",
+          "marks": [
+            {
+              "stage": 0,
+              "shape": "square",
+              "role": "focus",
+              "from": "b3"
+            },
+            {
+              "stage": 0,
               "role": "solution",
               "shape": "arrow",
               "to": "c4",
@@ -8312,15 +8351,10 @@
               "stage": 0,
               "shape": "square",
               "role": "correct",
-              "from": "b4"
-            },
-            {
-              "stage": 0,
-              "shape": "square",
-              "role": "correct",
               "from": "c4"
             }
-          ]
+          ],
+          "label": "B"
         }
       ],
       "source": "ChessClue · M03 · Sortiere",
@@ -8711,7 +8745,7 @@
       },
       "hints": [
         {
-          "de": "Vergleiche die Zugwege. Wer kann wie ein Turm und wie ein Läufer ziehen?"
+          "de": "Ein Bauer zählt eins. Wer wie Turm und Läufer ziehen kann, ist besonders wertvoll."
         }
       ],
       "visible": 1,

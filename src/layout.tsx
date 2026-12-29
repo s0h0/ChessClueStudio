@@ -382,6 +382,16 @@ export function face(
       true,
     );
   const boards = back ? c.back : c.front;
+  // A pair of results from a single starting position can name each action.
+  const boardLabel = (board: Board) =>
+    back &&
+    de &&
+    board.label &&
+    c.front.length === 1 &&
+    boards.length === 2 &&
+    ["Ziehen", "Schlagen"].includes(board.rule)
+      ? board.label + " · " + board.rule
+      : board.label;
   const pic = back ? c.reverse : c.picture;
   if (pic) {
     // A companion illustration must leave room for the playable board.
@@ -625,7 +635,7 @@ export function face(
                 fontFamily="StudioTitle"
                 fontSize="3.2"
               >
-                {board.label}
+                {boardLabel(board)}
               </text>
             )}
             <rect
@@ -789,7 +799,7 @@ export function face(
               ...boards.flatMap((board) => [
                 board.label &&
                   (de
-                    ? `Brett ${board.label}, rechts unten ${board.inverted ? "dunkel" : "hell"}.`
+                    ? `Brett ${boardLabel(board)}, rechts unten ${board.inverted ? "dunkel" : "hell"}.`
                     : `Board ${board.label}, bottom right ${board.inverted ? "dark" : "light"}.`),
                 ...(de && deck === "mini-03"
                   ? movementDescription(board, back ? 4 : c.visible)

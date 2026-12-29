@@ -8421,7 +8421,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         <string key="de">Er kann auf [correct|c4 oder e4] schlagen.</string>
       </map>
       <map key="explanation">
-        <string key="de">Links steht der Läufer, rechts der Springer. Beide stehen schräg vor dem Bauern.</string>
+        <string key="de">Links schlägt er den Läufer, rechts den Springer. Die andere Figur bleibt stehen.</string>
       </map>
       <array key="hints">
         <map>
@@ -8450,11 +8450,11 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
       </array>
       <array key="back">
         <map>
-          <string key="fen">8/8/8/3p4/2B1N3/8/8/8 b - - 0 1</string>
+          <string key="fen">8/8/8/8/2p1N3/8/8/8 b - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
-          <boolean key="coordinates">true</boolean>
-          <string key="rule">Schlagen mit Bauern</string>
+          <boolean key="coordinates">false</boolean>
+          <string key="rule">Schlagen</string>
           <array key="marks">
             <map>
               <number key="stage">0</number>
@@ -8471,6 +8471,28 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
             </map>
             <map>
               <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">correct</string>
+              <string key="from">c4</string>
+            </map>
+          </array>
+          <string key="label">A</string>
+        </map>
+        <map>
+          <string key="fen">8/8/8/8/2B1p3/8/8/8 b - - 0 1</string>
+          <string key="kind">teaching</string>
+          <string key="orientation">white</string>
+          <boolean key="coordinates">false</boolean>
+          <string key="rule">Schlagen</string>
+          <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">d5</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
               <string key="role">solution</string>
               <string key="shape">arrow</string>
               <string key="to">e4</string>
@@ -8480,15 +8502,10 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
               <number key="stage">0</number>
               <string key="shape">square</string>
               <string key="role">correct</string>
-              <string key="from">c4</string>
-            </map>
-            <map>
-              <number key="stage">0</number>
-              <string key="shape">square</string>
-              <string key="role">correct</string>
               <string key="from">e4</string>
             </map>
           </array>
+          <string key="label">B</string>
         </map>
       </array>
       <string key="source">ChessClue · M03 · Paar</string>
@@ -8600,7 +8617,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         <string key="de">Er hat die Wahl zwischen [correct|b4 und c4].</string>
       </map>
       <map key="explanation">
-        <string key="de">Auf b4 zieht er, ohne zu schlagen. Auf c4 schlägt er den Springer.</string>
+        <string key="de">Links zieht er gerade nach b4. Rechts schlägt er den Springer auf c4.</string>
       </map>
       <array key="hints">
         <map>
@@ -8629,11 +8646,11 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
       </array>
       <array key="back">
         <map>
-          <string key="fen">8/8/8/8/2n5/1P6/8/8 w - - 0 1</string>
+          <string key="fen">8/8/8/8/1Pn5/8/8/8 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
-          <boolean key="coordinates">true</boolean>
-          <string key="rule">Schlagen mit Bauern</string>
+          <boolean key="coordinates">false</boolean>
+          <string key="rule">Ziehen</string>
           <array key="marks">
             <map>
               <number key="stage">0</number>
@@ -8650,6 +8667,28 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
             </map>
             <map>
               <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">correct</string>
+              <string key="from">b4</string>
+            </map>
+          </array>
+          <string key="label">A</string>
+        </map>
+        <map>
+          <string key="fen">8/8/8/8/2P5/8/8/8 w - - 0 1</string>
+          <string key="kind">teaching</string>
+          <string key="orientation">white</string>
+          <boolean key="coordinates">false</boolean>
+          <string key="rule">Schlagen</string>
+          <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">b3</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
               <string key="role">solution</string>
               <string key="shape">arrow</string>
               <string key="to">c4</string>
@@ -8659,15 +8698,10 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
               <number key="stage">0</number>
               <string key="shape">square</string>
               <string key="role">correct</string>
-              <string key="from">b4</string>
-            </map>
-            <map>
-              <number key="stage">0</number>
-              <string key="shape">square</string>
-              <string key="role">correct</string>
               <string key="from">c4</string>
             </map>
           </array>
+          <string key="label">B</string>
         </map>
       </array>
       <string key="source">ChessClue · M03 · Sortiere</string>
@@ -9067,7 +9101,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
       </map>
       <array key="hints">
         <map>
-          <string key="de">Vergleiche die Zugwege. Wer kann wie ein Turm und wie ein Läufer ziehen?</string>
+          <string key="de">Ein Bauer zählt eins. Wer wie Turm und Läufer ziehen kann, ist besonders wertvoll.</string>
         </map>
       </array>
       <number key="visible">1</number>

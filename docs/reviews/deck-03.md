@@ -1,6 +1,6 @@
 # Deck 03 · So ziehen die Figuren
 
-Ausgangspunkt ist 207a210. Nur die 48 Aufgaben dieses Decks ändern sich. Lernziele, Reihenfolge, Punkte, Schwierigkeit und Voraussetzungen bleiben erhalten. Die Regelkarte liegt obenauf. Nach Aufgabe 24 folgt die Fantasiekarte „Raketenstiefel“ mit einem Punkt für die eigene Idee. Die Rückseite zeigt ein Beispiel.
+Ausgangspunkt ist 207a210. Die [parallele Erstprüfung](deck-03-baseline.md) in 98ef632 betraf denselben Kartenstand. Nur die 48 Aufgaben dieses Decks ändern sich. Lernziele, Reihenfolge, Punkte, Schwierigkeit und die gespeicherten Voraussetzungen bleiben erhalten. Im Katalog sind die Vorkenntnisse und die empfohlene Reihenfolge jetzt erläutert. Die Regelkarte liegt obenauf. Nach Aufgabe 24 folgt die Fantasiekarte „Raketenstiefel“ mit einem Punkt für die eigene Idee. Die Rückseite zeigt ein Beispiel.
 
 ## Befunde und Umsetzung
 
@@ -8,20 +8,34 @@ Bisher gab es keine sichtbaren Tipps. Sechs geschlossene Fragen ohne Brett boten
 
 - 01–12 knüpfen an das Erkennen der Figuren aus Deck 02 an. Der erste Tipp hilft beim Ablesen der Koordinaten. Zunächst folgen die Kinder den Wegen von Turm und Läufer. Die Dame verbindet beide Zugarten. Auf 12 vergleichen sie Turm und Dame auf zwei Brettern.
 - 13–20 unterscheiden den einzelnen Königsschritt von einem langen Damenzug und führen den Springersprung in beiden Ausrichtungen ein. Die Bauern auf 19 bleiben beim Sprung stehen.
-- 21–32 wechseln die Blickrichtung der Bauern, während das Brett gleich ausgerichtet bleibt. Zwei einzelne Züge auf 24 und der Doppelschritt auf 25 sind getrennt. Beim Schlagen ersetzt der Bauer die gegnerische Figur. Bei mehreren möglichen Zielen zeigt das Brett die Auswahl vom Start aus.
+- 21–32 wechseln die Blickrichtung der Bauern, während das Brett gleich ausgerichtet bleibt. Zwei einzelne Züge auf 24 und der Doppelschritt auf 25 sind getrennt. Beim Schlagen ersetzt der Bauer die gegnerische Figur. Auf 30 und 32 stehen die beiden möglichen Ergebnisse nebeneinander. Jede geschlagene Figur verschwindet nur auf dem zugehörigen Brett.
 - 33–36 zeigen Blockaden und den Unterschied zwischen eigenen und gegnerischen Figuren. 37–44 geben jeweils drei Antworten zur Wahl. Figurenwerte sind Faustregeln in Bauern und getrennt von den Spielpunkten.
 - 45–48 prüfen Turmzug, Springersprung, Bauernschlag und eine blockierte Diagonale in neuen Stellungen ohne Hilfe. Deck 04 kann weiterhin auf den Zugregeln aufbauen. Die reduzierten Lehrdiagramme dienen dem Erlernen der Zugarten.
+
+## Abgleich mit den Befunden D03-01 bis D03-08
+
+| Befund | Umsetzung |
+|---|---|
+| 01 · Vorwissen | Der Katalog empfiehlt die erste Runde in Reihenfolge. Die [Anleitung](../mini-decks/README.md#03--so-ziehen-die-figuren) erlaubt Zeigen und erklärt eine Rechenhilfe. Neue Zugarten erhalten einen sichtbaren Tipp. |
+| 02 · Blockierter Bauer | Auf 42 sind beide schrägen Felder frei. Auf 29 kann der Bauer trotz der Blockade einen Springer schlagen. |
+| 03 · Zug oder Schlag | 32 zeigt zwei beschriftete Ergebnisse. Nur beim Schlag auf c4 verschwindet der Springer. |
+| 04 · Rückseiten | 07 und 11 zeigen die Wege. 23, 26, 31, 35 und 48 kennzeichnen die Blockade oder das verbotene Ziel. 29, 30, 34 und 47 zeigen das Ergebnis des Schlagens. |
+| 05 · Auswahl | 37–44 haben je drei Möglichkeiten und genau eine Lösung. Der Wert eines Bauern wird auf 37 eingeführt. |
+| 06 · Testumfang | 45 prüft die Turmlinie, 46 ein liegendes Springer-L, 47 den schwarzen Bauernschlag und 48 die Blockade einer Diagonale. Der Katalog bezeichnet diese Auswahl als vier Beispiele. Die Anleitung nennt weitere Aufgaben für Läufer, König und Bauern. |
+| 07 · Gestaltung | Eckige Rahmen und kurze Hervorhebungen ersetzen die alten Ringe und vollständig hervorgehobenen Antwortsätze. |
+| 08 · Quelle | Die Tabelle in [Chess Piece Value](https://www.chess.com/terms/chess-piece-value), Abschnitt „Chess Piece Values“, belegt die auf 37–39 verwendeten Richtwerte 1, 3, 3, 5 und 9. |
 
 ## Überprüfung
 
 Die Vorschau und das [Druckmuster](../../public/Deck-03.pdf) verwenden dieselbe Pfeilgeometrie. Bei markiertem Start und besetztem Ziel endet der Pfeil vor der Figur. Im öffentlichen Master betrifft das ausschließlich Deck 03. Der technische Vergleichswert für die Logik wurde nach Prüfung dieser SVG-Änderung aktualisiert. Der Lernbestand der Academy und die Prüfregeln bleiben unverändert.
 
+- `node docs/reviews/deck-03-check.mjs` prüft die Zugbedingungen aller 40 Aufgaben mit Ausgangsdiagramm, beide alternativen Ergebnisse auf 30 und 32 sowie die Blockade auf 42. Der Lauf bestand. Die Teilstellungen erlauben keine umfassende Prüfung der Königssicherheit.
 - `npx vitest run tests/master-cards.test.ts tests/core.test.ts tests/counting.test.tsx` bestand mit 38 Tests einschließlich XML-Abgleich, Markierungen, besetzten Zielfeldern und Brettausrichtung.
 - `npm run qa:didactics` bestand. Der automatische Lauf für die Lerninhalte ergänzt die gesonderte Prüfung des öffentlichen Kartenmasters.
 - In Chromium wurden alle 48 Kartenpaare auf Überlauf, Auswahl, Lösungsdarstellung und sichtbare Tipps geprüft. Im PDF stimmen auf allen 28 A4-Seiten die Positionen von Frage, Tipp, Antwort und Erklärung für beidseitigen Druck an der langen Kante überein.
 
 ## Unabhängige Durchsicht
 
-Vier unabhängige KI-Reviews prüften Schachdidaktik, Architektur, Bedienbarkeit sowie Qualität und Sicherheit. Es blieben keine blockierenden Befunde. Die Antwort auf 09 passt nach der Kürzung in eine Zeile. Auf 42 sind beide freien Schlagfelder ausdrücklich genannt. Die Beschreibung der Diagramme in Deck 03 nennt jetzt die Figuren mit Farbe und Position sowie die blau und gelb markierten Felder. Bei Aufgabe 45 sind dadurch beide Wahlfelder zugänglich. Die Korrekturen wurden erneut fachlich und auf Bedienbarkeit durchgesehen. Der gezielte Chromium-Test in `e2e/card-admin.spec.ts` prüft die zugänglichen Beschreibungen beider Seiten. Die akustische Ausgabe mit einem Screenreader wurde nicht erprobt.
+Vier unabhängige KI-Reviews prüften Schachdidaktik, Architektur, Bedienbarkeit sowie Qualität und Sicherheit. Es blieben keine blockierenden Befunde. Die Antwort auf 09 passt nach der Kürzung in eine Zeile. Auf 42 sind beide freien Schlagfelder ausdrücklich genannt. Die Beschreibung der Diagramme in Deck 03 nennt jetzt die Figuren mit Farbe und Position sowie die blau und gelb markierten Felder. Bei Aufgabe 45 sind dadurch beide Wahlfelder zugänglich. Die Korrekturen einschließlich der Ergebnispaare auf 30 und 32 und des Tipps auf 37 wurden erneut fachlich und auf Bedienbarkeit durchgesehen. Der gezielte Chromium-Test in `e2e/card-admin.spec.ts` prüft die zugänglichen Beschreibungen beider Seiten. Die akustische Ausgabe mit einem Screenreader wurde nicht erprobt.
 
 Die menschliche Trainerprüfung, die Erprobung mit Kindern und die Papierprobe für kleine Vergleichsbretter und kurze Pfeile stehen aus.

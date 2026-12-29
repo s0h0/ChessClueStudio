@@ -1,3 +1,4 @@
+import { bookReply, openingChoices } from "./opening.js";
 let serial = 0,
   worker,
   watchdog,
@@ -14,12 +15,13 @@ export function analyse(state, receive, status) {
     { game, options: o, task, player } = state,
     fen = game.fen(),
     mine = game.turn() === player;
+  let continuations = [];
   const valid = () => serial === ticket && game.fen() === fen;
   function finish(result) {
     if (!valid()) return;
     clearTimeout(watchdog);
     worker?.terminate();
-    if (mine) receive(result);
+    if (mine) receive({ ...result, continuations });
     else
       delay = setTimeout(
         () => {
@@ -49,6 +51,7 @@ export function analyse(state, receive, status) {
       watchdog = setTimeout(failed, 12000);
       worker.onmessage = ({ data }) => {
         if (!valid() || data.ticket !== ticket || data.fen !== fen) return;
+        continuations = data.continuations || [];
         if (data.fish) return fish(data.result);
         status(message);
         finish(data.result);
@@ -59,6 +62,8 @@ export function analyse(state, receive, status) {
         task,
         player,
         options: o,
+        square: mine ? state.events?.at(-2)?.square : null,
+        line: openingChoices(o, state.book, fen, game.history().length),
         history: game.history({ verbose: true }).map((m) => m.lan),
         fallback: !!message,
       });
@@ -104,13 +109,32 @@ export function analyse(state, receive, status) {
             return failed();
           closed = true;
           status("Stockfish 19 · lokal");
-          finish({ moves: [move] });
+          finish(
+            task?.kind === "win" && mine && backup
+              ? {
+                  ...backup,
+                  moves: [move, ...backup.moves.filter((m) => m !== move)],
+                }
+              : { moves: [move] },
+          );
         }
       };
       worker.postMessage("uci");
     } catch {
       failed();
     }
+  }
+  if (state.book) {
+    const ply = game.history().length;
+    const code = mine
+      ? openingChoices(o, state.book, fen, ply)[0]
+      : bookReply(o, state.book, fen, ply);
+    if (
+      !mine &&
+      code &&
+      game.moves({ verbose: true }).some((m) => m.lan === code)
+    )
+      return finish({ moves: [code] });
   }
   if (
     !task &&

@@ -1,5 +1,12 @@
 # Release notes
 
+## KI-Coach · Persönliches Training
+
+- Wähle Lernen, Üben oder Verständnis prüfen. Du bestimmst, wann Clue erklärt und ob Clue vor schweren Fehlern warnt.
+- Übe die Verteidigung, spiele eine Lektion weiter oder lade dein eigenes Eröffnungsrepertoire als PGN.
+- Unter Mein Training findest du dein lokales Profil, fällige Aufgaben, Partieberichte und eine persönliche Sicherung. Spielpunkte und Akademie bleiben getrennt.
+- [Anleitung und Grenzen](docs/COACH.md) · [Prüfprotokoll](docs/reviews/studio-coach.md)
+
 ## KI-Coach · Training mit Clue
 
 - Starte auf Leicht, spiele mit beiden Farben und sieh frühere Züge samt Erklärung an.

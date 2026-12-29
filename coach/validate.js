@@ -1,3 +1,4 @@
+import { consequence } from "./consequences.js";
 import { Chess } from "chess.js";
 import { follow, tactics } from "./tactics.js";
 import { value } from "./engine.js";
@@ -104,6 +105,9 @@ export function solve(task, history = []) {
     return single([]);
   }
   if (ply % 2) return single(legal.map(lan));
+  if (["stopFork", "savePiece", "unpin", "defend"].includes(id))
+    return defensive(task, g, legal);
+  if (id === "checkReply") return single(g.inCheck() ? legal.map(lan) : []);
   if (["loose", "fork", "pin", "skewer", "discovery"].includes(id)) {
     const options = tactics(fen, id);
     if (ply)
@@ -120,6 +124,37 @@ export function solve(task, history = []) {
     return {
       moves: accepted,
       complete: accepted.filter((m) => m.length === 5),
+    };
+  }
+  if (id === "hold") {
+    const immediate = legal.filter((m) => new Chess(m.after).isDraw()).map(lan);
+    const moves = legal
+      .filter((m) => {
+        if (immediate.includes(m.lan)) return true;
+        if (ply) return false;
+        const next = new Chess(m.after);
+        return (
+          !next.isGameOver() &&
+          next.moves({ verbose: true }).every((r) => {
+            const end = new Chess(r.after);
+            return (
+              end.isDraw() ||
+              end
+                .moves({ verbose: true })
+                .some((a) => new Chess(a.after).isDraw())
+            );
+          })
+        );
+      })
+      .map(lan);
+    return { moves, complete: immediate };
+  }
+  if (id === "win") {
+    const proof = mateWithin(g, 2);
+    return {
+      moves: proof.concat(legal.map(lan).filter((x) => !proof.includes(x))),
+      complete: legal.filter((m) => m.san.endsWith("#")).map(lan),
+      proven: proof.length > 0,
     };
   }
   if (["two", "queenMate"].includes(id))
@@ -143,8 +178,6 @@ export function solve(task, history = []) {
             );
           case "castle":
             return m.isKingsideCastle() || m.isQueensideCastle();
-          case "defend":
-            return !checkmates(new Chess(m.after));
           case "threat":
             return safe(m);
           case "opposition": {
@@ -189,4 +222,47 @@ export function solve(task, history = []) {
 
 function development(m) {
   return ["f3", "c3", "f6", "c6", "c4", "c5"].includes(m.to) ? 1 : 0;
+}
+
+// For defensive exercises the objective is explicitly limited to this exchange.
+function defensive(task, g, legal) {
+  const accepted = [],
+    failures = {};
+  for (const m of legal) {
+    const next = new Chess(m.after);
+    let danger;
+    if (!next.isGameOver()) {
+      if (task.kind === "defend") {
+        danger = next
+          .moves({ verbose: true })
+          .find((r) => r.san.endsWith("#"))?.san;
+      } else {
+        const problem = consequence(m, 1);
+        if (problem) danger = next.move(problem.reply).san;
+        else if (task.kind === "stopFork") {
+          const fork = tactics(m.after, "fork", true)[0];
+          if (fork)
+            danger =
+              next.move(fork.move).san + " mit Angriff auf " + fork.target;
+        }
+      }
+    }
+    if (danger) failures[m.lan] = m.san + " erlaubt " + danger + ".";
+    else accepted.push(m.lan);
+  }
+  return { moves: accepted, complete: accepted, failures };
+}
+
+// Test the actual threat. Clear en passant, which expires after a pass.
+// The synthetic turn is only for finding a threat, never committed to play.
+export function openingObjective(kind, fen) {
+  if (kind === "threat") {
+    const g = new Chess(fen);
+    if (g.inCheck()) return [];
+    const parts = fen.split(" ");
+    parts[1] = parts[1] === "w" ? "b" : "w";
+    parts[3] = "-";
+    if (!checkmates(new Chess(parts.join(" ")))) return [];
+  }
+  return solve({ kind, fen }).moves;
 }

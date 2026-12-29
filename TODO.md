@@ -4,6 +4,9 @@
 
 ## Coach practice preview
 
+- [x] Add presets, local warning checks, opening graphs, paired defence, independent transfer, local diagnostic history and profile-scoped review.
+- [ ] Calibrate warning thresholds and diagnostic advice with a trainer. Test recovery on storage-constrained phones and long histories on shared devices.
+
 - [ ] Trainer and child trials for the [coach coverage matrix](docs/COACH.md), including difficulty, screen readers and speech.
 - [ ] Expand defensive motifs, longer opposition and conversion play, and varied delayed transfer. No mastery credit pending separate evidence policy.
 
@@ -397,7 +400,7 @@ Card dimensions, manufacturer, artwork rights, authoritative dataset, print colo
 
 ## Studio coach
 - [x] Integrate the German practice board at #coach without passing editor data to the coach.
-- [ ] Check microphone, speech playback and comment pacing with learners on physical phones. Get trainer feedback on the six examples and transfer to new positions.
+- [ ] Check microphone, speech playback and comment pacing with learners on physical phones. Get trainer feedback on the extended coach catalogue and transfer to new positions.
 
 ## Group size
 - [x] Twelve public seats across six modes with reconnect, large result and capacity tests.

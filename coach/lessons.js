@@ -17,13 +17,24 @@ export const paths = {
     "defend",
     "mate",
   ],
+  defense: [
+    "stopFork",
+    "savePiece",
+    "unpin",
+    "defend",
+    "checkReply",
+    "hold",
+    "draw",
+  ],
   opening: ["centre", "open", "queenPawn", "castle", "queen", "threat"],
   ending: [
+    "hold",
     "opposition",
     "support",
     "draw",
     "race",
     "queenMate",
+    "win",
     "rook",
     "stale",
   ],
@@ -112,9 +123,15 @@ export function lesson({ topic: id, stage, mode }, player) {
     objectiveId:
       {
         pin: "M05.pin",
+        stopFork: "M05.fork",
+        savePiece: "M04.defend",
+        unpin: "M05.pin",
+        checkReply: "M03.save",
+        win: "M07.mate",
         fork: "M05.fork",
         status: "M03.status",
         draw: "M03.save",
+        hold: "M03.save",
         opposition: "M07.promote",
         support: "M07.promote",
         race: "M07.promote",
@@ -129,9 +146,15 @@ export function lesson({ topic: id, stage, mode }, player) {
     prerequisites: ["M02.move", "M03.danger"],
     difficulty: choices
       ? "D1"
-      : ["two", "queenMate", "support", "fork", "skewer", "discovery"].includes(
-            id,
-          )
+      : [
+            "two",
+            "win",
+            "queenMate",
+            "support",
+            "fork",
+            "skewer",
+            "discovery",
+          ].includes(id)
         ? "D4"
         : "D2",
     instructionalStage: ["P1", "P2", "P3", "P5"][stage],
@@ -147,4 +170,23 @@ export function lesson({ topic: id, stage, mode }, player) {
     defence: "all legal replies within horizon",
     review: "preview",
   };
+}
+export const pairs = {
+  fork: "stopFork",
+  pin: "unpin",
+  loose: "savePiece",
+  mate: "defend",
+  back: "defend",
+  supported: "defend",
+  two: "defend",
+  support: "hold",
+  rook: "checkReply",
+};
+export function modeFor(kind) {
+  return Object.keys(paths).find(
+    (m) => !["guided", "free"].includes(m) && paths[m].includes(kind),
+  );
+}
+export function activity(kind, side, stage = "1") {
+  return lesson({ topic: kind, stage, mode: modeFor(kind) }, side);
 }

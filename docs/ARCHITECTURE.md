@@ -67,3 +67,12 @@ Das eingeklappte Menü steuert nur die Anzeige. Negative Tests je Rolle mit frem
 The coach iframe owns a chess.js game and keeps practice state outside Studio, rooms and Academy. The board projects orientation and history. The controller coordinates a cancellable worker ticket per position, and the local store replays legal moves from the original FEN. A branch copies that prefix to retain repetition evidence. Lesson metadata comes from JSON and public adapters. See [coverage and limitations](COACH.md).
 
 The Stockfish 19 Lite single-thread worker uses UCI, 8 MiB hash and 14,000 search nodes per request. A fresh worker isolates replies and permits termination. Static relative URLs work below a Pages project path. The local worker separately applies playing policy, tactical checks and bounded goal validation. Stockfish scores never prove a lesson. Worker deadlines abort analysis without synchronous search. No shared memory or paid service is required.
+
+### Coach extension and implementation sequence
+
+1. Resolve assistance independently from opponent strength. A single policy governs hidden feedback, branches, warning eligibility and hints.
+2. Persist move events with the before and after positions, learner colour and ply. Worker jobs for proposed moves use a separate cancellation token from the normal opponent worker.
+3. Reuse lesson adapters and validation for defence, paired practice, complete results and generated items. PGN branches form a local move graph. Repertoire membership is independent of evidence of a chess error.
+4. Save each learner as an IndexedDB record in chessclue.coach.v2. Each report belongs to one game and retains its own observations. One learner transaction commits the staged report, queue and derived profile together. A per-record sequence prevents silent overwrites by stale tabs. The v1 current game, retry and historical labels seed the first default profile. Prior records remain intact.
+5. Process games in worker batches of twelve half-moves. A partial job has its own offset and observations. Only complete current-version reports enter the projection. A changed validator invalidates the relevant evidence. Import validates coach data and replays reports through the analysis job path. The shared recall functions operate on the selected learner’s own attempts.
+6. Verify affected scopes, consolidate independent findings and use the normal Pages checks and rollback tags. See the [coach review](reviews/studio-coach.md).

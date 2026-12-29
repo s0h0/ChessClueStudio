@@ -2,10 +2,8 @@ import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { it, expect } from "vitest";
 import { Diagram, line } from "../src/board";
-import { parse, issues } from "../src/model";
-const p = parse(
-  JSON.parse(readFileSync("public/ChessClue-332.json", "utf8")),
-);
+import { parse, issues, scene } from "../src/model";
+const p = parse(JSON.parse(readFileSync("public/ChessClue-332.json", "utf8")));
 const card = (n: number) =>
   p.cards.find((c) => c.id === "M01-board-" + String(n).padStart(3, "0"))!;
 function show(n: number, back = true, stage = 4) {
@@ -109,4 +107,27 @@ it("matches the two arrow colors on card 013 with both languages", () => {
   }
   expect(card(13).question.de).toContain("[focus|blaue]");
   expect(card(13).question.en).toContain("[candidate|orange]");
+});
+
+it("rotates the same 25 selectable squares for a teaching cutout", () => {
+  const b = { ...scene(), coordinates: false, cutout: 5 as const };
+  for (const orientation of ["white", "black"] as const) {
+    const svg = renderToStaticMarkup(
+      <Diagram
+        board={{ ...b, orientation }}
+        palette={p.layout.palette}
+        select={() => {}}
+        size={5}
+      />,
+    );
+    const keys = [...svg.matchAll(/data-square="([a-h][1-8])"/g)].map(
+      (m) => m[1],
+    );
+    expect(keys).toEqual(
+      [..."54321"].flatMap((r) => [..."abcde"].map((f) => f + r)),
+    );
+    expect(svg).toContain(
+      orientation === "white" ? "translate(0 -3)" : "translate(-3 0)",
+    );
+  }
 });

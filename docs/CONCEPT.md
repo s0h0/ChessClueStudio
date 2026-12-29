@@ -11,7 +11,7 @@ Die [Kartenansicht](https://s0h0.github.io/ChessClueStudio/#admin) zeigt beide S
 Der [Review von Deck 01](reviews/deck-01.md) ist in den [34 Karten](../public/Deck-01.pdf) und im [Konzept mit Lernpass](../public/Mini-Decks.pdf) umgesetzt. Die folgenden Vorgaben gelten für die Serie.
 
 - **Erst erklären, dann fragen.** Bevor ein Kind einen Schachbegriff zum Lösen braucht, zeigen wir in einfachen Worten und möglichst am Brett, was er bedeutet. Das kann auf einer früheren Karte oder in der Frage und ihrem sichtbaren Tipp geschehen. Ist das neue Wort selbst die Lösung, beschreiben wir zuerst die Situation mit bekannten Wörtern und nennen den Begriff beim Auflösen. Beim ersten selbstständigen Anwenden gibt es einen Tipp. Der Abschlusstest verwendet nur bereits eingeführte Begriffe.
-- **Erst zeigen, dann selbst ziehen.** Auf der ersten Karte jeder Figur steht die Zugregel vor einer einfachen Ja-Nein-Frage zu einem blau gestrichelt umrandeten Ziel. Der Tipp erklärt, worauf es ankommt. Auf der Rückseite sieht man den Weg oder das Hindernis und eine erlaubte Alternative. In den nächsten Aufgaben wechseln Richtung, Entfernung oder Hindernis. Am Ende zeigt das Kind den Zug ohne Hilfe und begründet ihn.
+- **Erst zeigen, dann selbst ziehen.** Die erste Karte jeder Figur verbindet eine einfache Frage mit einem Beispielpfeil und einem sichtbaren Regeltipp. Der Tipp erklärt, worauf es ankommt. Auf der Rückseite sieht man den Weg oder das Hindernis und eine erlaubte Alternative. In den nächsten Aufgaben wechseln Richtung, Entfernung oder Hindernis. Am Ende zeigt das Kind den Zug ohne Hilfe und begründet ihn.
 - **Mit verdeckter Rückseite prüfen.** Für jede benötigte Handlung festhalten, wo sie vorher erklärt wurde. Das gilt auch beim Vergleichen mehrerer Figuren. Wer nur einem vorgegebenen Weg folgt, hat die Regel damit noch nicht selbst angewendet. [Beispiel für Deck 03](reviews/deck-03.md).
 - **Die ganze Karte zählt.** Prüft auch Bildtexte, falsche Auswahlantworten, Hinweise, Erklärungen und Zugzeichen in der tatsächlichen Spielreihenfolge. Für einzeln spielbare Decks gelten nur die angegebenen Vorkenntnisse. Greift Schlüsselwörter am Übergang kurz auf. In Deck 03 bleiben beim Angriff beide Figuren stehen. Deck 04 zeigt, dass der Angriff auf den König Schach heißt. Siehe [Redaktionsleitfaden](COLOR_AND_HINT_CONCEPT.md#schachbegriffe-einführen) und [Durchsicht aller zehn Decks](reviews/begriffe-01-10.md).
 - Kurze Fragen in gesprochener Sprache stellen. Fachbegriffe am Brett einführen. Eine Linie verläuft senkrecht, eine Reihe waagerecht. Auf einer Diagonale berühren sich aufeinanderfolgende Felder nur an einer Ecke. Die Rückseite nennt zuerst die Lösung und erklärt dann, woran man sie erkennt.
@@ -24,9 +24,51 @@ Der [Review von Deck 01](reviews/deck-01.md) ist in den [34 Karten](../public/De
 - Bei der Brettwahl bleibt A auf beiden Seiten blau und B orange, auch im Antwortsatz. Ein grüner Rahmen kennzeichnet das gesamte richtige Brett. Der grüne Haken zeigt das entscheidende Feld.
 - Beim ersten Abfragen jedes neuen Wissensinhalts steht ein sichtbarer Tipp auf der Vorderseite. Das gilt auch für eine neue Figur, einen neuen Startplatz oder einen neuen Begriff im selben Unterthema. Nenne ein Merkmal oder einen konkreten ersten Schritt. Wiederholungen dürfen ohne Hilfe auskommen. Beim schrittweisen Aufbau bleiben schon gesetzte Figuren auf dem Brett. Die Lösung zeigt die Stellung nach dem neuen Schritt. Im Abschlusstest entfällt der Tipp. Räumliche Antworten mit einem Diagramm veranschaulichen. Pro Aufgabe nur einen neuen Denkschritt verlangen.
 - **Eine Regelkarte pro Einzeldeck.** Beim gemeinsamen Export mehrerer Decks im Print Studio liegt die identische Regelkarte nur einmal vorne. Alle zehn Mini-Decks nutzen dieselbe [beidseitige A6-Beilage](../public/ChessClue-Regelkarte-A6.pdf) mit 105 × 148 mm. Sie liegt obenauf und bleibt ohne Punkte. Zum Spielen legt ihr sie neben den Stapel. Vorn stehen unter dem violetten Kopf mit Schachbrettmuster und Einhorn sechs Schritte für 2–6 Personen und 5 oder 10 Runden ohne Aktionskarten. Legt die letzten vier Karten vor dem Mischen für den Test beiseite. Spielt neue Decks der Reihe nach. Mischt jedes Deck erst zum Wiederholen. Hinten erklären fünf Symbole die Spielmodi Wettkampf, Teamspiel, Gemeinsam, Solo und Lernmodus. Eigene Farbflächen heben den Fantasiepunkt und den Abschlusstest hervor. Das Lernziel steht in der Deckübersicht. Die Spielkarten behalten ihr Format von 63 × 88 mm.
-- **Eine Fantasiekarte pro Deck.** Die Fantasiekarte liegt genau in der Mitte der Spielkarten. Die vier Testkarten zählen bei der Platzierung mit, die Regelkarte und sonstige Beilagen bleiben außen vor. Nach 16, 20, 24 oder 30 Aufgaben folgt die Fantasiekarte an Spielposition 17, 21, 25 oder 31. Wer eine eigene Idee erzählt oder zeichnet, erhält einmalig **1 Punkt**. Es gibt keine richtige oder falsche Antwort und keine Auswahlmöglichkeiten. Die Rückseite zeigt eine mögliche Idee als Bild, ohne Lösungshaken. Die Karte zählt zur Übung und bleibt außerhalb des Tests. Der Lernpass bietet Platz zum Zeichnen und bringt keinen zweiten Punkt.
+- **Eine Fantasiekarte pro Deck.** Die Fantasiekarte liegt genau in der Mitte der Spielkarten. Die vier Testkarten zählen bei der Platzierung mit, die Regelkarte und sonstige Beilagen bleiben außen vor. Nach 16, 20, 24 oder 40 Aufgaben folgt die Fantasiekarte an Spielposition 17, 21, 25 oder 41. Wer eine eigene Idee erzählt oder zeichnet, erhält einmalig **1 Punkt**. Es gibt keine richtige oder falsche Antwort und keine Auswahlmöglichkeiten. Die Rückseite zeigt eine mögliche Idee als Bild, ohne Lösungshaken. Die Karte zählt zur Übung und bleibt außerhalb des Tests. Der Lernpass bietet Platz zum Zeichnen und bringt keinen zweiten Punkt.
 - Deck 01 fragt „Wie sieht dein Traumschachbrett aus? Woraus würdest du die hellen und die dunklen Felder machen?“ Die Rückseite zeigt ein Brett aus 64 Bonbons. Alle zehn Bildideen sind im [Druckbogen für Regel- und Fantasiekarten](../public/Regel-und-Fantasiekarten.pdf) zu sehen.
 - **Actioncards sind ausschließlich im Komplettset enthalten.** Sie liegen als eigener Stapel bei. Jedes Einzeldeck ist ohne sie spielbar.
+
+### Eine Karte, eine neue Erkenntnis
+
+Beginnt jede neue Zugart mit einer kleinen Geschichte. Die Figur selbst ist das wiederkehrende Bild. Die erste Karte zeigt einen erlaubten Zug mit Pfeil und einem blau gestrichelt umrandeten Ziel auf einem 5 × 5 großen Ausschnitt ohne Koordinaten. Lest die Frage vor. Zum Antworten genügt ein Fingerzeig. So können Kinder mitspielen, die noch keine Feldnamen lesen. Das Schachbrett hat weiterhin acht Reihen und acht Linien. Der Ausschnitt zeigt nur einen Teil davon.
+
+1. **Entdecken.** Ein Beispiel vormachen und die Regel mit vertrauten Worten sagen.
+2. **Nachmachen.** Das Kind zeigt oder legt einen ähnlichen Zug. Ändert möglichst nur die Entfernung oder Richtung.
+3. **Unterscheiden.** Einen erlaubten mit einem verbotenen Weg vergleichen. Das Kind zeigt, wo der Fehler liegt.
+4. **Ausprobieren.** Eine Figur dazustellen, wegnehmen oder die Farbe wechseln. Auf das ganze Brett wechseln, sobald das Kind die Spur selbst findet. Bei einer neuen Regel wieder mit einem Beispiel beginnen.
+5. **Können.** Auf einer neuen Stellung ohne Hilfe ziehen und begründen. Bereits Erlerntes darf kombiniert werden. Keine neue Regel in die Abschlussaufgaben aufnehmen.
+
+Jede Figur bekommt einen kurzen Merkspruch. Wiederholt ihn wortgleich bei einer anderen Aufgabe mit derselben Figur. Führt den ganzen Spruch erst ein, wenn seine Teile verständlich sind. Am Ende des Übungsteils ordnen die Kinder die Sprüche den Figuren zu und machen passende Züge vor. Die folgenden vier Aufgaben lösen sie ohne Tipp. Für andere Lernziele gelten dieselben Schritte mit passenden Beispielen und Merkhilfen.
+
+#### Zwölf Aufgabenformen für die Serie
+
+| Aufgabenform | Was das Kind tut | Beispiel in Deck 03 |
+|---|---|---|
+| Folge der Spur | Einen vorgemachten Zug mit dem Finger nachfahren | 1 · Vom Turm zum Burgtor |
+| Erlaubt oder verboten? | Ein einziges markiertes Ziel prüfen | 3 · Darf der Turm zur Seite? |
+| Finde den Fehler | Clues Versuch begründen und verbessern | 4 · Schräger Turmzug |
+| Sammle die Bonbons | Von derselben Stellung aus jedes Bonbon einzeln prüfen | 20 · Zwei erreichbare Bonbons der Dame |
+| Hindernis | Das erste Hindernis auf dem Weg zeigen | 15 · Springer vor dem Läufer |
+| Fußspuren | Aus allen möglichen Zielen auf die Figur schließen | 46 · Springer, König, Läufer |
+| Bring mich ans Ziel | Den Weg zu einem Stern planen | 73 · Turm in zwei Zügen |
+| Zaubere eine Figur weg | Eine Figur entfernen und die Wirkung prüfen | 62 · Diagonale zum Stern öffnen |
+| Wer bin ich? | Eine Figur anhand einer bekannten Regel erraten | 74 · Der Läufer bleibt auf seiner Farbe |
+| Male meinen Weg | Wege mit dem Finger oder auf einer Kopie nachzeichnen | 17 · Das X des Läufers |
+| Mach es vor | Mit Figuren oder Plättchen auf dem Brett handeln | 30 · Nachbarfelder in der Ecke belegen |
+| Was hat sich verändert? | Zwei Bilder vergleichen und die Bewegung zeigen | 24 · Die Dame geht nach links |
+
+#### Sechs Lerngeschichten in Deck 03
+
+| Aufgaben | Geschichte | Merkspruch |
+|---|---|---|
+| 1–8 | Der Turm bewacht das Burgtor | Immer gerade, niemals schräg. |
+| 10–17 | Der Läufer folgt dem Falter | Immer schräg, immer meine Farbe. |
+| 18–25 | Die Dame in der Bonbonküche | Ich kann, was Turm und Läufer können. |
+| 27–34 | Der König überquert den Bach | Ein kleiner Schritt, aber nur in Sicherheit. |
+| 36–45 | Der Springer auf dem Reitplatz | Zwei gerade, eins zur Seite. Hüpf! |
+| 47–58 | Das Bauernrennen | Gerade gehen, schräg schlagen. Immer vorwärts. |
+
+Die Nummern zählen nur Aufgaben. [Deck 03](../public/Deck-03.pdf#page=3) zeigt alle zwölf Formen. Bonbons und Sterne markieren Ziele auf leeren Feldern. Sie sind keine Figuren und blockieren keinen Weg. Die Figurenwerte sind Richtwerte in Bauern. Sie haben mit den Spielpunkten nichts zu tun.
 
 [Business Case · Produkte und Dienstleistungen für Endkunden, Schulen und Vereine](BUSINESS_CASE.md)
 

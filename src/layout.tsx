@@ -2,7 +2,12 @@ import { a6Face, isA6 } from "./a6";
 import { rulesCard } from "./rulesCard";
 import { originalOpacity } from "./annotations";
 import unicorn from "./assets/unicorn.png?inline";
-import { PieceGroup, matchingDescription } from "./Matching";
+import {
+  PieceGroup,
+  matchingDescription,
+  longRules,
+  cutoutLocation,
+} from "./Matching";
 import { Artwork, UnicornIcon } from "./illustration";
 import { deckCards } from "./order";
 import { Surface, Rewards, Wordmark, boardSpace } from "./modern";
@@ -20,9 +25,23 @@ import {
 } from "./model";
 // Only describe positions in movement exercises. In recognition exercises
 // the name or square of a piece can itself be the answer.
+function spokenSquare(board: Board, s: string) {
+  if (!board.cutout) return s;
+  const file = s.charCodeAt(0) - 97;
+  const rank = Number(s[1]) - 1;
+  const black = board.orientation === "black";
+  return cutoutLocation(black ? 4 - file : file, black ? 4 - rank : rank);
+}
 function movementDescription(board: Board, stage: number) {
   const pieces = [...(squares(board.fen) ?? "")].flatMap((piece, i) =>
-    piece === "." ? [] : [pieceLabel(piece) + " auf " + square(i) + "."],
+    piece === "."
+      ? []
+      : [
+          pieceLabel(piece) +
+            (board.cutout ? " " : " auf ") +
+            spokenSquare(board, square(i)) +
+            ".",
+        ],
   );
   const fields = board.marks.filter(
     (m) => m.shape === "square" && m.stage <= stage,
@@ -31,7 +50,9 @@ function movementDescription(board: Board, stage: number) {
     ["focus", "Blau markiert"],
     ["candidate", "Gelb markiert"],
   ] as const) {
-    const names = fields.filter((m) => m.role === role).map((m) => m.from);
+    const names = fields
+      .filter((m) => m.role === role)
+      .map((m) => spokenSquare(board, m.from));
     if (names.length)
       pieces.push(
         label +
@@ -40,6 +61,16 @@ function movementDescription(board: Board, stage: number) {
           ".",
       );
   }
+  if (board.cutout)
+    pieces.unshift("Brettausschnitt mit fünf Reihen und fünf Linien.");
+  for (const m of fields)
+    if (m.token)
+      pieces.push(
+        (m.token === "star" ? "Stern" : "Bonbon") +
+          (board.cutout ? " " : " auf ") +
+          spokenSquare(board, m.from) +
+          ".",
+      );
   return pieces;
 }
 
@@ -422,12 +453,16 @@ export function face(
       ctx.font = "100px StudioTitle";
       const small =
         visual.mode === "directions" || visual.mode === "footprints";
+      const sayings = longRules(visual, lang);
       for (const item of visual.items) {
         const lines = (item.caption[lang] || "").split("\n");
         if (
-          lines.length > (small || visual.items.length === 5 ? 1 : 2) ||
+          lines.length >
+            (small || visual.items.length === 5 ? 1 : sayings ? 3 : 2) ||
           lines.some(
-            (l) => ctx!.measureText(l).width * 0.0275 > (small ? 16.8 : 25.5),
+            (l) =>
+              ctx!.measureText(l).width * 0.0275 >
+              (small ? 16.8 : sayings ? 30.5 : 25.5),
           )
         )
           overflow = true;
@@ -836,9 +871,11 @@ export function face(
                 : c.options.map((o) => o.id + " " + o.text[lang])),
               ...boards.flatMap((board) => [
                 board.label &&
-                  (de
-                    ? `Brett ${boardLabel(board)}, rechts unten ${board.inverted ? "dunkel" : "hell"}.`
-                    : `Board ${board.label}, bottom right ${board.inverted ? "dark" : "light"}.`),
+                  (board.cutout
+                    ? (de ? "Ausschnitt " : "Detail ") + board.label + "."
+                    : de
+                      ? `Brett ${boardLabel(board)}, rechts unten ${board.inverted ? "dunkel" : "hell"}.`
+                      : `Board ${board.label}, bottom right ${board.inverted ? "dark" : "light"}.`),
                 ...(de && describeMoves
                   ? movementDescription(board, back ? 4 : c.visible)
                   : []),
@@ -854,9 +891,9 @@ export function face(
                       return (
                         (m.letter || (de ? "Pfeil" : "Arrow")) +
                         " " +
-                        m.from +
+                        (de ? spokenSquare(board, m.from) : m.from) +
                         " – " +
-                        m.to
+                        (de ? spokenSquare(board, m.to!) : m.to)
                       );
                     const vertical = m.from[0] === m.to![0];
                     const horizontal = m.from[1] === m.to![1];

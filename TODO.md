@@ -29,6 +29,11 @@
 - [x] Add an illustrated analysis-game entry after Lernen and on the learning home, report metrics and live toolbar XP. [Evidence](docs/reviews/studio-coach.md)
 - [ ] Check the chart legend, wording and recommended practice with children and trainers.
 
+## Deck 03 · Sechs Lerngeschichten
+
+- [x] 80 Aufgaben, zwölf Aufgabenformen, kleine Bretter, Merksprüche und Druckmuster. [Review](docs/reviews/deck-03.md)
+- [ ] Mit Kindern ohne Lesekenntnisse ausprobieren. Bei jedem Übergang vom Ausschnitt zum ganzen Brett beobachten, ob sie den Weg ohne Pfeil finden. Nach einer Pause mit neuen Stellungen wiederholen.
+
 ## Deck 03 · Zugregeln
 
 - [x] Alle 60 Aufgaben in Spielreihenfolge durchgehen. Sechs Einstiege, Gegenbeispiele und die Abfolge gemischter Aufgaben absichern. [Review](docs/reviews/deck-03.md)

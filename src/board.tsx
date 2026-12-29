@@ -99,8 +99,14 @@ export function Diagram({
 }) {
   const black = b.orientation === "black",
     cells = squares(b.fen) || ".".repeat(64);
+  const side = b.cutout ?? 8;
+  const left = black ? 8 - side : 0;
+  const top = black ? 0 : 8 - side;
+  const visible = (s: string) => !b.cutout || /^[a-e][1-5]$/.test(s);
   const margins = b.coordinates && !select ? 0.65 : 0;
-  const marks = displayedMarks(b, stage);
+  const marks = displayedMarks(b, stage).filter(
+    (m) => visible(m.from) && (!m.to || visible(m.to)),
+  );
   const counting = b.kind === "teaching" && b.counting;
   // On teaching diagrams with a highlighted start, keep the tip clear of
   // the piece on the destination, including the last leg of a knight move.
@@ -139,9 +145,11 @@ export function Diagram({
   }
   return (
     <g
-      transform={`translate(${x} ${y}) scale(${size / (8 + margins)}) translate(${margins} 0)`}
+      data-cutout={b.cutout}
+      transform={`translate(${x} ${y}) scale(${size / (side + margins)}) translate(${margins - left} ${-top})`}
     >
       {[...cells].map((p, i) => {
+        if (!visible(square(i))) return null;
         const s = square(i),
           [u, v] = center(s, black),
           dark = (i + Math.floor(i / 8) + (b.inverted ? 1 : 0)) % 2;
@@ -216,7 +224,7 @@ export function Diagram({
             m.to || m.from,
             black,
             m.shape === "bent",
-            steps,
+            steps || (!!b.cutout && m.role === "focus"),
             occupiedTarget,
           );
         // Label choices that leave the same occupied square beyond the tips.
@@ -357,6 +365,36 @@ export function Diagram({
                 fillOpacity=".1"
               />
             )}
+            {m.token && (
+              <g
+                transform={`translate(${a} ${d})`}
+                data-token={m.token}
+                strokeWidth=".038"
+                strokeLinejoin="round"
+              >
+                {m.token === "star" ? (
+                  <path
+                    fill="#ffce34"
+                    stroke="#632b32"
+                    d="M0 -.35L.1 -.12 .35 -.1 .16 .07 .21 .32 0 .19 -.21 .32 -.16 .07 -.35 -.1 -.1 -.12Z"
+                  />
+                ) : (
+                  <g transform="rotate(-25)" stroke="#521445">
+                    <path
+                      d="M0 0L-.32 -.17V.17Z M0 0L.32 -.17V.17Z"
+                      fill="#ffb02c"
+                    />
+                    <circle r=".208" fill="#e52b74" />
+                    <path
+                      d="M-.14 -.12Q.04 -.12 .09 .16M-.02 -.18Q.12 -.15 .17 .02"
+                      stroke="#fff"
+                      strokeWidth=".065"
+                      fill="none"
+                    />
+                  </g>
+                )}
+              </g>
+            )}
             {m.letter && m.to && (
               <g
                 transform={`translate(${endLabel ? l.u + 0.44 * Math.cos((l.angle * Math.PI) / 180) : a} ${endLabel ? l.v + 0.44 * Math.sin((l.angle * Math.PI) / 180) : d})`}
@@ -390,7 +428,7 @@ export function Diagram({
         );
       })}
       {[...cells].map((p, i) => {
-        if (p === ".") return null;
+        if (p === "." || !visible(square(i))) return null;
         const [u, v] = center(square(i), black);
         return (
           <g
@@ -486,6 +524,7 @@ export function Diagram({
       })}
       {select &&
         Array.from({ length: 64 }, (_, i) => {
+          if (!visible(square(i))) return null;
           const s = square(i),
             [a, d] = center(s, black);
           return (

@@ -286,6 +286,10 @@
                 "inverted": {
                   "type": "boolean"
                 },
+                "cutout": {
+                  "type": "number",
+                  "const": 5
+                },
                 "label": {
                   "type": "string",
                   "enum": [
@@ -308,6 +312,13 @@
                   "items": {
                     "type": "object",
                     "properties": {
+                      "token": {
+                        "type": "string",
+                        "enum": [
+                          "star",
+                          "candy"
+                        ]
+                      },
                       "letter": {
                         "type": "string",
                         "enum": [
@@ -402,6 +413,10 @@
                 "inverted": {
                   "type": "boolean"
                 },
+                "cutout": {
+                  "type": "number",
+                  "const": 5
+                },
                 "label": {
                   "type": "string",
                   "enum": [
@@ -424,6 +439,13 @@
                   "items": {
                     "type": "object",
                     "properties": {
+                      "token": {
+                        "type": "string",
+                        "enum": [
+                          "star",
+                          "candy"
+                        ]
+                      },
                       "letter": {
                         "type": "string",
                         "enum": [

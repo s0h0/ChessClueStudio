@@ -1,6 +1,10 @@
 # Output format concept
 Status: proposed.
 
+### Teaching cutouts and picture targets
+
+An optional board field `cutout: 5` shows a1–e5 of a standard FEN in either orientation, without coordinates. It is valid only on teaching boards. All pieces and annotations must lie inside the visible area. An optional square annotation `token` of `candy` or `star` belongs on an empty teaching square. It is a visual target, never a FEN occupant. Studio and the card PDF share SVG geometry. An omitted cutout retains the full board. Three-pair rules panels allow three lines for the longer mnemonics.
+
 ## Print Studio card batches
 
 Under Proof settings choose Multiple decks or Select all decks. Clear decks disables export until at least one match remains. Approved only and catalogue selections filter each edition before the common rules insert is chosen. Clear catalogue selection removes the card filter. Per-deck counts include shared inserts. The export count reflects the final stack.

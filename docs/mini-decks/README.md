@@ -8,9 +8,9 @@ Ein Mini-Deck vermittelt genau ein Lernziel. Jedes Deck kann einzeln oder als Te
 
 ### Ausstattung
 
-Zu den 32, 40, 48 oder 60 Aufgaben eines Decks kommen eine Fantasiekarte und vier Zusatzkarten für Lernziel, Regelkarte, Lernpass und Urkunde. Eine Farblegende liegt jeder Schachtel bei. Der öffentliche Stand enthält 420 Aufgaben, zehn Fantasiekarten und zehn Regelkarten. Das ergibt 440 Karten im Studio. Lernzielkarte, Lernpass und Urkunde sind in den Schachtelzahlen zusätzlich mitgerechnet.
+Zu den 32, 40, 48 oder 80 Aufgaben eines Decks kommen eine Fantasiekarte und vier Zusatzkarten für Lernziel, Regelkarte, Lernpass und Urkunde. Eine Farblegende liegt jeder Schachtel bei. Der öffentliche Stand enthält 440 Aufgaben, zehn Fantasiekarten und zehn Regelkarten. Das ergibt 460 Karten im Studio. Lernzielkarte, Lernpass und Urkunde sind in den Schachtelzahlen zusätzlich mitgerechnet.
 
-Die [Regelkarte im Format A6](../../public/ChessClue-Regelkarte-A6.pdf) ist die gemeinsame Anleitung für alle zehn Decks. Druckt sie beidseitig in Originalgröße und wendet an der langen Kante. Sie liegt obenauf und bleibt ohne Punkte. Legt sie neben den Stapel. Wählt auf der Rückseite einen Spielmodus aus Wettkampf, Teamspiel, Gemeinsam, Solo und Lernmodus. Die sechs Schritte der [Regelkarte](../CONCEPT.md) beginnen mit der Deckwahl. Legt die letzten vier Karten vor dem Mischen für den Test beiseite. Spielt neue Decks der Reihe nach. Mischt jedes Deck erst zum Wiederholen. Zählt für die Mitte alle Aufgaben einschließlich der vier Abschlussaufgaben. Die Fantasiekarte steht bei 32, 40, 48 oder 60 Aufgaben an Spielposition 17, 21, 25 oder 31. Im Studio liegt davor noch die Regelkarte.
+Die [Regelkarte im Format A6](../../public/ChessClue-Regelkarte-A6.pdf) ist die gemeinsame Anleitung für alle zehn Decks. Druckt sie beidseitig in Originalgröße und wendet an der langen Kante. Sie liegt obenauf und bleibt ohne Punkte. Legt sie neben den Stapel. Wählt auf der Rückseite einen Spielmodus aus Wettkampf, Teamspiel, Gemeinsam, Solo und Lernmodus. Die sechs Schritte der [Regelkarte](../CONCEPT.md) beginnen mit der Deckwahl. Legt die letzten vier Karten vor dem Mischen für den Test beiseite. Spielt neue Decks der Reihe nach. Mischt jedes Deck erst zum Wiederholen. Zählt für die Mitte alle Aufgaben einschließlich der vier Abschlussaufgaben. Die Fantasiekarte steht bei 32, 40, 48 oder 80 Aufgaben an Spielposition 17, 21, 25 oder 41. Im Studio liegt davor noch die Regelkarte.
 
 Actioncards liegen ausschließlich dem Komplettset als eigener Stapel bei. Die vier Zusatzkarten jedes Einzeldecks bleiben davon unberührt.
 
@@ -26,7 +26,7 @@ Vorne stehen Kennung, Thema, Aktionswort, Punkte oder Testzeichen und ein kurzer
 
 Spielt ein neues Thema zuerst in Reihenfolge. Eine Karte zeigt, was passiert, und erklärt das passende Wort. Bei der ersten Aufgabe hilft ein sichtbarer Tipp. Zum Wiederholen könnt ihr mischen. Die vier Testkarten bleiben bis zum Schluss beiseite.
 
-Beim Angriff in [Deck 03, Aufgabe 42](../../public/Deck-03.pdf#page=23) stehen Turm und Läufer noch auf dem Brett. Erst beim Schlagen wird der Läufer weggenommen. In [Deck 04, Aufgabe 1](../../public/Deck-04.pdf#page=3) greift der Turm den König an. Das ist Schach. Den König darf niemand schlagen.
+Beim Angriff in [Deck 03, Aufgabe 60](../../public/Deck-03.pdf#page=33) stehen Turm und Läufer noch auf dem Brett. Erst beim Schlagen wird der Läufer weggenommen. In [Deck 04, Aufgabe 1](../../public/Deck-04.pdf#page=3) greift der Turm den König an. Das ist Schach. Den König darf niemand schlagen.
 
 [Begriffe und Lernschritte in allen zehn Decks](../reviews/begriffe-01-10.md)
 
@@ -88,32 +88,24 @@ Ich zeige Wege, finde Hindernisse und unterscheide Ziehen und Schlagen.
 
 [Redaktionelle Durchsicht](../reviews/deck-03.md) · Bei einem ausgeführten Zug steht die Figur auf der Rückseite am Ziel. Nach einem Schlag verschwindet die geschlagene Figur. Bei mehreren Pfeilen vom selben Feld bleibt die Figur am Start. Zwei Ergebnisbilder zeigen dagegen je einen ausgeführten Zug.
 
-60 Aufgaben + 1 Fantasiekarte + 1 Regelkarte · 62 Karten im Studio und im [Druckmuster](../../public/Deck-03.pdf) · 167 Übungssterne. Mit Lernzielkarte, Lernpass und Urkunde sind für die Schachtel 65 Karten vorgesehen.
+80 Aufgaben + 1 Fantasiekarte + 1 Regelkarte · 82 Karten im Studio und im [Druckmuster](../../public/Deck-03.pdf) · 207 Übungssterne. Mit Lernzielkarte, Lernpass und Urkunde sind für die Schachtel 85 Karten vorgesehen.
 
-Vorkenntnisse · Figuren erkennen und Felder finden　/　Material · Brett, Figuren und vier kleine Plättchen
+Vorkenntnisse · Figuren erkennen　/　Material · Brett, Figuren und Plättchen
 
-Spielt die Übungen beim ersten Mal der Reihe nach. Wer noch keine Feldnamen kennt, darf auf die Felder zeigen. Für die Tauschaufgabe mit Dame und Turm könnt ihr neun Plättchen hinlegen und fünf wegnehmen.
+Spielt der Reihe nach. Lest die Geschichten vor. Die ersten drei Aufgaben jeder Figur zeigen jeweils nur einen Ausschnitt mit 5 × 5 Feldern ohne Koordinaten. Erst fährt das Kind den Pfeil nach, dann zeigt es selbst den Weg. Auf dem ganzen Brett dürft ihr weiterhin zeigen. Die [zwölf Aufgabenformen](../CONCEPT.md#zwölf-aufgabenformen-für-die-serie) sind im [Konzept auf Seite 10](../../public/Mini-Decks.pdf#page=10) zusammengefasst.
 
-Jede Figur beginnt mit einem blau umrandeten Ziel. Lies die Zugregel vor und lass das Kind entscheiden, ob die Figur dorthin ziehen darf. Lass es den Weg mit dem Finger zeigen. Bei der ersten Karte steht auf d6 ein weißer Bauer. Nimm ihn nach der Auflösung weg und frage noch einmal, ob der Turm jetzt nach d8 kommt. Lass das Kind erklären, was sich geändert hat.
+| Aufgaben | Geschichte | Merkspruch |
+|---|---|---|
+| 1–8 | Der Turm bewacht das Burgtor | Immer gerade, niemals schräg. |
+| 10–17 | Der Läufer folgt dem Falter | Immer schräg, immer meine Farbe. |
+| 18–25 | Die Dame in der Bonbonküche | Ich kann, was Turm und Läufer können. |
+| 27–34 | Der König überquert den Bach | Ein kleiner Schritt, aber nur in Sicherheit. |
+| 36–45 | Der Springer auf dem Reitplatz | Zwei gerade, eins zur Seite. Hüpf! |
+| 47–58 | Das Bauernrennen | Gerade gehen, schräg schlagen. Immer vorwärts. |
 
-Die vier Testkarten vergleichen Turm und Läufer sowie Springer und König, fragen nach Bauernschlag und Doppelschritt und prüfen den blockierten Weg der Dame. Für einen Treffer müssen alle Teile einer Karte stimmen. Haltet fest, wobei ihr noch Hilfe gebraucht habt.
+Die Fantasiekarte mit Raketenstiefeln folgt nach Aufgabe 40. Sie ist Spielkarte 41 und mit der Regelkarte Karte 42 von 82 im Studio. Eine eigene Idee zählt einmalig einen Punkt.
 
-- Der Turm fährt gerade
-- Figuren im Vergleich · Namen, Wege und Fußspuren
-- Der Läufer zieht schräg
-- Die Dame verbindet zwei Wege
-- Der König geht einen Schritt
-- Der Springer springt
-- Bauern laufen vorwärts
-- Fantasiekarte · Raketenstiefel
-- Der erste Doppelschritt
-- Schlagen mit Bauern
-- Frei, besetzt oder blockiert
-- Figurenwerte als Faustregel
-- Spaß und Wissen
-- Abschluss
-
-Formen · Zuordnen, Spur, Zeige, Fehlerjagd, Baue, Vergleiche, Experiment, Partner, Mach vor, Zähle, Paar, Sortiere, Rechne, Entscheide, Quiz, Wissen
+Die Aufgaben 9, 26, 35, 46, 59 und 66 vergleichen Figuren. 60–65 vertiefen Hindernisse, Angriff und Schlag. 67–69 und 71 behandeln Figurenwerte. 70 und 72–74 verbinden Wissen, Rechnen, Rätsel und Wege. Auf [75 und 76](../../public/Deck-03.pdf#page=39) ordnet ihr je drei Merksprüche zu. Das sind zusammen acht Vergleichsaufgaben. Danach folgen [vier Aufgaben ohne Hilfe](../../public/Deck-03.pdf#page=41). Für einen Treffer müssen alle Teile einer Karte stimmen.
 
 ### 04 · Schütze deinen König
 

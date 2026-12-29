@@ -44,8 +44,8 @@
     "name": "03 · So ziehen die Figuren",
     "color": "#006f88",
     "target": "Ich zeige Wege, finde Hindernisse und unterscheide Ziehen und Schlagen.",
-    "required": "Figuren erkennen und Felder finden. Spielt die Übungen beim ersten Mal der Reihe nach. Vier Testkarten kombinieren die Zugarten aller sechs Figuren.",
-    "count": 62,
+    "required": "Figuren erkennen. Zeigen genügt, Feldnamen sind am Anfang nicht nötig. Spielt zuerst der Reihe nach. Jede Figur hat eine Geschichte und einen Merkspruch.",
+    "count": 82,
     "topics": [
       "Regelkarte",
       "Der Turm fährt gerade",
@@ -54,13 +54,14 @@
       "Die Dame verbindet zwei Wege",
       "Der König geht einen Schritt",
       "Der Springer springt",
-      "Bauern laufen vorwärts",
       "Fantasiekarte",
+      "Bauern laufen vorwärts",
       "Der erste Doppelschritt",
       "Schlagen mit Bauern",
       "Frei, besetzt oder blockiert",
       "Figurenwerte als Faustregel",
       "Spaß und Wissen",
+      "Merksprüche zuordnen",
       "Abschluss"
     ]
   },

@@ -128,7 +128,7 @@ test("Ten individual product designs and the collection with action cards", asyn
     ).size,
   ).toBe(10);
   await expect(page.locator(".sets-package")).toContainText(
-    "440 Karten im Studio",
+    "460 Karten im Studio",
   );
   await page.getByText("Die fünf Aktionsarten").click();
   await expect(page.locator(".sets-package details p")).toHaveCount(5);

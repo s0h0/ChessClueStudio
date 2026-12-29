@@ -141,20 +141,20 @@ it("loads ten complete German mini-decks with equivalent XML", async () => {
   );
   const project = parse(raw);
   expect(project.languages).toEqual(["de"]);
-  expect(project.cards).toHaveLength(440);
+  expect(project.cards).toHaveLength(460);
   expect(project.cards.flatMap((c) => issues(c, project))).toEqual([]);
   expect(
     project.decks.map((d) => {
       const deck = project.cards.filter((c) => c.editions[0].deck === d.id);
       expect(deck.filter((c) => c.kind === "choice")).toHaveLength(
-        [8, 8, 9, 14, 7, 11, 4, 6, 6, 7][Number(d.id.slice(-2)) - 1],
+        [8, 8, 8, 14, 7, 11, 4, 6, 6, 7][Number(d.id.slice(-2)) - 1],
       );
       expect(deck.filter((c) => c.objective === "Abschluss")).toEqual(
         deck.slice(-4),
       );
       return deck.length;
     }),
-  ).toEqual([34, 34, 62, 50, 42, 50, 50, 34, 42, 42]);
+  ).toEqual([34, 34, 82, 50, 42, 50, 50, 34, 42, 42]);
 });
 
 it("shows the final mating position on all mini-deck mate solutions", () => {
@@ -358,48 +358,105 @@ it("keeps all 32 Deck 02 exercises answerable and shows the solved position", ()
   expect(rows(32).join("/")).toBe(new Chess().fen().split(" ")[0]);
 });
 
-it("gives each new piece a visible rule and one reachable or blocked target in Deck 03", async () => {
+it("starts all six Deck 03 stories with one demonstrated move on a 5×5 board", async () => {
   const { deckCards } = await import("../src/order");
   const project = parse(
     JSON.parse(readFileSync("public/ChessClueMaster.json", "utf8")),
   );
-  const tasks = deckCards(project, "mini-03").filter((c) =>
-    /^M03-mini-\d{3}$/.test(c.id),
-  );
-  // Read only what a child can see before turning the card over.
+  const stack = deckCards(project, "mini-03");
+  expect(stack[0].kind).toBe("rules");
+  expect(stack[41].kind).toBe("creative");
+  expect(stack[41].editions[0].points).toBe(1);
+  const tasks = stack.filter((c) => /^M03-mini-\d{3}$/.test(c.id));
   const starts = [
-    ["r", "d3", /gerade/, /oben.*unten.*links.*rechts.*freie Felder/],
-    ["b", "c1", /schräg/, /Diagonale.*frei.*nicht springen/],
-    ["q", "d4", /gerade oder schräg/, /Turm.*Läufer.*frei.*springen/],
-    ["k", "d4", /einen Schritt/, /ein Feld gerade oder schräg.*sicher/],
-    ["n", "b1", /im L/, /zwei Felder.*eins zur Seite/],
-    ["p", "e3", /gerade vor/, /oben.*ein Feld.*frei/],
+    ["r", 1, /Burgtor/, /Turm zieht gerade/],
+    ["b", 10, /Falter/, /Ecke|Feldecke/],
+    ["q", 18, /Bonbonküche/, /Dame darf gerade/],
+    ["k", 27, /Trittsteine/, /Schritt.*sicher/],
+    ["n", 36, /Reitplatz/, /Zwei Felder hoch, eins nach rechts/],
+    ["p", 47, /Bauernrennen/, /gerade nach oben.*freies Feld/],
   ] as const;
-  const intros = tasks.filter((c) => c.stage === "P1");
-  expect(intros).toHaveLength(starts.length);
-  for (const [i, [piece, from, rule, clue]] of starts.entries()) {
-    const c = intros[i];
+  expect(tasks.filter((c) => c.stage === "P1")).toHaveLength(6);
+  for (const [piece, position, story, clue] of starts) {
+    const c = tasks[position - 1];
+    expect(c.stage).toBe("P1");
     expect(tasks.find((t) => t.objective === c.objective)?.id).toBe(c.id);
-    expect(c.question.de, c.id).toMatch(rule);
-    expect(c.question.de, c.id).toMatch(/blau.*\?$/);
-    expect(c.hints.slice(0, c.visible).map((h) => h.de).join(" "), c.id).toMatch(clue);
-    const [board] = c.front;
-    expect(board.marks).toEqual([
-      expect.objectContaining({ shape: "square", role: "focus" }),
-    ]);
-    const chess = new Chess(board.fen, { skipValidation: true });
-    const target = board.marks[0].from;
-    expect(chess.get(from)?.type).toBe(piece);
-    const legal = chess.moves({ square: from, verbose: true });
-    const reaches = legal.some((m) => m.to === target);
-    expect(c.answer.de).toContain(reaches ? "[correct|Ja]" : "[correct|Nein]");
-    const paths = c.back[0].marks.filter((m) => m.to);
-    expect(paths.length).toBeGreaterThan(0);
-    for (const m of paths) {
-      expect(legal.some((move) => move.from === m.from && move.to === m.to)).toBe(true);
+    expect(c.question.de, c.id).toMatch(story);
+    expect(c.question.de).toMatch(/Pfeil.*\?$/);
+    expect(
+      c.hints
+        .slice(0, c.visible)
+        .map((h) => h.de)
+        .join(" "),
+      c.id,
+    ).toMatch(clue);
+    for (const early of tasks.slice(position - 1, position + 2)) {
+      for (const b of [...early.front, ...early.back])
+        expect(b).toMatchObject({
+          cutout: 5,
+          coordinates: false,
+          kind: "teaching",
+        });
+      expect(
+        [
+          early.question.de,
+          early.answer.de,
+          early.explanation.de,
+          ...early.hints.map((h) => h.de),
+        ].join(" "),
+      ).not.toMatch(/\b[a-h][1-8]\b/);
     }
-    if (reaches) expect(paths.map((m) => m.to)).toContain(target);
+    const [board] = c.front;
+    const [target, arrow] = board.marks;
+    expect(board.marks).toHaveLength(2);
+    expect(target).toMatchObject({ shape: "square", role: "focus", stage: 0 });
+    expect(arrow).toMatchObject({
+      shape: piece === "n" ? "bent" : "arrow",
+      role: "focus",
+      stage: 0,
+      to: target.from,
+    });
+    const chess = new Chess(board.fen, { skipValidation: true });
+    const move = chess.move({ from: arrow.from, to: target.from });
+    expect(move.piece).toBe(piece);
+    expect(chess.fen().split(" ")[0]).toBe(c.back[0].fen.split(" ")[0]);
+    expect(c.answer.de).toContain("[correct|Ja]");
   }
+  const sayings = new Set<string>();
+  for (const c of tasks.slice(74, 76)) {
+    if (c.visual?.type !== "matching" || c.visual.mode !== "rules")
+      throw Error("Missing motto pairs");
+    for (const item of c.visual.items) {
+      const phrase = item.caption.de.replaceAll("\n", " ");
+      const examples = tasks
+        .slice(0, 74)
+        .filter((t) =>
+          [
+            t.explanation.de,
+            ...t.hints.slice(0, t.visible).map((h) => h.de),
+          ].some((s) => s.includes(phrase)),
+        );
+      expect(examples.length, phrase).toBeGreaterThanOrEqual(2);
+      sayings.add(item.piece);
+    }
+  }
+  expect([...sayings].sort().join("")).toBe("BKNPQR");
+  const formats = tasks.map((c) => c.source.split(" · ").at(-1));
+  for (const name of [
+    "Folge der Spur",
+    "Erlaubt oder verboten?",
+    "Finde den Fehler",
+    "Sammle die Bonbons",
+    "Hindernis",
+    "Fußspuren",
+    "Bring mich ans Ziel",
+    "Zaubere eine Figur weg",
+    "Wer bin ich?",
+    "Male meinen Weg",
+    "Mach es vor",
+    "Was hat sich verändert?",
+  ])
+    expect(formats).toContain(name);
   // Tasks can also require moves from another topic. Matching names (053)
   // needs only Deck 02, while a footprint or an arrow already tests a move.
   const requires = new Map<number, number[]>([
@@ -411,14 +468,19 @@ it("gives each new piece a visible rule and one reachable or blocked target in D
     [49, [5, 13, 17]],
     [51, [18]],
     [59, [1, 5, 19]], // only the knight can jump
-    [56, [9, 13, 17]],
+    [56, [1, 9, 13]],
     [26, [25]], // both squares must be clear
     [30, [22, 29]],
-    [34, [29, 33]], // capture versus attack
-    [35, [5, 34]],
+    [77, [33]],
+    [34, [77, 33]], // capture versus attack
+    [35, [5, 77]],
+    [66, [35]],
+    [67, [9, 5]],
+    [10, [67]],
+    [73, [43]],
     [57, [1, 5, 17]],
-    [41, [19, 29]],
-    [43, [15, 29]],
+    [41, [19, 75, 77]],
+    [43, [15, 77]],
     [60, [9, 17, 29]],
     [45, [1, 5]],
     [46, [13, 17]],
@@ -433,9 +495,40 @@ it("gives each new piece a visible rule and one reachable or blocked target in D
     seen.add(id);
   }
   for (const id of requires.keys()) expect(seen.has(id)).toBe(true);
-  // The first pawn is an obstacle, not a lesson in pawn movement.
-  expect(intros[0].answer.de).toContain("[correct|Nein]");
-  expect(intros[0].explanation.de).toMatch(/nicht über .* springen/);
+});
+
+it("rejects hidden pieces and invalid targets in teaching cutouts", async () => {
+  const { issues } = await import("../src/model");
+  const project = parse(
+    JSON.parse(readFileSync("public/ChessClueMaster.json", "utf8")),
+  );
+  const c = project.cards.find((c) => c.id === "M03-mini-001")!;
+  const b = c.front[0];
+  const errors = issues(
+    {
+      ...c,
+      front: [
+        {
+          ...b,
+          coordinates: true,
+          fen: b.fen.replace(/^8/, "7r"),
+          marks: [
+            { ...b.marks[0], from: "c2", token: "star" },
+            { ...b.marks[1], to: "h8" },
+          ],
+        },
+      ],
+    },
+    project,
+  );
+  expect(errors).toEqual(
+    expect.arrayContaining([
+      "Use a teaching board without coordinates for a cutout",
+      "Piece outside teaching cutout",
+      "Annotation outside teaching cutout",
+      "Use tokens on empty teaching squares",
+    ]),
+  );
 });
 
 it("keeps the Deck 03 practice and final transfers consistent", async () => {
@@ -446,14 +539,14 @@ it("keeps the Deck 03 practice and final transfers consistent", async () => {
   const deck = deckCards(project, "mini-03").filter((c) =>
     /^M03-mini-\d{3}$/.test(c.id),
   );
-  expect(deck).toHaveLength(60);
+  expect(deck).toHaveLength(80);
   const card = (n: number) =>
     deck.find((c) => c.id.endsWith("-" + String(n).padStart(3, "0")))!;
   expect(deck.slice(-4).map((c) => c.stage)).toEqual(["P5", "P5", "P5", "P5"]);
   expect(deck.filter((c) => c.visual?.type === "matching")).toHaveLength(6);
-  expect(deck.filter((c) => c.visible)).toHaveLength(40);
-  expect(deck.slice(0, 56).reduce((s, c) => s + c.editions[0].points!, 1)).toBe(
-    167,
+  expect(deck.filter((c) => c.visible)).toHaveLength(58);
+  expect(deck.slice(0, 76).reduce((s, c) => s + c.editions[0].points!, 1)).toBe(
+    207,
   );
   for (const [i, c] of deck.entries()) {
     expect(
@@ -485,7 +578,7 @@ it("keeps the Deck 03 practice and final transfers consistent", async () => {
       for (const m of b.marks)
         expect(["square", "arrow", "bent"], c.id).toContain(m.shape);
     }
-    if (i >= 56) expect(c.visible).toBe(0);
+    if (i >= 76) expect(c.visible).toBe(0);
   }
   for (const n of [
     1, 2, 3, 5, 7, 9, 13, 17, 18, 19, 21, 22, 23, 25, 26, 28, 29, 30, 33, 34,
@@ -499,6 +592,7 @@ it("keeps the Deck 03 practice and final transfers consistent", async () => {
   }
   for (const [n, label] of [
     [12, "B"],
+    [65, "B"],
     [16, "A"],
   ] as const) {
     expect(card(n).front.map((b) => b.label)).toEqual(["A", "B"]);
@@ -508,7 +602,7 @@ it("keeps the Deck 03 practice and final transfers consistent", async () => {
         .map((b) => b.label),
     ).toEqual([label]);
   }
-  for (const n of [17, 18, 19, 20, 41, 46]) {
+  for (const n of [17, 18, 19, 20, 41, 46, 74, 75, 76]) {
     const jumps = card(n).back[0].marks.filter((m) => m.to);
     expect(jumps).toHaveLength(n === 20 ? 2 : 1);
     for (const m of jumps) expect(m.shape).toBe("bent");
@@ -707,7 +801,7 @@ it("introduces chess vocabulary in playing order before using it independently",
   const introductions: [RegExp, string, RegExp][] = [
     [/diagonal/i, "M01-mini-017", /schräg.*Ecken/],
     [/Partie/, "M02-mini-009", /Partie ist ein Spiel/],
-    [/schlagen|schlägt/i, "M03-mini-029", /vom Brett/],
+    [/schlagen|schlägt/i, "M03-mini-077", /vom Brett/],
     [/angriff|greif\w* .*\ban\b/i, "M03-mini-034", /schlagen.*greifst/],
     [
       /\bim Schach\b|\bSchach gibt|gibt Schach\b/,

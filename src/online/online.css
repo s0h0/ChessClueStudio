@@ -412,3 +412,103 @@
 .online .roster.progress-strip > div {
   flex-basis: 144px;
 }
+
+/* Room entry and match table */
+.game-app .arena:has(.online:not(.diagnostics)) {
+  background:linear-gradient(155deg,#f1ebfc,#f6f5fb 65%);
+  border:1px solid #ebe4f6;
+  padding:clamp(10px,2vw,24px);
+}
+.online:not(.diagnostics) {max-width:980px;margin-inline:auto}
+.entry-banner,.round-banner {
+  display:flex;align-items:center;color:white;gap:14px;
+  background:radial-gradient(ellipse at 86% 20%,#7449bb,transparent 58%),linear-gradient(115deg,#291c44,#513080);
+}
+.entry-banner {
+  border-radius:20px;padding:24px 28px;margin-bottom:16px;justify-content:space-between;
+}
+.entry-banner small {color:#ffd787}
+.entry-banner svg {color:#ffdc91;flex:none}
+.online-entry .entry-banner h2 {margin:3px 0 0;color:white;line-height:1.15;font-size:clamp(26px,3vw,40px)}
+.online-entry .setup .panel {box-shadow:0 6px 16px #30125807;border-color:#e4ddf1}
+.online-entry .setup label {font-size:16px}
+.online-entry :is(label,.fine) svg {color:#693bb3;vertical-align:-2px}
+.online-entry .setup input {margin-top:9px;border-radius:12px;border:1px solid #c8bfde;font-weight:600;background:#fbfaff}
+.online-entry .setup .fine {font-size:14px;color:#625775}
+.online-entry .setup button[type=submit]:disabled {opacity:1;background:#ece9f2;color:#6b6278}
+.online-entry .setup button[type=button]:not(.portraits button) {color:#532b99;border-color:#9c80d4}
+.online-entry .avatar-choice {padding:0;border-bottom:0}
+.online .roomline {padding-bottom:4px}
+.online .roomline small {color:#49326e;font-size:14px;text-transform:none;letter-spacing:0}
+.roomline .connection {border-radius:24px;font-weight:600;color:#116247;background:#dcf4ea;padding:5px 10px;gap:5px}
+.roomline .pending {color:#744311;background:#fff0c7}
+.online .invite {border:0;box-shadow:0 4px 20px #2c134912}
+.online .invite strong {font-variant-numeric:tabular-nums;letter-spacing:.14em}
+.online .invite .controls {justify-content:center}
+.online .lobby-step {background:white;border-radius:10px;padding:10px 14px;max-width:none}
+.online .roster .avatar {font-size:18px;margin-right:6px;vertical-align:middle}
+.online .roster .seat-state {display:flex;align-items:center;gap:3px;color:#655779}
+.online .roster .seat-state:empty {display:none}
+.online .roster [data-ready="true"] .seat-state {color:#0a6743;font-weight:700}
+.online .roster.progress-strip {gap:9px;margin:6px 0;align-items:stretch}
+.online .roster.progress-strip>div {flex:1 0 155px;background:#fff;border:1px solid #e6deef;padding:7px 12px;line-height:1.35;position:relative}
+.online .roster.progress-strip .self {border-color:#9877d3;box-shadow:none;background:#fff}
+.online .progress-strip progress {height:5px;display:block;width:100%;margin-top:5px;accent-color:#794fc3;border:none;background:#ede8f6;border-radius:6px;overflow:hidden}
+.online .progress-strip progress::-webkit-progress-bar {background:#ede8f6}
+.online .progress-strip progress::-webkit-progress-value {background:#7545c6;border-radius:5px}
+.online .progress-strip b {font-size:14px;max-width:none}
+.online .progress-strip .seat-state {position:absolute;right:12px;bottom:16px}
+.online .progress-strip>div>span:not(.seat-state) {padding-top:2px}
+.online .progress-strip:has(>div:nth-child(4)) .seat-state {position:static}
+.online .match.pool-match {margin:0 auto}
+.round-banner {border-radius:21px 21px 0 0;padding:14px 22px;gap:18px;margin-top:8px;font-size:16px;font-variant-numeric:tabular-nums}
+.round-banner b,.round-banner span{white-space:nowrap;display:flex;gap:5px;align-items:center}
+.round-track {flex:1;display:flex;gap:5px}
+.round-track i {height:5px;border-radius:6px;background:#ffffff45;flex:1}
+.round-track .past {background:#fff}
+.round-track .now {background:#ffd46e}
+.round-banner .stakes {background:#ffdf8a;color:#482f0e;padding:4px 10px;border-radius:20px;font-weight:700;font-size:14px}
+.round-banner .urgent {background:#fff1f4;color:#9e1d3c;padding:4px 7px;border-radius:10px}
+.online .pool-match .pool-question {
+  border-radius:0 0 21px 21px;max-width:none;margin:0;
+  box-shadow:0 9px 24px #2410480c;gap:22px;padding:clamp(16px,2.4vw,32px);
+  grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);
+}
+.online .pool-match .pool-question[data-format="fact"] {grid-template-columns:1fr}
+.online .pool-question[data-format="fact"] .pool-copy {max-width:680px;margin-inline:auto;width:100%}
+.online .pool-match .pool-copy h2 {margin:12px 0;font-size:clamp(21px,2.1vw,30px)}
+.online .pool-question .pool-boards figure {max-width:min(100%,51dvh)}
+.online .pool-match>.controls {margin:12px 0;display:flex;justify-content:center}
+.online .pool-match>.controls .cta {min-width:190px;justify-content:center}
+.online .pool-match>.controls span {display:flex;gap:6px;align-items:center;color:#53436c}
+.online .pool-match>.controls .sent {color:#12693f;font-weight:700}
+.online .round-results {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0}
+.online .round-results>div {display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:5px;background:white;padding:8px 12px;border-radius:12px;font-size:14px}
+.online .round-results .outcome {max-width:100%}
+.online .diagnostics {margin:0}
+@media(max-width:750px){
+  .entry-banner {padding:16px;margin-bottom:10px;border-radius:15px}
+  .entry-banner svg {width:32px}
+  .entry-banner small {font-size:11px}
+  .online-entry .setup {gap:10px}
+  .online-entry .setup label {font-size:15px}
+  .online-entry .setup .panel {padding:14px}
+  .online-entry .setup .fine {font-size:13px}
+  .online .roomline small {font-size:12px}
+  .roomline .connection {padding:4px 7px;font-size:12px}
+  .online .roster.progress-strip {gap:6px}
+  .online .roster.progress-strip>div {flex-basis:46%;padding:6px 8px}
+  .online .roster.progress-strip b {font-size:13px}
+  .online .progress-strip .seat-state {position:static}
+  .online .roster.progress-strip .avatar {font-size:15px;margin-right:3px}
+  .round-banner {border-radius:16px 16px 0 0;padding:10px 12px;gap:10px;font-size:14px;margin-top:3px}
+  .round-track {gap:3px}
+  .round-banner .stakes {font-size:13px;padding:3px 8px}
+  .online .pool-match .pool-question {padding:13px;gap:8px;display:flex;flex-direction:column;align-items:stretch}
+  .online .pool-match .pool-copy h2 {margin:6px 0;font-size:20px}
+  .online .pool-match .pool-copy .diagram-note {font-size:13px}
+  .online .pool-question .pool-boards figure {max-width:min(100%,48dvh)}
+  .online .pool-match>.controls {margin:10px 0}
+  .online .round-results {grid-template-columns:1fr}
+  .online .round-results>div {padding:6px 10px}
+}

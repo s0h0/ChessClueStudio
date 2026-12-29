@@ -1,3 +1,4 @@
+import {CardText} from "./pool/CardText";
 import { soloMemory, soloSeed, soloId } from "./solo";
 import { LocalPlay } from "./local/LocalPlay";
 import { Practice } from "./pool/Player";
@@ -18,7 +19,8 @@ import { lesson, score, invite, challenge, rounds } from "./match";
 import { connect } from "./live";
 import { Online, roomPrivacy } from "./online/Online";
 import { PlayBoard } from "./PlayBoard";
-const palette = empty().layout.palette;
+const colors = empty().layout.palette;
+const palette = {...colors,solution:colors.correct};
 function share(hash: string) {
   return location.href.split("#")[0] + hash;
 }
@@ -360,18 +362,14 @@ export function Arena({ welcome }: { welcome: ReactNode }) {
                   />
                 </div>
               )}
-              <h2>{t.q}</h2>
+              <h2><CardText text={t.q} answers={done?[t.target]:[]}/></h2>
               <p>{board.kind === "teaching" ? "Übungsbild" : "Weiß am Zug"}</p>
               <div aria-live="polite">
                 {done ? (
                   <>
                     <p>
-                      <strong>
-                        {mine === t.target
-                          ? "Richtig!"
-                          : "Lösung: " + t.target + "."}
-                      </strong>{" "}
-                      {t.why}
+                      <strong>{mine===t.target?"Richtig!":"Lösung"} <span className="answer-token right">{t.target}</span></strong>{" "}
+                      <CardText text={t.why} answers={[t.target]}/>
                     </p>
                     {live && <p>Gegenüber hat {theirs} gewählt.</p>}
                   </>

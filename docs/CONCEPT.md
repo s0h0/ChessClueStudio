@@ -6,6 +6,17 @@ Die [Kartenansicht](https://s0h0.github.io/ChessClueStudio/#admin) zeigt beide S
 
 [Premium-Mini-Decks · zehn Lernziele, Unterthemen, Legende und Abschlusstests](mini-decks/README.md)
 
+### Redaktion der Mini-Decks
+
+Der [Review von Deck 01](reviews/deck-01.md) zeigt die geplante Überarbeitung von „Entdecke das Schachbrett“. Die folgenden Vorgaben gelten für die Serie.
+
+- Kurze Fragen in gesprochener Sprache stellen. Fachbegriffe am Brett einführen. Eine Linie verläuft senkrecht, eine Reihe waagerecht. Auf einer Diagonale berühren sich aufeinanderfolgende Felder nur an einer Ecke. Die Rückseite nennt zuerst die Lösung und erklärt dann, woran man sie erkennt.
+- Jede Frage ohne Diagramm bekommt eine Auswahl mit genau einer richtigen Antwort. Falsche Antworten greifen typische Verwechslungen auf. Mit Diagramm dürfen die Kinder auch zeigen, legen, vergleichen oder einen Weg verfolgen.
+- Bei einer Bildauswahl stehen zwei Bretter A und B nebeneinander. Für den Vergleich von Linie, Reihe und Diagonale zeigt ein Brett drei verschiedenfarbige Pfeile mit unterschiedlichen Stricharten. Beispiel für Deck 01 ist die Frage „Welcher Pfeil verläuft auf einer Diagonale?“
+- Auf der Rückseite erscheint die richtige Antwort grün (`correct`, #087044). Ein Haken kennzeichnet die richtige Auswahl zusätzlich. Violett bleibt für Lösungswege reserviert.
+- Jedes Deck erhält eine offene Fantasiefrage zum eigenen Thema mit einem passenden Diagramm. Vorschlag für den Lernpass von Deck 01 mit leerem Brett – „Wie sieht dein Traumschachbrett aus? Woraus würdest du die hellen und die dunklen Felder machen?“ Die Frage zählt weder für die Sterne noch für den Abschlusstest.
+- **Actioncards sind ausschließlich im Komplettset enthalten.** Sie liegen als eigener Stapel bei. Jedes Einzeldeck ist ohne sie spielbar.
+
 [Business Case · Produkte und Dienstleistungen für Endkunden, Schulen und Vereine](BUSINESS_CASE.md)
 
 One shared quiz and chess rendering engine for physical cards, publishing, digital learning and school chess. The original card scope covers a printable physical quiz deck with a new child-friendly premium design, question front and solution back, configurable layout and interactive review. Later phases are documented, not commitments.

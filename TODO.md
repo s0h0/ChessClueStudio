@@ -1,5 +1,10 @@
 # Implementation backlog
 
+## Deck 01 · Redaktion
+
+- [x] [Alle 32 Karten geprüft und Text- und Bildvorschläge dokumentiert](docs/reviews/deck-01.md). Nur Konzept und Review geändert.
+- [ ] Vorschläge redaktionell freigeben, danach Karten und Ausgabe umsetzen. Bildpaare, drei Pfeile, Auswahl bei allen reinen Textfragen, grüne Antworten und Fantasiefrage prüfen. Didaktik, Bildschirmansicht und Druckmuster erneut prüfen.
+
 ## Kartenansicht
 
 - [x] Kartenansicht mit beiden Seiten, Deck- und Lernzielfilter sowie Vergrößerung.

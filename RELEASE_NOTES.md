@@ -149,3 +149,6 @@ The project URL opens the Suite. Expand Management & Admin to open Card Studio, 
 
 ## Host recovery
 - A temporary invitation service outage no longer ends a browser-hosted room after 90 seconds. Leave the host tab open for automatic recovery. Guest disconnect limits still apply.
+
+## Online room timeouts
+- Room creation and joining now allow up to three minutes. Disconnected players have five minutes to return. Timed rounds still pause after a lost connection is detected.

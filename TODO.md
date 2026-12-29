@@ -176,3 +176,6 @@ Card dimensions, manufacturer, artwork rights, authoritative dataset, print colo
 ## Browser host recovery
 - [x] Keep an open host alive through invitation service interruptions. See [recovery review](docs/reviews/host-signaling.md).
 - [ ] Check resuming a suspended host tab on physical phones.
+
+## Room timeouts
+- [x] Align setup retries and disconnected seats with the three-minute setup and five-minute recovery windows. [Review](docs/reviews/room-timeouts.md)

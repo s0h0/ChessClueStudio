@@ -219,6 +219,12 @@ export function Diagram({
             steps,
             occupiedTarget,
           );
+        // Label choices that leave the same occupied square beyond the tips.
+        const endLabel =
+          m.letter &&
+          marks.some(
+            (other, j) => j !== i && other.letter && m.from === other.from,
+          );
         // Separate shafts that share a knight leg or retrace a previous line.
         const paired =
           m.to &&
@@ -352,8 +358,23 @@ export function Diagram({
               />
             )}
             {m.letter && m.to && (
-              <g transform={`translate(${a} ${d})`}>
-                <circle r=".39" fill="white" stroke={c} strokeWidth=".055" />
+              <g
+                transform={`translate(${endLabel ? l.u + 0.44 * Math.cos((l.angle * Math.PI) / 180) : a} ${endLabel ? l.v + 0.44 * Math.sin((l.angle * Math.PI) / 180) : d})`}
+              >
+                {endLabel ? (
+                  <rect
+                    x="-.38"
+                    y="-.38"
+                    width=".76"
+                    height=".76"
+                    rx=".06"
+                    fill="white"
+                    stroke={c}
+                    strokeWidth=".055"
+                  />
+                ) : (
+                  <circle r=".39" fill="white" stroke={c} strokeWidth=".055" />
+                )}
                 <text
                   x="-.18"
                   y=".17"

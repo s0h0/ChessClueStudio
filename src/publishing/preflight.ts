@@ -22,7 +22,7 @@ export function checkContent(c: Card, p: Project, b: BookPublication) {
     c.reverse ||
     c.visual ||
     c.solutionVisual ||
-    c.options.some((o) => o.image)
+    c.options.some((o) => o.image || o.pieces)
   )
     throw Error(
       c.id +

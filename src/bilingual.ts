@@ -115,7 +115,7 @@ export function bilingualIssues(c: Card, requireBoardColors = false) {
   c.options.forEach((o) => pair("option " + o.id, o.text, false));
   for (const side of ["visual", "solutionVisual"] as const) {
     const v = c[side];
-    if (v?.type === "pieces")
+    if (v?.type === "pieces" || v?.type === "matching")
       v.items.forEach((item, i) =>
         pair(
           side + " " + (i + 1),

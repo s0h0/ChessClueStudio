@@ -2,6 +2,8 @@
 
 ## Deck 03
 
+- [x] Interleave twelve new exercises including six visual matching cards. Cover all six piece types in the four-card check. Update the shared guidelines, catalogue, Studio and duplex proof.
+
 - [x] Review all 48 exercises and check the constrained movement/capture answers on all 40 teaching diagrams. [Original findings](docs/reviews/deck-03-baseline.md)
 - [x] Address D03-01–08 in the content, guidance and proof. Run the didactic audit and independent reviews. [Resolution and evidence](docs/reviews/deck-03.md)
 

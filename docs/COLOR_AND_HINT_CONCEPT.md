@@ -9,6 +9,12 @@ Wenn ein Inhalt zum ersten Mal abgefragt wird, bekommt die Frage einen sichtbare
 
 Die [Redaktionsregeln](CONCEPT.md#redaktion-der-mini-decks) und die [Farblegende](mini-decks/README.md) gelten für Entwurf, Vorschau und Druck. Für Felder die Form `square` wählen. `focus` zeichnet einen blau gestrichelten Rahmen, `candidate` eine durchgehend gelbe Kontur mit dunklem Rand. Für Brettvergleiche gilt A blau, B orange. Auf der Rückseite das richtige Brett ganz grün einrahmen. Im Antwortsatz nur den Lösungskern grün und fett setzen, bei der Brettwahl den farbigen Buchstaben. Keine Unterstreichung. Ältere Diagramme behalten ihre explizit gespeicherten Formen bis zur jeweiligen redaktionellen Überarbeitung.
 
+### Zuordnungen und gemischte Wiederholungen
+
+Plant für jedes Deck zum Lernziel passende Bildzuordnungen und Übungen ein, die mehrere bekannte Themen verbinden. Linke Bilder oder kleine Bretter tragen Zahlen, die Auswahl trägt Buchstaben. Jedes Paar muss ohne Farberkennung eindeutig sein. Auf der Rückseite bleiben Zahlen und Buchstaben erhalten. Die Paare stehen zusammen und die Lösung ist grün. Bei gleichem Wert werden Läufer und Springer zusammen gezeigt. Der Wert gilt für jede Figur einzeln. Der König ist unbezahlbar.
+
+Ein Fußabdruck steht für ein mögliches Zielfeld im Ausschnitt. Alle Wege beginnen auf demselben blau gestrichelt umrandeten Feld. Pfeile zur Auswahl unterscheiden sich durch Buchstaben, Farbe und Strichart. Das Lösungsmuster zeigt die richtige Figur am Start oder den ausgeführten Zug am Ziel. Die persönliche Fantasiekarte bleibt frei von Zuordnungen.
+
 ## Shared visual language
 Use semantic tokens rather than hard-coded colors: focus, candidate, legal, threat, defense, correct, incorrect, solution, neutral, plus separate difficulty tokens. Exact palette and legacy mapping require approval. Illustrative candidates only: blue focus, amber hint, green correct, red danger/error, violet defense. Distinguish threat from incorrect and hint from solution by labels, icons, borders or patterns; never rely on color alone. Same role across text, board, arrows, answer rows and explanation. Allow explicit overrides with documented rationale.
 ## Progressive disclosure

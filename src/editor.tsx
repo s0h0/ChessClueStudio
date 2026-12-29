@@ -178,7 +178,7 @@ export function Editor({
                     <legend>
                       {key === "visual" ? "Front" : "Back"} · {visual.type}
                     </legend>
-                    {visual.type === "pieces" &&
+                    {(visual.type === "pieces" || visual.type === "matching") &&
                       visual.items.map((item, i) => (
                         <Field
                           key={i}
@@ -187,7 +187,10 @@ export function Editor({
                           edit={(value) =>
                             change((d) => {
                               const v = d[key];
-                              if (v?.type === "pieces")
+                              if (
+                                v?.type === "pieces" ||
+                                v?.type === "matching"
+                              )
                                 v.items[i].caption[lang] = value;
                             })
                           }

@@ -141,20 +141,20 @@ it("loads ten complete German mini-decks with equivalent XML", async () => {
   );
   const project = parse(raw);
   expect(project.languages).toEqual(["de"]);
-  expect(project.cards).toHaveLength(428);
+  expect(project.cards).toHaveLength(440);
   expect(project.cards.flatMap((c) => issues(c, project))).toEqual([]);
   expect(
     project.decks.map((d) => {
       const deck = project.cards.filter((c) => c.editions[0].deck === d.id);
       expect(deck.filter((c) => c.kind === "choice")).toHaveLength(
-        ["mini-01", "mini-02", "mini-03"].includes(d.id) ? 8 : 2,
+        d.id === "mini-03" ? 9 : ["mini-01", "mini-02"].includes(d.id) ? 8 : 2,
       );
       expect(deck.filter((c) => c.objective === "Abschluss")).toEqual(
         deck.slice(-4),
       );
       return deck.length;
     }),
-  ).toEqual([34, 34, 50, 50, 42, 50, 50, 34, 42, 42]);
+  ).toEqual([34, 34, 62, 50, 42, 50, 50, 34, 42, 42]);
 });
 
 it("shows the final mating position on all mini-deck mate solutions", () => {
@@ -359,17 +359,35 @@ it("teaches new moves before testing them in Deck 03", () => {
   const deck = parse(
     JSON.parse(readFileSync("public/ChessClueMaster.json", "utf8")),
   ).cards.filter((c) => /^M03-mini-\d{3}$/.test(c.id));
-  expect(deck).toHaveLength(48);
-  const card = (n: number) => deck[n - 1];
+  expect(deck).toHaveLength(60);
+  const card = (n: number) =>
+    deck.find((c) => c.id.endsWith("-" + String(n).padStart(3, "0")))!;
+  expect(deck.slice(-4).map((c) => c.stage)).toEqual(["P5", "P5", "P5", "P5"]);
+  expect(deck.filter((c) => c.visual?.type === "matching")).toHaveLength(6);
+  expect(deck.filter((c) => c.visible)).toHaveLength(39);
+  expect(deck.slice(0, 56).reduce((s, c) => s + c.editions[0].points!, 1)).toBe(
+    167,
+  );
   for (const [i, c] of deck.entries()) {
     expect(
       c.answer.de.match(/\[(correct|focus|candidate)\|[^\]]+\]/g),
       c.id,
     ).toHaveLength(1);
-    expect(c.back.length > 0 || c.solutionVisual?.type === "pieces", c.id).toBe(
-      true,
-    );
-    if (!c.front.length) {
+    expect(
+      c.back.length > 0 ||
+        c.visual?.type === "matching" ||
+        c.solutionVisual?.type === "pieces",
+      c.id,
+    ).toBe(true);
+    if (c.visual?.type === "matching") {
+      const { items, order } = c.visual;
+      expect(order.slice().sort()).toEqual(items.map((_, k) => k));
+      const key = items
+        .map((_, k) => k + 1 + String.fromCharCode(65 + order.indexOf(k)))
+        .join(", ");
+      expect(c.answer.de).toContain("[correct|" + key + "]");
+      expect(c.options).toHaveLength(0);
+    } else if (!c.front.length) {
       expect(c.kind).toBe("choice");
       expect(c.options).toHaveLength(3);
       const correct = c.options.filter((o) => o.correct);
@@ -380,11 +398,11 @@ it("teaches new moves before testing them in Deck 03", () => {
       for (const m of b.marks)
         expect(["square", "arrow", "bent"], c.id).toContain(m.shape);
     }
-    if (i >= 44) expect(c.visible).toBe(0);
+    if (i >= 56) expect(c.visible).toBe(0);
   }
   for (const n of [
     1, 2, 3, 5, 7, 9, 13, 17, 18, 19, 21, 22, 23, 25, 26, 28, 29, 30, 33, 34,
-    35, 37, 38, 39, 40, 43,
+    35, 37, 38, 39, 40, 43, 49, 50, 51, 53, 54, 55, 56, 58,
   ]) {
     const c = card(n);
     expect(
@@ -423,5 +441,54 @@ it("teaches new moves before testing them in Deck 03", () => {
     const marks = card(n).back[0].marks;
     const obstacle = marks.find((m) => m.role === "incorrect")!;
     expect(marks.some((m) => m.to === obstacle.from)).toBe(false);
+  }
+});
+
+it("validates the visible matching bank and rejects stale answer keys", async () => {
+  const { issues } = await import("../src/model");
+  const p = parse(
+    JSON.parse(readFileSync("public/ChessClueMaster.json", "utf8")),
+  );
+  const c = p.cards.find((c) => c.id === "M03-mini-049")!;
+  if (c.visual?.type !== "matching") throw Error("Missing footprint card");
+  expect(
+    issues({ ...c, visual: { ...c.visual, order: [1, 1, 1] } }, p),
+  ).toContain("Match every item exactly once");
+  expect(
+    issues({ ...c, visual: { ...c.visual, order: [0, 1, 2] } }, p),
+  ).toContain("Matching key differs from the solved pairs in de");
+  const values = p.cards.find((c) => c.id === "M03-mini-054")!.visual;
+  if (values?.type !== "matching") throw Error("Missing value match");
+  expect(
+    Object.fromEntries(values.items.map((i) => [i.piece, i.caption.de])),
+  ).toEqual({
+    BN: "Je 3 Bauern",
+    K: "Unbezahlbar",
+    Q: "9 Bauern",
+    P: "1 Bauer",
+    R: "5 Bauern",
+  });
+  const score: Record<string, number> = { R: 5, N: 3, B: 3 };
+  const teams = p.cards.find((c) => c.id === "M03-mini-055")!.options;
+  expect(
+    teams.map((o) => [...o.pieces!].reduce((s, p) => s + score[p], 0)),
+  ).toEqual([8, 9, 10]);
+  expect(teams.map((o) => o.correct)).toEqual([false, true, false]);
+});
+
+it("shows every reachable square within each movement cutout", async () => {
+  const { reaches } = await import("../src/reaches");
+  for (const piece of ["N", "K", "B", "R", "Q"] as const) {
+    const game = new Chess("8/8/8/8/3" + piece + "4/8/8/8 w - - 0 1", {
+      skipValidation: true,
+    });
+    const targets = game.moves({ verbose: true }).map((m) => m.to);
+    for (let x = -2; x <= 2; x++)
+      for (let y = -2; y <= 2; y++) {
+        const target = "abcdefgh"[3 + x] + (4 - y);
+        expect(reaches(piece, x, y), piece + target).toBe(
+          targets.some((t) => t === target),
+        );
+      }
   }
 });

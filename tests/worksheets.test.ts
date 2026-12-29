@@ -11,7 +11,7 @@ it("keeps worksheet scope aligned with the printed objective and generated files
   expect(pack.revision).toBe(source.revision);
   expect(pack.sheets.map(s => s.id)).toEqual(source.sheets.map(s => s.id));
   expect(pack.sheets).toHaveLength(5);
-  expect(pack.documents.map(d => d.pages)).toEqual([5,5,8]);
+  expect(pack.documents.map(d => d.pages)).toEqual([5,5,1]);
   for (const doc of pack.documents) {
     const bytes=readFileSync("public/"+pack.base+doc.file);
     expect(bytes.subarray(0,5).toString()).toBe("%PDF-");

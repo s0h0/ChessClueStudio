@@ -79,6 +79,7 @@ export function plan(files, present = () => true) {
   }
   if (worksheets) {
     unit.add("tests/worksheets.test.ts");
+    unit.add("tests/worksheet-painting.test.ts");
     browser.add("worksheets\\.spec\\.ts ");
   }
   return { server, rooms, pdf, worksheets, unit: [...unit], browser: [...browser] };

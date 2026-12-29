@@ -181,5 +181,9 @@ Card dimensions, manufacturer, artwork rights, authoritative dataset, print colo
 - [x] Keep an open host alive through invitation service interruptions. See [recovery review](docs/reviews/host-signaling.md).
 - [ ] Check resuming a suspended host tab on physical phones.
 
+## Wiederverbindung nach App-Wechsel
+- [x] Zeit im Hintergrund bei der Wiederanmeldung der Spielleitung ausnehmen. Abbruch nach 105 simulierten Sekunden und anschließenden Beitritt prüfen. Fehlgeschlagene Kanäle in der Lobby erklären.
+- [ ] Relay-Verbindung zwischen getrennten Mobilfunknetzen nachweisen. Eigenen TURN- oder Raumdienst mit Betreiberzugang testen.
+
 ## Room timeouts
 - [x] Align setup retries and disconnected seats with the three-minute setup and five-minute recovery windows. [Review](docs/reviews/room-timeouts.md)

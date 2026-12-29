@@ -21,7 +21,10 @@ class FakePeer extends EventEmitter {
     peers.push(this);
   }
 }
-vi.mock("peerjs", () => ({ Peer: FakePeer }));
+vi.mock("peerjs", () => ({
+  Peer: FakePeer,
+  util: { defaultConfig: { iceServers: [] } },
+}));
 afterEach(() => {
   vi.useRealTimers();
   vi.unstubAllEnvs();

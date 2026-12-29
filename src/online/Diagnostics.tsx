@@ -52,11 +52,12 @@ function guidance(lines: string[]) {
         ? "Ein Gast ist nicht mehr erreichbar. Bitte ihn, erneut beizutreten."
         : "Die Spielleitung ist noch nicht erreichbar. Vergleicht den Code und lasst beide Seiten geöffnet.";
     if (
+      entry.includes("connection=failed") ||
       entry.includes("ICE=failed") ||
       entry.includes("channel timeout") ||
       entry.includes("RTC timeout")
     )
-      return "Der Datenkanal kam nicht zustande. Probiert ein anderes Netz und vergleicht beide Protokolle.";
+      return "Der Datenkanal kam nicht zustande. Probiert dasselbe private WLAN und lasst beide Seiten geöffnet.";
     if (
       /connection lost|channel closed|signaling disconnected|WebSocket close/.test(
         entry,

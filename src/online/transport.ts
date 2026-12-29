@@ -1,3 +1,4 @@
+import { lobbyNotice, withTcp } from "./recovery";
 import { roomSetupMs, seatRecoveryMs } from "./game";
 import { reportFailure } from "./report";
 import { heartbeat } from "./heartbeat";
@@ -33,6 +34,7 @@ export function connectRoom(
   hello: Hello,
   update: (m: Message) => void,
   status: (s: string) => void,
+  channelProblem: (failed: boolean) => void = () => {},
 ) {
   trace(
     "session start " +
@@ -40,6 +42,7 @@ export function connectRoom(
       " " +
       (service ? "WebSocket" : "WebRTC"),
   );
+  const notice = lobbyNotice(channelProblem);
   let stopped = false,
     sequence = 0,
     attempt = 0,
@@ -92,6 +95,7 @@ export function connectRoom(
     }
     if (stopped) return;
     trace("session stopped");
+    notice.stop();
     stopped = true;
     generation++;
     clearTimeout(timeout);
@@ -152,9 +156,11 @@ export function connectRoom(
       status(
         joined
           ? "Verbindung unterbrochen. Wir verbinden dich wieder …"
-          : (hello.create
-              ? "Raum wird eingerichtet"
-              : "Wir suchen Raum " + hello.code) +
+          : mobileGuest && !missing && stage === "RTC"
+            ? "Verbindung noch nicht hergestellt. Lasst beide Seiten geöffnet. Wir versuchen es erneut …"
+            : (hello.create
+                ? "Raum wird eingerichtet"
+                : "Wir suchen Raum " + hello.code) +
               " … Versuch " +
               (attempt + 1),
       );
@@ -277,11 +283,18 @@ export function connectRoom(
         );
       }
       trace("signaling start " + (signal ? "custom" : "PeerJS Cloud"));
-      const [{ Peer }, config] = await Promise.all([
+      const [{ Peer, util }, config] = await Promise.all([
         import("peerjs"),
         options(),
       ]);
       if (!current()) return;
+      if (!config.config && !signal) {
+        config.config = {
+          ...util.defaultConfig,
+          iceServers: withTcp(util.defaultConfig.iceServers),
+        };
+        trace("PeerJS relay attempts UDP and TCP");
+      }
       const address = "chessclue-v2-" + hello.code;
       const peer: Client = hub
         ? new Peer(address, { ...config, token: signalToken })
@@ -364,8 +377,12 @@ export function connectRoom(
           return;
         }
         trace("incoming offer");
-        observe(c);
-        serve(hub, c);
+        const report = notice.offer();
+        const notify = (failed: boolean) => {
+          if (current()) report(failed);
+        };
+        observe(c, notify);
+        serve(hub, c, notify);
       });
       peer.on("open", () => {
         if (!current()) return;
@@ -460,10 +477,15 @@ export function connectRoom(
     },
   };
 }
-function serve(hub: Hub, c: DataConnection) {
+export function serve(
+  hub: Hub,
+  c: DataConnection,
+  notify: (failed: boolean) => void,
+) {
   let client: ReturnType<Hub["attach"]>;
   const timer = setTimeout(() => {
     trace("channel timeout");
+    if (!c.open) notify(true);
     c.close();
   }, 20000);
   let watchdog: ReturnType<typeof setTimeout>;

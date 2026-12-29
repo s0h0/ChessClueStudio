@@ -153,5 +153,8 @@ Die Suite zeigt unter „Shop“ 36 mögliche Produkte, Kurse und Dienstleistung
 ## Host recovery
 - A temporary invitation service outage no longer ends a browser-hosted room after 90 seconds. Leave the host tab open for automatic recovery. Guest disconnect limits still apply.
 
+## Mobiler Online-Beitritt
+Der Beitritt nach einem längeren App-Wechsel wird automatisch getestet. Die Lobby erklärt fehlgeschlagene Gastverbindungen. Der Browser versucht bei den Standard-Relays zusätzlich TCP.
+
 ## Online room timeouts
 - Room creation and joining now allow up to three minutes. Disconnected players have five minutes to return. Timed rounds still pause after a lost connection is detected.

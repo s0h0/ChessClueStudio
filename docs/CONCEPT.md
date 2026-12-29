@@ -133,3 +133,7 @@ Zwei bis sechs Personen reichen ein Smartphone oder Tablet weiter. Der Einstieg 
 
 ## Erster Verkauf
 Der öffentliche Adminbereich enthält unter #verkaufsplan eine bearbeitbare Vorlage für den ersten Verkauf des gedruckten Kartenspiels. Die Liste ist eine manuelle Planungshilfe. Die Aufgaben sind keine Freigaben. Änderungen bleiben unverschlüsselt im jeweiligen Browserprofil, unabhängig vom Studio-Tresor. Keine vertraulichen Angaben speichern. Ein JSON-Export sichert den Stand, ein bestätigter Import ersetzt die lokale Liste. Keine Konten, Synchronisierung oder Zahlungsverarbeitung.
+
+## Mobilen Raum nach dem Teilen behalten
+
+Nach dem App-Wechsel soll eine bereits registrierte Spielleitung ihren Raum behalten. Die Spielleitung versucht die Vermittlung ohne feste Ablauffrist erneut. Für schwierige Netze darf der Browser zusätzlich TCP bei denselben PeerJS-Relays ausprobieren. Ein fehlgeschlagener Kanal soll in der Lobby eine konkrete Hilfe auslösen, ohne andere Gäste zu blockieren.

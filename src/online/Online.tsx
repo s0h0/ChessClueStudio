@@ -422,12 +422,14 @@ function Room({
   exit: () => void;
   edit: () => void;
 }) {
+  const [channelFailed, channelProblem] = useState(false);
   const [attempt, retry] = useState(0);
   const [data, update] = useState<{ state: Snapshot; id: string }>(),
     [error, fail] = useState(""),
     [status, info] = useState("Verbindung wird aufgebaut …");
   const connection = useRef<ReturnType<typeof connectRoom> | null>(null);
   useEffect(() => {
+    channelProblem(false);
     const link = connectRoom(
       hello,
       (m) => {
@@ -440,6 +442,7 @@ function Room({
         }
       },
       info,
+      channelProblem,
     );
     connection.current = link;
     return () => link.close();
@@ -590,6 +593,12 @@ function Room({
                 ))}
               </select>
             </label>
+          )}
+          {host && channelFailed && !status && (
+            <p role="status">
+              Ein Gast konnte sich nicht verbinden. Lasst beide Spielseiten
+              offen und probiert dasselbe private WLAN.
+            </p>
           )}
           {host &&
             !status &&

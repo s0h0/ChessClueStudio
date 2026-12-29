@@ -3021,17 +3021,20 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Der König trägt ein Kreuz. Wo steht er?</string>
+        <string key="de">Wo ist der weiße König?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|In der Mitte.]</string>
+        <string key="de">Der König steht [correct|in der Mitte].</string>
       </map>
       <map key="explanation">
-        <string key="de">Schau ganz oben auf das Kreuz.</string>
+        <string key="de">Nur der König trägt ein Kreuz.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Schau auf die Spitzen der Figuren.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
@@ -3087,13 +3090,13 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Die Dame trägt eine Krone mit Spitzen. Zeige sie!</string>
+        <string key="de">Zeig auf die schwarze Dame.</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Rechts.]</string>
+        <string key="de">Die Dame steht [correct|rechts].</string>
       </map>
       <map key="explanation">
-        <string key="de">Der König links hat ein Kreuz.</string>
+        <string key="de">Ihre Krone hat mehrere Spitzen. Links siehst du das Kreuz des Königs.</string>
       </map>
       <array key="hints">
       </array>
@@ -3153,13 +3156,13 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Welche Figur hat oben Lücken wie eine Burgmauer?</string>
+        <string key="de">Welche Figur sieht aus wie eine Burg?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Der Turm links.]</string>
+        <string key="de">Links steht der [correct|Turm].</string>
       </map>
       <map key="explanation">
-        <string key="de">Die kleinen Mauerstücke heißen Zinnen.</string>
+        <string key="de">Die kleinen Mauerstücke oben heißen Zinnen.</string>
       </map>
       <array key="hints">
       </array>
@@ -3219,13 +3222,13 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Finde die beiden Türme. Einer ist schwarz, einer weiß.</string>
+        <string key="de">Zeig auf beide Türme. Wo stehen sie?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Links unten und rechts oben.]</string>
+        <string key="de">Die Türme stehen [correct|links unten und rechts oben].</string>
       </map>
       <map key="explanation">
-        <string key="de">Beide haben dieselben Zinnen.</string>
+        <string key="de">Die Zinnen erkennst du bei beiden Farben.</string>
       </map>
       <array key="hints">
       </array>
@@ -3291,17 +3294,20 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Der Springer sieht aus wie ein Pferd. Wo ist er?</string>
+        <string key="de">Wo steht der Springer?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Rechts.]</string>
+        <string key="de">Der Springer steht [correct|rechts].</string>
       </map>
       <map key="explanation">
-        <string key="de">Du erkennst Kopf und Hals des Pferdes.</string>
+        <string key="de">Der Springer hat die Form eines Pferdekopfs.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Such nach einer Schnauze und einem Auge.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
@@ -3357,17 +3363,20 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Der Läufer hat einen Schlitz in der Mütze. Zeige ihn.</string>
+        <string key="de">Welche Figur ist der schwarze Läufer?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Links.]</string>
+        <string key="de">Der Läufer steht [correct|links].</string>
       </map>
       <map key="explanation">
-        <string key="de">Die Einkerbung unterscheidet ihn vom Bauern.</string>
+        <string key="de">Seine Mütze hat einen schrägen Schlitz. Der Bauer hat einen runden Kopf.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Vergleiche die Köpfe.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
@@ -3423,13 +3432,13 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Welche beiden Bauern haben einen kleinen runden Kopf?</string>
+        <string key="de">Findest du den weißen und den schwarzen Bauern?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Der weiße Bauer links und der schwarze rechts.]</string>
+        <string key="de">Die Bauern stehen [correct|links unten und rechts oben].</string>
       </map>
       <map key="explanation">
-        <string key="de">Beide sind klein.</string>
+        <string key="de">Beide sind klein und haben einen runden Kopf.</string>
       </map>
       <array key="hints">
       </array>
@@ -3495,13 +3504,13 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Schau kurz hin. Verdecke das Brett. Wer stand in der Mitte?</string>
+        <string key="de">Präg dir die Figuren ein. Deck das Bild ab. Wer stand in der Mitte?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Der Springer.]</string>
+        <string key="de">In der Mitte stand der [correct|Springer].</string>
       </map>
       <map key="explanation">
-        <string key="de">Links stand ein Bauer und rechts ein Läufer.</string>
+        <string key="de">Links stand ein Bauer, rechts ein Läufer.</string>
       </map>
       <array key="hints">
       </array>
@@ -3546,7 +3555,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
     </map>
     <map>
       <string key="id">M02-mini-009</string>
-      <string key="kind">knowledge</string>
+      <string key="kind">choice</string>
       <string key="module">M02</string>
       <string key="objective">Farben und Anzahl</string>
       <string key="prerequisites"></string>
@@ -3561,22 +3570,55 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Lege alle weißen Figuren auf eine Seite. Wie viele sind es am Anfang?</string>
+        <string key="de">Wie viele weiße Figuren stehen am Anfang auf dem Brett?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|16.]</string>
+        <string key="de">B · Weiß startet mit [correct|16 Figuren].</string>
       </map>
       <map key="explanation">
-        <string key="de">Acht Bauern und acht andere Figuren gehören zu Weiß.</string>
+        <string key="de">Acht Bauern stehen vor den acht anderen Figuren.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Zähl die Bauern mit.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
+        <map>
+          <string key="id">A</string>
+          <map key="text">
+            <string key="de">8</string>
+          </map>
+          <boolean key="correct">false</boolean>
+        </map>
+        <map>
+          <string key="id">B</string>
+          <map key="text">
+            <string key="de">16</string>
+          </map>
+          <boolean key="correct">true</boolean>
+        </map>
+        <map>
+          <string key="id">C</string>
+          <map key="text">
+            <string key="de">32</string>
+          </map>
+          <boolean key="correct">false</boolean>
+        </map>
       </array>
       <array key="front">
       </array>
       <array key="back">
+        <map>
+          <string key="fen">8/8/8/8/8/8/PPPPPPPP/RNBQKBNR w - - 0 1</string>
+          <string key="kind">teaching</string>
+          <string key="orientation">white</string>
+          <boolean key="coordinates">false</boolean>
+          <string key="rule">Farben und Anzahl</string>
+          <array key="marks">
+          </array>
+        </map>
       </array>
       <string key="source">https://handbook.fide.com/chapter/E012023</string>
       <string key="asOf"></string>
@@ -3588,7 +3630,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
     </map>
     <map>
       <string key="id">M02-mini-010</string>
-      <string key="kind">knowledge</string>
+      <string key="kind">choice</string>
       <string key="module">M02</string>
       <string key="objective">Farben und Anzahl</string>
       <string key="prerequisites"></string>
@@ -3603,22 +3645,55 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Suche zu jeder weißen Figur die schwarze mit derselben Form.</string>
+        <string key="de">Wie viele verschiedene Figurenarten gibt es beim Schach?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Es gibt sechs Formen.]</string>
+        <string key="de">C · Es gibt [correct|sechs] Figurenarten.</string>
       </map>
       <map key="explanation">
-        <string key="de">König, Dame, Turm, Läufer, Springer und Bauer kommen in beiden Farben vor.</string>
+        <string key="de">Von links nach rechts siehst du König, Dame, Turm, Läufer, Springer und Bauer.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Zähl jede Form nur einmal, egal welche Farbe sie hat.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
+        <map>
+          <string key="id">A</string>
+          <map key="text">
+            <string key="de">Vier</string>
+          </map>
+          <boolean key="correct">false</boolean>
+        </map>
+        <map>
+          <string key="id">B</string>
+          <map key="text">
+            <string key="de">Fünf</string>
+          </map>
+          <boolean key="correct">false</boolean>
+        </map>
+        <map>
+          <string key="id">C</string>
+          <map key="text">
+            <string key="de">Sechs</string>
+          </map>
+          <boolean key="correct">true</boolean>
+        </map>
       </array>
       <array key="front">
       </array>
       <array key="back">
+        <map>
+          <string key="fen">8/8/8/1kqrbnp1/1KQRBNP1/8/8/8 w - - 0 1</string>
+          <string key="kind">teaching</string>
+          <string key="orientation">white</string>
+          <boolean key="coordinates">false</boolean>
+          <string key="rule">Farben und Anzahl</string>
+          <array key="marks">
+          </array>
+        </map>
       </array>
       <string key="source">https://handbook.fide.com/chapter/E012023</string>
       <string key="asOf"></string>
@@ -3630,7 +3705,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
     </map>
     <map>
       <string key="id">M02-mini-011</string>
-      <string key="kind">knowledge</string>
+      <string key="kind">choice</string>
       <string key="module">M02</string>
       <string key="objective">Farben und Anzahl</string>
       <string key="prerequisites"></string>
@@ -3645,22 +3720,52 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Wie viele weiße Springer und wie viele weiße Türme brauchst du am Anfang?</string>
+        <string key="de">Wie viele Springer und wie viele Türme hat Weiß beim Start?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Zwei Springer und zwei Türme.]</string>
+        <string key="de">A · Weiß hat von beiden Figurenarten [correct|je zwei].</string>
       </map>
       <map key="explanation">
-        <string key="de">Von jeder Sorte gibt es ein Paar.</string>
+        <string key="de">Links und rechts steht je ein Turm in der Ecke. Daneben steht jeweils ein Springer.</string>
       </map>
       <array key="hints">
       </array>
       <number key="visible">0</number>
       <array key="options">
+        <map>
+          <string key="id">A</string>
+          <map key="text">
+            <string key="de">2 Springer und 2 Türme</string>
+          </map>
+          <boolean key="correct">true</boolean>
+        </map>
+        <map>
+          <string key="id">B</string>
+          <map key="text">
+            <string key="de">1 Springer und 2 Türme</string>
+          </map>
+          <boolean key="correct">false</boolean>
+        </map>
+        <map>
+          <string key="id">C</string>
+          <map key="text">
+            <string key="de">2 Springer und 1 Turm</string>
+          </map>
+          <boolean key="correct">false</boolean>
+        </map>
       </array>
       <array key="front">
       </array>
       <array key="back">
+        <map>
+          <string key="fen">8/8/8/8/8/8/8/RN4NR w - - 0 1</string>
+          <string key="kind">teaching</string>
+          <string key="orientation">white</string>
+          <boolean key="coordinates">false</boolean>
+          <string key="rule">Farben und Anzahl</string>
+          <array key="marks">
+          </array>
+        </map>
       </array>
       <string key="source">https://handbook.fide.com/chapter/E012023</string>
       <string key="asOf"></string>
@@ -3672,7 +3777,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
     </map>
     <map>
       <string key="id">M02-mini-012</string>
-      <string key="kind">knowledge</string>
+      <string key="kind">choice</string>
       <string key="module">M02</string>
       <string key="objective">Farben und Anzahl</string>
       <string key="prerequisites"></string>
@@ -3687,22 +3792,52 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Mia gibt dir zwei weiße Könige für die Startstellung. Was stimmt nicht?</string>
+        <string key="de">Mia hat zwei weiße Könige aufgestellt. Wie viele davon dürfen bleiben?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Ein weißer König ist zu viel.]</string>
+        <string key="de">B · Es bleibt [correct|ein] weißer König.</string>
       </map>
       <map key="explanation">
-        <string key="de">Zu Beginn hat jede Seite genau einen König.</string>
+        <string key="de">Jede Seite hat genau einen König.</string>
       </map>
       <array key="hints">
       </array>
       <number key="visible">0</number>
       <array key="options">
+        <map>
+          <string key="id">A</string>
+          <map key="text">
+            <string key="de">Keiner</string>
+          </map>
+          <boolean key="correct">false</boolean>
+        </map>
+        <map>
+          <string key="id">B</string>
+          <map key="text">
+            <string key="de">Einer</string>
+          </map>
+          <boolean key="correct">true</boolean>
+        </map>
+        <map>
+          <string key="id">C</string>
+          <map key="text">
+            <string key="de">Beide</string>
+          </map>
+          <boolean key="correct">false</boolean>
+        </map>
       </array>
       <array key="front">
       </array>
       <array key="back">
+        <map>
+          <string key="fen">4k3/8/8/8/8/8/8/4K3 w - - 0 1</string>
+          <string key="kind">teaching</string>
+          <string key="orientation">white</string>
+          <boolean key="coordinates">false</boolean>
+          <string key="rule">Farben und Anzahl</string>
+          <array key="marks">
+          </array>
+        </map>
       </array>
       <string key="source">https://handbook.fide.com/chapter/E012023</string>
       <string key="asOf"></string>
@@ -3729,17 +3864,20 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Stelle alle weißen Bauern in die zweite Reihe.</string>
+        <string key="de">Stell die weißen Bauern auf die zweite Reihe. Wie viele brauchst du?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Auf a2 bis h2 steht je ein weißer Bauer.]</string>
+        <string key="de">Du brauchst [correct|acht Bauern].</string>
       </map>
       <map key="explanation">
-        <string key="de">Die zweite Reihe ist jetzt vollständig besetzt.</string>
+        <string key="de">Auf jedes Feld von a2 bis h2 kommt ein Bauer.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Such die 2 am Brettrand. Folge der Reihe nach rechts.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
@@ -3750,6 +3888,12 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <boolean key="coordinates">true</boolean>
           <string key="rule">Erst die Bauern</string>
           <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">a2</string>
+            </map>
           </array>
         </map>
       </array>
@@ -3789,22 +3933,25 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Auf welche Reihe kommen die schwarzen Bauern?</string>
+        <string key="de">Auf welcher Reihe starten die schwarzen Bauern?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Auf die siebte Reihe.]</string>
+        <string key="de">Sie starten auf der [correct|siebten Reihe].</string>
       </map>
       <map key="explanation">
-        <string key="de">Sie stehen direkt vor den anderen schwarzen Figuren.</string>
+        <string key="de">Das ist die zweite Reihe von oben, direkt vor der schwarzen Grundreihe.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Schwarz baut von oben auf.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
         <map>
-          <string key="fen">8/8/8/8/8/8/8/8 w - - 0 1</string>
+          <string key="fen">8/8/8/8/8/8/PPPPPPPP/8 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
@@ -3815,7 +3962,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
       </array>
       <array key="back">
         <map>
-          <string key="fen">8/pppppppp/8/8/8/8/8/8 w - - 0 1</string>
+          <string key="fen">8/pppppppp/8/8/8/8/PPPPPPPP/8 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
@@ -3849,13 +3996,13 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Ein weißer Bauer ist beim Aufbau zu weit vorgelaufen. Zeige ihn.</string>
+        <string key="de">Ein weißer Bauer steht zu weit vorn. Wo gehört er beim Aufbau hin?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Der Bauer auf d3 gehört für den Start nach d2.]</string>
+        <string key="de">Der Bauer von d3 gehört auf [correct|d2].</string>
       </map>
       <map key="explanation">
-        <string key="de">Weiß beginnt mit den Bauern auf der zweiten Reihe.</string>
+        <string key="de">Auf d2 schließt er die Lücke in der zweiten Reihe.</string>
       </map>
       <array key="hints">
       </array>
@@ -3870,22 +4017,28 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <boolean key="coordinates">true</boolean>
           <string key="rule">Erst die Bauern</string>
           <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">focus</string>
+              <string key="from">d3</string>
+            </map>
           </array>
         </map>
       </array>
       <array key="back">
         <map>
-          <string key="fen">8/8/8/8/8/3P4/PPP1PPPP/8 w - - 0 1</string>
+          <string key="fen">8/8/8/8/8/8/PPPPPPPP/8 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
           <string key="rule">Erst die Bauern</string>
           <array key="marks">
             <map>
-              <string key="from">d3</string>
+              <number key="stage">0</number>
               <string key="shape">square</string>
               <string key="role">correct</string>
-              <number key="stage">0</number>
+              <string key="from">d2</string>
             </map>
           </array>
         </map>
@@ -3915,13 +4068,13 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Baut beide Bauernreihen auf. Wie viele leere Reihen liegen dazwischen?</string>
+        <string key="de">Wie viele Reihen sind zwischen den beiden Bauernreihen frei?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Vier.]</string>
+        <string key="de">Dazwischen liegen [correct|vier] freie Reihen.</string>
       </map>
       <map key="explanation">
-        <string key="de">Die Reihen 3, 4, 5 und 6 bleiben frei.</string>
+        <string key="de">Die Reihen 3, 4, 5 und 6 sind leer.</string>
       </map>
       <array key="hints">
       </array>
@@ -4017,17 +4170,20 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Setze die weißen Türme in die beiden Ecken deiner Grundreihe.</string>
+        <string key="de">Wo stehen die weißen Türme am Anfang? Stell sie aufs Brett.</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Die Türme stehen auf a1 und h1.]</string>
+        <string key="de">Die Türme stehen auf [correct|a1 und h1].</string>
       </map>
       <map key="explanation">
-        <string key="de">Die Grundreihe ist die Reihe direkt vor dir.</string>
+        <string key="de">Das sind die beiden unteren Ecken. Die erste Reihe ist die Grundreihe von Weiß.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Weiß spielt im Bild von unten.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
@@ -4043,23 +4199,23 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
       </array>
       <array key="back">
         <map>
-          <string key="fen">8/8/8/8/8/8/8/8 w - - 0 1</string>
+          <string key="fen">8/8/8/8/8/8/8/R6R w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
           <string key="rule">Die äußeren Plätze</string>
           <array key="marks">
             <map>
-              <string key="from">a1</string>
+              <number key="stage">0</number>
               <string key="shape">square</string>
               <string key="role">correct</string>
-              <number key="stage">0</number>
+              <string key="from">a1</string>
             </map>
             <map>
-              <string key="from">h1</string>
+              <number key="stage">0</number>
               <string key="shape">square</string>
               <string key="role">correct</string>
-              <number key="stage">0</number>
+              <string key="from">h1</string>
             </map>
           </array>
         </map>
@@ -4089,13 +4245,13 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Stelle neben jeden weißen Turm einen Springer.</string>
+        <string key="de">Stell neben jeden weißen Turm einen Springer. Wo stehen die Springer?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Die Springer stehen auf b1 und g1.]</string>
+        <string key="de">Die Springer stehen auf [correct|b1 und g1].</string>
       </map>
       <map key="explanation">
-        <string key="de">Die Pferde schauen zwischen den Türmen hervor.</string>
+        <string key="de">Von jeder Ecke gehst du ein Feld zur Mitte.</string>
       </map>
       <array key="hints">
       </array>
@@ -4115,23 +4271,23 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
       </array>
       <array key="back">
         <map>
-          <string key="fen">8/8/8/8/8/8/8/R6R w - - 0 1</string>
+          <string key="fen">8/8/8/8/8/8/8/RN4NR w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
           <string key="rule">Die äußeren Plätze</string>
           <array key="marks">
             <map>
-              <string key="from">b1</string>
+              <number key="stage">0</number>
               <string key="shape">square</string>
               <string key="role">correct</string>
-              <number key="stage">0</number>
+              <string key="from">b1</string>
             </map>
             <map>
-              <string key="from">g1</string>
+              <number key="stage">0</number>
               <string key="shape">square</string>
               <string key="role">correct</string>
-              <number key="stage">0</number>
+              <string key="from">g1</string>
             </map>
           </array>
         </map>
@@ -4161,13 +4317,13 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Setze jetzt die beiden Läufer neben die Springer nach innen.</string>
+        <string key="de">Stell die weißen Läufer neben die Springer. Wo stehen sie jetzt?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Sie stehen auf c1 und f1.]</string>
+        <string key="de">Die Läufer stehen auf [correct|c1 und f1].</string>
       </map>
       <map key="explanation">
-        <string key="de">In der Mitte bleiben zwei Plätze frei.</string>
+        <string key="de">Zwischen den Läufern bleiben zwei Plätze frei.</string>
       </map>
       <array key="hints">
       </array>
@@ -4187,23 +4343,23 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
       </array>
       <array key="back">
         <map>
-          <string key="fen">8/8/8/8/8/8/8/RN4NR w - - 0 1</string>
+          <string key="fen">8/8/8/8/8/8/8/RNB2BNR w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
           <string key="rule">Die äußeren Plätze</string>
           <array key="marks">
             <map>
-              <string key="from">c1</string>
+              <number key="stage">0</number>
               <string key="shape">square</string>
               <string key="role">correct</string>
-              <number key="stage">0</number>
+              <string key="from">c1</string>
             </map>
             <map>
-              <string key="from">f1</string>
+              <number key="stage">0</number>
               <string key="shape">square</string>
               <string key="role">correct</string>
-              <number key="stage">0</number>
+              <string key="from">f1</string>
             </map>
           </array>
         </map>
@@ -4233,13 +4389,13 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Baut die sechs äußeren Figuren von Schwarz auf.</string>
+        <string key="de">Stell jeder weißen Figur die passende schwarze gegenüber. Wie geht es von den Ecken zur Mitte?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Von links nach rechts auf Reihe 8 kommen Turm, Springer, Läufer, zwei Lücken, Läufer, Springer, Turm.]</string>
+        <string key="de">Die Reihenfolge ist [correct|Turm, Springer, Läufer].</string>
       </map>
       <map key="explanation">
-        <string key="de">Lass die Mitte für Dame und König frei.</string>
+        <string key="de">Lass die beiden Plätze in der Mitte noch frei.</string>
       </map>
       <array key="hints">
       </array>
@@ -4248,7 +4404,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
       </array>
       <array key="front">
         <map>
-          <string key="fen">8/8/8/8/8/8/8/8 w - - 0 1</string>
+          <string key="fen">8/8/8/8/8/8/8/RNB2BNR w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
@@ -4259,7 +4415,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
       </array>
       <array key="back">
         <map>
-          <string key="fen">rnb2bnr/8/8/8/8/8/8/8 w - - 0 1</string>
+          <string key="fen">rnb2bnr/8/8/8/8/8/8/RNB2BNR w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
@@ -4293,17 +4449,20 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Die weiße Dame mag helle Felder. Welcher freie Platz passt?</string>
+        <string key="de">Auf welches der beiden gelb umrandeten Felder gehört die weiße Dame?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|d1 ist hell.]</string>
+        <string key="de">Die weiße Dame steht auf [correct|d1].</string>
       </map>
       <map key="explanation">
-        <string key="de">Die Dame steht beim Start auf ihrer eigenen Farbe.</string>
+        <string key="de">Das Feld d1 ist hell. Das dunkle Feld e1 bleibt für den König frei.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Die Dame startet auf ihrer eigenen Farbe.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
@@ -4314,22 +4473,34 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <boolean key="coordinates">true</boolean>
           <string key="rule">Dame und König</string>
           <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">candidate</string>
+              <string key="from">d1</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">candidate</string>
+              <string key="from">e1</string>
+            </map>
           </array>
         </map>
       </array>
       <array key="back">
         <map>
-          <string key="fen">8/8/8/8/8/8/8/RNB2BNR w - - 0 1</string>
+          <string key="fen">8/8/8/8/8/8/8/RNBQ1BNR w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
           <string key="rule">Dame und König</string>
           <array key="marks">
             <map>
-              <string key="from">d1</string>
+              <number key="stage">0</number>
               <string key="shape">square</string>
               <string key="role">correct</string>
-              <number key="stage">0</number>
+              <string key="from">d1</string>
             </map>
           </array>
         </map>
@@ -4359,13 +4530,13 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Wo steht die schwarze Dame auf ihrer Grundreihe?</string>
+        <string key="de">Welches der beiden gelb umrandeten Felder passt zur schwarzen Dame?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Auf d8.]</string>
+        <string key="de">Die schwarze Dame steht auf [correct|d8].</string>
       </map>
       <map key="explanation">
-        <string key="de">Dieses Feld ist dunkel.</string>
+        <string key="de">Ihre Farbe passt zum dunklen Feld d8.</string>
       </map>
       <array key="hints">
       </array>
@@ -4380,22 +4551,34 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
           <boolean key="coordinates">true</boolean>
           <string key="rule">Dame und König</string>
           <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">candidate</string>
+              <string key="from">d8</string>
+            </map>
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">candidate</string>
+              <string key="from">e8</string>
+            </map>
           </array>
         </map>
       </array>
       <array key="back">
         <map>
-          <string key="fen">rnb2bnr/8/8/8/8/8/8/8 w - - 0 1</string>
+          <string key="fen">rnbq1bnr/8/8/8/8/8/8/8 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
           <string key="rule">Dame und König</string>
           <array key="marks">
             <map>
-              <string key="from">d8</string>
+              <number key="stage">0</number>
               <string key="shape">square</string>
               <string key="role">correct</string>
-              <number key="stage">0</number>
+              <string key="from">d8</string>
             </map>
           </array>
         </map>
@@ -4425,51 +4608,70 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">König und Dame von Weiß haben die Plätze getauscht. Zeige beide.</string>
+        <string key="de">Wo stehen Dame und König richtig, auf Brett [focus|A] oder [candidate|B]?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Auf d1 gehört die Dame und auf e1 der König.]</string>
+        <string key="de">Auf Brett [focus|A] stehen beide richtig.</string>
       </map>
       <map key="explanation">
-        <string key="de">Tausche sie zurück.</string>
+        <string key="de">Die Dame steht auf dem hellen Feld d1. Rechts daneben steht der König auf e1.</string>
       </map>
       <array key="hints">
+        <map>
+          <string key="de">Bei A steht die Dame links vom König, bei B rechts.</string>
+        </map>
       </array>
-      <number key="visible">0</number>
+      <number key="visible">1</number>
       <array key="options">
       </array>
       <array key="front">
         <map>
-          <string key="fen">8/8/8/8/8/8/8/3KQ3 w - - 0 1</string>
+          <string key="fen">8/8/8/8/8/8/8/3QK3 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
-          <boolean key="coordinates">true</boolean>
+          <boolean key="coordinates">false</boolean>
           <string key="rule">Dame und König</string>
           <array key="marks">
           </array>
+          <string key="label">A</string>
         </map>
-      </array>
-      <array key="back">
         <map>
           <string key="fen">8/8/8/8/8/8/8/3KQ3 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
-          <boolean key="coordinates">true</boolean>
+          <boolean key="coordinates">false</boolean>
+          <string key="rule">Dame und König</string>
+          <array key="marks">
+          </array>
+          <string key="label">B</string>
+        </map>
+      </array>
+      <array key="back">
+        <map>
+          <string key="fen">8/8/8/8/8/8/8/3QK3 w - - 0 1</string>
+          <string key="kind">teaching</string>
+          <string key="orientation">white</string>
+          <boolean key="coordinates">false</boolean>
           <string key="rule">Dame und König</string>
           <array key="marks">
             <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">correct</string>
               <string key="from">d1</string>
-              <string key="shape">square</string>
-              <string key="role">correct</string>
-              <number key="stage">0</number>
-            </map>
-            <map>
-              <string key="from">e1</string>
-              <string key="shape">square</string>
-              <string key="role">correct</string>
-              <number key="stage">0</number>
             </map>
           </array>
+          <string key="label">A</string>
+        </map>
+        <map>
+          <string key="fen">8/8/8/8/8/8/8/3KQ3 w - - 0 1</string>
+          <string key="kind">teaching</string>
+          <string key="orientation">white</string>
+          <boolean key="coordinates">false</boolean>
+          <string key="rule">Dame und König</string>
+          <array key="marks">
+          </array>
+          <string key="label">B</string>
         </map>
       </array>
       <string key="source">ChessClue · M02 · Fehlerjagd</string>
@@ -4497,13 +4699,13 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Stelle beide Könige und beide Damen richtig auf.</string>
+        <string key="de">Setze die Könige und Damen ein. Wer steht auf d1 und d8?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Weiße Dame d1, weißer König e1.]</string>
+        <string key="de">Auf beiden Feldern stehen die [correct|Damen].</string>
       </map>
       <map key="explanation">
-        <string key="de">Schwarze Dame d8, schwarzer König e8. Die Damen sehen einander gegenüber.</string>
+        <string key="de">Die Könige stehen gleich daneben auf e1 und e8.</string>
       </map>
       <array key="hints">
       </array>
@@ -4512,7 +4714,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
       </array>
       <array key="front">
         <map>
-          <string key="fen">8/8/8/8/8/8/8/8 w - - 0 1</string>
+          <string key="fen">rnb2bnr/8/8/8/8/8/8/RNB2BNR w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
@@ -4523,7 +4725,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
       </array>
       <array key="back">
         <map>
-          <string key="fen">3qk3/8/8/8/8/8/8/3QK3 w - - 0 1</string>
+          <string key="fen">rnbqkbnr/8/8/8/8/8/8/RNBQKBNR w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
@@ -4557,13 +4759,13 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Wer hat einen Pferdekopf?</string>
+        <string key="de">Ich sehe aus wie ein Pferdekopf. Wer bin ich?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|C · Der Springer]</string>
+        <string key="de">C · Du bist der [correct|Springer].</string>
       </map>
       <map key="explanation">
-        <string key="de">Der Springer. Seine Form erinnert an ein Pferd.</string>
+        <string key="de">Am langen Hals und an der Schnauze erkennst du das Pferd.</string>
       </map>
       <array key="hints">
       </array>
@@ -4572,14 +4774,14 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         <map>
           <string key="id">A</string>
           <map key="text">
-            <string key="de">Der Hufeisenkeks</string>
+            <string key="de">Der Läufer</string>
           </map>
           <boolean key="correct">false</boolean>
         </map>
         <map>
           <string key="id">B</string>
           <map key="text">
-            <string key="de">Der Mähnenminister</string>
+            <string key="de">Der Bauer</string>
           </map>
           <boolean key="correct">false</boolean>
         </map>
@@ -4594,6 +4796,21 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
       <array key="front">
       </array>
       <array key="back">
+        <map>
+          <string key="fen">8/8/8/8/3N4/8/8/8 w - - 0 1</string>
+          <string key="kind">teaching</string>
+          <string key="orientation">white</string>
+          <boolean key="coordinates">false</boolean>
+          <string key="rule">Spaß und Wissen</string>
+          <array key="marks">
+            <map>
+              <number key="stage">0</number>
+              <string key="shape">square</string>
+              <string key="role">correct</string>
+              <string key="from">d4</string>
+            </map>
+          </array>
+        </map>
       </array>
       <string key="source">ChessClue · M02 · Quiz</string>
       <string key="asOf"></string>
@@ -4620,13 +4837,13 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Wer bewacht zu Beginn die vier Ecken?</string>
+        <string key="de">Wer steht am Anfang in allen vier Ecken?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|A · Die Türme]</string>
+        <string key="de">A · In den Ecken stehen die [correct|Türme].</string>
       </map>
       <map key="explanation">
-        <string key="de">Die vier Türme. Jede Seite hat zwei.</string>
+        <string key="de">Unten stehen zwei weiße Türme, oben zwei schwarze.</string>
       </map>
       <array key="hints">
       </array>
@@ -4642,14 +4859,14 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         <map>
           <string key="id">B</string>
           <map key="text">
-            <string key="de">Vier Gartenzwerge</string>
+            <string key="de">Die Läufer</string>
           </map>
           <boolean key="correct">false</boolean>
         </map>
         <map>
           <string key="id">C</string>
           <map key="text">
-            <string key="de">Die Eckenkobolde</string>
+            <string key="de">Die Springer</string>
           </map>
           <boolean key="correct">false</boolean>
         </map>
@@ -4657,6 +4874,15 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
       <array key="front">
       </array>
       <array key="back">
+        <map>
+          <string key="fen">r6r/8/8/8/8/8/8/R6R w - - 0 1</string>
+          <string key="kind">teaching</string>
+          <string key="orientation">white</string>
+          <boolean key="coordinates">false</boolean>
+          <string key="rule">Spaß und Wissen</string>
+          <array key="marks">
+          </array>
+        </map>
       </array>
       <string key="source">ChessClue · M02 · Quiz</string>
       <string key="asOf"></string>
@@ -4668,7 +4894,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
     </map>
     <map>
       <string key="id">M02-mini-027</string>
-      <string key="kind">knowledge</string>
+      <string key="kind">choice</string>
       <string key="module">M02</string>
       <string key="objective">Spaß und Wissen</string>
       <string key="prerequisites"></string>
@@ -4683,22 +4909,52 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Wie heißt der Springer auf Englisch?</string>
+        <string key="de">Welche Figur heißt auf Englisch „knight“?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Auf Englisch heißt die Figur „Knight“.]</string>
+        <string key="de">B · Gemeint ist der [correct|Springer].</string>
       </map>
       <map key="explanation">
-        <string key="de">Das englische Wort bedeutet Ritter.</string>
+        <string key="de">Das Wort bedeutet Ritter. Der Pferdekopf erinnert an sein Reittier.</string>
       </map>
       <array key="hints">
       </array>
       <number key="visible">0</number>
       <array key="options">
+        <map>
+          <string key="id">A</string>
+          <map key="text">
+            <string key="de">Der König</string>
+          </map>
+          <boolean key="correct">false</boolean>
+        </map>
+        <map>
+          <string key="id">B</string>
+          <map key="text">
+            <string key="de">Der Springer</string>
+          </map>
+          <boolean key="correct">true</boolean>
+        </map>
+        <map>
+          <string key="id">C</string>
+          <map key="text">
+            <string key="de">Der Turm</string>
+          </map>
+          <boolean key="correct">false</boolean>
+        </map>
       </array>
       <array key="front">
       </array>
       <array key="back">
+        <map>
+          <string key="fen">8/8/8/8/3n4/8/8/8 w - - 0 1</string>
+          <string key="kind">teaching</string>
+          <string key="orientation">white</string>
+          <boolean key="coordinates">false</boolean>
+          <string key="rule">Spaß und Wissen</string>
+          <array key="marks">
+          </array>
+        </map>
       </array>
       <string key="source">https://handbook.fide.com/chapter/E012023</string>
       <string key="asOf"></string>
@@ -4710,7 +4966,7 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
     </map>
     <map>
       <string key="id">M02-mini-028</string>
-      <string key="kind">knowledge</string>
+      <string key="kind">choice</string>
       <string key="module">M02</string>
       <string key="objective">Spaß und Wissen</string>
       <string key="prerequisites"></string>
@@ -4725,22 +4981,52 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Wie viele Figuren stehen bei Spielbeginn insgesamt auf dem Brett?</string>
+        <string key="de">Wie viele Figuren stehen beim Spielstart insgesamt auf dem Brett?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|32.]</string>
+        <string key="de">C · Am Anfang stehen [correct|32 Figuren] auf dem Brett.</string>
       </map>
       <map key="explanation">
-        <string key="de">Weiß und Schwarz haben jeweils 16 Figuren.</string>
+        <string key="de">Weiß hat 16 Figuren und Schwarz auch. Zusammen sind das vier volle Reihen.</string>
       </map>
       <array key="hints">
       </array>
       <number key="visible">0</number>
       <array key="options">
+        <map>
+          <string key="id">A</string>
+          <map key="text">
+            <string key="de">16</string>
+          </map>
+          <boolean key="correct">false</boolean>
+        </map>
+        <map>
+          <string key="id">B</string>
+          <map key="text">
+            <string key="de">24</string>
+          </map>
+          <boolean key="correct">false</boolean>
+        </map>
+        <map>
+          <string key="id">C</string>
+          <map key="text">
+            <string key="de">32</string>
+          </map>
+          <boolean key="correct">true</boolean>
+        </map>
       </array>
       <array key="front">
       </array>
       <array key="back">
+        <map>
+          <string key="fen">rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w - - 0 1</string>
+          <string key="kind">teaching</string>
+          <string key="orientation">white</string>
+          <boolean key="coordinates">false</boolean>
+          <string key="rule">Spaß und Wissen</string>
+          <array key="marks">
+          </array>
+        </map>
       </array>
       <string key="source">https://handbook.fide.com/chapter/E012023</string>
       <string key="asOf"></string>
@@ -4767,13 +5053,13 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Finde den schwarzen Läufer.</string>
+        <string key="de">Zeig auf den schwarzen Läufer.</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Der Läufer auf e6 hat die Mütze mit dem Schlitz.]</string>
+        <string key="de">Der Läufer steht auf [correct|e6].</string>
       </map>
       <map key="explanation">
-        <string key="de">Suche das schräge Kerbzeichen oben am Kopf.</string>
+        <string key="de">Du erkennst ihn am schrägen Schlitz in der Mütze.</string>
       </map>
       <array key="hints">
       </array>
@@ -4833,13 +5119,13 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Zeige beide Damen.</string>
+        <string key="de">Wo stehen die beiden Damen?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Die Kronen stehen auf b6 und f3.]</string>
+        <string key="de">Die Damen stehen auf [correct|b6 und f3].</string>
       </map>
       <map key="explanation">
-        <string key="de">Die Farbe spielt für die Form keine Rolle.</string>
+        <string key="de">Beide Kronen haben Spitzen. Der weiße König trägt ein Kreuz.</string>
       </map>
       <array key="hints">
       </array>
@@ -4905,13 +5191,13 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Welche zwei schwarzen Figuren musst du am Start vertauschen?</string>
+        <string key="de">Welche beiden schwarzen Figuren müssen für den Start die Plätze tauschen?</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Läufer b8 und Springer c8.]</string>
+        <string key="de">Tausche [correct|Läufer und Springer] auf b8 und c8.</string>
       </map>
       <map key="explanation">
-        <string key="de">Der Springer gehört neben den Turm.</string>
+        <string key="de">Der Springer steht auf b8 neben dem Turm. Der Läufer gehört auf c8.</string>
       </map>
       <array key="hints">
       </array>
@@ -4931,23 +5217,23 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
       </array>
       <array key="back">
         <map>
-          <string key="fen">rbnqkbnr/8/8/8/8/8/8/8 w - - 0 1</string>
+          <string key="fen">rnbqkbnr/8/8/8/8/8/8/8 w - - 0 1</string>
           <string key="kind">teaching</string>
           <string key="orientation">white</string>
           <boolean key="coordinates">true</boolean>
           <string key="rule">Abschluss</string>
           <array key="marks">
             <map>
-              <string key="from">b8</string>
+              <number key="stage">0</number>
               <string key="shape">square</string>
               <string key="role">correct</string>
-              <number key="stage">0</number>
+              <string key="from">b8</string>
             </map>
             <map>
-              <string key="from">c8</string>
+              <number key="stage">0</number>
               <string key="shape">square</string>
               <string key="role">correct</string>
-              <number key="stage">0</number>
+              <string key="from">c8</string>
             </map>
           </array>
         </map>
@@ -4977,13 +5263,13 @@ Lernmodus – Nutzt beliebig viele Tipps. Erklärt euch die Lösungen. Es gibt k
         </map>
       </array>
       <map key="question">
-        <string key="de">Baue die ganze Startstellung ohne Hilfe auf.</string>
+        <string key="de">Bau die Startstellung für beide Seiten auf. Dreh die Karte erst zum Vergleichen um.</string>
       </map>
       <map key="answer">
-        <string key="de">[solution|Vergleiche alle Felder.]</string>
+        <string key="de">So stehen [correct|alle 32 Figuren] zum Start.</string>
       </map>
       <map key="explanation">
-        <string key="de">Türme außen, dann Springer, Läufer und in der Mitte Dame auf eigener Farbe neben dem König. Bauern davor.</string>
+        <string key="de">Außen stehen die Türme, dann Springer und Läufer. Jede Dame steht auf ihrer Farbe. Die Bauern stehen davor.</string>
       </map>
       <array key="hints">
       </array>

@@ -147,7 +147,7 @@ it("loads ten complete German mini-decks with equivalent XML", async () => {
     project.decks.map((d) => {
       const deck = project.cards.filter((c) => c.editions[0].deck === d.id);
       expect(deck.filter((c) => c.kind === "choice")).toHaveLength(
-        d.id === "mini-01" ? 8 : 2,
+        ["mini-01", "mini-02"].includes(d.id) ? 8 : 2,
       );
       expect(deck.filter((c) => c.objective === "Abschluss")).toEqual(
         deck.slice(-4),
@@ -290,4 +290,46 @@ it("awards exactly one participation point before the four Deck 01 tests", async
   expect(issues({ ...prompt, reverse: undefined }, p)).toContain(
     "Add an example image on the back",
   );
+});
+
+it("keeps all 32 Deck 02 exercises answerable and shows the solved position", () => {
+  const deck = parse(
+    JSON.parse(readFileSync("public/ChessClueMaster.json", "utf8")),
+  ).cards.filter((c) => /^M02-mini-\d{3}$/.test(c.id));
+  expect(deck).toHaveLength(32);
+  for (const [i, c] of deck.entries()) {
+    expect(
+      c.answer.de.match(/\[(correct|focus|candidate)\|[^\]]+\]/g),
+      c.id,
+    ).toHaveLength(1);
+    expect(c.back.length, c.id).toBeGreaterThan(0);
+    if (!c.front.length) {
+      expect(c.kind).toBe("choice");
+      const correct = c.options.filter((o) => o.correct);
+      expect(correct).toHaveLength(1);
+      expect(c.answer.de.startsWith(correct[0].id + " · ")).toBe(true);
+    }
+    for (const b of [...c.front, ...c.back])
+      expect(b.marks.every((m) => m.shape === "square")).toBe(true);
+    if (i >= 28) expect(c.visible).toBe(0);
+  }
+  const rows = (n: number) => deck[n - 1].back[0].fen.split(" ")[0].split("/");
+  expect(rows(10).slice(3, 5)).toEqual(["1kqrbnp1", "1KQRBNP1"]);
+  expect(rows(11)[7]).toBe("RN4NR");
+  expect(rows(15)[6]).toBe("PPPPPPPP");
+  expect([17, 18, 19, 21].map((n) => rows(n)[7])).toEqual([
+    "R6R",
+    "RN4NR",
+    "RNB2BNR",
+    "RNBQ1BNR",
+  ]);
+  expect(rows(22)[0]).toBe("rnbq1bnr");
+  expect(deck[22].front.map((b) => b.label)).toEqual(["A", "B"]);
+  expect(
+    deck[22].back
+      .filter((b) => b.marks.some((m) => m.role === "correct"))
+      .map((b) => b.label),
+  ).toEqual(["A"]);
+  expect(rows(31)[0]).toBe("rnbqkbnr");
+  expect(rows(32).join("/")).toBe(new Chess().fen().split(" ")[0]);
 });

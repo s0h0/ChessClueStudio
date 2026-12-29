@@ -1,28 +1,53 @@
 # Training mit Clue
 
-The German [coach](https://s0h0.github.io/ChessClueStudio/#coach) is a local practice preview. The six modes start with guided play selected. New sessions offer Easy. Resuming retains the chosen opponent. White, mixed skills, occasional opportunities and on-demand hints are the initial settings. More options include colour, exercise stage, coach pause, reply delay, move limit, elapsed time, voice and motion. The timer never forfeits a game.
+The German [coach](https://s0h0.github.io/ChessClueStudio/#coach) is local practice. Start with Spielen & lernen, Leicht, mixed skills and Lernen. White, hints on request and occasional opportunities are the initial options. Time, motion, speech and advance warnings start off. No clock forfeits a game.
+
+## Coaching choices
+
+| Preset | During play | After play |
+| --- | --- | --- |
+| Lernen | Short immediate explanations, hints, retries, takebacks and optional advance protection | Explanations and practice suggestions |
+| Üben | On-demand hints and feedback after the opponent responds | Assisted attempts stay separate |
+| Verständnis prüfen | Play unaided with no advance warning, hint, evaluation, takeback or practice branch | Review once the attempt ends |
+
+Change timing, detail, voice, arrows, highlights and suggested moves under Weitere Optionen. Individuell identifies custom help. The assessment restrictions also apply to keyword questions. A prepared transfer task withholds hints. Engine output never grants credit. A coach attempt cannot award game points, Academy mastery or a certificate. An Academy checkpoint remains a separate activity.
+
+During play the board, status and assistance controls are central. Use arrow keys to navigate, then Enter or Space to select a piece and destination. Use the move list for position-specific review. Try an isolated continuation with Diesen Moment üben and return without replacing the game. Dictation is optional and may involve a browser speech service.
 
 ## Coverage by learning area
 
-Each topic below has four source positions in [course.json](../coach/course.json). The order is example, practice, second practice and transfer without hints. Colour variants do not count as additional positions. Some activities appear in two modes. A success is evidence for this attempt only. No Academy writes, points, certificates or mastery decisions occur.
+Each key has four source positions in [course.json](../coach/course.json). The order is example, practice, second practice and transfer without hints. Colour variants do not count as additional positions. Some activities appear in two modes. A success is evidence for this attempt only.
 
 | Area | Topic keys | What is verified | Limits |
 | --- | --- | --- | --- |
 | Tactics | loose, fork, pin, skewer, discovery | Short material sequences against every immediate reply, or immobilisation on an absolute pin | No promise of a winning game, deep exchange analysis or relative pins |
-| Recognition and defence | recognise, defend | Identify a fork or pin, escape immediate mate | No full defence curriculum for each motif |
-| Openings | centre, open, queenPawn, castle, queen, threat | Centre occupation, development, castling and responding to a queen attack, with alternative moves and free continuation | Principle checkpoints, no repertoire recall or claim of optimal play |
-| Pawn endings | opposition, support, draw, race | Direct opposition with pawn support, short supported promotions, immediate draws by taking the last pawn, promotion first | No general theoretical KPK classifier or long races |
-| Major pieces | queenMate, rook, stale | Finish the conversion and avoid stalemate by mating | Short finishes only, no advanced rook endings |
+| Recognition | recognise, status | Fork or pin, check, mate or stalemate | Selected positions only |
+| Stop the opponent | stopFork, savePiece, unpin, defend, checkReply, draw, hold | Refute a winning check fork, avoid immediate material loss, escape mate in one, answer check or actually draw | Bounded exchanges and selected pawn endings |
+| Openings | centre, open, queenPawn, castle, queen, threat | Centre occupation, development, castling and responding to a queen attack | Principle checkpoints and independent repertoire recall. No frequency data from human games |
+| Pawn endings | opposition, support, draw, hold, race | Direct opposition with pawn support, safe promotion, immediate or forced short draw, promotion first | No general theoretical KPK classifier or long races |
+| Major pieces | queenMate, win, rook, stale | Finish the conversion and avoid stalemate by mating. The win activity plays to an actual result | Selected finishes, no advanced rook endings |
 | Mating lab | status, mate, back, supported, rook, two, defend | Check, mate, stalemate, mating patterns, mate within two, immediate defence | No shortest-mate claim or deeper mates |
 
-## Authoring and verification
+After a lesson, Im Spiel üben announces whether the next position is prepared or the goal depends on how the game develops. A missing opportunity is unobserved. Jetzt verteidigen pairs selected attacks with a new defensive position. A successful scheduled repeat offers another position for independent practice.
 
-Rows contain title, goal, thinking prompt, relationship prompt, explanation, misconception and ordered position keys. The lesson adapter expands the row into a versioned per-side record, objective association, prerequisites, difficulty, P1/P2/P3/P5 stage and policy. P4 contextual practice is informal in games. The third hint locates a candidate square and the fourth reveals a verified move. Change the lesson revision for material teaching changes and test both sides. The worker computes accepted moves and legal replies from the position. Unsuccessful computation gives no credit.
+## Openings and protection
 
-Sources are synthetic piece lists and opening sequences, the original public coach drills, shared pool status and two-move rows and the public Academy mate set after its setup move. The source of a pool row remains its original family and ordinal. Never use partial teaching diagrams as game positions. Tests check all roots separately from the public didactic audit. Trainer review, child observation, difficulty calibration and accessible device trials remain open.
+Select a principle lesson, repertoire, curated alternatives or free continuation. The two built-in repertoires and alternatives are original short lines. Local PGN import accepts multiple games, starting FEN and variations. Limits are 2 MiB, 500 games, 20,000 parsed moves and twelve variation levels. Only legal move edges and starting positions are retained with the file name. Import only material you may use. A transposition preserves side, castling and legal en passant. The live game retains its clocks and history. After a line ends, ordinary opponent selection continues. An unfamiliar move has separate recall and chess feedback.
 
-## Operations
+Advance protection is optional in Lernen. A copied position is checked for an avoidable immediate mate or an immediate loss of at least three pawn units after the best immediate material reply. A possible checking counterattack suppresses the material warning. The 750 ms budget includes worker startup. Absence of a warning is no guarantee of safety. No long-term compensation or strategic evaluation is proved. The first warning keeps the solution hidden and counts as help, even when the learner plays anyway.
 
-The coach stores the current game, a missed exercise and up to 40 recent reviews in localStorage under chessclue.coach.v1. Clear those keys to forget coach data. PGN export is local. No PGN import. Browser dictation is optional with a separate warning. Text questions use a German keyword matcher. No remote analysis service or tablebase is queried.
+## My training
 
-For local verification use the coach Vitest file, the coach Chromium spec against a built site and the repository didactic audit. The build copies only the pinned single-threaded Lite pair and licence to the static fish directory. See the [source and licence notice](../public/fish/NOTICE.txt). Test a cold load with no cross-origin isolation and check for the Stockfish 19 status. If it fails, local worker selection remains available. Follow the [Pages rollback procedure](ROLLBACK.md) for publication.
+Each local profile has its own resume slot, imported repertoires, attempts, queue and diagnostic reports. Anyone with access to this browser can select profiles. They are separate workspaces without password protection. Keep JSON backups private. Restore a backup up to 25 MiB into a new profile or explicitly merge with the selected learner. Conflicting records require a separate profile. No remote account or automatic game import is used.
+
+A completed game or configured move limit triggers background diagnosis. An early stop creates a history entry without a diagnostic result. Select Mein Training to see the latest game, previous reports, recommendations and due items. Delete a report to recalculate the profile. Repetitions with their own recorded attempts survive removal of their source report. A saved position without a reliable exercise is available for analysis only.
+
+Report evidence counts verified decisions, with assistance attached to the relevant decision. Two misses across distinct games in the last five relevant observations indicate a recurring problem. Two later independent successes in distinct positions indicate improvement. Unobserved topics, uncertain judgements, interrupted work and stale validation results do not lower a learner’s profile. The queue reuses the shared recall priority and schedules successful independent repeats after 1, 3, 7, 14 and 30 days. Other attempts remain available without a streak penalty.
+
+## Authoring and operations
+
+Rows contain title, goal, thinking prompt, relationship prompt, explanation, misconception and ordered position keys. The adapter supplies a versioned per-side record, objective association, prerequisites, difficulty, P1/P2/P3/P5 stage and policy. P4 contextual practice is informal in games. Change the lesson revision for material teaching changes and bump the analysis version for validator changes. No partial diagrams are accepted as game positions.
+
+Sources are synthetic piece lists and opening sequences, the original public coach drills, shared pool status and two-move rows and the public Academy mate set after its setup move. The source of a pool row remains its original family and ordinal. Coach tests cover roots and continuations separately from the public audit. Trainer review, child observation, difficulty calibration and accessible device trials remain open.
+
+The static build serves [Stockfish 19 Lite single-thread](../public/fish/NOTICE.txt) and uses [the Apache-licensed PGN parser](../public/pgn-parser-license.txt). No remote tablebase or analysis service is queried. See [review evidence](reviews/studio-coach.md) and [Pages rollback](ROLLBACK.md).

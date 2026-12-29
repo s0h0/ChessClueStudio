@@ -173,3 +173,7 @@ Refresh the encrypted Studio prototype from the owner's development collection a
 ## KI-Coach
 
 [Training mit Clue](COACH.md) verbindet eine lokale Übungspartie mit freiwilligen Hinweisen und kurzen Aufgaben. Spielstärke, Aufgabenschwierigkeit und Hilfe bleiben getrennt. Das Training beeinflusst weder Akademie noch Spielpunkte. In einer Partie entstehen Chancen nur durch legale Züge. Für ein bestimmtes Motiv gibt es eine eigene Übung.
+
+### Lernen, Üben und Verständnis prüfen
+
+Die Lernhilfe steuert, wann Clue Rückmeldungen gibt. Die Spielstärke bleibt davon unabhängig. Kinder können nach einer Lektion eine passende Spielsituation ausprobieren, einen Angriff aus der anderen Perspektive abwehren und verpasste Gelegenheiten später wiederholen. Das lokale Lernprofil beschreibt beobachtete Entscheidungen. Eine fehlende Gelegenheit ist kein Fehler. Persönliche Sicherungen bleiben beim Lernenden. [Umfang, Diagnose und Grenzen](COACH.md)

@@ -29,3 +29,18 @@ The focused checks now include alternative mate branches, immediate recapture, s
 ### Release integration
 
 Main advanced to c03057d during review. The Deck 03 release added reaches.ts and Matching.tsx to the public audit and changed its logic fingerprint from 6a679e43 to 783d0986. The coach retains that reviewed main baseline byte for byte. Its integrated audit passes with pending trainer scope ce8de4a9. Only release notes and Journey conflicted, and both sets of entries are preserved. The live Deck 03 Journey and successful Pages run 52562629024 identify pages/c03057d as the rollback point.
+
+## Coaching presets, defence and learner records
+
+Four independent read-only AI reviewers examined the combined implementation at a97c431, including the authored positions, validators, engine boundaries, persistence and user interface. The remediation revision is e6409eb.
+
+- R1 (chess and teaching) found an unsound follow-up capture, missed assistance on the second move and credit for defending a nonexistent opening threat. The same continuation test now applies to live attempts and diagnosis. Defence requires an actual threat. R1 cleared the fixes.
+- R2 (architecture and compatibility) found that a failed save could allow a later stale write, and that deletion or backup could leave invalid exercise references. Writes now stop for the affected learner until reload. Suspended tasks detach from removed entries. R2 cleared both findings.
+- R3 (usability and accessibility) checked the narrow layout and delayed feedback. No blocking findings. Spaced square names now respect suggestion controls and the read button no longer claims a toggle state.
+- R4 (QA, privacy and security) confirmed the stale-write risk and found conflicting resume IDs, queue revision collisions and assistance accounting issues. Imports reject active/completed conflicts. Historical items survive validation changes for analysis. R4 cleared the fixes, including history multiplicity and the resume slot notice.
+
+Shared verification record
+
+- At a97c431, git diff --check and npx vitest run tests/coach-extension.test.js tests/coach.test.js passed (54 tests). Chromium against Vite dev passed the Coach profiles case in e2e/coach.spec.ts at 360 × 740 with a synthetic PGN, warning choices, queue, reload and profile isolation.
+- For e6409eb the focused extension tests for losing captures, bookmarks, reports, profile backups and queue scheduling passed (five), as did the additional history merge case and the Stale tabs Chromium regression. git diff --check passed.
+- npm run qa:didactics passed for the public scope. The pending ce8de4a9 fingerprint remains unchanged. Coach tests separately exercise the [coverage matrix](../COACH.md). No new Academy unlocks or scoring paths are included. These checks do not replace trainer review or observation with children and assistive devices.

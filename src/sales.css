@@ -110,3 +110,6 @@
     width: 100%;
   }
 }
+.sales h3 {
+  text-transform: none;
+}

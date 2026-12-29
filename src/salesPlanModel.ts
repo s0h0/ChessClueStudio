@@ -76,6 +76,11 @@ export const initial = [
   ),
   item(
     "Produktion",
+    "Kennzeichnung und Verkaufsbedingungen prüfen lassen",
+    "Für den Zielmarkt Gewerbe, Steuern, Produktsicherheit, Pflichtangaben auf der Verpackung, Anbieterangaben, Datenschutz, Widerruf und Preisangaben klären.",
+  ),
+  item(
+    "Produktion",
     "Druckdaten und Muster abnehmen",
     "Format, Beschnitt und Farbprofil mit der Druckerei festlegen. Druckdaten prüfen und Muster auf Lesbarkeit, Schnitt und passende Rückseiten kontrollieren.",
   ),
@@ -83,11 +88,6 @@ export const initial = [
     "Produktion",
     "Lieferfähigkeit sichern",
     "Kleine Auflage oder Fertigung auf Bestellung vereinbaren. Verpackung, Bestand, Versandkosten, Lieferzeit und Rücknahme klären.",
-  ),
-  item(
-    "Bestellweg",
-    "Verkaufsbedingungen prüfen lassen",
-    "Für den Zielmarkt Gewerbe, Steuern, Produktsicherheit, Verpackung, Anbieterangaben, Datenschutz, Widerruf und Preisangaben klären.",
   ),
   item(
     "Bestellweg",

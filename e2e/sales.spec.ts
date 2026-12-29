@@ -9,8 +9,10 @@ test("Manage the first sale locally and restore a backup", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 740 });
   await expect(page.locator(".sale-task")).toHaveCount(13);
   await page.getByRole("button", { name: "Aufgabe hinzufügen" }).click();
-  await page.getByLabel("Titel").fill("Testauftrag");
-  await page.getByLabel("Art", { exact: true }).selectOption("Feature");
+  await page.getByLabel("Titel").fill("  Testauftrag  ");
+  await page
+    .getByRole("combobox", { name: "Art", exact: true })
+    .selectOption("Feature");
   await page.getByText("Speichern", { exact: true }).click();
   await page.getByLabel("Status für Testauftrag").selectOption("Blockiert");
   await page.reload();
@@ -26,6 +28,15 @@ test("Manage the first sale locally and restore a backup", async ({ page }) => {
   await expect(
     page.evaluate(() => document.documentElement.scrollWidth),
   ).resolves.toBeLessThanOrEqual(320);
+  await page
+    .getByLabel("Plan importieren")
+    .setInputFiles({
+      name: "broken.json",
+      mimeType: "application/json",
+      buffer: Buffer.from("{}"),
+    });
+  await expect(page.getByRole("alert")).toBeInViewport();
+  await expect(page.locator(".sale-task")).toHaveCount(14);
   const download = page.waitForEvent("download");
   await page.getByText("Plan exportieren").click();
   const file = await (await download).path();
@@ -35,6 +46,10 @@ test("Manage the first sale locally and restore a backup", async ({ page }) => {
   await expect(page.locator(".sale-task")).toHaveCount(13);
   await page.getByLabel("Plan importieren").setInputFiles(file);
   await expect(page.locator(".sale-task")).toHaveCount(14);
+  await page.getByRole("button", { name: "Blockiert", exact: true }).click();
   await page.getByLabel("Status für Testauftrag").selectOption("Erledigt");
   await expect(page.getByRole("progressbar")).toHaveAttribute("value", "1");
+  await expect(
+    page.getByRole("button", { name: "Blockiert", exact: true }),
+  ).toBeFocused();
 });

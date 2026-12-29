@@ -10,7 +10,7 @@ import {
   serialize,
   states,
   type Task,
-} from "./salesPlan";
+} from "./salesPlanModel";
 import "./sales.css";
 function read() {
   try {
@@ -29,6 +29,7 @@ export default function SalesPlan() {
   const [filter, filterBy] = useState("Alle");
   const [draft, edit] = useState<Task>();
   const dialog = useRef<HTMLDialogElement>(null);
+  const selectedFilter = useRef<HTMLButtonElement>(null);
   const [error, warn] = useState("");
   useEffect(() => {
     if (draft) dialog.current?.showModal();
@@ -36,7 +37,7 @@ export default function SalesPlan() {
   function commit(rows: Task[]) {
     try {
       const next = save(rows, raw);
-      setPlan({ tasks: rows, raw: next, failed: false });
+      setPlan({ tasks: parsePlan(next), raw: next, failed: false });
       warn("");
       dialog.current?.close();
       edit(undefined);
@@ -99,8 +100,9 @@ export default function SalesPlan() {
             {next ? (
               <p>
                 Als Nächstes
-                {next.status === "Blockiert" ? " die Blockade lösen" : ""} ·{" "}
-                <b>{next.title}</b>
+                {next.status === "Blockiert"
+                  ? " die Blockade lösen"
+                  : ""} · <b>{next.title}</b>
               </p>
             ) : (
               <p>
@@ -114,6 +116,7 @@ export default function SalesPlan() {
             {["Alle", "Ausstehend", "Blockiert", "Erledigt"].map((f) => (
               <button
                 key={f}
+                ref={filter === f ? selectedFilter : null}
                 aria-pressed={filter === f}
                 onClick={() => filterBy(f)}
               >
@@ -121,7 +124,14 @@ export default function SalesPlan() {
               </button>
             ))}
           </div>
-          {!draft && error && <p role="alert">{error}</p>}
+          {!draft && error && (
+            <p
+              role="alert"
+              ref={(el) => el?.scrollIntoView({ block: "nearest" })}
+            >
+              {error}
+            </p>
+          )}
           {phases.map((phase, i) => {
             const rows = tasks.filter(
               (t) =>
@@ -147,7 +157,12 @@ export default function SalesPlan() {
                       aria-label={"Status für " + t.title}
                       value={t.status}
                       data-state={t.status}
-                      onChange={(e) =>
+                      onChange={(e) => {
+                        const control = e.currentTarget;
+                        requestAnimationFrame(() => {
+                          if (!control.isConnected)
+                            selectedFilter.current?.focus();
+                        });
                         commit(
                           tasks.map((r) =>
                             r.id === t.id
@@ -157,8 +172,8 @@ export default function SalesPlan() {
                                 }
                               : r,
                           ),
-                        )
-                      }
+                        );
+                      }}
                     >
                       {states.map((s) => (
                         <option key={s}>{s}</option>
@@ -210,7 +225,7 @@ export default function SalesPlan() {
                   e.target.value = "";
                   if (!file) return;
                   try {
-                    if (file.size > 2000000) throw Error();
+                    if (file.size > 3000000) throw Error();
                     const rows = parsePlan(await file.text());
                     if (
                       confirm(

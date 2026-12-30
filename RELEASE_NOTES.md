@@ -1,6 +1,12 @@
 # Release notes
 
-## Deck 06 · Clue und die zwei Glocken
+## Deck 07 · Clue und die drei Burgtore
+
+[Deck 07](public/Deck-07.pdf) beginnt mit drei Rettungen auf kleinen Brettern. Spielt auf 25 bis 27 eine Stellung Zug für Zug. Für die Schlussrunde bleiben vier Aufgaben ohne Hilfe. Die [16 Zusatzrätsel](public/Deck-07-Extra.pdf) könnt ihr getrennt ausdrucken.
+
+[Deck 06](public/Deck-06.pdf#page=5) fragt direkt, welche beiden Figuren der Bauer schlagen kann. Auch die späteren Karten erklären die Gabel und die Kombination am Brett.
+
+## Deck 06 · Ein Bauer, zwei Ziele
 
 In [48 Aufgaben](public/Deck-06.pdf#page=5) entdeckt ihr Gabel, Fesselung und Spieß. Spielt die [drei Züge](public/Deck-06.pdf#page=23) abwechselnd am Brett. In Clues Rätselrunde ordnet ihr Sprüche zu, entlarvt einen Irrtum und findet eine eigene Gabel. Beim [Abschlusstest](public/Deck-06.pdf#page=27) sucht ihr zum Schluss beide weißen Züge einer Kombination.
 

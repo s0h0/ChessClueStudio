@@ -1,6 +1,10 @@
 # ChessClue Studio
 
-## Deck 06 · Clue und die zwei Glocken
+## Deck 07 · Clue und die drei Burgtore
+
+[Schachmatt!](public/Deck-07.pdf) · [Drei Türme auf c1](public/Deck-07.pdf#page=17) · [16 Zusatzrätsel](public/Deck-07-Extra.pdf) · [Lernweg und Test](docs/reviews/deck-07.md)
+
+## Deck 06 · Ein Bauer, zwei Ziele
 
 [Werde ein Taktikfuchs](public/Deck-06.pdf) · [Drei Züge nachspielen](public/Deck-06.pdf#page=23) · [Lernweg und Test](docs/reviews/deck-06.md)
 

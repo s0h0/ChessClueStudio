@@ -1,5 +1,11 @@
 # Implementation backlog
 
+## Deck 07 · Schachmatt!
+
+- [x] [48 Aufgaben](docs/reviews/deck-07.md) mit drei gespielten Rettungen, Matt und Patt, einer Folge aus drei Karten und vier Testaufgaben überarbeiten. 16 Partierätsel getrennt zum Vertiefen anbieten.
+- [x] Den Einstieg und die Folgefragen in Deck 06 auf konkrete Figuren und Züge beziehen.
+- [ ] Mit Kindern und Schachlehrkraft beobachten, ob die Brettdrehung, der Seitenwechsel auf 26 und die gegnerische Antwort auf 48 ohne Vorsagen gelingen. Papierprobe mit beidseitigem Druck durchführen.
+
 ## Deck 06 · Kurze Kombinationen
 
 - [x] [48 Aufgaben](docs/reviews/deck-06.md) vom kleinen Brett bis zu zwei eigenen Zügen entwickeln und Druckmuster sowie Katalog aktualisieren.

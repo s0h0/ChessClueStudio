@@ -83,6 +83,11 @@ export default function CardSets({ actions }: { actions: string[][] }) {
                 <a href={`./Deck-${number}.pdf`}>
                   Deck {number} als Druckmuster (PDF)
                 </a>
+                {set.id === "mini-07" && (
+                  <div>
+                    <a href="./Deck-07-Extra.pdf">16 Zusatzrätsel zu Deck 07 (PDF)</a>
+                  </div>
+                )}
                 <p>
                   <b>Einstieg</b> · {set.start}
                 </p>

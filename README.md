@@ -1,5 +1,9 @@
 # ChessClue Studio
 
+## Decks 08 bis 10 · Züge ausprobieren
+
+[Eröffnung](public/Deck-08.pdf#page=5) · [Endspiel](public/Deck-09.pdf#page=5) · [Pläne vergleichen](public/Deck-10.pdf#page=5) · [Lernwege und Abschlusstests](docs/reviews/decks-08-10.md)
+
 ## Deck 07 · Clue und die drei Burgtore
 
 [Schachmatt!](public/Deck-07.pdf) · [Drei Türme auf c1](public/Deck-07.pdf#page=17) · [16 Zusatzrätsel](public/Deck-07-Extra.pdf) · [Lernweg und Test](docs/reviews/deck-07.md)

@@ -1,5 +1,10 @@
 # Implementation backlog
 
+## Decks 08 bis 10 · Lernen am Brett
+
+- [x] [112 Aufgaben und zwölf neue Teststellungen](docs/reviews/decks-08-10.md) überarbeiten, Studio und Druckmuster abgleichen. Schrift im Konzept prüfen.
+- [ ] Mit Kindern und Schachlehrkraft beobachten, ob der Seitenwechsel auf 08/18, die Begleitung auf 09/14 und der zweite Turmweg auf 10/40 ohne Vorsagen gelingen. Papierprobe und Screenreader-Test am Gerät einplanen.
+
 ## Deck 07 · Schachmatt!
 
 - [x] [48 Aufgaben](docs/reviews/deck-07.md) mit drei gespielten Rettungen, Matt und Patt, einer Folge aus drei Karten und vier Testaufgaben überarbeiten. 16 Partierätsel getrennt zum Vertiefen anbieten.

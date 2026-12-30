@@ -255,77 +255,77 @@ Nach 24 Aufgaben erfindet ihr euren Pokal. Spielt danach [25 bis 27](../../publi
 
 Ich entwickle meine Figuren, kämpfe um die Mitte und bringe den König in Sicherheit.
 
-[Druckmuster Deck 08](../../public/Deck-08.pdf)
+[Druckmuster Deck 08](../../public/Deck-08.pdf) · [Lernweg und Test](../reviews/decks-08-10.md)
 
-32 Aufgaben + 1 Fantasiekarte · 38 Karten · 82 Übungssterne
+32 Aufgaben + 1 Fantasiekarte · 35 Karten im Studio · 38 Karten mit allen Beilagen · 82 Übungssterne
 
 Einstieg · Such die vier Felder, die sich in der Brettmitte berühren.
 
-Material · Brett und Figuren in der Grundstellung
+Material · Brett und Figuren. Beginnt mit einem leeren Brett.
 
 - Die Mitte entdecken
-- Figuren ins Spiel bringen
-- Offene Wege
-- König in Sicherheit
+- Springer und Läufer
+- Freie Wege
+- Die kurze Rochade
 - Fantasiekarte · Das Startsignal
-- Die Dame und das Tempo
-- Frühe Fallen
-- Spaß und Wissen
+- Zwei Angriffe auf f7
+- Die Dame muss sich entscheiden
+- Ein guter Start
 - Abschluss
 
-Formen · Lege, Vergleiche, Spur, Partner, Zeige, Fehlerjagd, Paar, Entscheide, Nachspielen, Erkläre, Schau, Mach vor, Quiz, Wissen
+Spielt ab [17](../../public/Deck-08.pdf#page=13) mit der Dame auf h5. Lasst die anderen Figuren stehen. Auf 23 stellt ihr für eine zweite Antwort zurück.
 
 ### 09 · Meistere das Endspiel
 
 Ich aktiviere den König, begleite Freibauern und unterscheide Gewinn, Patt und Remis.
 
-[Druckmuster Deck 09](../../public/Deck-09.pdf)
+[Druckmuster Deck 09](../../public/Deck-09.pdf) · [Lernweg und Test](../reviews/decks-08-10.md)
 
-40 Aufgaben + 1 Fantasiekarte · 46 Karten · 107 Übungssterne
+40 Aufgaben + 1 Fantasiekarte · 43 Karten im Studio · 46 Karten mit allen Beilagen · 107 Übungssterne
 
 Einstieg · Zeig, wohin der König mit einem Schritt kommt.
 
-Material · Brett, Figuren und vier Plättchen für das Bauernquadrat
+Material · Brett, Figuren und vier Plättchen für das Bauernquadrat.
 
 - Der König hilft mit
 - Der freie Bauer
-- Das Quadrat des Bauern
-- Opposition
-- Umwandlung mit Plan
+- Verwandlung und Opposition
+- Der König läuft mit
+- Welche Figur hilft?
 - Fantasiekarte · Die Verwandlung
 - Matt mit König und Turm
 - Matt mit der Dame
-- Wettlauf und Rettung
-- Spaß und Wissen
+- Ein Wettlauf
+- Matt, Patt oder weiterspielen?
 - Abschluss
 
-Formen · Vergleiche, Spur, Zeige, Partner, Erkläre, Lege, Baue, Entscheide, Nachspielen, Schau, Mach vor, Fehlerjagd, Zähle, Quiz, Wissen
+Spielt [13 bis 15](../../public/Deck-09.pdf#page=11) am Brett. Erst weicht Schwarz aus. Weiß geht vorbei und schützt das nächste Feld für den Bauern.
 
 ### 10 · Denke wie ein Schachmeister
 
 Ich vergleiche Pläne, beachte die Antwort der Gegenseite und begründe meine Wahl.
 
-[Druckmuster Deck 10](../../public/Deck-10.pdf)
+[Druckmuster Deck 10](../../public/Deck-10.pdf) · [Lernweg und Test](../reviews/decks-08-10.md)
 
-40 Aufgaben + 1 Fantasiekarte · 46 Karten · 107 Übungssterne
+40 Aufgaben + 1 Fantasiekarte · 43 Karten im Studio · 46 Karten mit allen Beilagen · 107 Übungssterne
 
-Einstieg · Schau nach jedem Zug der anderen Seite, was jetzt in Gefahr ist.
+Einstieg · Fahre den ersten Turmzug nach. Wie kann Schwarz antworten?
 
-Material · Brett, Figuren und Papier für eine kurze Plan-Skizze
+Material · Brett und Figuren. Beginnt auf einem Ausschnitt mit 5 × 5 Feldern.
 
-- Der Blick vor dem Zug
-- Aktive Figuren
-- Türme und Linien
-- Bauernketten
-- Starke Felder
+- Ein Plan für den Turm
+- Die Dame retten
+- Freie Wege
+- Bauern helfen einander
+- Ein Platz für den Springer
 - Fantasiekarte · Die Schatzkarte
 - Figuren als Team
-- Plan und Gegenplan
-- Aus einer Partie lernen
-- Spaß und Wissen
+- Gefahren für den König
+- Den Plan ändern
+- Zug und Antwort
 - Abschluss
 
-Formen · Erkläre, Schau, Partner, Sortiere, Vergleiche, Baue, Zeige, Entscheide, Lege, Fehlerjagd, Spur, Paar, Mach vor, Merke, Quiz, Wissen
+Probiert auf [01 bis 04](../../public/Deck-10.pdf#page=5) beide Turmwege. Wechselt danach die Rollen. Auf 34 und 35 nennen beide Seiten einen Grund für ihren Zug.
 
 ## Spielen und auswerten
 

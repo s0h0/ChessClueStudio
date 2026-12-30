@@ -147,7 +147,7 @@ it("loads ten complete German mini-decks with equivalent XML", async () => {
     project.decks.map((d) => {
       const deck = project.cards.filter((c) => c.editions[0].deck === d.id);
       expect(deck.filter((c) => c.kind === "choice")).toHaveLength(
-        [8, 8, 8, 8, 1, 2, 0, 6, 6, 7][Number(d.id.slice(-2)) - 1],
+        [8, 8, 8, 8, 1, 2, 0, 0, 1, 0][Number(d.id.slice(-2)) - 1],
       );
       expect(deck.filter((c) => c.objective === "Abschluss")).toEqual(
         deck.slice(-4),
@@ -872,7 +872,7 @@ it("introduces chess vocabulary in playing order before using it independently",
     [/\bEröffnung\b/i, "M08-mini-001", /ersten Züge/],
     [/rochier|Rochade/, "M08-mini-013", /König und rechter Turm zusammen/],
     [/\bEndspiel\b/i, "M09-mini-001", /wenige Figuren/],
-    [/Schach/, "M09-mini-018", /Angriff auf den König heißt Schach/],
+    [/Schach/, "M09-mini-020", /Angriff auf den König heißt Schach/],
     [/\bmatt\b/i, "M09-mini-021", /Schach.*keine Rettung/],
     [/\bSchach\b/, "M10-mini-025", /Angriff auf den König heißt Schach/],
     [/Patt/, "M10-mini-027", /keinen erlaubten Zug.*nicht im Schach/],
@@ -1275,4 +1275,76 @@ it("teaches Deck 07 rescues, mate and a forced reply before the four new positio
   expect(cards.slice(-4).map(c => c.front[0].orientation)).toEqual([
     "white", "black", "black", "white",
   ]);
+});
+
+it("plays the opening, pawn escort and second rook route before new transfers", async () => {
+  const { deckCards } = await import("../src/order");
+  const project = parse(JSON.parse(readFileSync("public/ChessClueMaster.json", "utf8")));
+  const tasks = (id: string, count: number) => {
+    const stack = deckCards(project, id);
+    expect(stack[count / 2 + 2].kind).toBe("creative");
+    const rows = stack.filter(c => !["rules", "creative"].includes(c.kind));
+    expect(rows.filter(c => c.kind === "diagram" && c.solutionVisual)).toEqual([]);
+    expect(rows).toHaveLength(count);
+    const seen = new Set<string>();
+    for (const [i, c] of rows.entries()) {
+      if (i >= count - 4) {
+        expect(c.front).toHaveLength(1);
+        expect(c.front[0].marks).toEqual([]);
+        expect(c.hints).toEqual([]);
+        expect(seen.has(c.front[0].fen.split(" ")[0]), c.id).toBe(false);
+      }
+      for (const b of c.front) seen.add(b.fen.split(" ")[0]);
+    }
+    return (n: number) => rows[n - 1];
+  };
+  const open = tasks("mini-08", 32);
+  const end = tasks("mini-09", 40);
+  const plan = tasks("mini-10", 40);
+  const play = (c: ReturnType<typeof open>, ...moves: string[]) => {
+    const g = new Chess(c.front[0].fen, { skipValidation: true });
+    for (const move of moves) g.move(move);
+    expect(g.fen().split(" ").slice(0, 2), c.id)
+      .toEqual(c.back[0].fen.split(" ").slice(0, 2));
+    return g;
+  };
+  play(open(14), "O-O");
+  expect(open(15).front.map(b => new Chess(b.fen).moves().includes("O-O"))).toEqual([true, false]);
+  for (const n of [17, 18, 19, 20, 21])
+    expect(open(n).back[0].fen.split(" ").slice(0, 2))
+      .toEqual(open(n + 1).front[0].fen.split(" ").slice(0, 2));
+  play(open(18), "Nc6");
+  play(open(19), "Bc4");
+  play(open(21), "g6");
+  const queen = play(open(22), "Qf3");
+  expect(queen.isAttacked("f3", "b")).toBe(false);
+  expect(play(open(24), "Qxf7#").isCheckmate()).toBe(true);
+  expect(new Chess(open(31).front[0].fen).moves()).not.toContain("O-O");
+  expect(play(open(32), "Bb5").attackers("c6", "w")).toContain("b5");
+  play(end(13), "Kd8");
+  const king = play(end(14), "Kf7");
+  king.move("Kd7");
+  expect(king.fen().split(" ")[0]).toBe(end(15).front[0].fen.split(" ")[0]);
+  expect(play(end(15), "e6+").attackers("e6", "w")).toContain("f7");
+  play(end(17), "a6", "Kd6");
+  expect(new Chess(end(5).front[0].fen).get("e6")).toMatchObject({ type: "p", color: "b" });
+  const knight = play(end(20), "c8=N+");
+  expect(knight.isCheck()).toBe(true);
+  expect(knight.isInsufficientMaterial()).toBe(true);
+  expect(end(20).explanation.de).toContain("remis");
+  expect(end(33).front.map(b => new Chess(b.fen).isStalemate())).toEqual([false, true]);
+  expect(play(end(39), "Rh8#").isCheckmate()).toBe(true);
+  expect(new Chess(end(40).front[0].fen).isStalemate()).toBe(true);
+  for (let i = 1; i <= 4; i++) expect(plan(i).front[0].cutout).toBe(5);
+  play(plan(1), "Ra4");
+  play(plan(2), "Bxa4");
+  expect(play(plan(3), "Re1").isAttacked("e1", "b")).toBe(false);
+  play(plan(6), "Qxe8");
+  expect(new Chess(plan(7).front[0].fen, { skipValidation: true }).attackers("e8", "b")).toContain("b5");
+  play(plan(34), "Nf3");
+  play(plan(35), "Nc6");
+  play(plan(39), "Nd5", "exd5");
+  const rook = play(plan(40), "Rh1");
+  expect(rook.isAttacked("a7", "b")).toBe(true);
+  expect(rook.isAttacked("h1", "b")).toBe(false);
 });

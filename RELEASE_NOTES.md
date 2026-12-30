@@ -1,5 +1,11 @@
 # Release notes
 
+## Decks 08 bis 10 · Züge ausprobieren
+
+In [Deck 08](public/Deck-08.pdf#page=13) spielt ihr den Angriff auf f7 und zwei Antworten von Schwarz. In [Deck 09](public/Deck-09.pdf#page=11) macht der König seinem Bauern Platz. In [Deck 10](public/Deck-10.pdf#page=5) scheitert der erste Turmplan. Findet einen besseren Weg.
+
+In jedem Deck gibt es vier neue Teststellungen ohne Tipp. Umfang, Fantasiekarte und Wertung bleiben gleich. Die [Lernziele](public/Mini-Decks.pdf#page=5) und die Filter im Studio folgen der neuen Reihenfolge.
+
 ## Deck 07 · Clue und die drei Burgtore
 
 [Deck 07](public/Deck-07.pdf) beginnt mit drei Rettungen auf kleinen Brettern. Spielt auf 25 bis 27 eine Stellung Zug für Zug. Für die Schlussrunde bleiben vier Aufgaben ohne Hilfe. Die [16 Zusatzrätsel](public/Deck-07-Extra.pdf) könnt ihr getrennt ausdrucken.

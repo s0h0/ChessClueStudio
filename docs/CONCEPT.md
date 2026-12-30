@@ -59,6 +59,8 @@ In [Deck 06](reviews/deck-06.md) zeigt ihr beide Türme, die ein weißer Bauer a
 
 In [Deck 07](reviews/deck-07.md) fragt Clue bei Schach „Kann ich weg? Kann ich den Angreifer schlagen? Kann ich den Weg versperren?“ Probiert jede Rettung auf einem eigenen Ausschnitt. Bei Matt steht der König im Schach und es gibt keine Rettung. Bei Patt hat die Seite am Zug keinen erlaubten Zug und steht nicht im Schach. In [Drei Türme auf c1](../public/Deck-07.pdf#page=17) zieht Schwarz zweimal und Weiß antwortet dazwischen. Die drei Karten zeigen jede neue Stellung. Auf dem [Zusatzbogen](../public/Deck-07-Extra.pdf) bleiben 16 weitere Rätsel außerhalb der 48 Aufgaben und des Lernpasses.
 
+In den [Decks 08 bis 10](reviews/decks-08-10.md) erzählen die Züge selbst die kurze Geschichte. Auf 08 bleiben die Figuren beim Angriff auf f7 stehen, bis eine Seite zieht. Auf 09 macht der König seinem Bauern Platz. Auf 10 versperrt der Läufer dem Turm den geplanten Weg. Eine kurze Merkhilfe kommt erst nach dem Ausprobieren. Für die Lösung zählt, was das Kind am Brett zeigen und erklären kann. Niemand muss einen Spruch aufsagen.
+
 #### Zwölf Aufgabenformen für die Serie
 
 | Aufgabenform | Was das Kind tut | Beispiel in Deck 03 |

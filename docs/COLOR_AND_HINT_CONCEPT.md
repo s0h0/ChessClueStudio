@@ -31,6 +31,10 @@ Haltet pro Deck fest, welche Karte eine Handlung vormacht, wann ein Gegenbeispie
 
 Beispiel aus Deck 04 · Folgt dem Turm bis zum König und fragt nach der Gefahr. Der Tipp erklärt den Angriff. Erst danach bekommt die Gefahr ihren Namen „Schach“. Auf der nächsten Karte versperrt der Läufer den Weg. Die Erklärung in Deck 03 zählt bei diesem Durchgang nicht. Siehe [Prüfung der zehn Einzeldecks](reviews/einzelstart.md).
 
+### Zusammenhängende Stellungen
+
+Übernehmt die Stellung nach einem Zug als Ausgangsbild für die nächste Aufgabe. Benennt einen dazwischen gespielten Zug ausdrücklich. Sagt bei einer zweiten Variante, wann ihr zurückstellt. Zeigt bei der ersten Gegenprobe möglichst nur eine Veränderung. Eine kurze Geschichte oder ein Merksatz soll das Zeigen am Brett unterstützen. Vermeidet zusätzliche Begriffe, die nur für die Geschichte gebraucht werden. Beispiele stehen im [Review zu den Decks 08 bis 10](reviews/decks-08-10.md).
+
 ### Mit einer Bildergeschichte beginnen
 
 Legt die doppelseitige [Geschichtenkarte](../public/ChessClue-Geschichtenkarte-A6.pdf) in jedem Deck direkt hinter die Regelkarte. Drei Szenen pro Seite verbinden Figur, Handlung und wörtlichen Merkspruch. Nutzt die Karte zum Vorlesen und Zeigen, ohne Abfrage oder Punkte. Erklärt neue Wörter wie „schlagen“ auch hier. Die erste Übung jeder Figur muss ohne die Geschichte verständlich sein. Legt die Karte vor dem Zuordnen der Sprüche und vor dem Abschlusstest weg.

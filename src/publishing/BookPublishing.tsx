@@ -17,6 +17,7 @@ import { inspect, revision, type Snapshot } from "./preflight";
 import { archive } from "./export";
 import type { Sheet } from "./composition";
 import "./book.css";
+import { inkLabels } from "./kdp";
 
 function Preview({ sheet, label }: { sheet: Sheet; label: string }) {
   const svg = sheet.svg;
@@ -86,11 +87,14 @@ export default function BookPublishing({
         : undefined,
     [result, b, p, review],
   );
-  function change(fields: Partial<BookPublication>) {
-    update({ ...b, ...fields });
+  function replaceBook(value: BookPublication) {
+    update(value);
     setResult(undefined);
     record("");
     fail("");
+  }
+  function change(fields: Partial<BookPublication>) {
+    replaceBook({ ...b, ...fields });
   }
   function task(fn: () => Promise<void>) {
     fail("");
@@ -107,7 +111,7 @@ export default function BookPublishing({
   function select(
     label: string,
     value: string,
-    values: readonly string[],
+    values: readonly (string | { value: string; label: string })[],
     edit: (value: string) => void,
   ) {
     return (
@@ -115,7 +119,12 @@ export default function BookPublishing({
         {label}
         <select value={value} onChange={(e) => edit(e.target.value)}>
           {values.map((v) => (
-            <option key={v}>{v}</option>
+            <option
+              key={typeof v === "string" ? v : v.value}
+              value={typeof v === "string" ? v : v.value}
+            >
+              {typeof v === "string" ? v : v.label}
+            </option>
           ))}
         </select>
       </label>
@@ -177,12 +186,12 @@ export default function BookPublishing({
   return (
     <div className="publication">
       <p>
-        Local paperback · left to right · black on white · vector boards and
+        Local paperback · left to right · {inkLabels[b.ink]} · vector boards and
         text. Save before closing or switching projects. No autosave.
       </p>
       <div className="book-grid">
         {select(
-          "Plan · Q1 6 × 9 in / A1 8.5 × 11 in",
+          "Plan · Q1 quiz / A1 workbook (8.5 × 11 in)",
           b.plan,
           ["Q1", "A1"],
           (plan) =>
@@ -190,6 +199,60 @@ export default function BookPublishing({
               prefill(b, {
                 plan: plan as BookPublication["plan"],
                 language: b.language,
+              }),
+            ),
+        )}
+        {b.plan === "Q1" &&
+          select(
+            "Quiz trim size",
+            b.quizTrim ?? "6x9",
+            [
+              { value: "5x8", label: "5 × 8 in · 12.7 × 20.32 cm" },
+              { value: "5.5x8.5", label: "5.5 × 8.5 in · 13.97 × 21.59 cm" },
+              { value: "6x9", label: "6 × 9 in · 15.24 × 22.86 cm" },
+            ],
+            (quizTrim) =>
+              change(
+                prefill(b, {
+                  plan: b.plan,
+                  language: b.language,
+                  quizTrim: quizTrim as BookPublication["quizTrim"],
+                }),
+              ),
+          )}
+        {b.plan === "Q1" &&
+          select(
+            "Quiz answer placement",
+            b.quizLayout ?? "facing",
+            [
+              {
+                value: "turn",
+                label: "Turn the page · question right, answer on reverse",
+              },
+              {
+                value: "facing",
+                label: "Facing pages · cover the answer on the right",
+              },
+            ],
+            (quizLayout) =>
+              change(
+                prefill(b, {
+                  plan: b.plan,
+                  language: b.language,
+                  quizLayout: quizLayout as BookPublication["quizLayout"],
+                }),
+              ),
+          )}
+        {select(
+          "Interior ink",
+          b.ink,
+          Object.entries(inkLabels).map(([value, label]) => ({ value, label })),
+          (ink) =>
+            change(
+              prefill(b, {
+                plan: b.plan,
+                language: b.language,
+                ink: ink as BookPublication["ink"],
               }),
             ),
         )}
@@ -216,6 +279,16 @@ export default function BookPublishing({
           Interior bleed
         </label>
       </div>
+      {b.plan === "Q1" && b.quizLayout === "turn" && (
+        <p>
+          One question per right-hand page, its solution on the reverse.{" "}
+          {b.selection.length} cards = {b.selection.length * 2}{" "}
+          question/solution pages, plus introduction and index.
+          {b.selection.length >= 295 &&
+            b.ink === "standard-color" &&
+            " Standard color allows up to 600 pages; choose premium color or reduce the selection if the final count exceeds this limit."}
+        </p>
+      )}
       <details open>
         <summary>1 · Exercises ({b.selection.length})</summary>
         {mismatch && (
@@ -368,7 +441,7 @@ export default function BookPublishing({
                     pass.current!.value,
                     (v) => publication.parse(v),
                   );
-                  change(loaded);
+                  replaceBook(loaded);
                   pass.current!.value = "";
                 });
             }}

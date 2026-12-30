@@ -22,8 +22,16 @@ import {
   orderIssues,
 } from "../src/publishing/preflight";
 import { html } from "../src/publishing/export";
+import { readableInk } from "../src/publishing/composition";
 const p = samples(),
-  b = newBook(p);
+  b = publication.parse({
+    ...newBook(p),
+    quizTrim: undefined,
+    quizLayout: undefined,
+    ink: "black",
+    metadata: defaults({ plan: "Q1", language: "en" }),
+    automatic: [...(newBook(p).automatic ?? []), "listPrice"],
+  });
 const selected = { id: p.cards[0].id, digest: hash(p.cards[0]) };
 it("uses provider dimensions, mirrored edges and limits", () => {
   for (const [plan, n, w, h, spine, wrap] of [
@@ -199,4 +207,110 @@ it("never translates a German price into a different market or currency", () => 
       "19.95",
     );
   }
+});
+
+it("creates a pocket color quiz with hidden reverse answers without changing saved v1 editions", () => {
+  const current = newBook(p);
+  expect(current).toMatchObject({
+    quizTrim: "5x8",
+    quizLayout: "turn",
+    ink: "premium-color",
+  });
+  expect(current.metadata.listPrice).toBe("");
+  expect(current.metadata.backDescription).toContain("turn the page");
+  const legacy = publication.parse(JSON.parse(JSON.stringify(b)));
+  expect(geometry(legacy, 100)).toMatchObject({ w: 6, h: 9 });
+  expect(paginate(legacy, [p.cards[0]]).refs[0]).toMatchObject({
+    question: 4,
+    solution: 5,
+  });
+});
+
+it("puts all 345 questions on rectos and each answer on the same leaf's reverse", () => {
+  const cards = Array.from({ length: 345 }, (_, i) => ({
+    ...p.cards[0],
+    id: "synthetic-" + i,
+  }));
+  const book = newBook(p);
+  const plan = paginate(book, cards);
+  expect(plan.g).toMatchObject({ w: 5, h: 8, pages: 704, inside: 0.875 });
+  expect(plan.refs[0]).toMatchObject({ question: 5, solution: 6 });
+  expect(plan.refs.at(-1)).toMatchObject({ question: 693, solution: 694 });
+  plan.refs.forEach((ref, i) => {
+    expect(ref.question % 2).toBe(1);
+    expect(ref.solution).toBe(ref.question + 1);
+    expect(plan.pages[ref.question - 1]).toMatchObject({
+      kind: "question",
+      items: [i],
+    });
+    expect(plan.pages[ref.solution - 1]).toMatchObject({
+      kind: "solution",
+      items: [i],
+    });
+  });
+  expect(
+    plan.pages.filter((x) => x.kind === "index").flatMap((x) => x.items),
+  ).toEqual(cards.map((_, i) => i));
+  expect(plan.g.spine * 25.4).toBeCloseTo(704 * 0.002347 * 25.4, 8);
+  expect(() => paginate({ ...book, ink: "standard-color" }, cards)).toThrow(
+    /600/,
+  );
+});
+
+it("checks color-specific limits, trim/bleed dimensions and cover spine", () => {
+  const book = newBook(p);
+  for (const [quizTrim, w, h] of [
+    ["5x8", 5, 8],
+    ["5.5x8.5", 5.5, 8.5],
+    ["6x9", 6, 9],
+  ] as const) {
+    for (const ink of ["black", "standard-color", "premium-color"] as const) {
+      const profile = { ...book, quizTrim, ink };
+      for (const bleed of [true, false]) {
+        const g = geometry({ ...profile, bleed }, 100);
+        expect(g.width * 72).toBe((w + (bleed ? 0.125 : 0)) * 72);
+        expect(g.height * 72).toBe((h + (bleed ? 0.25 : 0)) * 72);
+        expect(g.spine).toBeCloseTo(
+          100 * (ink === "premium-color" ? 0.002347 : 0.002252),
+          10,
+        );
+      }
+    }
+  }
+  const standard = { ...book, ink: "standard-color" as const };
+  expect(() => geometry(standard, 70)).toThrow(/72–600/);
+  expect(geometry(standard, 600).pages).toBe(600);
+  expect(() => geometry(standard, 602)).toThrow(/72–600/);
+  expect(paginate(standard, [p.cards[0]]).pages).toHaveLength(72);
+  expect(geometry(book, 828).pages).toBe(828);
+  expect(() => geometry(book, 830)).toThrow(/24–828/);
+});
+
+it("refreshes automatic descriptions and clears obsolete monochrome price estimates", () => {
+  const color = prefill(b, {
+    plan: "Q1",
+    language: "de",
+    quizTrim: "5x8",
+    quizLayout: "turn",
+    ink: "premium-color",
+  });
+  expect(color.metadata.listPrice).toBe("");
+  expect(color.metadata.backDescription).toContain("Rückseite");
+  expect(color.metadata.backDescription).not.toContain("abdecken");
+  const custom = { ...b, ...editMetadata(b, "listPrice", "29.95") };
+  expect(
+    prefill(custom, { plan: "Q1", language: "en", ink: "premium-color" })
+      .metadata.listPrice,
+  ).toBe("29.95");
+  const book = newBook(p);
+  expect(revision(book, p)).not.toBe(revision({ ...book, ink: "black" }, p));
+});
+
+it("keeps essential text readable on white without changing authored diagram colours", () => {
+  expect(readableInk("#ffffff")).toBe("#222222");
+  expect(readableInk("#ffffcc")).toBe("#222222");
+  expect(readableInk("#777777")).toBe("#222222");
+  expect(readableInk("#767676")).toBe("#767676");
+  expect(readableInk("#56318c")).toBe("#56318c");
+  expect(readableInk("#197337")).toBe("#197337");
 });

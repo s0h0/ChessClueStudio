@@ -59,6 +59,9 @@ function sheet(
   ).documentElement;
   if (!(svg instanceof SVGSVGElement)) throw Error("Invalid page graphics");
   for (const el of svg.querySelectorAll("*")) {
+    // Print the solid pawn’s decorative glint as an opaque stroke.
+    if (el.matches('g[data-piece="p" i] > path[stroke-opacity]'))
+      el.removeAttribute("stroke-opacity");
     // Outlines and badges retain the annotation meaning without PDF transparency.
     if (el.hasAttribute("fill-opacity")) {
       el.setAttribute("fill", "none");
@@ -405,9 +408,12 @@ export function interior(
           block.text((de ? "Tipp · " : "Hint · ") + copy(h[lang]), 12);
       });
       if (boards.length) {
-        const gap = 10,
+        // Keep 16 pt per square for coordinate-free pairs even at the widest gutter.
+        const pair = boards.length === 2 && boards.every((b) => !b.coordinates),
+          minimum = pair ? 128 : 175,
+          gap = pair && w < 2 * minimum + 10 ? 6 : 10,
           columns =
-            (w - gap * (boards.length - 1)) / boards.length >= 175
+            (w - gap * (boards.length - 1)) / boards.length >= minimum
               ? boards.length
               : 1,
           rows = Math.ceil(boards.length / columns),
@@ -424,7 +430,7 @@ export function interior(
             rows * labelRow) /
             rows,
         );
-        if (size < 175) throw Error("Insufficient diagram space");
+        if (size < minimum) throw Error("Insufficient diagram space");
         boards.forEach((board, k) => {
           const left =
               x +

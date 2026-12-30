@@ -2,7 +2,7 @@
 
 ## KDP exercise selection
 
-Select multiple Lernziele and adjust individual exercises. Bulk selection skips unsupported formats and the exercise list explains each exclusion.
+Select whole Lernziele (M01–M10) together with their exercises. Rules and story inserts no longer enter the quiz layout. Coordinate-free board pairs fit side by side in pocket quizzes, and pawn highlights print without transparency. Use **Remove unavailable cards** for older selections.
 
 ## Print Studio · handliches Farbquiz
 

@@ -333,7 +333,7 @@ test("Deck 05 shows the gate, the recapture and four unaided tasks", async ({
   await expect(faces.last()).toHaveAccessibleDescription(/b6.*f5.*c2/);
 });
 
-test("Deck 06 follows the two bells from cutout to unaided combination", async ({ page }) => {
+test("Deck 06 follows the two targets from cutout to unaided combination", async ({ page }) => {
   await page.goto("/#admin");
   await page.getByLabel("Deck", { exact: true }).selectOption("mini-06");
   const next = page.getByRole("button", { name: "Weiter" });
@@ -341,10 +341,10 @@ test("Deck 06 follows the two bells from cutout to unaided combination", async (
   await next.click();
   await next.click();
   await expect(faces.first().locator('[data-cutout="5"]')).toHaveCount(1);
-  await expect(faces.last()).toHaveAccessibleDescription(/zwei Glocken/);
+  await expect(faces.last()).toHaveAccessibleDescription(/beide Türme/);
   const goal = page.getByLabel("Lernziel", { exact: true });
   await goal.selectOption({ label: "Kombinationen" });
-  await expect(faces.first()).toHaveAccessibleDescription(/Clue und die zwei Glocken/);
+  await expect(faces.first()).toHaveAccessibleDescription(/Wohin muss der Springer/);
   await next.click();
   await expect(faces.first()).toHaveAccessibleDescription(/Darf er nach d8/);
   await next.click();
@@ -353,4 +353,31 @@ test("Deck 06 follows the two bells from cutout to unaided combination", async (
   for (let i = 0; i < 3; i++) await next.click();
   await expect(faces.first().locator("[data-print-hint]")).toHaveCount(0);
   await expect(faces.last()).toHaveAccessibleDescription(/Dame.*d4.*e8/);
+});
+
+test("Deck 07 keeps the three rooks in sequence and separates the test", async ({ page }) => {
+  await page.goto("/#admin");
+  await page.getByLabel("Deck", { exact: true }).selectOption("mini-07");
+  const goal = page.getByLabel("Lernziel", { exact: true });
+  const next = page.getByRole("button", { name: "Weiter" });
+  const faces = page.locator("button.proof-card");
+  await goal.selectOption({ label: "Die drei Rettungsfragen" });
+  await expect(faces.first().locator('[data-cutout="5"]')).toHaveCount(1);
+  await expect(faces.first()).toHaveAccessibleDescription(/Burgtor.*Schach/);
+  await goal.selectOption({ label: "Drei Türme auf c1" });
+  await expect(faces.first()).toHaveAccessibleDescription(/Welcher schwarze Turm/);
+  await next.click();
+  await expect(faces.last()).toHaveAccessibleDescription(/schlägt auf c1/);
+  await next.click();
+  await expect(faces.last()).toHaveAccessibleDescription(/Matt in zwei Zügen/);
+  await goal.selectOption({ label: "Abschluss" });
+  for (let i = 1; i <= 4; i++) {
+    await expect(page.locator(".review-pager b")).toHaveText(i + " von 4");
+    await expect(faces.first().locator("[data-print-hint]")).toHaveCount(0);
+    if (i < 4) await next.click();
+  }
+  await expect(faces.last()).toHaveAccessibleDescription(/g7.*f5.*h7/);
+  await page.goto("/#kartenspiele/basics");
+  await expect(page.getByRole("link", { name: /16 Zusatzrätsel zu Deck 07/ }))
+    .toHaveAttribute("href", "./Deck-07-Extra.pdf");
 });

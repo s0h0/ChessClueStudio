@@ -1,6 +1,6 @@
 # Mit jedem der zehn Decks anfangen
 
-> Diese Übersicht beschreibt den damaligen Stand. Für Deck 05 gilt jetzt [Die Wache am Burgtor mit 48 Aufgaben](deck-05.md). Für Deck 06 gilt [Clue und die zwei Glocken](deck-06.md).
+> Diese Übersicht beschreibt den damaligen Stand. Für Deck 05 gilt jetzt [Die Wache am Burgtor mit 48 Aufgaben](deck-05.md). Für Deck 06 gilt [Ein Bauer, zwei Ziele](deck-06.md). Für Deck 07 gilt [Clue und die drei Burgtore](deck-07.md). Für 08 bis 10 gilt die [neue Reihenfolge mit zwölf Teststellungen](decks-08-10.md).
 
 Ausgangspunkt ist b8a8336. Von 440 Aufgaben wurden 124 geändert. Hinzu kommt die gemeinsame Regelkarte in allen zehn Stapeln. Zusammen mit den zehn Geschichten und zehn Fantasiekarten bleiben es 470 Karten im Studio. Die Nummern in der Tabelle zählen Aufgaben, ohne die beiden Beilagen und die Fantasiekarte.
 

@@ -4,7 +4,24 @@
 
 Select multiple Lernziele and adjust individual exercises. Bulk selection skips unsupported formats and the exercise list explains each exclusion.
 
-## Deck 06 · Clue und die zwei Glocken
+## Print Studio · handliches Farbquiz
+
+Neue Quizbücher starten mit 5 × 8 Zoll und Premiumfarbe. Jede Frage steht rechts; ihre Lösung erscheint nach dem Umblättern auf der Rückseite. 345 Karten ergeben 690 Frage- und Lösungsseiten sowie 704 Seiten einschließlich Einführung und Register. Vorschau, Innenteil und Umschlag nutzen dieselben Maße und Farben. Vorhandene Buchdateien behalten ihr bisheriges Layout. Schwarz-Weiß-Preisvorschläge werden nicht auf die Farbausgabe übertragen. [Prüfstand](docs/reviews/pocket-color-quiz.md); KDP-Vorschau und Papierprobe bleiben erforderlich.
+
+
+## Decks 08 bis 10 · Züge ausprobieren
+
+In [Deck 08](public/Deck-08.pdf#page=13) spielt ihr den Angriff auf f7 und zwei Antworten von Schwarz. In [Deck 09](public/Deck-09.pdf#page=11) macht der König seinem Bauern Platz. In [Deck 10](public/Deck-10.pdf#page=5) scheitert der erste Turmplan. Findet einen besseren Weg.
+
+In jedem Deck gibt es vier neue Teststellungen ohne Tipp. Umfang, Fantasiekarte und Wertung bleiben gleich. Die [Lernziele](public/Mini-Decks.pdf#page=5) und die Filter im Studio folgen der neuen Reihenfolge.
+
+## Deck 07 · Clue und die drei Burgtore
+
+[Deck 07](public/Deck-07.pdf) beginnt mit drei Rettungen auf kleinen Brettern. Spielt auf 25 bis 27 eine Stellung Zug für Zug. Für die Schlussrunde bleiben vier Aufgaben ohne Hilfe. Die [16 Zusatzrätsel](public/Deck-07-Extra.pdf) könnt ihr getrennt ausdrucken.
+
+[Deck 06](public/Deck-06.pdf#page=5) fragt direkt, welche beiden Figuren der Bauer schlagen kann. Auch die späteren Karten erklären die Gabel und die Kombination am Brett.
+
+## Deck 06 · Ein Bauer, zwei Ziele
 
 In [48 Aufgaben](public/Deck-06.pdf#page=5) entdeckt ihr Gabel, Fesselung und Spieß. Spielt die [drei Züge](public/Deck-06.pdf#page=23) abwechselnd am Brett. In Clues Rätselrunde ordnet ihr Sprüche zu, entlarvt einen Irrtum und findet eine eigene Gabel. Beim [Abschlusstest](public/Deck-06.pdf#page=27) sucht ihr zum Schluss beide weißen Züge einer Kombination.
 
@@ -439,3 +456,4 @@ Studio can import legacy Text cards as bilingual knowledge drafts. D0 identifies
 ## Card packaging and quick-rules examples · 2026-12-29
 
 Added the requested product-family image and single-sided German core-game rules card under [design examples](design/examples/card-packaging-2026-12-29/README.md), using the original ChessClue logo as the reference. These are archived visual examples; the shop, game rules implementation and learning data are unchanged. Manufacturing specifications and physical proof remain pending.
+

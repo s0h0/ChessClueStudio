@@ -1,6 +1,7 @@
 import { reviews } from "../src/model";
 import { audit, hash } from "../src/quality/audit";
 import { newBook, required } from "../src/publishing/model";
+import { defaults } from "../src/publishing/defaults";
 import { encryptJSON } from "../src/vault";
 import { test, expect } from "@playwright/test";
 import { samples } from "../src/samples";
@@ -38,7 +39,7 @@ test("configure, inspect both paperbacks, download and reopen privately", async 
   await ui.getByText("2 · Metadata and cover").click();
   const title = ui.getByLabel(/^title \*/i);
   await expect(title).toHaveValue("ChessClue Chess Quiz");
-  await expect(ui.getByLabel(/^list price/i)).toHaveValue("10.00");
+  await expect(ui.getByLabel(/^list price/i)).toHaveValue("");
   await expect(ui.getByLabel(/^author/i)).toHaveAttribute(
     "placeholder",
     /Pending/,
@@ -62,10 +63,8 @@ test("configure, inspect both paperbacks, download and reopen privately", async 
       await ui.getByLabel("Interior bleed").check();
       await ui.getByLabel("Edition language").selectOption("de");
       await expect(title).toHaveValue("Knight practice");
-      await expect(ui.getByLabel(/^list price/i)).toHaveValue("13.00");
-      await expect(ui.getByLabel(/^subtitle/i)).toHaveValue(
-        "Das Arbeitsheft",
-      );
+      await expect(ui.getByLabel(/^list price/i)).toHaveValue("");
+      await expect(ui.getByLabel(/^subtitle/i)).toHaveValue("Das Arbeitsheft");
     }
     await ui.getByText("Validate and preview").click();
     await expect(
@@ -73,7 +72,7 @@ test("configure, inspect both paperbacks, download and reopen privately", async 
     ).toContainText("Knight practice");
     await ui
       .getByLabel("Physical page")
-      .selectOption(plan === "Q1" ? "4" : "9");
+      .selectOption(plan === "Q1" ? "5" : "9");
     const preview = ui.getByRole("img", { name: /Page/ });
     await expect(preview).toContainText(
       plan === "Q1" ? "Start with" : "Beginne",
@@ -94,7 +93,7 @@ test("configure, inspect both paperbacks, download and reopen privately", async 
     for (const [name, value] of Object.entries(entries))
       if (!/\.(png|pdf)$/.test(name))
         expect(strFromU8(value)).not.toMatch(/OMITTED|SECRET-SENTINEL/);
-    expect(manifest.refs[0].question).toBe(plan === "Q1" ? 4 : 9);
+    expect(manifest.refs[0].question).toBe(plan === "Q1" ? 5 : 9);
     expect(Object.keys(manifest.sha256)).toHaveLength(10);
     for (const [name, sum] of Object.entries(manifest.sha256))
       expect(createHash("sha256").update(entries[name]).digest("hex")).toBe(
@@ -106,6 +105,72 @@ test("configure, inspect both paperbacks, download and reopen privately", async 
   await ui.getByLabel("Open book settings").setInputFiles(path);
   await expect(title).toHaveValue("Knight practice");
   await expect(ui.getByLabel(/Plan ·/)).toHaveValue("Q1");
+});
+
+test("compact colour quiz exports all 345 cards with answers after a page turn", async ({
+  page,
+}, info) => {
+  test.setTimeout(180000);
+  const p = samples();
+  p.cards = Array.from({ length: 345 }, (_, i) => ({
+    ...p.cards[0],
+    id: "SYNTHETIC-" + (i + 1),
+  }));
+  await page.route("**/ChessClueMaster.json", (r) => r.fulfill({ json: p }));
+  await page.goto("/#studio");
+  await page.locator(".management:not([open]) summary").click();
+  await page.getByText("Print Studio").click();
+  await page.getByText("Book Publishing · KDP").click();
+  const ui = page.locator(".publication");
+  await expect(ui.getByLabel("Quiz trim size")).toHaveValue("5x8");
+  await expect(ui.getByLabel("Interior ink")).toHaveValue("premium-color");
+  await expect(ui.getByLabel("Quiz answer placement")).toHaveValue("turn");
+  await ui.getByText("Select all in source order").click();
+  await expect(ui.getByText(/345 cards = 690/)).toBeVisible();
+  await ui.getByText("Validate and preview").click();
+  await expect(ui.getByLabel("Physical page")).toBeVisible({ timeout: 30000 });
+  const preview = ui.getByRole("img", { name: /Page/ });
+  await ui.getByLabel("Physical page").selectOption("5");
+  await expect(preview).toContainText("Start with");
+  await expect(preview).not.toContainText("d4.");
+  expect(await preview.locator('[fill="#92ada3"]').count()).toBeGreaterThan(0);
+  await ui.getByLabel("Physical page").selectOption("6");
+  await expect(preview).toContainText("d4.");
+  await ui.getByLabel("Physical page").selectOption("693");
+  await expect(preview).toContainText("Exercise 345");
+  await ui.getByLabel("Physical page").selectOption("694");
+  await expect(preview).toContainText("Solution 345");
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(
+    await ui.evaluate((e) => e.scrollWidth - e.clientWidth),
+  ).toBeLessThanOrEqual(1);
+  const download = page.waitForEvent("download", { timeout: 120000 });
+  await ui.getByText("Download draft ZIP").click();
+  const file = await download;
+  await file.saveAs(info.outputPath("compact-345.zip"));
+  const entries = unzipSync(readFileSync(await file.path()));
+  const spec = JSON.parse(strFromU8(entries["print-spec.json"]));
+  expect(spec).toMatchObject({
+    pages: 704,
+    ink: "premium-color",
+    answerPlacement: "turn",
+    trim: { width: 5, height: 8 },
+  });
+  expect(spec.spine).toBeCloseTo(704 * 0.002347, 8);
+  expect(spec.colour).toContain("RGB color interior");
+  expect(strFromU8(entries["upload-checklist.md"])).toContain("Premium color");
+  const manifest = JSON.parse(strFromU8(entries["manifest.json"]));
+  expect(manifest.refs).toHaveLength(345);
+  for (const ref of manifest.refs) {
+    expect(ref.question % 2).toBe(1);
+    expect(ref.solution).toBe(ref.question + 1);
+  }
+  for (const [name, sum] of Object.entries(manifest.sha256))
+    expect(createHash("sha256").update(entries[name]).digest("hex")).toBe(sum);
+  await ui.getByLabel("Interior ink").selectOption("standard-color");
+  await ui.getByText("Validate and preview").click();
+  await expect(ui.getByRole("alert")).toContainText("600");
+  await expect(ui.getByText("Download draft ZIP")).toHaveCount(0);
 });
 
 test("release candidate requires current approvals and a separate review reference", async ({
@@ -169,6 +234,149 @@ test("release candidate requires current approvals and a separate review referen
   await ui.getByLabel("Interior bleed").check();
   await expect(release).toHaveCount(0);
   await expect(ui.getByLabel(/Independent review reference/)).toHaveValue("");
+});
+
+test("pocket quiz stacks comparison boards without shrinking or overlapping them", async ({
+  page,
+}, info) => {
+  const p = samples(),
+    comparison = structuredClone(p.cards[2]);
+  comparison.front.forEach((board, i) => {
+    board.label = i ? "B" : "A";
+  });
+  comparison.question = {
+    en: "Which board is rotated: A or B?",
+    de: "Welches Brett ist gedreht: A oder B?",
+  };
+  comparison.answer = { en: "B.", de: "B." };
+  comparison.explanation = {
+    en: "Board B is viewed from Black.",
+    de: "Brett B ist aus Sicht von Schwarz gezeigt.",
+  };
+  comparison.back = structuredClone(comparison.front);
+  comparison.back[1].marks.push({
+    from: "d4",
+    role: "correct",
+    shape: "square",
+    stage: 4,
+  });
+  p.cards = Array.from({ length: 345 }, (_, i) => ({
+    ...(i === 1 ? comparison : p.cards[0]),
+    id: "LAYOUT-" + i,
+  }));
+  await page.route("**/ChessClueMaster.json", (r) => r.fulfill({ json: p }));
+  await page.goto("/#studio");
+  await page.locator(".management:not([open]) summary").click();
+  await page.getByText("Print Studio").click();
+  await page.getByText("Book Publishing · KDP").click();
+  const ui = page.locator(".publication");
+  await ui.getByText("Select all in source order").click();
+  await ui.getByText("Validate and preview").click();
+  await expect(ui.getByLabel("Physical page")).toBeVisible({ timeout: 30000 });
+  await ui.getByLabel("Physical page").selectOption("7");
+  const preview = ui.getByRole("img", { name: /Page/ });
+  const boards = preview.locator("g[aria-label]");
+  await expect(boards).toHaveCount(2);
+  await expect(boards.nth(0)).toHaveAttribute("aria-label", /^white/);
+  await expect(boards.nth(1)).toHaveAttribute("aria-label", /^black/);
+  await expect(
+    boards.nth(0).locator("text").filter({ hasText: /^A$/ }),
+  ).toHaveCount(1);
+  await expect(
+    boards.nth(1).locator("text").filter({ hasText: /^B$/ }),
+  ).toHaveCount(1);
+  await expect(preview.locator("[data-book-chosen]")).toHaveCount(0);
+  const boxes = await boards.evaluateAll((elements) =>
+    elements.map((e) => {
+      const b = (e as SVGGraphicsElement).getBBox();
+      return { x: b.x, y: b.y, width: b.width, height: b.height };
+    }),
+  );
+  // The 175 pt diagram includes its 0.65-square coordinate margin.
+  expect(boxes[0].width).toBeGreaterThanOrEqual((175 * 8) / 8.65);
+  expect(boxes[1].y).toBeGreaterThan(boxes[0].y + boxes[0].height);
+  await preview.screenshot({ path: info.outputPath("comparison.png") });
+  await ui.getByLabel("Physical page").selectOption("8");
+  await expect(preview.locator('[data-book-chosen="B"]')).toHaveCount(1);
+  await ui.getByLabel("Interior ink").selectOption("black");
+  await ui.getByText("Validate and preview").click();
+  await ui.getByLabel("Physical page").selectOption("7");
+  expect(await preview.locator('[fill="#92ada3"]').count()).toBe(0);
+  expect(await preview.locator('[fill="#bbbbbb"]').count()).toBeGreaterThan(0);
+  await ui.getByLabel("Physical page").selectOption("8");
+  await expect(preview.locator('[data-book-chosen="B"]')).toHaveCount(1);
+});
+
+test("legacy book replaces pocket defaults when reopening encrypted settings", async ({
+  page,
+}) => {
+  const p = samples();
+  p.cards = p.cards.slice(0, 1);
+  const { quizTrim, quizLayout, automatic, suggestionsAccepted, ...legacy } =
+    newBook(p);
+  legacy.ink = "black";
+  legacy.metadata = defaults({ plan: "Q1", language: "en" });
+  legacy.selection = [{ id: p.cards[0].id, digest: hash(p.cards[0]) }];
+  const key = crypto.randomUUID();
+  const buffer = Buffer.from(await encryptJSON(legacy, key));
+  await page.route("**/ChessClueMaster.json", (r) => r.fulfill({ json: p }));
+  await page.goto("/#studio");
+  await page.locator(".management:not([open]) summary").click();
+  await page.getByText("Print Studio").click();
+  await page.getByText("Book Publishing · KDP").click();
+  const ui = page.locator(".publication");
+  await expect(ui.getByLabel("Quiz trim size")).toHaveValue("5x8");
+  await ui.getByText("Encrypted settings", { exact: true }).click();
+  await ui.getByLabel(/Book passphrase/).fill(key);
+  await ui
+    .getByLabel("Open book settings")
+    .setInputFiles({
+      name: "legacy.book",
+      mimeType: "application/octet-stream",
+      buffer,
+    });
+  await expect(ui.getByLabel("Quiz trim size")).toHaveValue("6x9");
+  await expect(ui.getByLabel("Quiz answer placement")).toHaveValue("facing");
+  await expect(ui.getByLabel("Interior ink")).toHaveValue("black");
+  await ui.getByText("Validate and preview").click();
+  await ui.getByLabel("Physical page").selectOption("4");
+  const preview = ui.getByRole("img", { name: /Page/ });
+  await expect(preview).toContainText("Start with");
+  await expect(preview.locator("svg")).toHaveAttribute("width", "432");
+  await expect(preview.locator("svg")).toHaveAttribute("height", "648");
+  await ui.getByLabel("Physical page").selectOption("5");
+  await expect(preview).toContainText("On d4.");
+});
+
+test("pale project colours cannot hide essential book text", async ({
+  page,
+}, info) => {
+  const p = samples();
+  p.cards = p.cards.slice(0, 1);
+  p.layout.brand = p.layout.palette.correct = "#ffffff";
+  await page.route("**/ChessClueMaster.json", (r) => r.fulfill({ json: p }));
+  await page.goto("/#studio");
+  await page.locator(".management:not([open]) summary").click();
+  await page.getByText("Print Studio").click();
+  await page.getByText("Book Publishing · KDP").click();
+  const ui = page.locator(".publication");
+  await ui.getByText("Select all in source order").click();
+  await ui.getByText("Validate and preview").click();
+  const preview = ui.getByRole("img", { name: /Page/ });
+  await expect(
+    preview.locator("text").filter({ hasText: "ChessClue" }).first(),
+  ).toHaveAttribute("fill", "#222222");
+  await ui.getByLabel("Physical page").selectOption("5");
+  await expect(
+    preview.locator("text").filter({ hasText: /^Exercise 1/ }),
+  ).toHaveAttribute("fill", "#222222");
+  await ui.getByLabel("Physical page").selectOption("6");
+  await expect(
+    preview.locator("text").filter({ hasText: /^Solution 1/ }),
+  ).toHaveAttribute("fill", "#222222");
+  const download = page.waitForEvent("download");
+  await ui.getByText("Download draft ZIP").click();
+  await (await download).saveAs(info.outputPath("pale-palette.zip"));
 });
 
 test("KDP combines Lernziele and excludes unsupported formats", async ({

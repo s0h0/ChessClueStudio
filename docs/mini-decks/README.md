@@ -211,7 +211,7 @@ Material · Brett und Figuren. Auf Übungsbildern geht es nur um das gezeigte Mo
 - Clues Rätselrunde
 - Abschluss
 
-[Clue und die zwei Glocken](../../public/Deck-06.pdf#page=5) beginnt mit zwei Türmen. Zeigt beide Ziele und lasst für jedes eine Glocke läuten. Auf 5 und 6 rettet ein einziger Bauer die Türme vor dem Springer. Nach 24 Aufgaben folgt die [Zaubergabel](../../public/Deck-06.pdf#page=17).
+[Ein Bauer, zwei Ziele](../../public/Deck-06.pdf#page=5) beginnt mit zwei Türmen. Zeigt die beiden Türme, die der weiße Bauer schlagen kann. Auf 5 greift ein Springer zwei Türme an. Auf 6 rettet ein einziger Bauer beide. Nach 24 Aufgaben folgt die [Zaubergabel](../../public/Deck-06.pdf#page=17).
 
 **Ich ziehe. Du ziehst. Was kann ich jetzt?**
 
@@ -223,103 +223,109 @@ Ich erkenne Mattbilder und löse Matt in einem oder zwei eigenen Zügen.
 
 [Druckmuster Deck 07](../../public/Deck-07.pdf)
 
-48 Aufgaben + 1 Fantasiekarte · 54 Karten · 131 Übungssterne
+48 Aufgaben + 1 Fantasiekarte · 51 Karten im Studio · 54 Karten mit den drei geplanten Beilagen · 131 Übungssterne
 
-Einstieg · Wie rettest du den König? Probier zuerst, mit ihm wegzuziehen.
+Einstieg · Fahr vom schwarzen Turm zum weißen König. Steht der König im Schach?
 
-Material · Brett und Figuren. Spiele die Züge aus Sicht der angegebenen Farbe.
+Material · Brett und Figuren. Beginnt auf einem Ausschnitt mit 5 × 5 Feldern.
 
 - Die drei Rettungsfragen
-- Mattbilder mit wenig Material
+- Matt oder Patt?
+- Wer hilft beim Matt?
 - Matt auf der letzten Reihe
-- Dame mit Rückendeckung
-- Springermatt
-- Lange Linien
+- Das Brett drehen
+- Matt mit dem Springer
 - Fantasiekarte · Mein Pokal
-- Erzwungener Rückschlag
-- Der letzte Block
-- Den König weglocken
+- Drei Türme auf c1
+- Den Weg versperren
+- Ein Zug mit Folgen
 - Zwei Figuren spielen zusammen
-- Spaß und Wissen
+- Clues Schlussrunde
 - Abschluss
 
-Formen · Erkläre, Schau, Fehlerjagd, Baue, Mach vor, Entscheide, Partner, Zug, Spur, Paar, Nachspielen, Quiz, Wissen
+[Clue und die drei Burgtore](../../public/Deck-07.pdf#page=5) beginnt mit einer Frage. Steht der König im Schach? Spielt erst jede Rettung für sich.
+
+**Kann ich weg? Kann ich den Angreifer schlagen? Kann ich den Weg versperren?**
+
+Nach 24 Aufgaben erfindet ihr euren Pokal. Spielt danach [25 bis 27](../../public/Deck-07.pdf#page=17) auf demselben Brett. Legt die Karten der Reihe nach auf. Schwarz beginnt, Weiß antwortet, Schwarz setzt matt. Im [Abschlusstest](../../public/Deck-07.pdf#page=27) zeigt ihr alle verlangten Züge. Für die ganze Aufgabe gibt es einen Treffer.
+
+[16 freiwillige Zusatzrätsel als Druckbogen](../../public/Deck-07-Extra.pdf) · [Eigenes Studio-Projekt der Zusatzrätsel](../../public/Deck-07-Extra.json) · [Lernweg und Lösungen](../reviews/deck-07.md)
 
 ### 08 · Die ersten Züge
 
 Ich entwickle meine Figuren, kämpfe um die Mitte und bringe den König in Sicherheit.
 
-[Druckmuster Deck 08](../../public/Deck-08.pdf)
+[Druckmuster Deck 08](../../public/Deck-08.pdf) · [Lernweg und Test](../reviews/decks-08-10.md)
 
-32 Aufgaben + 1 Fantasiekarte · 38 Karten · 82 Übungssterne
+32 Aufgaben + 1 Fantasiekarte · 35 Karten im Studio · 38 Karten mit allen Beilagen · 82 Übungssterne
 
 Einstieg · Such die vier Felder, die sich in der Brettmitte berühren.
 
-Material · Brett und Figuren in der Grundstellung
+Material · Brett und Figuren. Beginnt mit einem leeren Brett.
 
 - Die Mitte entdecken
-- Figuren ins Spiel bringen
-- Offene Wege
-- König in Sicherheit
+- Springer und Läufer
+- Freie Wege
+- Die kurze Rochade
 - Fantasiekarte · Das Startsignal
-- Die Dame und das Tempo
-- Frühe Fallen
-- Spaß und Wissen
+- Zwei Angriffe auf f7
+- Die Dame muss sich entscheiden
+- Ein guter Start
 - Abschluss
 
-Formen · Lege, Vergleiche, Spur, Partner, Zeige, Fehlerjagd, Paar, Entscheide, Nachspielen, Erkläre, Schau, Mach vor, Quiz, Wissen
+Spielt ab [17](../../public/Deck-08.pdf#page=13) mit der Dame auf h5. Lasst die anderen Figuren stehen. Auf 23 stellt ihr für eine zweite Antwort zurück.
 
 ### 09 · Meistere das Endspiel
 
 Ich aktiviere den König, begleite Freibauern und unterscheide Gewinn, Patt und Remis.
 
-[Druckmuster Deck 09](../../public/Deck-09.pdf)
+[Druckmuster Deck 09](../../public/Deck-09.pdf) · [Lernweg und Test](../reviews/decks-08-10.md)
 
-40 Aufgaben + 1 Fantasiekarte · 46 Karten · 107 Übungssterne
+40 Aufgaben + 1 Fantasiekarte · 43 Karten im Studio · 46 Karten mit allen Beilagen · 107 Übungssterne
 
 Einstieg · Zeig, wohin der König mit einem Schritt kommt.
 
-Material · Brett, Figuren und vier Plättchen für das Bauernquadrat
+Material · Brett, Figuren und vier Plättchen für das Bauernquadrat.
 
 - Der König hilft mit
 - Der freie Bauer
-- Das Quadrat des Bauern
-- Opposition
-- Umwandlung mit Plan
+- Verwandlung und Opposition
+- Der König läuft mit
+- Welche Figur hilft?
 - Fantasiekarte · Die Verwandlung
 - Matt mit König und Turm
 - Matt mit der Dame
-- Wettlauf und Rettung
-- Spaß und Wissen
+- Ein Wettlauf
+- Matt, Patt oder weiterspielen?
 - Abschluss
 
-Formen · Vergleiche, Spur, Zeige, Partner, Erkläre, Lege, Baue, Entscheide, Nachspielen, Schau, Mach vor, Fehlerjagd, Zähle, Quiz, Wissen
+Spielt [13 bis 15](../../public/Deck-09.pdf#page=11) am Brett. Erst weicht Schwarz aus. Weiß geht vorbei und schützt das nächste Feld für den Bauern.
 
 ### 10 · Denke wie ein Schachmeister
 
 Ich vergleiche Pläne, beachte die Antwort der Gegenseite und begründe meine Wahl.
 
-[Druckmuster Deck 10](../../public/Deck-10.pdf)
+[Druckmuster Deck 10](../../public/Deck-10.pdf) · [Lernweg und Test](../reviews/decks-08-10.md)
 
-40 Aufgaben + 1 Fantasiekarte · 46 Karten · 107 Übungssterne
+40 Aufgaben + 1 Fantasiekarte · 43 Karten im Studio · 46 Karten mit allen Beilagen · 107 Übungssterne
 
-Einstieg · Schau nach jedem Zug der anderen Seite, was jetzt in Gefahr ist.
+Einstieg · Fahre den ersten Turmzug nach. Wie kann Schwarz antworten?
 
-Material · Brett, Figuren und Papier für eine kurze Plan-Skizze
+Material · Brett und Figuren. Beginnt auf einem Ausschnitt mit 5 × 5 Feldern.
 
-- Der Blick vor dem Zug
-- Aktive Figuren
-- Türme und Linien
-- Bauernketten
-- Starke Felder
+- Ein Plan für den Turm
+- Die Dame retten
+- Freie Wege
+- Bauern helfen einander
+- Ein Platz für den Springer
 - Fantasiekarte · Die Schatzkarte
 - Figuren als Team
-- Plan und Gegenplan
-- Aus einer Partie lernen
-- Spaß und Wissen
+- Gefahren für den König
+- Den Plan ändern
+- Zug und Antwort
 - Abschluss
 
-Formen · Erkläre, Schau, Partner, Sortiere, Vergleiche, Baue, Zeige, Entscheide, Lege, Fehlerjagd, Spur, Paar, Mach vor, Merke, Quiz, Wissen
+Probiert auf [01 bis 04](../../public/Deck-10.pdf#page=5) beide Turmwege. Wechselt danach die Rollen. Auf 34 und 35 nennen beide Seiten einen Grund für ihren Zug.
 
 ## Spielen und auswerten
 

@@ -31,6 +31,10 @@ Haltet pro Deck fest, welche Karte eine Handlung vormacht, wann ein Gegenbeispie
 
 Beispiel aus Deck 04 · Folgt dem Turm bis zum König und fragt nach der Gefahr. Der Tipp erklärt den Angriff. Erst danach bekommt die Gefahr ihren Namen „Schach“. Auf der nächsten Karte versperrt der Läufer den Weg. Die Erklärung in Deck 03 zählt bei diesem Durchgang nicht. Siehe [Prüfung der zehn Einzeldecks](reviews/einzelstart.md).
 
+### Zusammenhängende Stellungen
+
+Übernehmt die Stellung nach einem Zug als Ausgangsbild für die nächste Aufgabe. Benennt einen dazwischen gespielten Zug ausdrücklich. Sagt bei einer zweiten Variante, wann ihr zurückstellt. Zeigt bei der ersten Gegenprobe möglichst nur eine Veränderung. Eine kurze Geschichte oder ein Merksatz soll das Zeigen am Brett unterstützen. Vermeidet zusätzliche Begriffe, die nur für die Geschichte gebraucht werden. Beispiele stehen im [Review zu den Decks 08 bis 10](reviews/decks-08-10.md).
+
 ### Mit einer Bildergeschichte beginnen
 
 Legt die doppelseitige [Geschichtenkarte](../public/ChessClue-Geschichtenkarte-A6.pdf) in jedem Deck direkt hinter die Regelkarte. Drei Szenen pro Seite verbinden Figur, Handlung und wörtlichen Merkspruch. Nutzt die Karte zum Vorlesen und Zeigen, ohne Abfrage oder Punkte. Erklärt neue Wörter wie „schlagen“ auch hier. Die erste Übung jeder Figur muss ohne die Geschichte verständlich sein. Legt die Karte vor dem Zuordnen der Sprüche und vor dem Abschlusstest weg.
@@ -48,6 +52,10 @@ Legt die doppelseitige [Geschichtenkarte](../public/ChessClue-Geschichtenkarte-A
 - Jede Figur bekommt eine kurze Geschichte, ihr eigenes Figurenbild und einen wiederkehrenden Merkspruch. Erst einen Zug zeigen, dann nachmachen lassen, einen Gegenfall unterscheiden, selbst ausprobieren und schließlich ohne Hilfe anwenden. Zu jeder Figur die erste Frage mit einem Beispielpfeil auf 5 × 5 Feldern ohne Koordinaten zeigen. Danach den Pfeil weglassen. Das volle Brett schrittweise einführen.
 - Der Ausschnitt zeigt einen Teil des normalen Bretts. Keine Figur, Markierung oder Pfeilspitze abschneiden. Keine Aussagen über die Reichweite auf dem Gesamtbrett aus den Kanten des Ausschnitts ableiten. Vorlesetexte beschreiben die Lage. Ein Bonbon oder Stern steht auf einem leeren Zielfeld. Bei mehreren Bonbons beginnt jeder Versuch wieder auf dem Startfeld.
 - Alle [zwölf Aufgabenformen](CONCEPT.md#zwölf-aufgabenformen-für-die-serie) stehen zur Auswahl. Wählt pro Karte eine klare Handlung. Wiederholt jeden Spruch im Lernweg. Ordnet zum Schluss die bekannten Sprüche den passenden Figuren zu, drei Paare pro Karte. Die Zuordnung ersetzt keine selbst ausgeführten Züge. Danach folgen vier Aufgaben ohne Hilfen.
+
+### Geschichten am Brett
+
+Fragt direkt nach einer Figur, einem Feld oder einer Handlung. Die Geschichte kann die Figuren begleiten. Auch ohne sie muss die Frage verständlich sein. Beispiel aus Deck 06 · „Welche beiden Figuren kann der weiße Bauer schlagen?“ Bei einer Rettung zuerst die Gefahr und den Ausweg zeigen. Erst danach die Möglichkeiten zuordnen. In [Deck 07](reviews/deck-07.md) prüfen die Kinder auch eine falsche Mattbehauptung.
 
 ### Kurze Kombinationen
 

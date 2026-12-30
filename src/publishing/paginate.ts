@@ -1,6 +1,6 @@
 import type { Card } from "../model";
 import type { BookPublication } from "./model";
-import { geometry } from "./kdp";
+import { geometry, pageLimits } from "./kdp";
 export type Page = {
   kind:
     | "title"
@@ -16,6 +16,10 @@ export type Page = {
   physical: number;
   display?: number;
 };
+export function indexCapacity(b: BookPublication) {
+  if (b.plan !== "Q1") return 84;
+  return b.quizTrim === "5x8" ? 40 : b.quizTrim === "5.5x8.5" ? 44 : 48;
+}
 export function paginate(b: BookPublication, cards: Card[]) {
   const pages: Page[] = [],
     refs = cards.map((c) => ({ id: c.id, question: 0, solution: 0 }));
@@ -34,11 +38,14 @@ export function paginate(b: BookPublication, cards: Card[]) {
   add("guide");
   add("legend");
   const quiz = b.plan === "Q1";
+  // Odd recto questions hide their solution on the reverse of the same leaf.
+  // Old saved editions without quizLayout retain their facing-page sequence.
+  if (quiz && b.quizLayout === "turn") add("blank");
   if (!quiz) {
     for (let i = 0; i < 4; i++) add("register");
     add(
       "index",
-      cards.slice(0, 84).map((_, i) => i),
+      cards.slice(0, indexCapacity(b)).map((_, i) => i),
     );
   }
   cards.forEach((_, i) => {
@@ -70,13 +77,13 @@ export function paginate(b: BookPublication, cards: Card[]) {
     });
     flush();
   }
-  const capacity = quiz ? 48 : 84;
+  const capacity = indexCapacity(b);
   for (let i = quiz ? 0 : 84; i < cards.length; i += capacity)
     add(
       "index",
       cards.slice(i, i + capacity).map((_, j) => i + j),
     );
-  while (pages.length < 24) add("notes");
+  while (pages.length < pageLimits(b).min) add("notes");
   if (pages.length % 2) add("blank");
   if (
     refs.some(

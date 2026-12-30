@@ -147,7 +147,7 @@ it("loads ten complete German mini-decks with equivalent XML", async () => {
     project.decks.map((d) => {
       const deck = project.cards.filter((c) => c.editions[0].deck === d.id);
       expect(deck.filter((c) => c.kind === "choice")).toHaveLength(
-        [8, 8, 8, 8, 1, 2, 4, 6, 6, 7][Number(d.id.slice(-2)) - 1],
+        [8, 8, 8, 8, 1, 2, 0, 0, 1, 0][Number(d.id.slice(-2)) - 1],
       );
       expect(deck.filter((c) => c.objective === "Abschluss")).toEqual(
         deck.slice(-4),
@@ -157,26 +157,71 @@ it("loads ten complete German mini-decks with equivalent XML", async () => {
   ).toEqual([35, 35, 83, 51, 51, 51, 51, 35, 43, 43]);
 });
 
-it("shows the final mating position on all mini-deck mate solutions", () => {
+it("shows the final mating position on all mini-deck mate solutions", async () => {
   const p = parse(
     JSON.parse(readFileSync("public/ChessClueMaster.json", "utf8")),
   );
-  const puzzles = p.cards.filter((c) =>
+  const extra = parse(JSON.parse(readFileSync("public/Deck-07-Extra.json", "utf8")));
+  const { issues } = await import("../src/model");
+  expect(extra.cards.flatMap(c => issues(c, extra))).toEqual([]);
+  expect(extra.cards).toHaveLength(16);
+  // Preserve all 36 original solutions even when the printed answer uses plain language.
+  const solutions: Record<string, string> = {
+    "001KR": "Rf8#",
+    "00465": "Rxf8#",
+    "005Ep": "Rd8#",
+    "000pA": "Rb8#",
+    "004iZ": "Qxg7#",
+    "000rZ": "Qxh2#",
+    "0082f": "Qxg7#",
+    "0000H": "Qg2#",
+    "001pC": "Nf2#",
+    "002Q2": "Nxg3#",
+    "007QU": "Nh6#",
+    "004JD": "Nc2#",
+    "002vV": "Rh1#",
+    "007bH": "Qxg7#",
+    "003AX": "Qxh7#",
+    "002HE": "Qg3#",
+    "00DYf": "Rc1+ Rxc1 Rxc1#",
+    "0042j": "Qxd8+ Qxd8 Rxd8#",
+    "007mr": "Rd1+ Rxd1 Rxd1#",
+    "00Cwz": "Rb1+ Rxb1 Nc2#",
+    "00CFp": "Qd1+ Qf1 Qxf1#",
+    "0071N": "Rc8+ Rd8 Rxd8#",
+    "008aL": "Rb1+ Rd1 Rxd1#",
+    "008GK": "Rf8+ Rd8 Rxd8#",
+    "002Mm": "Qh8+ Ke7 Qxg7#",
+    "0092z": "Qxf7+ Kh8 Qxg7#",
+    "006HV": "b3+ Ka3 Qa1#",
+    "009wR": "Rf1+ Kg2 Rg1#",
+    "001om": "Bf2+ g3 Bxg3#",
+    "005nD": "Qxe6+ Ne7 Qf7#",
+    "005Bm": "Ng6+ Kg8 Qh8#",
+    "007ku": "Qh5+ Kf6 Bg5#",
+    "004zI": "Qh8#",
+    "003IX": "Ng3#",
+    "009lk": "Qd1+ Re1 Qxe1#",
+    "006pe": "Nf5+ Kh7 Qg7#",
+  };
+  const puzzles = [...p.cards, ...extra.cards].filter(c =>
     c.source.startsWith("https://lichess.org/training/"),
   );
-  expect(puzzles).toHaveLength(36);
-  const pieces: Record<string, string> = { S: "N", L: "B", T: "R", D: "Q" };
+  expect(puzzles.map(c => c.source.split("/").at(-1)).sort()).toEqual(
+    Object.keys(solutions).sort(),
+  );
   for (const c of puzzles) {
     const g = new Chess(c.front[0].fen);
-    const line = c.answer.de.match(/\[correct\|([^\]]+)\]/)?.[1];
-    expect(line, c.id).toBeTruthy();
-    for (const [i, san] of line!.split(" ").entries()) {
+    const line = solutions[c.source.split("/").at(-1)!].split(" ");
+    for (const [i, san] of line.entries()) {
       if (i === 1) expect(g.moves(), c.id).toHaveLength(1);
-      g.move(
-        san.replace(/^[SLTD]/, (s) => pieces[s]),
-        { strict: true },
-      );
+      const move = g.move(san, { strict: true });
+      expect(c.answer.de + " " + c.explanation.de, c.id).toContain(move.to);
     }
+    const last = g.history({ verbose: true }).at(-1)!;
+    expect(c.back[0].marks, c.id).toContainEqual(
+      expect.objectContaining({ role: "solution", from: last.from, to: last.to }),
+    );
     expect(g.isCheckmate(), c.id).toBe(true);
     expect(c.back[0].fen, c.id).toBe(g.fen());
     expect(c.back[0].marks[0].from).toBe(
@@ -817,17 +862,17 @@ it("introduces chess vocabulary in playing order before using it independently",
     [/\b(?:schach)?matt\b/i, "M04-mini-013", /fliehen.*schlagen/],
     [/greift.*an/i, "M05-mini-001", /schlagen.*greift/],
     [/\bMaterial\b/i, "M05-mini-031", /Figuren.*Wert/],
-    [/greift.*an/i, "M06-mini-001", /schlagen.*greift/],
+    [/greift.*an/i, "M06-mini-001", /schlägt.*schräg.*Pfeil/],
     [/Schach/, "M06-mini-008", /Angriff auf den König heißt Schach/],
     [/fessel/i, "M06-mini-013", /Linie/],
     [/Springer/i, "M06-mini-005", /zwei Felder.*eins zur Seite/],
     [/Schach/, "M07-mini-001", /bis zum König.*Schach/],
-    [/Patt/, "M07-mini-002", /Ohne Schach.*Patt/],
-    [/Grundreihenmatt/i, "M07-mini-010", /x bedeutet/],
+    [/Patt/, "M07-mini-007", /Ohne Schach.*Patt/],
+    [/Grundreihenmatt/i, "M07-mini-013", /Springer.*L/],
     [/\bEröffnung\b/i, "M08-mini-001", /ersten Züge/],
     [/rochier|Rochade/, "M08-mini-013", /König und rechter Turm zusammen/],
     [/\bEndspiel\b/i, "M09-mini-001", /wenige Figuren/],
-    [/Schach/, "M09-mini-018", /Angriff auf den König heißt Schach/],
+    [/Schach/, "M09-mini-020", /Angriff auf den König heißt Schach/],
     [/\bmatt\b/i, "M09-mini-021", /Schach.*keine Rettung/],
     [/\bSchach\b/, "M10-mini-025", /Angriff auf den König heißt Schach/],
     [/Patt/, "M10-mini-027", /keinen erlaubten Zug.*nicht im Schach/],
@@ -1168,4 +1213,138 @@ it("plays Deck 06 from two targets to a combination with an independent reply", 
     game.move("Kd5");
     expect(game.move("Rxe8").captured).toBe("q");
   }
+});
+
+it("teaches Deck 07 rescues, mate and a forced reply before the four new positions", async () => {
+  const { deckCards } = await import("../src/order");
+  const p = parse(JSON.parse(readFileSync("public/ChessClueMaster.json", "utf8")));
+  const tactics = deckCards(p, "mini-06");
+  expect(JSON.stringify(tactics)).not.toMatch(/Glocke|Kling!/i);
+  expect(tactics[2].answer.de).toContain("[correct|beide Türme]");
+  expect(tactics[2].explanation.de).toMatch(/greift beide gleichzeitig an.*Gabel/);
+  expect(tactics[3].hints[0].de).toMatch(/schlagen.*greift/);
+  const stack = deckCards(p, "mini-07");
+  expect(stack[26].kind).toBe("creative");
+  const cards = stack.filter(c => !["rules", "creative"].includes(c.kind));
+  const card = (n: number) => cards[n - 1];
+  const front = (n: number, i = 0) => new Chess(card(n).front[i].fen);
+  const back = (n: number) => new Chess(card(n).back[0].fen);
+  const checkMove = (n: number, san: string) => {
+    const game = front(n);
+    game.move(san, { strict: true });
+    expect(game.fen().split(" ").slice(0, 2), String(n)).toEqual(
+      back(n).fen().split(" ").slice(0, 2),
+    );
+  };
+  for (let n = 1; n <= 4; n++) {
+    expect(card(n).front[0].cutout).toBe(5);
+    expect(front(n).isCheck()).toBe(true);
+    if (n > 1) expect(back(n).isCheck()).toBe(false);
+  }
+  checkMove(2, "Kb1");
+  checkMove(3, "Kxa2");
+  checkMove(4, "Ra2");
+  expect(front(5).isCheckmate()).toBe(true);
+  expect(front(6).moves()).toEqual(["Kxg7"]);
+  expect(front(7).isStalemate()).toBe(true);
+  expect(front(8).isStalemate()).toBe(true);
+  expect(front(8, 1).isCheckmate()).toBe(true);
+  for (const n of [9, 10, 11, 12, 13, 17, 18, 21, 27, 40])
+    expect(back(n).isCheckmate(), String(n)).toBe(true);
+  expect(front(14).moves().filter(m => m.endsWith("#")).sort()).toEqual(["Rd8#", "Rf8#"]);
+  expect(front(17).fen()).toBe(back(13).fen());
+  expect(card(17).front[0].orientation).toBe("black");
+  checkMove(18, "Rf1#");
+  checkMove(21, "Nf2#");
+  checkMove(25, "Rc1+");
+  checkMove(26, "Rxc1");
+  checkMove(27, "Rxc1#");
+  for (const n of [25, 26]) expect(back(n).fen()).toBe(front(n + 1).fen());
+  for (const n of [26, 29, 34, 37, 44]) {
+    const moves = front(n).moves();
+    expect(moves, String(n)).toHaveLength(1);
+    checkMove(n, moves[0]);
+  }
+  expect(front(35).moves()).toEqual(["Rxc2"]);
+  expect(front(35, 1).isCheckmate()).toBe(true);
+  checkMove(40, "Bg5#");
+  expect(front(41).isCheckmate()).toBe(true);
+  expect(front(41, 1).moves()).toEqual(["Kh7"]);
+  checkMove(42, "Nxa2");
+  expect(card(43).visual?.type).toBe("matching");
+  expect(cards.slice(-4).map(c => c.front[0].orientation)).toEqual([
+    "white", "black", "black", "white",
+  ]);
+});
+
+it("plays the opening, pawn escort and second rook route before new transfers", async () => {
+  const { deckCards } = await import("../src/order");
+  const project = parse(JSON.parse(readFileSync("public/ChessClueMaster.json", "utf8")));
+  const tasks = (id: string, count: number) => {
+    const stack = deckCards(project, id);
+    expect(stack[count / 2 + 2].kind).toBe("creative");
+    const rows = stack.filter(c => !["rules", "creative"].includes(c.kind));
+    expect(rows.filter(c => c.kind === "diagram" && c.solutionVisual)).toEqual([]);
+    expect(rows).toHaveLength(count);
+    const seen = new Set<string>();
+    for (const [i, c] of rows.entries()) {
+      if (i >= count - 4) {
+        expect(c.front).toHaveLength(1);
+        expect(c.front[0].marks).toEqual([]);
+        expect(c.hints).toEqual([]);
+        expect(seen.has(c.front[0].fen.split(" ")[0]), c.id).toBe(false);
+      }
+      for (const b of c.front) seen.add(b.fen.split(" ")[0]);
+    }
+    return (n: number) => rows[n - 1];
+  };
+  const open = tasks("mini-08", 32);
+  const end = tasks("mini-09", 40);
+  const plan = tasks("mini-10", 40);
+  const play = (c: ReturnType<typeof open>, ...moves: string[]) => {
+    const g = new Chess(c.front[0].fen, { skipValidation: true });
+    for (const move of moves) g.move(move);
+    expect(g.fen().split(" ").slice(0, 2), c.id)
+      .toEqual(c.back[0].fen.split(" ").slice(0, 2));
+    return g;
+  };
+  play(open(14), "O-O");
+  expect(open(15).front.map(b => new Chess(b.fen).moves().includes("O-O"))).toEqual([true, false]);
+  for (const n of [17, 18, 19, 20, 21])
+    expect(open(n).back[0].fen.split(" ").slice(0, 2))
+      .toEqual(open(n + 1).front[0].fen.split(" ").slice(0, 2));
+  play(open(18), "Nc6");
+  play(open(19), "Bc4");
+  play(open(21), "g6");
+  const queen = play(open(22), "Qf3");
+  expect(queen.isAttacked("f3", "b")).toBe(false);
+  expect(play(open(24), "Qxf7#").isCheckmate()).toBe(true);
+  expect(new Chess(open(31).front[0].fen).moves()).not.toContain("O-O");
+  expect(play(open(32), "Bb5").attackers("c6", "w")).toContain("b5");
+  play(end(13), "Kd8");
+  const king = play(end(14), "Kf7");
+  king.move("Kd7");
+  expect(king.fen().split(" ")[0]).toBe(end(15).front[0].fen.split(" ")[0]);
+  expect(play(end(15), "e6+").attackers("e6", "w")).toContain("f7");
+  play(end(17), "a6", "Kd6");
+  expect(new Chess(end(5).front[0].fen).get("e6")).toMatchObject({ type: "p", color: "b" });
+  const knight = play(end(20), "c8=N+");
+  expect(knight.isCheck()).toBe(true);
+  expect(knight.isInsufficientMaterial()).toBe(true);
+  expect(end(20).explanation.de).toContain("remis");
+  expect(end(33).front.map(b => new Chess(b.fen).isStalemate())).toEqual([false, true]);
+  expect(play(end(39), "Rh8#").isCheckmate()).toBe(true);
+  expect(new Chess(end(40).front[0].fen).isStalemate()).toBe(true);
+  for (let i = 1; i <= 4; i++) expect(plan(i).front[0].cutout).toBe(5);
+  play(plan(1), "Ra4");
+  play(plan(2), "Bxa4");
+  expect(play(plan(3), "Re1").isAttacked("e1", "b")).toBe(false);
+  play(plan(6), "Qxe8");
+  expect(new Chess(plan(7).front[0].fen, { skipValidation: true }).attackers("e8", "b")).toContain("b5");
+  play(plan(34), "Nf3");
+  play(plan(35), "Nc6");
+  play(plan(39), "Nd5", "exd5");
+  const rook = play(plan(40), "Rh1");
+  expect(rook.isAttacked("a7", "b")).toBe(true);
+  expect(rook.isAttacked("h1", "b")).toBe(false);
 });

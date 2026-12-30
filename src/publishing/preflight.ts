@@ -148,13 +148,13 @@ export async function inspect(
   });
   const warnings = [
     "Verify marketplace, price, category paths, AI declarations and rights in KDP.",
-    "Compare final calculator template, barcode and margins. Check both PDFs in Previewer and order a physical proof. RGB cover conversion is unverified.",
+    "Compare final calculator template, barcode and margins. Check both PDFs in Previewer and order a physical proof. RGB print conversion is unverified.",
   ];
   if (b.metadata.isbnMode === "kdp-free" && !b.metadata.isbn)
     warnings.push("Assign free ISBN in KDP. No ISBN printed.");
   if (plan.pages.some((p) => p.kind === "notes"))
     warnings.push(
-      "Practice notes added to meet 24 pages. Review low-content classification.",
+      "Practice notes added to meet the selected ink type's minimum page count. Review low-content classification.",
     );
   const report = {
     revision: revision(b, p, review),

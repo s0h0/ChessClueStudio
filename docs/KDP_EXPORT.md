@@ -2,11 +2,25 @@
 
 Status · Implemented in Print Studio for local edition preparation. [Technical verification and limitations](reviews/kdp-publication.md). [Implementation prompt](prompts/IMPLEMENT_KDP_BOOK_EXPORT.md) · [Existing KDP product/cost model](KDP.md).
 
+## Pocket colour quiz · 2026-12-30
+
+New books default to **Q1, 5 × 8 inches (127 × 203.2 mm), premium colour on white paper**, with **turn-the-page** answer placement. Each question starts on an odd right-hand page; its solution occupies the following even page, the reverse of the same physical leaf. A deliberate blank after the three introduction pages puts the first question/solution on pages 5/6. Do not impose spreads or mirror the content manually. Normal duplex printing uses long-edge flipping.
+
+345 selected cards therefore occupy **690 question/solution pages and 704 total pages**: four front-matter pages, nine index pages (up to 40 entries each), and one final blank to make the count even. The last question/solution is 693/694. This is a smaller trim, not a 345-page book. Count, margins, spine and wrap are computed from the actual selection and profile, never from a hard-coded exercise claim. No source card is reordered or rewritten.
+
+Quiz trim and answer placement are separate controls. 5.5 × 8.5 and 6 × 9 remain available; old encrypted v1 settings without these optional fields retain 6 × 9 and facing question/answer pages. Black-and-white and A1 workbooks remain supported. Changing print choices invalidates previews and release review. Save settings explicitly as before.
+
+Colour retains the project's semantic annotation palette, board squares and piece style in both preview and exported PDF. Annotation outlines and badges retain their meaning without translucent fills. The PDF uses RGB, with no claimed ICC/CMYK/PDF-X conversion. Black ink retains the previous monochrome treatment. Smaller quiz pages use one writing line; two-board comparisons stack when side-by-side boards would fall below the existing minimum diagram size. Overflow and insufficient diagram space block export; text is never silently shrunk or dropped.
+
+KDP rules checked 2026-12-30: standard colour is 72–600 pages; premium colour is 24–828 for the supported quiz trims (24–590 for 8.5 × 11). Standard/black-white spines use 0.002252 inch per page, premium uses 0.002347. The 345-card book requires premium colour. Its 704-page premium spine is **41.9681152 mm**, and no-bleed interior pages are **360 × 576 pt**. Colour and compact formats do not inherit an old monochrome price estimate. Verify the final price in KDP.
+
+Only synthetic fixtures are used for technical verification. The owner's actual 345 cards still require local selection, content/layout review, Previewer and physical proof. Existing illustration/action capability limits below remain explicit. No Amazon submission or private-data publication is performed.
+
 ## Using Book Publishing
 
-1. Open Management & Admin → Print Studio → Book Publishing. Choose one language, plan, finish and bleed setting. Check multiple Lernziele to append supported exercises in source order within each goal. A mixed checkbox means only some are selected. Fine-tune individual exercises or select all supported exercises in source order. Unavailable cards show the reason. Remove any saved unsupported selections before previewing. The selection is independent of the card proof filter.
+1. Open Management & Admin → Print Studio → Book Publishing. Choose one language, plan, quiz trim/answer placement, interior ink, finish and bleed setting. Check multiple Lernziele to append supported exercises in source order within each goal. A mixed checkbox means only some are selected. Fine-tune individual exercises or select all supported exercises in source order. Unavailable cards show the reason. Remove any saved unsupported selections before previewing. The selection is independent of the card proof filter.
 2. Enter metadata and cover text. The title, subtitle, author and series are shared with the interior. Use one keyword or category path per line. Leave undecided fields pending for drafts. The listing uses plain text. The back reserves white space for KDP placement.
-3. Validate and preview. Check each physical page, including the answer key, the wrap and the reported dimensions. Incorrect IDs, unsupported content, visible answers and overflow require correction before download. Short drafts include ruled notes to reach 24 pages. The A1 register includes its first index on page 8. Complex answers get separate solution pages.
+3. Validate and preview. Check each physical page, including the answer key, the wrap and the reported dimensions. Incorrect IDs, unsupported content, visible answers and overflow require correction before download. Short drafts include ruled notes to reach the selected ink type’s minimum: 24 pages for black/premium colour, 72 for standard colour. The A1 register includes its first index on page 8. Complex answers get separate solution pages.
 4. Save settings explicitly to an encrypted `.book` file before closing, locking or replacing a project. Reopen with the passphrase and the matching source. Inspect changed IDs before rebinding. Remove or restore missing IDs deliberately. Review references expire on edits and must be entered again.
 5. The release candidate requires current Studio approvals, a valid selected sequence, completed required fields and independent review evidence. Record a reference only after review. Studio cannot authenticate a human sign-off. The ZIP is private plaintext. Follow the enclosed checklist and keep both PDFs local until ready for manual submission.
 
@@ -24,7 +38,7 @@ In **Metadata and cover**, use **Prefill empty fields** for existing settings. E
 
 Generate a complete paperback publication package locally from an explicitly selected Studio collection. Preserve existing card exports, v2 projects, stable exercise IDs, learning history, scoring and invitation URLs.
 
-V1 supports left-to-right paperbacks, German/English as separate editions, black ink on white paper, 6 × 9 and 8.5 × 11 inch presets, optional interior bleed and matte/glossy cover finish. The cover can be in colour. Other paper types, colour interiors, hardcover, Kindle/EPUB, accounts, payments and automatic Amazon submission are later profiles; reject unsupported combinations visibly.
+V1 supports left-to-right paperbacks, German/English as separate editions, black, standard-colour or premium-colour ink on white paper, 5 × 8 / 5.5 × 8.5 / 6 × 9 inch quiz trims and the 8.5 × 11 inch workbook preset, optional interior bleed and matte/glossy cover finish. The cover can be in colour. Other paper types, hardcover, Kindle/EPUB, accounts, payments and automatic Amazon submission are later profiles; reject unsupported combinations visibly.
 
 Current capabilities: `src/pdf.tsx` produces card proofs using shared SVG geometry; `scripts/kdp.ts` generates the cost comparison in `docs/KDP.md`. The independent `src/publishing/` model and compositor now produce local paperback packages. `Project.layout` remains a card profile capped at 200 mm width; the workbook uses its separate 215.9 mm-wide book profile.
 
@@ -74,7 +88,7 @@ The existing commercial plans are useful presets, not fixed output totals:
 | Q1 quiz book | 6 × 9 inches | Three front-matter pages, 48 question/solution spreads, one closing page | 100 |
 | A1 workbook | 8.5 × 11 inches | Eight front-matter/register pages, 84 exercise pages, 28 solution pages if readable | 120 |
 
-Q1 paired mode puts the question on an even left page and its solution on the facing odd right page: the first pair occupies physical pages 4/5. Explain the solution-covering method. A1 sectioned mode puts solutions after exercises; reflow complex solutions instead of forcing three onto every solution page. Never clip or shrink below the approved readable size to hit a target total.
+Legacy Q1 facing-page mode puts the question on an even left page and its solution on the facing odd right page: the first pair occupies physical pages 4/5. Explain the solution-covering method. A1 sectioned mode puts solutions after exercises; reflow complex solutions instead of forcing three onto every solution page. Never clip or shrink below the approved readable size to hit a target total.
 
 Selection/order must be explicit and deterministic. Calculate physical/displayed page numbers, chapter boundaries, intentional blanks and an exercise-to-solution index. Detect missing/duplicated IDs and references. Finalize to an allowed even page count before deriving the cover. Changes to content, order, assets or pagination invalidate dependent cover/preflight revisions.
 
@@ -180,3 +194,4 @@ Internal contracts: [Development/review](DEVELOPMENT_WORKFLOW.md), [output forma
 ## Documentation verification
 
 Documentation-only change against main `e4a7682`, 2026-12-29. Relative links and both numerical examples were checked; the existing cost assumptions remain unchanged. A proportional independent architecture review found no blockers; its margin-origin clarification was applied and independently rechecked. Manifest hash exclusions and the focused KDP maintenance command were also reviewed. No application tests, builds or runtime/content reviews were run for this planning change. The future module's four-role review remains required when implemented.
+

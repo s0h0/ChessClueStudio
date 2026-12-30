@@ -4,6 +4,24 @@
 
 - [x] Add multiple learning goals and show unsupported formats before preview. [Verification and review](docs/reviews/kdp-learning-goals.md).
 
+## Print Studio · handliches Farbquiz
+
+- [x] 5 × 8 Zoll, Premiumfarbe, Fragen rechts und Lösungen auf der Rückseite; bestehende Buchprojekte erhalten.
+- [x] Vier unabhängige Reviews abschließen und wesentliche Korrekturen nachprüfen.
+- [ ] CI und Veröffentlichung verifizieren; tatsächliche 345 Karten lokal prüfen, KDP-Vorschau und physischen Probedruck abnehmen. [Umfang und Nachweise](docs/reviews/pocket-color-quiz.md)
+
+
+## Decks 08 bis 10 · Lernen am Brett
+
+- [x] [112 Aufgaben und zwölf neue Teststellungen](docs/reviews/decks-08-10.md) überarbeiten, Studio und Druckmuster abgleichen. Schrift im Konzept prüfen.
+- [ ] Mit Kindern und Schachlehrkraft beobachten, ob der Seitenwechsel auf 08/18, die Begleitung auf 09/14 und der zweite Turmweg auf 10/40 ohne Vorsagen gelingen. Papierprobe und Screenreader-Test am Gerät einplanen.
+
+## Deck 07 · Schachmatt!
+
+- [x] [48 Aufgaben](docs/reviews/deck-07.md) mit drei gespielten Rettungen, Matt und Patt, einer Folge aus drei Karten und vier Testaufgaben überarbeiten. 16 Partierätsel getrennt zum Vertiefen anbieten.
+- [x] Den Einstieg und die Folgefragen in Deck 06 auf konkrete Figuren und Züge beziehen.
+- [ ] Mit Kindern und Schachlehrkraft beobachten, ob die Brettdrehung, der Seitenwechsel auf 26 und die gegnerische Antwort auf 48 ohne Vorsagen gelingen. Papierprobe mit beidseitigem Druck durchführen.
+
 ## Deck 06 · Kurze Kombinationen
 
 - [x] [48 Aufgaben](docs/reviews/deck-06.md) vom kleinen Brett bis zu zwei eigenen Zügen entwickeln und Druckmuster sowie Katalog aktualisieren.
@@ -565,3 +583,4 @@ Card dimensions, manufacturer, artwork rights, authoritative dataset, print colo
 
 - [x] Archive the requested product-family image and one-page rules PDF as [design examples](design/examples/card-packaging-2026-12-29/README.md).
 - [ ] Confirm final deck labels, card/box dimensions, actual-size legibility and supplier proof before adopting the packaging concept.
+

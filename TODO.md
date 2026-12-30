@@ -1,5 +1,12 @@
 # Implementation backlog
 
+## Print Studio · handliches Farbquiz
+
+- [x] 5 × 8 Zoll, Premiumfarbe, Fragen rechts und Lösungen auf der Rückseite; bestehende Buchprojekte erhalten.
+- [x] Vier unabhängige Reviews abschließen und wesentliche Korrekturen nachprüfen.
+- [ ] CI und Veröffentlichung verifizieren; tatsächliche 345 Karten lokal prüfen, KDP-Vorschau und physischen Probedruck abnehmen. [Umfang und Nachweise](docs/reviews/pocket-color-quiz.md)
+
+
 ## Decks 08 bis 10 · Lernen am Brett
 
 - [x] [112 Aufgaben und zwölf neue Teststellungen](docs/reviews/decks-08-10.md) überarbeiten, Studio und Druckmuster abgleichen. Schrift im Konzept prüfen.
@@ -572,3 +579,4 @@ Card dimensions, manufacturer, artwork rights, authoritative dataset, print colo
 
 - [x] Archive the requested product-family image and one-page rules PDF as [design examples](design/examples/card-packaging-2026-12-29/README.md).
 - [ ] Confirm final deck labels, card/box dimensions, actual-size legibility and supplier proof before adopting the packaging concept.
+

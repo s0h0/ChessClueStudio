@@ -1,7 +1,7 @@
 import { zipSync, strToU8 } from "fflate";
 import { sha256 } from "@noble/hashes/sha2.js";
 import { bytesToHex } from "@noble/hashes/utils.js";
-import { margins } from "./kdp";
+import { margins, inkLabels } from "./kdp";
 import { flat, fonts, pdf } from "./pdf";
 import type { Snapshot } from "./preflight";
 const json = (v: unknown) => JSON.stringify(v, null, 2);
@@ -55,7 +55,10 @@ export async function archive(
     trim: { width: plan.g.w, height: plan.g.h },
     interiorBleed: b.bleed ? 0.125 : 0,
     colour:
-      "Neutral grayscale values (RGB/gray), RGB wrap. No ICC, CMYK or PDF/X assurance.",
+      b.ink === "black"
+        ? "Neutral grayscale values (RGB/gray), RGB wrap. No ICC, CMYK or PDF/X assurance."
+        : "RGB color interior and wrap; project board colors and semantic palette preserved. No ICC, CMYK or PDF/X assurance.",
+    answerPlacement: b.plan === "A1" ? "sectioned" : (b.quizLayout ?? "facing"),
     assets: "Vector only. PNG previews are not print masters.",
   };
   const result = {
@@ -82,7 +85,12 @@ export async function archive(
           " blockers). Do not submit a draft.",
         "- [ ] Enter metadata from metadata.html manually. Verify ISBN, rights, territories, disclosures and pricing.",
         ...report.warnings.map((w) => "- [ ] " + w),
-        `- [ ] Paperback · ${b.language} · ${plan.g.w} × ${plan.g.h} in · black ink on white · ${b.bleed ? "bleed" : "no bleed"} · ${b.finish} · ${plan.g.pages} pages`,
+        `- [ ] Paperback · ${b.language} · ${plan.g.w} × ${plan.g.h} in · ${inkLabels[b.ink]} · ${b.bleed ? "bleed" : "no bleed"} · ${b.finish} · ${plan.g.pages} pages`,
+        ...(b.plan === "Q1" && b.quizLayout === "turn"
+          ? [
+              "- [ ] Confirm every question is on an odd right-hand page and its solution on the following even reverse page. Print duplex, flip on the long edge; no booklet imposition.",
+            ]
+          : []),
         "- [ ] Upload interior.pdf and cover-wrap.pdf only. Choose KDP barcode placement. PNGs are previews.",
         "- [ ] Approve physical proof separately before publication.",
       ].join("\n"),

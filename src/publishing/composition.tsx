@@ -4,7 +4,7 @@ import { displayedMarks, legend } from "../annotations";
 import { renderToStaticMarkup } from "react-dom/server";
 import type { ReactNode } from "react";
 import { Diagram } from "../board";
-import { roles, type Project, type Card } from "../model";
+import { roles, originalLook, type Project, type Card } from "../model";
 import type { BookPublication } from "./model";
 import type { Plan, Page } from "./paginate";
 import { margins, fitsSpine, type Geometry } from "./kdp";
@@ -13,6 +13,20 @@ export type Sheet = { svg: SVGSVGElement; width: number; height: number };
 const palette = Object.fromEntries(
   roles.map((r) => [r, "#202020"]),
 ) as Project["layout"]["palette"];
+// Text on white needs its own contrast rule; diagram colours stay authored.
+export function readableInk(color: string) {
+  const [r, g, b] = color
+    .slice(1)
+    .match(/../g)!
+    .map((part) => {
+      const value = parseInt(part, 16) / 255;
+      return value <= 0.04045
+        ? value / 12.92
+        : ((value + 0.055) / 1.055) ** 2.4;
+    });
+  const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  return 1.05 / (luminance + 0.05) >= 4.5 ? color : "#222222";
+}
 let context: CanvasRenderingContext2D;
 function measure(text: string, size: number, bold = false) {
   context ??= document.createElement("canvas").getContext("2d")!;
@@ -44,12 +58,13 @@ function sheet(
     "image/svg+xml",
   ).documentElement;
   if (!(svg instanceof SVGSVGElement)) throw Error("Invalid page graphics");
-  if (mono)
-    for (const el of svg.querySelectorAll("*")) {
-      if (el.hasAttribute("fill-opacity")) {
-        el.setAttribute("fill", "none");
-        el.removeAttribute("fill-opacity");
-      }
+  for (const el of svg.querySelectorAll("*")) {
+    // Outlines and badges retain the annotation meaning without PDF transparency.
+    if (el.hasAttribute("fill-opacity")) {
+      el.setAttribute("fill", "none");
+      el.removeAttribute("fill-opacity");
+    }
+    if (mono)
       for (const k of ["fill", "stroke"]) {
         const color = el.getAttribute(k);
         if (color && /^#[a-f0-9]{6}$/i.test(color)) {
@@ -67,7 +82,7 @@ function sheet(
           );
         }
       }
-    }
+  }
   if (svg.querySelector("[opacity],[stroke-opacity],image"))
     throw Error("Unsupported transparency or raster artwork");
   // Keep compact markup instead of pinning hundreds of board DOM trees.
@@ -125,8 +140,8 @@ function column(
     }
     y += 6;
   }
-  function rules() {
-    for (let row = y + 23; row < bottom; row += 26)
+  function rules(limit = Infinity) {
+    for (let row = y + 23, i = 0; row < bottom && i < limit; row += 26, i++)
       nodes.push(
         <path d={`M${x} ${row}h${w}`} stroke="#999999" strokeWidth=".7" />,
       );
@@ -244,10 +259,12 @@ export function interior(
     width = g.width * 72,
     height = g.height * 72,
     w = width - x - margin.right * 72 - 8,
-    bottom = height - y - 28;
+    bottom = height - margin.bottom * 72 - 28,
+    mono = b.ink === "black",
+    accent = mono ? "#222222" : readableInk(p.layout.brand);
   const col = column(nodes, x, y, w, bottom);
   if (kind === "title") {
-    identity(b, col, "#222222");
+    identity(b, col, accent);
     col.text(m.edition);
     col.text(m.imprint);
     if (m.isbnMode !== "pending" && isbnValid(m.isbn))
@@ -256,9 +273,13 @@ export function interior(
     col.text(de ? "So geht’s" : "How to practise", 21, true);
     col.text(
       b.plan === "Q1"
-        ? de
-          ? "Decke die rechte Seite ab."
-          : "Cover the right page."
+        ? b.quizLayout === "turn"
+          ? de
+            ? "Erst lösen, dann umblättern. Die Aufgabe steht rechts, ihre Lösung auf der Rückseite derselben Buchseite."
+            : "Solve first, then turn the page. Each question is on the right; its solution is on the reverse of the same leaf."
+          : de
+            ? "Decke die rechte Seite ab."
+            : "Cover the right page."
         : de
           ? "Die Lösungen findest du im zweiten Teil."
           : "Find the solutions in the second section.",
@@ -341,6 +362,11 @@ export function interior(
           (back ? refs[i].question : refs[i].solution),
         15,
         true,
+        back
+          ? mono
+            ? "#222222"
+            : readableInk(p.layout.palette.correct)
+          : accent,
       );
       const copy = (s: string) =>
         s.replace(
@@ -379,49 +405,118 @@ export function interior(
           block.text((de ? "Tipp · " : "Hint · ") + copy(h[lang]), 12);
       });
       if (boards.length) {
+        const gap = 10,
+          columns =
+            (w - gap * (boards.length - 1)) / boards.length >= 175
+              ? boards.length
+              : 1,
+          rows = Math.ceil(boards.length / columns),
+          labelRow = boards.some((board) => board.label) ? 18 : 0,
+          reserve = back ? 12 : b.plan === "Q1" ? 40 : 80;
         const size = Math.min(
-          (w - 10 * (boards.length - 1)) / boards.length,
+          (w - gap * (columns - 1)) / columns,
           back ? 320 : 275,
-          y + (j + 1) * slot - block.y - (back ? 12 : 80),
+          (y +
+            (j + 1) * slot -
+            block.y -
+            reserve -
+            gap * (rows - 1) -
+            rows * labelRow) /
+            rows,
         );
         if (size < 175) throw Error("Insufficient diagram space");
-        boards.forEach((board, k) =>
+        boards.forEach((board, k) => {
+          const left =
+              x +
+              (w - columns * size - (columns - 1) * gap) / 2 +
+              (k % columns) * (size + gap),
+            top = block.y + Math.floor(k / columns) * (size + gap + labelRow),
+            // Same authored action-caption condition as the card renderer.
+            caption =
+              back &&
+              de &&
+              board.label &&
+              c.front.length === 1 &&
+              boards.length === 2 &&
+              ["Ziehen", "Schlagen"].includes(board.rule)
+                ? board.label + " · " + board.rule
+                : board.label,
+            chosen =
+              back &&
+              board.label &&
+              board.marks.some((m) => m.role === "correct"),
+            coordinateMargin = board.coordinates ? (size * 0.65) / 8.65 : 0;
           nodes.push(
             <g
               aria-label={[
                 board.orientation,
                 board.fen.split(" ")[0],
+                ...(caption ? [caption] : []),
                 ...displayedMarks(board, back ? 4 : c.visible).map((m) =>
                   [m.role, m.from, m.to].join(" "),
                 ),
               ].join(" · ")}
             >
+              {caption && (
+                <text
+                  x={left + size / 2}
+                  y={top + size + 13}
+                  textAnchor="middle"
+                  fontFamily="StudioTitle"
+                  fontSize="12"
+                  fill={
+                    mono
+                      ? "#222222"
+                      : readableInk(
+                          p.layout.palette[
+                            board.label === "A" ? "focus" : "candidate"
+                          ],
+                        )
+                  }
+                >
+                  {caption}
+                </text>
+              )}
+              {chosen && (
+                <rect
+                  x={left + coordinateMargin - 2}
+                  y={top - 2}
+                  width={size - coordinateMargin + 4}
+                  height={size - coordinateMargin + 4}
+                  fill="none"
+                  stroke={mono ? "#222222" : p.layout.palette.correct}
+                  strokeWidth="1.8"
+                  rx="2"
+                  data-book-chosen={board.label}
+                />
+              )}
               <Diagram
                 board={board}
-                palette={palette}
-                style={{
-                  pieces: p.layout.boardStyle?.pieces ?? "solid",
-                  light: "#ffffff",
-                  dark: "#bbbbbb",
-                }}
+                palette={mono ? palette : p.layout.palette}
+                style={
+                  mono
+                    ? {
+                        pieces: p.layout.boardStyle?.pieces ?? "solid",
+                        light: "#ffffff",
+                        dark: "#bbbbbb",
+                      }
+                    : (p.layout.boardStyle ?? originalLook)
+                }
                 stage={back ? 4 : c.visible}
                 size={size}
-                x={
-                  x +
-                  (w - boards.length * size - (boards.length - 1) * 10) / 2 +
-                  k * (size + 10)
-                }
-                y={block.y}
+                x={left}
+                y={top}
               />
             </g>,
-          ),
-        );
-        block.advance(size);
+          );
+        });
+        block.advance(rows * (size + labelRow) + (rows - 1) * gap);
       }
       if (!back) {
         block.advance(6);
-        if (block.y > bottom - 56) throw Error("Insufficient writing space");
-        block.rules();
+        if (block.y > y + (j + 1) * slot - (b.plan === "Q1" ? 28 : 56))
+          throw Error("Insufficient writing space");
+        block.rules(b.plan === "Q1" ? 1 : Infinity);
       }
     });
   }
@@ -431,5 +526,5 @@ export function interior(
         {page.display}
       </text>,
     );
-  return sheet(width, height, nodes, true);
+  return sheet(width, height, nodes, mono);
 }

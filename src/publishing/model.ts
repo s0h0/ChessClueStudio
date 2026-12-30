@@ -47,9 +47,12 @@ export const publication = z.strictObject({
   selection: z.array(z.strictObject({ id: z.string().min(1), digest })),
   language: z.enum(["en", "de"]),
   plan: z.enum(["Q1", "A1"]),
+  // Optional fields keep saved v1 editions at their original geometry/order.
+  quizTrim: z.enum(["5x8", "5.5x8.5", "6x9"]).optional(),
+  quizLayout: z.enum(["turn", "facing"]).optional(),
   binding: z.literal("paperback"),
   direction: z.literal("ltr"),
-  ink: z.literal("black"),
+  ink: z.enum(["black", "standard-color", "premium-color"]),
   paper: z.literal("white"),
   bleed: z.boolean(),
   finish: z.enum(["matte", "glossy"]),
@@ -63,7 +66,13 @@ export type BookPublication = z.infer<typeof publication>;
 export type Metadata = BookPublication["metadata"];
 export function newBook(p: Project) {
   const language = p.languages[0] === "de" ? "de" : "en";
-  const metadata = defaults({ language, plan: "Q1" });
+  const metadata = defaults({
+    language,
+    plan: "Q1",
+    ink: "premium-color",
+    quizTrim: "5x8",
+    quizLayout: "turn",
+  });
   return publication.parse({
     version: 1,
     id: crypto.randomUUID(),
@@ -71,9 +80,11 @@ export function newBook(p: Project) {
     selection: [],
     language,
     plan: "Q1",
+    quizTrim: "5x8",
+    quizLayout: "turn",
     binding: "paperback",
     direction: "ltr",
-    ink: "black",
+    ink: "premium-color",
     paper: "white",
     bleed: false,
     finish: "matte",

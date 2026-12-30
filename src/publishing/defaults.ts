@@ -2,7 +2,8 @@ import designs from "../../design/kdp/cover-design.json" with { type: "json" };
 import costs from "../../docs/kdp.json" with { type: "json" };
 import type { BookPublication, Metadata } from "./model";
 
-type Edition = Pick<BookPublication, "plan" | "language">;
+type Edition = Pick<BookPublication, "plan" | "language"> &
+  Partial<Pick<BookPublication, "ink" | "quizTrim" | "quizLayout">>;
 type Key = keyof Metadata;
 
 // Unresolved facts stay out of artwork and listing data.
@@ -19,10 +20,17 @@ export const prompts: Partial<Record<Key, string>> = {
   categories: "Pending · choose in marketplace",
   readingAge: "Optional · verified age range",
   rights: "Pending · confirm publishing rights",
+  listPrice: "Pending · calculate for the final format, ink and page count",
   territories: "Pending · licensed territories",
 };
 
-export function defaults({ plan, language }: Edition): Metadata {
+export function defaults({
+  plan,
+  language,
+  ink = "black",
+  quizTrim,
+  quizLayout,
+}: Edition): Metadata {
   const de = language === "de",
     quiz = plan === "Q1";
   const offer = (
@@ -40,10 +48,14 @@ export function defaults({ plan, language }: Edition): Metadata {
       ? "Chess puzzles for families and youth groups"
       : "Chess exercises for schools and clubs");
   const backDescription =
-    design?.backDescription ??
-    (quiz
-      ? "Cover the right page. Try the puzzle on the left and write down your answer. Then uncover the solution and compare your ideas."
-      : "Choose an exercise from the index. Write down your answers and discuss how you reached them. Check your reasoning against the solutions in the second section.");
+    quiz && quizLayout === "turn"
+      ? de
+        ? "Löse zuerst die Aufgabe auf der rechten Seite. Blättere erst danach um: Die Lösung steht auf der Rückseite derselben Buchseite. Vergleiche deine Antwort und probiere die nächste Aufgabe."
+        : "Solve the puzzle on the right page first. Then turn the page: the solution is on the reverse of the same leaf. Compare your answer and try the next puzzle."
+      : (design?.backDescription ??
+        (quiz
+          ? "Cover the right page. Try the puzzle on the left and write down your answer. Then uncover the solution and compare your ideas."
+          : "Choose an exercise from the index. Write down your answers and discuss how you reached them. Check your reasoning against the solutions in the second section."));
   const learningOutcomes =
     design?.features.map(([, text]) => text).join(" ") ??
     "Explain your answer and decide what to try differently next time.";
@@ -78,7 +90,12 @@ export function defaults({ plan, language }: Edition): Metadata {
     territories: "",
     distribution: de ? "Amazon-Direktvertrieb" : "Direct sales on Amazon",
     currency: offer?.waehrung ?? "",
-    listPrice: offer ? (offer.preisCent / 100).toFixed(2) : "",
+    listPrice:
+      offer &&
+      ink === "black" &&
+      (plan === "A1" || !quizTrim || quizTrim === "6x9")
+        ? (offer.preisCent / 100).toFixed(2)
+        : "",
     priceBasis: de
       ? "KDP-Listenpreis vor Umsatzsteuer"
       : "KDP list price excluding VAT",
@@ -124,7 +141,7 @@ export function prefill(
   edition: Edition,
   fillEmpty = false,
 ) {
-  const template = defaults(edition);
+  const template = defaults({ ...book, ...edition });
   const metadata = { ...book.metadata };
   const automatic = new Set(book.automatic);
   for (const key of Object.keys(template) as Key[]) {

@@ -1,5 +1,10 @@
 # Release notes
 
+## Print Studio · handliches Farbquiz
+
+Neue Quizbücher starten mit 5 × 8 Zoll und Premiumfarbe. Jede Frage steht rechts; ihre Lösung erscheint nach dem Umblättern auf der Rückseite. 345 Karten ergeben 690 Frage- und Lösungsseiten sowie 704 Seiten einschließlich Einführung und Register. Vorschau, Innenteil und Umschlag nutzen dieselben Maße und Farben. Vorhandene Buchdateien behalten ihr bisheriges Layout. Schwarz-Weiß-Preisvorschläge werden nicht auf die Farbausgabe übertragen. [Prüfstand](docs/reviews/pocket-color-quiz.md); KDP-Vorschau und Papierprobe bleiben erforderlich.
+
+
 ## Decks 08 bis 10 · Züge ausprobieren
 
 In [Deck 08](public/Deck-08.pdf#page=13) spielt ihr den Angriff auf f7 und zwei Antworten von Schwarz. In [Deck 09](public/Deck-09.pdf#page=11) macht der König seinem Bauern Platz. In [Deck 10](public/Deck-10.pdf#page=5) scheitert der erste Turmplan. Findet einen besseren Weg.
@@ -447,3 +452,4 @@ Studio can import legacy Text cards as bilingual knowledge drafts. D0 identifies
 ## Card packaging and quick-rules examples · 2026-12-29
 
 Added the requested product-family image and single-sided German core-game rules card under [design examples](design/examples/card-packaging-2026-12-29/README.md), using the original ChessClue logo as the reference. These are archived visual examples; the shop, game rules implementation and learning data are unchanged. Manufacturing specifications and physical proof remain pending.
+

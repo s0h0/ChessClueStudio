@@ -170,3 +170,41 @@ test("release candidate requires current approvals and a separate review referen
   await expect(release).toHaveCount(0);
   await expect(ui.getByLabel(/Independent review reference/)).toHaveValue("");
 });
+
+test("KDP combines Lernziele and excludes unsupported formats", async ({
+  page,
+}) => {
+  const p = samples();
+  p.cards = ["Files", "Ranks", "Files", "Files"].map((objective, i) => ({
+    ...p.cards[0],
+    id: "Q" + i,
+    objective,
+    kind: i === 3 ? "creative" : p.cards[0].kind,
+    reverse: i === 3 ? "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgICAgMCAgIDAwMDBAYEBAQEBAgGBgUGCQgKCgkICQkKDA8MCgsOCwkJDRENDg8QEBEQCgwSExIQEw8QEBD/wAALCAABAAEBAREA/8QAFAABAAAAAAAAAAAAAAAAAAAACf/EABQQAQAAAAAAAAAAAAAAAAAAAAD/2gAIAQEAAD8AVN//2Q==" : undefined,
+  }));
+  await page.route("**/ChessClueMaster.json", (r) => r.fulfill({ json: p }));
+  await page.goto("/#studio");
+  await page.locator(".management:not([open]) summary").click();
+  await page.getByText("Print Studio").click();
+  await page.getByText("Book Publishing · KDP").click();
+  const ui = page.locator(".publication");
+  const files = ui.getByRole("checkbox", { name: /^Files / });
+  const ranks = ui.getByRole("checkbox", { name: /^Ranks / });
+  const order = ui.locator("ol li");
+  await expect(ui.getByLabel(/Q3 .*Unsupported/)).toBeDisabled();
+  await ui.getByRole("checkbox", { name: /^Q0 / }).check();
+  await expect(files).toHaveJSProperty("indeterminate", true);
+  await files.check();
+  await ranks.check();
+  await expect(order).toHaveText([/^Q0/, /^Q2/, /^Q1/]);
+  await files.uncheck();
+  await expect(order).toHaveText([/^Q1/]);
+  await ui.getByText("Select all in source order").click();
+  await expect(order).toHaveText([/^Q0/, /^Q1/, /^Q2/]);
+  await ui.getByText("Validate and preview").click();
+  await expect(ui.getByRole("img", { name: "Full cover wrap" })).toBeVisible();
+  await ui.getByText("Clear selection").click();
+  await expect(files).not.toBeChecked();
+  await expect(ranks).not.toBeChecked();
+  await expect(ui.getByText("Download draft ZIP")).toHaveCount(0);
+});

@@ -1,5 +1,9 @@
 # Implementation backlog
 
+## KDP selection
+
+- [x] Add multiple learning goals and show unsupported formats before preview. [Verification and review](docs/reviews/kdp-learning-goals.md).
+
 ## Deck 06 · Kurze Kombinationen
 
 - [x] [48 Aufgaben](docs/reviews/deck-06.md) vom kleinen Brett bis zu zwei eigenen Zügen entwickeln und Druckmuster sowie Katalog aktualisieren.

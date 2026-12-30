@@ -1327,6 +1327,7 @@ it("plays the opening, pawn escort and second rook route before new transfers", 
   expect(king.fen().split(" ")[0]).toBe(end(15).front[0].fen.split(" ")[0]);
   expect(play(end(15), "e6+").attackers("e6", "w")).toContain("f7");
   play(end(17), "a6", "Kd6");
+  expect(new Chess(end(5).front[0].fen).get("e6")).toMatchObject({ type: "p", color: "b" });
   const knight = play(end(20), "c8=N+");
   expect(knight.isCheck()).toBe(true);
   expect(knight.isInsufficientMaterial()).toBe(true);

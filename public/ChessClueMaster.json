@@ -34648,7 +34648,7 @@
       "options": [],
       "front": [
         {
-          "fen": "7k/4p3/8/1P2P3/8/8/8/K7 w - - 0 1",
+          "fen": "7k/8/4p3/1P2P3/8/8/8/K7 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
@@ -34671,19 +34671,12 @@
       ],
       "back": [
         {
-          "fen": "7k/4p3/8/1P2P3/8/8/8/K7 w - - 0 1",
+          "fen": "7k/8/4p3/1P2P3/8/8/8/K7 w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
           "rule": "Der freie Bauer",
           "marks": [
-            {
-              "stage": 0,
-              "role": "solution",
-              "shape": "arrow",
-              "from": "e5",
-              "to": "e6"
-            },
             {
               "stage": 0,
               "role": "correct",
@@ -34694,7 +34687,7 @@
               "stage": 0,
               "role": "focus",
               "shape": "square",
-              "from": "e7"
+              "from": "e6"
             }
           ]
         }
@@ -35556,7 +35549,7 @@
         "de": "Ja, der Bauer zieht nach [correct|e6]."
       },
       "explanation": {
-        "de": "Der weiße König schützt e6. Schwarz kann den Bauern nicht schlagen. Der Bauer greift jetzt den König auf d7 an."
+        "de": "Der weiße König schützt e6. Weiß schlägt schräg nach oben. Der Bauer greift jetzt den König auf d7 an."
       },
       "hints": [
         {
@@ -36550,7 +36543,7 @@
       },
       "hints": [
         {
-          "de": "Die Dame braucht Schutz. Auf welchem Feld neben dem schwarzen König kann der weiße König sie decken?"
+          "de": "Die Dame braucht Hilfe. Auf welchem Feld neben dem schwarzen König kann der weiße König sie schützen?"
         }
       ],
       "visible": 1,

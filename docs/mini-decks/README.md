@@ -211,7 +211,7 @@ Material · Brett und Figuren. Auf Übungsbildern geht es nur um das gezeigte Mo
 - Clues Rätselrunde
 - Abschluss
 
-[Clue und die zwei Glocken](../../public/Deck-06.pdf#page=5) beginnt mit zwei Türmen. Zeigt beide Ziele und lasst für jedes eine Glocke läuten. Auf 5 und 6 rettet ein einziger Bauer die Türme vor dem Springer. Nach 24 Aufgaben folgt die [Zaubergabel](../../public/Deck-06.pdf#page=17).
+[Ein Bauer, zwei Ziele](../../public/Deck-06.pdf#page=5) beginnt mit zwei Türmen. Zeigt die beiden Türme, die der weiße Bauer schlagen kann. Auf 5 greift ein Springer zwei Türme an. Auf 6 rettet ein einziger Bauer beide. Nach 24 Aufgaben folgt die [Zaubergabel](../../public/Deck-06.pdf#page=17).
 
 **Ich ziehe. Du ziehst. Was kann ich jetzt?**
 
@@ -223,27 +223,33 @@ Ich erkenne Mattbilder und löse Matt in einem oder zwei eigenen Zügen.
 
 [Druckmuster Deck 07](../../public/Deck-07.pdf)
 
-48 Aufgaben + 1 Fantasiekarte · 54 Karten · 131 Übungssterne
+48 Aufgaben + 1 Fantasiekarte · 51 Karten im Studio · 54 Karten mit den drei geplanten Beilagen · 131 Übungssterne
 
-Einstieg · Wie rettest du den König? Probier zuerst, mit ihm wegzuziehen.
+Einstieg · Fahr vom schwarzen Turm zum weißen König. Steht der König im Schach?
 
-Material · Brett und Figuren. Spiele die Züge aus Sicht der angegebenen Farbe.
+Material · Brett und Figuren. Beginnt auf einem Ausschnitt mit 5 × 5 Feldern.
 
 - Die drei Rettungsfragen
-- Mattbilder mit wenig Material
+- Matt oder Patt?
+- Wer hilft beim Matt?
 - Matt auf der letzten Reihe
-- Dame mit Rückendeckung
-- Springermatt
-- Lange Linien
+- Das Brett drehen
+- Matt mit dem Springer
 - Fantasiekarte · Mein Pokal
-- Erzwungener Rückschlag
-- Der letzte Block
-- Den König weglocken
+- Drei Türme auf c1
+- Den Weg versperren
+- Ein Zug mit Folgen
 - Zwei Figuren spielen zusammen
-- Spaß und Wissen
+- Clues Schlussrunde
 - Abschluss
 
-Formen · Erkläre, Schau, Fehlerjagd, Baue, Mach vor, Entscheide, Partner, Zug, Spur, Paar, Nachspielen, Quiz, Wissen
+[Clue und die drei Burgtore](../../public/Deck-07.pdf#page=5) beginnt mit einer Frage. Steht der König im Schach? Spielt erst jede Rettung für sich.
+
+**Kann ich weg? Kann ich den Angreifer schlagen? Kann ich den Weg versperren?**
+
+Nach 24 Aufgaben erfindet ihr euren Pokal. Spielt danach [25 bis 27](../../public/Deck-07.pdf#page=17) auf demselben Brett. Legt die Karten der Reihe nach auf. Schwarz beginnt, Weiß antwortet, Schwarz setzt matt. Im [Abschlusstest](../../public/Deck-07.pdf#page=27) zeigt ihr alle verlangten Züge. Für die ganze Aufgabe gibt es einen Treffer.
+
+[16 freiwillige Zusatzrätsel als Druckbogen](../../public/Deck-07-Extra.pdf) · [Eigenes Studio-Projekt der Zusatzrätsel](../../public/Deck-07-Extra.json) · [Lernweg und Lösungen](../reviews/deck-07.md)
 
 ### 08 · Die ersten Züge
 

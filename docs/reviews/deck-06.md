@@ -1,10 +1,10 @@
-# Deck 06 · Clue und die zwei Glocken
+# Deck 06 · Ein Bauer, zwei Ziele
 
 Ausgangspunkt ist [fbf78d3](https://github.com/s0h0/ChessClueStudio/tree/fbf78d3). Das [Druckmuster](../../public/Deck-06.pdf) enthält Regelkarte, „Wo ist die Krone?“, 48 Aufgaben und die freie Zaubergabel nach Aufgabe 24. Das ergibt 51 Karten. Die 44 Übungen und die Fantasiekarte ergeben zusammen bis zu 131 Übungssterne. Die vier letzten Karten zählen nur als Test. Die Aufgabennummern lassen beide Beilagen und die Fantasiekarte aus.
 
 ## Mit verdeckter Rückseite beginnen
 
-Die ersten Bilder sind Ausschnitte. Kinder dürfen auf die Felder zeigen, Figuren aufstellen oder Wege nachfahren. Die beiden Glocken stehen für die zwei Ziele eines Angriffs. Lasst sie beim Zeigen nacheinander klingeln.
+Die ersten Bilder sind Ausschnitte. Kinder dürfen auf die Felder zeigen, Figuren aufstellen oder Wege nachfahren. Zeigt auf beide Türme. Der Bauer greift beide zugleich an, darf aber pro Zug nur einen davon schlagen.
 
 | Aufgaben | Was die Kinder vorher sehen und dann selbst tun |
 |---|---|
@@ -35,6 +35,6 @@ Bei drei Treffern ist der Test bestanden. Haltet zusätzlich fest, bei welcher A
 ## Prüfstand
 
 - Die unabhängigen KI-Reviews für Schach und Didaktik, Architektur, Bedienbarkeit und QA meldeten keine hohen oder kritischen Befunde. Die Redaktion hat die zwei Schutzaufgaben auf 31–32 verbunden, den Bauern auf h2 ergänzt, die e-Linie vereinfacht, beide Schritte von 48 für das Alleinspiel formuliert und den Katalog abgeglichen.
-- Die gezielten Kartentests prüfen XML, Einstiege, Farben, Stellungen, die drei aufeinanderfolgenden Züge und alle ersten Schachgebote im neuen Test. Der Navigationstest gleicht die Themen mit dem Katalog ab. Der Chromium-Fall in e2e/card-admin.spec.ts führt vom Ausschnitt über die Glocken zum Abschlusstest.
+- Die gezielten Kartentests prüfen XML, Einstiege, Farben, Stellungen, die drei aufeinanderfolgenden Züge und alle ersten Schachgebote im neuen Test. Der Navigationstest gleicht die Themen mit dem Katalog ab. Der Chromium-Fall in e2e/card-admin.spec.ts führt vom Ausschnitt über die Springergabel zum Abschlusstest.
 - Im A4-Druckmuster wurden alle 48 Aufgaben samt Tipps, Lösungen und Erklärungen den gespiegelten Kartenplätzen zugeordnet. Die Bildkontrolle umfasste unter anderem 1, 5–6, 10, 13–14, 29, 31–32, 36–39, 42 und 48. Die statischen PDF-Prüfungen bestanden.
 - Die deterministische Didaktikprüfung bestand ohne Änderung ihrer Referenz. Sie bewertet den separaten öffentlichen Lernpool und kann die inhaltliche Durchsicht der Druckkarten nicht ersetzen. Andere Decks, Academy und Spielwertung bleiben unverändert. Die Erprobung mit Kindern, eine Prüfung durch eine Schachlehrkraft und ein beidseitiger Papierausdruck stehen aus.

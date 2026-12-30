@@ -22348,17 +22348,17 @@
         }
       ],
       "question": {
-        "de": "Für jedes Ziel läutet eine Glocke. Wie viele hört Clue beim Bauern?"
+        "de": "Welche beiden Figuren kann der weiße Bauer schlagen?"
       },
       "answer": {
-        "de": "Clue hört [correct|zwei Glocken]."
+        "de": "Der Bauer kann [correct|beide Türme] schlagen."
       },
       "explanation": {
-        "de": "Ein Bauer, zwei Ziele! Das ist eine Gabel. Beide Türme bleiben erst einmal stehen."
+        "de": "Er greift beide gleichzeitig an. Das ist eine Gabel. Pro Zug kann er nur einen Turm schlagen."
       },
       "hints": [
         {
-          "de": "Der weiße Bauer schlägt schräg nach oben. Was er schlagen kann, greift er an. Folge erst dem Pfeil."
+          "de": "Ein weißer Bauer schlägt ein Feld schräg nach links oder rechts oben. Folge dem blauen Pfeil."
         }
       ],
       "visible": 1,
@@ -22467,7 +22467,7 @@
       },
       "hints": [
         {
-          "de": "Der weiße Bauer geht gerade nach oben. Wo hat er die Türme schräg vor sich?"
+          "de": "Was der Bauer schlagen kann, greift er an. Er geht gerade vor. Wo hat er die Türme schräg vor sich?"
         }
       ],
       "visible": 1,
@@ -22708,7 +22708,7 @@
         }
       ],
       "question": {
-        "de": "Kling! Einen Turm hat Clue entdeckt. Zeig das zweite L."
+        "de": "Der Pfeil zeigt den Weg zu einem Turm. Zeig das zweite L."
       },
       "answer": {
         "de": "Es führt zum Turm [correct|rechts oben]."
@@ -23025,7 +23025,7 @@
         }
       ],
       "question": {
-        "de": "Eine Glocke gehört dem König! Gibt der Springer Schach?"
+        "de": "Gibt der weiße Springer dem schwarzen König Schach?"
       },
       "answer": {
         "de": "Ja, der Springer gibt [correct|Schach]."
@@ -24218,7 +24218,7 @@
         }
       ],
       "question": {
-        "de": "Die Glocke schlägt Alarm! Wen trifft der Turm zuerst?"
+        "de": "Wen greift der weiße Turm zuerst an?"
       },
       "answer": {
         "de": "Vorn steht [correct|der König]."
@@ -25716,13 +25716,13 @@
         }
       ],
       "question": {
-        "de": "Clue und die zwei Glocken! Wohin muss der Springer, um König und Turm anzugreifen?"
+        "de": "Wohin muss der Springer, um König und Turm gleichzeitig anzugreifen?"
       },
       "answer": {
         "de": "Er springt nach [correct|d6]."
       },
       "explanation": {
-        "de": "Kling, kling! Der Springer gibt Schach und greift den Turm an. Jetzt zieht Schwarz."
+        "de": "Der Springer gibt Schach und greift den Turm an. Jetzt zieht Schwarz."
       },
       "hints": [
         {
@@ -25904,7 +25904,7 @@
         }
       ],
       "question": {
-        "de": "Die zweite Glocke klingelt noch. Was kann der Springer jetzt schlagen?"
+        "de": "Der König ist ausgewichen. Was kann der Springer jetzt schlagen?"
       },
       "answer": {
         "de": "Er schlägt [correct|den Turm auf b7]."
@@ -26817,74 +26817,93 @@
     },
     {
       "id": "M07-mini-001",
-      "kind": "image",
+      "kind": "diagram",
       "module": "M07",
       "objective": "Die drei Rettungsfragen",
       "prerequisites": "",
-      "difficulty": 4,
-      "stage": "P4",
+      "difficulty": 1,
+      "stage": "P1",
       "editions": [
         {
           "deck": "mini-07",
-          "level": 4,
+          "level": 1,
           "points": 1,
           "order": 2,
           "practiceStars": 1
         }
       ],
       "question": {
-        "de": "Wer hilft wie bei Schach? Ordne zu."
+        "de": "Clue bewacht das Burgtor. Steht der weiße König im Schach?"
       },
       "answer": {
-        "de": "Zusammen gehören [correct|1C, 2A, 3B]."
+        "de": "Ja, der [correct|Turm] gibt Schach."
       },
       "explanation": {
-        "de": "Fliehen, schlagen oder den Weg sperren. Schach ohne Rettung heißt Matt."
+        "de": "Der Turm greift den König an. Weiß muss den König retten. Clue sucht drei Wege."
       },
       "hints": [
         {
-          "de": "Kann eine Figur bis zum König ziehen, gibt sie Schach."
+          "de": "Der Turm zieht gerade. Reicht sein Weg bis zum König, gibt er Schach. Fahr den Pfeil nach."
         }
       ],
       "visible": 1,
       "options": [],
-      "front": [],
-      "back": [],
-      "source": "ChessClue · M07 · Zuordnen",
+      "front": [
+        {
+          "fen": "8/8/8/4k3/r7/8/1P6/K7 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Die drei Rettungsfragen",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "arrow",
+              "from": "a4",
+              "to": "a1"
+            },
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "a1"
+            }
+          ],
+          "cutout": 5
+        }
+      ],
+      "back": [
+        {
+          "fen": "8/8/8/4k3/r7/8/1P6/K7 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Die drei Rettungsfragen",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "a4",
+              "to": "a1"
+            },
+            {
+              "stage": 0,
+              "role": "correct",
+              "shape": "square",
+              "from": "a4"
+            }
+          ],
+          "cutout": 5
+        }
+      ],
+      "source": "ChessClue · M07 · Zeige",
       "asOf": "",
       "move": "",
       "checks": [],
       "approved": false,
-      "mapped": true,
-      "visual": {
-        "type": "matching",
-        "mode": "rules",
-        "items": [
-          {
-            "piece": "K",
-            "caption": {
-              "de": "Selbst fliehen"
-            }
-          },
-          {
-            "piece": "N",
-            "caption": {
-              "de": "Im L\nschlagen"
-            }
-          },
-          {
-            "piece": "R",
-            "caption": {
-              "de": "Gerade den\nWeg sperren"
-            }
-          }
-        ],
-        "order": [
-          1,
-          2,
-          0
-        ]
-      }
+      "mapped": true
     },
     {
       "id": "M07-mini-002",
@@ -26892,29 +26911,303 @@
       "module": "M07",
       "objective": "Die drei Rettungsfragen",
       "prerequisites": "",
-      "difficulty": 4,
-      "stage": "P4",
+      "difficulty": 1,
+      "stage": "P2",
       "editions": [
         {
           "deck": "mini-07",
-          "level": 4,
+          "level": 1,
           "points": 1,
           "order": 3,
           "practiceStars": 3
         }
       ],
       "question": {
-        "de": "Schwarz kann nicht mehr ziehen. Woran erkennst du, dass der König matt ist?"
+        "de": "Clue sucht einen Ausweg. Auf welches gelbe Feld kann der König fliehen?"
       },
       "answer": {
-        "de": "Die Dame gibt [correct|Schach]."
+        "de": "Er geht [correct|nach rechts]."
       },
       "explanation": {
-        "de": "Die Dame greift den König an und sperrt alle Auswege. Der weiße König schützt sie. Ohne Zug und ohne Schach wäre es Patt."
+        "de": "Das Feld über dem König greift der Turm auch an. Rechts ist der König sicher."
       },
       "hints": [
         {
-          "de": "Die Dame zieht gerade und schräg. Reicht ihr Weg bis zum König? Ohne Schach wäre es hier Patt."
+          "de": "„Kann ich weg?“ Der König geht ein Feld. Der Turm darf ihn dort nicht angreifen."
+        }
+      ],
+      "visible": 1,
+      "options": [],
+      "front": [
+        {
+          "fen": "8/8/8/4k3/r7/8/1P6/K7 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Die drei Rettungsfragen",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "a1"
+            },
+            {
+              "stage": 0,
+              "role": "candidate",
+              "shape": "square",
+              "from": "a2"
+            },
+            {
+              "stage": 0,
+              "role": "candidate",
+              "shape": "square",
+              "from": "b1"
+            }
+          ],
+          "cutout": 5
+        }
+      ],
+      "back": [
+        {
+          "fen": "8/8/8/4k3/r7/8/1P6/1K6 b - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Die drei Rettungsfragen",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "a1",
+              "to": "b1"
+            },
+            {
+              "stage": 0,
+              "role": "correct",
+              "shape": "square",
+              "from": "b1"
+            }
+          ],
+          "cutout": 5
+        }
+      ],
+      "source": "ChessClue · M07 · Zeige",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
+      "id": "M07-mini-003",
+      "kind": "diagram",
+      "module": "M07",
+      "objective": "Die drei Rettungsfragen",
+      "prerequisites": "",
+      "difficulty": 1,
+      "stage": "P2",
+      "editions": [
+        {
+          "deck": "mini-07",
+          "level": 1,
+          "points": 1,
+          "order": 4,
+          "practiceStars": 2
+        }
+      ],
+      "question": {
+        "de": "Der Turm ist näher gekommen. Darf der König ihn schlagen?"
+      },
+      "answer": {
+        "de": "Ja, er [correct|schlägt den Turm]."
+      },
+      "explanation": {
+        "de": "Der schwarze König ist zu weit weg. Auch ein Schritt nach rechts wäre sicher."
+      },
+      "hints": [
+        {
+          "de": "„Kann ich den Angreifer schlagen?“ Der König darf nur auf ein sicheres Feld. Wer schützt den Turm?"
+        }
+      ],
+      "visible": 1,
+      "options": [],
+      "front": [
+        {
+          "fen": "8/8/8/4k3/8/8/rP6/K7 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Die drei Rettungsfragen",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "a1"
+            },
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "a2"
+            }
+          ],
+          "cutout": 5
+        }
+      ],
+      "back": [
+        {
+          "fen": "8/8/8/4k3/8/8/KP6/8 b - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Die drei Rettungsfragen",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "a1",
+              "to": "a2"
+            },
+            {
+              "stage": 0,
+              "role": "correct",
+              "shape": "square",
+              "from": "a2"
+            }
+          ],
+          "cutout": 5
+        }
+      ],
+      "source": "ChessClue · M07 · Zeige",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
+      "id": "M07-mini-004",
+      "kind": "diagram",
+      "module": "M07",
+      "objective": "Die drei Rettungsfragen",
+      "prerequisites": "",
+      "difficulty": 1,
+      "stage": "P2",
+      "editions": [
+        {
+          "deck": "mini-07",
+          "level": 1,
+          "points": 1,
+          "order": 5,
+          "practiceStars": 4
+        }
+      ],
+      "question": {
+        "de": "Der König bleibt stehen. Wie hilft der weiße Turm?"
+      },
+      "answer": {
+        "de": "Der Turm geht [correct|ein Feld nach links]."
+      },
+      "explanation": {
+        "de": "Der schwarze Turm kommt nur bis zum weißen Turm. Der König ist gerettet."
+      },
+      "hints": [
+        {
+          "de": "„Kann ich den Weg versperren?“ Stell den weißen Turm zwischen Angreifer und König."
+        }
+      ],
+      "visible": 1,
+      "options": [],
+      "front": [
+        {
+          "fen": "8/8/8/4k3/r7/8/1R6/K7 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Die drei Rettungsfragen",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "b2"
+            },
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "arrow",
+              "from": "a4",
+              "to": "a1"
+            }
+          ],
+          "cutout": 5
+        }
+      ],
+      "back": [
+        {
+          "fen": "8/8/8/4k3/r7/8/R7/K7 b - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Die drei Rettungsfragen",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "b2",
+              "to": "a2"
+            },
+            {
+              "stage": 0,
+              "role": "correct",
+              "shape": "square",
+              "from": "a2"
+            }
+          ],
+          "cutout": 5
+        }
+      ],
+      "source": "ChessClue · M07 · Zeige",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
+      "id": "M07-mini-005",
+      "kind": "diagram",
+      "module": "M07",
+      "objective": "Matt oder Patt?",
+      "prerequisites": "",
+      "difficulty": 1,
+      "stage": "P1",
+      "editions": [
+        {
+          "deck": "mini-07",
+          "level": 1,
+          "points": 1,
+          "order": 6,
+          "practiceStars": 5
+        }
+      ],
+      "question": {
+        "de": "Die Dame gibt Schach. Kann der schwarze König sie schlagen?"
+      },
+      "answer": {
+        "de": "Nein, die Dame ist [correct|geschützt]."
+      },
+      "explanation": {
+        "de": "Kein Ausweg, kein Schlag, kein Platz dazwischen. Schach ohne Rettung heißt Matt. Die Partie ist vorbei."
+      },
+      "hints": [
+        {
+          "de": "Die Dame zieht gerade und schräg. Der weiße König schützt alle Felder neben sich."
         }
       ],
       "visible": 1,
@@ -26925,7 +27218,7 @@
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
-          "rule": "Die drei Rettungsfragen",
+          "rule": "Matt oder Patt?",
           "marks": [
             {
               "stage": 0,
@@ -26942,7 +27235,7 @@
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
-          "rule": "Die drei Rettungsfragen",
+          "rule": "Matt oder Patt?",
           "marks": [
             {
               "stage": 0,
@@ -26975,34 +27268,34 @@
       "mapped": true
     },
     {
-      "id": "M07-mini-003",
+      "id": "M07-mini-006",
       "kind": "diagram",
       "module": "M07",
-      "objective": "Die drei Rettungsfragen",
+      "objective": "Matt oder Patt?",
       "prerequisites": "",
-      "difficulty": 4,
-      "stage": "P4",
+      "difficulty": 2,
+      "stage": "P2",
       "editions": [
         {
           "deck": "mini-07",
-          "level": 4,
+          "level": 2,
           "points": 1,
-          "order": 4,
-          "practiceStars": 2
+          "order": 7,
+          "practiceStars": 1
         }
       ],
       "question": {
-        "de": "Weiß ruft „Matt!“. Wie rettet sich der schwarze König mit einem Schritt?"
+        "de": "Clue ruft „Matt!“ Wie rettet sich der schwarze König doch noch?"
       },
       "answer": {
-        "de": "Der König [correct|schlägt die Dame]."
+        "de": "Er [correct|schlägt die Dame]."
       },
       "explanation": {
-        "de": "Der weiße König ist zu weit weg. Nach dem Schlag bleiben nur zwei Könige."
+        "de": "Der weiße König schützt sie nicht mehr. Die beiden Könige bleiben auf dem Brett."
       },
       "hints": [
         {
-          "de": "Die Dame steht auf g7. Lies unten den Buchstaben und links die Zahl. Wer schützt sie?"
+          "de": "Der weiße König steht diesmal ganz weit weg. Was hat sich für die Dame geändert?"
         }
       ],
       "visible": 1,
@@ -27013,7 +27306,7 @@
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
-          "rule": "Die drei Rettungsfragen",
+          "rule": "Matt oder Patt?",
           "marks": [
             {
               "stage": 0,
@@ -27030,7 +27323,7 @@
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
-          "rule": "Die drei Rettungsfragen",
+          "rule": "Matt oder Patt?",
           "marks": [
             {
               "stage": 0,
@@ -27062,34 +27355,233 @@
       "mapped": true
     },
     {
-      "id": "M07-mini-004",
+      "id": "M07-mini-007",
       "kind": "diagram",
       "module": "M07",
-      "objective": "Die drei Rettungsfragen",
+      "objective": "Matt oder Patt?",
       "prerequisites": "",
-      "difficulty": 4,
-      "stage": "P4",
+      "difficulty": 1,
+      "stage": "P1",
       "editions": [
         {
           "deck": "mini-07",
-          "level": 4,
+          "level": 1,
           "points": 1,
-          "order": 5,
+          "order": 8,
+          "practiceStars": 3
+        }
+      ],
+      "question": {
+        "de": "Schwarz kann nicht ziehen. Ist das Matt, wenn die Dame gar kein Schach gibt?"
+      },
+      "answer": {
+        "de": "Nein, das ist [correct|Patt]."
+      },
+      "explanation": {
+        "de": "Die Dame bewacht alle Auswege. Den König selbst greift sie nicht an. Beim Patt gewinnt niemand."
+      },
+      "hints": [
+        {
+          "de": "Ohne Schach und ohne erlaubten Zug heißt es Patt. Prüfe den Weg von der Dame zum König."
+        }
+      ],
+      "visible": 1,
+      "options": [],
+      "front": [
+        {
+          "fen": "7k/5Q2/5K2/8/8/8/8/8 b - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Matt oder Patt?",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "h8"
+            }
+          ]
+        }
+      ],
+      "back": [
+        {
+          "fen": "7k/5Q2/5K2/8/8/8/8/8 b - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Matt oder Patt?",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "f7",
+              "to": "g8"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "f7",
+              "to": "h7"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "f6",
+              "to": "g7"
+            },
+            {
+              "stage": 0,
+              "role": "correct",
+              "shape": "square",
+              "from": "h8"
+            }
+          ]
+        }
+      ],
+      "source": "ChessClue · M07 · Zeige",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
+      "id": "M07-mini-008",
+      "kind": "diagram",
+      "module": "M07",
+      "objective": "Matt oder Patt?",
+      "prerequisites": "",
+      "difficulty": 2,
+      "stage": "P2",
+      "editions": [
+        {
+          "deck": "mini-07",
+          "level": 2,
+          "points": 1,
+          "order": 9,
+          "practiceStars": 2
+        }
+      ],
+      "question": {
+        "de": "Auf welchem Brett ist Schwarz matt?"
+      },
+      "answer": {
+        "de": "Auf Brett [candidate|B] ist es matt."
+      },
+      "explanation": {
+        "de": "Nur auf B greift die Dame den König an. Auf A hat Schwarz auch keinen Zug, steht aber nicht im Schach. Das ist Patt."
+      },
+      "hints": [],
+      "visible": 0,
+      "options": [],
+      "front": [
+        {
+          "fen": "7k/5Q2/5K2/8/8/8/8/8 b - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Matt oder Patt?",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "h8"
+            }
+          ],
+          "label": "A"
+        },
+        {
+          "fen": "7k/6Q1/5K2/8/8/8/8/8 b - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Matt oder Patt?",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "h8"
+            }
+          ],
+          "label": "B"
+        }
+      ],
+      "back": [
+        {
+          "fen": "7k/5Q2/5K2/8/8/8/8/8 b - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Matt oder Patt?",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "h8"
+            }
+          ],
+          "label": "A"
+        },
+        {
+          "fen": "7k/6Q1/5K2/8/8/8/8/8 b - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Matt oder Patt?",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "correct",
+              "shape": "square",
+              "from": "h8"
+            }
+          ],
+          "label": "B"
+        }
+      ],
+      "source": "ChessClue · M07 · Vergleiche",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
+      "id": "M07-mini-009",
+      "kind": "diagram",
+      "module": "M07",
+      "objective": "Wer hilft beim Matt?",
+      "prerequisites": "",
+      "difficulty": 1,
+      "stage": "P2",
+      "editions": [
+        {
+          "deck": "mini-07",
+          "level": 1,
+          "points": 1,
+          "order": 10,
           "practiceStars": 4
         }
       ],
       "question": {
-        "de": "Wohin stellst du den weißen König, damit Schwarz matt ist, auf e5 oder f6?"
+        "de": "Wo muss der weiße König stehen, damit die Dame geschützt ist?"
       },
       "answer": {
         "de": "Er gehört auf [correct|f6]."
       },
       "explanation": {
-        "de": "Von f6 aus schützt er die Dame auf g7. Man sagt auch, er deckt sie. Von e5 aus ist er zu weit weg."
+        "de": "Der König schützt die Dame auf g7. Man sagt auch, er deckt sie. Von e5 aus ist er zu weit weg."
       },
       "hints": [
         {
-          "de": "Ein König schützt alle Nachbarfelder. Die Könige dürfen nie direkt nebeneinander stehen."
+          "de": "Wähle ein gelbes Feld. Lies unten den Buchstaben, links die Zahl. Könige dürfen nie direkt nebeneinander stehen."
         }
       ],
       "visible": 1,
@@ -27100,7 +27592,7 @@
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
-          "rule": "Die drei Rettungsfragen",
+          "rule": "Wer hilft beim Matt?",
           "marks": [
             {
               "stage": 0,
@@ -27123,7 +27615,7 @@
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
-          "rule": "Die drei Rettungsfragen",
+          "rule": "Wer hilft beim Matt?",
           "marks": [
             {
               "stage": 0,
@@ -27149,34 +27641,128 @@
       "mapped": true
     },
     {
-      "id": "M07-mini-005",
+      "id": "M07-mini-010",
       "kind": "diagram",
       "module": "M07",
-      "objective": "Mattbilder mit wenig Material",
+      "objective": "Wer hilft beim Matt?",
       "prerequisites": "",
-      "difficulty": 4,
-      "stage": "P4",
+      "difficulty": 2,
+      "stage": "P2",
       "editions": [
         {
           "deck": "mini-07",
-          "level": 4,
+          "level": 2,
           "points": 1,
-          "order": 6,
+          "order": 11,
           "practiceStars": 5
         }
       ],
       "question": {
-        "de": "Schwarz ist matt. Welcher Turm versperrt dem König den Weg nach unten?"
+        "de": "Wohin zieht die weiße Dame, um in einem Zug mattzusetzen?"
       },
       "answer": {
-        "de": "Dabei hilft der [correct|Turm auf b7]."
+        "de": "Die Dame zieht nach [correct|g7]."
       },
       "explanation": {
-        "de": "Der Turm auf a8 gibt Schach. Der Turm auf b7 sperrt die Fluchtfelder g7 und h7."
+        "de": "Der schwarze König darf die Dame nicht nehmen. Sie bewacht auch h7 und g8."
       },
       "hints": [
         {
-          "de": "Türme ziehen gerade. Welcher zielt auf die Felder direkt unter dem König?"
+          "de": "Suche neben dem schwarzen König ein Feld, das der weiße König schützt."
+        }
+      ],
+      "visible": 1,
+      "options": [],
+      "front": [
+        {
+          "fen": "7k/8/5K2/8/8/8/8/6Q1 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Wer hilft beim Matt?",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "g1"
+            }
+          ]
+        }
+      ],
+      "back": [
+        {
+          "fen": "7k/6Q1/5K2/8/8/8/8/8 b - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Wer hilft beim Matt?",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "g1"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "g1",
+              "to": "g7"
+            },
+            {
+              "stage": 0,
+              "role": "correct",
+              "shape": "square",
+              "from": "g7"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "f6",
+              "to": "g7"
+            }
+          ]
+        }
+      ],
+      "source": "ChessClue · M07 · Entscheide",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
+      "id": "M07-mini-011",
+      "kind": "diagram",
+      "module": "M07",
+      "objective": "Wer hilft beim Matt?",
+      "prerequisites": "",
+      "difficulty": 1,
+      "stage": "P2",
+      "editions": [
+        {
+          "deck": "mini-07",
+          "level": 1,
+          "points": 1,
+          "order": 12,
+          "practiceStars": 1
+        }
+      ],
+      "question": {
+        "de": "Welcher Turm sperrt die beiden Felder unter dem schwarzen König?"
+      },
+      "answer": {
+        "de": "Der [correct|Turm auf b7] hilft."
+      },
+      "explanation": {
+        "de": "Der Turm auf a8 gibt Schach. Der zweite Turm sperrt g7 und h7. Zusammen setzen sie matt."
+      },
+      "hints": [
+        {
+          "de": "Der eine gibt Schach. Fahr vom anderen gerade nach rechts."
         }
       ],
       "visible": 1,
@@ -27187,7 +27773,7 @@
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
-          "rule": "Mattbilder mit wenig Material",
+          "rule": "Wer hilft beim Matt?",
           "marks": [
             {
               "stage": 0,
@@ -27204,7 +27790,7 @@
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
-          "rule": "Mattbilder mit wenig Material",
+          "rule": "Wer hilft beim Matt?",
           "marks": [
             {
               "stage": 0,
@@ -27237,34 +27823,34 @@
       "mapped": true
     },
     {
-      "id": "M07-mini-006",
+      "id": "M07-mini-012",
       "kind": "diagram",
       "module": "M07",
-      "objective": "Mattbilder mit wenig Material",
+      "objective": "Wer hilft beim Matt?",
       "prerequisites": "",
-      "difficulty": 4,
-      "stage": "P4",
+      "difficulty": 2,
+      "stage": "P2",
       "editions": [
         {
           "deck": "mini-07",
-          "level": 4,
+          "level": 2,
           "points": 1,
-          "order": 7,
-          "practiceStars": 1
+          "order": 13,
+          "practiceStars": 3
         }
       ],
       "question": {
-        "de": "Der Turm gibt Schach. Wohin stellst du den weißen König, damit Schwarz matt ist?"
+        "de": "Stell den weißen König auf ein gelbes Feld. Wo hilft er dem Turm beim Matt?"
       },
       "answer": {
-        "de": "Stelle ihn auf [correct|f5]."
+        "de": "Auf [correct|f5] hilft der König."
       },
       "explanation": {
-        "de": "Von f5 aus sperrt der König g4, g5 und g6."
+        "de": "Er bewacht alle drei Auswege. Von f4 aus würde er g6 nicht erreichen."
       },
       "hints": [
         {
-          "de": "Die Felder über dem h bilden die h-Linie. Der Turm bewacht sie. Wer sperrt die drei Auswege daneben?"
+          "de": "Der Turm bewacht die h-Linie über dem h. Wer sperrt g4, g5 und g6? Könige halten Abstand."
         }
       ],
       "visible": 1,
@@ -27275,13 +27861,25 @@
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
-          "rule": "Mattbilder mit wenig Material",
+          "rule": "Wer hilft beim Matt?",
           "marks": [
             {
               "stage": 0,
               "role": "focus",
               "shape": "square",
               "from": "h5"
+            },
+            {
+              "stage": 0,
+              "role": "candidate",
+              "shape": "square",
+              "from": "f4"
+            },
+            {
+              "stage": 0,
+              "role": "candidate",
+              "shape": "square",
+              "from": "f5"
             }
           ]
         }
@@ -27292,7 +27890,7 @@
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
-          "rule": "Mattbilder mit wenig Material",
+          "rule": "Wer hilft beim Matt?",
           "marks": [
             {
               "stage": 0,
@@ -27329,86 +27927,100 @@
       "mapped": true
     },
     {
-      "id": "M07-mini-007",
+      "id": "M07-mini-013",
       "kind": "diagram",
       "module": "M07",
-      "objective": "Mattbilder mit wenig Material",
+      "objective": "Matt auf der letzten Reihe",
       "prerequisites": "",
-      "difficulty": 4,
-      "stage": "P4",
+      "difficulty": 2,
+      "stage": "P1",
       "editions": [
         {
           "deck": "mini-07",
-          "level": 4,
+          "level": 2,
           "points": 1,
-          "order": 8,
-          "practiceStars": 3
+          "order": 14,
+          "practiceStars": 2
         }
       ],
       "question": {
-        "de": "Weiß ist dran. Wo setzt die Dame den schwarzen König in einem Zug matt?"
+        "de": "Weiß zieht den Turm nach f8. Wer schützt ihn dort?"
       },
       "answer": {
-        "de": "Sie zieht nach [correct|g7]."
+        "de": "Der [correct|Springer auf e6] schützt ihn."
       },
       "explanation": {
-        "de": "Der weiße König auf f6 schützt die Dame. Sie versperrt dem schwarzen König die Felder h7 und g8."
+        "de": "Die eigenen Bauern sperren den König ein. Der Turm gibt auf der letzten Reihe Schach. Das ist ein Grundreihenmatt."
       },
       "hints": [
         {
-          "de": "Such ein Feld direkt neben dem schwarzen König. Der weiße König muss die Dame dort schützen."
+          "de": "Der Springer hüpft im L. Geh von e6 zwei Felder hoch und eins zur Seite."
         }
       ],
       "visible": 1,
       "options": [],
       "front": [
         {
-          "fen": "7k/8/5K2/8/8/8/8/6Q1 w - - 0 1",
+          "fen": "6k1/6pp/4N3/8/8/8/8/5R1K w - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
-          "rule": "Mattbilder mit wenig Material",
+          "rule": "Matt auf der letzten Reihe",
           "marks": [
             {
               "stage": 0,
               "role": "focus",
               "shape": "square",
-              "from": "g1"
+              "from": "f1"
+            },
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "arrow",
+              "from": "f1",
+              "to": "f8"
+            },
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "f8"
             }
           ]
         }
       ],
       "back": [
         {
-          "fen": "7k/6Q1/5K2/8/8/8/8/8 b - - 0 1",
+          "fen": "5Rk1/6pp/4N3/8/8/8/8/7K b - - 0 1",
           "kind": "teaching",
           "orientation": "white",
           "coordinates": true,
-          "rule": "Mattbilder mit wenig Material",
+          "rule": "Matt auf der letzten Reihe",
           "marks": [
-            {
-              "stage": 0,
-              "role": "focus",
-              "shape": "square",
-              "from": "g1"
-            },
             {
               "stage": 0,
               "role": "solution",
               "shape": "arrow",
-              "from": "g1",
-              "to": "g7"
+              "from": "f1",
+              "to": "f8"
             },
             {
               "stage": 0,
               "role": "correct",
               "shape": "square",
-              "from": "g7"
+              "from": "f8"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "bent",
+              "from": "e6",
+              "to": "f8"
             }
           ]
         }
       ],
-      "source": "ChessClue · M07 · Entscheide",
+      "source": "ChessClue · M07 · Zeige",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -27416,138 +28028,34 @@
       "mapped": true
     },
     {
-      "id": "M07-mini-008",
-      "kind": "diagram",
-      "module": "M07",
-      "objective": "Mattbilder mit wenig Material",
-      "prerequisites": "",
-      "difficulty": 4,
-      "stage": "P4",
-      "editions": [
-        {
-          "deck": "mini-07",
-          "level": 4,
-          "points": 1,
-          "order": 9,
-          "practiceStars": 2
-        }
-      ],
-      "question": {
-        "de": "Schwarz ist dran. Welches Bild zeigt Matt statt Patt?"
-      },
-      "answer": {
-        "de": "Matt siehst du auf Brett [candidate|B]."
-      },
-      "explanation": {
-        "de": "Auf A fehlt das Schach. Auf B greift die geschützte Dame den König an und sperrt alle Auswege."
-      },
-      "hints": [],
-      "visible": 0,
-      "options": [],
-      "front": [
-        {
-          "fen": "7k/5Q2/5K2/8/8/8/8/8 b - - 0 1",
-          "kind": "teaching",
-          "orientation": "white",
-          "coordinates": false,
-          "rule": "Mattbilder mit wenig Material",
-          "marks": [
-            {
-              "stage": 0,
-              "role": "focus",
-              "shape": "square",
-              "from": "h8"
-            }
-          ],
-          "label": "A"
-        },
-        {
-          "fen": "7k/6Q1/5K2/8/8/8/8/8 b - - 0 1",
-          "kind": "teaching",
-          "orientation": "white",
-          "coordinates": false,
-          "rule": "Mattbilder mit wenig Material",
-          "marks": [
-            {
-              "stage": 0,
-              "role": "focus",
-              "shape": "square",
-              "from": "h8"
-            }
-          ],
-          "label": "B"
-        }
-      ],
-      "back": [
-        {
-          "fen": "7k/5Q2/5K2/8/8/8/8/8 b - - 0 1",
-          "kind": "teaching",
-          "orientation": "white",
-          "coordinates": false,
-          "rule": "Mattbilder mit wenig Material",
-          "marks": [
-            {
-              "stage": 0,
-              "role": "focus",
-              "shape": "square",
-              "from": "h8"
-            }
-          ],
-          "label": "A"
-        },
-        {
-          "fen": "7k/6Q1/5K2/8/8/8/8/8 b - - 0 1",
-          "kind": "teaching",
-          "orientation": "white",
-          "coordinates": false,
-          "rule": "Mattbilder mit wenig Material",
-          "marks": [
-            {
-              "stage": 0,
-              "role": "correct",
-              "shape": "square",
-              "from": "h8"
-            }
-          ],
-          "label": "B"
-        }
-      ],
-      "source": "ChessClue · M07 · Vergleiche",
-      "asOf": "",
-      "move": "",
-      "checks": [],
-      "approved": false,
-      "mapped": true
-    },
-    {
-      "id": "M07-mini-009",
+      "id": "M07-mini-014",
       "kind": "diagram",
       "module": "M07",
       "objective": "Matt auf der letzten Reihe",
       "prerequisites": "",
-      "difficulty": 4,
-      "stage": "P4",
+      "difficulty": 3,
+      "stage": "P3",
       "editions": [
         {
           "deck": "mini-07",
-          "level": 4,
+          "level": 3,
           "points": 1,
-          "order": 10,
+          "order": 15,
           "practiceStars": 4
         }
       ],
       "question": {
-        "de": "Weiß zieht. Wo setzt der Turm von f1 auf der f-Linie matt?"
+        "de": "Weiß zieht. Wohin zieht der Turm auf f1 gerade nach oben zum Matt?"
       },
       "answer": {
-        "de": "Matt folgt mit [correct|Tf8#]."
+        "de": "Er zieht nach [correct|f8]."
       },
       "explanation": {
-        "de": "Der Springer e6 schützt den Turm auf f8. Die Bauern g7 und h7 stehen im Weg. Auch Td8# wäre matt, aber auf der d-Linie."
+        "de": "Der Springer auf e6 deckt ihn. Auch der andere Turm könnte mattsetzen. Findest du den Weg von d1 nach d8?"
       },
       "hints": [
         {
-          "de": "T heißt Turm, danach kommt das Ziel. # heißt matt. Der Springer hüpft zwei Felder hoch und eins zur Seite."
+          "de": "Such die Reihe ganz oben. Kommt der Springer seinem Turm dort zu Hilfe?"
         }
       ],
       "visible": 1,
@@ -27558,7 +28066,7 @@
           "kind": "playable",
           "orientation": "white",
           "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "rule": "Matt auf der letzten Reihe",
           "marks": [
             {
               "stage": 0,
@@ -27575,13 +28083,27 @@
           "kind": "playable",
           "orientation": "white",
           "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "rule": "Matt auf der letzten Reihe",
           "marks": [
             {
               "role": "correct",
               "shape": "square",
               "stage": 0,
               "from": "f8"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "f1",
+              "to": "f8"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "bent",
+              "from": "e6",
+              "to": "f8"
             }
           ]
         }
@@ -27594,34 +28116,34 @@
       "mapped": true
     },
     {
-      "id": "M07-mini-010",
+      "id": "M07-mini-015",
       "kind": "diagram",
       "module": "M07",
       "objective": "Matt auf der letzten Reihe",
       "prerequisites": "",
-      "difficulty": 4,
-      "stage": "P4",
+      "difficulty": 3,
+      "stage": "P3",
       "editions": [
         {
           "deck": "mini-07",
-          "level": 4,
+          "level": 3,
           "points": 1,
-          "order": 11,
+          "order": 16,
           "practiceStars": 5
         }
       ],
       "question": {
-        "de": "Weiß zieht. Welcher Schlag auf der letzten Reihe setzt matt?"
+        "de": "Weiß zieht. Was kann der Turm auf der letzten Reihe schlagen, um mattzusetzen?"
       },
       "answer": {
-        "de": "Matt folgt mit [correct|Txf8#]."
+        "de": "Er nimmt den [correct|Turm auf f8]."
       },
       "explanation": {
-        "de": "Der Turm sperrt die letzte Reihe, auf der der König begonnen hat. Das heißt Grundreihenmatt. Die eigenen Bauern stehen im Weg."
+        "de": "Die Bauern auf g7 und h7 sperren ihren König ein. Auf der achten Reihe gibt es kein Entkommen."
       },
       "hints": [
         {
-          "de": "Das x bedeutet „schlägt“. Die Felder nebeneinander hinter den Bauern bilden die letzte Reihe."
+          "de": "Die letzte Reihe liegt hier ganz oben hinter den schwarzen Bauern."
         }
       ],
       "visible": 1,
@@ -27632,7 +28154,7 @@
           "kind": "playable",
           "orientation": "white",
           "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "rule": "Matt auf der letzten Reihe",
           "marks": [
             {
               "stage": 0,
@@ -27649,13 +28171,20 @@
           "kind": "playable",
           "orientation": "white",
           "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "rule": "Matt auf der letzten Reihe",
           "marks": [
             {
               "role": "correct",
               "shape": "square",
               "stage": 0,
               "from": "f8"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "f4",
+              "to": "f8"
             }
           ]
         }
@@ -27668,19 +28197,19 @@
       "mapped": true
     },
     {
-      "id": "M07-mini-011",
+      "id": "M07-mini-016",
       "kind": "diagram",
       "module": "M07",
       "objective": "Matt auf der letzten Reihe",
       "prerequisites": "",
-      "difficulty": 4,
-      "stage": "P4",
+      "difficulty": 3,
+      "stage": "P3",
       "editions": [
         {
           "deck": "mini-07",
-          "level": 4,
+          "level": 3,
           "points": 1,
-          "order": 12,
+          "order": 17,
           "practiceStars": 1
         }
       ],
@@ -27688,17 +28217,13 @@
         "de": "Weiß zieht. Welcher Turm setzt matt und welcher sperrt die Flucht?"
       },
       "answer": {
-        "de": "Matt folgt mit [correct|Td8#]."
+        "de": "Der Turm von d6 zieht nach [correct|d8]."
       },
       "explanation": {
-        "de": "Ein Turm gibt auf d8 Schach, der andere nimmt dem König von c7 aus die Felder e7 und f7. Auf g7 und g8 stehen eigene Figuren des Königs."
+        "de": "Der Turm auf c7 bleibt stehen. Er bewacht e7 und f7. Auf g7 und g8 stehen schwarze Figuren."
       },
-      "hints": [
-        {
-          "de": "Welcher Turm bewacht schon e7 und f7? Lass ihn dort stehen."
-        }
-      ],
-      "visible": 1,
+      "hints": [],
+      "visible": 0,
       "options": [],
       "front": [
         {
@@ -27706,7 +28231,7 @@
           "kind": "playable",
           "orientation": "white",
           "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "rule": "Matt auf der letzten Reihe",
           "marks": []
         }
       ],
@@ -27716,13 +28241,27 @@
           "kind": "playable",
           "orientation": "white",
           "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "rule": "Matt auf der letzten Reihe",
           "marks": [
             {
               "role": "correct",
               "shape": "square",
               "stage": 0,
               "from": "d8"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "d6",
+              "to": "d8"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "c7",
+              "to": "f7"
             }
           ]
         }
@@ -27735,66 +28274,80 @@
       "mapped": true
     },
     {
-      "id": "M07-mini-012",
+      "id": "M07-mini-017",
       "kind": "diagram",
       "module": "M07",
-      "objective": "Matt auf der letzten Reihe",
+      "objective": "Das Brett drehen",
       "prerequisites": "",
-      "difficulty": 4,
-      "stage": "P4",
+      "difficulty": 1,
+      "stage": "P1",
       "editions": [
         {
           "deck": "mini-07",
-          "level": 4,
+          "level": 1,
           "points": 1,
-          "order": 13,
+          "order": 18,
           "practiceStars": 3
         }
       ],
       "question": {
-        "de": "Schwarz zieht. Zeige das Turmmatt auf der achten Reihe."
+        "de": "Clue dreht das Brett. Wo steht der schwarze König jetzt im Bild?"
       },
       "answer": {
-        "de": "Matt folgt mit [correct|Tb8#]."
+        "de": "Er steht [correct|unten links]."
       },
       "explanation": {
-        "de": "Der Turm auf b8 gibt Schach. Der zweite Turm sperrt die a-Linie. Der Springer auf e4 nimmt dem König die Felder c3 und c5."
+        "de": "Das Feld heißt immer noch g8. Die Zahlen laufen jetzt von unten nach oben von 8 bis 1."
       },
       "hints": [
         {
-          "de": "Du siehst das Brett von Schwarz aus. Such am Rand die 8. Wie springt der Springer von e4 im L?"
+          "de": "Schwarz sitzt jetzt unten. Suche die 8 und fahre von dort zum König."
         }
       ],
       "visible": 1,
       "options": [],
       "front": [
         {
-          "fen": "5rk1/5pp1/7p/3p4/1KpPn3/4PPP1/1P2N1P1/r4R1R b - - 0 24",
-          "kind": "playable",
+          "fen": "5Rk1/6pp/4N3/8/8/8/8/7K b - - 0 1",
+          "kind": "teaching",
           "orientation": "black",
           "coordinates": true,
-          "rule": "Identify pieces or squares only",
-          "marks": []
-        }
-      ],
-      "back": [
-        {
-          "fen": "1r4k1/5pp1/7p/3p4/1KpPn3/4PPP1/1P2N1P1/r4R1R w - - 1 25",
-          "kind": "playable",
-          "orientation": "black",
-          "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "rule": "Das Brett drehen",
           "marks": [
             {
-              "role": "correct",
-              "shape": "square",
               "stage": 0,
-              "from": "b8"
+              "role": "focus",
+              "shape": "square",
+              "from": "g8"
             }
           ]
         }
       ],
-      "source": "https://lichess.org/training/000pA",
+      "back": [
+        {
+          "fen": "5Rk1/6pp/4N3/8/8/8/8/7K b - - 0 1",
+          "kind": "teaching",
+          "orientation": "black",
+          "coordinates": true,
+          "rule": "Das Brett drehen",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "f8",
+              "to": "g8"
+            },
+            {
+              "stage": 0,
+              "role": "correct",
+              "shape": "square",
+              "from": "g8"
+            }
+          ]
+        }
+      ],
+      "source": "ChessClue · M07 · Zeige",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -27802,34 +28355,122 @@
       "mapped": true
     },
     {
-      "id": "M07-mini-013",
+      "id": "M07-mini-018",
       "kind": "diagram",
       "module": "M07",
-      "objective": "Dame mit Rückendeckung",
+      "objective": "Das Brett drehen",
       "prerequisites": "",
-      "difficulty": 4,
-      "stage": "P4",
+      "difficulty": 2,
+      "stage": "P2",
       "editions": [
         {
           "deck": "mini-07",
-          "level": 4,
+          "level": 2,
           "points": 1,
-          "order": 14,
+          "order": 19,
           "practiceStars": 2
+        }
+      ],
+      "question": {
+        "de": "Jetzt greift Schwarz an. Wo setzt der Turm in einem Zug matt?"
+      },
+      "answer": {
+        "de": "Der Turm zieht nach [correct|f1]."
+      },
+      "explanation": {
+        "de": "Der Springer schützt ihn. Die weißen Bauern versperren ihrem König die Flucht."
+      },
+      "hints": [
+        {
+          "de": "Schau über dem schwarzen Turm nach oben zur 1. Welches Feld deckt der Springer?"
+        }
+      ],
+      "visible": 1,
+      "options": [],
+      "front": [
+        {
+          "fen": "5r1k/8/8/8/8/4n3/6PP/6K1 b - - 0 1",
+          "kind": "teaching",
+          "orientation": "black",
+          "coordinates": true,
+          "rule": "Das Brett drehen",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "f8"
+            }
+          ]
+        }
+      ],
+      "back": [
+        {
+          "fen": "7k/8/8/8/8/4n3/6PP/5rK1 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "black",
+          "coordinates": true,
+          "rule": "Das Brett drehen",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "f8",
+              "to": "f1"
+            },
+            {
+              "stage": 0,
+              "role": "correct",
+              "shape": "square",
+              "from": "f1"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "bent",
+              "from": "e3",
+              "to": "f1"
+            }
+          ]
+        }
+      ],
+      "source": "ChessClue · M07 · Zeige",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
+      "id": "M07-mini-019",
+      "kind": "diagram",
+      "module": "M07",
+      "objective": "Das Brett drehen",
+      "prerequisites": "",
+      "difficulty": 3,
+      "stage": "P3",
+      "editions": [
+        {
+          "deck": "mini-07",
+          "level": 3,
+          "points": 1,
+          "order": 20,
+          "practiceStars": 4
         }
       ],
       "question": {
         "de": "Weiß zieht. Wo setzt die Dame mit Hilfe des Läufers matt?"
       },
       "answer": {
-        "de": "Matt folgt mit [correct|Dxg7#]."
+        "de": "Die Dame schlägt auf [correct|g7]."
       },
       "explanation": {
-        "de": "Der Läufer auf d4 deckt die Dame auf g7. Der König darf sie nicht schlagen und kann weder nach f8 noch nach h8 fliehen."
+        "de": "Der Läufer deckt die Dame. Der König darf sie nicht nehmen. Sie bewacht auch f8 und h8."
       },
       "hints": [
         {
-          "de": "D steht für Dame. Folge dem Läufer von d4 aus schräg. Sein Weg heißt Diagonale."
+          "de": "Der Läufer zieht schräg. Folge ihm von d4 aus nach rechts oben. Der schräge Weg heißt Diagonale."
         }
       ],
       "visible": 1,
@@ -27840,7 +28481,7 @@
           "kind": "playable",
           "orientation": "white",
           "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "rule": "Das Brett drehen",
           "marks": [
             {
               "stage": 0,
@@ -27857,13 +28498,27 @@
           "kind": "playable",
           "orientation": "white",
           "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "rule": "Das Brett drehen",
           "marks": [
             {
               "role": "correct",
               "shape": "square",
               "stage": 0,
               "from": "g7"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "g3",
+              "to": "g7"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "d4",
+              "to": "g7"
             }
           ]
         }
@@ -27876,97 +28531,30 @@
       "mapped": true
     },
     {
-      "id": "M07-mini-014",
+      "id": "M07-mini-020",
       "kind": "diagram",
       "module": "M07",
-      "objective": "Dame mit Rückendeckung",
+      "objective": "Das Brett drehen",
       "prerequisites": "",
-      "difficulty": 4,
-      "stage": "P4",
+      "difficulty": 3,
+      "stage": "P3",
       "editions": [
         {
           "deck": "mini-07",
-          "level": 4,
+          "level": 3,
           "points": 1,
-          "order": 15,
-          "practiceStars": 4
-        }
-      ],
-      "question": {
-        "de": "Schwarz zieht. Die Dame setzt matt. Finde den Schlag und ihren Beschützer."
-      },
-      "answer": {
-        "de": "Matt folgt mit [correct|Dxh2#]."
-      },
-      "explanation": {
-        "de": "Der Springer auf g4 deckt die Dame auf h2. Die eigenen Figuren auf f1, f2 und g2 versperren dem König den Weg."
-      },
-      "hints": [
-        {
-          "de": "Der Springer schützt ein Feld im L. Geh zwei Felder gerade und eins zur Seite."
-        }
-      ],
-      "visible": 1,
-      "options": [],
-      "front": [
-        {
-          "fen": "2kr1b1r/p1p2pp1/2pqN3/7p/6n1/2NPB3/PPP2PPP/R2Q1RK1 b - - 0 13",
-          "kind": "playable",
-          "orientation": "black",
-          "coordinates": true,
-          "rule": "Identify pieces or squares only",
-          "marks": []
-        }
-      ],
-      "back": [
-        {
-          "fen": "2kr1b1r/p1p2pp1/2p1N3/7p/6n1/2NPB3/PPP2PPq/R2Q1RK1 w - - 0 14",
-          "kind": "playable",
-          "orientation": "black",
-          "coordinates": true,
-          "rule": "Identify pieces or squares only",
-          "marks": [
-            {
-              "role": "correct",
-              "shape": "square",
-              "stage": 0,
-              "from": "h2"
-            }
-          ]
-        }
-      ],
-      "source": "https://lichess.org/training/000rZ",
-      "asOf": "",
-      "move": "",
-      "checks": [],
-      "approved": false,
-      "mapped": true
-    },
-    {
-      "id": "M07-mini-015",
-      "kind": "diagram",
-      "module": "M07",
-      "objective": "Dame mit Rückendeckung",
-      "prerequisites": "",
-      "difficulty": 4,
-      "stage": "P4",
-      "editions": [
-        {
-          "deck": "mini-07",
-          "level": 4,
-          "points": 1,
-          "order": 16,
+          "order": 21,
           "practiceStars": 5
         }
       ],
       "question": {
-        "de": "Weiß zieht. Zeige das Matt auf einem Feld, das der Springer schützt."
+        "de": "Weiß zieht. Finde das Damenmatt. Wer hilft diesmal der Dame?"
       },
       "answer": {
-        "de": "Matt folgt mit [correct|Dxg7#]."
+        "de": "Die Dame schlägt auf [correct|g7]."
       },
       "explanation": {
-        "de": "Der Springer auf h5 deckt die Dame auf g7. Die Dame nimmt dem König das Feld h8, die übrigen Nachbarfelder sind durch eigene Figuren besetzt."
+        "de": "Diesmal schützt der Springer auf h5 die Dame. Der König kann ihr auch nicht nach h8 entkommen."
       },
       "hints": [],
       "visible": 0,
@@ -27977,7 +28565,7 @@
           "kind": "playable",
           "orientation": "white",
           "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "rule": "Das Brett drehen",
           "marks": [
             {
               "stage": 0,
@@ -27994,13 +28582,27 @@
           "kind": "playable",
           "orientation": "white",
           "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "rule": "Das Brett drehen",
           "marks": [
             {
               "role": "correct",
               "shape": "square",
               "stage": 0,
               "from": "g7"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "g3",
+              "to": "g7"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "bent",
+              "from": "h5",
+              "to": "g7"
             }
           ]
         }
@@ -28013,62 +28615,100 @@
       "mapped": true
     },
     {
-      "id": "M07-mini-016",
+      "id": "M07-mini-021",
       "kind": "diagram",
       "module": "M07",
-      "objective": "Dame mit Rückendeckung",
+      "objective": "Matt mit dem Springer",
       "prerequisites": "",
-      "difficulty": 4,
-      "stage": "P4",
+      "difficulty": 2,
+      "stage": "P1",
       "editions": [
         {
           "deck": "mini-07",
-          "level": 4,
+          "level": 2,
           "points": 1,
-          "order": 17,
+          "order": 22,
           "practiceStars": 1
         }
       ],
       "question": {
-        "de": "Schwarz zieht. Setze mit der Dame matt, ohne zu schlagen."
+        "de": "Der Springer zieht nach f2 und gibt Schach. Kann Weiß den Weg versperren?"
       },
       "answer": {
-        "de": "Matt folgt mit [correct|Dg2#]."
+        "de": "Nein, der Springer [correct|springt darüber]."
       },
       "explanation": {
-        "de": "Der Springer auf e3 schützt die Dame auf g2. Die Dame kontrolliert h1 und h2, sodass der König auch dort keinen Ausweg hat."
+        "de": "Die eigenen Figuren sperren den König ein. Niemand kann den Springer schlagen. Das ist ein ersticktes Matt."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Der Springer hüpft über andere Figuren. Fahr seinen Sprung nach."
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
-          "fen": "r4rk1/pp3ppp/8/2bqp2Q/3N4/P2Bn2P/1PPN1P2/R1B2RK1 b - - 0 15",
-          "kind": "playable",
+          "fen": "6k1/8/8/8/8/7n/6PP/6RK b - - 0 1",
+          "kind": "teaching",
           "orientation": "black",
           "coordinates": true,
-          "rule": "Identify pieces or squares only",
-          "marks": []
-        }
-      ],
-      "back": [
-        {
-          "fen": "r4rk1/pp3ppp/8/2b1p2Q/3N4/P2Bn2P/1PPN1Pq1/R1B2RK1 w - - 1 16",
-          "kind": "playable",
-          "orientation": "black",
-          "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "rule": "Matt mit dem Springer",
           "marks": [
             {
-              "role": "correct",
-              "shape": "square",
               "stage": 0,
-              "from": "g2"
+              "role": "focus",
+              "shape": "square",
+              "from": "h3"
+            },
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "bent",
+              "from": "h3",
+              "to": "f2"
+            },
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "f2"
             }
           ]
         }
       ],
-      "source": "https://lichess.org/training/0000H",
+      "back": [
+        {
+          "fen": "6k1/8/8/8/8/8/5nPP/6RK w - - 0 1",
+          "kind": "teaching",
+          "orientation": "black",
+          "coordinates": true,
+          "rule": "Matt mit dem Springer",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "bent",
+              "from": "h3",
+              "to": "f2"
+            },
+            {
+              "stage": 0,
+              "role": "correct",
+              "shape": "square",
+              "from": "f2"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "bent",
+              "from": "f2",
+              "to": "h1"
+            }
+          ]
+        }
+      ],
+      "source": "ChessClue · M07 · Zeige",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -28076,34 +28716,34 @@
       "mapped": true
     },
     {
-      "id": "M07-mini-017",
+      "id": "M07-mini-022",
       "kind": "diagram",
       "module": "M07",
-      "objective": "Springermatt",
+      "objective": "Matt mit dem Springer",
       "prerequisites": "",
-      "difficulty": 4,
-      "stage": "P4",
+      "difficulty": 3,
+      "stage": "P3",
       "editions": [
         {
           "deck": "mini-07",
-          "level": 4,
+          "level": 3,
           "points": 1,
-          "order": 18,
+          "order": 23,
           "practiceStars": 3
         }
       ],
       "question": {
-        "de": "Schwarz zieht. Wo kann der Springer den eingesperrten König mattsetzen?"
+        "de": "Schwarz zieht. Findest du das Springermatt auch auf diesem Brett?"
       },
       "answer": {
-        "de": "Matt folgt mit [correct|Sf2#]."
+        "de": "Er springt nach [correct|f2]."
       },
       "explanation": {
-        "de": "Der Springer gibt auf f2 Schach. Turm und Bauern sperren ihren eigenen König auf h1 ein. Das ist ein ersticktes Matt."
+        "de": "Der Springer gibt Schach. Der weiße Turm und zwei Bauern stehen ihrem König im Weg."
       },
       "hints": [
         {
-          "de": "Suche ein L zum König. S steht für Springer. Eigene Steine versperren dem König den Weg."
+          "de": "Suche das L vom Springer zu einem Feld, von dem aus er den König angreift."
         }
       ],
       "visible": 1,
@@ -28114,7 +28754,7 @@
           "kind": "playable",
           "orientation": "black",
           "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "rule": "Matt mit dem Springer",
           "marks": [
             {
               "stage": 0,
@@ -28131,13 +28771,27 @@
           "kind": "playable",
           "orientation": "black",
           "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "rule": "Matt mit dem Springer",
           "marks": [
             {
               "role": "correct",
               "shape": "square",
               "stage": 0,
               "from": "f2"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "bent",
+              "from": "h3",
+              "to": "f2"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "bent",
+              "from": "f2",
+              "to": "h1"
             }
           ]
         }
@@ -28150,97 +28804,30 @@
       "mapped": true
     },
     {
-      "id": "M07-mini-018",
+      "id": "M07-mini-023",
       "kind": "diagram",
       "module": "M07",
-      "objective": "Springermatt",
+      "objective": "Matt mit dem Springer",
       "prerequisites": "",
-      "difficulty": 4,
-      "stage": "P4",
+      "difficulty": 3,
+      "stage": "P3",
       "editions": [
         {
           "deck": "mini-07",
-          "level": 4,
+          "level": 3,
           "points": 1,
-          "order": 19,
+          "order": 24,
           "practiceStars": 2
         }
       ],
       "question": {
-        "de": "Schwarz zieht. Was kann der Springer schlagen, um Weiß mattzusetzen?"
+        "de": "Weiß zieht. Zeig das Springermatt und ein weiteres Feld, das der Springer dem König nimmt."
       },
       "answer": {
-        "de": "Matt folgt mit [correct|Sxg3#]."
+        "de": "Der Springer hüpft nach [correct|h6]."
       },
       "explanation": {
-        "de": "Der Läufer auf d4 kontrolliert g1 und der Turm auf e2 deckt g2 und h2. Dem König bleibt kein Ausweg aus dem Springerschach."
-      },
-      "hints": [
-        {
-          "de": "Welche Auswege versperren Läufer und Turm? Suche einen Springer, der mit einem Schlag Schach gibt."
-        }
-      ],
-      "visible": 1,
-      "options": [],
-      "front": [
-        {
-          "fen": "7k/p4R1p/3p3B/2pN1n2/2PbB1b1/3P2P1/P3r3/5R1K b - - 0 28",
-          "kind": "playable",
-          "orientation": "black",
-          "coordinates": true,
-          "rule": "Identify pieces or squares only",
-          "marks": []
-        }
-      ],
-      "back": [
-        {
-          "fen": "7k/p4R1p/3p3B/2pN4/2PbB1b1/3P2n1/P3r3/5R1K w - - 0 29",
-          "kind": "playable",
-          "orientation": "black",
-          "coordinates": true,
-          "rule": "Identify pieces or squares only",
-          "marks": [
-            {
-              "role": "correct",
-              "shape": "square",
-              "stage": 0,
-              "from": "g3"
-            }
-          ]
-        }
-      ],
-      "source": "https://lichess.org/training/002Q2",
-      "asOf": "",
-      "move": "",
-      "checks": [],
-      "approved": false,
-      "mapped": true
-    },
-    {
-      "id": "M07-mini-019",
-      "kind": "diagram",
-      "module": "M07",
-      "objective": "Springermatt",
-      "prerequisites": "",
-      "difficulty": 4,
-      "stage": "P4",
-      "editions": [
-        {
-          "deck": "mini-07",
-          "level": 4,
-          "points": 1,
-          "order": 20,
-          "practiceStars": 4
-        }
-      ],
-      "question": {
-        "de": "Weiß zieht. Zeige das Springermatt und ein weiteres Feld, das der Springer dem König nimmt."
-      },
-      "answer": {
-        "de": "Matt folgt mit [correct|Sh6#]."
-      },
-      "explanation": {
-        "de": "Der Springer gibt von h6 aus Schach und kontrolliert f7. Der Läufer auf e5 nimmt dem König g7 und h8."
+        "de": "Er gibt Schach und bewacht auch f7. Der Läufer auf e5 sperrt g7 und h8."
       },
       "hints": [],
       "visible": 0,
@@ -28251,7 +28838,7 @@
           "kind": "playable",
           "orientation": "white",
           "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "rule": "Matt mit dem Springer",
           "marks": []
         }
       ],
@@ -28261,13 +28848,27 @@
           "kind": "playable",
           "orientation": "white",
           "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "rule": "Matt mit dem Springer",
           "marks": [
             {
               "role": "correct",
               "shape": "square",
               "stage": 0,
               "from": "h6"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "bent",
+              "from": "g4",
+              "to": "h6"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "bent",
+              "from": "h6",
+              "to": "f7"
             }
           ]
         }
@@ -28280,97 +28881,34 @@
       "mapped": true
     },
     {
-      "id": "M07-mini-020",
+      "id": "M07-mini-024",
       "kind": "diagram",
       "module": "M07",
-      "objective": "Springermatt",
+      "objective": "Matt mit dem Springer",
       "prerequisites": "",
-      "difficulty": 4,
-      "stage": "P4",
+      "difficulty": 3,
+      "stage": "P3",
       "editions": [
         {
           "deck": "mini-07",
-          "level": 4,
+          "level": 3,
           "points": 1,
-          "order": 21,
-          "practiceStars": 5
+          "order": 25,
+          "practiceStars": 4
         }
       ],
       "question": {
-        "de": "Schwarz zieht. Setz mit dem Springer matt. Zeig dann, warum der König nicht fliehen kann."
+        "de": "Schwarz zieht. Wo setzt der Turm matt?"
       },
       "answer": {
-        "de": "Matt folgt mit [correct|Sc2#]."
+        "de": "Der Turm zieht nach [correct|h1]."
       },
       "explanation": {
-        "de": "Der Springer gibt auf c2 Schach. Der Turm auf d8 sperrt die d-Linie und der gegnerische König auf g4 kontrolliert f3 und f4."
-      },
-      "hints": [],
-      "visible": 0,
-      "options": [],
-      "front": [
-        {
-          "fen": "3r4/R7/2p5/p1P2p2/1p4k1/nP2K3/P3NP2/8 b - - 4 41",
-          "kind": "playable",
-          "orientation": "black",
-          "coordinates": true,
-          "rule": "Identify pieces or squares only",
-          "marks": []
-        }
-      ],
-      "back": [
-        {
-          "fen": "3r4/R7/2p5/p1P2p2/1p4k1/1P2K3/P1n1NP2/8 w - - 5 42",
-          "kind": "playable",
-          "orientation": "black",
-          "coordinates": true,
-          "rule": "Identify pieces or squares only",
-          "marks": [
-            {
-              "role": "correct",
-              "shape": "square",
-              "stage": 0,
-              "from": "c2"
-            }
-          ]
-        }
-      ],
-      "source": "https://lichess.org/training/004JD",
-      "asOf": "",
-      "move": "",
-      "checks": [],
-      "approved": false,
-      "mapped": true
-    },
-    {
-      "id": "M07-mini-021",
-      "kind": "diagram",
-      "module": "M07",
-      "objective": "Lange Linien",
-      "prerequisites": "",
-      "difficulty": 4,
-      "stage": "P4",
-      "editions": [
-        {
-          "deck": "mini-07",
-          "level": 4,
-          "points": 1,
-          "order": 22,
-          "practiceStars": 1
-        }
-      ],
-      "question": {
-        "de": "Schwarz zieht. Folge dem Turm bis zum Matt."
-      },
-      "answer": {
-        "de": "Matt folgt mit [correct|Th1#]."
-      },
-      "explanation": {
-        "de": "Der Turm auf h1 gibt auf der h-Linie Schach. Die Bauern auf f5 und h6 kontrollieren g4 und g5. Auf g3 steht ein eigener Bauer des Königs."
+        "de": "Der Turm gibt auf der h-Linie Schach. Die Bauern sperren g4 und g5. Auf g3 steht ein weißer Bauer."
       },
       "hints": [
         {
-          "de": "Fahr die Reihe bis zum Rand entlang. Schwarze Bauern bewachen die Felder schräg vor ihnen zur 1 hin."
+          "de": "Folge der Reihe bis zum Rand. Schwarze Bauern schlagen schräg zur 1 hin. Was bewachen f5 und h6?"
         }
       ],
       "visible": 1,
@@ -28381,7 +28919,7 @@
           "kind": "playable",
           "orientation": "black",
           "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "rule": "Matt mit dem Springer",
           "marks": [
             {
               "stage": 0,
@@ -28398,211 +28936,39 @@
           "kind": "playable",
           "orientation": "black",
           "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "rule": "Matt mit dem Springer",
           "marks": [
             {
               "role": "correct",
               "shape": "square",
               "stage": 0,
               "from": "h1"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "a1",
+              "to": "h1"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "f5",
+              "to": "g4"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "h6",
+              "to": "g5"
             }
           ]
         }
       ],
       "source": "https://lichess.org/training/002vV",
-      "asOf": "",
-      "move": "",
-      "checks": [],
-      "approved": false,
-      "mapped": true
-    },
-    {
-      "id": "M07-mini-022",
-      "kind": "diagram",
-      "module": "M07",
-      "objective": "Lange Linien",
-      "prerequisites": "",
-      "difficulty": 4,
-      "stage": "P4",
-      "editions": [
-        {
-          "deck": "mini-07",
-          "level": 4,
-          "points": 1,
-          "order": 23,
-          "practiceStars": 3
-        }
-      ],
-      "question": {
-        "de": "Weiß zieht. Finde das Damenmatt am Ende einer langen Diagonale."
-      },
-      "answer": {
-        "de": "Matt folgt mit [correct|Dxg7#]."
-      },
-      "explanation": {
-        "de": "Der Läufer auf b2 deckt die Dame auf g7. Der eigene Turm auf f8 und der eigene Springer auf h7 stehen dem König im Weg."
-      },
-      "hints": [
-        {
-          "de": "Beginne beim Läufer auf b2."
-        }
-      ],
-      "visible": 1,
-      "options": [],
-      "front": [
-        {
-          "fen": "r2q1rk1/2p3pn/2pbp2p/p2p1p2/P4PQ1/1P1PP3/1BPN2PP/4RR1K w - - 0 16",
-          "kind": "playable",
-          "orientation": "white",
-          "coordinates": true,
-          "rule": "Identify pieces or squares only",
-          "marks": []
-        }
-      ],
-      "back": [
-        {
-          "fen": "r2q1rk1/2p3Qn/2pbp2p/p2p1p2/P4P2/1P1PP3/1BPN2PP/4RR1K b - - 0 16",
-          "kind": "playable",
-          "orientation": "white",
-          "coordinates": true,
-          "rule": "Identify pieces or squares only",
-          "marks": [
-            {
-              "role": "correct",
-              "shape": "square",
-              "stage": 0,
-              "from": "g7"
-            }
-          ]
-        }
-      ],
-      "source": "https://lichess.org/training/007bH",
-      "asOf": "",
-      "move": "",
-      "checks": [],
-      "approved": false,
-      "mapped": true
-    },
-    {
-      "id": "M07-mini-023",
-      "kind": "diagram",
-      "module": "M07",
-      "objective": "Lange Linien",
-      "prerequisites": "",
-      "difficulty": 4,
-      "stage": "P4",
-      "editions": [
-        {
-          "deck": "mini-07",
-          "level": 4,
-          "points": 1,
-          "order": 24,
-          "practiceStars": 2
-        }
-      ],
-      "question": {
-        "de": "Weiß zieht. Wie hilft der Springer auf g5 der Dame beim Matt? Zeige den Zug."
-      },
-      "answer": {
-        "de": "Matt folgt mit [correct|Dxh7#]."
-      },
-      "explanation": {
-        "de": "Der Springer auf g5 deckt die Dame auf h7. Die Dame kontrolliert h8. Auf f7, f8 und g7 stehen dem König eigene Figuren im Weg."
-      },
-      "hints": [],
-      "visible": 0,
-      "options": [],
-      "front": [
-        {
-          "fen": "2r2rk1/5ppp/bq2p3/p2pP1N1/Pb1p2P1/1P2P2P/2QN4/2R1K2R w K - 0 19",
-          "kind": "playable",
-          "orientation": "white",
-          "coordinates": true,
-          "rule": "Identify pieces or squares only",
-          "marks": []
-        }
-      ],
-      "back": [
-        {
-          "fen": "2r2rk1/5ppQ/bq2p3/p2pP1N1/Pb1p2P1/1P2P2P/3N4/2R1K2R b K - 0 19",
-          "kind": "playable",
-          "orientation": "white",
-          "coordinates": true,
-          "rule": "Identify pieces or squares only",
-          "marks": [
-            {
-              "role": "correct",
-              "shape": "square",
-              "stage": 0,
-              "from": "h7"
-            }
-          ]
-        }
-      ],
-      "source": "https://lichess.org/training/003AX",
-      "asOf": "",
-      "move": "",
-      "checks": [],
-      "approved": false,
-      "mapped": true
-    },
-    {
-      "id": "M07-mini-024",
-      "kind": "diagram",
-      "module": "M07",
-      "objective": "Lange Linien",
-      "prerequisites": "",
-      "difficulty": 4,
-      "stage": "P4",
-      "editions": [
-        {
-          "deck": "mini-07",
-          "level": 4,
-          "points": 1,
-          "order": 25,
-          "practiceStars": 4
-        }
-      ],
-      "question": {
-        "de": "Schwarz zieht. Wo setzt die Dame matt, wenn gleich zwei Figuren sie am Ziel schützen?"
-      },
-      "answer": {
-        "de": "Matt folgt mit [correct|Dg3#]."
-      },
-      "explanation": {
-        "de": "Der Springer auf h5 und der Läufer auf h2 decken die Dame auf g3. Der Läufer nimmt dem König außerdem das Feld g1."
-      },
-      "hints": [],
-      "visible": 0,
-      "options": [],
-      "front": [
-        {
-          "fen": "1qr2rk1/1p1p1ppp/pB2p1n1/7n/2P1P3/1Q2NP1P/PP2BKPb/3R1R2 b - - 2 20",
-          "kind": "playable",
-          "orientation": "black",
-          "coordinates": true,
-          "rule": "Identify pieces or squares only",
-          "marks": []
-        }
-      ],
-      "back": [
-        {
-          "fen": "2r2rk1/1p1p1ppp/pB2p1n1/7n/2P1P3/1Q2NPqP/PP2BKPb/3R1R2 w - - 3 21",
-          "kind": "playable",
-          "orientation": "black",
-          "coordinates": true,
-          "rule": "Identify pieces or squares only",
-          "marks": [
-            {
-              "role": "correct",
-              "shape": "square",
-              "stage": 0,
-              "from": "g3"
-            }
-          ]
-        }
-      ],
-      "source": "https://lichess.org/training/002HE",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -28650,70 +29016,77 @@
       "id": "M07-mini-025",
       "kind": "diagram",
       "module": "M07",
-      "objective": "Erzwungener Rückschlag",
+      "objective": "Drei Türme auf c1",
       "prerequisites": "",
-      "difficulty": 4,
-      "stage": "P4",
+      "difficulty": 1,
+      "stage": "P1",
       "editions": [
         {
           "deck": "mini-07",
-          "level": 4,
+          "level": 1,
           "points": 1,
           "order": 27,
           "practiceStars": 5
         }
       ],
       "question": {
-        "de": "Schwarz setzt in zwei Zügen matt. Starte mit einem Turmschach. Wie geht es weiter?"
+        "de": "Welcher schwarze Turm kann auf c1 Schach geben?"
       },
       "answer": {
-        "de": "Matt folgt mit [correct|Tc1+ Txc1 Txc1#]."
+        "de": "Der Turm von [correct|c2] zieht nach c1."
       },
       "explanation": {
-        "de": "Weiß muss den ersten Turm schlagen. Der zweite schlägt zurück. Die eigenen Bauern stehen dem weißen König im Weg."
+        "de": "Er gibt Schach. Der andere Turm muss noch warten. Jetzt ist Weiß dran."
       },
       "hints": [
         {
-          "de": "Ihr zieht abwechselnd. Schwarz beginnt, Weiß antwortet, Schwarz setzt matt. Das Plus (+) heißt Schach."
+          "de": "Leg die Stellung nach. Schwarz zieht, Weiß antwortet, Schwarz zieht noch einmal. Lass alle Figuren stehen."
         }
       ],
       "visible": 1,
       "options": [],
       "front": [
         {
-          "fen": "1R6/6kp/3p1pp1/2r1p3/PP6/8/2r2PPP/1R4K1 b - - 0 30",
-          "kind": "playable",
+          "fen": "8/6k1/8/2r5/8/8/2r2PPP/1R4K1 b - - 0 1",
+          "kind": "teaching",
           "orientation": "black",
           "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "rule": "Drei Türme auf c1",
           "marks": [
             {
               "stage": 0,
-              "role": "focus",
+              "role": "candidate",
               "shape": "square",
-              "from": "c2"
+              "from": "c1"
             }
           ]
         }
       ],
       "back": [
         {
-          "fen": "1R6/6kp/3p1pp1/4p3/PP6/8/5PPP/2r3K1 w - - 0 32",
-          "kind": "playable",
+          "fen": "8/6k1/8/2r5/8/8/5PPP/1Rr3K1 w - - 0 1",
+          "kind": "teaching",
           "orientation": "black",
           "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "rule": "Drei Türme auf c1",
           "marks": [
             {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "c2",
+              "to": "c1"
+            },
+            {
+              "stage": 0,
               "role": "correct",
               "shape": "square",
-              "stage": 0,
               "from": "c1"
             }
           ]
         }
       ],
-      "source": "https://lichess.org/training/00DYf",
+      "source": "ChessClue · M07 · Zeige",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -28724,70 +29097,77 @@
       "id": "M07-mini-026",
       "kind": "diagram",
       "module": "M07",
-      "objective": "Erzwungener Rückschlag",
+      "objective": "Drei Türme auf c1",
       "prerequisites": "",
-      "difficulty": 4,
-      "stage": "P4",
+      "difficulty": 1,
+      "stage": "P2",
       "editions": [
         {
           "deck": "mini-07",
-          "level": 4,
+          "level": 1,
           "points": 1,
           "order": 28,
           "practiceStars": 1
         }
       ],
       "question": {
-        "de": "Weiß setzt in zwei Zügen matt. Wie hilft ein Damenopfer?"
+        "de": "Weiß ist am Zug. Wie kann sich der König retten?"
       },
       "answer": {
-        "de": "Matt folgt mit [correct|Dxd8+ Dxd8 Txd8#]."
+        "de": "Der weiße Turm [correct|schlägt auf c1]."
       },
       "explanation": {
-        "de": "Die gegnerische Dame muss auf d8 zurückschlagen. Dann schlägt der Turm diese Dame und setzt auf der Grundreihe matt."
+        "de": "Der König kann nicht fliehen. Der Turm auf b1 muss den schwarzen Turm nehmen."
       },
       "hints": [
         {
-          "de": "Du lässt deine Dame absichtlich schlagen. Gib mit ihr Schach und suche dann den letzten Schlag."
+          "de": "Kann er weg? Kann Weiß den Angreifer schlagen oder den Weg versperren?"
         }
       ],
       "visible": 1,
       "options": [],
       "front": [
         {
-          "fen": "3r2k1/4nppp/pq3b2/1p2p3/2r2P2/2P1NR2/PP1Q2BP/3R2K1 w - - 0 25",
-          "kind": "playable",
-          "orientation": "white",
+          "fen": "8/6k1/8/2r5/8/8/5PPP/1Rr3K1 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "black",
           "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "rule": "Drei Türme auf c1",
           "marks": [
             {
               "stage": 0,
               "role": "focus",
               "shape": "square",
-              "from": "d2"
+              "from": "g1"
             }
           ]
         }
       ],
       "back": [
         {
-          "fen": "3R2k1/4nppp/p4b2/1p2p3/2r2P2/2P1NR2/PP4BP/6K1 b - - 0 26",
-          "kind": "playable",
-          "orientation": "white",
+          "fen": "8/6k1/8/2r5/8/8/5PPP/2R3K1 b - - 0 1",
+          "kind": "teaching",
+          "orientation": "black",
           "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "rule": "Drei Türme auf c1",
           "marks": [
             {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "b1",
+              "to": "c1"
+            },
+            {
+              "stage": 0,
               "role": "correct",
               "shape": "square",
-              "stage": 0,
-              "from": "d8"
+              "from": "c1"
             }
           ]
         }
       ],
-      "source": "https://lichess.org/training/0042j",
+      "source": "ChessClue · M07 · Zeige",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -28798,59 +29178,66 @@
       "id": "M07-mini-027",
       "kind": "diagram",
       "module": "M07",
-      "objective": "Erzwungener Rückschlag",
+      "objective": "Drei Türme auf c1",
       "prerequisites": "",
-      "difficulty": 4,
-      "stage": "P4",
+      "difficulty": 2,
+      "stage": "P2",
       "editions": [
         {
           "deck": "mini-07",
-          "level": 4,
+          "level": 2,
           "points": 1,
           "order": 29,
           "practiceStars": 3
         }
       ],
       "question": {
-        "de": "Schwarz setzt in zwei Zügen matt. Lenke den weißen Turm nach d1."
+        "de": "Schwarz ist wieder dran. Wie setzt der zweite Turm matt?"
       },
       "answer": {
-        "de": "Matt folgt mit [correct|Td1+ Txd1 Txd1#]."
+        "de": "Er schlägt auf [correct|c1]."
       },
       "explanation": {
-        "de": "Der erste Turm lenkt den verteidigenden Turm nach d1. Dort schlägt der zweite Turm zurück. Die eigenen Bauern blockieren a2 und b2."
+        "de": "Jetzt gibt es keine Rettung mehr. Schwarz hat zweimal gezogen und Weiß einmal. Das heißt Matt in zwei Zügen."
       },
       "hints": [],
       "visible": 0,
       "options": [],
       "front": [
         {
-          "fen": "5k2/p2r3p/1p4pP/3r1q2/4R3/2P5/PP3PQ1/K3R3 b - - 0 33",
-          "kind": "playable",
+          "fen": "8/6k1/8/2r5/8/8/5PPP/2R3K1 b - - 0 1",
+          "kind": "teaching",
           "orientation": "black",
           "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "rule": "Drei Türme auf c1",
           "marks": []
         }
       ],
       "back": [
         {
-          "fen": "5k2/p6p/1p4pP/5q2/4R3/2P5/PP3PQ1/K2r4 w - - 0 35",
-          "kind": "playable",
+          "fen": "8/6k1/8/8/8/8/5PPP/2r3K1 w - - 0 1",
+          "kind": "teaching",
           "orientation": "black",
           "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "rule": "Drei Türme auf c1",
           "marks": [
             {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "c5",
+              "to": "c1"
+            },
+            {
+              "stage": 0,
               "role": "correct",
               "shape": "square",
-              "stage": 0,
-              "from": "d1"
+              "from": "c1"
             }
           ]
         }
       ],
-      "source": "https://lichess.org/training/007mr",
+      "source": "ChessClue · M07 · Zeige",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -28861,7 +29248,7 @@
       "id": "M07-mini-028",
       "kind": "diagram",
       "module": "M07",
-      "objective": "Erzwungener Rückschlag",
+      "objective": "Drei Türme auf c1",
       "prerequisites": "",
       "difficulty": 4,
       "stage": "P4",
@@ -28875,45 +29262,63 @@
         }
       ],
       "question": {
-        "de": "Schwarz setzt in zwei Zügen matt. Wie hilft ein Turmopfer dem Springer?"
+        "de": "Schwarz setzt in zwei Zügen matt. Spielt beide Seiten."
       },
       "answer": {
-        "de": "Matt folgt mit [correct|Tb1+ Txb1 Sc2#]."
+        "de": "Der zweite Turm schlägt auf [correct|d1] matt."
       },
       "explanation": {
-        "de": "Der Turm wird nach b1 gelenkt und versperrt dem eigenen König ein Fluchtfeld. Der Springer auf c4 kontrolliert b2, der andere setzt auf c2 matt."
+        "de": "Schwarz zieht von d5 nach d1. Weiß schlägt von e1 aus zurück. Dann kommt der Turm von d7."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Starte mit dem Turm auf d5. Welcher weiße Turm muss ihn schlagen?"
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
-          "fen": "1r5r/5pk1/4p3/3p2PP/N1nP4/n1P5/P3B3/K1R4R b - - 0 34",
+          "fen": "5k2/p2r3p/1p4pP/3r1q2/4R3/2P5/PP3PQ1/K3R3 b - - 0 33",
           "kind": "playable",
           "orientation": "black",
           "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "rule": "Drei Türme auf c1",
           "marks": []
         }
       ],
       "back": [
         {
-          "fen": "7r/5pk1/4p3/3p2PP/N1nP4/2P5/P1n1B3/KR5R w - - 1 36",
+          "fen": "5k2/p6p/1p4pP/5q2/4R3/2P5/PP3PQ1/K2r4 w - - 0 35",
           "kind": "playable",
           "orientation": "black",
           "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "rule": "Drei Türme auf c1",
           "marks": [
             {
               "role": "correct",
               "shape": "square",
               "stage": 0,
-              "from": "c2"
+              "from": "d1"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "d7",
+              "to": "d1"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "e1",
+              "to": "d1"
             }
           ]
         }
       ],
-      "source": "https://lichess.org/training/00Cwz",
+      "source": "https://lichess.org/training/007mr",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -28924,70 +29329,77 @@
       "id": "M07-mini-029",
       "kind": "diagram",
       "module": "M07",
-      "objective": "Der letzte Block",
+      "objective": "Den Weg versperren",
       "prerequisites": "",
-      "difficulty": 4,
-      "stage": "P4",
+      "difficulty": 2,
+      "stage": "P2",
       "editions": [
         {
           "deck": "mini-07",
-          "level": 4,
+          "level": 2,
           "points": 1,
           "order": 31,
           "practiceStars": 4
         }
       ],
       "question": {
-        "de": "Schwarz setzt in zwei Zügen matt. Wie überwindest du die Blockade?"
+        "de": "Die schwarze Dame gibt Schach. Wie kann die weiße Dame den Weg sperren?"
       },
       "answer": {
-        "de": "Matt folgt mit [correct|Dd1+ Df1 Dxf1#]."
+        "de": "Sie zieht nach [correct|f1]."
       },
       "explanation": {
-        "de": "Die Dame muss sich auf f1 dazwischenstellen. Nach Dxf1# kontrolliert die angreifende Dame die erste Reihe. Die eigenen Bauern blockieren g2 und h2."
+        "de": "Damit ist das erste Schach abgewehrt. Doch die schwarze Dame kann sie dort schlagen."
       },
       "hints": [
         {
-          "de": "Die Dame gibt Schach. Weiß muss den Weg mit einer Figur versperren. Das ist die Blockade."
+          "de": "Fahr von d1 bis zum König. Welches Feld dazwischen erreicht die weiße Dame?"
         }
       ],
       "visible": 1,
       "options": [],
       "front": [
         {
-          "fen": "rn1q3k/pp4pp/1b2B3/4N3/5Q2/2p5/PP4PP/RN5K b - - 0 16",
+          "fen": "rn5k/pp4pp/1b2B3/4N3/5Q2/2p5/PP4PP/RN1q3K w - - 1 17",
           "kind": "playable",
           "orientation": "black",
           "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "rule": "Den Weg versperren",
           "marks": [
             {
               "stage": 0,
               "role": "focus",
               "shape": "square",
-              "from": "d8"
+              "from": "h1"
             }
           ]
         }
       ],
       "back": [
         {
-          "fen": "rn5k/pp4pp/1b2B3/4N3/8/2p5/PP4PP/RN3q1K w - - 0 18",
+          "fen": "rn5k/pp4pp/1b2B3/4N3/8/2p5/PP4PP/RN1q1Q1K b - - 2 17",
           "kind": "playable",
           "orientation": "black",
           "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "rule": "Den Weg versperren",
           "marks": [
             {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "f4",
+              "to": "f1"
+            },
+            {
+              "stage": 0,
               "role": "correct",
               "shape": "square",
-              "stage": 0,
               "from": "f1"
             }
           ]
         }
       ],
-      "source": "https://lichess.org/training/00CFp",
+      "source": "ChessClue · Teilstellung nach https://lichess.org/training/00CFp",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -28998,7 +29410,7 @@
       "id": "M07-mini-030",
       "kind": "diagram",
       "module": "M07",
-      "objective": "Der letzte Block",
+      "objective": "Den Weg versperren",
       "prerequisites": "",
       "difficulty": 4,
       "stage": "P4",
@@ -29012,49 +29424,63 @@
         }
       ],
       "question": {
-        "de": "Weiß setzt in zwei Zügen matt. Zeige beide Turmzüge und die Antwort dazwischen."
+        "de": "Schwarz zieht. Spielt das Matt in zwei Zügen zu zweit."
       },
       "answer": {
-        "de": "Matt folgt mit [correct|Tc8+ Td8 Txd8#]."
+        "de": "Der schwarze Turm schlägt auf [correct|d1] matt."
       },
       "explanation": {
-        "de": "Nur Td8 blockiert das erste Schach. Der angreifende Turm schlägt auf d8 und der Läufer auf e4 kontrolliert das Fluchtfeld h7."
+        "de": "Der Turm kommt von b6 nach b1. Weiß versperrt ihm mit dem Turm von d4 den Weg. Schwarz nimmt ihn auf d1."
       },
       "hints": [
         {
-          "de": "Prüfe nach dem ersten Schach, wer die achte Reihe versperren kann."
+          "de": "Beginnt mit einem Turmschach auf b1. Wie kann Weiß dazwischenziehen?"
         }
       ],
       "visible": 1,
       "options": [],
       "front": [
         {
-          "fen": "6k1/p4pp1/1p5p/4b3/4B3/4P1P1/P1R2PKP/1q1r4 w - - 0 31",
+          "fen": "7k/6p1/1r5p/P4p2/3Rp3/4P3/5PPP/6K1 b - - 0 39",
           "kind": "playable",
-          "orientation": "white",
+          "orientation": "black",
           "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "rule": "Den Weg versperren",
           "marks": []
         }
       ],
       "back": [
         {
-          "fen": "3R2k1/p4pp1/1p5p/4b3/4B3/4P1P1/P4PKP/1q6 b - - 0 32",
+          "fen": "7k/6p1/7p/P4p2/4p3/4P3/5PPP/3r2K1 w - - 0 41",
           "kind": "playable",
-          "orientation": "white",
+          "orientation": "black",
           "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "rule": "Den Weg versperren",
           "marks": [
             {
               "role": "correct",
               "shape": "square",
               "stage": 0,
-              "from": "d8"
+              "from": "d1"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "b1",
+              "to": "d1"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "d4",
+              "to": "d1"
             }
           ]
         }
       ],
-      "source": "https://lichess.org/training/0071N",
+      "source": "https://lichess.org/training/008aL",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -29065,7 +29491,7 @@
       "id": "M07-mini-031",
       "kind": "diagram",
       "module": "M07",
-      "objective": "Der letzte Block",
+      "objective": "Den Weg versperren",
       "prerequisites": "",
       "difficulty": 4,
       "stage": "P4",
@@ -29079,45 +29505,59 @@
         }
       ],
       "question": {
-        "de": "Schwarz setzt in zwei Zügen matt. Spielt abwechselnd Angriff, Blockade und Schlag."
+        "de": "Weiß setzt in zwei Zügen matt. Welchen Turm schiebt Schwarz dazwischen? Spielt alle Züge."
       },
       "answer": {
-        "de": "Matt folgt mit [correct|Tb1+ Td1 Txd1#]."
+        "de": "Schwarz hilft mit dem [correct|Turm von d1]."
       },
       "explanation": {
-        "de": "Der Turm muss sich auf d1 dazwischenstellen. Nach Txd1 bleibt der König hinter seinen drei Bauern auf der ersten Reihe gefangen."
+        "de": "Weiß zieht von f1 nach f8. Schwarz stellt den Turm auf d8. Der weiße Turm nimmt ihn und setzt matt."
       },
       "hints": [],
       "visible": 0,
       "options": [],
       "front": [
         {
-          "fen": "7k/6p1/1r5p/P4p2/3Rp3/4P3/5PPP/6K1 b - - 0 39",
+          "fen": "1k6/ppp3p1/8/1P5p/8/P3n2P/2P1r1P1/B2rNRK1 w - - 5 32",
           "kind": "playable",
-          "orientation": "black",
+          "orientation": "white",
           "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "rule": "Den Weg versperren",
           "marks": []
         }
       ],
       "back": [
         {
-          "fen": "7k/6p1/7p/P4p2/4p3/4P3/5PPP/3r2K1 w - - 0 41",
+          "fen": "1k1R4/ppp3p1/8/1P5p/8/P3n2P/2P1r1P1/B3N1K1 b - - 0 33",
           "kind": "playable",
-          "orientation": "black",
+          "orientation": "white",
           "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "rule": "Den Weg versperren",
           "marks": [
             {
               "role": "correct",
               "shape": "square",
               "stage": 0,
-              "from": "d1"
+              "from": "d8"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "f8",
+              "to": "d8"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "d1",
+              "to": "d8"
             }
           ]
         }
       ],
-      "source": "https://lichess.org/training/008aL",
+      "source": "https://lichess.org/training/008GK",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -29128,7 +29568,7 @@
       "id": "M07-mini-032",
       "kind": "diagram",
       "module": "M07",
-      "objective": "Der letzte Block",
+      "objective": "Den Weg versperren",
       "prerequisites": "",
       "difficulty": 4,
       "stage": "P4",
@@ -29142,45 +29582,59 @@
         }
       ],
       "question": {
-        "de": "Weiß setzt in zwei Zügen matt. Welchen Turm zieht Schwarz dazwischen? Spielt die ganze Folge."
+        "de": "Schwarz zieht. Folge dem König mit dem Turm und setze in zwei Zügen matt."
       },
       "answer": {
-        "de": "Matt folgt mit [correct|Tf8+ Td8 Txd8#]."
+        "de": "Der Turm setzt auf [correct|g1] matt."
       },
       "explanation": {
-        "de": "Nur der Turmzug nach d8 stoppt das erste Schach. Nach dem Schlag versperren die Bauern a7, b7 und c7 ihrem König die Flucht."
+        "de": "Er zieht erst nach f1. Der König flieht nach g2. Auf g1 hilft dem Turm der Läufer von c5."
       },
       "hints": [],
       "visible": 0,
       "options": [],
       "front": [
         {
-          "fen": "1k6/ppp3p1/8/1P5p/8/P3n2P/2P1r1P1/B2rNRK1 w - - 5 32",
+          "fen": "1R2R3/p7/1p1k3p/1Pb5/P5p1/6P1/5r1P/7K b - - 7 41",
           "kind": "playable",
-          "orientation": "white",
+          "orientation": "black",
           "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "rule": "Den Weg versperren",
           "marks": []
         }
       ],
       "back": [
         {
-          "fen": "1k1R4/ppp3p1/8/1P5p/8/P3n2P/2P1r1P1/B3N1K1 b - - 0 33",
+          "fen": "1R2R3/p7/1p1k3p/1Pb5/P5p1/6P1/6KP/6r1 w - - 10 43",
           "kind": "playable",
-          "orientation": "white",
+          "orientation": "black",
           "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "rule": "Den Weg versperren",
           "marks": [
             {
               "role": "correct",
               "shape": "square",
               "stage": 0,
-              "from": "d8"
+              "from": "g1"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "f1",
+              "to": "g1"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "c5",
+              "to": "g1"
             }
           ]
         }
       ],
-      "source": "https://lichess.org/training/008GK",
+      "source": "https://lichess.org/training/009wR",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -29191,7 +29645,7 @@
       "id": "M07-mini-033",
       "kind": "diagram",
       "module": "M07",
-      "objective": "Den König weglocken",
+      "objective": "Ein Zug mit Folgen",
       "prerequisites": "",
       "difficulty": 4,
       "stage": "P4",
@@ -29205,90 +29659,20 @@
         }
       ],
       "question": {
-        "de": "Weiß setzt in zwei Zügen matt. Wohin lockt die Dame den König mit dem ersten Schach?"
+        "de": "Weiß zieht. Die Dame setzt in zwei Zügen matt. Was schlägt sie vor und nach der Flucht?"
       },
       "answer": {
-        "de": "Matt folgt mit [correct|Dh8+ Ke7 Dxg7#]."
+        "de": "Sie nimmt die Bauern auf [correct|f7 und g7]."
       },
       "explanation": {
-        "de": "Das erste Schach zwingt den König nach e7. Von g7 aus gibt die Dame auf der siebten Reihe Schach. Der Bauer auf d5 kontrolliert e6."
+        "de": "Erst schlägt sie auf f7. Der König flieht nach h8. Beim Schlag auf g7 schützt sie der Turm auf d7."
       },
       "hints": [
         {
-          "de": "Gehe mit der Dame in die Ecke. K steht für König. Suche sein einziges Fluchtfeld."
+          "de": "Suche den Bauern neben dem König, den die Dame von f5 aus erreichen kann."
         }
       ],
       "visible": 1,
-      "options": [],
-      "front": [
-        {
-          "fen": "rn1qrk2/ppp3pQ/3p1pP1/3Pp3/2P1P3/8/PP3PP1/R1B1K3 w Q - 3 17",
-          "kind": "playable",
-          "orientation": "white",
-          "coordinates": true,
-          "rule": "Identify pieces or squares only",
-          "marks": [
-            {
-              "stage": 0,
-              "role": "focus",
-              "shape": "square",
-              "from": "h7"
-            }
-          ]
-        }
-      ],
-      "back": [
-        {
-          "fen": "rn1qr3/ppp1k1Q1/3p1pP1/3Pp3/2P1P3/8/PP3PP1/R1B1K3 b Q - 0 18",
-          "kind": "playable",
-          "orientation": "white",
-          "coordinates": true,
-          "rule": "Identify pieces or squares only",
-          "marks": [
-            {
-              "role": "correct",
-              "shape": "square",
-              "stage": 0,
-              "from": "g7"
-            }
-          ]
-        }
-      ],
-      "source": "https://lichess.org/training/002Mm",
-      "asOf": "",
-      "move": "",
-      "checks": [],
-      "approved": false,
-      "mapped": true
-    },
-    {
-      "id": "M07-mini-034",
-      "kind": "diagram",
-      "module": "M07",
-      "objective": "Den König weglocken",
-      "prerequisites": "",
-      "difficulty": 4,
-      "stage": "P4",
-      "editions": [
-        {
-          "deck": "mini-07",
-          "level": 4,
-          "points": 1,
-          "order": 36,
-          "practiceStars": 4
-        }
-      ],
-      "question": {
-        "de": "Weiß setzt in zwei Zügen matt. Was schlägt die Dame vor und nach der Flucht des Königs?"
-      },
-      "answer": {
-        "de": "Matt folgt mit [correct|Dxf7+ Kh8 Dxg7#]."
-      },
-      "explanation": {
-        "de": "Die Dame schlägt erst den Bauern auf f7, dann den auf g7. Der Turm auf d7 schützt sie beim Matt."
-      },
-      "hints": [],
-      "visible": 0,
       "options": [],
       "front": [
         {
@@ -29296,7 +29680,7 @@
           "kind": "playable",
           "orientation": "white",
           "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "rule": "Ein Zug mit Folgen",
           "marks": []
         }
       ],
@@ -29306,13 +29690,27 @@
           "kind": "playable",
           "orientation": "white",
           "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "rule": "Ein Zug mit Folgen",
           "marks": [
             {
               "role": "correct",
               "shape": "square",
               "stage": 0,
               "from": "g7"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "f7",
+              "to": "g7"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "d7",
+              "to": "g7"
             }
           ]
         }
@@ -29325,10 +29723,91 @@
       "mapped": true
     },
     {
+      "id": "M07-mini-034",
+      "kind": "diagram",
+      "module": "M07",
+      "objective": "Ein Zug mit Folgen",
+      "prerequisites": "",
+      "difficulty": 3,
+      "stage": "P3",
+      "editions": [
+        {
+          "deck": "mini-07",
+          "level": 3,
+          "points": 1,
+          "order": 36,
+          "practiceStars": 4
+        }
+      ],
+      "question": {
+        "de": "Weiß hat die Dame auf d8 absichtlich zum Schlagen angeboten. Wie wehrt Schwarz das Schach ab?"
+      },
+      "answer": {
+        "de": "Die [correct|schwarze Dame] schlägt zurück."
+      },
+      "explanation": {
+        "de": "Sie kommt von b6. Jetzt kann der weiße Turm von d1 die Dame auf d8 nehmen und mattsetzen."
+      },
+      "hints": [
+        {
+          "de": "Das nennt man ein Opfer. Wer kann die weiße Dame auf d8 nehmen?"
+        }
+      ],
+      "visible": 1,
+      "options": [],
+      "front": [
+        {
+          "fen": "3Q2k1/4nppp/pq3b2/1p2p3/2r2P2/2P1NR2/PP4BP/3R2K1 b - - 0 25",
+          "kind": "playable",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Ein Zug mit Folgen",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "d8"
+            }
+          ]
+        }
+      ],
+      "back": [
+        {
+          "fen": "3q2k1/4nppp/p4b2/1p2p3/2r2P2/2P1NR2/PP4BP/3R2K1 w - - 0 26",
+          "kind": "playable",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Ein Zug mit Folgen",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "b6",
+              "to": "d8"
+            },
+            {
+              "stage": 0,
+              "role": "correct",
+              "shape": "square",
+              "from": "d8"
+            }
+          ]
+        }
+      ],
+      "source": "ChessClue · Teilstellung nach https://lichess.org/training/0042j",
+      "asOf": "",
+      "move": "",
+      "checks": [],
+      "approved": false,
+      "mapped": true
+    },
+    {
       "id": "M07-mini-035",
       "kind": "diagram",
       "module": "M07",
-      "objective": "Den König weglocken",
+      "objective": "Ein Zug mit Folgen",
       "prerequisites": "",
       "difficulty": 4,
       "stage": "P4",
@@ -29342,49 +29821,103 @@
         }
       ],
       "question": {
-        "de": "Schwarz setzt in zwei Zügen matt. Eröffne die Jagd mit einem Bauernschach."
+        "de": "Wo kann Weiß den blau markierten Springer schlagen?"
       },
       "answer": {
-        "de": "Matt folgt mit [correct|b3+ Ka3 Da1#]."
+        "de": "Auf Brett [focus|A] kann Weiß ihn nehmen."
       },
       "explanation": {
-        "de": "Das Bauernschach zwingt den König nach a3. Die Dame gibt von a1 aus Schach. Der Turm auf b8 schützt den Bauern auf b3 und kontrolliert b4."
+        "de": "Auf A steht ein weißer Turm direkt über dem Springer. Auf B steht er neben dem König und kommt zu spät."
       },
       "hints": [
         {
-          "de": "Schwarz zieht in Richtung der 1 und schlägt schräg vorwärts. Beim Bauern schreibst du nur das Ziel."
+          "de": "Suche beide weißen Türme. Welcher kann den Springer direkt erreichen?"
         }
       ],
       "visible": 1,
       "options": [],
       "front": [
         {
-          "fen": "1r6/5k2/2Q1pNp1/p5Pp/1p2P2P/2P4R/KP3P2/3q4 b - - 0 31",
-          "kind": "playable",
+          "fen": "1r5r/5pk1/4p3/3p2PP/N1nP4/2P5/P1n1B3/K1R4R w - - 1 35",
+          "kind": "teaching",
           "orientation": "black",
-          "coordinates": true,
-          "rule": "Identify pieces or squares only",
-          "marks": []
+          "coordinates": false,
+          "rule": "Ein Zug mit Folgen",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "c2"
+            }
+          ],
+          "label": "A"
+        },
+        {
+          "fen": "7r/5pk1/4p3/3p2PP/N1nP4/2P5/P1n1B3/KR5R w - - 1 36",
+          "kind": "teaching",
+          "orientation": "black",
+          "coordinates": false,
+          "rule": "Ein Zug mit Folgen",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "c2"
+            }
+          ],
+          "label": "B"
         }
       ],
       "back": [
         {
-          "fen": "1r6/5k2/2Q1pNp1/p5Pp/4P2P/KpP4R/1P3P2/q7 w - - 2 33",
-          "kind": "playable",
+          "fen": "1r5r/5pk1/4p3/3p2PP/N1nP4/2P5/P1n1B3/K1R4R w - - 1 35",
+          "kind": "teaching",
           "orientation": "black",
-          "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "coordinates": false,
+          "rule": "Ein Zug mit Folgen",
           "marks": [
             {
+              "stage": 0,
               "role": "correct",
               "shape": "square",
+              "from": "c1"
+            },
+            {
               "stage": 0,
-              "from": "a1"
+              "role": "solution",
+              "shape": "arrow",
+              "from": "c1",
+              "to": "c2"
+            },
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "c2"
             }
-          ]
+          ],
+          "label": "A"
+        },
+        {
+          "fen": "7r/5pk1/4p3/3p2PP/N1nP4/2P5/P1n1B3/KR5R w - - 1 36",
+          "kind": "teaching",
+          "orientation": "black",
+          "coordinates": false,
+          "rule": "Ein Zug mit Folgen",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "b1"
+            }
+          ],
+          "label": "B"
         }
       ],
-      "source": "https://lichess.org/training/006HV",
+      "source": "ChessClue · M07 · Vergleiche",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -29395,7 +29928,7 @@
       "id": "M07-mini-036",
       "kind": "diagram",
       "module": "M07",
-      "objective": "Den König weglocken",
+      "objective": "Ein Zug mit Folgen",
       "prerequisites": "",
       "difficulty": 4,
       "stage": "P4",
@@ -29409,45 +29942,63 @@
         }
       ],
       "question": {
-        "de": "Schwarz setzt in zwei Zügen matt. Folge dem König mit dem Turm. Zeige die ganze Folge."
+        "de": "Schwarz zieht. Wie hilft das Turmopfer dem Springer beim Matt in zwei Zügen?"
       },
       "answer": {
-        "de": "Matt folgt mit [correct|Tf1+ Kg2 Tg1#]."
+        "de": "Der Springer setzt auf [correct|c2] matt."
       },
       "explanation": {
-        "de": "Der König muss nach g2 ziehen. Der Läufer auf c5 schützt den Turm auf g1 und kontrolliert f2. Der Bauer auf g4 deckt f3 und h3."
+        "de": "Schwarz zieht von b8 nach b1. Weiß schlägt von c1 aus zurück. Jetzt springt der Springer von a3 nach c2. Der Turm kommt zu spät."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Locke den weißen Turm von c1 weg. Stell den schwarzen Turm von b8 neben den König."
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
-          "fen": "1R2R3/p7/1p1k3p/1Pb5/P5p1/6P1/5r1P/7K b - - 7 41",
+          "fen": "1r5r/5pk1/4p3/3p2PP/N1nP4/n1P5/P3B3/K1R4R b - - 0 34",
           "kind": "playable",
           "orientation": "black",
           "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "rule": "Ein Zug mit Folgen",
           "marks": []
         }
       ],
       "back": [
         {
-          "fen": "1R2R3/p7/1p1k3p/1Pb5/P5p1/6P1/6KP/6r1 w - - 10 43",
+          "fen": "7r/5pk1/4p3/3p2PP/N1nP4/2P5/P1n1B3/KR5R w - - 1 36",
           "kind": "playable",
           "orientation": "black",
           "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "rule": "Ein Zug mit Folgen",
           "marks": [
             {
               "role": "correct",
               "shape": "square",
               "stage": 0,
-              "from": "g1"
+              "from": "c2"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "bent",
+              "from": "a3",
+              "to": "c2"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "c1",
+              "to": "b1"
             }
           ]
         }
       ],
-      "source": "https://lichess.org/training/009wR",
+      "source": "https://lichess.org/training/00Cwz",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -29460,68 +30011,75 @@
       "module": "M07",
       "objective": "Zwei Figuren spielen zusammen",
       "prerequisites": "",
-      "difficulty": 4,
-      "stage": "P4",
+      "difficulty": 3,
+      "stage": "P3",
       "editions": [
         {
           "deck": "mini-07",
-          "level": 4,
+          "level": 3,
           "points": 1,
           "order": 39,
           "practiceStars": 3
         }
       ],
       "question": {
-        "de": "Schwarz setzt in zwei Zügen matt. Wie hilft der Turm dem Läufer beim zweiten Schach?"
+        "de": "Der schwarze Läufer gibt Schach. Welcher weiße Bauer kann noch helfen?"
       },
       "answer": {
-        "de": "Matt folgt mit [correct|Lf2+ g3 Lxg3#]."
+        "de": "Der Bauer zieht von g2 nach [correct|g3]."
       },
       "explanation": {
-        "de": "Der Bauer muss das Schach auf g3 abwehren. Der Läufer schlägt ihn dort und wird vom Turm auf g5 gedeckt."
+        "de": "Er versperrt dem Läufer den Weg. Der Läufer kann ihn dort mit Hilfe des Turms auf g5 schlagen."
       },
       "hints": [
         {
-          "de": "L steht für Läufer. Suche erst ein Schach, das der Gegner mit einem Bauern blocken muss."
+          "de": "Weiße Bauern gehen gerade zur 8. Suche ein Feld zwischen dem Läufer und dem König."
         }
       ],
       "visible": 1,
       "options": [],
       "front": [
         {
-          "fen": "5r1k/pp4pp/5p2/1BbQp1r1/7K/7P/1PP3P1/3R3R b - - 3 26",
+          "fen": "5r1k/pp4pp/5p2/1B1Qp1r1/7K/7P/1PP2bP1/3R3R w - - 4 27",
           "kind": "playable",
           "orientation": "black",
           "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "rule": "Zwei Figuren spielen zusammen",
           "marks": [
             {
               "stage": 0,
               "role": "focus",
               "shape": "square",
-              "from": "c5"
+              "from": "h4"
             }
           ]
         }
       ],
       "back": [
         {
-          "fen": "5r1k/pp4pp/5p2/1B1Qp1r1/7K/6bP/1PP5/3R3R w - - 0 28",
+          "fen": "5r1k/pp4pp/5p2/1B1Qp1r1/7K/6PP/1PP2b2/3R3R b - - 0 27",
           "kind": "playable",
           "orientation": "black",
           "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "rule": "Zwei Figuren spielen zusammen",
           "marks": [
             {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "g2",
+              "to": "g3"
+            },
+            {
+              "stage": 0,
               "role": "correct",
               "shape": "square",
-              "stage": 0,
               "from": "g3"
             }
           ]
         }
       ],
-      "source": "https://lichess.org/training/001om",
+      "source": "ChessClue · Teilstellung nach https://lichess.org/training/001om",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -29546,17 +30104,17 @@
         }
       ],
       "question": {
-        "de": "Weiß setzt in zwei Zügen matt. Wer blockt das erste Schach und wer deckt die Dame beim Matt?"
+        "de": "Weiß zieht. Wie setzen Dame und Turm in zwei Zügen matt?"
       },
       "answer": {
-        "de": "Matt folgt mit [correct|Dxe6+ Se7 Df7#]."
+        "de": "Die Dame setzt auf [correct|f7] matt."
       },
       "explanation": {
-        "de": "Der Springer von d5 muss nach e7. Beim Matt auf f7 deckt der Turm von f1 die Dame."
+        "de": "Die Dame nimmt den Bauern auf e6. Der Springer von d5 muss nach e7. Auf f7 deckt der Turm von f1 die Dame."
       },
       "hints": [
         {
-          "de": "Suche zuerst ein Damenschach auf der e-Linie."
+          "de": "Gib mit der Dame auf e6 Schach. Welcher Springer kann sich dazwischenstellen?"
         }
       ],
       "visible": 1,
@@ -29567,7 +30125,7 @@
           "kind": "playable",
           "orientation": "white",
           "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "rule": "Zwei Figuren spielen zusammen",
           "marks": []
         }
       ],
@@ -29577,13 +30135,34 @@
           "kind": "playable",
           "orientation": "white",
           "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "rule": "Zwei Figuren spielen zusammen",
           "marks": [
             {
               "role": "correct",
               "shape": "square",
               "stage": 0,
               "from": "f7"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "e6",
+              "to": "f7"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "bent",
+              "from": "d5",
+              "to": "e7"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "f1",
+              "to": "f7"
             }
           ]
         }
@@ -29613,16 +30192,20 @@
         }
       ],
       "question": {
-        "de": "Weiß setzt in zwei Zügen matt. Gib mit dem Springer Schach. Wie geht es nach der Antwort weiter?"
+        "de": "Weiß zieht. Beginne mit einem Springerschach und setze im zweiten Zug matt."
       },
       "answer": {
-        "de": "Matt folgt mit [correct|Sg6+ Kg8 Dh8#]."
+        "de": "Die Dame setzt auf [correct|h8] matt."
       },
       "explanation": {
-        "de": "Das Springerschach zwingt den König nach g8. Von g6 aus deckt der Springer die Dame auf h8 und nimmt dem König das Feld f8."
+        "de": "Der Springer zieht nach g6. Die schwarze Dame darf ihn nicht nehmen. Der König muss nach g8. Der Springer schützt h8."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Die schwarze Dame muss auf f7 bleiben. Zieht sie weg, greift die weiße Dame den König an."
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
@@ -29630,7 +30213,7 @@
           "kind": "playable",
           "orientation": "white",
           "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "rule": "Zwei Figuren spielen zusammen",
           "marks": []
         }
       ],
@@ -29640,13 +30223,34 @@
           "kind": "playable",
           "orientation": "white",
           "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "rule": "Zwei Figuren spielen zusammen",
           "marks": [
             {
               "role": "correct",
               "shape": "square",
               "stage": 0,
               "from": "h8"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "f6",
+              "to": "h8"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "bent",
+              "from": "h4",
+              "to": "g6"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "bent",
+              "from": "g6",
+              "to": "h8"
             }
           ]
         }
@@ -29664,36 +30268,40 @@
       "module": "M07",
       "objective": "Zwei Figuren spielen zusammen",
       "prerequisites": "",
-      "difficulty": 4,
-      "stage": "P4",
+      "difficulty": 3,
+      "stage": "P3",
       "editions": [
         {
           "deck": "mini-07",
-          "level": 4,
+          "level": 3,
           "points": 1,
           "order": 42,
           "practiceStars": 5
         }
       ],
       "question": {
-        "de": "Weiß setzt in zwei Zügen matt. Beginne mit der Dame. Wer übernimmt danach?"
+        "de": "Die Dame hat den König nach f6 gelockt. Wer setzt ihn jetzt in einem Zug matt?"
       },
       "answer": {
-        "de": "Matt folgt mit [correct|Dh5+ Kf6 Lg5#]."
+        "de": "Der [correct|Läufer] zieht nach g5."
       },
       "explanation": {
-        "de": "Der König muss nach f6. Die Dame auf h5 schützt den Läufer auf g5 und kontrolliert g6 und f7. Der Läufer setzt matt."
+        "de": "Die Dame auf h5 schützt den Läufer. Sie nimmt dem König auch g6 und f7."
       },
-      "hints": [],
-      "visible": 0,
+      "hints": [
+        {
+          "de": "Folge dem Blick der Dame nach links. Welcher Läufer kann auf ein Feld neben ihr ziehen?"
+        }
+      ],
+      "visible": 1,
       "options": [],
       "front": [
         {
-          "fen": "r1bq3Q/1np3p1/p5k1/1p1Pp3/1Pn2BP1/2b2P2/P3K3/R4N2 w - - 0 36",
+          "fen": "r1bq4/1np3p1/p4k2/1p1Pp2Q/1Pn2BP1/2b2P2/P3K3/R4N2 w - - 2 37",
           "kind": "playable",
           "orientation": "white",
           "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "rule": "Zwei Figuren spielen zusammen",
           "marks": []
         }
       ],
@@ -29703,18 +30311,32 @@
           "kind": "playable",
           "orientation": "white",
           "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "rule": "Zwei Figuren spielen zusammen",
           "marks": [
             {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "f4",
+              "to": "g5"
+            },
+            {
+              "stage": 0,
               "role": "correct",
               "shape": "square",
-              "stage": 0,
               "from": "g5"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "h5",
+              "to": "g5"
             }
           ]
         }
       ],
-      "source": "https://lichess.org/training/007ku",
+      "source": "ChessClue · Teilstellung nach https://lichess.org/training/007ku",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -29723,62 +30345,113 @@
     },
     {
       "id": "M07-mini-041",
-      "kind": "choice",
+      "kind": "diagram",
       "module": "M07",
-      "objective": "Spaß und Wissen",
+      "objective": "Clues Schlussrunde",
       "prerequisites": "",
-      "difficulty": 4,
-      "stage": "P4",
+      "difficulty": 2,
+      "stage": "P5",
       "editions": [
         {
           "deck": "mini-07",
-          "level": 4,
+          "level": 2,
           "points": 1,
           "order": 43,
           "practiceStars": 1
         }
       ],
       "question": {
-        "de": "Ein Bauer zieht vor und schafft ein „Luftloch“. Was gewinnt der König dadurch?"
+        "de": "Auf welchem Brett kann der schwarze König noch fliehen?"
       },
       "answer": {
-        "de": "B · Er bekommt ein [correct|Fluchtfeld]."
+        "de": "Auf Brett [candidate|B] kann er weg."
       },
       "explanation": {
-        "de": "Stehen die Bauern noch vor dem König, kann ihn ein Turm am Rand einsperren. Durch die neue Lücke kann er fliehen."
+        "de": "Auf B kann der König schräg nach rechts unten fliehen. So ein freies Fluchtfeld heißt Luftloch. Auf A ist es matt."
       },
       "hints": [
         {
-          "de": "Stell dir den König hinter seinen Bauern vor. Welche Lücke öffnet der Bauernzug?"
+          "de": "Vergleiche die Bauern. Ein Bauer ist vorgerückt und hat ein Feld frei gemacht."
         }
       ],
       "visible": 1,
-      "options": [
+      "options": [],
+      "front": [
         {
-          "id": "A",
-          "text": {
-            "de": "Eine Deckung mehr"
-          },
-          "correct": false
+          "fen": "R5k1/5ppp/8/8/8/8/8/K7 b - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Clues Schlussrunde",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "g8"
+            }
+          ],
+          "label": "A"
         },
         {
-          "id": "B",
-          "text": {
-            "de": "Einen Fluchtweg"
-          },
-          "correct": true
-        },
-        {
-          "id": "C",
-          "text": {
-            "de": "Einen zweiten Zug"
-          },
-          "correct": false
+          "fen": "R5k1/5pp1/7p/8/8/8/8/K7 b - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Clues Schlussrunde",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "g8"
+            }
+          ],
+          "label": "B"
         }
       ],
-      "front": [],
-      "back": [],
-      "source": "ChessClue · M07 · Quiz",
+      "back": [
+        {
+          "fen": "R5k1/5ppp/8/8/8/8/8/K7 b - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Clues Schlussrunde",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "g8"
+            }
+          ],
+          "label": "A"
+        },
+        {
+          "fen": "R5k1/5pp1/7p/8/8/8/8/K7 b - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Clues Schlussrunde",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "g8",
+              "to": "h7"
+            },
+            {
+              "stage": 0,
+              "role": "correct",
+              "shape": "square",
+              "from": "h7"
+            }
+          ],
+          "label": "B"
+        }
+      ],
+      "source": "ChessClue · M07 · Vergleiche",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -29787,58 +30460,81 @@
     },
     {
       "id": "M07-mini-042",
-      "kind": "choice",
+      "kind": "diagram",
       "module": "M07",
-      "objective": "Spaß und Wissen",
+      "objective": "Clues Schlussrunde",
       "prerequisites": "",
-      "difficulty": 4,
-      "stage": "P4",
+      "difficulty": 2,
+      "stage": "P5",
       "editions": [
         {
           "deck": "mini-07",
-          "level": 4,
+          "level": 2,
           "points": 1,
           "order": 44,
           "practiceStars": 3
         }
       ],
       "question": {
-        "de": "Was gilt nach einem Mattzug?"
+        "de": "Clue sucht einen Helfer. Wer kann den schwarzen Turm im L schlagen?"
       },
       "answer": {
-        "de": "C · Das [correct|Spiel ist vorbei]."
+        "de": "Der [correct|Springer] kann ihn schlagen."
       },
       "explanation": {
-        "de": "Der König bleibt auf dem Brett. Es gibt keine erlaubte Antwort."
+        "de": "Zwei Felder nach links und eins nach unten. Der König könnte den Turm auch selbst nehmen."
       },
-      "hints": [],
-      "visible": 0,
-      "options": [
+      "hints": [
         {
-          "id": "A",
-          "text": {
-            "de": "Der König wird geschlagen"
-          },
-          "correct": false
-        },
-        {
-          "id": "B",
-          "text": {
-            "de": "Es folgt ein letzter Zug"
-          },
-          "correct": false
-        },
-        {
-          "id": "C",
-          "text": {
-            "de": "Das Spiel ist vorbei"
-          },
-          "correct": true
+          "de": "Fahr vom Springer aus zwei Felder nach links und eines nach unten."
         }
       ],
-      "front": [],
-      "back": [],
-      "source": "ChessClue · M07 · Quiz",
+      "visible": 1,
+      "options": [],
+      "front": [
+        {
+          "fen": "8/8/8/4k3/8/2N5/r7/K7 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Clues Schlussrunde",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "focus",
+              "shape": "square",
+              "from": "a2"
+            }
+          ],
+          "cutout": 5
+        }
+      ],
+      "back": [
+        {
+          "fen": "8/8/8/4k3/8/8/N7/K7 b - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": false,
+          "rule": "Clues Schlussrunde",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "bent",
+              "from": "c3",
+              "to": "a2"
+            },
+            {
+              "stage": 0,
+              "role": "correct",
+              "shape": "square",
+              "from": "a2"
+            }
+          ],
+          "cutout": 5
+        }
+      ],
+      "source": "ChessClue · M07 · Zeige",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -29847,122 +30543,135 @@
     },
     {
       "id": "M07-mini-043",
-      "kind": "choice",
+      "kind": "image",
       "module": "M07",
-      "objective": "Spaß und Wissen",
+      "objective": "Clues Schlussrunde",
       "prerequisites": "",
-      "difficulty": 4,
-      "stage": "P4",
+      "difficulty": 2,
+      "stage": "P5",
       "editions": [
         {
           "deck": "mini-07",
-          "level": 4,
+          "level": 2,
           "points": 1,
           "order": 45,
           "practiceStars": 2
         }
       ],
       "question": {
-        "de": "Was heißt Schachmatt auf Englisch?"
+        "de": "Wer hat Clue wie geholfen? Ordne die drei Rettungen den Figuren zu."
       },
       "answer": {
-        "de": "A · Es heißt [correct|checkmate]."
+        "de": "Es passen [correct|1B, 2C, 3A]."
       },
       "explanation": {
-        "de": "Das Zeichen # steht beim Aufschreiben eines Zugs für Matt. „Stalemate“ heißt Patt."
+        "de": "Der König flieht. Der Springer schlägt den Angreifer. Der Turm versperrt den Weg."
       },
-      "hints": [
-        {
-          "de": "„Check“ heißt Schach. Für Schachmatt brauchst du noch eine zweite Silbe."
-        }
-      ],
-      "visible": 1,
-      "options": [
-        {
-          "id": "A",
-          "text": {
-            "de": "Checkmate"
-          },
-          "correct": true
-        },
-        {
-          "id": "B",
-          "text": {
-            "de": "Stalemate"
-          },
-          "correct": false
-        },
-        {
-          "id": "C",
-          "text": {
-            "de": "Check"
-          },
-          "correct": false
-        }
-      ],
+      "hints": [],
+      "visible": 0,
+      "options": [],
       "front": [],
       "back": [],
-      "source": "https://handbook.fide.com/chapter/E012023",
+      "source": "ChessClue · M07 · Zuordnen",
       "asOf": "",
       "move": "",
       "checks": [],
       "approved": false,
-      "mapped": true
+      "mapped": true,
+      "visual": {
+        "type": "matching",
+        "mode": "rules",
+        "items": [
+          {
+            "piece": "K",
+            "caption": {
+              "de": "Ich fliehe\nein Feld."
+            }
+          },
+          {
+            "piece": "N",
+            "caption": {
+              "de": "Ich schlage\nim L."
+            }
+          },
+          {
+            "piece": "R",
+            "caption": {
+              "de": "Ich ziehe\ngerade\ndazwischen."
+            }
+          }
+        ],
+        "order": [
+          2,
+          0,
+          1
+        ]
+      }
     },
     {
       "id": "M07-mini-044",
-      "kind": "choice",
+      "kind": "diagram",
       "module": "M07",
-      "objective": "Spaß und Wissen",
+      "objective": "Clues Schlussrunde",
       "prerequisites": "",
-      "difficulty": 4,
-      "stage": "P4",
+      "difficulty": 3,
+      "stage": "P5",
       "editions": [
         {
           "deck": "mini-07",
-          "level": 4,
+          "level": 3,
           "points": 1,
           "order": 46,
           "practiceStars": 4
         }
       ],
       "question": {
-        "de": "Welches Zeichen schreibt man für ein Schach ohne Matt?"
+        "de": "Clue ruft „Matt!“ Hat Clue recht? Zeig, was Schwarz noch tun kann."
       },
       "answer": {
-        "de": "B · Man schreibt ein [correct|Plus]."
+        "de": "Nein, der Turm zieht nach [correct|d8]."
       },
       "explanation": {
-        "de": "Ein # steht für Matt, ein x für einen Schlag."
+        "de": "Er stellt sich zwischen den weißen Turm und den König. Das Schach ist abgewehrt."
       },
       "hints": [],
       "visible": 0,
-      "options": [
+      "options": [],
+      "front": [
         {
-          "id": "A",
-          "text": {
-            "de": "#"
-          },
-          "correct": false
-        },
-        {
-          "id": "B",
-          "text": {
-            "de": "Plus (+)"
-          },
-          "correct": true
-        },
-        {
-          "id": "C",
-          "text": {
-            "de": "x"
-          },
-          "correct": false
+          "fen": "R6k/6pp/3r4/8/8/8/8/K7 b - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Clues Schlussrunde",
+          "marks": []
         }
       ],
-      "front": [],
-      "back": [],
-      "source": "https://handbook.fide.com/chapter/E012023",
+      "back": [
+        {
+          "fen": "R2r3k/6pp/8/8/8/8/8/K7 w - - 0 1",
+          "kind": "teaching",
+          "orientation": "white",
+          "coordinates": true,
+          "rule": "Clues Schlussrunde",
+          "marks": [
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "d6",
+              "to": "d8"
+            },
+            {
+              "stage": 0,
+              "role": "correct",
+              "shape": "square",
+              "from": "d8"
+            }
+          ]
+        }
+      ],
+      "source": "ChessClue · M07 · Zeige",
       "asOf": "",
       "move": "",
       "checks": [],
@@ -29976,7 +30685,7 @@
       "objective": "Abschluss",
       "prerequisites": "",
       "difficulty": 4,
-      "stage": "P4",
+      "stage": "P5",
       "editions": [
         {
           "deck": "mini-07",
@@ -29989,10 +30698,10 @@
         "de": "Weiß zieht. Finde das Matt in einem Zug."
       },
       "answer": {
-        "de": "Matt folgt mit [correct|Dh8#]."
+        "de": "Die Dame zieht nach [correct|h8]."
       },
       "explanation": {
-        "de": "Der Läufer auf b2 deckt die Dame auf h8. Die Dame sperrt die achte Reihe und kontrolliert g7 und h7."
+        "de": "Der Läufer auf b2 deckt die Dame. Sie bewacht g7, h7 und die ganze letzte Reihe."
       },
       "hints": [],
       "visible": 0,
@@ -30003,7 +30712,7 @@
           "kind": "playable",
           "orientation": "white",
           "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "rule": "Abschluss",
           "marks": []
         }
       ],
@@ -30013,13 +30722,27 @@
           "kind": "playable",
           "orientation": "white",
           "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "rule": "Abschluss",
           "marks": [
             {
               "role": "correct",
               "shape": "square",
               "stage": 0,
               "from": "h8"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "h6",
+              "to": "h8"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "b2",
+              "to": "h8"
             }
           ]
         }
@@ -30038,7 +30761,7 @@
       "objective": "Abschluss",
       "prerequisites": "",
       "difficulty": 4,
-      "stage": "P4",
+      "stage": "P5",
       "editions": [
         {
           "deck": "mini-07",
@@ -30051,10 +30774,10 @@
         "de": "Schwarz zieht. Setze in einem Zug matt."
       },
       "answer": {
-        "de": "Matt folgt mit [correct|Sg3#]."
+        "de": "Der Springer hüpft nach [correct|g3]."
       },
       "explanation": {
-        "de": "Der Springer auf g3 gibt Schach. Der Turm auf g4 sperrt die g-Linie und wird vom Bauern auf h5 gedeckt."
+        "de": "Der Turm sperrt die g-Linie. Der schwarze König deckt e6 und f6. Der Bauer auf h5 schützt den Turm."
       },
       "hints": [],
       "visible": 0,
@@ -30065,7 +30788,7 @@
           "kind": "playable",
           "orientation": "black",
           "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "rule": "Abschluss",
           "marks": []
         }
       ],
@@ -30075,13 +30798,41 @@
           "kind": "playable",
           "orientation": "black",
           "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "rule": "Abschluss",
           "marks": [
             {
               "role": "correct",
               "shape": "square",
               "stage": 0,
               "from": "g3"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "bent",
+              "from": "e4",
+              "to": "g3"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "e7",
+              "to": "e6"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "e7",
+              "to": "f6"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "h5",
+              "to": "g4"
             }
           ]
         }
@@ -30099,12 +30850,12 @@
       "module": "M07",
       "objective": "Abschluss",
       "prerequisites": "",
-      "difficulty": 4,
-      "stage": "P4",
+      "difficulty": 5,
+      "stage": "P5",
       "editions": [
         {
           "deck": "mini-07",
-          "level": 4,
+          "level": 5,
           "points": 1,
           "order": 49
         }
@@ -30113,10 +30864,10 @@
         "de": "Schwarz setzt in zwei Zügen matt. Zeige die ganze Folge mit der weißen Antwort."
       },
       "answer": {
-        "de": "Matt folgt mit [correct|Dd1+ Te1 Dxe1#]."
+        "de": "Die Dame schlägt auf [correct|e1] matt."
       },
       "explanation": {
-        "de": "Nur Te1 wehrt das erste Schach ab. Die Dame schlägt den Turm auf e1. Der Läufer auf d5 nimmt dem König g2 und h1."
+        "de": "Die Dame zieht von f3 nach d1. Weiß stellt den Turm auf e1 dazwischen. Die Dame nimmt ihn. Das war ihr zweiter Zug."
       },
       "hints": [],
       "visible": 0,
@@ -30127,7 +30878,7 @@
           "kind": "playable",
           "orientation": "black",
           "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "rule": "Abschluss",
           "marks": []
         }
       ],
@@ -30137,13 +30888,27 @@
           "kind": "playable",
           "orientation": "black",
           "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "rule": "Abschluss",
           "marks": [
             {
               "role": "correct",
               "shape": "square",
               "stage": 0,
               "from": "e1"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "d1",
+              "to": "e1"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "e3",
+              "to": "e1"
             }
           ]
         }
@@ -30161,12 +30926,12 @@
       "module": "M07",
       "objective": "Abschluss",
       "prerequisites": "",
-      "difficulty": 4,
-      "stage": "P4",
+      "difficulty": 5,
+      "stage": "P5",
       "editions": [
         {
           "deck": "mini-07",
-          "level": 4,
+          "level": 5,
           "points": 1,
           "order": 50
         }
@@ -30175,10 +30940,10 @@
         "de": "Weiß setzt in zwei Zügen matt. Spiele beide Seiten bis zum Ende."
       },
       "answer": {
-        "de": "Matt folgt mit [correct|Sf5+ Kh7 Dg7#]."
+        "de": "Die Dame setzt auf [correct|g7] matt."
       },
       "explanation": {
-        "de": "Der König muss nach h7 ziehen. Von f5 aus schützt der Springer die Dame auf g7 und kontrolliert zugleich h6."
+        "de": "Der Springer zieht nach f5. Nimmt ihn der Bauer g6, gibt die Dame Schach. Der König muss nach h7. Der Springer deckt g7."
       },
       "hints": [],
       "visible": 0,
@@ -30189,7 +30954,7 @@
           "kind": "playable",
           "orientation": "white",
           "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "rule": "Abschluss",
           "marks": []
         }
       ],
@@ -30199,13 +30964,34 @@
           "kind": "playable",
           "orientation": "white",
           "coordinates": true,
-          "rule": "Identify pieces or squares only",
+          "rule": "Abschluss",
           "marks": [
             {
               "role": "correct",
               "shape": "square",
               "stage": 0,
               "from": "g7"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "arrow",
+              "from": "f6",
+              "to": "g7"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "bent",
+              "from": "e7",
+              "to": "f5"
+            },
+            {
+              "stage": 0,
+              "role": "solution",
+              "shape": "bent",
+              "from": "f5",
+              "to": "g7"
             }
           ]
         }

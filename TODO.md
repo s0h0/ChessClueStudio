@@ -2,6 +2,7 @@
 
 ## KDP selection
 
+- [x] Select whole modules and exclude rules and story inserts from KDP.
 - [x] Add multiple learning goals and show unsupported formats before preview. [Verification and review](docs/reviews/kdp-learning-goals.md).
 
 ## Print Studio · handliches Farbquiz

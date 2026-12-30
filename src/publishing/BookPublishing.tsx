@@ -76,26 +76,29 @@ export default function BookPublishing({
     [review, record] = useState("");
   const pass = useRef<HTMLInputElement>(null);
   const source = initial.source;
-  const { cards, available, goals, excluded } = useMemo(() => {
-    const cards = new Map(
-      p.cards.map((c) => [c.id, { id: c.id, digest: hash(c) }]),
-    );
-    const available: BookPublication["selection"] = [];
-    const goals = new Map<string, string[]>();
-    const excluded = new Map<string, string>();
-    for (const card of p.cards) {
-      const reason = unsupportedFormat(card);
-      if (reason) {
-        excluded.set(card.id, reason);
-        continue;
+  const { cards, available, goals, excluded, titles, questions } =
+    useMemo(() => {
+      const cards = new Map(
+        p.cards.map((c) => [c.id, { id: c.id, digest: hash(c) }]),
+      );
+      const available: BookPublication["selection"] = [];
+      const goals = new Map<string, string[]>();
+      const titles = new Map(p.decks.map((d) => [d.id, d.name]));
+      const questions = new Map(p.cards.map((c) => [c.id, c.question]));
+      const excluded = new Map<string, string>();
+      for (const card of p.cards) {
+        const reason = unsupportedFormat(card);
+        if (reason) {
+          excluded.set(card.id, reason);
+          continue;
+        }
+        available.push(cards.get(card.id)!);
+        const ids = goals.get(card.module) ?? [];
+        ids.push(card.id);
+        goals.set(card.module, ids);
       }
-      available.push(cards.get(card.id)!);
-      const ids = goals.get(card.objective) ?? [];
-      ids.push(card.id);
-      goals.set(card.objective, ids);
-    }
-    return { cards, available, goals, excluded };
-  }, [p]);
+      return { cards, available, goals, excluded, titles, questions };
+    }, [p]);
   const mismatch =
     source !== b.source ||
     b.selection.some((s) => cards.get(s.id)?.digest !== s.digest);
@@ -109,6 +112,7 @@ export default function BookPublishing({
     [result, b, p, review],
   );
   function replaceBook(value: BookPublication) {
+    announce("");
     update(value);
     setResult(undefined);
     record("");
@@ -329,16 +333,36 @@ export default function BookPublishing({
           </div>
         )}
         {excluded.size > 0 && (
-          <p>
-            {excluded.size} exercises unavailable for KDP. Reasons appear beside
-            each exercise. Remove any unavailable exercises from saved
-            selections before previewing.
-          </p>
+          <details>
+            <summary>{excluded.size} cards unavailable for KDP</summary>
+            <ul className="book-scroll">
+              {[...excluded].map(([id, reason]) => (
+                <li key={id}>
+                  {id} · {reason}
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+        {b.selection.some(({ id }) => excluded.has(id)) && (
+          <div role="alert">
+            This saved selection includes cards unavailable for KDP.
+            <button
+              onClick={() =>
+                change({
+                  selection: b.selection.filter(({ id }) => !excluded.has(id)),
+                })
+              }
+            >
+              Remove unavailable cards
+            </button>
+          </div>
         )}
         <div className="book-grid">
           <fieldset className="book-scroll">
             <legend>Lernziele · Learning goals</legend>
             {[...goals].map(([goal, ids]) => {
+              const title = titles.get(goal.replace(/^M(\d+)$/, "mini-$1"));
               const count = ids.filter((id) => selected.has(id)).length;
               return (
                 <label key={goal}>
@@ -364,33 +388,13 @@ export default function BookPublishing({
                       });
                     }}
                   />{" "}
-                  {goal || "No learning goal"} ({count}/{ids.length})
+                  {goal || "No learning goal"}
+                  {title && " · " + title.replace(/^\d+ · /, "")} ({count}/
+                  {ids.length})
                 </label>
               );
             })}
           </fieldset>
-          <div className="book-scroll">
-            {p.cards.map((c) => (
-              <label key={c.id}>
-                <input
-                  disabled={
-                    mismatch || (excluded.has(c.id) && !selected.has(c.id))
-                  }
-                  type="checkbox"
-                  checked={selected.has(c.id)}
-                  onChange={(e) =>
-                    change({
-                      selection: e.target.checked
-                        ? [...b.selection, cards.get(c.id)!]
-                        : b.selection.filter((s) => s.id !== c.id),
-                    })
-                  }
-                />{" "}
-                {c.id} · {questionLabel(c.question[b.language] || "—")}
-                {excluded.has(c.id) && " · " + excluded.get(c.id)}
-              </label>
-            ))}
-          </div>
           <div>
             <button
               disabled={mismatch || !available.length}
@@ -404,7 +408,10 @@ export default function BookPublishing({
             >
               Clear selection
             </button>
-            <div aria-live="polite">{announcement}</div>
+            <div aria-live="polite">
+              {b.selection.length} exercises selected
+              {announcement && " · " + announcement}
+            </div>
             <ol className="book-scroll">
               {b.selection.map(({ id, digest }, i) => (
                 <li key={id}>
@@ -413,7 +420,7 @@ export default function BookPublishing({
                     ? "Missing"
                     : cards.get(id)?.digest !== digest
                       ? "Changed"
-                      : ""}
+                      : questionLabel(questions.get(id)?.[b.language] || "—")}
                   <button
                     aria-label={"Move up " + id}
                     disabled={!i}
@@ -428,16 +435,18 @@ export default function BookPublishing({
                   >
                     ↓
                   </button>
-                  <button
-                    aria-label={"Remove " + id}
-                    onClick={() =>
-                      change({
-                        selection: b.selection.filter((_, k) => k !== i),
-                      })
-                    }
-                  >
-                    ×
-                  </button>
+                  {mismatch && cards.get(id)?.digest !== digest && (
+                    <button
+                      aria-label={"Remove " + id}
+                      onClick={() =>
+                        change({
+                          selection: b.selection.filter((_, k) => k !== i),
+                        })
+                      }
+                    >
+                      ×
+                    </button>
+                  )}
                 </li>
               ))}
             </ol>

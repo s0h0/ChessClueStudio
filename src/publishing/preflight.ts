@@ -12,6 +12,7 @@ import { paginate } from "./paginate";
 import { cover, interior } from "./composition";
 
 export function unsupportedFormat(c: Card) {
+  if (c.kind === "rules") return "Rules and story inserts are not exercises";
   if (
     c.kind === "action" ||
     c.action ||

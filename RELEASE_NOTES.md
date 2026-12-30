@@ -1,5 +1,9 @@
 # Release notes
 
+## KDP exercise selection
+
+Select multiple Lernziele and adjust individual exercises. Bulk selection skips unsupported formats and the exercise list explains each exclusion.
+
 ## Print Studio · handliches Farbquiz
 
 Neue Quizbücher starten mit 5 × 8 Zoll und Premiumfarbe. Jede Frage steht rechts; ihre Lösung erscheint nach dem Umblättern auf der Rückseite. 345 Karten ergeben 690 Frage- und Lösungsseiten sowie 704 Seiten einschließlich Einführung und Register. Vorschau, Innenteil und Umschlag nutzen dieselben Maße und Farben. Vorhandene Buchdateien behalten ihr bisheriges Layout. Schwarz-Weiß-Preisvorschläge werden nicht auf die Farbausgabe übertragen. [Prüfstand](docs/reviews/pocket-color-quiz.md); KDP-Vorschau und Papierprobe bleiben erforderlich.

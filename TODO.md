@@ -1,5 +1,9 @@
 # Implementation backlog
 
+## KDP selection
+
+- [x] Add multiple learning goals and show unsupported formats before preview. [Verification and review](docs/reviews/kdp-learning-goals.md).
+
 ## Print Studio · handliches Farbquiz
 
 - [x] 5 × 8 Zoll, Premiumfarbe, Fragen rechts und Lösungen auf der Rückseite; bestehende Buchprojekte erhalten.

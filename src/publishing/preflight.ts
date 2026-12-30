@@ -11,9 +11,7 @@ import {
 import { paginate } from "./paginate";
 import { cover, interior } from "./composition";
 
-export function checkContent(c: Card, p: Project, b: BookPublication) {
-  const l = b.language;
-  if (!p.languages.includes(l)) throw Error("Missing edition " + l);
+export function unsupportedFormat(c: Card) {
   if (
     c.kind === "action" ||
     c.action ||
@@ -24,10 +22,7 @@ export function checkContent(c: Card, p: Project, b: BookPublication) {
     c.solutionVisual ||
     c.options.some((o) => o.image || o.pieces)
   )
-    throw Error(
-      c.id +
-        " · Unsupported action or illustration. Select vector board or text exercises.",
-    );
+    return "Unsupported action or illustration";
   for (const back of [false, true])
     if (
       (back ? c.back : c.front).some(
@@ -35,7 +30,14 @@ export function checkContent(c: Card, p: Project, b: BookPublication) {
           Object.keys(originalOpacity(c.legacy, board, back, i)).length,
       )
     )
-      throw Error(c.id + " · Unsupported translucent pieces");
+      return "Unsupported translucent pieces";
+}
+
+export function checkContent(c: Card, p: Project, b: BookPublication) {
+  const l = b.language;
+  if (!p.languages.includes(l)) throw Error("Missing edition " + l);
+  const reason = unsupportedFormat(c);
+  if (reason) throw Error(c.id + " · " + reason);
   const normalize = (text: string) =>
     text
       .replace(/\[[a-z]+\|([^\]]+)\]/g, "$1")

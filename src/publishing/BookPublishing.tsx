@@ -13,7 +13,12 @@ import {
   type BookPublication,
   type Metadata,
 } from "./model";
-import { inspect, revision, type Snapshot } from "./preflight";
+import {
+  inspect,
+  revision,
+  unsupportedFormat,
+  type Snapshot,
+} from "./preflight";
 import { archive } from "./export";
 import type { Sheet } from "./composition";
 import "./book.css";
@@ -71,10 +76,26 @@ export default function BookPublishing({
     [review, record] = useState("");
   const pass = useRef<HTMLInputElement>(null);
   const source = initial.source;
-  const cards = useMemo(
-    () => new Map(p.cards.map((c) => [c.id, { id: c.id, digest: hash(c) }])),
-    [p],
-  );
+  const { cards, available, goals, excluded } = useMemo(() => {
+    const cards = new Map(
+      p.cards.map((c) => [c.id, { id: c.id, digest: hash(c) }]),
+    );
+    const available: BookPublication["selection"] = [];
+    const goals = new Map<string, string[]>();
+    const excluded = new Map<string, string>();
+    for (const card of p.cards) {
+      const reason = unsupportedFormat(card);
+      if (reason) {
+        excluded.set(card.id, reason);
+        continue;
+      }
+      available.push(cards.get(card.id)!);
+      const ids = goals.get(card.objective) ?? [];
+      ids.push(card.id);
+      goals.set(card.objective, ids);
+    }
+    return { cards, available, goals, excluded };
+  }, [p]);
   const mismatch =
     source !== b.source ||
     b.selection.some((s) => cards.get(s.id)?.digest !== s.digest);
@@ -307,12 +328,54 @@ export default function BookPublishing({
             </button>
           </div>
         )}
+        {excluded.size > 0 && (
+          <p>
+            {excluded.size} exercises unavailable for KDP. Reasons appear beside
+            each exercise. Remove any unavailable exercises from saved
+            selections before previewing.
+          </p>
+        )}
         <div className="book-grid">
+          <fieldset className="book-scroll">
+            <legend>Lernziele · Learning goals</legend>
+            {[...goals].map(([goal, ids]) => {
+              const count = ids.filter((id) => selected.has(id)).length;
+              return (
+                <label key={goal}>
+                  <input
+                    type="checkbox"
+                    disabled={mismatch}
+                    checked={count === ids.length}
+                    ref={(node) => {
+                      if (node)
+                        node.indeterminate = count > 0 && count < ids.length;
+                    }}
+                    onChange={(e) => {
+                      const group = new Set(ids);
+                      change({
+                        selection: e.target.checked
+                          ? [
+                              ...b.selection,
+                              ...ids
+                                .filter((id) => !selected.has(id))
+                                .map((id) => cards.get(id)!),
+                            ]
+                          : b.selection.filter((s) => !group.has(s.id)),
+                      });
+                    }}
+                  />{" "}
+                  {goal || "No learning goal"} ({count}/{ids.length})
+                </label>
+              );
+            })}
+          </fieldset>
           <div className="book-scroll">
             {p.cards.map((c) => (
               <label key={c.id}>
                 <input
-                  disabled={mismatch}
+                  disabled={
+                    mismatch || (excluded.has(c.id) && !selected.has(c.id))
+                  }
                   type="checkbox"
                   checked={selected.has(c.id)}
                   onChange={(e) =>
@@ -324,15 +387,22 @@ export default function BookPublishing({
                   }
                 />{" "}
                 {c.id} · {questionLabel(c.question[b.language] || "—")}
+                {excluded.has(c.id) && " · " + excluded.get(c.id)}
               </label>
             ))}
           </div>
           <div>
             <button
-              disabled={mismatch}
-              onClick={() => change({ selection: [...cards.values()] })}
+              disabled={mismatch || !available.length}
+              onClick={() => change({ selection: available })}
             >
-              Select all in source order
+              Select all in source order (supported only)
+            </button>
+            <button
+              disabled={!b.selection.length}
+              onClick={() => change({ selection: [] })}
+            >
+              Clear selection
             </button>
             <div aria-live="polite">{announcement}</div>
             <ol className="book-scroll">
